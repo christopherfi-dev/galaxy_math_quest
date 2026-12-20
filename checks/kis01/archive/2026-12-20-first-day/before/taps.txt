@@ -1,0 +1,88 @@
+kis
+wait 800
+@kis-start
+tally
+wait 800
+@tally-start
+105 179
+wait 700
+@tally-pick
+kis
+687 393
+wait 1800
+@kis-ship
+go Look under the wing
+@under
+tally
+744 607
+wait 400
+@tally-brief
+280 756
+wait 540
+@tally-story
+kis
+go Open the small door
+wait 400
+@found
+go Leave it here
+wait 350
+@left
+345 419
+wait 1650
+@crate
+tally
+745 608
+wait 360
+376 215
+wait 2020
+@tally-book
+go OK
+wait 400
+@tally-pilots
+kis
+go OK
+wait 380
+344 410
+wait 1540
+@scuffs
+go Push
+wait 430
+@stairs
+go Go down
+wait 2100
+@below
+tally
+go Look at the back pages
+wait 480
+@tally-back
+kis
+go OK
+wait 390
+637 246
+wait 2000
+@pilot
+go How do I fly mine?
+wait 660
+@fly
+# missed go OK
+go What do the lights do?
+wait 530
+@lights
+go Leave
+wait 360
+530 210
+wait 2600
+@past-dock
+264 210
+wait 2250
+@fridge
+# missed go Take
+go Yes, take it
+wait 620
+@jar
+go OK
+wait 400
+377 220
+wait 2100
+@kit
+# missed go Whose mugs?

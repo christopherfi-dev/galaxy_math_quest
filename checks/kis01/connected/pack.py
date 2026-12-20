@@ -7,15 +7,15 @@ story=here.parent/'discoveries'
 sys.path.insert(0,str(shared))
 from preview import source, IMAGES
 
-def build(client=None,images=IMAGES):
+def build(client=None,images=IMAGES,arrival=False):
     html=source(client).replace('trail-demo-gmq-', 'gmq-rehearsal-kis-connected-01-')
     def once(old,new):
         nonlocal html
         assert html.count(old)==1,old
         html=html.replace(old,new)
     pictures={p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()
-              for p in sorted(images.glob('cadet_[1234]_*.webp'))}
-    assert 'cadet_1_front' in pictures
+              for p in sorted(images.glob('cadet_[1-8]_*.webp'))}
+    assert all(f'cadet_{n}_front' in pictures for n in range(1,9))
     pictures['robot']='data:image/webp;base64,'+base64.b64encode((images/'robot.webp').read_bytes()).decode()
     pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
     power=here.parent/'power'
@@ -30,7 +30,7 @@ def build(client=None,images=IMAGES):
     html=header+"""<meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      <style>"""+drawing+(here/'close.css').read_text()+'</style><script>const roomArt='+json.dumps(pictures,separators=(',',':'))+';</script>'+html[len(header):]
+      <style>"""+drawing+(here/'close.css').read_text()+(here/'opening.css').read_text()+'</style><script>const roomArt='+json.dumps(pictures,separators=(',',':'))+';</script>'+html[len(header):]
     once('function bgSrc(name, bigW) {','function bgSrc(name, bigW) { if(window.stationRooms?.[name])return window.stationRooms[name];')
     once('function sprSrc(name) {','function sprSrc(name) { if(roomArt[name])return roomArt[name];')
     once('const invPic = (t, size) => {','const invPic = (t, size) => { if(window.stationIcons?.[t.id])return stationIcons[t.id];')
@@ -40,6 +40,26 @@ def build(client=None,images=IMAGES):
     once("var st = k === 'robot' ? [S.rx - 90, S.ry + 40]", "var st = k === 'robot' ? [S.rx - 132, S.ry + 40]")
     once('var k = hitThing(x, y);', '''var k = hitThing(x, y);
     if(k==='robot' && S.robotAwake && ROOMS[S.room].spots.some(sp=>(!sp.when||sp.when(S))&&inBox(x,y,sp.box)))k=null;''')
+    # Reuse the guest chooser and the KIS shuttle animation, without the old distress plot.
+    once('''${TWEBP.done ? `src="${TALLY_IMG}cadet_${n}_front.${TWEBP.ok ? 'webp' : 'png'}"` : `data-pic="${TALLY_IMG}cadet_${n}_front"`}''',
+         'src="${roomArt["cadet_"+n+"_front"]}"')
+    once("b = S.mode === 'arrive' ? 7 : S.beat;", "b = S.kisOpening==='ride'?7:S.kisOpening;")
+    once("if (S.mode === 'intro' || S.mode === 'arrive') { drawIntro(dt);",
+         "if (Number.isInteger(S.kisOpening) || S.kisOpening==='ride') { drawIntro(dt);")
+    once('else if (b === 4) bigStation(w * .5, h * .5, m * .22, true);',
+         'else if (b === 4) return;')
+    once("rocket(w * .5, h * .42 + Math.sin(tNow * 30) * 1.5, m * .42, -Math.PI / 2, { flame: true, damage: true });",
+         "rocket(w * .5, h * .42, m * .42, -Math.PI / 2, { flame: true });")
+    once("bigStation(sX, sY, R, true);","bigStation(sX, sY, R, false);")
+    once("rocket(X + Math.sin(tNow * 25) * 1.5, Y, m * (.26 - e * .12), -.55, { flame: arr < .95, damage: true }); if (arr >= 1) shipReport();",
+         "rocket(X, Y, m * (.26 - e * .12), -.55, { flame: arr < .95 }); if (arr >= 1) kisDock();")
+    once('Tally · Flight 2','KIS Station')
+    once('aria-label="Your mission on Voltara"','aria-label="Your KIS mission"')
+    once('id="status" data-m="ship"', 'id="status" hidden')
+    once('aria-label="Your ship parts and tasks"', 'aria-label="Your ship and cadet"')
+    first=html.index("  $('status').innerHTML = ",html.index('function drawStatus()'))
+    end=html.index('\n}',first)
+    once(html[first:end],'  drawMission();kisIdentity();')
     controls='\n'.join((shared/f).read_text() for f in ('world.js','items.js','room-controls.js','shell.js'))
     # The story renders into a private template. The walking scene takes the
     # interaction panel only, so a room can never change via the paper links.
@@ -91,12 +111,16 @@ def build(client=None,images=IMAGES):
     adapter+='\n'.join((power/'air'/f).read_text() for f in ('model.js','panel.js','play.js'))
     adapter+=scout_art()+'\n'.join((signal/f).read_text() for f in ('route.js','pictures.js','game.js'))
     scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','connect.js'))
-    once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
+    once('netWhenIn(caseInit);',controls+'\n'+(here/'opening.js').read_text()+'\n'+adapter+source_js+'\n'+scene+'\n})(card);kisBegin();')
+    if arrival:
+        html=html.replace('gmq-rehearsal-kis-connected-01-', 'gmq-rehearsal-kis-arrival-01-')
+        html=html.replace('kis-connected-story-01', 'kis-arrival-story-01')
     return html
 if __name__=='__main__':
     opt=argparse.ArgumentParser()
     opt.add_argument('--client',type=Path)
     opt.add_argument('--images',type=Path,default=IMAGES)
+    opt.add_argument('--arrival',action='store_true',help='Separate owner save for a new cadet')
     opt.add_argument('out',type=Path)
     args=opt.parse_args()
-    args.out.write_text(build(args.client,args.images))
+    args.out.write_text(build(args.client,args.images,args.arrival))

@@ -7,7 +7,7 @@ def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve()) if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(20000 if opts.journey in ('alloc','air') else 7200)
+    p.set_default_timeout(20000 if opts.journey in ('alloc','air','day') else 7200)
     p.goto('http://localhost:8964/flight/',timeout=45000)
     e=p.evaluate
     def photo(name):
@@ -107,11 +107,60 @@ def play(p,opts):
             const b=rehearsal.engine.roomEls.ks_shield.querySelector('[data-art="robot"]').getBoundingClientRect()
             return [TS().rx,TS().ry,b.width,b.height,b.x,b.y].map(v=>+v.toFixed(2))
         }''')
+    # Older, archived studies led straight to the dock. Use the actual
+    # opening controls once on a new game. Reload must never need them again.
+    if p.locator('#cadpick').is_visible():
+        btn('Cadet 8' if opts.journey=='day' else 'Cadet 1')
+        btn('Skip')
+        if opts.journey=='day':p.locator('[data-ship]').first.tap()
+        else:btn('Later')
     reset()
+    finish_text()
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='repair':
+        if opts.journey=='day':
+            # An assisted test route. No injected positions, answers based on the cargo list here.
+            assert e('S.cadet===8 && TS().cadet===8')
+            named=e("S.ship")
+            assert named
+            def identity():
+                check('myCadet()===8 && TS().cadet===8 && !kisArrival.open')
+                assert e('S.ship')==named
+            touch('calib')
+            assert named in p.locator('#cardtext').inner_text()
+            photo('named');btn('Look under the wing');btn('Open the small door');btn('Leave it here')
+            touch('dock_tunnel');btn('Push');btn('Go down');wait();photo('dark')
+            go('mess');touch('fridge');btn('Yes, take it')
+            go('survey');touch('kit');btn('What’s for lunch?');btn('Leave')
+            use('mustard','kit');btn('Share');btn('Take')
+            check('rehearsal.story.shared && rehearsal.story.taken.string')
+            go('launch');touch('drones')
+            p.locator('#numbers button').nth(0).tap()
+            photo('partly-lit');btn('Back to Launch Bay')
+            go('nav');touch('nav_power');photo('locked')
+            touch('cargo')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
+            p.locator('#actions input').fill('29');btn('Weigh');photo('mistake')
+            check('!rehearsal.story.loaded')
+            p.locator('#actions input').fill('30');btn('Weigh');photo('loaded')
+            check('rehearsal.story.loaded')
+            go('power');identity()
+            p.reload(timeout=65000);reset();room('power');identity()
+            go('nav');go('launch');touch('drones')
+            check('rehearsal.story.cannon.lit[0]===0')
+            photo('remembered');btn('Back to Launch Bay')
+            go('survey');go('mess');go('engine');go('shield');go('weapons');go('shield')
+            touch('poster');btn('Look behind it');btn('Press')
+            go('dock');touch('dock_tunnel');btn('Go down');wait();room('tunnel')
+            touch('tunnel_store');btn('Follow the tracks');wait();room('store')
+            touch('store_grille');btn('Lift the yellow handle');btn('Climb up');wait();room('survey')
+            check('rehearsal.story.passage && rehearsal.story.loaded && !rehearsal.story.unlocked')
+            go('mess');go('dock');identity()
+            touch('calib');btn('Look under the wing');photo('still-here');btn('Take the wrench')
+            check('rehearsal.story.taken.wrench && rehearsal.story.taken.string')
+            finish_text();photo('home')
+        elif opts.journey=='repair':
             cards=e('S.cards.length')
             go('shield');photo('before')
             edge(352,733);photo('talk')
@@ -1344,7 +1393,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)

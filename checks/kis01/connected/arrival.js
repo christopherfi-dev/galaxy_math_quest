@@ -50,5 +50,6 @@ function inspectShip(){
    s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
- say(mat.done?'Five green lights shine under your ship.':'Your ship is on the pad. Five lights shine along the edge.',[...choices,leave]);
+ const ship=S.ship?'The '+S.ship:'Your ship';
+ say(ship+' is on the pad. '+(mat.done?'Five green lights shine under it.':'Five lights shine along the edge.'),[...choices,leave]);
 }

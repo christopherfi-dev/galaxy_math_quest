@@ -24,6 +24,7 @@ function startShift(id){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let ticks=0;
  const step=()=>{
+   const look=crew.look===myCadet()?1:crew.look;
    const stopped=READ.open||modal.open||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    const t=reduced?0:ticks%120;
@@ -37,10 +38,10 @@ function startShift(id){
    const stride=nose?3:(id==='dock'||id==='weapons')?5:7;
    const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=t>=77&&t<105?'back':'front';
-   engine.setMates([{id:'worker',look:crew.look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
+   engine.setMates([{id:'worker',look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
    if(sprite){
-     const key='cadet_'+crew.look+'_'+(walking?'walk_'+(face==='front'?'F':'B')+'_'+(1+Math.floor(t/2)%4):face);
+     const key='cadet_'+look+'_'+(walking?'walk_'+(face==='front'?'F':'B')+'_'+(1+Math.floor(t/2)%4):face);
      if(roomArt[key]&&sprite.dataset.pose!==key){sprite.src=roomArt[key];sprite.dataset.pose=key}
    }
    ticks++;

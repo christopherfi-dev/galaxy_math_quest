@@ -1,0 +1,36 @@
+#kisArrival{
+  background:radial-gradient(ellipse at 46% 16%,#194269 0%,#0a1d37 50%,#061225 95%);
+  color:#f5faff;border:0;box-sizing:border-box;max-height:none;max-width:none;
+  width:100vw;height:100dvh;margin:0;padding:clamp(12px,3vmin,32px);
+  font:600 clamp(18px,2.55vmin,26px)/1.34 system-ui,sans-serif;
+}
+#kisArrival[open]{display:flex;align-items:center;flex-direction:column;gap:clamp(10px,2vmin,22px);text-align:center;overflow:auto}
+#kisArrival::backdrop{background:#061225}
+#kisArrival .kis-kicker{font-size:.84em;font-weight:700;color:#8ce6e4;letter-spacing:.05em}
+#kisArrival #cadpick{position:static;flex:1;width:100%;padding:0;background:none;display:flex;align-items:center;flex-direction:column;min-height:275px;gap:16px}
+#kisArrival h2,#kisArrival #cadpick h2{font:800 clamp(25px,4.2vmin,42px)/1.18 system-ui,sans-serif;margin:0;color:#ffe299}
+#kisArrival #cadpick .tpgrid{max-width:930px;gap:clamp(5px,1.4vmin,16px)}
+#kisArrival #cadpick img{width:100%;height:100%;object-fit:contain}
+#kisArrival #cadpick button{border:2px solid #47709b;background:linear-gradient(#173b5e,#0e243f)}
+#kisArrival #cadpick button.on,#kisArrival #cadpick button:focus-visible{border-color:#ffe299}
+#kisArrival .kis-sky,#kisArrival .kis-ship{flex:1;min-height:146px;width:min(100%,940px);position:relative;border-radius:24px;overflow:hidden}
+#kisArrival .kis-sky{border:1px solid #486889}
+#kisArrival .kis-sky #cv,#kisArrival .kis-ship img{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;pointer-events:none}
+#kisArrival section{max-width:660px}
+#kisArrival p{font:inherit;margin:.4em 0 0;color:#e3f2ff}
+#kisArrival .kis-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;width:min(100%,800px)}
+#kisArrival button{font:700 clamp(16px,2.4vmin,23px)/1.23 system-ui,sans-serif;min-height:48px;color:#f6fbff;background:#1a3d5a;border:1px solid #82a8c5;border-radius:14px;padding:10px clamp(10px,2.6vmin,26px);cursor:pointer;touch-action:manipulation}
+#kisArrival button:focus-visible{outline:3px solid #acf8ef;outline-offset:2px}
+#kisArrival button.primary,#kisArrival .names button{color:#11243b;background:linear-gradient(#ffe99d,#ffbd51);border-color:#ffedae}
+#kisArrival .names button{min-width:180px}
+@media(max-width:590px){
+  #kisArrival .names{display:grid;grid-template-columns:1fr}
+  #kisArrival #cadpick .tpgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+  #kisArrival #cadpick{min-height:475px}
+}
+
+#kisArrival .kis-sky img{display:block;position:absolute;inset:8%;height:84%;width:84%;object-fit:contain;z-index:1}
+#partsbox .kis-id{display:grid;align-items:center;grid-template-columns:17% 1fr 42%;gap:8px 6px}
+#partsbox .kis-id img{width:100%;height:60px;object-fit:contain}
+#partsbox .kis-id strong{overflow-wrap:anywhere}
+#partsbox .kis-id button{min-height:48px;white-space:normal}

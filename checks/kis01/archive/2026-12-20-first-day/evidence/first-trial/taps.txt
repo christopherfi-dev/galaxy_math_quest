@@ -1,0 +1,42 @@
+kis
+wait 500
+@choose
+go Cadet 8
+wait 420
+@earth
+go Next
+wait 380
+@problem
+go Next
+@project
+go Next
+@school
+go Next
+@your-ship
+go Next
+@galaxies
+go Next
+@pilot
+go Ride the shuttle
+wait 7100
+@jo
+go Peaceful Dolphin
+wait 800
+@dock
+690 392
+wait 2420
+@ship
+# missed go Leave
+go OK
+wait 440
+706 390
+wait 2400
+@named
+go Leave
+wait 500
+510 190
+wait 2850
+@mess
+reload
+wait 750
+@back
