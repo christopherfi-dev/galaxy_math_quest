@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Energy Grid at dcea5d4** · [Station](../archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](../archive/2026-12-20-grid/KIS-First-Day-Grid.html) · [Two routes, upgrade and regression checks](../shield/grid/README.md). Go left from Arrival. Tap the rows of cells on the right in Shield Bay. The room and the standalone exercise use one control panel. The station stores the draft alongside the earlier wave activity.
+
 **Shuttle 3 at 1e6a1a3** · [Station](../archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](../archive/2026-12-20-sharing/KIS-First-Day-Sharing.html) · [Both methods and checks](../shield/repair/TWO_WAYS.md). Arrival Dock → ship → Look at the pad → Repair shield. After finding 35, the player can tap units or enter a share. The presentation, saved work and delivery logic are shared with the standalone exercise.
 
 **Arrival Dock at 1fc54cd** · [Regular walk](../archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](../archive/2026-12-20-shuttle/KIS-First-Day-Shield.html) · [Repair, screenshots and test commands](../shield/repair/README.md). Tap the ship → Look at the pad → Repair shield. The **Practise sharing** choice still opens the old mat. The station remembers the selected section, moves and partial number inside the guest save.

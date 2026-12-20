@@ -1,3 +1,5 @@
+**Energy Grid · dcea5d4** · [Backup dial and evidence](../../kis01/shield/grid/README.md) · [Handoff](../../kis01/TAKEOVER.md). The pilot can use a number or the cells, then sets the increase on a dial. Check the child's meaning of 4 and 1 in person. Next review how a pilot sees the two asteroid formations of 30. KIS-01–03 remain open.
+
 **Proposed next review · [Energy Grid](../REVIEW_LOG.md#kis-03--can-the-other-three-take-over).** The current guest still requires both tapping and typing. Review the difference between four in each and one more in each. No change to the build or the pilot's order of play.
 
 **Two ways to share · 1e6a1a3** · [Owner feedback and evidence](../../kis01/shield/repair/TWO_WAYS.md) · [Handoff](../../kis01/TAKEOVER.md). Keep the pale next instruction and both ways to share 35 in the repair itself. Switching methods preserves both drafts. A correct tap plan is sufficient. Check visibility, the meaning of the gold units and correction of an uneven plan with a learner. KIS-01–03 remain open.

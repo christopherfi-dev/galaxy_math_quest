@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Shield Bay · dcea5d4** · [Backup dial and playtests](shield/grid/README.md) · [Try the grid](archive/2026-12-20-grid/Backup-Dial.html) · [Station](archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](archive/2026-12-20-grid/KIS-First-Day-Grid.html). A mechanic needs to switch off D. Can the other three sections keep the shield on?
+
 **Share the repair energy · 1e6a1a3** · [Two ways to share](shield/repair/TWO_WAYS.md) · [Repair](archive/2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](archive/2026-12-20-sharing/KIS-First-Day-Sharing.html). A child can tap out the 35 units, enter an equal share or change methods along the way.
 
 **Arrival Dock · 1fc54cd** · [Repair Shuttle 3](shield/repair/README.md) · [Separate repair](archive/2026-12-20-shuttle/Shuttle-3.html) · [Station](archive/2026-12-20-shuttle/KIS-Shield-Repair.html) · [First day](archive/2026-12-20-shuttle/KIS-First-Day-Shield.html). The cadet moves the remaining energy, requests a top-up and tests the same ship. The five lights refer to one shield.

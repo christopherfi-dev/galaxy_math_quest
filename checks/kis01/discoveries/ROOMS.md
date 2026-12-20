@@ -18,7 +18,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 |---|---|---|
 | Arrival · ship pad | Shield · Shield Calibration † | [Repair Shuttle 3](../shield/repair/README.md). “Shuttle 3 came through the asteroid belt. A rock hit its shield!” The sharing mat remains a separate choice. |
 | Shield · practice screen | Shield · Asteroid Field | “Each rock needs one shield cell. How many cells will stop this wave?” Try a formation with three in a row. |
-| Shield · lit sections | Shield · Energy Grid | Show the original total first. After damage, “One section broke. Share the same cells between the working sections.” Ask for each new share and the change. |
+| Shield · lit sections | Shield · Energy Grid | [Energy Grid](../shield/grid/README.md). “D needs repairs. Can we keep the shield on?” Count the original cells. Move them or enter a share, then set the backup dial. |
 | Engine · sockets | Engine Core · Engine Plugs | “Each socket needs a plug of the same shape. How many of each kind do we need?” |
 | Engine · pipes | Engine Core · Heat Scan | “Make a bar for each pipe.” Then ask for the greatest need and the difference in drops. A changed key remains an extension. |
 | Survey · ship screen | Engine Core · [Star Map](../survey/README.md) | “Cool the engine. You need 5 drops, then 10 more.” Follow with a choice of three-star paths and a five-star flight home with 40 drops. The web activity needs no painting or teacher-drawn route. |

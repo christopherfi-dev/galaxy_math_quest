@@ -1,5 +1,15 @@
 # Take over KIS Station 07
 
+## Energy Grid · 20 December 2026
+
+[Backup dial and evidence](shield/grid/README.md) · [Grid alone](archive/2026-12-20-grid/Backup-Dial.html) · [Station](archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](archive/2026-12-20-grid/KIS-First-Day-Grid.html) · [History](archive/README.md)
+
+**Current guest.** [Build dcea5d4](https://github.com/christopherfi-dev/galaxy_math_quest/commit/dcea5d4d0579af7551cc5cc5c51d9c0e95d21e9e) plus the evidence commit on `codex/tally-build-07`. Start at KIS. Follow AGENTS.md. Keep the private /grid/ exercise, /station/ walk and /arrival/ first visit in separate saves. Preserve all earlier routes, including both Shuttle 3 options. Public games, classroom and graduation remain unchanged. Older entries below are historical.
+
+**What the cadet decides.** Go left from Arrival, then tap the four rows to the right of the back door in Shield Bay. The mechanic needs section D off. Count the original 12, plan an equal split by moving cells or entering 4, then set the backup dial to the increase of 1. The comparison lines up the old and proposed cells for A. Keep both drafts on method changes and room exits. The two shield jobs teach different things. Shuttle 3 needs new energy. Energy Grid has the same total in fewer sections. This trial preserves all 15 jobs and the child's freedom to choose their order.
+
+**Next review.** [Asteroid Field](shield/README.md#does-the-child-see-the-rows) on the left screen. The last two formations both need 30 cells. Observe whether a child sees a different arrangement with the same total or repeats the previous number. Preserve the original arrays for comparison. Keep open KIS-01–03, the physical iPad and pupil checks including the new dial and Shuttle 3, graduation integration and the editable KIS 07 package.
+
 ## Next review proposed · Shield Bay Energy Grid · 20 December 2026
 
 [Why review this next](../tally07/REVIEW_LOG.md#kis-03--can-the-other-three-take-over) · [Existing grid](shield/README.md#what-does-one-mean) · [Current station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html)

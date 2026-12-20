@@ -1,0 +1,7 @@
+PASS 320 568 both drafts, correction, 4 vs 1, replay
+PASS 844 390 both drafts, correction, 4 vs 1, replay
+PASS 375 667 both drafts, correction, 4 vs 1, replay
+PASS 390 844 both drafts, correction, 4 vs 1, replay
+PASS 1024 768 both drafts, correction, 4 vs 1, replay
+PASS 768 1024 both drafts, correction, 4 vs 1, replay
+PASS visible controls at least 44 px, no scrolling or overflow
