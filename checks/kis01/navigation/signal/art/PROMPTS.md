@@ -1,4 +1,6 @@
-# The three views of Scout’s encounter
+# Archived encounter proposal
+
+Marc superseded this ending. Scout is missing. Use [the current Gemini brief](Gemini-Scout.txt) for the one photo shown in Navigation. These three earlier illustrations are outside the current build.
 
 These are original trial paintings generated with ImageGen on 20 December 2026. The full PNGs and WebP copies are in this directory. Keep the ship's silhouette and the gold star consistent. The small gold drone icon on the flight screen comes from the earlier drawing in pictures.js. The files are embedded in both offline builds. To repeat the encoding, run `for f in *.png; do convert "$f" -quality 87 "${f%.png}.webp"; done` here.
 

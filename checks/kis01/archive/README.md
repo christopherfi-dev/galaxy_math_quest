@@ -82,7 +82,11 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 ## 20 December 2026 · Whose flight are we tracing?
 
-[Scout’s story](../navigation/signal/README.md) · [Practice](2026-12-20-scout/Scout.html) · [Station](2026-12-20-scout/KIS-Scout.html) · [Art and prompts](../navigation/signal/art/) · [Evidence](2026-12-20-scout/evidence/) · [Checksums](2026-12-20-scout/files.tsv). At a0e1a68 Scout photographs the alien ship and flies home. The earlier version passed its checks but the owner found the story unclear. This trial makes the photograph the start of the same recorded flight the child traces. The navigation count remains thirteen working activities across the station.
+[Superseded return story](https://github.com/christopherfi-dev/galaxy_math_quest/blob/42d437af75649f6b28195b5921d89a562f839ba3/checks/kis01/navigation/signal/README.md) · [Practice](2026-12-20-scout/Scout.html) · [Station](2026-12-20-scout/KIS-Scout.html) · [Art and prompts](../navigation/signal/art/) · [Evidence](2026-12-20-scout/evidence/) · [Checksums](2026-12-20-scout/files.tsv). At a0e1a68 Scout photographs the alien ship and flies home. The earlier version passed its checks but the owner found the story unclear. This trial makes the photograph the start of the same recorded flight the child traces. The navigation count remains thirteen working activities across the station.
+
+## 20 December 2026 · Scout is missing
+
+[Story decision](../navigation/signal/README.md) · [Practice](2026-12-20-missing/Scout-Missing.html) · [Station](2026-12-20-missing/KIS-Scout-Missing.html) · [Gemini prompt](2026-12-20-missing/Gemini-Scout.txt) · [Evidence](2026-12-20-missing/evidence/) · [Checksums](2026-12-20-missing/files.tsv). Source and both builds at 6384244. Marc clarified that Scout is missing. The given moves describe a plan. The only location the child establishes is where Scout took the last photo. Keep a possible later search open. Older artwork and the pilot reveal are preserved solely as history.
 
 ## Recover the files without this conversation
 

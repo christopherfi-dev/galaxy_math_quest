@@ -2,11 +2,11 @@
 
 ## Current Navigation walk · 20 December 2026
 
-[Scout’s last photo](navigation/signal/README.md) · [Practice](archive/2026-12-20-scout/Scout.html) · [Full walk](archive/2026-12-20-scout/KIS-Scout.html) · [Thirteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Scout’s last photo](navigation/signal/README.md) · [Practice](archive/2026-12-20-missing/Scout-Missing.html) · [Full walk](archive/2026-12-20-missing/KIS-Scout-Missing.html) · [Thirteen of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
 Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at the same revision. Push and verify every deliverable. Owner-only authenticated Cloud previews are authorised. Verify the configured port and the served files. Preserve Star Map at `/`, Fuel at `/fuel/`, Scout’s last photo at `/signal/` and the current guest at `/station/`. No public or classroom change.
 
-**Owner correction** · Marc found the spilled-juice story unclear and suggested tracing a deep-space drone from a monthly photo of an approaching alien ship. Use [Scout at a0e1a68](navigation/signal/README.md). The final photo and the first move home share a location. The child starts from KIS and reverses four or five days to find that star. Keep monthly photos distinct from daily flight moves. Visiting Bea and exploring the telescope are optional. The old camera saves retain valid plots. Observe a pupil explaining why to start at KIS before offering help. Keep KIS-01–03, real hardware, independent review and recovery of editable KIS 07 open.
+**Story correction from Marc** · Scout is missing. The ship in the last photo must feel immense and unfamiliar. Use [the temporary silhouette and Gemini brief](navigation/signal/README.md) from 6384244. The flight plan is a proposed route to KIS. Mark the star where Scout took the photo. End there. Scout’s location, the crew, their motives and any search remain unknown. A later quest is only a possibility. The archived return, telescope and friendly pilot are superseded. Verify a pupil can distinguish the plan from what happened. Keep KIS-01–03, real hardware, independent review and editable KIS 07 recovery open.
 
 **Next proposed comparison** · [Power Allocation](discoveries/ROOMS.md) in Power Bay. Compare the existing limited blocks in KIS 07 with Tally before building. Keep each partner’s decisions and all four system amounts visible. The total is 4,460. Emergency Power also remains to be integrated.
 
