@@ -21,7 +21,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 | Shield · lit sections | Shield · Energy Grid | Show the original total first. After damage, “One section broke. Share the same cells between the working sections.” Ask for each new share and the change. |
 | Engine · sockets | Engine Core · Engine Plugs | “Each socket needs a plug of the same shape. How many of each kind do we need?” |
 | Engine · pipes | Engine Core · Heat Scan | “Make a bar for each pipe.” Then ask for the greatest need and the difference in drops. A changed key remains an extension. |
-| Survey · practice sky | Engine Core · Star Map † | “Paint a sky with all four kinds of stars.” Draw a route past at least ten. Use the teacher’s values for the stars passed. “How much cooling will the engine need?” |
+| Survey · ship screen | Engine Core · [Star Map](../survey/README.md) | “Cool the engine. You need 5 drops, then 10 more.” Follow with a choice of three-star paths and a five-star flight home with 40 drops. The web activity needs no painting or teacher-drawn route. |
 | Launch · practice lock | Weapons · Weapons Coding | “Light every odd number. What sign appears on the lock?” The lock is a simulation. No required activity depends on doing this first. |
 | Weapons · supply counter | Weapons · Ammo Count | “The cannons fire in pairs. Which racks need a spare?” Let the pilot undo one. |
 | Weapons · target wall | Weapons · Target Practice † | Keep the safe throwing line. “Add each hit. Stop on an even score from 32 to 40. Both ends count.” Try predicting the share before revealing it. |

@@ -68,6 +68,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Heat Scan notes](../engine/HEAT.md) · [Station guest](2026-12-20-heat/KIS-Heat-Scan.html) · [Practice](2026-12-20-heat/Heat-Scan.html) · [Linked phone review](2026-12-20-heat/KIS-Heat-Scan.pdf) · [Before](2026-12-20-heat/before/) · [Tests and pictures](2026-12-20-heat/evidence/) · [Checksums](2026-12-20-heat/files.tsv). Source at 7d869de and archive at 83d1cc1. The tenth working activity keeps the child’s entered number. The first graph controls the pipes. An optional second scale changes the water needed for the same scan.
 
+## 20 December 2026 · Which path gets me home?
+
+[Star Map decisions](../survey/README.md) · [Browser version](2026-12-20-stars/Star-Map.html) · [Full guest](2026-12-20-stars/KIS-Star-Map.html) · [Linked phone sample](2026-12-20-stars/Star-Map.pdf) · [Original games](2026-12-20-stars/before/) · [Tests](2026-12-20-stars/evidence/) · [Checksums](2026-12-20-stars/files.tsv). Source at 7846f82. Marc found the maths unclear online. The eleventh activity starts with the visible sum, then gives the pilot two paths and a water limit. No painting prerequisite.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

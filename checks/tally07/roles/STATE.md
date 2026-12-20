@@ -1,3 +1,5 @@
+**Star Map at `7846f82`** · [Pupil feedback and trial](../../kis01/survey/README.md) · [Resume](../../kis01/TAKEOVER.md). Eleven guest activities. The owner removed the need to keep painting in the online task. Conductor tested visible sums, the last route and interrupted work. Check pupils' reasoning on an iPad. Fuel Calculation proposed next. KIS-01–03 remain open.
+
 **Heat Scan at `7d869de`** · [Review](../../kis01/engine/HEAT.md) · [Resume](../../kis01/TAKEOVER.md). Ten connected activities. Conductor checked the changed scale and recovered draft in Chromium. Check pupils’ reasoning about the extra drops on a physical iPad. Keep KIS-01–03 open. Next proposed comparison is Star Map at Survey.
 
 **Engineering at `bb29bcb`** · [Wiring](../../kis01/power/WIRING.md) · [Engine Plugs at a329bc7](../../kis01/engine/README.md) · [Resume](../../kis01/TAKEOVER.md). Nine connected activities. Conductor checked offline pictures, return paths and saved drafts. Observe a pupil tracing each wire and accounting for an empty socket and spare plug. No independent or physical iPad sign-off for these panels. Next comparison proposed for Heat Scan. Keep KIS-01–03 open.

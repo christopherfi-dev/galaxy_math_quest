@@ -33,7 +33,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | Shield | Shield Calibration | Share real tokens equally across five sections. Show the balanced shield after the teacher check. |
 | Engine Core | Engine Plugs | Count matching sockets. Let the child see each kind filled and the engine light come on. |
 | Engine Core | Heat Scan | Build bars from the pipe readings. Use the comparison to identify where cooling is needed. |
-| Engine Core | Star Map | Use the pupil’s painted route and the teacher’s heat values to determine cooling for that flight. |
+| Engine Core | Star Map | [Choose a path](survey/README.md) using visible water costs. Work out how much water cools the engine. No painting required. |
 | Weapons | Weapons Coding | Use odd and even numbers to uncover the V that opens the cannon lock. Check for a shortcut from the outline alone. |
 | Weapons | Ammo Count | Test paired fire, choose which racks need a spare and undo one. A lone shot turns the practice model. |
 | Weapons | Target Practice | Plan the next throw using the running score. Stop on an even total from 32 to 40 so both cannons share it. Preserve the physical activity. |
