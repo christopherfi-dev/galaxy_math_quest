@@ -1,6 +1,8 @@
 # A walk through KIS Station
 
-**Nine of 15 jobs at `bb29bcb`** · [Latest offline walk](../archive/2026-12-19-wiring/KIS-Engineering.html) · [Phone pictures](../archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](../archive/2026-12-19-wiring/Circuit-Bench.html). The [Engine Plugs](../engine/README.md) study at `a329bc7` and [Power Bay wiring](../power/WIRING.md) now run in the same guest. See the [current activity list](../README.md#how-much-of-the-station-can-i-play).
+**Ten of 15 jobs at `7d869de`** · [Latest offline walk](../archive/2026-12-20-heat/KIS-Heat-Scan.html) · [Phone review](../archive/2026-12-20-heat/KIS-Heat-Scan.pdf) · [Heat Scan alone](../archive/2026-12-20-heat/Heat-Scan.html) · [Notes and pictures](../engine/HEAT.md). Look for the copper pipes in Engine Bay. Check a draft through a visit to the Dining Hall.
+
+**Nine of 15 jobs at `bb29bcb`** · [Engineering walk](../archive/2026-12-19-wiring/KIS-Engineering.html) · [Phone pictures](../archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](../archive/2026-12-19-wiring/Circuit-Bench.html). The [Engine Plugs](../engine/README.md) study at `a329bc7` and [Power Bay wiring](../power/WIRING.md) now run in the same guest. See the [current activity list](../README.md#how-much-of-the-station-can-i-play).
 
 **Target wall at `00f40ed`** · [Return tests and model ship](../weapons/targets/STATION.md) · [Exact walk](../archive/2026-12-19-wall/KIS-Target-Wall.html) · [Wall only](../archive/2026-12-19-wall/KIS-Targets-Only.html). The wall shares the same timer, throws and answer code in both builds. Its progress stays in the guest where the round began.
 
@@ -100,6 +102,10 @@ node "$root/mechanics/world.test.js"
 node mat-model.test.js
 node circuit-model.test.js
 node plugs-model.test.js
+node ../engine/heat.test.js
+mkdir -p "$work/scan"
+python3 -B ../engine/bench.py "$work/scan/Heat-Scan.html"
+python3 -B ../engine/check_heat.py "$work/scan"
 node ../power/wires.test.js
 mkdir -p "$work/bench"
 python3 -B ../power/schematic.py "$work/bench/Circuit-Bench.html"
@@ -115,6 +121,8 @@ mkdir -p "$work/evidence/original"
 (cd "$work/evidence/original" && python3 -B "$root/checks/kis01/flight-checks/mat_reference.py" "$work/kis.html")
 mkdir -p "$work/evidence/original-circuit"
 (cd "$work/evidence/original-circuit" && python3 -B "$root/checks/kis01/flight-checks/circuit_reference.py" "$work/kis.html")
+mkdir -p "$work/evidence/original-heat"
+(cd "$work/evidence/original-heat" && python3 -B "$root/checks/kis01/flight-checks/heat_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
 mkdir -p "$work/evidence/original-engine"
 (cd "$work/evidence/original-engine" && python3 -B "$root/checks/kis01/flight-checks/core_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
 mkdir -p "$work/evidence/original-racks"
@@ -122,7 +130,7 @@ mkdir -p "$work/evidence/original-racks"
 for width in 1024 768
 do
   python3 -B check.py "$work/connected.html" cradle --out "$work/evidence/cradle-$width" --width "$width"
-  for task in mat deal waves share circuit racks target plugs plug-direct
+  for task in mat deal waves share circuit racks target plugs plug-direct heat heat-direct
   do
     python3 -B check.py "$work/connected.html" "$task" --out "$work/evidence/$task-$width" --width "$width"
   done

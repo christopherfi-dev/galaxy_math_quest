@@ -1,8 +1,18 @@
 # Take over KIS Station 07
 
-## Current engineering walk · 19 December 2026
+## Current walk with Heat Scan · 20 December 2026
 
-[Phone pictures](archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](archive/2026-12-19-wiring/Circuit-Bench.html) · [Full offline guest](archive/2026-12-19-wiring/KIS-Engineering.html) · [Nine of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Phone review](archive/2026-12-20-heat/KIS-Heat-Scan.pdf) · [Practice](archive/2026-12-20-heat/Heat-Scan.html) · [Walk the station](archive/2026-12-20-heat/KIS-Heat-Scan.html) · [Ten of 15 tasks](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at the same revision. Save work and evidence to GitHub and verify the branch. Public games and classroom progress remain unchanged.
+
+[Heat Scan at 7d869de](engine/HEAT.md) adds the tenth activity. KIS 07 lost a typed draft on return. The new guest keeps the draft, the selected pair and the child's bars. Keep one drop per hot spot first. The extra test changes the scale to two without undoing the room result. Check whether a pupil can show what “more” measures. No fresh player, school iPad or pupil sign-off. KIS-01–03, timing and recovery of editable KIS 07 remain open.
+
+**Next proposed comparison** · [Star Map at the Survey table](discoveries/ROOMS.md). Compare KIS 07 and Tally before changing it. Preserve the physical painting, the teacher's values and the child's choice of route. Does the child distinguish stars passed from stars elsewhere in the picture? Keep Sal's sample separate and confirm they can connect the cooling calculation back to Engine Bay.
+
+## Previous engineering walk · 19 December 2026
+
+[Phone pictures](archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](archive/2026-12-19-wiring/Circuit-Bench.html) · [Full offline guest](archive/2026-12-19-wiring/KIS-Engineering.html) · Nine activities at that revision · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
 Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at the same revision. Save all work, evidence and builds to GitHub. Verify the remote revision. Both public games and classroom progress remain unchanged.
 

@@ -1,3 +1,5 @@
+**Heat Scan at `7d869de`** · [Review](../../kis01/engine/HEAT.md) · [Resume](../../kis01/TAKEOVER.md). Ten connected activities. Conductor checked the changed scale and recovered draft in Chromium. Check pupils’ reasoning about the extra drops on a physical iPad. Keep KIS-01–03 open. Next proposed comparison is Star Map at Survey.
+
 **Engineering at `bb29bcb`** · [Wiring](../../kis01/power/WIRING.md) · [Engine Plugs at a329bc7](../../kis01/engine/README.md) · [Resume](../../kis01/TAKEOVER.md). Nine connected activities. Conductor checked offline pictures, return paths and saved drafts. Observe a pupil tracing each wire and accounting for an empty socket and spare plug. No independent or physical iPad sign-off for these panels. Next comparison proposed for Heat Scan. Keep KIS-01–03 open.
 
 **Target wall in the walk at `00f40ed`** · [Return checks and Nia’s model](../../kis01/weapons/targets/STATION.md) · [Resume](../../kis01/TAKEOVER.md). Conductor checked scripted play and pictures. Time and the spent refresh survived. Observe pupil decisions and the model on a real iPad. Next proposed comparison is Engine Plugs. KIS-01–03 remain open.

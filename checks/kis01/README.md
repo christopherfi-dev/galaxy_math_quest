@@ -1,8 +1,10 @@
 # KIS Station design notebook
 
+**Heat Scan at `7d869de`** · [Phone review](archive/2026-12-20-heat/KIS-Heat-Scan.pdf) · [Try the scan](archive/2026-12-20-heat/Heat-Scan.html) · [Full guest](archive/2026-12-20-heat/KIS-Heat-Scan.html) · [Comparison, decisions and checks](engine/HEAT.md) · [Resume](TAKEOVER.md)
+
 **Engineering at `bb29bcb`** · [Phone review](archive/2026-12-19-wiring/KIS-Engineering.pdf) · [Wire 634 or 1,432](archive/2026-12-19-wiring/Circuit-Bench.html) · [Walk the station](archive/2026-12-19-wiring/KIS-Engineering.html) · [Power Bay](power/WIRING.md) · [Engine Plugs](engine/README.md) · [Resume](TAKEOVER.md)
 
-The first Engine Plugs walk at `a329bc7` added the ninth activity. The latest walk also checks both ends of each wire in Circuit Connection.
+The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring walk also checks both ends of each wire in Circuit Connection.
 
 **Target wall in the station at `00f40ed`** · [Phone review](archive/2026-12-19-wall/KIS-Model-Ship.pdf) · [Walk the station](archive/2026-12-19-wall/KIS-Target-Wall.html) · [Model test and evidence](weapons/targets/STATION.md) · [Resume](TAKEOVER.md)
 
@@ -14,12 +16,12 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The latest wa
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `bb29bcb` **nine have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `7d869de` **ten have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|
 | Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay | — |
-| Engine Core | Engine Plugs | Heat Scan, Star Map |
+| Engine Core | Engine Plugs, Heat Scan | Star Map |
 | Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay | — |
 | Navigation | Cargo Load | Fuel Calculation, Coordinate Plotting |
 | Power | Circuit Connection | Power Allocation, Emergency Power |
