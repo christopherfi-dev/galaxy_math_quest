@@ -466,6 +466,77 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey=='signal':
+            cards=e('S.cards.length')
+            def state():return e('rehearsal.story.signalLog')
+            def fits():
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+                assert p.locator('.signalDesk').count()==1
+            def inspect(label):
+                touch('hop');btn(label);fits()
+            def hit(k):
+                p.locator(f'.signalDesk [data-sig="{k}"]').tap()
+                fits()
+            def tap_point(x,y):
+                p.locator(f'.signalDesk [data-point="{x},{y}"]').tap()
+                fits()
+            def pair(x,y):
+                hit('field-0');hit('value-'+str(x));hit('value-'+str(y))
+            def again(label):
+                saved=state();check('!badFeet.length')
+                p.reload(timeout=45000);reset();room('nav')
+                inspect(label)
+                assert state()==saved
+            def ask(label,words):
+                touch('bea');btn('Your space camera')
+                # Tally embeds Back and Leave in the reading card for this conversation.
+                p.get_by_role('button',name='Leave',exact=True).wait_for(timeout=15000)
+                photo(label)
+                assert words in p.locator('body').inner_text()
+                btn('Leave')
+            if opts.width==1024:
+                go('mess');ask('juice','juice');go('dock')
+            go('nav');photo('before')
+            inspect('Look closer');photo('camera');hit('open');photo('first')
+            route=state()
+            x,y=route['home']
+            for j,(dx,dy) in enumerate(reversed(route['days'])):
+                if j==0:
+                    hit('log');photo('log');hit('log')
+                    tap_point(x+dx,y+dy);pair(x+dx,y+dy);hit('check');photo('forward')
+                    assert 'other way' in p.locator('.sigNotice').inner_text()
+                    hit('undo');hit('help')
+                x-=dx;y-=dy
+                tap_point(x,y)
+                if j==0:
+                    pair(y,x);hit('check');photo('swap')
+                    assert 'across first' in p.locator('.sigNotice').inner_text()
+                    hit('field-0');hit('value-'+str(x));hit('clear')
+                    btn('Back to the room');go('dock');go('nav')
+                    again('Keep tracing');photo('resume')
+                    assert state()['entry']==[x,None] and state()['marks'][-1]==[x,y]
+                    hit('value-'+str(y))
+                else:pair(x,y)
+                hit('check');assert state()['stops'][-1]==[x,y]
+                if j==0:photo('next')
+            photo('star')
+            assert not state()['received']
+            hit('log');photo('entries');hit('log')
+            again('Look back');hit('aim');p.wait_for_timeout(1300);photo('photo')
+            assert state()['received'] and not state()['blue']
+            if opts.width!=768:
+                hit('blue');photo('second')
+            again('Look back')
+            hit('trail');photo('trail')
+            btn('Back to the room');photo('after')
+            assert route['days']==state()['days']
+            check('!rehearsal.story.loaded && !rehearsal.story.scanned && !rehearsal.story.seenPhoto')
+            assert cards==e('S.cards.length')
+            print('Days',len(route['days']),'origin',route['home'],'stops',state()['stops'],'second star',state()['blue'])
+            go('dock');go('mess')
+            ask('bea','Two stars' if opts.width!=768 else 'A photo!')
         elif opts.journey=='fuel':
             cards=e('S.cards.length')
             go('nav');photo('gauge')
@@ -1116,7 +1187,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)

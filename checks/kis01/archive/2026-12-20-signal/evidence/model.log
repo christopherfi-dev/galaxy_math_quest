@@ -1,0 +1,12 @@
+✔ The star is the start of the first day. A dish and a second star are separate decisions. (6.352472ms)
+✔ Forward, swapped, mismatched, erased, undone and partial answers stay distinct (7.060788ms)
+✔ 10,000 return logs independently flown forward arrive at KIS after four or five stops (850.301632ms)
+✔ A changed stop, bogus photo or edited flight cannot grant progress (0.504398ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 888.741173

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One last beep · Galaxy Math Quest</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 30% 22%,#1a4262,#06152c 80%);color:#edf9ff;font:600 16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,960px);padding:6px 0}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #34536a;margin-top:8px;padding-top:6px}
+footer span{color:#b8dae6;font-size:14px}
+dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;padding:12px 18px;background:linear-gradient(140deg,#143a58,#081d38 63%)}
+#closeLook:has(.signalDesk) #msg{display:none}
+#closeLook:has(.signalDesk) .return{margin-top:6px}
+#closeLook .signalDesk{width:100%;font:600 18px/1.32 system-ui,sans-serif;color:#edf8ff;font-variant-numeric:tabular-nums}
+.signalDesk *{box-sizing:border-box}
+.signalDesk svg{width:100%;height:auto;display:block}
+#closeLook .signalDesk button,#signalDemo footer button{display:block;min-width:0;padding:8px 13px;min-height:46px;font:700 17px/1.15 system-ui,sans-serif;color:#f0f9ff;border:1px solid #678eaf;border-radius:12px;background:linear-gradient(#244d71,#143653);touch-action:manipulation;cursor:pointer}
+#closeLook .signalDesk button:disabled{opacity:.54;cursor:default}
+#closeLook .signalDesk button.sigGold{background:linear-gradient(#ffe797,#ffc259);border-color:#fff3bf;color:#13223c;box-shadow:0 3px #995d2c}
+#closeLook .signalDesk button:focus-visible{outline:3px solid #ffdf91;outline-offset:2px}
+#closeLook .signalDesk button:active{transform:translateY(1px)}
+.signalDesk .sigHead,.signalDesk .sigProgress,.signalDesk .sigLegend,.signalDesk .sigBar,.signalDesk .sigStrip,.signalDesk .sigEntry{display:flex;align-items:center;gap:8px}
+.signalDesk .sigHead{margin-bottom:10px}
+.signalDesk .sigHead strong{font:800 14px/1.2 system-ui,sans-serif;color:#88f5de;letter-spacing:1.7px;margin-right:auto}
+#closeLook .signalDesk .sigHead button,#signalDemo footer button{font-size:15px;background:#0d2843}
+.signalDesk .sigFeature,.signalDesk .sigLayout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:22px}
+.signalDesk .sigText,.signalDesk .sigSide{display:grid;gap:14px;min-width:0}
+.signalDesk .sigSide{grid-area:1/2}
+.signalDesk .sigFeature{min-height:min(450px,63svh)}
+.signalDesk .sigArt{position:relative;border:1px solid #5086b8;overflow:hidden;border-radius:20px;box-shadow:0 12px 20px #06162c66}
+.signalDesk .sigPrint{border:7px solid #f3eddb;border-bottom-width:22px;transform:rotate(-2deg);border-radius:6px;margin:12px 6px}
+#closeLook .signalDesk button.sigHidden{position:absolute;left:66.6%;top:32.5%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:50%}
+.signalDesk .sigTitle{margin:0;font:800 clamp(23px,2.7vw,32px)/1.14 system-ui,sans-serif;color:#ffe297;letter-spacing:-.55px}
+.signalDesk .sigTitle:focus{outline:none!important}
+.signalDesk .sigLead,.signalDesk .sigQuote{font-size:clamp(18px,2.1vw,22px);max-width:38em}
+.signalDesk .sigQuote{color:#9df2e4}
+.signalDesk .sigProgress{color:#82f4dc;font-size:17px}
+.signalDesk .sigProgress strong{margin-right:auto}
+.signalDesk .sigProgress i{background:#05172a;width:8%;height:9px;border-radius:8px;border:1px solid #427296}
+.signalDesk i.sigNext{background:#ffc76a}
+.signalDesk i.sigLit{background:#75f6e0}
+.signalDesk .sigPanel{grid-area:1/1;min-width:0;width:100%;max-width:min(540px,70dvh);margin:auto}
+.signalDesk .sigChart{overflow:hidden;border-radius:17px;border:1px solid #6797ba;background:#0a1833}
+.signalDesk .sigGrid [data-point]{cursor:crosshair;touch-action:manipulation}
+.signalDesk .sigLegend{justify-content:space-between;color:#aae3ee;font-size:16px;margin:6px 1px 0}
+.signalDesk .sigLegend span:last-child,.signalDesk .sigNotice{color:#ffe19b}
+.signalDesk .sigLegend span:nth-child(2){color:#8df4df}
+.signalDesk .sigStrip{background:#102742;padding:12px 8px;justify-content:space-around;border:1px solid #426887;border-radius:12px}
+.signalDesk .sigStrip strong{color:#a8c8e5;font-size:16px}
+.signalDesk .sigStrip span{font-size:21px;font-weight:800}
+.signalDesk .sigEntry button,.signalDesk .sigBar .sigGold{flex:1}
+#closeLook .signalDesk .sigEntry button{display:flex;justify-content:space-between;align-items:center;gap:4px;background:#091c33;color:#c3ddfa}
+#closeLook .signalDesk .sigEntry button[aria-pressed=true]{border-color:#83f6e1;box-shadow:inset 0 0 0 1px #83f6e1;color:#93f9e5}
+.signalDesk .sigEntry strong{color:white;font-size:24px}
+.signalDesk .sigPad{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#closeLook .signalDesk .sigPad button{padding:5px 0;font-size:20px}
+.signalDesk .sigNotice{font-size:17px;min-height:2.65em}
+.signalDesk .sigRows{max-width:680px;display:grid;gap:8px;margin:14px 0}
+.signalDesk .sigRow{display:grid;grid-template-columns:23% 1fr auto;padding:16px 14px;border-radius:12px;gap:4px;background:#112b48;border:1px solid #487394}
+.signalDesk .sigRow.sigCurrent{background:#224764;border-color:#ffc266;color:#ffe39c}
+.signalDesk .sigNote,.signalDesk>.sigLead{margin:12px 0}
+@media(min-width:701px) and (max-width:920px){
+ .signalDesk .sigLayout{grid-template-columns:1fr 1fr;gap:13px}
+ .signalDesk .sigSide{gap:10px}
+ #closeLook .signalDesk .sigBar button{padding-inline:7px;font-size:16px}
+ .signalDesk .sigLegend{font-size:14px}
+}
+@media(max-width:700px){
+ dialog#closeLook:has(.signalDesk){padding:8px}
+ #closeLook .signalDesk{font-size:16px;line-height:1.22}
+ #closeLook .signalDesk button,#closeLook:has(.signalDesk) .return,#signalDemo footer button{font-size:15px;padding:6px 9px;min-height:44px}
+ #closeLook .signalDesk .sigHead button,#signalDemo footer button{font-size:14px;padding:5px 9px}
+ .signalDesk .sigHead{gap:5px;margin-bottom:5px}
+ .signalDesk .sigHead strong{font-size:12px;letter-spacing:1px}
+ .signalDesk .sigLayout,.signalDesk .sigFeature{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .signalDesk .sigFeature{gap:18px}
+ .signalDesk .sigSide,.signalDesk .sigText{gap:12px}
+ .signalDesk .sigLayout.sigActive{gap:5px}
+ .signalDesk .sigActive .sigSide{display:contents}
+ .signalDesk .sigActive .sigPanel{order:1;max-width:min(100%,40svh)}
+ .signalDesk .sigPrompt,.signalDesk .sigEntry,.signalDesk .sigPad,.signalDesk .sigBar,.signalDesk .sigNotice{order:2}
+ .signalDesk .sigActive .sigLegend{display:none}
+ .signalDesk .sigTitle{font-size:22px}
+ .signalDesk .sigText .sigTitle{font-size:27px}
+ .signalDesk .sigProgress{font-size:14px}
+ .signalDesk .sigStrip{padding:6px}
+ .signalDesk .sigStrip span{font-size:17px}
+ .signalDesk .sigStrip strong,.signalDesk .sigPrompt,.signalDesk .sigRow{font-size:15px}
+ .signalDesk .sigPad{gap:5px}
+ #closeLook .signalDesk .sigPad button{font-size:18px}
+ .signalDesk .sigNotice{font-size:15px;min-height:2.44em}
+ .signalDesk .sigEntry strong{font-size:21px}
+ .signalDesk .sigRow{padding:14px 7px}
+}
+@media(min-width:921px) and (min-height:750px){
+ .signalDesk .sigLayout{grid-template-columns:minmax(0,522px) minmax(360px,1fr);gap:16px}
+}
+@media(min-width:701px) and (max-width:920px) and (min-height:950px){
+ .signalDesk .sigLayout.sigActive{grid-template-columns:1fr 1fr;gap:7px 12px}
+ .signalDesk .sigActive .sigSide{display:contents}
+ .signalDesk .sigActive .sigTitle{grid-area:1/1}
+ .signalDesk .sigActive .sigProgress{grid-area:1/2}
+ .signalDesk .sigActive .sigOrigin{grid-area:2/1}
+ .signalDesk .sigActive .sigStrip{grid-area:2/2;padding:7px}
+ .signalDesk .sigActive .sigPanel{grid-area:3/1/4/3;max-width:min(522px,51dvh)}
+ .signalDesk .sigPrompt{grid-area:4/1;font-size:16px}
+ .signalDesk .sigEntry{grid-area:5/1}
+ .signalDesk .sigPad{grid-area:4/2/6/3}
+ .signalDesk .sigBar{grid-area:6/2}
+ .signalDesk .sigNotice{grid-area:6/1;font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .signalDesk .sigPrint{animation:sigDevelop 1.2s ease-out}
+ @keyframes sigDevelop{from{opacity:.25;filter:brightness(2)}to{opacity:1;filter:none}}
+}
+</style>
+<main id="signalDemo"><div id="closeLook"></div>
+<footer><span>Coordinate Plotting · Practice</span><button id="again">New trip</button></footer></main>
+<script>// The log is always in Jo's order. The pilot works in reverse from KIS.
+const GMQSignal=(()=>{
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=10);
+ const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+ const undo=([x,y],[a,b])=>[x-a,y-b];
+ const day=d=>d.days.length-d.stops.length;
+ const here=d=>d.stops.at(-1)||d.home;
+ const move=d=>d.days[day(d)-1];
+ const words=([x,y])=>[Math.abs(x)+(x<0?' left':' right'),Math.abs(y)+(y<0?' down':' up')];
+ const pair=p=>'('+p.join(', ')+')';
+ function walk(home,days){
+   const track=[home];
+   for(const step of [...days].reverse())track.push(undo(track.at(-1),step));
+   return track;
+ }
+ function validChart(home,days){
+   if(!point(home)||!Array.isArray(days)||![4,5].includes(days.length)||
+      !days.every(s=>Array.isArray(s)&&s.length===2&&s.every(n=>Number.isInteger(n)&&Math.abs(n)>=1&&Math.abs(n)<=4)))return false;
+   const t=walk(home,days);
+   return t.every(p=>p.every(n=>n>=1&&n<=9))&&new Set(t.map(pair)).size===t.length&&
+    [0,1].every(k=>days.some(m=>m[k]<0)&&days.some(m=>m[k]>0));
+ }
+ function blank(home,days){
+   return {home,days,opened:false,stops:[],marks:[],entry:[null,null],field:0,tries:[],helps:[],received:false,blue:false};
+ }
+ // Reaching KIS was Jo's last move. The first clue therefore belongs to Day 4.
+ const example=()=>blank([5,5],[[3,-3],[-2,-3],[-3,2],[2,1]]);
+ function fresh(random=Math.random){
+   const n=4+Math.floor(random()*2),pick=a=>a[Math.floor(random()*a.length)];
+   const deltas=[-4,-3,-2,-1,1,2,3,4];
+   for(let i=0;i<100;i++){
+     const home=[pick([4,5,6]),pick([4,5,6])],days=[];
+     let p=home;
+     for(let j=0;j<n;j++){
+       const m=p.map(k=>pick(deltas.filter(d=>k-d>=1&&k-d<=9&&(!j?Math.abs(d)<=2:true))));
+       days.unshift(m);p=undo(p,m);
+     }
+     if(validChart(home,days)&&walk(home,days).slice(1).every(([x,y])=>x!==y))return blank(home,days);
+   }
+   return example();
+ }
+ function judge(pos,step,mark,entry){
+   const goal=undo(pos,step);
+   if(!mark)return 'Tap a crossing on the map.';
+   if(entry.includes(null))return 'Enter both numbers. Across first, then up.';
+   if(!same(mark,goal)){
+     if(mark.some((v,k)=>v===pos[k]+step[k]))return 'That follows Jo. Go the other way to get back.';
+     return 'Check the '+(mark[0]!==goal[0]?'left or right':'up or down')+' move from '+pair(pos)+'.';
+   }
+   if(!same(entry,goal))return same(entry,[goal[1],goal[0]])?
+     'Your mark is right. Write across first, then up.':
+     'Your mark is right. Check the '+(entry[0]!==goal[0]?'across':'up')+' number.';
+   return '';
+ }
+ function act(d,action,v){
+   if(action==='open'){d.opened=true;return}
+   if(!d.opened)return;
+   const k=day(d);
+   if(!k){
+     if(action==='aim')d.received=true;
+     if(action==='blue'&&d.received)d.blue=true;
+     return;
+   }
+   if(action==='mark'&&point(v)&&!same(v,d.marks.at(-1))){
+     d.marks.push(v);
+     if(d.marks.length>25)d.marks.shift();
+   }
+   if(action==='undo')d.marks.pop();
+   if(action==='field'&&(v===0||v===1))d.field=v;
+   if(action==='value'&&Number.isInteger(v)&&v>=0&&v<=10){
+     d.entry[d.field]=v;
+     if(!d.field)d.field=1;
+   }
+   if(action==='clear')d.entry[d.field]=null;
+   if(action==='help'&&!d.helps.includes(k))d.helps.push(k);
+   if(action!=='check')return;
+   const mark=d.marks.at(-1);
+   const msg=judge(here(d),move(d),mark,d.entry);
+   if(mark&&!d.entry.includes(null)){
+     d.tries.push({day:k,mark,entry:[...d.entry],helped:d.helps.includes(k),correct:!msg});
+   }
+   if(msg)return msg;
+   d.stops.push(mark);d.entry=[null,null];d.marks=[];d.field=0;
+ }
+ // Replay actual submitted pairs and marks. No independent "solved" switch.
+ function restore(raw){
+   if(!raw||!validChart(raw.home,raw.days)||![raw.stops,raw.marks,raw.tries,raw.helps].every(Array.isArray)||
+     !raw.marks.every(point)||raw.marks.length>25||![0,1].includes(raw.field)||
+     !Array.isArray(raw.entry)||raw.entry.length!==2||raw.entry.some(n=>n!==null&&(!Number.isInteger(n)||n<0||n>10)))return null;
+   const d=blank(raw.home,raw.days);
+   if(raw.opened)act(d,'open');
+   for(const a of raw.tries){
+     if(!a||!day(d)||!point(a.mark)||!point(a.entry)||a.day!==day(d)||!d.opened)return null;
+     if(a.helped)act(d,'help');
+     act(d,'mark',a.mark);d.entry=[...a.entry];act(d,'check');
+   }
+   if(raw.helps.includes(day(d)))act(d,'help');
+   if(d.opened&&day(d)){
+     d.entry=[...raw.entry];d.field=raw.field;d.marks=[...raw.marks];
+   }
+   if(raw.received)act(d,'aim');
+   if(raw.blue)act(d,'blue');
+   return Object.keys(d).every(k=>JSON.stringify(d[k])===JSON.stringify(raw[k]))?d:null;
+ }
+ return {day,here,move,words,pair,validChart,example,fresh,act,restore};
+})();
+if(typeof module==='object'&&module.exports)module.exports=GMQSignal;
+
+// Original instrument drawings. Keep the map geometry identical to the tap surface.
+function signalPictures(){
+ const times=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+ const sky=(w,h)=>'<rect width="100%" height="100%" fill="url(#sigSky)"/>'+
+   times(145,i=>'<circle cx="'+(i*127.14%w)+'" cy="'+((i*i*233.7+19)%h)+'" r="'+(.4+i%4*.26)+'" fill="#e7f3ff" opacity="'+(.25+i%8*.093)+'"/>');
+ const glow=(id,colour)=>'<radialGradient id="'+id+'"><stop stop-color="'+colour+'"/><stop offset="1" stop-color="'+colour+'" stop-opacity="0"/></radialGradient>';
+ const defs='<defs><linearGradient id="sigSky" x2=".8" y2="1"><stop stop-color="#091431"/><stop offset=".47" stop-color="#183459"/><stop offset="1" stop-color="#081127"/></linearGradient>'+
+   glow('sigFire','#ff8236')+glow('sigCool','#6fc7ff')+glow('sigHaze','#8958cc')+
+   '<radialGradient id="sigSun" cx=".38" cy=".3" r=".66"><stop stop-color="#ffffe1"/><stop offset=".57" stop-color="#ffe365"/><stop offset=".9" stop-color="#ff982f"/><stop offset="1" stop-color="#fffcc2"/></radialGradient>'+
+   '<linearGradient id="sigMetal" x2=".1" y2="1"><stop stop-color="#ffffcf"/><stop offset=".3" stop-color="#ffcc52"/><stop offset="1" stop-color="#da672a"/></linearGradient>'+
+   '<radialGradient id="sigLens"><stop stop-color="#207ac5"/><stop offset=".55" stop-color="#09244e"/><stop offset=".94" stop-color="#3d94ae"/><stop offset="1" stop-color="#62edff"/></radialGradient></defs>';
+ function camera(){
+   const panel='<rect x="68" y="-19" width="86" height="54" rx="4" fill="#263b86" stroke="#98dbff" stroke-width="4"/><path d="M71 8H153M90 -18V33M111 -18V33M132 -18V33" stroke="#7194f4" stroke-width="2"/>';
+   return '<svg viewBox="0 0 500 274" role="img" aria-label="A gold space camera with a blue lens and two solar panels">'+defs+sky(500,274)+
+   '<circle cx="410" cy="323" r="224" fill="url(#sigHaze)"/><path d="M212 275Q319 189 501 206V275" fill="#21468b" stroke="#a7e3ff" stroke-width="3"/><path d="M261 275Q340 208 501 211V275" fill="#101b49"/>'+
+   '<g transform="translate(242 142) rotate(-12)"><path d="M-77 7H77" stroke="#9dbdd6" stroke-width="14"/>'+panel+'<g transform="scale(-1 1)">'+panel+'</g>'+
+   '<path d="M38 -41L51 -79" stroke="#fff7cc" stroke-width="5"/><circle r="7" cx="51" cy="-79" fill="#80ffec"/>'+
+   times(3,i=>'<path d="M62 -94Q'+(78+i*13)+' -84 '+(68+i*14)+' -63" fill="none" stroke="#77fff3" stroke-width="3" opacity="'+(1-i*.26)+'" transform="translate('+(i*10)+' '+(-i*4)+')"/>')+
+   '<rect x="-55" y="-42" width="113" height="103" rx="22" fill="#8b452b" stroke="#081328" stroke-width="5"/><rect x="-58" y="-52" width="112" height="102" rx="21" fill="url(#sigMetal)" stroke="#fff4b0" stroke-width="3"/><rect x="-51" y="-45" width="20" height="8" rx="4" fill="#83452f"/><circle cx="40" cy="-38" r="5" fill="#83ffcf" stroke="#67452b" stroke-width="3"/>'+
+   '<circle r="41" fill="#101e31" stroke="#ffeaaa" stroke-width="4"/><circle r="33" fill="url(#sigLens)" stroke="#395778" stroke-width="4"/><circle r="14" fill="#04152b"/><ellipse cx="-12" cy="-15" rx="11" ry="6" transform="rotate(-28 -12 -15)" fill="#e0ffff"/><circle cx="13" cy="13" r="4" fill="#73d2ff"/></g></svg>';
+ }
+ function photo(){
+   return '<svg viewBox="0 0 500 320" role="img" aria-label="A photo from the camera. A bright gold star over a dark planet. A much smaller light glows at the right.">'+defs+sky(500,320)+
+    '<ellipse cx="340" cy="159" rx="336" ry="90" fill="url(#sigHaze)" transform="rotate(-24 340 159)"/>'+
+    '<circle cx="178" cy="130" r="225" fill="url(#sigFire)"/><g transform="translate(178 130)">'+
+    times(86,i=>'<path transform="rotate('+i*360/86+')" d="M-1 -72L0 -'+(96+53*Math.sin(i*751)**2)+'L2 -72" fill="#ffb760" opacity=".23"/>')+
+    times(14,i=>'<path transform="rotate('+i*79+')" d="M-32 -68Q-19 -'+(115+i%5*5)+' 5 -76T34 -63" fill="none" stroke="#ffb253" stroke-width="2" opacity=".76"/>')+
+    '<circle r="81" fill="url(#sigSun)" stroke="#fff8be" stroke-width="3"/>'+
+    times(47,i=>'<path d="M-13 -'+(18+i%6*10)+'q12 -5 23 0" transform="rotate('+i*132+')" stroke="#ff9c45" fill="none" opacity=".2" stroke-width="3"/>')+'</g>'+
+    '<g transform="translate(333 104)"><circle r="84" fill="url(#sigCool)"/><path d="M0 -45L4 -5L47 0L4 4L0 42L-4 4L-46 0L-4 -5Z" fill="#9fefff"/><circle r="15" fill="#91e6ff" stroke="#ebffff" stroke-width="2"/><circle r="10" fill="#edffff"/></g>'+
+    '<path d="M0 261Q260 159 500 301V320H0Z" fill="#0a1732" stroke="#ffdb89" stroke-width="4"/><path d="M0 267Q260 167 500 308V326H0Z" fill="#050c21" stroke="#b94555" stroke-width="6"/></svg>';
+ }
+ function chart(d){
+   const M=GMQSignal,k=M.day(d),X=i=>50+44*i,Y=i=>470-44*i,origin=p=>'translate('+X(p[0])+' '+Y(p[1])+')';
+   const grid=times(11,i=>'<path d="M'+X(i)+' 30V470M50 '+Y(i)+'H490" stroke="'+(i===0?'#a5dbe7':i===5?'#568aaa':'#3e6889')+'" stroke-width="'+(i===0?3:1.4)+'"/>'+
+    '<text x="'+X(i)+'" y="501">'+i+'</text><text x="24" y="'+(Y(i)+8)+'">'+i+'</text>');
+   const trail=[d.home,...d.stops];
+   const line='<polyline points="'+trail.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" stroke="#67ebd8" fill="none" stroke-width="4" stroke-linejoin="round"/>';
+   const station='<g transform="'+origin(d.home)+'"><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#9bf9ed" stroke="#051329" stroke-width="3"/><path d="M-7 -8V8M-6 1L6 -8M-3 -2L7 8" fill="none" stroke="#0a3c49" stroke-width="4"/></g>';
+   const marker=d.marks.at(-1);
+   const ring=marker?'<g transform="'+origin(marker)+'"><circle r="17" stroke="#ffc84e" stroke-width="5" fill="#ffbb3920"/><circle r="4" fill="#ffdf73"/></g>':'';
+   const last='<g transform="'+origin(M.here(d))+'">'+(k?'<circle r="18" fill="none" stroke="#8cfff1" stroke-width="3"/>':
+    '<circle r="38" fill="url(#sigFire)"/><path d="M0 -23L6 -7L23 -7L10 4L14 21L0 11L-14 21L-10 4L-23 -7L-6 -7Z" fill="#ffd05c" stroke="#ffffb6" stroke-width="3"/>')+'</g>';
+   // Each crossing owns the whole half-interval on every side.
+   const taps=k?times(121,i=>'<rect data-point="'+i%11+','+Math.floor(i/11)+'" x="'+(X(i%11)-22)+'" y="'+(Y(Math.floor(i/11))-22)+'" width="44" height="44" fill="transparent"/>'):'';
+   return '<svg viewBox="0 0 520 520" class="sigGrid" role="img" aria-label="Map from zero to ten across and up. KIS is at '+M.pair(d.home)+'.">'+defs+sky(520,520)+
+    '<g text-anchor="middle" fill="#ebfaff" font-size="23" font-weight="700">'+grid+'</g>'+line+station+
+     d.stops.map(p=>'<circle transform="'+origin(p)+'" r="9" fill="#95fff2" stroke="#08203a" stroke-width="3"/>').join('')+last+ring+taps+'</svg>';
+ }
+ return {camera,photo,chart};
+}
+
+function mountSignal(parent,d,persist){
+ const M=GMQSignal,art=signalPictures(),doc=window.document;
+ function add(p,tag,cls,text=''){
+   const el=doc.createElement(tag);el.className=cls;el.textContent=text;p.append(el);return el;
+ }
+ const el=add(parent,'section','signalDesk');
+ const speech=window.speechSynthesis;
+ let speaking=false,notice='',showLog=false,showHelp=false,photo=d.received;
+ function stop(){if(speaking&&speech)speech.cancel();speaking=false}
+ function read(){
+   if(!speech)return;
+   const utterance=new SpeechSynthesisUtterance([...el.querySelectorAll('[data-read]')].map(n=>n.innerText).join('. '));
+   utterance.rate=.88;utterance.lang='en';speaking=true;speech.speak(utterance);
+ }
+ function button(p,key,text,cls=''){
+   const b=add(p,'button',cls,text);b.type='button';b.dataset.sig=key;
+   b.onclick=()=>act(key);return b;
+ }
+ function words(p,cls,text){
+   const a=add(p,'div',cls,text);a.dataset.read='';return a;
+ }
+ function head(p,label){
+   const h=add(p,'h2','sigTitle',label);h.dataset.read='';h.tabIndex=-1;return h;
+ }
+ function image(p,code,cls='sigArt'){
+   const a=add(p,'div',cls);a.innerHTML=code;return a;
+ }
+ function act(key,value){
+   stop();
+   if(key==='read'){read();return}
+   notice='';
+   const was=M.day(d);
+   if(key==='log')showLog=!showLog;
+   else if(key==='photo'||key==='trail')photo=key==='photo';
+   else{
+     if(key==='help')showHelp=!showHelp;
+     if(key==='aim')photo=true;
+     const [action,n]=key.split('-');
+     notice=M.act(d,action,n===undefined?value:Number(n))||'';
+     if(M.day(d)!==was)showHelp=false;
+     persist();
+   }
+   render();
+   const target=el.querySelector('[data-sig="'+key+'"]');
+   if(was!==M.day(d)||!target)el.querySelector('h2')?.focus({preventScroll:true});
+   else target.focus({preventScroll:true});
+ }
+ function story(p){
+   const pane=add(p,'div','sigFeature');
+   image(pane,art.camera());
+   const col=add(pane,'div','sigText');
+   head(col,'One last beep');
+   words(col,'sigLead','Bea’s space camera sent one last beep. Then it went quiet.');
+   words(col,'sigLead','“I left it by a star,” says Bea. “But I spilled juice on my map!”');
+   words(col,'sigQuote','Jo flew home from that star. Trace the trip backwards from KIS.');
+   button(col,'open','Open Jo’s log','sigGold');
+ }
+ function reveal(p){
+   const pane=add(p,'div','sigFeature');
+   const frame=image(pane,art.photo(),'sigArt sigPrint');
+   const star=button(frame,'blue','','sigHidden');
+   star.setAttribute('aria-label','Look closer at the little light');
+   const col=add(pane,'div','sigText');
+   head(col,d.blue?'Two stars!':'A photo comes through!');
+   words(col,'sigLead','The camera is still there. Your ship can steer by the gold star at '+M.pair(M.here(d))+'.');
+   words(col,'sigQuote',d.blue?'You spotted a little blue star beside it. Bea will want to see this!':'What else can you see in Bea’s photo?');
+   button(col,'trail','See my route');
+ }
+ function log(p){
+   head(p,'Jo’s flight home');
+   words(p,'sigLead','Start with the last day. Work backwards to the star.');
+   const rows=add(p,'div','sigRows');
+   for(let i=d.days.length;i>0;i--){
+     const idx=d.days.length-i;
+     const row=add(rows,'div','sigRow'+(i===M.day(d)?' sigCurrent':''));
+     add(row,'strong','','Day '+i);
+     add(row,'span','',M.words(d.days[i-1]).join(', '));
+     add(row,'span','',d.stops[idx]?M.pair(d.stops[idx]):'(?, ?)');
+     row.dataset.read='';
+   }
+   words(p,'sigNote','The numbers show where each day started.');
+   button(p,'log','Back to the map','sigGold');
+ }
+ function chart(p){
+   const panel=add(p,'div','sigPanel');
+   const canvas=image(panel,art.chart(d),'sigChart');
+   canvas.onclick=e=>{
+     const point=e.target.closest('[data-point]');
+     if(point)act('mark',point.dataset.point.split(',').map(Number));
+   };
+   const legend=add(panel,'div','sigLegend');
+   add(legend,'span','','KIS '+M.pair(d.home));
+   if(M.day(d)){
+     add(legend,'span','','◉ Now');
+     add(legend,'span','','○ Your mark');
+   }else add(legend,'span','','★ Star '+M.pair(M.here(d)));
+ }
+ function puzzle(col,k){
+   const last=k===d.days.length;
+   head(col,k===1?'Where was the last beep?':'Where did Day '+k+' start?');
+   words(col,'sigOrigin','Go backwards from '+(last?'KIS ':'')+M.pair(M.here(d))+'.');
+   const strip=add(col,'div','sigStrip');
+   const [x,y]=M.move(d),w=M.words([x,y]);
+   add(strip,'strong','','Jo flew');
+   add(strip,'span','',(x<0?'← ':'→ ')+w[0]);
+   add(strip,'span','',(y<0?'↓ ':'↑ ')+w[1]);
+   strip.dataset.read='';
+   words(col,'sigPrompt','Tap the map. Enter your two numbers.');
+   const entry=add(col,'div','sigEntry');
+   for(let i=0;i<2;i++){
+     const b=button(entry,'field-'+i,'');
+     b.setAttribute('aria-pressed',String(i===d.field));
+     add(b,'span','',i?'↑ Up':'→ Across');
+     add(b,'strong','',String(d.entry[i]??'?'));
+   }
+   const keys=add(col,'div','sigPad');
+   for(let i=0;i<=10;i++)button(keys,'value-'+i,String(i));
+   button(keys,'clear','⌫').setAttribute('aria-label','Erase number');
+   const bar=add(col,'div','sigBar');
+   button(bar,'undo','Undo tap').disabled=!d.marks.length;
+   button(bar,'help',showHelp?'Hide':'Help');
+   button(bar,'check',k===1?'Mark star':'Check stop','sigGold');
+   const hint=showHelp?'Undo both moves. '+(x>0?'Right becomes left.':'Left becomes right.')+(y>0?' Up becomes down.':' Down becomes up.'):(k===1?'The first day began at the star.':'');
+   const feedback=words(col,'sigNotice',notice||hint);
+   feedback.setAttribute('role','status');
+ }
+ function render(){
+   el.replaceChildren();
+   const k=M.day(d);
+   const bar=add(el,'div','sigHead');
+   add(bar,'strong','','NAVIGATION BAY');
+   if(d.opened&&!photo&&!showLog){
+     const logButton=button(bar,'log','Flight log');
+     logButton.setAttribute('aria-label','Flight log');
+   }
+   if(speech)button(bar,'read','Read to me');
+   if(!d.opened)return story(el);
+   if(photo)return reveal(el);
+   if(showLog)return log(el);
+   const layout=add(el,'div','sigLayout'),col=add(layout,'div','sigSide');
+   const counter=add(col,'div','sigProgress');
+   add(counter,'strong','',k?'Day '+k+' of '+d.days.length:'All '+d.days.length+' days traced');
+   for(let j=d.days.length;j>0;j--)add(counter,'i',j>k?'sigLit':j===k?'sigNext':'');
+   if(k)puzzle(col,k);
+   else{
+     head(col,'You found the star!');
+     words(col,'sigLead','Jo started here, at '+M.pair(M.here(d))+'.');
+     words(col,'sigQuote',d.received?'The camera sent a photo.':'Point the dish at that star. Is the camera still there?');
+     button(col,d.received?'photo':'aim',d.received?'See the photo':'Aim the dish','sigGold');
+   }
+   chart(layout);
+   if(k)layout.classList.add('sigActive');
+ }
+ render();
+ return {stop};
+}
+
+const key='gmq-navigation-signal-01',box=document.getElementById('closeLook');
+let model,view;
+try{model=GMQSignal.restore(JSON.parse(localStorage.getItem(key)))}catch{}
+function show(d){
+ model=d;view?.stop();box.replaceChildren();
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(d))}catch{}};
+ save();view=mountSignal(box,d,save);
+}
+show(model||GMQSignal.example());
+document.getElementById('again').onclick=()=>{
+ if(model.opened&&!model.received&&!confirm('Start a new flight log? This clears your route.'))return;
+ show(GMQSignal.fresh());
+};
+</script></html>

@@ -72,6 +72,7 @@ function drawFurniture(id,host) {
    const [x,y,w,h]=layout[id][key];
    let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);
    if(key==='board')symbol=wireBoardFace();
+   if(key==='hop')symbol=signalFace();
    if(key==='fuel')symbol=gaugeFace();
    if(key==='starmap')symbol=starFace();
    if(key==='species')symbol=coolingFace();
