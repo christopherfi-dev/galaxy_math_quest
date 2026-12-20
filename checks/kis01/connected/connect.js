@@ -35,6 +35,7 @@ function goThere(id){
  host.select(exit);
 }
 function closeLook(){
+ stopRange?.();stopRange=null;
  signalView?.stop();
  powerBenchView?.stop();
  fuelView?.stop();
@@ -163,6 +164,7 @@ const connection={
    if(!selected && p.id==='starmap'){present(inspectStars);return true}
    if(!selected && p.id==='species'){present(inspectHeat);return true}
    if(!selected && p.id==='core'){present(inspectEngine);return true}
+   if(!selected && p.id==='drones'){present(inspectCannon);return true}
    if(!selected && p.id==='target'){present(inspectTarget);return true}
    if(!selected && p.id==='model'){present(inspectModel);return true}
    if(!selected && p.id==='racks'){present(inspectRacks);return true}

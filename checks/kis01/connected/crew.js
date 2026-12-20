@@ -10,6 +10,9 @@ const cast={
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']]},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
+   ['The cannons in Launch Bay?',()=>s.cannon?.tested?'“Two gold stars! You hit both targets. Thanks, Cadet!”':
+     s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
+     '“I need to test them. Can you open the lock on the practice cannons?”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']]},
  mess:{name:'Cadet',look:4,x:1280,question:'“Have you seen my other boot?”',answers:[
    ['Where did you leave it?', '“On the shuttle. I think.”'],

@@ -71,6 +71,7 @@ function drawFurniture(id,host) {
  for(const [key,,type] of views[id]){
    const [x,y,w,h]=layout[id][key];
    let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);
+   if(key==='drones')symbol=rangePicture(s.cannon,true);
    if(key==='board')symbol=wireBoardFace();
    if(key==='alloc')symbol=powerBenchFace();
    if(key==='blocks')symbol=spareFace();

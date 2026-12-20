@@ -18,6 +18,11 @@ function makeLock(){
  }
  return {nums,lit:[],open:false};
 }
+function lockGaps(grid){
+   const even=grid.lit.filter(i=>grid.nums[i]%2===0).length;
+   const dark=grid.nums.filter((n,i)=>n%2&&!grid.lit.includes(i)).length;
+   return {even,dark};
+}
 function cannonLock(){
  const grid=s.cannon||(s.cannon=makeLock());
  save();
@@ -39,8 +44,7 @@ function cannonLock(){
    tile.disabled=grid.open;
  });
  if(!grid.open)button('Try the lock',()=>{
-   const even=grid.lit.filter(i=>grid.nums[i]%2===0).length;
-   const dark=grid.nums.filter((n,i)=>n%2&&!grid.lit.includes(i)).length;
+   const {even,dark}=lockGaps(grid);
    if(even||dark){
      const line=(n,kind,status)=>n?n+' '+kind+' '+(n===1?'number is ':'numbers are ')+status+'.':'';
      $('msg').textContent=[line(even,'even','on'),line(dark,'odd','off')].filter(Boolean).join(' ');

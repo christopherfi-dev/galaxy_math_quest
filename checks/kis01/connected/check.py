@@ -6,9 +6,9 @@ import argparse,shutil
 def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
-    p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve()) if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(20000 if opts.journey in ('alloc','air','day') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey=='day' else 45000)
+    p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
+    p.set_default_timeout(20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -119,7 +119,74 @@ def play(p,opts):
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='day':
+        if opts.journey=='cannons':
+            def state():return e('rehearsal.story.cannon')
+            def tile(i):p.locator('#numbers button').nth(i).tap()
+            def action(label):
+                p.locator('.kis-range').get_by_role('button',name=label,exact=True).tap()
+                p.wait_for_timeout(230)
+                assert not errors,errors
+            def inspect(label):
+                photo(label)
+                check('document.querySelector("#closeLook").open')
+                check('''(()=>{
+                    const d=document.querySelector('#closeLook'),b=d.getBoundingClientRect();
+                    return d.scrollHeight<=d.clientHeight+1 && d.scrollWidth<=d.clientWidth+1 &&
+                      b.bottom<=innerHeight+1 && b.right<=innerWidth+1 &&
+                      Array.from(d.querySelectorAll('.kis-range button')).filter(x=>x.offsetWidth)
+                       .every(x=>x.offsetWidth>=44&&x.offsetHeight>=44)
+                })()''')
+            def stand():
+                check('TS().room==="ks_launch" && !rehearsal.story.unlocked && !rehearsal.story.cannonTrial')
+                check('S.cadet===1 && !S.launched && !S.parts.length && !S.done.drones')
+            go('nav');go('launch')
+            if opts.previous:
+                # Use a real pre-upgrade grid, then switch only the served HTML.
+                touch('drones');tile(0);photo('previous');btn('Back to Launch Bay')
+                old=state()
+                assert old['lit']==[0]
+                opts.previous=None
+                p.reload(timeout=120000);reset()
+                assert old==state()
+                photo('upgraded')
+            edge(1142,300);inspect('start')
+            if state()['lit']:tile(0)
+            nums=state()['nums']
+            odds=[i for i,n in enumerate(nums) if n%2]
+            ev=next(i for i,n in enumerate(nums) if n%2==0)
+            tile(ev);tile(odds[0]);action('Try the lock');inspect('wrong')
+            assert '1 even number is on' in p.locator('.rangeNotice').inner_text()
+            action('Help');inspect('help');action('Back to numbers')
+            action('Back to Launch Bay');go('nav');go('launch')
+            edge(1480,260);inspect('kept')
+            assert state()['nums']==nums and state()['lit']==[ev,odds[0]]
+            tile(ev)
+            for i in odds[1:]:tile(i)
+            action('Try the lock');inspect('unlock');stand()
+            assert state()['open'] and not state().get('tested')
+            assert p.locator('#numbers .sign').count()==12
+            assert p.locator('#numbers [aria-pressed=true]').count()==16
+            action('Back to Launch Bay');photo('ready')
+            check('!document.querySelector("#closeLook").open')
+            touch('launch_club');stand();photo('still-closed');finish_text()
+            touch('drones');inspect('untested')
+            assert state()['open'] and not state().get('tested')
+            action('Test cannons');p.wait_for_timeout(850);inspect('stars')
+            assert state()['tested']
+            p.keyboard.press('Escape');p.wait_for_timeout(450);photo('done')
+            check('!document.querySelector("#closeLook").open')
+            p.reload(timeout=120000);reset();stand();photo('return')
+            assert state()['tested'] and state()['nums']==nums
+            check('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
+            touch('drones');action('Test again');action('Back to Launch Bay');stand()
+            if opts.width==1024:
+                go('survey');go('mess');go('engine');go('shield');go('weapons')
+                person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+                x,y=point(person['x'],person['y']-person['h']/2)
+                p.touchscreen.tap(x,y);wait();photo('nia')
+                btn('The cannons in Launch Bay?');photo('thanks')
+                assert 'Two gold stars' in p.locator('#cardtext').inner_text()
+        elif opts.journey=='day':
             # An assisted test route. No injected positions, answers based on the cargo list here.
             assert e('S.cadet===8 && TS().cadet===8')
             named=e("S.ship")
@@ -1397,8 +1464,9 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
+    args.add_argument('--previous',type=Path,help='Start the cannons route in this archived station guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)
     cfg=args.parse_args()

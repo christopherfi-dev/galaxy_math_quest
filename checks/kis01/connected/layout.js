@@ -11,7 +11,7 @@ const layout={
  survey:{kit:[409,143,236,296,614,552],parcel:[676,265,190,167,777,553],
    sample:[979,182,186,253,1050,548],starmap:[1254,127,312,298,1390,657]},
  launch:{radio:[402,219,194,202,591,550],console:[683,136,326,292,862,545],
-   drones:[1192,138,240,281,1288,550],door:[1642,265,235,348,1535,660]},
+   drones:[1107,188,434,230,1324,552],door:[1642,265,235,348,1535,660]},
  nav:{hop:[407,103,366,184,611,540],drawer:[424,312,330,119,730,545],
    fuel:[1176,157,170,275,1255,664],cargo:[1354,252,266,185,1440,542]},
  shield:{battle:[391,178,257,219,570,554],poster:[676,177,146,216,739,530],
@@ -34,7 +34,7 @@ const decor={
  dock:['#247e98','docking','Jo checks the shuttle. Earth needs pilots. Try the ship or explore.'],
  mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
  survey:['#157f75','observatory','Kit is on a lunch break. Sal is calling from the shore.'],
- launch:['#385ab9','control','Flight controls and practice equipment have separate jobs.'],
+ launch:['#385ab9','control','The practice cannons are next to the flight desk.'],
  nav:['#48479b','map','Pilots plan routes here. The lift carries supplies to Power.'],
  shield:['#1f759c','power','The crew tests shields here. Look closely at the equipment.'],
  engine:['#b45032','engine','The crew checks the plugs and keeps the engine cool.'],
@@ -104,6 +104,7 @@ function floorPlan(){
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
+     if(key==='drones')p.words=['cannon','cannons','practice cannons','cannon lock'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
      if(key==='print')r.spots.unshift(p);else r.spots.push(p);
