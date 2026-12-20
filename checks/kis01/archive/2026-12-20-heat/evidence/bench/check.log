@@ -1,0 +1,6 @@
+1024 target {'x': 513.1875, 'y': 180.484375, 'width': 111.953125, 'height': 44.921875}
+PASS 1024 768 return, errors, optional guide, 6 vs 12, new scan
+768 target {'x': 385.453125, 'y': 269.578125, 'width': 85.875, 'height': 54}
+PASS 768 1024 return, errors, optional guide, 6 vs 12, new scan
+390 target {'x': 47.703125, 'y': 314.359375, 'width': 80.140625, 'height': 35.4375}
+PASS 390 844 return, errors, optional guide, 6 vs 12, new scan

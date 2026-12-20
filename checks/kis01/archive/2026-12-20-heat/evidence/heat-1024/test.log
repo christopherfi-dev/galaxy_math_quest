@@ -1,0 +1,14 @@
+room dock
+room shield
+room engine
+room engine
+room mess
+room engine
+room engine
+room engine
+room shield
+room engine
+Heat {'spots': [2, 5, 3, 8], 'other': 1, 'bars': [2, 5, 3, 8], 'stage': 'tested', 'draft': '6', 'help': ['gap'], 'tries': [{'stage': 'bars', 'value': [1, 5, 3, 8], 'helped': False}, {'stage': 'bars', 'value': [2, 5, 3, 8], 'helped': False}, {'stage': 'first', 'value': 0, 'helped': False}, {'stage': 'first', 'value': 3, 'helped': False}, {'stage': 'gap', 'value': 8, 'helped': False}, {'stage': 'gap', 'value': 3, 'helped': True}, {'stage': 'double', 'value': 3, 'helped': False}, {'stage': 'double', 'value': 6, 'helped': False}], 'started': True}
+room shield
+room dock
+PASS heat

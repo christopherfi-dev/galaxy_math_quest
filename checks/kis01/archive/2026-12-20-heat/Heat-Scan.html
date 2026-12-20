@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine Bay · Heat scan</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b4058,#061426 85%);color:#f5fbff;font:600 17px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,930px);padding:12px 0}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #34536a;margin-top:10px;padding-top:8px}
+footer span{color:#b8dae6;font-size:15px}
+footer button{font:inherit;font-size:16px;background:#183649;color:white;border:1px solid #638aa2;border-radius:12px;min-height:46px;cursor:pointer;padding:6px 12px}
+dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97dvh}
+#closeLook:has(.heatDesk) #msg{display:none}
+#closeLook:has(.heatDesk) .return{margin-top:6px}
+.heatDesk{width:100%;font:600 17px/1.26 system-ui,sans-serif;color:#ecf7ff;
+ --sea:#8eefd7;--dim:#b5cee0;--cell:clamp(44px,5.85dvh,54px);--rule:#34556b}
+.heatDesk *{box-sizing:border-box}
+.heatDesk .heatHeading,.heatDesk .heatFoot,.heatDesk .heatKey,.heatDesk .heatMeter{
+ display:flex;align-items:center;gap:10px;justify-content:space-between}
+.heatDesk .heatHeading strong{display:block;font-size:25px;color:white}
+.heatDesk .stationLabel,.heatDesk .rackTitle{display:block;letter-spacing:2px;font-weight:800;color:var(--sea);font-size:12px}
+.heatDesk .heatQuestion{margin:8px 0 12px;font:700 clamp(18px,2.3vw,22px)/1.3 system-ui,sans-serif;color:#ffe29c}
+#closeLook .heatDesk .heatQuestion:focus{outline:none}
+.heatDesk .heatKey{background:#071e34;border:1px solid #577b93;border-radius:26px;padding:9px 15px;font-size:17px}
+.heatDesk .heatWork{display:grid;grid-template-columns:44% 1fr;gap:15px}
+.heatDesk .pipeSide{display:flex;flex-direction:column;gap:12px;min-width:0}
+.heatDesk .heatPlot,.heatDesk .hotRack{background:linear-gradient(155deg,#112d44,#06192b);border-radius:16px;
+ border:2px solid #54738a;box-shadow:inset 0 0 12px #021125;display:flex;flex-direction:column}
+.heatDesk .hotRack{position:relative;padding:16px 15px;justify-content:space-evenly;gap:10px;flex:1}
+.heatDesk .rackTitle{color:#b0ccdf;text-align:center;text-transform:uppercase;font-size:14px}
+.heatDesk .copper{display:grid;grid-template-columns:22% auto;align-items:center;gap:10px;min-height:30px;font-size:19px;color:var(--pipe)}
+.heatDesk .rail{position:relative;border:2px solid #402e24;border-radius:10px;
+ background:linear-gradient(#8d4b2a,#f6be84 10%,#d48450 18%,#823e27 46%,#4b291d 75%,#b77343);
+ height:32px;display:grid;grid-template-columns:repeat(8,1fr);align-items:center;justify-items:center;padding:0 5px;box-shadow:0 4px 0 #041628}
+.heatDesk .rail:before,.heatDesk .rail:after{content:"";position:absolute;left:-6px;top:-5px;height:calc(100% + 6px);width:8px;
+ background:linear-gradient(#6794b2,#b8d1df 20%,#264c68 75%,#7295b0);border:1px solid #0c1928;border-radius:3px}
+.heatDesk .rail:after{left:auto;right:-6px}
+.heatDesk .spot{display:block;width:83%;max-width:22px;aspect-ratio:1;border:2px solid #ffed9e;
+ background:radial-gradient(circle at 42% 40%,#ffce6d 6%,#ff892a 45%,#ed421f 80%);
+ border-radius:50%;box-shadow:0 0 0 2px #7f351b,0 0 9px #fd8937}
+.heatDesk .heatKey .spot{width:17px}
+.heatDesk .rail:has(.flow){background:linear-gradient(#458ca8,#53dbe2,#0f6382,#203f68);border-color:#386b8a}
+.heatDesk .flow{grid-column:1/-1;color:#cefff4;font-size:24px;line-height:1;letter-spacing:12px}
+.heatDesk .heatPlot{padding:10px 14px 8px 38px}
+.heatDesk .axisTitle{font-size:16px;text-align:center;padding-bottom:14px;color:#d7edf8}
+.heatDesk .heatChart{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:solid #92b1c7;
+ border-width:1px 0 2px 2px;margin-bottom:53px}
+.heatDesk .tick{position:absolute;right:calc(100% + 8px);font-size:16px;transform:translateY(50%);font-variant-numeric:tabular-nums}
+.heatDesk .heatCol{position:relative;display:grid;grid-template-rows:repeat(8,var(--cell));min-width:0}
+#closeLook .heatDesk .level{display:block;position:relative;background:none;border:none;border-radius:0;
+ border-top:1px solid var(--rule);border-right:1px solid var(--rule);padding:0;min-height:0;width:100%}
+.heatDesk .level:after{content:"";position:absolute;inset:0 10%;border-inline:1px solid #a6d5f52b;background:#568fc011}
+.heatDesk .filled:after{background:var(--pipe);border-inline:2px solid #fff5;box-shadow:inset 0 -1px 0 #041e3780}
+.heatDesk .top:after{border-top:3px solid #ffffffe0;border-radius:5px 5px 0 0}
+#closeLook .heatDesk button.level:active{background:#66bfdf44}
+#closeLook .heatDesk .pipeName{position:absolute;top:calc(100% + 7px);width:96%;margin-left:2%;
+ display:grid;place-items:center;min-height:45px;padding:0;font-size:18px;font-weight:750;color:var(--pipe)}
+.heatDesk .muted .level{opacity:.45}
+.heatDesk .guideLine{position:absolute;left:0;right:0;border-top:3px dashed white;filter:drop-shadow(0 1px 2px #081520)}
+.heatDesk .gapOutline{position:absolute;left:6%;right:6%;border:3px dashed #fff;filter:drop-shadow(0 1px 2px #081520)}
+.heatDesk .heatFoot{margin-top:10px;min-height:50px}
+.heatDesk .heatNote{flex:1;text-align:center;color:#daf5ff;text-wrap:balance}
+.heatDesk .heatNote.warning{color:#ffdf9c}
+.heatDesk .heatResult{padding:16px;background:#133a4d;border:1px solid #428597;border-radius:16px;text-align:center}
+.heatDesk .heatResult strong{display:block;font-size:26px;color:var(--sea);margin-bottom:8px}
+.heatDesk .heatMeter output{flex:1;font-size:24px;background:#081726;text-align:center;border:1px solid #6994ae;border-radius:9px;
+ padding:6px;color:var(--sea);font-weight:800}
+.heatDesk .heatPad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#closeLook .heatDesk button{font:700 17px/1.15 system-ui,sans-serif;background:#1e445f;color:#f0f7ff;border:1px solid #789eb9;
+ border-radius:12px;min-height:46px;padding:7px 12px;cursor:pointer;touch-action:manipulation}
+#closeLook .heatDesk button.primary{color:#102237;background:#ffda7b;border-color:#fff0af}
+#closeLook .heatDesk .heatPad button{font-size:22px;padding:4px}
+#closeLook .heatDesk button.copper{border-color:#617e97;background:#112c41;color:var(--pipe);text-align:left;padding:6px 9px 6px 4px;font-size:inherit}
+.heatDesk[data-stage="first"] .heatCol{cursor:pointer}
+#closeLook .heatDesk button.copper:active{background:#1b5066}
+@media(max-width:820px){
+ .heatDesk .heatWork{grid-template-columns:43% 1fr;gap:10px}
+ .heatDesk .copper{font-size:16px}
+ .heatDesk .hotRack{padding:12px}
+ #closeLook .heatDesk .pipeName{font-size:16px}
+}
+@media(max-width:690px){
+ dialog#closeLook:has(.heatDesk){padding:9px}
+ #closeLook .heatDesk button.copper{padding:5px 7px 5px 2px;min-height:36px}
+ .heatDesk[data-stage="first"] .heatNote{font-size:14px}
+ .heatDesk{--cell:clamp(31px,4.2dvh,40px);font-size:15px}
+ .heatDesk .heatHeading strong{font-size:20px}
+ .heatDesk .heatKey{font-size:14px;padding:8px;gap:7px}
+ .heatDesk .heatQuestion{font-size:17px;margin:5px 0 9px}
+ .heatDesk .heatWork{display:flex;flex-direction:column;gap:9px}
+ .heatDesk .pipeSide{gap:5px}
+ .heatDesk .hotRack{padding:6px 12px;gap:5px}
+ .heatDesk .copper{min-height:24px}
+ .heatDesk .rail{height:23px}
+ .heatDesk .rail .spot{max-width:17px}
+ .heatDesk .rackTitle,.heatDesk:not([data-stage="bars"]) .hotRack{display:none}
+ .heatDesk .heatPlot{padding:6px 8px 4px 32px}
+ .heatDesk .axisTitle{font-size:14px;padding-bottom:10px}
+ .heatDesk .heatMeter,.heatDesk .heatFoot{gap:6px}
+ .heatDesk .heatFoot{margin-top:6px;flex-wrap:wrap}
+ .heatDesk .heatNote{order:-1;flex:1 0 100%}
+ .heatDesk:not([data-stage="bars"]) .pipeSide{order:1}
+ .heatDesk .heatResult{padding:8px}
+ .heatDesk .heatResult strong{font-size:21px;margin:0}
+ .heatDesk .tick{font-size:14px}
+}
+</style>
+<main><div id="closeLook"></div>
+<footer><span>KIS Station · Practice</span><button id="again">New scan</button></footer>
+</main>
+<script>// Each column records the number of hot spots. Convert to drops only with the
+// scale of the current test. The optional trial cannot change cooled pipes.
+const GMQHeat=(()=>{
+ const names=['Pump','Coil','Core','Jets'];
+ const integers=(xs,min,max)=>Array.isArray(xs)&&xs.length===4&&xs.every(x=>Number.isInteger(x)&&x>=min&&x<=max);
+ const choose=(xs,r)=>xs.splice(Math.floor(r()*xs.length),1)[0];
+ function fresh(random=Math.random){
+   const pool=[2,3,4,5,6,7,8],spots=names.map(()=>choose(pool,random));
+   const other=choose([0,1,2,3].filter(i=>spots[i]!==Math.max(...spots)),random);
+   return {spots,other,bars:[0,0,0,0],stage:'bars',draft:'',help:[],tries:[],started:false};
+ }
+ const example=()=>({...fresh(()=>0),spots:[7,4,2,8],other:2,started:true});
+ const most=d=>d.spots.indexOf(Math.max(...d.spots));
+ const scale=d=>['double','tested'].includes(d.stage)?2:1;
+ const cool=d=>['cool','double','tested'].includes(d.stage);
+ const gap=d=>(d.spots[most(d)]-d.spots[d.other])*scale(d);
+ const matches=d=>d.spots.filter((n,i)=>d.bars[i]===n).length;
+ // Dots are spread across the length of each pipe. Never infer a count
+ // from the position of its last dot.
+ const positions=(d,i)=>Array.from({length:d.spots[i]},(_,j)=>(3*j+5*i)%8);
+ function act(d,task,n){
+   const stage=d.stage,asking=['gap','double'].includes(stage);
+   function record(value){
+     d.tries.push({stage,value,helped:d.help.includes(stage)});
+   }
+   if(task==='help'&&(!cool(d)||asking)&&!d.help.includes(stage))d.help.push(stage);
+   if(task==='bar'&&stage==='bars'&&Number.isInteger(n)&&n>=0&&n<32){
+     const i=Math.floor(n/8),h=n%8+1;
+     d.bars[i]=d.bars[i]===h?h-1:h;
+   }
+   if(task==='check'&&stage==='bars'){
+     if(d.bars.includes(0))return 'Make a bar for each pipe first.';
+     record([...d.bars]);
+     if(matches(d)!==4)return matches(d)+' of 4 bars match. Count the spots again.';
+     d.stage='first';
+   }
+   if(task==='first'&&stage==='first'&&Number.isInteger(n)&&names[n]){
+     record(n);
+     if(n!==most(d))return 'That pipe can wait. Look for the tallest bar.';
+     d.stage='gap';
+   }
+   if(asking){
+     if(task==='digit'&&Number.isInteger(n)&&n>=0&&n<=9){
+       if(d.draft.length===2)return 'Tap Erase to change the number.';
+       d.draft=(d.draft==='0'?'':d.draft)+String(n);
+     }
+     if(task==='erase')d.draft=d.draft.slice(0,-1);
+     if(task==='send'){
+       if(!d.draft)return 'Enter the extra drops first.';
+       const value=Number(d.draft);
+       record(value);
+       if(value!==gap(d))return value>gap(d)?'Too much water. Check the gap.':'Too little water. Check the gap.';
+       d.stage=stage==='gap'?'cool':'tested';
+     }
+   }
+   if(task==='extra'&&stage==='cool'){d.stage='double';d.draft=''}
+ }
+ // A corrupted or stale guest cannot silently skip a step. Replay each
+ // scored action, preserving whether that child had asked for help yet.
+ function restore(d){
+   if(!d||!integers(d.spots,2,8)||new Set(d.spots).size!==4||
+      !Number.isInteger(d.other)||d.other<0||d.other>3||d.other===most(d)||
+      !integers(d.bars,0,8)||typeof d.started!=='boolean'||!Array.isArray(d.help)||
+      !Array.isArray(d.tries)||typeof d.draft!=='string'||!/^([1-9]?[0-9])?$/.test(d.draft))return null;
+   const r={...d,bars:[0,0,0,0],stage:'bars',draft:'',tries:[],help:[]};
+   const advance=()=>{
+     if(r.stage==='cool'&&scale(d)===2)act(r,'extra');
+   };
+   for(const t of d.tries){
+     advance();
+     if(!t||r.stage!==t.stage||typeof t.helped!=='boolean')return null;
+     if(t.helped)act(r,'help');
+     if(t.helped!==r.help.includes(t.stage))return null;
+     const v=t.value;
+     if(t.stage==='bars'&&integers(v,1,8)){r.bars=v;act(r,'check')}
+     else if(t.stage==='first'&&Number.isInteger(v)&&v>=0&&v<=3)act(r,'first',v);
+     else if(['gap','double'].includes(t.stage)&&Number.isInteger(v)&&v>=0&&v<=99){
+       r.draft=String(v);act(r,'send');
+     }else return null;
+   }
+   advance();
+   if(d.stage!==r.stage)return null;
+   if(d.help.includes(r.stage))act(r,'help');
+   if(JSON.stringify(d.help)!==JSON.stringify(r.help))return null;
+   if(!d.started&&(d.tries.length||d.help.length||d.bars.some(Boolean)))return null;
+   if(d.stage!=='bars'&&matches(d)!==4)return null;
+   if(!['gap','double'].includes(d.stage)&&r.draft!==d.draft)return null;
+   return d;
+ }
+ return {names,fresh,example,most,matches,positions,scale,cool,gap,act,restore};
+})();
+if(typeof module==='object'&&module.exports)module.exports=GMQHeat;
+// The practice file and the walking station share this instrument.
+function mountHeat(parent,d,persist){
+ const H=GMQHeat,doc=window.document;
+ const inks=['#7bc5ff','#ffcc6c','#71e3bc','#ff9fc5'];
+ const board=doc.createElement('section');
+ board.className='heatDesk';parent.append(board);
+ let hint=false;
+ function el(where,tag,cls,txt=''){
+   const a=doc.createElement(tag);a.className=cls;a.textContent=txt;where.append(a);return a;
+ }
+ function press(where,cls,txt,task,n){
+   const a=el(where,'button',cls,txt);
+   a.type='button';a.dataset.action=task+(n??'');
+   a.onclick=()=>handle(task,n);return a;
+ }
+ function handle(task,n){
+   const before=d.stage;
+   if(task==='help')hint=!hint;
+   const msg=H.act(d,task,n);
+   if(d.stage!==before)hint=false;
+   render(msg);
+   persist(before!==d.stage);
+   if(before===d.stage)board.querySelector('[data-action="'+task+(n??'')+'"]')?.focus({preventScroll:true});
+   else board.querySelector('.heatQuestion').focus({preventScroll:true});
+ }
+ const slots=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ function pipes(where,done){
+   const rack=el(where,'div','hotRack');
+   el(rack,'div','rackTitle',done?'Water flowing':'Hot spots');
+   H.names.forEach((name,i)=>{
+     const line=d.stage==='first'?press(rack,'copper','','first',i):el(rack,'div','copper');
+     if(d.stage==='first'){
+       line.dataset.action='pipe'+i;
+       line.setAttribute('aria-label','Choose '+name+' pipe');
+     }
+     line.style.setProperty('--pipe',inks[i]);
+     el(line,'strong','',name);
+     const rail=el(line,'span','rail');
+     if(!done)for(const j of H.positions(d,i)){
+       const dot=el(rail,'i','spot');
+       dot.setAttribute('role','img');dot.setAttribute('aria-label','Hot spot');
+       dot.style.gridColumn=String(j+1);dot.style.gridRow='1';
+     }
+     else el(rail,'span','flow','›  ›  ›');
+   });
+ }
+ function graph(where,step,first,second,done){
+   const plot=el(where,'div','heatPlot');
+   plot.setAttribute('role','group');plot.setAttribute('aria-label','Drops of water per pipe');
+   el(plot,'div','axisTitle','Water needed in drops');
+   const chart=el(plot,'div','heatChart');
+   slots(9,k=>{
+     const mark=el(chart,'span','tick',String(k*step));
+     mark.style.bottom=12.5*k+'%';
+   });
+   H.names.forEach((name,i)=>{
+     const reading=!['bars','first'].includes(d.stage);
+     const compare=i===first||i===second;
+     const col=el(chart,'div','heatCol'+(reading&&!compare?' muted':''));
+     col.style.setProperty('--pipe',inks[i]);
+     col.setAttribute('role','group');
+     col.setAttribute('aria-label',name+', '+d.bars[i]*step+' drops');
+     for(let k=8;k>=1;k--){
+       const cls='level'+(k<=d.bars[i]?' filled':'')+(k===d.bars[i]?' top':'');
+       if(d.stage==='bars'){
+         const cell=press(col,cls,'','bar',8*i+k-1);
+         cell.setAttribute('aria-label',name+' '+k+(k===1?' drop':' drops'));
+         cell.setAttribute('aria-pressed',String(k===d.bars[i]));
+       }else el(col,'div',cls);
+     }
+     if(d.stage==='first'){
+       const button=press(col,'pipeName',name,'first',i);
+       // A tap on the bar or in its empty track selects the same pipe.
+       col.onclick=e=>{if(!button.contains(e.target))button.click()};
+     }
+     else el(col,'strong','pipeName',name);
+     if(reading&&(hint||done)&&i===first){
+       const outline=el(col,'div','gapOutline');
+       outline.style.bottom=d.spots[second]*12.5+'%';
+       outline.style.height=(d.spots[first]-d.spots[second])*12.5+'%';
+     }
+   });
+   if((done||hint)&&['gap','double','cool','tested'].includes(d.stage)){
+     const dash=el(chart,'div','guideLine');
+     dash.style.bottom=d.spots[second]*12.5+'%';
+   }
+ }
+ function render(msg){
+   board.replaceChildren();
+   const first=H.most(d),second=d.other,step=H.scale(d);
+   const a=H.names[first],b=H.names[second],stage=d.stage;
+   const asking=stage==='gap'||stage==='double',done=stage==='cool'||stage==='tested';
+   board.dataset.stage=stage;
+   const head=el(board,'div','heatHeading');
+   const title=el(head,'div','');
+   el(title,'span','stationLabel',step===2?'PIP’S EXTRA TEST':'ENGINE BAY');
+   el(title,'strong','',step===2?'Hotter pipes':'Heat scan');
+   const key=el(head,'div','heatKey');
+   el(key,'i','spot');
+   el(key,'span','','1 hot spot = '+step+(step===1?' drop':' drops'));
+   const question=el(board,'h2','heatQuestion',stage==='bars'?'Count the hot spots. Tap the graph to build each bar.':
+     stage==='first'?'Which pipe needs the most water? Tap it first.':
+     asking?'How many more drops for '+a+' than for '+b+'?':
+     step===1?'All four pipes are cool!':'Extra test complete. The pipes are cool!');
+   question.tabIndex=-1;
+   const work=el(board,'div','heatWork');
+   const side=el(work,'div','pipeSide');
+   pipes(side,done);
+   graph(work,step,first,second,done);
+   if(asking){
+     const meter=el(side,'div','heatMeter');
+     el(meter,'strong','','Extra drops');
+     el(meter,'output','',d.draft||'–');
+     press(meter,'','Erase','erase');
+     const pad=el(side,'div','heatPad');
+     for(const n of [1,2,3,4,5,6,7,8,9,0])press(pad,'',String(n),'digit',n);
+   }else if(done){
+     const answer=el(side,'div','heatResult');
+     el(answer,'strong','',d.spots[first]*step+' − '+d.spots[second]*step+' = '+H.gap(d));
+     el(answer,'span','',a+' needed '+H.gap(d)+(H.gap(d)===1?' more drop':' more drops')+' than '+b+'.');
+   }
+   const foot=el(board,'div','heatFoot');
+   if(!done)press(foot,'',hint?'Hide help':'Help','help');
+   const help=stage==='bars'?'Tap above Pump to set its bar. Tap the top again to go down one.':
+     stage==='first'?'The tallest bar needs the most water.':
+     step===2?'Count up in twos from the dotted line.':'Count up from the dotted line to the top of the tallest bar.';
+   const text=stage==='bars'?'Go up one step for each hot spot.':
+     stage==='first'?'Tap a bar or the name below it.':
+     stage==='gap'?a+' goes first. Set the extra water.':
+     stage==='double'?'Same scan. Each step is now 2 drops.':
+     stage==='cool'?'Try the same scan with 2 drops per hot spot?':'You tried both settings.';
+   const info=el(foot,'div','heatNote'+(msg?' warning':''),msg||(hint?help:text));
+   info.setAttribute('role','status');
+   if(stage==='bars')press(foot,'primary','Check bars','check');
+   if(asking)press(foot,'primary',step===2?'Test pump':'Send water','send');
+   if(stage==='cool')press(foot,'primary','Try 2 drops','extra');
+ }
+ board.addEventListener('keydown',e=>{
+   if(!['gap','double'].includes(d.stage)||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(/^[0-9]$/.test(e.key)){e.preventDefault();handle('digit',+e.key)}
+   if(e.key==='Backspace'){e.preventDefault();handle('erase')}
+ });
+ render();
+}
+
+const key='gmq-heat-practice-01',box=document.getElementById('closeLook');
+let d;
+try{d=GMQHeat.restore(JSON.parse(localStorage.getItem(key)))}catch{}
+function show(scan){
+ d=scan;d.started=true;
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(d))}catch{}};
+ save();box.replaceChildren();mountHeat(box,d,save);
+}
+show(d||GMQHeat.example());
+document.getElementById('again').onclick=()=>{
+ if((!GMQHeat.cool(d)||d.stage==='double')&&(d.bars.some(Boolean)||d.tries.length)&&
+    !confirm('Leave this scan and start a new one?'))return;
+ show(GMQHeat.fresh());
+};
+</script></html>

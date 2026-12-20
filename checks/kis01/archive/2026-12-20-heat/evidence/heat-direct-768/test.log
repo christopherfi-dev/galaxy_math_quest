@@ -1,0 +1,9 @@
+room dock
+room shield
+room engine
+room shield
+room engine
+Heat {'spots': [8, 4, 3, 2], 'other': 3, 'bars': [8, 4, 3, 2], 'stage': 'cool', 'draft': '6', 'help': [], 'tries': [{'stage': 'bars', 'value': [8, 4, 3, 2], 'helped': False}, {'stage': 'first', 'value': 0, 'helped': False}, {'stage': 'gap', 'value': 6, 'helped': False}], 'started': True}
+room shield
+room dock
+PASS heat-direct
