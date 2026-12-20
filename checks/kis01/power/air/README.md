@@ -1,5 +1,7 @@
 # Emergency Power · Can you get the air moving?
 
+**Revised after Marc’s phone trial** · [Match an exact value and count Pip’s tray](TRAY.md). This page records the first version. The old question about “more ones” allowed both answers.
+
 **Owner review trial a7e5e6f · Power Bay · 20 December 2026**
 
 [Practice](../../archive/2026-12-20-air/Emergency-Power.html) · [Station](../../archive/2026-12-20-air/KIS-Emergency-Power.html) · [Rebuild and check](../../connected/README.md#rebuild-the-local-walk) · [Original KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

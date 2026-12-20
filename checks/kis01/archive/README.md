@@ -116,6 +116,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Practice](2026-12-20-air/Emergency-Power.html) · [Station](2026-12-20-air/KIS-Emergency-Power.html) · [Before](2026-12-20-air/before/) · [Evidence](2026-12-20-air/evidence/) · [Design](../power/air/README.md) · [Manifest](2026-12-20-air/files.tsv). At a7e5e6f all 15 jobs have playable interactions. Test both air systems from one stock of batteries and check the ribbon and room words.
 
+## 20 December 2026 · Pip’s tray
+
+[Practice](2026-12-20-tray/Pips-Tray.html) · [Station](2026-12-20-tray/KIS-Pips-Tray.html) · [Recreated earlier screens](2026-12-20-tray/before/) · [Evidence](2026-12-20-tray/evidence/) · [Design](../power/air/TRAY.md) · [Manifest](2026-12-20-tray/files.tsv). At b228cc8 match exactly ten smaller units. Keep the child's verified count beside the goal. Append `?try=tray` to the served practice URL for the separately saved review.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

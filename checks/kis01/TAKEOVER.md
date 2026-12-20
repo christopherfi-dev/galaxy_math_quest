@@ -2,11 +2,11 @@
 
 ## Current station walk · 20 December 2026
 
-[Emergency Power at a7e5e6f](power/air/README.md) · [Practice](archive/2026-12-20-air/Emergency-Power.html) · [Station](archive/2026-12-20-air/KIS-Emergency-Power.html) · [All 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Pip’s tray at b228cc8](power/air/TRAY.md) · [Practice](archive/2026-12-20-tray/Pips-Tray.html) · [Station](archive/2026-12-20-tray/KIS-Pips-Tray.html) · [All 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
 Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the permanent register and role handoff at one revision. Always push and verify every deliverable. Owner-only previews use /air/ for Emergency Power and /station/ for the walk. Keep /power/, /power/?crew=1, /power/?crew=pair, /signal/, /fuel/ and / working. No classroom or public change.
 
-**New proposal** · The three robot introductions and five radio robots stay in place. Try the separate fan with the red ribbon in Power Bay. Preserve both original reserve readings and exchanges. Pip starts the tray and the cadet supplies the missing ones or tens. No computed sum is shown. Marc has yet to review this division of the work. Ask a pupil to point out what Pip already put in and explain why the second job has fewer batteries.
+**Owner phone correction** · Marc pointed out that a hundred can be broken into a hundred ones. The earlier wording made his choice valid. He also chose 10 from the full row without seeing how much Pip had already packed. Compare the [old screens](archive/2026-12-20-tray/before/) with the [new trial](power/air/TRAY.md). Ask for exactly ten ones or ten tens. Let the child enter Pip’s tray value. Keep that verified count visible beside the goal while they choose what to add. Never compute the missing amount on screen. Use /air/?try=tray for an isolated review after the first reading. Test whether the new step helps a pupil explain why the first tray needs three more ones. The earlier reserve, radio robots, launch and story decisions remain in force.
 
 **A concrete review failure** · The first walk passed but [the room claimed that the running pumps were off](archive/2026-12-20-air/before/old-message.jpg). The [corrected return](archive/2026-12-20-air/evidence/station/390-lit.jpg) uses the Tally reading guard when a system changes. Check the room after leaving every activity. A correct internal state can still tell the child the wrong story.
 

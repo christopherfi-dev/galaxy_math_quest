@@ -42,7 +42,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | Navigation | Cargo Load | Choose the supplies, weigh the lift and see the Power route clear. Keep the manifest for Voltara. |
 | Power | Circuit Connection | Pick wires by place value. Only the matching circuit powers the ship. |
 | Power | Power Allocation | [Break apart](power/swap/LIGHTS.md). Practise with three robots. Power five radios in any order. The final pair each need a light and a radio. Choose a signal and tell Jo about the reply. |
-| Power | Emergency Power | [Test the spare batteries](power/air/README.md). Separate value from count. Break apart a ten for life support, read what remains, then open a hundred for the pumps. Watch the ribbon. |
+| Power | Emergency Power | [Pip’s tray](power/air/TRAY.md). Match exactly ten ones or ten tens, read Pip’s contribution, then choose what to add. Keep the actual reserve and the moving ribbon. |
 
 ## What would change our minds?
 

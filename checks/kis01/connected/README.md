@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Pip’s tray at `b228cc8`** · [Walk](../archive/2026-12-20-tray/KIS-Pips-Tray.html) · [Emergency Power](../archive/2026-12-20-tray/Pips-Tray.html) · [Two confusing screens](../power/air/TRAY.md). Pick the fan in Power Bay. Match the value of exactly ten ones, count Pip’s tray and decide what to add.
+
 **All 15 jobs playable at `a7e5e6f`** · [Walk](../archive/2026-12-20-air/KIS-Emergency-Power.html) · [Emergency Power](../archive/2026-12-20-air/Emergency-Power.html) · [Observations and screenshots](../power/air/README.md). Clear the Navigation cargo lift. In Power Bay find the fan with the red ribbon on the right. Check what the room says before and after the air moves.
 
 **Fourteen of 15 jobs at `7aad044`** · [Walk](../archive/2026-12-20-lights/KIS-Break-Apart.html) · [Practice and mission](../archive/2026-12-20-lights/Break-Apart.html) · [Break apart and the last two robots](../power/swap/LIGHTS.md). At the robot panel in Power Bay, power the lights on the final pair. Try Jo after the call.
@@ -123,6 +125,7 @@ mkdir -p "$work/air" "$work/evidence/old-air"
 python3 -B ../flight-checks/air_reference.py "$work/kis.html" "$work/evidence/old-air"
 python3 -B ../power/air/pack.py "$work/air/Air.html"
 python3 -B ../power/air/check.py "$work/air"
+python3 -B ../power/air/upgrade.py "$work/air"
 python3 -B check.py "$work/connected.html" air --out "$work/evidence/air-390" --width 390
 node ../power/swap/model.test.js
 node ../power/swap/crew.test.js

@@ -30,7 +30,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 | Navigation · trolley | Navigation · Cargo Load | “Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.” Retain all 11 valid loads. |
 | Power · wire board | Power · Circuit Connection | “Look at the number. Connect one wire for each place.” Keep the first board solved on return. |
 | Power · robot panel | Power · Power Allocation † | [Call Earth](../power/swap/LIGHTS.md). Three practice exchanges lead to five robots. The last two each share batteries between a light and a radio. |
-| Power · fan and spare cells | Power · Emergency Power | [Test spare power](../power/air/README.md). Help Pip run life support and the air pumps from the same supply. |
+| Power · fan and spare cells | Power · Emergency Power | [Test spare power](../power/air/TRAY.md). Help Pip run life support and the air pumps from the same supply. |
 | Mess · kitchen, mug shelf and photos | Free exploration | Choose a mug, talk to Bea or look in the fridge. Keep the social space free of compulsory tasks. |
 
 **Two sensible routes.** A pilot can inspect the cradle, cross to Shield for two practices and choose a part. A pilot following the trolley can finish Navigation and walk through to Power. Neither route requires finding a person or solving the mystery. The order is the child's. Other cadets must have independent state. Cargo still guards Power. Chart scanning, adding a part and departing are separate choices. Preserve the standard part or draw, the reveal, the warning, Voltara and the unanswered Tally mystery.

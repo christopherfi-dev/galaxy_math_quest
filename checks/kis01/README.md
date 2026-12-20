@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Pip’s tray at `b228cc8`** · [Practice](archive/2026-12-20-tray/Pips-Tray.html) · [Updated station](archive/2026-12-20-tray/KIS-Pips-Tray.html) · [Marc’s phone case and revised questions](power/air/TRAY.md) · [Resume](TAKEOVER.md)
+
 **All 15 jobs have playable interactions at `a7e5e6f`** · [Walk the station](archive/2026-12-20-air/KIS-Emergency-Power.html) · [Test spare power](archive/2026-12-20-air/Emergency-Power.html) · [What changed](power/air/README.md) · [Resume](TAKEOVER.md)
 
 **Break apart at `7aad044`** · [Try the robots](archive/2026-12-20-lights/Break-Apart.html) · [Station](archive/2026-12-20-lights/KIS-Break-Apart.html) · [Why the last two have lights](power/swap/LIGHTS.md) · [Resume](TAKEOVER.md)
@@ -38,7 +40,7 @@ The [room plan](discoveries/ROOMS.md) places 15 activities. At `a7e5e6f` **all 1
 | Engine Core | Engine Plugs, Heat Scan, Star Map in Survey |
 | Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay |
 | Navigation | Cargo Load, Fuel Calculation, Coordinate Plotting |
-| Power | Circuit Connection, Power Allocation (Break apart and Call Earth), [Emergency Power](power/air/README.md) |
+| Power | Circuit Connection, Power Allocation (Break apart and Call Earth), [Emergency Power](power/air/TRAY.md) |
 
 The [design process](../../WORLD_DESIGN.md) pairs working maths with watching a first player. The art is temporary. Keep secrets optional and check an ordinary walk between activities. Use the [role trials](../tally07/REVIEW_LOG.md#17-december-2026--two-fresh-role-trials-on-1b5d6cfe) to distinguish a reviewer who knows the issue from someone exploring unaided.
 
