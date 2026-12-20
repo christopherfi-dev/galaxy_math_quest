@@ -9,9 +9,9 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
 #closeLook .signalDesk button.sigGold{background:linear-gradient(#ffe797,#ffc259);border-color:#fff3bf;color:#13223c;box-shadow:0 3px #995d2c}
 #closeLook .signalDesk button:focus-visible{outline:3px solid #ffdf91;outline-offset:2px}
 #closeLook .signalDesk button:active{transform:translateY(1px)}
-.signalDesk .sigHead,.signalDesk .sigProgress,.signalDesk .sigLegend,.signalDesk .sigBar,.signalDesk .sigStrip,.signalDesk .sigEntry{display:flex;align-items:center;gap:8px}
+.signalDesk .sigHead,.signalDesk .sigBar{display:flex;align-items:center;gap:8px}
 .signalDesk .sigHead{margin-bottom:10px}
-.signalDesk .sigHead strong{font:800 14px/1.2 system-ui,sans-serif;color:#88f5de;letter-spacing:1.7px;margin-right:auto}
+.signalDesk .sigHead strong{font:800 14px/1.2 system-ui,sans-serif;color:#88f5de;letter-spacing:1px;margin-right:auto}
 #closeLook .signalDesk .sigHead button,#signalDemo footer button{font-size:15px;background:#0d2843}
 .signalDesk .sigFeature,.signalDesk .sigLayout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:22px}
 .signalDesk .sigText,.signalDesk .sigSide{display:grid;gap:14px;min-width:0}
@@ -25,94 +25,67 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
 .signalDesk .sigTitle:focus{outline:none!important}
 .signalDesk .sigLead,.signalDesk .sigQuote{font-size:clamp(18px,2.1vw,22px);max-width:38em}
 .signalDesk .sigQuote{color:#9df2e4}
-.signalDesk .sigProgress{color:#82f4dc;font-size:17px}
-.signalDesk .sigProgress strong{margin-right:auto}
-.signalDesk .sigProgress i{background:#05172a;width:8%;height:9px;border-radius:8px;border:1px solid #427296}
-.signalDesk i.sigNext{background:#ffc76a}
-.signalDesk i.sigLit{background:#75f6e0}
-.signalDesk .sigPanel{grid-area:1/1;min-width:0;width:100%;max-width:min(540px,70dvh);margin:auto}
-.signalDesk .sigChart{overflow:hidden;border-radius:17px;border:1px solid #6797ba;background:#0a1833}
-.signalDesk .sigGrid [data-point]{cursor:crosshair;touch-action:manipulation}
-.signalDesk .sigLegend{justify-content:space-between;color:#aae3ee;font-size:16px;margin:6px 1px 0}
-.signalDesk .sigLegend span:last-child,.signalDesk .sigNotice{color:#ffe19b}
-.signalDesk .sigLegend span:nth-child(2){color:#8df4df}
-.signalDesk .sigStrip{background:#102742;padding:12px 8px;justify-content:space-around;border:1px solid #426887;border-radius:12px}
-.signalDesk .sigStrip strong{color:#a8c8e5;font-size:16px}
-.signalDesk .sigStrip span{font-size:21px;font-weight:800}
-.signalDesk .sigEntry button,.signalDesk .sigBar .sigGold{flex:1}
-#closeLook .signalDesk .sigEntry button{display:flex;justify-content:space-between;align-items:center;gap:4px;background:#091c33;color:#c3ddfa}
-#closeLook .signalDesk .sigEntry button[aria-pressed=true]{border-color:#83f6e1;box-shadow:inset 0 0 0 1px #83f6e1;color:#93f9e5}
-.signalDesk .sigEntry strong{color:white;font-size:24px}
-.signalDesk .sigPad{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
-#closeLook .signalDesk .sigPad button{padding:5px 0;font-size:20px}
-.signalDesk .sigNotice{font-size:17px;min-height:2.65em}
 .signalDesk .sigRows{max-width:680px;display:grid;gap:8px;margin:14px 0}
 .signalDesk .sigRow{display:grid;grid-template-columns:23% 1fr auto;padding:16px 14px;border-radius:12px;gap:4px;background:#112b48;border:1px solid #487394}
 .signalDesk .sigRow.sigCurrent{background:#224764;border-color:#ffc266;color:#ffe39c}
 .signalDesk .sigNote,.signalDesk>.sigLead{margin:12px 0}
-@media(min-width:701px) and (max-width:920px){
- .signalDesk .sigLayout{grid-template-columns:1fr 1fr;gap:13px}
- .signalDesk .sigSide{gap:10px}
- #closeLook .signalDesk .sigBar button{padding-inline:7px;font-size:16px}
- .signalDesk .sigLegend{font-size:14px}
+.signalDesk .sigPlaying,.signalDesk .sigHead strong{text-transform:uppercase}
+.signalDesk .sigPlaying .sigHead strong{color:#90f7df}
+.signalDesk .sigLayout{grid-template-columns:minmax(0,548px) minmax(300px,1fr)}
+.signalDesk .sigChart{grid-area:1/1;border:1px solid #5979ae;border-radius:20px;overflow:hidden;background:#061126;width:min(100%,72dvh);margin:auto}
+.signalDesk .sigGrid [data-point]{cursor:pointer;touch-action:manipulation}
+.signalDesk .sigPair,.signalDesk .sigResult{display:flex;gap:9px;align-items:center;font-size:clamp(18px,2.1vw,23px);font-weight:780}
+.signalDesk .sigPair>div{border-radius:13px;flex:1;padding:12px 4px;text-align:center}
+.signalDesk .sigX{color:#a9f0ff;border:1px solid #4499c6;background:#103e60}
+.signalDesk .sigY{color:#ffe09e;border:1px solid #bd8e43;background:#473624}
+.signalDesk .sigPair .sigChosen{background:#624d27;border-color:#ffe99c}
+.signalDesk .sigResult{color:#f0f9ff}
+.signalDesk .sigTip{color:#c5e5fa;min-height:2.65em}
+.signalDesk .sigRetry{color:#ffce9a}
+.signalDesk .sigBar button{flex:auto}
+.signalDesk .sigBar{max-width:560px}
+.signalDesk .sigBar [data-sig=help]{color:#acf5eb}
+@media(min-width:701px) and (max-width:920px) and (min-height:860px){
+ .signalDesk .sigLayout{display:grid;grid-template-columns:1fr;gap:10px}
+ .signalDesk .sigSide{display:contents}
+ .signalDesk .sigChart{grid-area:3/1;width:min(96%,60dvh)}
+ .signalDesk .sigLayout .sigTitle,.signalDesk .sigTip,.signalDesk .sigResult{text-align:center;justify-content:center}
+ .signalDesk .sigBar,.signalDesk .sigPair{width:min(96%,60dvh);margin:auto;max-width:none}
+ .signalDesk .sigTip{min-height:1.4em}
 }
 @media(max-width:700px){
- dialog#closeLook:has(.signalDesk){padding:8px}
+ dialog#closeLook:has(.signalDesk){width:97vw;padding:8px}
  #closeLook .signalDesk{font-size:16px;line-height:1.22}
  #closeLook .signalDesk button,#closeLook:has(.signalDesk) .return,#signalDemo footer button{font-size:15px;padding:6px 9px;min-height:44px}
  #closeLook .signalDesk .sigHead button,#signalDemo footer button{font-size:14px;padding:5px 9px}
- .signalDesk .sigHead{gap:5px;margin-bottom:5px}
- .signalDesk .sigHead strong{font-size:12px;letter-spacing:1px}
- .signalDesk .sigLayout,.signalDesk .sigFeature{display:flex;flex-direction:column;align-items:stretch;gap:10px}
- .signalDesk .sigFeature{gap:18px}
- .signalDesk .sigSide,.signalDesk .sigText{gap:12px}
- .signalDesk .sigLayout.sigActive{gap:5px}
- .signalDesk .sigActive .sigSide{display:contents}
- .signalDesk .sigActive .sigPanel{order:1;max-width:min(100%,40svh)}
- .signalDesk .sigPrompt,.signalDesk .sigEntry,.signalDesk .sigPad,.signalDesk .sigBar,.signalDesk .sigNotice{order:2}
- .signalDesk .sigActive .sigLegend{display:none}
- .signalDesk .sigTitle{font-size:22px}
+ .signalDesk .sigHead{gap:5px;margin-bottom:6px}
+ .signalDesk .sigHead strong{font-size:13px;letter-spacing:.7px}
+ .signalDesk .sigLayout,.signalDesk .sigFeature{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+ .signalDesk .sigFeature{gap:16px}
+ .signalDesk .sigText{gap:12px}
+ .signalDesk .sigSide{display:contents}
+ .signalDesk .sigChart{order:1;width:min(100%,max(259px,calc(100dvh - 296px)))}
+ .signalDesk .sigTip,.signalDesk .sigLayout .sigBar{order:2}
+ .signalDesk .sigTip,.signalDesk .sigLayout .sigTitle,.signalDesk .sigResult{text-align:center;justify-content:center}
+ .signalDesk .sigTitle{font-size:21px}
  .signalDesk .sigText .sigTitle{font-size:27px}
- .signalDesk .sigProgress{font-size:14px}
- .signalDesk .sigStrip{padding:6px}
- .signalDesk .sigStrip span{font-size:17px}
- .signalDesk .sigStrip strong,.signalDesk .sigPrompt,.signalDesk .sigRow{font-size:15px}
- .signalDesk .sigPad{gap:5px}
- #closeLook .signalDesk .sigPad button{font-size:18px}
- .signalDesk .sigNotice{font-size:15px;min-height:2.44em}
- .signalDesk .sigEntry strong{font-size:21px}
- .signalDesk .sigRow{padding:14px 7px}
+ .signalDesk .sigPair>div{padding:8px 4px}
+ .signalDesk .sigTip{display:grid;align-items:center;min-height:2.44em}
+ .signalDesk .sigRow{padding:14px 7px;font-size:15px;grid-template-columns:27% 1fr auto}
+ .signalDesk .sigResult{font-size:17px}
 }
-@media(min-width:921px) and (min-height:750px){
- .signalDesk .sigLayout{grid-template-columns:minmax(0,522px) minmax(360px,1fr);gap:16px}
-}
-@media(min-width:701px) and (max-width:920px) and (min-height:950px){
- .signalDesk .sigLayout.sigActive{grid-template-columns:1fr 1fr;gap:7px 12px}
- .signalDesk .sigActive .sigSide{display:contents}
- .signalDesk .sigActive .sigTitle{grid-area:1/1}
- .signalDesk .sigActive .sigProgress{grid-area:1/2}
- .signalDesk .sigActive .sigOrigin{grid-area:2/1}
- .signalDesk .sigActive .sigStrip{grid-area:2/2;padding:7px}
- .signalDesk .sigActive .sigPanel{grid-area:3/1/4/3;max-width:min(522px,51dvh)}
- .signalDesk .sigPrompt{grid-area:4/1;font-size:16px}
- .signalDesk .sigEntry{grid-area:5/1}
- .signalDesk .sigPad{grid-area:4/2/6/3}
- .signalDesk .sigBar{grid-area:6/2}
- .signalDesk .sigNotice{grid-area:6/1;font-size:16px}
+@media(max-width:700px) and (max-height:700px){
+ .signalDesk .sigLayout{gap:4px}
+ .signalDesk .sigTitle{font-size:19px}
+ .signalDesk .sigPair>div{padding:5px 3px}
+ .signalDesk .sigTip{font-size:15px}
+ .signalDesk .sigFeature,.signalDesk .sigText{gap:9px}
+ .signalDesk .sigLead,.signalDesk .sigQuote{font-size:17px}
+ .signalDesk .sigText .sigTitle{font-size:22px}
+ .signalDesk .sigRow{padding:10px 7px}
+ .signalDesk .sigChart{width:min(100%,max(260px,calc(100dvh - 270px)))}
 }
 @media(prefers-reduced-motion:no-preference){
- .signalDesk .sigFrame{animation:sigDevelop .4s ease-out}
- @keyframes sigDevelop{from{opacity:.7;filter:brightness(1.15)}to{opacity:1;filter:none}}
-}
-/* Leave all the answer keys in reach when a phone's browser bars are open. */
-@media(max-width:700px) and (max-height:735px){
- .signalDesk:has(.sigActive){position:relative}
- .signalDesk:has(.sigActive) .sigHead strong{visibility:hidden}
- .signalDesk .sigActive .sigProgress{position:absolute;left:0;top:12px;color:#8bf3df}
- .signalDesk .sigProgress i,.signalDesk .sigNotice:empty,.signalDesk .sigActive:has(.sigNotice:not(:empty)) .sigPrompt{display:none}
- .signalDesk .sigLayout.sigActive{gap:2px}
- .signalDesk .sigNotice{order:1;font-size:14px;min-height:0}
- .signalDesk .sigActive .sigTitle{font-size:20px}
- .signalDesk .sigStrip{padding:4px 7px}
- .signalDesk .sigActive .sigPanel{max-width:min(100%,max(240px,min(40svh,calc(100svh - 368px))))}
+ .signalDesk .sigCount{animation:countRing .44s backwards}
+ @keyframes countRing{from{opacity:0}to{opacity:1}}
 }

@@ -3,20 +3,20 @@
 let signalView;
 const signalLog=s.signalLog=GMQSignal.restore(s.signalLog)||GMQSignal.fresh();
 function signalFace(){
- const d=signalLog,stops=[d.home,...d.stops];
+ const d=signalLog,stops=d.stops.length?d.stops:[[5,5]];
  const pos=([x,y])=>[11+7.8*x,78-6.8*y];
- const [x,y]=pos(GMQSignal.here(d));
+ const [x,y]=pos(stops.at(-1));
  return rect(0,0,100,100,'#577693',6,'#95cbea',3)+rect(5,8,90,78,'#0a203d',3)+
    many(6,i=>path('M'+(11+i*15.6)+' 10V78M11 '+(10+i*13.6)+'H89','none','#315573',.8))+
    path('M'+stops.map(p=>pos(p).join(' ')).join('L'),'none',ice,2)+
-   (GMQSignal.day(d)?circle(x,y,6,'none',ice,2)+circle(x,y,2,sun,'none'):
+   (GMQSignal.remaining(d)?circle(x,y,6,'none',ice,2)+circle(x,y,2,sun,'none'):
     at(x,y,1,path('M0 -14L2 -4L8 0L2 4L0 14L-2 4L-8 0L-2 -4Z',sun,white,1)))+
    (!d.opened?rect(65,16,23,32,sun,4)+circle(77,32,7,ink,white,2)+circle(78,30,2,ice,'none'):'')+
-   rect(42,90,16,5,GMQSignal.day(d)?sun:ice,2);
+   rect(42,90,16,5,GMQSignal.remaining(d)?sun:ice,2);
 }
 function inspectSignal(){
- const d=signalLog,done=!GMQSignal.day(d);
- say(!d.opened?'Scout is missing. Its last photo is on the flight map.':done?'The star marks Scout’s last message. We still haven’t heard from Scout.':'Scout’s flight plan is still open.',[
+ const d=signalLog,done=!GMQSignal.remaining(d);
+ say(!d.opened?'Scout is missing. Its last photo is on the flight map.':done?'The star marks Scout’s last message. We still haven’t heard from Scout.':'Your star map is still open.',[
    [!d.opened?'Look closer':done?'Look back':'Keep tracing',()=>{
      say('Scout’s last photo');
      signalView=mountSignal(panel(),d,()=>{
@@ -26,7 +26,7 @@ function inspectSignal(){
 }
 function askBeaAboutSignal(){
  const d=signalLog;
- const line=GMQSignal.day(d)?
+ const line=GMQSignal.remaining(d)?
    '“Scout sent us a photo every month. I keep hoping another one will come.”':
    '“Thanks for marking that star. I’ll keep listening for Scout.”';
  say(line,[['Back',bea],leave]);

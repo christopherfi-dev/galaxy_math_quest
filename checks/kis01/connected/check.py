@@ -482,8 +482,6 @@ def play(p,opts):
             def tap_point(x,y):
                 p.locator(f'.signalDesk [data-point="{x},{y}"]').tap()
                 fits()
-            def pair(x,y):
-                hit('field-0');hit('value-'+str(x));hit('value-'+str(y))
             def again(label):
                 saved=state();check('!badFeet.length')
                 p.reload(timeout=45000);reset();room('nav')
@@ -501,26 +499,26 @@ def play(p,opts):
             go('nav');photo('before')
             inspect('Look closer');photo('scout');hit('open');photo('first')
             route=state()
-            x,y=route['home']
-            for j,(dx,dy) in enumerate(reversed(route['days'])):
+            for j,(x,y) in enumerate(route['signals']):
                 if j==0:
                     hit('log');photo('log');hit('log')
-                    tap_point(x+dx,y+dy);pair(x+dx,y+dy);hit('check');photo('forward')
-                    assert 'other way' in p.locator('.sigNotice').inner_text()
-                    hit('undo');hit('help')
-                x-=dx;y-=dy
-                tap_point(x,y)
-                if j==0:
-                    pair(y,x);hit('check');photo('swap')
-                    assert 'across first' in p.locator('.sigNotice').inner_text()
-                    hit('field-0');hit('value-'+str(x));hit('clear')
+                    tap_point(8,3);photo('miss')
+                    assert state()['miss']==[8,3]
+                    hit('undo');tap_point(x,0);photo('across')
+                    if y==1:assert 'first dot' in p.locator('.sigTitle').inner_text()
+                    tap_point(x,y+1);photo('high')
+                    assert 'Find '+str(y)+' up' in p.locator('.sigTitle').inner_text()
+                    assert 'Move 1 down' in p.locator('.sigTip').inner_text()
                     btn('Back to the room');go('dock');go('nav')
                     again('Keep tracing');photo('resume')
-                    assert state()['entry']==[x,None] and state()['marks'][-1]==[x,y]
-                    hit('value-'+str(y))
-                else:pair(x,y)
-                hit('check');assert state()['stops'][-1]==[x,y]
-                if j==0:photo('next')
+                    assert state()['across'] and state()['miss']==[x,y+1]
+                    hit('undo');hit('help')
+                elif j==1:
+                    tap_point(x,0)
+                tap_point(x,y)
+                assert state()['stops'][-1]==[x,y]
+                photo('found-'+str(j+1))
+                if j+1<len(route['signals']):hit('next')
             photo('star')
             def unresolved():
                 assert 'Scout is still missing' in p.locator('.signalDesk').inner_text()
@@ -531,10 +529,10 @@ def play(p,opts):
             again('Look back');unresolved()
             hit('brief');photo('photo');hit('open');unresolved()
             btn('Back to the room');photo('after')
-            assert route['days']==state()['days']
+            assert route['signals']==state()['signals']
             check('!rehearsal.story.loaded && !rehearsal.story.scanned && !rehearsal.story.seenPhoto')
             assert cards==e('S.cards.length')
-            print('Days',len(route['days']),'origin',route['home'],'stops',state()['stops'],'Scout missing')
+            print('Photos',len(route['signals']),'stops',state()['stops'],'Scout missing')
             go('dock');go('mess')
             ask('bea','keep listening for Scout')
         elif opts.journey=='fuel':

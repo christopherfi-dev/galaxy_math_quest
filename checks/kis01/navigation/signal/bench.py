@@ -15,7 +15,7 @@ footer{display:flex;align-items:center;justify-content:space-between;border-top:
 footer span{color:#b8dae6;font-size:14px}
 """+(here/'game.css').read_text()+"""</style>
 <main id="signalDemo"><div id="closeLook"></div>
-<footer><span>Coordinate Plotting · Practice</span><button id="again">New plan</button></footer></main>
+<footer><span>Coordinate Plotting · Practice</span><button id="again">New map</button></footer></main>
 <script>"""+scripts+"""
 const key='gmq-navigation-signal-01',box=document.getElementById('closeLook');
 let model,view;
@@ -27,7 +27,7 @@ function show(d){
 }
 show(model||GMQSignal.example());
 document.getElementById('again').onclick=()=>{
- if((model.opened||model.stops.length||model.marks.length||model.entry.some(n=>n!==null))&&GMQSignal.day(model)>0&&!confirm('Start a new flight plan? This clears your route.'))return;
+ if((model.opened||model.stops.length)&&GMQSignal.remaining(model)>0&&!confirm('Start a new star map? This clears your route.'))return;
  show(GMQSignal.fresh());
 };
 </script></html>"""
