@@ -7,8 +7,8 @@ function mountRepair(root,state,{write,leave,replay}){
  const wording={
    find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
    balance:['Close the gap. Share the 60 units equally.','Tap a section that can give 1 unit.'],
-   order:['No gaps! Each section has 12 units.','How many more units will fill the whole shield?'],
-   share:['You got 35 repair units. Share them equally.','How many will you add to each of the 5 sections?'],
+   order:['No gaps! Each section has 12 units.','How many more units fill the shield?'],
+   share:['The repair energy is here!','Share 35 units equally across 5 sections.'],
    fixed:['The shield is full!','Each section had 12. You added 7 to each.'],
    tested:['The shield held! Shuttle 3 is safe.','All 5 sections have 19 units each.']
  };
@@ -22,6 +22,7 @@ function mountRepair(root,state,{write,leave,replay}){
  root.tabIndex=-1;
  root.innerHTML=`<header><h2>Shield repair</h2><button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button type="button" class="sr-help">Help</button></header>
  <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>95</strong></span></div>
+ <div class="sr-stock" hidden><span>Repair units</span><strong role="status"></strong></div>
  <div class="sr-scene"></div></div>
  <div class="sr-info"><p class="sr-context"></p><h3></h3></div>
  <div class="sr-work"></div>
@@ -32,7 +33,9 @@ function mountRepair(root,state,{write,leave,replay}){
  function read(){
    stop();
    const levels=state.phase==='find'||state.phase==='balance'?state.levels.join(', ')+'. ':'';
-   const words='Now '+R.sum(state.levels)+'. Full 95. '+levels+$('.sr-info').innerText+' '+msg.innerText;
+   const stock=state.phase==='share'&&state.method==='tap'?R.remaining(state)+' left. New units, '+state.groups.join(', ')+'. ':'';
+   const options=state.phase==='share'&&state.method==='choose'&&!help?' Tap to share, or enter a number. ':'';
+   const words='Now '+R.sum(state.levels)+'. Full 95. '+levels+$('.sr-info').innerText+' '+stock+options+msg.innerText;
    const u=new SpeechSynthesisUtterance(words);u.lang='en';u.rate=.88;audio.speak(u);
  }
  voice.hidden=!audio||!window.SpeechSynthesisUtterance;
@@ -58,11 +61,23 @@ function mountRepair(root,state,{write,leave,replay}){
  function type(k){
    R.key(state,k);write(state);note();
  }
+ function switchTo(which){
+   stop();R.method(state,which);write(state);draw();root.focus({preventScroll:true});
+ }
+ function tool(container,label,action,icon=''){
+   const button=window.document.createElement('button');
+   button.type='button';
+   if(icon)button.innerHTML='<svg viewBox="0 0 48 48" width="46" height="46" fill="none" aria-hidden="true">'+icon+'</svg>';
+   button.append(label);
+   button.onclick=action;
+   container.append(button);
+   return button;
+ }
  function act(){
    stop();
    if(help){help=false;draw();return}
    const prev=state.phase;
-   if(R.entry(state))R.submit(state);
+   if(R.entry(state)||prev==='share')R.submit(state);
    else if(state.phase==='balance')R.undo(state);
    else if(prev==='tested'&&replay)return replay();
    else if(R.complete(state))R.test(state);
@@ -83,13 +98,21 @@ function mountRepair(root,state,{write,leave,replay}){
  }
  function draw(action=''){
    const phase=state.phase;
+   const sharing=phase==='share'&&!help;
+   const picking=sharing&&state.method==='choose';
+   const tapping=sharing&&state.method==='tap';
+   const byNumber=sharing&&state.method==='number';
    root.dataset.step=phase;
+   root.dataset.method=phase==='share'?state.method:'';
    root.classList.toggle('sr-hinting',help);
    root.classList.toggle('sr-input',!help&&R.entry(state));
    root.classList.toggle('sr-healthy',R.complete(state));
    const now=R.sum(state.levels);
    $('.sr-gauge b').textContent=now;
    $('.sr-gauge i').style.width=100*now/R.full+'%';
+   $('.sr-gauge').hidden=tapping;
+   $('.sr-stock').hidden=!tapping;
+   if(tapping)$('.sr-stock strong').textContent=R.remaining(state)+' left';
    const scene=$('.sr-scene');
    scene.innerHTML=repairPicture(state,action);
    scene.querySelectorAll('[role="button"]').forEach(b=>{
@@ -99,13 +122,23 @@ function mountRepair(root,state,{write,leave,replay}){
        if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();select(+b.dataset.sector)}
      };
    });
-   const [intro,task]=help?hints[phase]:wording[phase];
+   let [intro,task]=help?hints[phase]:wording[phase];
+   if(byNumber){
+     intro='Share 35 units equally.';
+     task='How many will you add to each of the 5 sections?';
+   }
+   if(tapping){
+     intro='Share the 35 units equally.';
+     task=state.take?'Tap a section to take 1 back.':
+       R.ready(state)?'All 5 match! Send the energy.':
+       R.remaining(state)===0?'The groups don’t match. Take 1 back.':'Tap a section to add 1 unit.';
+   }
    $('.sr-context').textContent=intro;
    $('h3').textContent=!help&&phase==='balance'&&state.from!==null?
     'Where should that unit go? Tap a section.':task;
    work.replaceChildren();
    hint.hidden=help||R.complete(state);
-   main.hidden=!help&&phase==='find';
+   main.hidden=(!help&&phase==='find')||picking;
    main.disabled=false;
    main.textContent=help?'Back to repair':({
     balance:state.from!==null?'Cancel move':'Undo move',order:'Get energy',share:'Send energy',
@@ -116,9 +149,24 @@ function mountRepair(root,state,{write,leave,replay}){
      msg.textContent='';
      if(phase==='order')work.innerHTML='<div class="sr-jumps"><span>60</span><b>+ ?</b><span>90</span><b>+ ?</b><span>95</span></div>';
      if(phase==='share')work.innerHTML='<div class="sr-fives">'+Array.from({length:5},()=>'<span>+1</span>').join('')+'</div>';
+   }else if(picking){
+     const tap='<circle cx="24" cy="14" r="12" fill="#ffd16c"/><path d="M19 14h10m-5-5v10" stroke="#183451" stroke-width="3" stroke-linecap="round"/><path d="M21 31V20a3 3 0 0 1 6 0v7q14 0 12 9l-3 9H20L10 33q0-5 5-3l6 4Z" fill="#edfbff" stroke="#122942" stroke-width="2"/>';
+     const keypad='<rect x="7" y="3" width="34" height="42" rx="6" fill="#d3faff"/><rect x="12" y="8" width="24" height="8" rx="2" fill="#153854"/>'+
+       Array.from({length:9},(_,i)=>'<circle cx="'+(16+8*(i%3))+'" cy="'+(22+8*Math.floor(i/3))+'" r="2.6" fill="#1b4a68"/>').join('');
+     tool(work,'Tap to share',()=>switchTo('tap'),tap);
+     tool(work,'Enter a number',()=>switchTo('number'),keypad);
+     note();
+   }else if(tapping){
+     const take=tool(work,state.take?'Cancel':'Take 1 back',()=>{
+       stop();R.taking(state);write(state);draw();
+     });
+     take.disabled=!R.sum(state.groups);
+     tool(work,'Enter a number',()=>switchTo('number'));
+     note();
    }else if(R.entry(state)){
-     const equation=phase==='order'?'60 + <output aria-label="Extra units">?</output> = 95':'+ <output aria-label="Units to add">?</output> to each';
+     const equation=phase==='order'?'60 + <output aria-label="Extra units">?</output> = 95':'+ <output aria-label="Units to add">?</output> each';
      work.innerHTML='<div class="sr-equation">'+equation+'</div><div class="sr-grid"></div>';
+     if(byNumber)tool($('.sr-equation'),'Tap to share',()=>switchTo('tap'));
      for(const k of keys){
        const b=window.document.createElement('button');
        b.type='button';b.dataset.unit=k;

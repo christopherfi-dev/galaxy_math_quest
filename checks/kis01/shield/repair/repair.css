@@ -44,7 +44,7 @@
 #closeLook .sr-sector:focus-visible .sr-plate{stroke:white;stroke-width:5}
 #closeLook .sr-info{grid-area:info}
 #closeLook .sr-info p{margin:0 0 .48em;color:#d5eaf9;font:inherit}
-#closeLook .sr h3{margin:0;font:750 clamp(21px,2.4vw,28px)/1.2 system-ui,sans-serif;color:#ffe29a;letter-spacing:-.018em}
+#closeLook .sr h3{margin:0;font:800 clamp(22px,2.5vw,29px)/1.18 system-ui,sans-serif;color:#102842;letter-spacing:-.018em;background:#fff2c7;border-left:7px solid #ffc14c;padding:10px 13px;border-radius:3px 11px 11px 3px}
 #closeLook .sr-work{grid-area:work}
 #closeLook .sr-work:empty{display:none}
 #closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
@@ -58,13 +58,25 @@
 #closeLook .sr-healthy .sr-feedback{color:#8df1dc}
 #closeLook .sr .sr-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:nowrap}
 #closeLook .sr .sr-actions button{flex:auto;padding:9px 7px;min-height:52px}
-#closeLook .sr button.sr-main{background:linear-gradient(#ffe798,#ffbd58);box-shadow:inset 0 -3px #c27a3a55;border-color:#fff1b2;color:#10253d}
+#closeLook .sr button.sr-main{background:linear-gradient(#8ae3d4,#63c7bd);box-shadow:inset 0 -3px #175e7655;border-color:#bafbf4;color:#10253d}
 #closeLook .sr button:disabled{opacity:.48;cursor:default}
 #closeLook .sr[data-step=balance] .sr-main{background:#183750;color:white;border-color:#6795b3;box-shadow:none}
 #closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
 #closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
 #closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
 #closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
+#closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
+#closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
+#closeLook .sr .sr-gauge[hidden]{display:none}
+#closeLook .sr[data-method=tap] .sr-level,#closeLook .sr-plus{font:800 28px system-ui,sans-serif;pointer-events:none}
+#closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 20px);display:flex;align-items:center}
+#closeLook .sr[data-method=choose]:not(.sr-hinting) .sr-work,
+#closeLook .sr[data-method=tap]:not(.sr-hinting) .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#closeLook .sr[data-method=choose] .sr-work button{flex-direction:column;gap:8px;padding:17px 4px;border:2px solid #82b8d2}
+#closeLook .sr[data-method=choose] .sr-feedback{display:none}
+#closeLook .sr[data-method=tap] .sr-work button{padding:6px 4px}
+#closeLook .sr .sr-equation button{margin-left:auto;font-size:clamp(16px,1.8vw,20px)}
+#closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
 @media(prefers-reduced-motion:no-preference){
  #closeLook .sr-gauge i{transition:width .6s ease}
  #closeLook .sr-impact{animation:srStrike .86s ease-in both}
@@ -76,12 +88,19 @@
 }
 @media(max-width:740px),(max-aspect-ratio:9/10){
  #closeLook:has(.sr){width:min(97vw,604px);padding:clamp(9px,2.4vw,16px)}
- #closeLook .sr{grid-template-areas:"head" "display" "info" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
+ #closeLook .sr{grid-template-areas:"head" "info" "display" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
  #closeLook .sr .sr-gauge{padding:6px 11px;font-size:clamp(16px,3.5vw,20px)}
  #closeLook .sr .sr-dial{max-height:42dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 16px)}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:39dvh}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:20px;gap:6px}
+ #closeLook .sr[data-method=number] .sr-equation button{padding:4px 8px}
+ #closeLook .sr[data-method=number] output{min-width:2.5em;padding:4px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:10px 3px;font-size:16px}
+ #closeLook .sr .sr-stock{padding:6px 11px}
  #closeLook .sr.sr-input .sr-dial{max-height:30dvh}
  #closeLook .sr .sr-info{font-size:clamp(17px,4.65vw,22px)}
- #closeLook .sr h3{font-size:clamp(19px,5.1vw,25px)}
+ #closeLook .sr h3{font-size:clamp(20px,5.4vw,26px);padding:8px 10px}
  #closeLook .sr-info p{margin-bottom:5px}
  #closeLook .sr-grid{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
  #closeLook .sr-grid [data-unit=clear]{font-size:15px;padding:0}
@@ -97,7 +116,13 @@
  #closeLook .sr .sr-actions button,#closeLook .sr-grid button{min-height:44px}
  #closeLook .sr-grid{gap:4px}
  #closeLook .sr-info p{font-size:16px;margin-bottom:4px}
- #closeLook .sr h3{font-size:18px}
+ #closeLook .sr h3{font-size:18px;padding:6px 8px}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:34dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 12px)}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:6px 2px;gap:4px}
+ #closeLook .sr[data-method=choose] .sr-work svg{height:32px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:18px}
  #closeLook .sr .sr-equation{margin:0 0 5px;font-size:20px}
 }
 @media(max-width:350px){
@@ -108,7 +133,7 @@
  #closeLook .sr .sr-gauge{padding:4px 8px}
  #closeLook .sr h2{font-size:19px}
  #closeLook .sr .sr-info p{font-size:15px}
- #closeLook .sr h3{font-size:17px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
  #closeLook .sr .sr-feedback{font-size:15px}
  #closeLook .sr-grid [data-unit=clear]{font-size:14px}
 }
@@ -117,7 +142,11 @@
  #closeLook .sr{gap:5px 14px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}
  #closeLook .sr-info p{font-size:16px;margin-bottom:3px}
  #closeLook .sr .sr-dial{max-height:78dvh}
- #closeLook .sr h3{font-size:17px}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 10px)}
+ #closeLook .sr .sr-stock{padding:4px 9px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:5px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
  #closeLook .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
  #closeLook .sr-grid button,#closeLook .sr .sr-actions button{min-height:44px;padding:3px}
  #closeLook .sr .sr-equation{margin:0 0 4px;font-size:19px}

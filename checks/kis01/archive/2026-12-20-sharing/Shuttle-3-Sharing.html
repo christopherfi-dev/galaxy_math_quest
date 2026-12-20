@@ -1,0 +1,617 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Shuttle 3 · Shield repair</title>
+<style>
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 20% 25%,#164261,#041323 72%);color:white}
+#closeLook:has(.sr){
+  box-sizing:border-box;max-width:none;width:min(97vw,1050px);max-height:97dvh;
+  background:radial-gradient(ellipse at 92% 8%,#1a4764,transparent 65%),#0c223b;
+  border:2px solid #4e839e;border-radius:24px;color:#f2fbff;padding:clamp(11px,2.25vmin,22px);
+  font:600 clamp(17px,2.1vw,22px)/1.28 system-ui,sans-serif;overflow:auto;
+}
+#closeLook:has(.sr) #msg,#closeLook:has(.sr) .return,#closeLook .sr [hidden]{display:none}
+#closeLook .sr{
+ display:grid;width:100%;align-items:center;gap:12px clamp(16px,2.4vw,30px);min-width:0;
+ grid-template-areas:"display head" "display info" "display work" "display notice" "display actions";
+ grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+}
+#closeLook .sr:focus{outline:none}
+#closeLook .sr *{box-sizing:border-box}
+#closeLook .sr header{display:flex;align-items:center;gap:8px;grid-area:head;padding:0;margin:0;background:transparent}
+#closeLook .sr h2{font:800 clamp(21px,2.75vw,31px)/1.1 system-ui,sans-serif;letter-spacing:-.035em;color:#90efdf;margin:0 auto 0 0}
+#closeLook .sr button{
+ display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;
+ border-radius:13px;padding:9px 12px;border:1.5px solid #6993b0;cursor:pointer;touch-action:manipulation;
+ font:700 clamp(16px,1.9vw,21px)/1.15 system-ui,sans-serif;
+ background:linear-gradient(#21506f,#163752);color:#f3faff;
+}
+#closeLook .sr button.sr-voice{padding:0}
+#closeLook .sr button:focus-visible{outline:3px solid #94ffeb;outline-offset:2px}
+#closeLook .sr button:active{transform:translateY(1px)}
+#closeLook .sr .sr-display{
+ grid-area:display;width:100%;background:
+ radial-gradient(ellipse at 68% 88%,#37316caa,transparent 56%),
+ radial-gradient(ellipse at 0% 24%,#194869,transparent 60%),
+ radial-gradient(1px 1px at 22% 5%,#f9eeb2 85%,transparent 99%) 0 0/93px 77px,
+ radial-gradient(.9px .9px at 76% 52%,#98b3ea 85%,transparent 99%) 0 0/47px 59px,#081730;
+ border-radius:19px;overflow:hidden;border:1px solid #4f7197;
+}
+#closeLook .sr .sr-gauge{display:flex;align-items:center;gap:12px;background:#0b2038;padding:12px 15px;color:#c7def0;font-size:clamp(16px,1.85vw,21px)}
+#closeLook .sr-gauge b,#closeLook .sr-gauge strong{font-weight:850;font-size:1.22em;vertical-align:baseline;color:#fff}
+#closeLook .sr-gauge div{flex:1;height:15px;padding:2px;border:1px solid #64869e;background:#06152b;border-radius:12px;overflow:hidden}
+#closeLook .sr-gauge i{display:block;height:100%;border-radius:10px;background:linear-gradient(#aaf0ff,#409fe9)}
+#closeLook .sr-healthy .sr-gauge i{background:#70f5bf}
+#closeLook .sr-scene{width:100%;margin:auto}
+#closeLook .sr-dial{display:block;width:100%;max-height:70dvh;user-select:none}
+#closeLook .sr-level{font:800 35px system-ui,sans-serif;letter-spacing:-1px;pointer-events:none}
+#closeLook .sr-sector[role=button]{cursor:pointer;touch-action:manipulation}
+#closeLook .sr-sector:focus{outline:none}
+#closeLook .sr-sector:focus-visible .sr-plate{stroke:white;stroke-width:5}
+#closeLook .sr-info{grid-area:info}
+#closeLook .sr-info p{margin:0 0 .48em;color:#d5eaf9;font:inherit}
+#closeLook .sr h3{margin:0;font:800 clamp(22px,2.5vw,29px)/1.18 system-ui,sans-serif;color:#102842;letter-spacing:-.018em;background:#fff2c7;border-left:7px solid #ffc14c;padding:10px 13px;border-radius:3px 11px 11px 3px}
+#closeLook .sr-work{grid-area:work}
+#closeLook .sr-work:empty{display:none}
+#closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#closeLook .sr output{display:inline-block;min-width:3.15em;text-align:center;color:#abffed;background:#081a31;border:2px solid #71e9d7;border-radius:12px;padding:3px 9px;font-weight:800}
+#closeLook .sr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#closeLook .sr-grid button{font-size:clamp(20px,2.2vw,25px);min-height:clamp(46px,6.55vh,59px);padding:5px}
+#closeLook .sr-grid [data-unit=clear]{font-size:17px}
+#closeLook .sr .sr-feedback{grid-area:notice;margin:0;color:#ffcf8e;min-height:2.5em;display:flex;align-items:center;font-size:clamp(16px,1.85vw,20px)}
+#closeLook .sr-changes{display:flex;justify-content:space-evenly;width:100%;color:#94efdc;font-size:1.1em}
+#closeLook .sr-changes span:first-child{color:#ffe1a1}
+#closeLook .sr-healthy .sr-feedback{color:#8df1dc}
+#closeLook .sr .sr-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:nowrap}
+#closeLook .sr .sr-actions button{flex:auto;padding:9px 7px;min-height:52px}
+#closeLook .sr button.sr-main{background:linear-gradient(#8ae3d4,#63c7bd);box-shadow:inset 0 -3px #175e7655;border-color:#bafbf4;color:#10253d}
+#closeLook .sr button:disabled{opacity:.48;cursor:default}
+#closeLook .sr[data-step=balance] .sr-main{background:#183750;color:white;border-color:#6795b3;box-shadow:none}
+#closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
+#closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
+#closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
+#closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
+#closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
+#closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
+#closeLook .sr .sr-gauge[hidden]{display:none}
+#closeLook .sr[data-method=tap] .sr-level,#closeLook .sr-plus{font:800 28px system-ui,sans-serif;pointer-events:none}
+#closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 20px);display:flex;align-items:center}
+#closeLook .sr[data-method=choose]:not(.sr-hinting) .sr-work,
+#closeLook .sr[data-method=tap]:not(.sr-hinting) .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#closeLook .sr[data-method=choose] .sr-work button{flex-direction:column;gap:8px;padding:17px 4px;border:2px solid #82b8d2}
+#closeLook .sr[data-method=choose] .sr-feedback{display:none}
+#closeLook .sr[data-method=tap] .sr-work button{padding:6px 4px}
+#closeLook .sr .sr-equation button{margin-left:auto;font-size:clamp(16px,1.8vw,20px)}
+#closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .sr-gauge i{transition:width .6s ease}
+ #closeLook .sr-impact{animation:srStrike .86s ease-in both}
+ #closeLook .sr-bounce{animation:srGlow .5s ease-out both}
+ #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
+ @keyframes srStrike{0%{opacity:0;transform:translateY(-65px)}28%{opacity:1;transform:translateY(1px)}55%{opacity:1;transform:translate(16px,-17px)}100%{opacity:0;transform:translate(48px,-70px)}}
+ @keyframes srGlow{0%,100%{opacity:0}35%{opacity:1}}
+ @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook:has(.sr){width:min(97vw,604px);padding:clamp(9px,2.4vw,16px)}
+ #closeLook .sr{grid-template-areas:"head" "info" "display" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
+ #closeLook .sr .sr-gauge{padding:6px 11px;font-size:clamp(16px,3.5vw,20px)}
+ #closeLook .sr .sr-dial{max-height:42dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 16px)}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:39dvh}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:20px;gap:6px}
+ #closeLook .sr[data-method=number] .sr-equation button{padding:4px 8px}
+ #closeLook .sr[data-method=number] output{min-width:2.5em;padding:4px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:10px 3px;font-size:16px}
+ #closeLook .sr .sr-stock{padding:6px 11px}
+ #closeLook .sr.sr-input .sr-dial{max-height:30dvh}
+ #closeLook .sr .sr-info{font-size:clamp(17px,4.65vw,22px)}
+ #closeLook .sr h3{font-size:clamp(20px,5.4vw,26px);padding:8px 10px}
+ #closeLook .sr-info p{margin-bottom:5px}
+ #closeLook .sr-grid{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #closeLook .sr-grid [data-unit=clear]{font-size:15px;padding:0}
+ #closeLook .sr-grid button{min-height:clamp(46px,6.1dvh,56px);padding:2px}
+ #closeLook .sr .sr-equation{margin-bottom:7px}
+ #closeLook .sr .sr-actions button{min-height:48px}
+ #closeLook .sr .sr-feedback{font-size:clamp(16px,3.5vw,20px)}
+}
+@media(max-width:460px) and (max-height:760px){
+ #closeLook .sr{gap:6px}
+ #closeLook .sr.sr-input .sr-dial{max-height:25dvh}
+ #closeLook .sr .sr-dial{max-height:38dvh}
+ #closeLook .sr .sr-actions button,#closeLook .sr-grid button{min-height:44px}
+ #closeLook .sr-grid{gap:4px}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:4px}
+ #closeLook .sr h3{font-size:18px;padding:6px 8px}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:34dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 12px)}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:6px 2px;gap:4px}
+ #closeLook .sr[data-method=choose] .sr-work svg{height:32px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:18px}
+ #closeLook .sr .sr-equation{margin:0 0 5px;font-size:20px}
+}
+@media(max-width:350px){
+ #closeLook:has(.sr){width:99vw;max-height:99dvh;padding:6px}
+ #closeLook .sr{gap:4px}
+ #closeLook .sr.sr-input .sr-dial{max-height:21dvh}
+ #closeLook .sr .sr-dial{max-height:36dvh}
+ #closeLook .sr .sr-gauge{padding:4px 8px}
+ #closeLook .sr h2{font-size:19px}
+ #closeLook .sr .sr-info p{font-size:15px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr .sr-feedback{font-size:15px}
+ #closeLook .sr-grid [data-unit=clear]{font-size:14px}
+}
+@media(min-width:741px) and (max-height:600px){
+ #closeLook:has(.sr){padding:7px;width:99vw;max-height:99dvh}
+ #closeLook .sr{gap:5px 14px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .sr .sr-dial{max-height:78dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 10px)}
+ #closeLook .sr .sr-stock{padding:4px 9px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:5px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #closeLook .sr-grid button,#closeLook .sr .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .sr .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .sr .sr-gauge{padding:5px 8px}
+}
+
+@media(max-width:740px),(max-aspect-ratio:9/10),(min-width:741px) and (max-height:600px){
+ #closeLook .sr-grid [data-unit=back]{grid-column:6;grid-row:1}
+ #closeLook .sr-grid [data-unit=clear]{grid-column:6;grid-row:2}
+}
+
+</style></head><body><main id="closeLook"><div id="repairPanel"></div></main><script>
+// A single five-section shield. Its battery and the repair supply are
+// separate. Only an even charge of exactly 95 can restore the shuttle.
+const ShuttleRepair=(()=>{
+ const start=[14,12,8,14,12], sections=start.length, full=95;
+ const sum=values=>values.reduce((a,b)=>a+b,0);
+ const left=sum(start), limit=full/sections, missing=full-left;
+ const fresh=(offset=0)=>({
+   version:1,phase:'find',levels:start.map((_,i)=>start[(i+offset)%sections]),
+   from:null,moves:[],digits:'',reserve:0,notice:'',
+   method:'choose',groups:start.map(()=>0),take:false
+ });
+ const index=i=>Number.isInteger(i)&&i>=0&&i<sections;
+ const complete=m=>['fixed','tested'].includes(m.phase);
+ const balanced=m=>m.levels.every(n=>n===left/sections);
+ const entry=m=>m.phase==='order'||(m.phase==='share'&&m.method==='number');
+ // Both methods plan the same delivery. The shield stays at 60 until Send.
+ const remaining=m=>m.reserve-sum(m.groups);
+ const ready=m=>m.phase==='share'&&remaining(m)===0&&m.groups.every(n=>n===m.groups[0]);
+ function method(m,which){
+   if(m.phase!=='share'||!['tap','number'].includes(which))return;
+   m.method=which;m.take=false;m.notice='';
+ }
+ function taking(m){
+   if(m.phase==='share'&&m.method==='tap'&&sum(m.groups)){
+     m.take=!m.take;m.notice='';
+   }
+ }
+ function place(m,i){
+   if(m.method==='number')return;
+   m.method='tap';m.notice='';
+   if(m.take){
+     if(!m.groups[i])return fail(m,'Pick a section with a gold dot.');
+     m.groups[i]--;m.take=false;
+   }else if(remaining(m)>0)m.groups[i]++;
+   else if(!ready(m))fail(m,'Use “Take 1 back” to move a dot.');
+ }
+ function restore(data){
+   if(!data||data.version!==1||!['find','balance','order','share','fixed','tested'].includes(data.phase))return fresh();
+   const m={...fresh(),...data};
+   if(!Array.isArray(m.levels)||m.levels.length!==sections||
+       !m.levels.every(n=>Number.isInteger(n)&&n>=0&&n<=limit)||
+       sum(m.levels)!==(complete(m)?full:left)||
+       (m.phase==='find'&&[...m.levels].sort().join()!==[...start].sort().join())||
+       (['order','share'].includes(m.phase)&&!balanced(m))||m.reserve!==(m.phase==='share'?missing:0))return fresh();
+   m.levels=m.levels.slice();
+   m.moves=m.phase==='balance'&&Array.isArray(m.moves)?m.moves.filter(p=>Array.isArray(p)&&p.length===2&&p.every(index)).slice(-60):[];
+   if(m.phase!=='balance'||!index(m.from)||!m.levels[m.from])m.from=null;
+   if(!['order','share'].includes(m.phase)||typeof m.digits!=='string'||!/^\d{0,2}$/.test(m.digits))m.digits='';
+   if(m.phase==='share'){
+     // A saved entry in the original keypad-only build must still be visible.
+     if(!['choose','tap','number'].includes(data.method))m.method=m.digits?'number':'choose';
+     if(!Array.isArray(m.groups)||m.groups.length!==sections||
+         !m.groups.every(n=>Number.isInteger(n)&&n>=0)||remaining(m)<0)m.groups=fresh().groups;
+     else m.groups=m.groups.slice();
+     m.take=m.method==='tap'&&m.take===true&&sum(m.groups)>0;
+   }else{m.method='choose';m.groups=fresh().groups;m.take=false}
+   if(typeof m.notice!=='string')m.notice='';
+   return m;
+ }
+ function fail(m,line){m.notice=line}
+ function touch(m,i){
+   if(!index(i))return;
+   if(m.phase==='share')return place(m,i);
+   const a=m.levels;
+   if(m.phase==='find'){
+     if(a[i]!==Math.min(...a))return fail(m,'That section has '+a[i]+'. Find a smaller number.');
+     m.phase='balance';m.notice='';return;
+   }
+   if(m.phase!=='balance')return;
+   m.notice='';
+   if(m.from===null){
+     if(a[i]===0)return fail(m,'There is no energy here. Choose another section.');
+     m.from=i;return;
+   }
+   const j=m.from;
+   if(j===i){m.from=null;return}
+   if(a[i]>=limit)return fail(m,'This section is full. Pick a different one.');
+   a[j]--;a[i]++;m.from=null;
+   m.moves.push([j,i]);
+   if(m.moves.length>60)m.moves.shift();
+   if(balanced(m)){
+     m.phase='order';m.moves=[];
+   }
+ }
+ function undo(m){
+   if(m.phase!=='balance')return;
+   m.notice='';
+   if(m.from!==null){m.from=null;return}
+   const move=m.moves.pop();
+   if(!move)return;
+   const [a,b]=move;
+   if(m.levels[a]<limit&&m.levels[b]>0){m.levels[a]++;m.levels[b]--}
+ }
+ function key(m,k){
+   if(m.phase==='share'&&m.method==='choose'&&/^\d$/.test(k))method(m,'number');
+   if(!entry(m))return;
+   if(k==='clear')m.digits='';
+   else if(k==='back')m.digits=m.digits.slice(0,-1);
+   else if(/^\d$/.test(k)){
+     if(m.notice||m.digits.length>=2||m.digits==='0')m.digits='';
+     m.digits+=k;
+   }else return;
+   m.notice='';
+ }
+ function submit(m){
+   if(m.phase==='share'&&m.method==='tap'){
+     if(remaining(m)>0)return fail(m,'You have '+remaining(m)+' left to share.');
+     if(!ready(m))return fail(m,'Check the gold numbers. They need to match.');
+     return deliver(m,m.groups[0]);
+   }
+   if(!entry(m))return;
+   if(m.digits==='')return fail(m,'Choose a number first.');
+   const n=Number(m.digits);
+   if(m.phase==='order'){
+     const total=left+n;
+     if(total!==full)return fail(m,'That makes '+total+'. '+(total<full?'You need more.':'That is too much.'));
+     m.reserve=n;m.phase='share';
+   }else{
+     const cost=n*sections;
+     if(cost!==m.reserve){
+       if(n===limit)return fail(m,'19 is full. You have 12. How much do you add?');
+       return fail(m,cost<m.reserve?'That uses '+cost+'. You still have '+(m.reserve-cost)+'.':
+         'That takes '+cost+'. You only have '+m.reserve+'.');
+     }
+     return deliver(m,n);
+   }
+   m.digits='';m.notice='';
+ }
+ function deliver(m,n){
+   m.levels=m.levels.map(a=>a+n);
+   m.reserve=0;m.phase='fixed';m.notice='';m.digits='';
+   m.groups=fresh().groups;m.take=false;m.method='choose';
+ }
+ function test(m){if(complete(m))m.phase='tested'}
+ return {fresh,restore,complete,entry,touch,undo,key,submit,test,sum,left,full,limit,sections,missing,
+         remaining,ready,method,taking};
+})();
+if(typeof module==='object'&&module.exports)module.exports=ShuttleRepair;
+
+// One view throughout the repair. Energy is read from the same model that
+// moves the units. The pilot's orange ship stays parked in Arrival Dock.
+function repairPicture(m,action=''){
+ const {complete,limit}=ShuttleRepair;
+ const tapping=m.phase==='share'&&m.method==='tap';
+ const fixed=complete(m),move=m.phase==='balance',locate=move||m.phase==='find';
+ const interactive=locate||tapping;
+ const coord=(r,t)=>[210+r*Math.sin(t),200-r*Math.cos(t)].map(n=>n.toFixed(2)).join(' ');
+ const arc=(r,t,u)=>'M'+coord(r,t)+' A'+r+' '+r+' 0 0 1 '+coord(r,u);
+ const names=['Upper right','Right','Bottom','Left','Upper left'];
+ const low=Math.min(...m.levels);
+ const light= fixed?'#7affc8':'#74dcff';
+ const cells=m.levels.map((value,i)=>{
+   const mid=(i+.5)*2*Math.PI/5,half=Math.PI/5-.014,l=mid-half,r=mid+half;
+   const base=arc(170,l,r)+' L'+coord(94,r)+' A94 94 0 0 0 '+coord(94,l)+'Z';
+   const [x,y]=coord(132,mid).split(' ');
+   const chosen=m.from===i;
+   const gap=locate&&value===low;
+   const tint=chosen?'#ffd470':gap?'#ff8668':fixed?'#83ffcd':'#95ecff';
+   const paint=chosen?'held':gap?'weak':fixed?'full':'blue';
+   // A dark break in the outside edge is the weak spot. Close the break
+   // only when all five sections have the same charge.
+   const rim=gap?arc(174,l,mid-.21)+' '+arc(174,mid+.21,r):arc(174,l,r);
+   // Each dot is a new unit. No empty slots or preset stopping point give away the share.
+   const added=m.groups[i];
+   const dots=tapping?Array.from({length:added},(_,j)=>{
+     const row=Math.floor(j/18),column=j%18;
+     const count=Math.min(18,added-row*18);
+     const angle=mid+(column-(count-1)/2)*(count>12 ? .063 : .083);
+     const [cx,cy]=coord(row?194:183,angle).split(' ');
+     return '<circle class="sr-dot" cx="'+cx+'" cy="'+cy+'" r="5.4" fill="#ffda68" stroke="#573818" stroke-width="1.3"/>';
+   }).join(''):'';
+   const label=names[i]+' section, '+value+' units'+(tapping?', plus '+added:'');
+   const role=interactive?'role="button" tabindex="0"'+(move?' aria-pressed="'+chosen+'"':''):'role="img"';
+   return `<g class="sr-sector${chosen?' chosen':''}" data-sector="${i}" ${role} aria-label="${label}">
+     <path class="sr-plate" d="${base}" fill="url(#sr-${paint})" stroke="${tint}" stroke-width="2"/>
+     ${tapping?'':`<path d="${arc(101,l+.05,r-.05)}" stroke="#061e36" stroke-width="7" fill="none" stroke-linecap="round"/>
+     ${value?`<path d="${arc(101,l+.05,l+.05+(2*half-.1)*value/limit)}" fill="none" stroke="${tint}" stroke-width="6" stroke-linecap="round"/>`:''}
+     `}
+     <path d="${rim}" stroke="${tint}" stroke-linecap="round" stroke-width="6" fill="none" opacity=".9"/>
+     ${gap?`<g transform="rotate(${(i+.5)*72} 210 200)">
+       <path d="M175 29L193 41L204 34L217 47L226 36L245 29" stroke="#ff9467" stroke-width="4" fill="none"/>
+       <path d="M188 8l13 11m15 3l10 -11m-18 5l-1 -9" stroke="#ffcf75" stroke-width="4" stroke-linecap="round"/></g>`:''}
+     <text class="sr-level" x="${x}" y="${Number(y)+(tapping?-4:12)}" text-anchor="middle" fill="${chosen?'#122b45':'#fff'}">${value}</text>
+     ${tapping?`<text class="sr-plus" x="${x}" y="${Number(y)+25}" text-anchor="middle" fill="#ffe079">+${added}</text>${dots}`:''}
+   </g>`;
+ }).join('');
+ const rock=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">
+   <path d="M-20 -7L-8 -19L9 -18L20 -6L15 12L0 19L-17 10Z" fill="url(#sr-stone)" stroke="#241f36" stroke-width="2"/>
+   <path d="M-17 -6L-7 -16L9 -15L2 -10L-10 -3Z" fill="#ebba85"/>
+   <ellipse cx="6" cy="0" rx="8" ry="6" fill="#665365"/><circle cx="-7" cy="6" r="3" fill="#51425b"/>
+ </g>`;
+ const strike=action==='test'?Array.from({length:5},(_,i)=>`<g transform="rotate(${(i+.5)*72} 210 200)">
+  <g class="sr-impact" style="animation-delay:${i*.12}s">${rock(210,9,.72)}</g>
+  <path class="sr-bounce" style="animation-delay:${i*.12+.25}s" d="M183 28Q210 34 237 28" fill="none" stroke="#fffbc6" stroke-width="9" stroke-linecap="round"/></g>`).join(''):'';
+ return `<svg class="sr-dial ${action==='send'?'sr-charge':''}" viewBox="0 0 420 400" role="group" aria-label="Shuttle 3 and its five shield sections">
+ <defs>
+  ${[['blue','#205b86','#11395d'],['weak','#9c3f44','#512339'],['held','#ffe795','#ffb84e'],['full','#127969','#113d50'],['stone','#c09471','#594462'],['fin','#5fd7e6','#20618e']].map(([id,a,b])=>`<linearGradient id="sr-${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
+  <linearGradient id="sr-metal"><stop stop-color="#6188ac"/><stop offset=".27" stop-color="#f2f8ff"/><stop offset=".5" stop-color="#fff6df"/><stop offset="1" stop-color="#668fae"/></linearGradient>
+  <radialGradient id="sr-cabin" cx=".3" cy=".15" r=".9"><stop stop-color="#d4ffff"/><stop offset=".32" stop-color="#54cedf"/><stop offset="1" stop-color="#113664"/></radialGradient>
+  <radialGradient id="sr-glow"><stop stop-color="#143d5c"/><stop offset=".76" stop-color="#0b1a36"/><stop offset=".88" stop-color="${light}" stop-opacity=".26"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="210" cy="200" r="200" fill="url(#sr-glow)"/>
+ <circle cx="210" cy="200" r="187" fill="none" stroke="${light}" stroke-dasharray="1 7" stroke-width="3" opacity=".55"/>
+ ${rock(45,47,.85)}${rock(74,23,.36)}${rock(371,331,.67)}${rock(395,297,.32)}${rock(363,69,.44)}
+ ${cells}
+ <g aria-hidden="true" pointer-events="none">
+ <circle cx="210" cy="200" r="89" fill="#081931" stroke="#4e7898" stroke-width="2"/>
+ <g transform="translate(210 200)" stroke="#071b38" stroke-width="3" stroke-linejoin="round">
+  <ellipse rx="51" ry="72" fill="#134770" opacity=".46"/>
+  ${[-1,1].map(s=>`<g transform="scale(${s} 1)">
+   <path d="M9 -27L61 13Q68 19 67 43L10 35Z" fill="url(#sr-fin)"/>
+   <path d="M23 -10L59 19L60 29L24 12Z" stroke="none" fill="#ffc36a"/>
+   <path d="M28 44Q37 ${fixed?'88':'66'} 45 44" fill="#60eaf6" stroke="#258ac8"/>
+   <rect x="27" y="-11" width="19" height="57" rx="9" fill="url(#sr-metal)"/>
+   <rect x="25" y="31" width="23" height="13" rx="4" fill="#4486b5"/>
+   <path d="M29 23h15" stroke="#f48036" stroke-width="6"/>
+  </g>`).join('')}
+  <path d="M0 -77Q-33 -53 -21 33L-31 54L0 48L31 54L21 33Q33 -53 0 -77" fill="url(#sr-metal)"/>
+  <path d="M-18 -48Q0 -59 18 -48L13 -60L0 -76L-12 -61Z" fill="#ff9c56"/>
+  <path d="M0 -46Q-17 -39 -15 -15Q0 -6 15 -15Q17 -39 0 -46" fill="url(#sr-cabin)"/>
+  <path d="M-8 -22Q-9 -32 -2 -36" fill="none" stroke="white" stroke-linecap="round"/>
+  <path d="M-20 27H20" stroke="#e67334" stroke-width="8"/>
+  <text x="0" y="14" font-size="20" font-weight="900" font-family="system-ui" text-anchor="middle" fill="#193554" stroke="none">03</text>
+ </g></g>
+ ${strike}
+ </svg>`;
+}
+
+function mountRepair(root,state,{write,leave,replay}){
+ const R=ShuttleRepair;
+ const $=q=>root.querySelector(q);
+ const audio=window.speechSynthesis;
+ let help=false;
+ const stop=()=>audio?.cancel();
+ const wording={
+   find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
+   balance:['Close the gap. Share the 60 units equally.','Tap a section that can give 1 unit.'],
+   order:['No gaps! Each section has 12 units.','How many more units fill the shield?'],
+   share:['The repair energy is here!','Share 35 units equally across 5 sections.'],
+   fixed:['The shield is full!','Each section had 12. You added 7 to each.'],
+   tested:['The shield held! Shuttle 3 is safe.','All 5 sections have 19 units each.']
+ };
+ const hints={
+   find:['Compare the numbers on the shield.','A smaller number means less protection. Where is the smallest number?'],
+   balance:['Move 1 unit at a time.','Try moving energy from a bigger number to a smaller one. You still have 60 units in all.'],
+   order:['Count up from 60 to 95.','How far is it from 60 to 90? How much farther is it from 90 to 95? Add both jumps.'],
+   share:['Make 5 equal groups.','You can count by fives. Each time you count 5, every section gets 1 more. Stop at 35.']
+ };
+ root.className='sr';
+ root.tabIndex=-1;
+ root.innerHTML=`<header><h2>Shield repair</h2><button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button type="button" class="sr-help">Help</button></header>
+ <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>95</strong></span></div>
+ <div class="sr-stock" hidden><span>Repair units</span><strong role="status"></strong></div>
+ <div class="sr-scene"></div></div>
+ <div class="sr-info"><p class="sr-context"></p><h3></h3></div>
+ <div class="sr-work"></div>
+ <p class="sr-feedback" role="status"></p>
+ <div class="sr-actions"><button type="button" class="sr-exit">Back to dock</button><button type="button" class="sr-main"></button></div>`;
+ const voice=$('.sr-voice'),hint=$('.sr-help'),work=$('.sr-work'),msg=$('.sr-feedback'),main=$('.sr-main'),back=$('.sr-exit');
+ const keys=['1','2','3','4','5','6','7','8','9','clear','0','back'];
+ function read(){
+   stop();
+   const levels=state.phase==='find'||state.phase==='balance'?state.levels.join(', ')+'. ':'';
+   const stock=state.phase==='share'&&state.method==='tap'?R.remaining(state)+' left. New units, '+state.groups.join(', ')+'. ':'';
+   const options=state.phase==='share'&&state.method==='choose'&&!help?' Tap to share, or enter a number. ':'';
+   const words='Now '+R.sum(state.levels)+'. Full 95. '+levels+$('.sr-info').innerText+' '+stock+options+msg.innerText;
+   const u=new SpeechSynthesisUtterance(words);u.lang='en';u.rate=.88;audio.speak(u);
+ }
+ voice.hidden=!audio||!window.SpeechSynthesisUtterance;
+ voice.onclick=read;
+ if(!leave)back.hidden=true;
+ back.onclick=()=>{stop();leave?.()};
+ hint.onclick=()=>{stop();help=true;draw()};
+ function note(){
+   msg.textContent=state.notice;
+   if(!state.notice&&state.phase==='balance'&&state.from===null&&state.moves.length){
+     const [giver,receiver]=state.moves[state.moves.length-1].map(i=>state.levels[i]);
+     const change=window.document.createElement('span');
+     change.className='sr-changes';
+     for(const equation of [(giver+1)+' − 1 = '+giver,(receiver-1)+' + 1 = '+receiver]){
+       const part=window.document.createElement('span');
+       part.textContent=equation;change.append(part);
+     }
+     msg.append(change);
+   }
+   const out=$('output');
+   if(out)out.textContent=state.digits||'?';
+ }
+ function type(k){
+   R.key(state,k);write(state);note();
+ }
+ function switchTo(which){
+   stop();R.method(state,which);write(state);draw();root.focus({preventScroll:true});
+ }
+ function tool(container,label,action,icon=''){
+   const button=window.document.createElement('button');
+   button.type='button';
+   if(icon)button.innerHTML='<svg viewBox="0 0 48 48" width="46" height="46" fill="none" aria-hidden="true">'+icon+'</svg>';
+   button.append(label);
+   button.onclick=action;
+   container.append(button);
+   return button;
+ }
+ function act(){
+   stop();
+   if(help){help=false;draw();return}
+   const prev=state.phase;
+   if(R.entry(state)||prev==='share')R.submit(state);
+   else if(state.phase==='balance')R.undo(state);
+   else if(prev==='tested'&&replay)return replay();
+   else if(R.complete(state))R.test(state);
+   write(state,prev!==state.phase);
+   if(prev===state.phase&&R.entry(state)){note();return}
+   draw(state.phase==='tested'?'test':state.phase==='fixed'?'send':'');
+ }
+ main.onclick=act;
+ function select(i){
+   stop();
+   const prev=state.phase;
+   R.touch(state,i);
+   write(state,state.phase!==prev);
+   draw();
+   const focus=$('[data-sector="'+i+'"][tabindex]');
+   if(focus)focus.focus({preventScroll:true});
+   else root.focus({preventScroll:true});
+ }
+ function draw(action=''){
+   const phase=state.phase;
+   const sharing=phase==='share'&&!help;
+   const picking=sharing&&state.method==='choose';
+   const tapping=sharing&&state.method==='tap';
+   const byNumber=sharing&&state.method==='number';
+   root.dataset.step=phase;
+   root.dataset.method=phase==='share'?state.method:'';
+   root.classList.toggle('sr-hinting',help);
+   root.classList.toggle('sr-input',!help&&R.entry(state));
+   root.classList.toggle('sr-healthy',R.complete(state));
+   const now=R.sum(state.levels);
+   $('.sr-gauge b').textContent=now;
+   $('.sr-gauge i').style.width=100*now/R.full+'%';
+   $('.sr-gauge').hidden=tapping;
+   $('.sr-stock').hidden=!tapping;
+   if(tapping)$('.sr-stock strong').textContent=R.remaining(state)+' left';
+   const scene=$('.sr-scene');
+   scene.innerHTML=repairPicture(state,action);
+   scene.querySelectorAll('[role="button"]').forEach(b=>{
+     if(help){b.removeAttribute('tabindex');b.removeAttribute('role');return}
+     b.onclick=()=>select(+b.dataset.sector);
+     b.onkeydown=e=>{
+       if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();select(+b.dataset.sector)}
+     };
+   });
+   let [intro,task]=help?hints[phase]:wording[phase];
+   if(byNumber){
+     intro='Share 35 units equally.';
+     task='How many will you add to each of the 5 sections?';
+   }
+   if(tapping){
+     intro='Share the 35 units equally.';
+     task=state.take?'Tap a section to take 1 back.':
+       R.ready(state)?'All 5 match! Send the energy.':
+       R.remaining(state)===0?'The groups don’t match. Take 1 back.':'Tap a section to add 1 unit.';
+   }
+   $('.sr-context').textContent=intro;
+   $('h3').textContent=!help&&phase==='balance'&&state.from!==null?
+    'Where should that unit go? Tap a section.':task;
+   work.replaceChildren();
+   hint.hidden=help||R.complete(state);
+   main.hidden=(!help&&phase==='find')||picking;
+   main.disabled=false;
+   main.textContent=help?'Back to repair':({
+    balance:state.from!==null?'Cancel move':'Undo move',order:'Get energy',share:'Send energy',
+    fixed:'Test shield',tested:replay?'Repair again':'Test again'
+   })[phase]||'';
+   if(!help&&phase==='balance'&&state.from===null&&!state.moves.length)main.disabled=true;
+   if(help){
+     msg.textContent='';
+     if(phase==='order')work.innerHTML='<div class="sr-jumps"><span>60</span><b>+ ?</b><span>90</span><b>+ ?</b><span>95</span></div>';
+     if(phase==='share')work.innerHTML='<div class="sr-fives">'+Array.from({length:5},()=>'<span>+1</span>').join('')+'</div>';
+   }else if(picking){
+     const tap='<circle cx="24" cy="14" r="12" fill="#ffd16c"/><path d="M19 14h10m-5-5v10" stroke="#183451" stroke-width="3" stroke-linecap="round"/><path d="M21 31V20a3 3 0 0 1 6 0v7q14 0 12 9l-3 9H20L10 33q0-5 5-3l6 4Z" fill="#edfbff" stroke="#122942" stroke-width="2"/>';
+     const keypad='<rect x="7" y="3" width="34" height="42" rx="6" fill="#d3faff"/><rect x="12" y="8" width="24" height="8" rx="2" fill="#153854"/>'+
+       Array.from({length:9},(_,i)=>'<circle cx="'+(16+8*(i%3))+'" cy="'+(22+8*Math.floor(i/3))+'" r="2.6" fill="#1b4a68"/>').join('');
+     tool(work,'Tap to share',()=>switchTo('tap'),tap);
+     tool(work,'Enter a number',()=>switchTo('number'),keypad);
+     note();
+   }else if(tapping){
+     const take=tool(work,state.take?'Cancel':'Take 1 back',()=>{
+       stop();R.taking(state);write(state);draw();
+     });
+     take.disabled=!R.sum(state.groups);
+     tool(work,'Enter a number',()=>switchTo('number'));
+     note();
+   }else if(R.entry(state)){
+     const equation=phase==='order'?'60 + <output aria-label="Extra units">?</output> = 95':'+ <output aria-label="Units to add">?</output> each';
+     work.innerHTML='<div class="sr-equation">'+equation+'</div><div class="sr-grid"></div>';
+     if(byNumber)tool($('.sr-equation'),'Tap to share',()=>switchTo('tap'));
+     for(const k of keys){
+       const b=window.document.createElement('button');
+       b.type='button';b.dataset.unit=k;
+       b.textContent=k==='back'?'⌫':k==='clear'?'Clear':k;
+       if(k==='back')b.setAttribute('aria-label','Delete a digit');
+       b.onclick=()=>type(k);
+       $('.sr-grid').append(b);
+     }
+     note();
+   }else{
+     if(R.complete(state))work.innerHTML='<div class="sr-result"><span>'+
+       (phase==='fixed'?'5 × 7 = 35</span><span>12 + 7 = 19':'12 + 7 = 19</span><span>5 × 19 = 95')+'</span></div>';
+     note();
+   }
+   if(action==='test')msg.textContent='All five sections stopped the rocks.';
+ }
+ root.onkeydown=e=>{
+   if(help||!R.entry(state))return;
+   if(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Delete'){
+     e.preventDefault();e.stopPropagation();type(e.key==='Backspace'?'back':e.key==='Delete'?'clear':e.key);
+   }else if(e.key==='Enter'&&e.target===root){
+     e.preventDefault();e.stopPropagation();act();
+   }
+ };
+ draw();
+ requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
+ return stop;
+}
+
+// Standalone review shortcut. The walking guest always starts with the damage.
+const shareOnly=location.hash==='#share';
+const key=shareOnly?'kis-shuttle-sharing-01':'kis-shuttle-repair-01';
+function newRound(offset=0){
+ const m=ShuttleRepair.fresh(offset);
+ if(shareOnly){
+   m.phase='share';m.levels.fill(ShuttleRepair.left/ShuttleRepair.sections);
+   m.reserve=ShuttleRepair.missing;
+ }
+ return m;
+}
+function write(m){try{localStorage.setItem(key,JSON.stringify(m))}catch{}}
+function play(m){
+ write(m);
+ mountRepair(document.getElementById('repairPanel'),m,{
+   write,replay:()=>play(newRound(Math.floor(Math.random()*5)))
+ });
+}
+let previous;
+try{previous=JSON.parse(localStorage.getItem(key))}catch{}
+const saved=ShuttleRepair.restore(previous);
+play(shareOnly&&saved.phase!=='share'&&!ShuttleRepair.complete(saved)?newRound():saved);
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>

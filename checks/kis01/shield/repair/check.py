@@ -9,7 +9,6 @@ def check(browser,opts,w,h):
     p.route('**/*',lambda r:r.fulfill(path=opts.html.resolve(),content_type='text/html') if r.request.resource_type=='document' else r.abort())
     errors=[]
     p.on('pageerror',lambda ex:errors.append(str(ex)))
-    p.goto('http://localhost:8937/shield/')
     def snap(stage):
         assert not errors,errors
         size=p.evaluate("""()=>{
@@ -19,7 +18,7 @@ def check(browser,opts,w,h):
             b.right-innerWidth,b.bottom-innerHeight,Math.min(...controls.map(el=>el.offsetWidth)),
             Math.min(...controls.map(el=>el.offsetHeight))];
         }""")
-        if w in (390,1024) or stage in ('start','order','extra','tested'):
+        if w in (390,1024) or stage in ('start','order','extra','tested','choice','tapping','uneven','three'):
             p.screenshot(path=opts.out/f'{w}-{stage}.jpg',quality=90)
         if max(size[:4])>1 or min(size[4:])<44:
             print('BAD FIT',w,stage,size)
@@ -35,6 +34,52 @@ def check(browser,opts,w,h):
     def action():p.locator('.sr-main').tap()
     def phase():return p.locator('.sr').get_attribute('data-step')
     def hint():p.locator('.sr-help').tap()
+    def button(label):p.get_by_role('button',name=label,exact=True).tap()
+    def groups():return [int(x) for x in p.locator('.sr-plus').all_text_contents()]
+    def left(n):
+        assert not p.locator('.sr-gauge').is_visible()
+        assert p.locator('.sr-stock strong').inner_text()==str(n)+' left'
+        assert p.locator('.sr-dot').count()==35-n
+        assert levels()==[12]*5 and sum(groups())==35-n
+    def manual():
+        snap('choice');button('Tap to share');left(35);snap('tapping')
+        first=p.locator('.sr-dial').bounding_box()
+        press(0);press(1);press(0);left(32);snap('three')
+        assert groups()==[2,1,0,0,0]
+        action();left(32);snap('unfinished')
+        assert '32 left' in p.locator('.sr-feedback').inner_text()
+        if w in (390,1024):
+            hint();snap('dots-help');action();left(32)
+            p.reload();assert groups()==[2,1,0,0,0]
+            button('Enter a number');number(6);action()
+            assert 'still have 5' in p.locator('.sr-feedback').inner_text()
+            button('Tap to share');left(32);button('Enter a number')
+            assert p.locator('output').inner_text()=='6'
+            button('Tap to share');assert groups()==[2,1,0,0,0]
+        button('Take 1 back');press(4);left(32);snap('empty')
+        press(1);left(33)
+        if w in (390,1024):
+            for i,n in enumerate([6,6,7,7,7]):
+                for _ in range(n):press(i)
+            assert groups()==[8,6,7,7,7]
+            left(0);action();snap('uneven')
+            assert phase()=='share'
+            button('Take 1 back');press(0);left(1);press(1)
+            assert groups()==[7]*5
+            left(0);snap('matched')
+            assert p.locator('.sr-dial').bounding_box()==first
+            action();assert phase()=='fixed' and levels()==[19]*5
+            action();assert phase()=='tested';action()
+            assert phase()=='share'
+        else:
+            button('Enter a number');number(7);action()
+            assert phase()=='fixed' and levels()==[19]*5
+        print('PASS sharing choices and correction',w,h)
+    p.goto('http://localhost:8937/shield/#share')
+    p.wait_for_function("document.querySelector('.sr')?.dataset.step==='share'")
+    manual()
+    p.goto('http://localhost:8937/shield/?full')
+    p.wait_for_function("document.querySelector('.sr')?.dataset.step==='find'")
     snap('start')
     assert phase()=='find' and levels()==[14,12,8,14,12]
     if w in (390,1024):
@@ -66,7 +111,7 @@ def check(browser,opts,w,h):
         number(3);p.reload();assert p.locator('output').inner_text()=='3';number(5)
     else:number(35)
     action();assert phase()=='share' and levels()==[12]*5
-    snap('share');number(19);action();snap('extra')
+    snap('after-35');button('Enter a number');snap('share');number(19);action();snap('extra')
     assert phase()=='share' and '19 is full' in p.locator('.sr-feedback').inner_text()
     if w in (390,1024):
         hint();snap('share-help');action();number(6);action()
@@ -89,7 +134,7 @@ if __name__=='__main__':
     fits=[]
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=shutil.which('chromium'))
-        for w,h in [(390,844),(1024,768),(768,1024),(375,667),(320,568),(844,390)]:
+        for w,h in [(844,390),(390,844),(1024,768),(768,1024),(375,667),(320,568)]:
             check(b,opts,w,h)
         b.close()
     assert not fits,fits

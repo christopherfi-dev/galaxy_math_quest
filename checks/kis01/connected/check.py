@@ -141,7 +141,7 @@ def play(p,opts):
                 p.touchscreen.tap(round(b['x']+b['width']/2+r*math.sin(a)),round(b['y']+b['height']/2-r*math.cos(a)))
             def number(n):
                 for d in str(n):p.locator(f'.sr [data-unit="{d}"]').tap()
-            if opts.previous:
+            if opts.previous and not state():
                 pad();btn('Try it');photo('old-mat');btn('Back to the room')
                 before=e('rehearsal.story.shipMat')
                 opts.previous=None
@@ -158,12 +158,34 @@ def play(p,opts):
             assert state()==saved
             for i in [2,3,2,0,2]:wedge(i)
             stage('order');number(3)
-            p.reload(timeout=120000);reset();pad();btn('Continue repair')
-            assert state()['digits']=='3'
+            if not opts.previous:
+                p.reload(timeout=120000);reset();pad();btn('Continue repair')
+                assert state()['digits']=='3'
             number(5);btn('Get energy');stage('share')
-            number(19);btn('Send energy');photo('full-or-extra')
+            if opts.previous:
+                number(1);photo('previous-entry');opts.previous=None
+                p.reload(timeout=120000);reset();pad();btn('Continue repair')
+                assert state()['method']=='number' and state()['digits']=='1'
+                photo('kept-entry');number(9)
+            else:
+                btn('Enter a number');number(19)
+            btn('Send energy');photo('full-or-extra')
             assert state()['reserve']==35 and '19 is full' in state()['notice']
-            number(7);btn('Send energy');stage('fixed')
+            btn('Tap to share');wedge(2);wedge(3);wedge(2)
+            saved=state()
+            assert saved['groups']==[0,0,2,1,0] and saved['levels']==[12]*5
+            photo('three');btn('Back to dock');pad();btn('Continue repair')
+            assert saved==state()
+            if opts.width==390:
+                for i,n in enumerate([7,7,5,6,7]):
+                    for _ in range(n):wedge(i)
+                assert state()['groups']==[7]*5 and state()['reserve']==35
+                photo('matched')
+            else:
+                btn('Enter a number');number(7);photo('number')
+            btn('Send energy');stage('fixed')
+            assert state()['levels']==[19]*5 and state()['reserve']==0
+            print('PASS saved dots, one delivery via', 'tapping' if opts.width==390 else 'number')
             btn('Test shield');stage('tested');btn('Back to dock')
             touch('jo');btn('How do I fly mine?');btn('What do the lights do?')
             assert 'You fixed' in p.locator('#msg').inner_text()

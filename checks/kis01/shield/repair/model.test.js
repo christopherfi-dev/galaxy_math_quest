@@ -81,3 +81,68 @@ test('Keep partial entries. Reject impossible saves and preserve an untouched st
    assert.deepEqual(R.restore(v),R.fresh());
  }
 });
+
+function share(){
+ const m=even();enter(m,35);
+ assert.equal(m.method,'choose');
+ R.method(m,'tap');
+ return m;
+}
+function place(m,i,n){
+ for(let j=0;j<n;j++)R.touch(m,i);
+ assert.equal(R.sum(m.levels),60);
+ assert.equal(R.remaining(m)+R.sum(m.groups),35);
+}
+test('All 35 taps can be placed before the child decides to send',()=>{
+ const m=share();
+ for(let round=0;round<7;round++){
+   for(let i=0;i<5;i++){
+     R.submit(m);
+     assert.equal(m.phase,'share');
+     place(m,i,1);
+     assert.equal(R.remaining(m),34-round*5-i);
+   }
+ }
+ assert.ok(R.ready(m));
+ R.touch(m,1);assert.deepEqual(m.groups,[7,7,7,7,7]);
+ R.submit(m);R.submit(m);R.touch(m,2);
+ assert.deepEqual(m.levels,[19,19,19,19,19]);
+ assert.equal(m.reserve,0);
+ assert.equal(R.sum(m.groups),0);
+});
+test('An uneven plan can be corrected, even with all 35 on one section',()=>{
+ const m=share();
+ place(m,0,35);place(m,1,1);R.submit(m);
+ assert.equal(m.phase,'share');assert.equal(R.remaining(m),0);
+ R.taking(m);R.touch(m,1);
+ assert.ok(m.take);assert.equal(R.remaining(m),0);
+ R.taking(m);assert.equal(m.take,false);
+ for(let i=1;i<5;i++)for(let k=0;k<7;k++){
+   R.taking(m);R.touch(m,0);
+   assert.equal(R.remaining(m),1);place(m,i,1);
+ }
+ R.submit(m);assert.equal(m.phase,'fixed');
+});
+test('Number and dots are separate saved plans and only one can be sent',()=>{
+ let m=share();
+ place(m,2,4);R.method(m,'number');enter(m,6);
+ assert.equal(m.phase,'share');
+ R.method(m,'tap');R.taking(m);m=R.restore(JSON.parse(JSON.stringify(m)));
+ assert.equal(m.take,true);R.touch(m,2);
+ assert.deepEqual(m.groups,[0,0,3,0,0]);
+ R.method(m,'number');assert.equal(m.digits,'6');
+ R.key(m,'clear');R.key(m,'7');R.method(m,'tap');R.submit(m);
+ assert.equal(m.phase,'share');assert.equal(R.remaining(m),32);
+ R.method(m,'number');R.submit(m);assert.deepEqual(m.levels,[19,19,19,19,19]);
+ R.method(m,'tap');R.touch(m,0);R.submit(m);assert.equal(R.sum(m.levels),95);
+});
+test('Older keypad saves keep the digit. Bad drafts leave the original 60 and 35 intact.',()=>{
+ const old=share();delete old.method;delete old.groups;delete old.take;
+ old.digits='1';const m=R.restore(old);
+ assert.equal(m.method,'number');assert.equal(m.digits,'1');
+ for(const groups of [[0,1,1],[-1,0,0,0,0],[0,0,0,0,36],[.5,0,0,0,0],null]){
+   const copy=R.restore({...m,groups});
+   assert.equal(R.remaining(copy),35);assert.equal(R.sum(copy.levels),60);
+ }
+ assert.equal(R.restore({...old,digits:''}).method,'choose');
+});

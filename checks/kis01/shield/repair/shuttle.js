@@ -2,7 +2,9 @@
 // moves the units. The pilot's orange ship stays parked in Arrival Dock.
 function repairPicture(m,action=''){
  const {complete,limit}=ShuttleRepair;
- const fixed=complete(m),move=m.phase==='balance',interactive=move||m.phase==='find';
+ const tapping=m.phase==='share'&&m.method==='tap';
+ const fixed=complete(m),move=m.phase==='balance',locate=move||m.phase==='find';
+ const interactive=locate||tapping;
  const coord=(r,t)=>[210+r*Math.sin(t),200-r*Math.cos(t)].map(n=>n.toFixed(2)).join(' ');
  const arc=(r,t,u)=>'M'+coord(r,t)+' A'+r+' '+r+' 0 0 1 '+coord(r,u);
  const names=['Upper right','Right','Bottom','Left','Upper left'];
@@ -13,22 +15,34 @@ function repairPicture(m,action=''){
    const base=arc(170,l,r)+' L'+coord(94,r)+' A94 94 0 0 0 '+coord(94,l)+'Z';
    const [x,y]=coord(132,mid).split(' ');
    const chosen=m.from===i;
-   const gap=interactive&&value===low;
+   const gap=locate&&value===low;
    const tint=chosen?'#ffd470':gap?'#ff8668':fixed?'#83ffcd':'#95ecff';
    const paint=chosen?'held':gap?'weak':fixed?'full':'blue';
    // A dark break in the outside edge is the weak spot. Close the break
    // only when all five sections have the same charge.
    const rim=gap?arc(174,l,mid-.21)+' '+arc(174,mid+.21,r):arc(174,l,r);
+   // Each dot is a new unit. No empty slots or preset stopping point give away the share.
+   const added=m.groups[i];
+   const dots=tapping?Array.from({length:added},(_,j)=>{
+     const row=Math.floor(j/18),column=j%18;
+     const count=Math.min(18,added-row*18);
+     const angle=mid+(column-(count-1)/2)*(count>12 ? .063 : .083);
+     const [cx,cy]=coord(row?194:183,angle).split(' ');
+     return '<circle class="sr-dot" cx="'+cx+'" cy="'+cy+'" r="5.4" fill="#ffda68" stroke="#573818" stroke-width="1.3"/>';
+   }).join(''):'';
+   const label=names[i]+' section, '+value+' units'+(tapping?', plus '+added:'');
    const role=interactive?'role="button" tabindex="0"'+(move?' aria-pressed="'+chosen+'"':''):'role="img"';
-   return `<g class="sr-sector${chosen?' chosen':''}" data-sector="${i}" ${role} aria-label="${names[i]} section, ${value} units">
+   return `<g class="sr-sector${chosen?' chosen':''}" data-sector="${i}" ${role} aria-label="${label}">
      <path class="sr-plate" d="${base}" fill="url(#sr-${paint})" stroke="${tint}" stroke-width="2"/>
-     <path d="${arc(101,l+.05,r-.05)}" stroke="#061e36" stroke-width="7" fill="none" stroke-linecap="round"/>
+     ${tapping?'':`<path d="${arc(101,l+.05,r-.05)}" stroke="#061e36" stroke-width="7" fill="none" stroke-linecap="round"/>
      ${value?`<path d="${arc(101,l+.05,l+.05+(2*half-.1)*value/limit)}" fill="none" stroke="${tint}" stroke-width="6" stroke-linecap="round"/>`:''}
+     `}
      <path d="${rim}" stroke="${tint}" stroke-linecap="round" stroke-width="6" fill="none" opacity=".9"/>
      ${gap?`<g transform="rotate(${(i+.5)*72} 210 200)">
        <path d="M175 29L193 41L204 34L217 47L226 36L245 29" stroke="#ff9467" stroke-width="4" fill="none"/>
        <path d="M188 8l13 11m15 3l10 -11m-18 5l-1 -9" stroke="#ffcf75" stroke-width="4" stroke-linecap="round"/></g>`:''}
-     <text class="sr-level" x="${x}" y="${Number(y)+12}" text-anchor="middle" fill="${chosen?'#122b45':'#fff'}">${value}</text>
+     <text class="sr-level" x="${x}" y="${Number(y)+(tapping?-4:12)}" text-anchor="middle" fill="${chosen?'#122b45':'#fff'}">${value}</text>
+     ${tapping?`<text class="sr-plus" x="${x}" y="${Number(y)+25}" text-anchor="middle" fill="#ffe079">+${added}</text>${dots}`:''}
    </g>`;
  }).join('');
  const rock=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">

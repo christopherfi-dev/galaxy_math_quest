@@ -6,12 +6,34 @@ const ShuttleRepair=(()=>{
  const left=sum(start), limit=full/sections, missing=full-left;
  const fresh=(offset=0)=>({
    version:1,phase:'find',levels:start.map((_,i)=>start[(i+offset)%sections]),
-   from:null,moves:[],digits:'',reserve:0,notice:''
+   from:null,moves:[],digits:'',reserve:0,notice:'',
+   method:'choose',groups:start.map(()=>0),take:false
  });
  const index=i=>Number.isInteger(i)&&i>=0&&i<sections;
  const complete=m=>['fixed','tested'].includes(m.phase);
  const balanced=m=>m.levels.every(n=>n===left/sections);
- const entry=m=>m.phase==='order'||m.phase==='share';
+ const entry=m=>m.phase==='order'||(m.phase==='share'&&m.method==='number');
+ // Both methods plan the same delivery. The shield stays at 60 until Send.
+ const remaining=m=>m.reserve-sum(m.groups);
+ const ready=m=>m.phase==='share'&&remaining(m)===0&&m.groups.every(n=>n===m.groups[0]);
+ function method(m,which){
+   if(m.phase!=='share'||!['tap','number'].includes(which))return;
+   m.method=which;m.take=false;m.notice='';
+ }
+ function taking(m){
+   if(m.phase==='share'&&m.method==='tap'&&sum(m.groups)){
+     m.take=!m.take;m.notice='';
+   }
+ }
+ function place(m,i){
+   if(m.method==='number')return;
+   m.method='tap';m.notice='';
+   if(m.take){
+     if(!m.groups[i])return fail(m,'Pick a section with a gold dot.');
+     m.groups[i]--;m.take=false;
+   }else if(remaining(m)>0)m.groups[i]++;
+   else if(!ready(m))fail(m,'Use “Take 1 back” to move a dot.');
+ }
  function restore(data){
    if(!data||data.version!==1||!['find','balance','order','share','fixed','tested'].includes(data.phase))return fresh();
    const m={...fresh(),...data};
@@ -19,17 +41,26 @@ const ShuttleRepair=(()=>{
        !m.levels.every(n=>Number.isInteger(n)&&n>=0&&n<=limit)||
        sum(m.levels)!==(complete(m)?full:left)||
        (m.phase==='find'&&[...m.levels].sort().join()!==[...start].sort().join())||
-       (entry(m)&&!balanced(m))||m.reserve!==(m.phase==='share'?missing:0))return fresh();
+       (['order','share'].includes(m.phase)&&!balanced(m))||m.reserve!==(m.phase==='share'?missing:0))return fresh();
    m.levels=m.levels.slice();
    m.moves=m.phase==='balance'&&Array.isArray(m.moves)?m.moves.filter(p=>Array.isArray(p)&&p.length===2&&p.every(index)).slice(-60):[];
    if(m.phase!=='balance'||!index(m.from)||!m.levels[m.from])m.from=null;
-   if(!entry(m)||typeof m.digits!=='string'||!/^\d{0,2}$/.test(m.digits))m.digits='';
+   if(!['order','share'].includes(m.phase)||typeof m.digits!=='string'||!/^\d{0,2}$/.test(m.digits))m.digits='';
+   if(m.phase==='share'){
+     // A saved entry in the original keypad-only build must still be visible.
+     if(!['choose','tap','number'].includes(data.method))m.method=m.digits?'number':'choose';
+     if(!Array.isArray(m.groups)||m.groups.length!==sections||
+         !m.groups.every(n=>Number.isInteger(n)&&n>=0)||remaining(m)<0)m.groups=fresh().groups;
+     else m.groups=m.groups.slice();
+     m.take=m.method==='tap'&&m.take===true&&sum(m.groups)>0;
+   }else{m.method='choose';m.groups=fresh().groups;m.take=false}
    if(typeof m.notice!=='string')m.notice='';
    return m;
  }
  function fail(m,line){m.notice=line}
  function touch(m,i){
    if(!index(i))return;
+   if(m.phase==='share')return place(m,i);
    const a=m.levels;
    if(m.phase==='find'){
      if(a[i]!==Math.min(...a))return fail(m,'That section has '+a[i]+'. Find a smaller number.');
@@ -61,6 +92,7 @@ const ShuttleRepair=(()=>{
    if(m.levels[a]<limit&&m.levels[b]>0){m.levels[a]++;m.levels[b]--}
  }
  function key(m,k){
+   if(m.phase==='share'&&m.method==='choose'&&/^\d$/.test(k))method(m,'number');
    if(!entry(m))return;
    if(k==='clear')m.digits='';
    else if(k==='back')m.digits=m.digits.slice(0,-1);
@@ -71,6 +103,11 @@ const ShuttleRepair=(()=>{
    m.notice='';
  }
  function submit(m){
+   if(m.phase==='share'&&m.method==='tap'){
+     if(remaining(m)>0)return fail(m,'You have '+remaining(m)+' left to share.');
+     if(!ready(m))return fail(m,'Check the gold numbers. They need to match.');
+     return deliver(m,m.groups[0]);
+   }
    if(!entry(m))return;
    if(m.digits==='')return fail(m,'Choose a number first.');
    const n=Number(m.digits);
@@ -85,12 +122,17 @@ const ShuttleRepair=(()=>{
        return fail(m,cost<m.reserve?'That uses '+cost+'. You still have '+(m.reserve-cost)+'.':
          'That takes '+cost+'. You only have '+m.reserve+'.');
      }
-     m.levels=m.levels.map(a=>a+n);
-     m.reserve=0;m.phase='fixed';
+     return deliver(m,n);
    }
    m.digits='';m.notice='';
  }
+ function deliver(m,n){
+   m.levels=m.levels.map(a=>a+n);
+   m.reserve=0;m.phase='fixed';m.notice='';m.digits='';
+   m.groups=fresh().groups;m.take=false;m.method='choose';
+ }
  function test(m){if(complete(m))m.phase='tested'}
- return {fresh,restore,complete,entry,touch,undo,key,submit,test,sum,left,full,limit,sections,missing};
+ return {fresh,restore,complete,entry,touch,undo,key,submit,test,sum,left,full,limit,sections,missing,
+         remaining,ready,method,taking};
 })();
 if(typeof module==='object'&&module.exports)module.exports=ShuttleRepair;
