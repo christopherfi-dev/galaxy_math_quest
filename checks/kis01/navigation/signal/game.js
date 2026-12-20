@@ -43,9 +43,12 @@ function mountSignal(parent,d,persist){
    img.alt=alt;img.src=scoutFrames[id];
    return box;
  }
+ function lastPhoto(p){
+   return frame(p,'last-photo','A huge dark ship with three towers blocks the light of a gold star.');
+ }
  function story(p){
    const pane=add(p,'div','sigFeature');
-   frame(pane,'last-photo','A huge dark ship with three towers blocks the light of a gold star.');
+   lastPhoto(pane);
    const col=add(pane,'div','sigText');
    head(col,'Scout’s last photo');
    const intro=add(col,'div','sigIntro');
@@ -68,8 +71,8 @@ function mountSignal(parent,d,persist){
      row.dataset.read='';
    });
    const bar=add(p,'div','sigBar');
-   button(bar,'brief','Last photo');
-   button(bar,'log','Back to map','sigGold');
+   if(M.remaining(d))button(bar,'brief','Last photo');
+   button(bar,'log',M.remaining(d)?'Back to map':'Close list','sigGold');
  }
  function chart(p){
    const canvas=image(p,art.chart(d),'sigChart');
@@ -97,21 +100,30 @@ function mountSignal(parent,d,persist){
  }
  function found(col){
    const n=d.stops.length,xy=M.pair(d.stops.at(-1)),done=!M.remaining(d);
-   head(col,done?'You found the star!':'You found the spot!');
-   words(col,'sigResult',done?'Scout took the last photo near the star at '+xy+'.':
-      'Scout took photo '+n+' at '+xy+'.');
-   const note=words(col,'sigTip',done?'Scout is still missing.':n===1?'The next dot will start a trail.':'Follow the trail to the last photo.');
+   if(done){
+     // The final tap is the finish. Show the evidence with the answer
+     // instead of linking back into the opening question.
+     head(col,'You finished the map!').setAttribute('role','status');
+     words(col,'sigResult','Scout saw the ship near the star at '+xy+'.');
+     const end=add(col,'div','sigEnding');
+     lastPhoto(end);
+     words(end,'sigLead','Scout is still missing. Bea will keep listening.');
+     return;
+   }
+   head(col,'You found the spot!');
+   words(col,'sigResult','Scout took photo '+n+' at '+xy+'.');
+   const note=words(col,'sigTip',n===1?'The next dot will start a trail.':'Follow the trail to the last photo.');
    note.setAttribute('role','status');
-   const bar=add(col,'div','sigBar');
-   if(done)button(bar,'brief','See the last photo','sigGold');
-   else button(bar,'next','Next photo →','sigGold');
+   button(add(col,'div','sigBar'),'next','Next photo →','sigGold');
  }
  function render(){
    el.replaceChildren();
    const count=d.stops.length,active=M.remaining(d)&&!d.waiting,playing=d.opened&&!showLog&&!brief;
    el.classList.toggle('sigPlaying',playing);
+   const done=!M.remaining(d);
+   el.classList.toggle('sigDone',done);
    const bar=add(el,'div','sigHead');
-   add(bar,'strong','',playing?'Photo '+(count+(active?1:0))+' of '+d.signals.length:'Navigation Bay');
+   add(bar,'strong','',done?'✓ '+count+' of '+count+' photos':playing?'Photo '+(count+(active?1:0))+' of '+d.signals.length:'Navigation Bay');
    if(playing)button(bar,'log','My trail');
    if(speech)button(bar,'read','Read to me');
    if(!d.opened||brief)return story(el);

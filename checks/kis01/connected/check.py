@@ -522,12 +522,16 @@ def play(p,opts):
             photo('star')
             def unresolved():
                 assert 'Scout is still missing' in p.locator('.signalDesk').inner_text()
+                assert str(tuple(route['signals'][-1])) in p.locator('.sigResult').inner_text()
+                assert p.get_by_role('button',name='Back to the room',exact=True).is_visible()
                 assert p.locator('[data-sig=aim],[data-sig=window]').count()==0
                 assert state()['story']=='missing' and 'pilot' not in state()
             unresolved()
             hit('log');photo('entries');hit('log')
             again('Look back');unresolved()
-            hit('brief');photo('photo');hit('open');unresolved()
+            assert 'You finished the map!' in p.locator('.sigTitle').inner_text()
+            assert p.locator('.sigEnding img').is_visible()
+            assert p.locator('[data-sig=brief],[data-sig=open],[data-sig=next]').count()==0
             btn('Back to the room');photo('after')
             assert route['signals']==state()['signals']
             check('!rehearsal.story.loaded && !rehearsal.story.scanned && !rehearsal.story.seenPhoto')

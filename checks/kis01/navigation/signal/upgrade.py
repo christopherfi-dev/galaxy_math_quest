@@ -41,3 +41,36 @@ with sync_playwright() as pw:
     assert p.evaluate('model.stops[0].join()==="3,2" && model.helps.length===1')
     print('PASS upgrade from matching pair mistake, no scroll on wrong or successful touch, then reload')
     b.close()
+
+# Complete the four-photo version Marc played and reopen the exact save in
+# the new practice. A completed map should never ask the opening question.
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    build=old.parent.parent/'2026-12-20-plot/Scout-Trail.html'
+    p=b.new_page(viewport={'width':390,'height':614},is_mobile=True,has_touch=True,offline=True)
+    p.route('**/*',lambda r:r.fulfill(path=build,content_type='text/html') if r.request.resource_type=='document' else r.abort())
+    p.set_default_timeout(6500)
+    p.goto('http://localhost:8921/signal/')
+    tap('open')
+    for i,(x,y) in enumerate([(3,2),(8,3),(4,6),(7,9)]):
+        if i:tap('next')
+        point(x,y)
+    saved=p.evaluate('model')
+    assert len(saved['stops'])==4
+    shot('before/trail')
+    tap('brief');shot('before/photo')
+    assert 'Where did Scout see the ship?' in p.locator('.signalDesk').inner_text()
+    tap('open')
+    assert p.locator('[data-sig=brief]').is_visible()
+    print('Confirmed the earlier last-photo button repeated the question after all four taps')
+    build=out/'Signal.html'
+    p.reload()
+    assert p.evaluate('model')==saved
+    view('finish')
+    assert 'You finished the map!' in p.locator('.sigTitle').inner_text()
+    assert '(7, 9)' in p.locator('.sigResult').inner_text()
+    assert not p.locator('[data-sig=brief],[data-sig=open],[data-sig=next]').count()
+    tap('log');view('finished-list');tap('log')
+    assert p.evaluate('model')==saved
+    print('PASS 390 × 614 saved four-photo route reopens complete without scrolling or a replay loop')
+    b.close()

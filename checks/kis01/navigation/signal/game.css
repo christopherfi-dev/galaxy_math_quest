@@ -89,3 +89,18 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
  .signalDesk .sigCount{animation:countRing .44s backwards}
  @keyframes countRing{from{opacity:0}to{opacity:1}}
 }
+
+/* Keep the answer, the route and Scout's picture together at the end. */
+.signalDesk .sigEnding{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #39728d;background:#0a213d;border-radius:16px}
+.signalDesk .sigEnding .sigFrame{flex:none;width:39%;border-radius:9px}
+.signalDesk .sigEnding .sigLead{font-size:clamp(16px,1.95vw,19px);color:#c9ecff}
+.signalDesk.sigDone .sigHead strong{color:#93f3cf}
+#closeLook:has(.signalDesk.sigDone) .return{width:100%;background:linear-gradient(#ffe797,#ffc259);color:#13223c;border-color:#fff3bf;font-weight:750}
+@media(max-width:700px){
+ .signalDesk .sigEnding{order:2;gap:10px;padding:7px}
+ .signalDesk.sigDone .sigChart{width:min(100%,max(240px,calc(100dvh - 294px)))}
+}
+@media(min-width:701px) and (max-width:920px) and (min-height:860px){
+ .signalDesk .sigEnding{width:min(96%,60dvh);margin:auto}
+ .signalDesk .sigEnding .sigFrame{width:29%}
+}

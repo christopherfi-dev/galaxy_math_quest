@@ -1,0 +1,3 @@
+PASS practice, guided and direct plots, wrong axis, undo, help, replay and invalid progress
+PASS old (8, 3) draft separated, all confirmed stops kept, mismatched history rejected
+PASS 10,000 generated trails, plot all and restore { '4': 5042, '5': 4958 }
