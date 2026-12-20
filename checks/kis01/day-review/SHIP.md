@@ -1,0 +1,64 @@
+# From cadet to pilot
+
+[Conductor](../CONDUCTOR.md) · [Original day](../DAY_AT_KIS.md#11--your-turn) · [Five systems and their current jobs](../ACTIVITY_REVIEW.md) · [What changes can cost a returning pilot](SYSTEMS.md)
+
+## What the owner wants to keep
+
+The cadet comes to KIS to learn. They also build their own ship. They take the ship they named into space with the five parts they earned and chose. Both experiences matter. A player should be able to tell you what they have learned and point to something that makes this ship theirs.
+
+The orange ship is already waiting at the dock. Treat it as the starting hull. Keep the pilot, the name, and the versions of each part between worlds. Two children might make the same choices. The game does not need to guarantee exclusive combinations. No new rule about hull choice, rewards, assessment or activity count follows from this direction.
+
+“Earn your wings” comes from the [sixth opening page](../connected/opening.js#L3-L9). Here it means graduating from flight school. The older [flight clearance](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L4361) follows the fifth installed part. Keep the pilot free to stay at school or leave for Voltara after the belt warning. A separate wings collectible, exam or sixth requirement has no basis in this decision.
+
+## What a player can see today
+
+| Moment | Evidence and consequence |
+|---|---|
+| Introducing the ship | The [opening](../connected/CADET_DAY.md) establishes why Earth needs explorers and that the player will fly. Naming gives immediate ownership. Skipping can bypass the reason for training. |
+| Inspecting the named ship | [The dock conversation](../connected/arrival.js) offers a look at the pad or under the wing. Jo can mention five parts if asked. The [My ship panel](../connected/opening.js#L123-L136) handles name and cadet. There is no working five-part build there yet. |
+| Making a repair | [The repair](../connected/repair.js) saves the visiting shuttle’s shield and records the outcome. The five green lights under your own ship mean five sections of the shield on Shuttle 3. Seeing them does not tell you what you earned toward your own shield. |
+| Building and flying | KIS 07 records [earned versus installed](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L2393-L2397) and [a saved choice and reveal](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L4566-L4584). The current connected prototype is missing that progression. The story draft jumps forward to the flight. |
+
+## Proposal for one playable comparison
+
+Start with the **Shield** because both first visits below led there. Keep a cadet free to pursue another room at any time. Try this sequence in a temporary guest before making new paintings or duplicating it for all five systems.
+
+1. **My ship.** At the hull, let the player see a simple cutaway showing the named ship with five places for equipment. Use the same view from the existing menu. Each place has a distinct shape and a job. A closed picture should leave the rooms free of floating task labels. Try one line at naming or on first inspection, including after Skip. “This is your ship. It needs five parts to fly. You’ll choose them as you learn.”
+2. **Learn on another ship.** Keep the actual 60 to 95 repair. Put the five shield lights on Shuttle 3’s repair display. After the test, try “Shuttle 3 is safe. Now you know how to fix a shield.” If the trial awards credit for this job, show the training mark under Shield, with the space for the part still empty. The maths helped someone. The cadet has learned one thing.
+3. **Earn a choice.** For this comparison use the existing calibration, asteroid and energy grid work in either order where available. A job counts once. Keep practice and optional mysteries separate. Demonstrate shield knowledge, then offer a part. The card reward and the equipment choice have different purposes. Keep the guaranteed Standard part, Lucky Draw, reveal, decision to add the part and Later. Save the result of a draw before revealing it. Returning never rolls it again.
+4. **See what changed.** After “Add to my ship”, show the chosen generator on the named hull and let the child test its protective field. A replay should use the same part. A second pilot with a different version should see which piece is different. Preserve the actual part's identity and effects. Make the visual change legible without relying on colour alone.
+5. **Leave the choice open.** When the last part is added, try “You did it, Pilot. Your ship is ready to fly.” Mission Control gives clearance. Let the child stay to explore, then choose when to launch. Keep Jo’s radio exchange in the [farewell proposal](../DAY_AT_KIS.md#11--your-turn). Jo already knows the ship’s name. Now the cadet gets to say who is flying.
+
+| Part | What the pilot can do |
+|---|---|
+| Engine Core | Start the engine and keep it cool. |
+| Navigation | Plot a course and plan fuel and cargo. |
+| Shield | Protect the ship and restore damaged sections. |
+| Weapons | Charge the cannons and fire in pairs. |
+| Power | Send energy where the ship needs it. |
+
+**Who owns the next comparison?** Systems traces stable credit and saved part choices. Maths checks which work demonstrates the skill, including a later unfamiliar example. Conversation and World share one short ship inspection and repair handoff. Play gets an unbriefed build. Audit checks a deferred choice, a saved draw, replay, an older save, and a fifth part with departure postponed. The current 15 jobs are a starting comparison. Do not bind credit to the number of rooms or every optional exercise.
+
+Ask only after play. “Whose shield did you fix?” “Show me what changed on your ship.” “What made you choose that one?” “What would you do next?” Accept pointing or a demonstration. Keep a record of what the player said or did before help. No code or release change in this analysis.
+
+## First impressions on the current build
+
+20 December 2026 · [First Day Bag](../archive/2026-12-20-bag/KIS-First-Day-Bag.html) at e3dff65 · SHA-256 `50b4187fc55784d440227a79a437290e63ec541ca7ecee384030b11a68f53c85`
+
+Two separate, fresh AI players used the same file as the owner's /arrival/ route. Neither received the code, solutions, earlier findings or the other player's context. They chose actions from screenshots. Both reported an initial impression before exploring. One was asked to explore freely. The other was asked to enter the game as quickly as possible. Both were asked for their own impressions, then to separate what they knew about leaving from what they guessed. Each took 28 screens including the initial screen. These short openings do not measure how often children will take this route. Neither attempted the full day or a graduation.
+
+| Point of comparison | [A · 1024 × 768 · taps](first-look/a/taps.tsv) | [B · 768 × 1024 · taps](first-look/b/taps.tsv) |
+|---|---|---|
+| Arrival | [Read the story](first-look/a/009.jpg), understood Project Second Home and the goal of piloting a ship. Named it Vivid Nova. | [Used Skip](first-look/b/002.jpg), knew Earth needed help but missed why. Named the ship Keen Otter. |
+| First action in the room | [Tapped the ship](first-look/a/013.jpg), then followed the message to Shuttle 3. | [Tapped the ship](first-look/b/005.jpg), then followed the same message. |
+| After the maths | [Successful test](first-look/a/022.jpg). The [five green lights](first-look/a/023.jpg) made the player wonder whether all five parts were done. | [Successful test](first-look/b/015.jpg). Understood how the repair helped Shuttle 3. [Back at the dock](first-look/b/016.jpg) the objective was unchanged. |
+| Asking Jo | [Heard about the parts](first-look/a/025.jpg), then [asked about the lights](first-look/a/026.jpg). Could not say whether the repair earned a part. | [Heard about the parts](first-look/b/019.jpg), then [asked about the lights](first-look/b/020.jpg). Could not say whether the work counted for their ship. |
+| What next? | [Checked the map](first-look/a/027.jpg). Would try Navigation or investigate the moon symbols. | [Tapped Shield Bay on the map](first-look/b/022.jpg) without apparent effect, took the ordinary door and [noticed a cup on a key](first-look/b/027.jpg). Would ask the robot or visit Dining. |
+
+**Conductor reading.** Both inferred the five likely systems from room names. Neither saw a list of parts, a choice, or evidence of personal ship progress. Preserve both reasons to explore. The key distracted one player in an interesting way. It should still be possible to come back from that detour and understand what is ready on the ship. The map tap is an observation, not a request for teleporting.
+
+**How to repeat.** [Screenshot driver](first-look/play.py) uses Python Playwright with Chromium, a fresh offline profile, the archived HTML and coordinate taps. From checks/kis01, run the command below with an unused output directory. Each prompt accepts a line such as `tap 120 280`, `wait 900` or `quit`. A fresh player gets only the pictures and controls. Timings and names vary. Do not present these records to the next unbriefed player.
+
+```sh
+python3 -Bu day-review/first-look/play.py archive/2026-12-20-bag/KIS-First-Day-Bag.html /tmp/kis-new-reader 1024 768
+```

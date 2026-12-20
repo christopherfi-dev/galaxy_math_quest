@@ -1,5 +1,7 @@
 # A cadet’s day at KIS
 
+**Latest decision · [From cadet to pilot](SHIP.md).** Marc wants the cadet to learn and to build a personal ship with five chosen parts. Two fresh AI players on the latest First Day guest could see the repair work but could not tell how it helped their own ships. Next proposal is a working shield choice on the named hull. Graduation and choosing to leave are distinct. No change to gameplay or publication in this review. Previous steps follow.
+
 20 December 2026 · Conductor review for KIS-01–03 · Team copy with spoilers
 
 [First Day](../archive/2026-12-20-bag/KIS-First-Day-Bag.html) · [Station](../archive/2026-12-20-bag/KIS-Bag.html) · [Compare the rooms](index.html) · [Try the headset](headset/index.html) · [Resume the project](../CONDUCTOR.md)

@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Latest decision · [From cadet to pilot](day-review/SHIP.md).** Marc wants the cadet to learn and to build a personal ship with five chosen parts. Two fresh AI players on the latest First Day guest could see the repair work but could not tell how it helped their own ships. Next proposal is a working shield choice on the named hull. Graduation and choosing to leave are distinct. No change to gameplay or publication in this review. Previous steps follow.
+
 **20 December · Current private guest at [6381430](https://github.com/christopherfi-dev/galaxy_math_quest/commit/638143014ec3821a11ea4eefbe1e85f495f7dd23)** · [Conductor](CONDUCTOR.md) · [First Day](archive/2026-12-20-bag/KIS-First-Day-Bag.html) · [Station](archive/2026-12-20-bag/KIS-Bag.html) · [Team review and checks](day-review/README.md)
 
 Jo keeps the topics a cadet has discovered. Bea includes the photographer. A simple tool needs one Use. The [map comparison](day-review/index.html) and [headset](day-review/headset/README.md) are separate trials. Next check what the cadet thinks earns wings, and whether a new room earns its walk. Graduation, art, physical iPad and pupil checks stay open. The Cargo guest and earlier next steps below describe their own builds.
