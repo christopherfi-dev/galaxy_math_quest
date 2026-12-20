@@ -90,7 +90,11 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 ## 20 December 2026 · Where did Scout see the ship?
 
-[Reason for the change](../navigation/signal/README.md) · [Old phone case](2026-12-20-plot/before/matched-pair.jpg) · [Practice](2026-12-20-plot/Scout-Trail.html) · [Station](2026-12-20-plot/KIS-Scout-Trail.html) · [Evidence](2026-12-20-plot/evidence/) · [Checksums](2026-12-20-plot/files.tsv). At 52df304, plot the positions of monthly photos from zero and see the trail appear. Marc found the reversal from (5, 5) confusing. The old keypad could agree with the marked point while the game rejected both. Try the third photo without a demonstration. This trial is awaiting player feedback.
+[Reason for the change](https://github.com/christopherfi-dev/galaxy_math_quest/blob/1055c5c000003669ccd841db033ffe2159465aad/checks/kis01/navigation/signal/README.md) · [Old phone case](2026-12-20-plot/before/matched-pair.jpg) · [Practice](2026-12-20-plot/Scout-Trail.html) · [Station](2026-12-20-plot/KIS-Scout-Trail.html) · [Evidence](2026-12-20-plot/evidence/) · [Checksums](2026-12-20-plot/files.tsv). At 52df304, plot the positions of monthly photos from zero and see the trail appear. Marc found the reversal from (5, 5) confusing. The old keypad could agree with the marked point while the game rejected both. Try the third photo without a demonstration. This trial is awaiting player feedback.
+
+## 20 December 2026 · Finish on the last point
+
+[Ending](../navigation/signal/README.md#the-last-point-finishes-the-map) · [Practice](2026-12-20-finish/Scout-Map-Complete.html) · [Station](2026-12-20-finish/KIS-Scout-Map-Complete.html) · [Before](2026-12-20-finish/before/) · [After](2026-12-20-finish/evidence/bench/short-finish.jpg) · [Tests](2026-12-20-finish/evidence/) · [Checksums](2026-12-20-finish/files.tsv). At 9c7fb91, the finished trail, photograph and location share one screen. Marc had completed all four points but the two buttons kept him looking for the next step. The saved route is retained. Scout stays missing.
 
 ## Recover the files without this conversation
 

@@ -1,6 +1,6 @@
 # Navigation Bay • Can the lift move?
 
-[Scout’s last photo](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-plot/KIS-Scout-Trail.html). Use the screen above the drawer to plot each monthly photo from zero. Find where Scout saw the alien ship. The drone is still missing.
+[Scout’s last photo](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-finish/KIS-Scout-Map-Complete.html). Use the screen above the drawer to plot each monthly photo from zero. Find where Scout saw the alien ship. The drone is still missing.
 
 [Fuel Calculation in this room](fuel/README.md) · [Open the fuel study](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
 

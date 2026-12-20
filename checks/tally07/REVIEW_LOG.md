@@ -1035,6 +1035,12 @@ Observe an unaided pupil interpreting the Day 4 clue on the first practice map. 
 
 **KIS-03 stays open.** Marc could not see why a point was needed when (5, 5) already appeared on the chart. [We reproduced his (8, 3) case](../kis01/archive/2026-12-20-plot/before/matched-pair.jpg). The mark agreed with the two entries. An adult who knew the final move had to be reversed could work out (3, 4). An error about left or right gave the player no reason to perform that reversal. A scripted success had hidden this problem.
 
-[Trial 52df304](../kis01/navigation/signal/README.md) asks where Scout saw the ship. Each monthly photo supplies coordinates. The first pair of hints fades after two photos. A dot reveals a place and the trail joins them. A review of screenshots caught conflicting up and down instructions after a high tap and the plural “1 dots”. Both were corrected and [retested](../kis01/archive/2026-12-20-plot/evidence/). The private preview leaves Scout missing.
+[Trial 52df304](https://github.com/christopherfi-dev/galaxy_math_quest/blob/1055c5c000003669ccd841db033ffe2159465aad/checks/kis01/navigation/signal/README.md) asks where Scout saw the ship. Each monthly photo supplies coordinates. The first pair of hints fades after two photos. A dot reveals a place and the trail joins them. A review of screenshots caught conflicting up and down instructions after a high tap and the plural “1 dots”. Both were corrected and [retested](../kis01/archive/2026-12-20-plot/evidence/). The private preview leaves Scout missing.
 
 A new Conductor should recover the failed action and its reason after compaction. Observe whether a child can explain the goal, choose the first tap, plot a later point from zero and describe the last photo without assuming a rescue. No pupil, physical device, independent review or owner acceptance yet. KIS-01 and KIS-02 stay open.
+
+## 20 December 2026 | Does the player know the map is finished?
+
+**KIS-03 stays open.** Marc liked the look and plotted all four photos. He went from the last point to the opening photo and back. The only highlighted action repeated the brief. Our previous test passed precisely that sequence. [The new ending at 9c7fb91](../kis01/navigation/signal/README.md#the-last-point-finishes-the-map) shows the finished route and the last photo together. The station highlights Back to the room. No rescue or new prize.
+
+[Chromium replay](../kis01/archive/2026-12-20-finish/evidence/upgrade.log) repeated Marc’s taps in the previous build and restored that completed save in the new one. Check whether a pupil can tell when the job is over and what is still unknown. Physical iPad, pupil and independent review remain open. Keep KIS-01 and KIS-02 open.

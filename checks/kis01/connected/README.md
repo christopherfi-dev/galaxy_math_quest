@@ -1,6 +1,6 @@
 # A walk through KIS Station
 
-**Thirteen of 15 jobs at `52df304`** · [Station walk](../archive/2026-12-20-plot/KIS-Scout-Trail.html) · [Scout’s last photo](../archive/2026-12-20-plot/Scout-Trail.html) · [Comparison and questions](../navigation/signal/README.md). Look for the flight map above the Navigation drawer. Try a visit to Bea before and after finding the star.
+**Thirteen of 15 jobs at `9c7fb91`** · [Station walk](../archive/2026-12-20-finish/KIS-Scout-Map-Complete.html) · [Scout’s last photo](../archive/2026-12-20-finish/Scout-Map-Complete.html) · [Comparison and questions](../navigation/signal/README.md). Look for the flight map above the Navigation drawer. Try a visit to Bea before and after finding the star.
 
 **Twelve of 15 jobs at `bf4c75e`** · [Station walk](../archive/2026-12-20-fuel/KIS-Fuel.html) · [Practise Fuel Calculation](../archive/2026-12-20-fuel/Fuel.html) · [Before and after](../navigation/fuel/README.md). Use the gauge beside the Navigation Bay doors. The five lights track the routes the pilot marks.
 
