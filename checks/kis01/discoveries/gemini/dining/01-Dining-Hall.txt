@@ -1,0 +1,11 @@
+Paint one empty Dining Hall background for Galaxy Math Quest, a science fiction exploration game for primary school children. Return one clean, landscape 16:9 picture, ideally 2000 × 1125 or larger. Keep the whole frame.
+
+Use 01-Floor for camera, floor and door positions. It is a rough layout guide. Use 02-KIS-Arrival and 03-KIS-Navigation for the painted materials, rounded metal panels and bright amber edges. Use 04-Tally-Dock for a sense of depth at a child's scale. The layout guide takes priority. Design an original dining space.
+
+Imagine breakfast just before a cadet’s first flight. Warm honey-coloured light falls from the back wall. A few fresh green leaves grow in a small built-in planter high beside the window. A glimpse of blue Earth through the upper part of a broad observation window connects the station to home. Dark teal shadows and a calm blue-grey deck make the warm fittings easy to read. Use bold, tidy shapes and clear silhouettes at tablet size. Keep the room inviting and lived in.
+
+Make exactly three ways through the room. An open doorway halfway along the left wall leads to Engineering. The matching open doorway on the right leads to Survey. A broad gap in the middle of the bottom edge leads to the dock. Show a glimpse of floor continuing through each opening. Keep both side sills at the guide's height. Give the thresholds a narrow amber rim. No exit or ladder on the back wall.
+
+Keep the back wall and floor seam about 40 percent down the picture. Along the back wall, leave a tall empty space at the left for a fridge, space beside it for a cook and a clear strip for a serving counter, a shelf and a small photo on the right. The game will add all of these separately. Keep detail quiet behind them. Leave the open floor clear below the seam. Two cadets must be able to pass each other as they walk between any two exits. Ground every fixed structure with a visible base and a soft contact shadow.
+
+No people, robots, chairs, tables, counter, shelves, fridge, mugs, jars, food packets, loose items, photographs, signs, writing, numbers, arrows, glowing targets or interface. No outline boxes, watermarks or reference labels. Return just the painted room.

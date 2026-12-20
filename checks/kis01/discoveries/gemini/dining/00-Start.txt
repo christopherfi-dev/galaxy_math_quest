@@ -1,0 +1,12 @@
+KIS STATION    /    DINING HALL    /    ONE BACKGROUND TEST
+
+Attach the four pictures in references to one Gemini request. Copy 01-Dining-Hall.txt. Use the original result at full resolution. Keep the original file even if the door positions need a second try.
+
+This is a concept test. Do not request the crew, objects, other rooms or the opening illustrations yet.
+
+A quick first check
+• Trace the way from the lower edge to each side. Are all three openings clear?
+• Is there room for the fridge and for two cadets to pass?
+• Is the breakfast room warm and inviting before adding any labels?
+
+Bring the original back to the game for a walking test. It should replace only the static background. Keep the cadet, Bea, the parcel, fridge, photo and mugs on their own layers. The game supplies the direction marks. Check both zoom levels and both iPad orientations. Verify the same scene after a room exit and reload. If it works, try a front view of Bea first.
