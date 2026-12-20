@@ -1,6 +1,6 @@
 # A walk through KIS Station
 
-**Thirteen of 15 jobs at `a7cbf8d`** · [Station walk](../archive/2026-12-20-signal/KIS-Signal.html) · [One last beep](../archive/2026-12-20-signal/One-Last-Beep.html) · [Comparison and questions](../navigation/signal/README.md). Tap the screen above the Navigation drawer. Try a visit to Bea before and after the flight.
+**Thirteen of 15 jobs at `a0e1a68`** · [Station walk](../archive/2026-12-20-scout/KIS-Scout.html) · [Scout’s last photo](../archive/2026-12-20-scout/Scout.html) · [Comparison and questions](../navigation/signal/README.md). Look for the flight map above the Navigation drawer. Try a visit to Bea before and after finding the star.
 
 **Twelve of 15 jobs at `bf4c75e`** · [Station walk](../archive/2026-12-20-fuel/KIS-Fuel.html) · [Practise Fuel Calculation](../archive/2026-12-20-fuel/Fuel.html) · [Before and after](../navigation/fuel/README.md). Use the gauge beside the Navigation Bay doors. The five lights track the routes the pilot marks.
 
@@ -114,6 +114,7 @@ node ../navigation/signal/route.test.js
 mkdir -p "$work/signal"
 python3 -B ../navigation/signal/bench.py "$work/signal/Signal.html"
 python3 -B ../navigation/signal/check.py "$work/signal"
+python3 -B ../navigation/signal/upgrade.py "$work/signal"
 python3 -B check.py "$work/connected.html" signal --out "$work/evidence/signal-390" --width 390
 node ../navigation/fuel/fuel.test.js
 mkdir -p "$work/fuel"

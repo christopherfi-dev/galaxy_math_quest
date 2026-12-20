@@ -78,7 +78,11 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 ## 20 December 2026 · Where did the last beep come from?
 
-[One last beep](../navigation/signal/README.md) · [Phone practice](2026-12-20-signal/One-Last-Beep.html) · [Full station](2026-12-20-signal/KIS-Signal.html) · [Original activities](2026-12-20-signal/before/) · [Tests](2026-12-20-signal/evidence/) · [Checksums](2026-12-20-signal/files.tsv). Source and both exports at a7cbf8d. Marc suggested tracing a lost signal backwards. The thirteenth activity follows Jo’s return flight in reverse to recover a picture from Bea’s camera. A discovery in it can change a later conversation.
+[One last beep](2026-12-20-signal/ORIGINAL.md) · [Phone practice](2026-12-20-signal/One-Last-Beep.html) · [Full station](2026-12-20-signal/KIS-Signal.html) · [Original activities](2026-12-20-signal/before/) · [Tests](2026-12-20-signal/evidence/) · [Checksums](2026-12-20-signal/files.tsv). Source and both exports at a7cbf8d. Marc suggested tracing a lost signal backwards. The thirteenth activity follows Jo’s return flight in reverse to recover a picture from Bea’s camera. A discovery in it can change a later conversation.
+
+## 20 December 2026 · Whose flight are we tracing?
+
+[Scout’s story](../navigation/signal/README.md) · [Practice](2026-12-20-scout/Scout.html) · [Station](2026-12-20-scout/KIS-Scout.html) · [Art and prompts](../navigation/signal/art/) · [Evidence](2026-12-20-scout/evidence/) · [Checksums](2026-12-20-scout/files.tsv). At a0e1a68 Scout photographs the alien ship and flies home. The earlier version passed its checks but the owner found the story unclear. This trial makes the photograph the start of the same recorded flight the child traces. The navigation count remains thirteen working activities across the station.
 
 ## Recover the files without this conversation
 

@@ -1,6 +1,6 @@
 # Navigation Bay • Can the lift move?
 
-[One last beep](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-signal/KIS-Signal.html). On the screen above the drawer, retrace the pilot’s days from KIS to the source of the last signal.
+[Scout’s last photo](signal/README.md) · [Walk the station with all three activities](../archive/2026-12-20-scout/KIS-Scout.html). Use the screen above the drawer to retrace the drone’s return flight from KIS to the point where it photographed an alien ship.
 
 [Fuel Calculation in this room](fuel/README.md) · [Open the fuel study](../archive/2026-12-20-fuel/KIS-Fuel.html). The lift study below describes Cargo Load.
 

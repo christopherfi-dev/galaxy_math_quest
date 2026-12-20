@@ -1,6 +1,6 @@
 # KIS Station design notebook
 
-**One last beep at `a7cbf8d`** · [Find the lost signal](archive/2026-12-20-signal/One-Last-Beep.html) · [Walk the station](archive/2026-12-20-signal/KIS-Signal.html) · [Why the flight log runs backwards](navigation/signal/README.md) · [Resume](TAKEOVER.md)
+**Scout’s last photo at `a0e1a68`** · [See the encounter](archive/2026-12-20-scout/Scout.html) · [Walk the station](archive/2026-12-20-scout/KIS-Scout.html) · [Why trace Scout backwards?](navigation/signal/README.md) · [Resume](TAKEOVER.md)
 
 **Fuel Calculation at `bf4c75e`** · [Try five routes](archive/2026-12-20-fuel/Fuel.html) · [Enter the station](archive/2026-12-20-fuel/KIS-Fuel.html) · [Comparison and pupil questions](navigation/fuel/README.md) · [Resume](TAKEOVER.md)
 
@@ -22,7 +22,7 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring wa
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `a7cbf8d` **thirteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `a0e1a68` **thirteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
 
 | Ship system | Working in the connected walk | Described in the walk |
 |---|---|---|
