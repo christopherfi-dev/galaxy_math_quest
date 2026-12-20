@@ -1,5 +1,11 @@
 # Take over KIS Station 07
 
+## Next review proposed · Shield Bay Energy Grid · 20 December 2026
+
+[Why review this next](../tally07/REVIEW_LOG.md#kis-03--can-the-other-three-take-over) · [Existing grid](shield/README.md#what-does-one-mean) · [Current station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html)
+
+The build below remains current. Check whether the grid can accept a correct layout or a number and still let the pilot decide how much each working section gains. Review Asteroid Field afterwards. This is a recommendation for development order only. Keep the child's choice of room and job. The in-person check of Shuttle 3 is still open.
+
 ## Shuttle 3 · two ways to share · 20 December 2026
 
 [Design, evidence and repeatable checks](shield/repair/TWO_WAYS.md) · [Separate repair](archive/2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](archive/2026-12-20-sharing/KIS-First-Day-Sharing.html) · [History](archive/README.md)
