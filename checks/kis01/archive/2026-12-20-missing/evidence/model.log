@@ -1,0 +1,13 @@
+✔ The star locates a photo. No later encounter can be triggered. (7.325751ms)
+✔ Forward, swapped, mismatched, erased, undone and partial answers stay distinct (8.956926ms)
+✔ 10,000 plans checked forward end at KIS after four or five stops (1587.774344ms)
+✔ A changed stop, bogus photo or edited flight cannot grant progress (3.904651ms)
+✔ Camera and return-story saves retain marks, entries and completed plans only (11.650163ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1644.112212

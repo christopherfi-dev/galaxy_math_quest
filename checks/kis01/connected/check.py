@@ -522,21 +522,21 @@ def play(p,opts):
                 hit('check');assert state()['stops'][-1]==[x,y]
                 if j==0:photo('next')
             photo('star')
-            assert not state()['observed']
+            def unresolved():
+                assert 'Scout is still missing' in p.locator('.signalDesk').inner_text()
+                assert p.locator('[data-sig=aim],[data-sig=window]').count()==0
+                assert state()['story']=='missing' and 'pilot' not in state()
+            unresolved()
             hit('log');photo('entries');hit('log')
-            again('Look back');hit('aim');p.wait_for_timeout(1300);photo('photo')
-            assert state()['observed'] and not state()['pilot']
-            if opts.width!=768:
-                hit('window');photo('second')
-            again('Look back')
-            hit('trail');photo('trail')
+            again('Look back');unresolved()
+            hit('brief');photo('photo');hit('open');unresolved()
             btn('Back to the room');photo('after')
             assert route['days']==state()['days']
             check('!rehearsal.story.loaded && !rehearsal.story.scanned && !rehearsal.story.seenPhoto')
             assert cards==e('S.cards.length')
-            print('Days',len(route['days']),'origin',route['home'],'stops',state()['stops'],'pilot',state()['pilot'])
+            print('Days',len(route['days']),'origin',route['home'],'stops',state()['stops'],'Scout missing')
             go('dock');go('mess')
-            ask('bea','photo of Scout' if opts.width!=768 else 'flash in the window')
+            ask('bea','keep listening for Scout')
         elif opts.journey=='fuel':
             cards=e('S.cards.length')
             go('nav');photo('gauge')

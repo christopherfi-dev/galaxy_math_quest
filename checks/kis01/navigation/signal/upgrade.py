@@ -1,10 +1,10 @@
-"""Switch from the archived camera practice to Scout in the same browser profile."""
+"""Switch from the archived return story to the missing drone in the same browser profile."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys,shutil
 
 out=Path(sys.argv[1])
-old=Path(__file__).resolve().parents[2]/'archive/2026-12-20-signal/One-Last-Beep.html'
+old=Path(__file__).resolve().parents[2]/'archive/2026-12-20-scout/Scout.html'
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('chromium'))
     # Small phone with browser controls taking up part of the screen.
@@ -29,6 +29,7 @@ with sync_playwright() as pw:
     shot('story')
     assert p.get_by_text('Scout’s last photo').is_visible()
     assert p.locator('[data-sig=open]').bounding_box()['y']+44<=628
+    assert 'Scout is missing' in p.locator('.signalDesk').inner_text()
     tap('open');shot('resume')
     assert p.evaluate('model.marks[0].join()==="3,4" && model.entry[0]===3 && model.entry[1]===null')
     def fits():
@@ -41,5 +42,5 @@ with sync_playwright() as pw:
     assert p.evaluate('model.opened && model.stops.length===1')
     p.once('dialog',lambda dialog:dialog.dismiss());p.tap('#again')
     assert p.evaluate('model.stops.length===1')
-    print('PASS old page to Scout at 390 x 628. Opening button visible. Mark and unfinished pair held. New trip cancelled safely.')
+    print('PASS old page to Scout at 390 x 628. Opening button visible. Mark and unfinished pair held. New plan cancelled safely.')
     b.close()

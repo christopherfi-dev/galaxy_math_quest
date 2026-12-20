@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+ <defs>
+  <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#060f26"/><stop offset=".42" stop-color="#243d6d"/><stop offset=".62" stop-color="#514379"/><stop offset="1" stop-color="#0a1329"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#fffcdb"/><stop offset=".32" stop-color="#ffca60"/><stop offset=".45" stop-color="#ff8334" stop-opacity=".7"/><stop offset="1" stop-color="#ff6950" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sun" cx=".43" cy=".32"><stop stop-color="#ffffed"/><stop offset=".85" stop-color="#ffe899"/><stop offset="1" stop-color="#ffb744"/></radialGradient>
+  <pattern id="stars" width="241" height="161" patternUnits="userSpaceOnUse">
+    <path d="M8 25h2M149 62h2M72 123h1M130 2h1M11 93h3M210 134h2M94 44h3M128 28h1M218 13h1M29 50h1M160 147h2M42 90h1" stroke="#ebf9ff" stroke-width="2"/>
+    <circle cx="179" cy="94" r="2.7" fill="#cddfff"/>
+  </pattern>
+  <pattern id="slab" width="53" height="78" patternUnits="userSpaceOnUse" patternTransform="skewY(13)">
+    <rect width="53" height="78" fill="#111b29"/><path d="M1 0h19v42H1zM24 1h28v29H24zM24 35h26v21H24zM1 46h19v31H1zM24 61h23v13H24z" fill="#09121e"/>
+    <path d="M3 3h12M25 34h12M32 59h11" stroke="#2d3944" stroke-width="2"/>
+  </pattern>
+  <g id="tower">
+   <path d="M0 0l78-38 88 15v291l-88 52L0 291Z" fill="#060c17" stroke="#020918" stroke-width="5"/>
+   <path d="M0 0l87 17v302L0 291Z" fill="url(#slab)"/>
+   <path d="M87 17l79-40v291l-79 51Z" fill="#050b14"/>
+   <path d="M0 0l78-38 88 15-79 40Z" fill="#283144"/>
+   <path d="M0 290V0l78-38 88 15" stroke="#ffb45a" stroke-width="4" fill="none"/>
+   <path d="M5 119l76 19m-76 9l76 20m-66 93l33 9" stroke="#213747" stroke-width="6"/>
+   <path d="M89 40v94l65-34M89 207v54l67-39" fill="none" stroke="#19464e" stroke-width="4"/>
+   <path d="M89 40v53m14 33l40-21M89 235v27l32-20" fill="none" stroke="#6be5d2" stroke-width="3"/>
+   <path d="M8 131l34 8m15 4l24 6M12 215l14 4" stroke="#ffbf70" stroke-width="3"/>
+  </g>
+ </defs>
+ <rect width="960" height="540" fill="url(#sky)"/>
+ <rect width="960" height="540" fill="url(#stars)" opacity=".68"/>
+ <circle cx="259" cy="231" r="369" fill="url(#glow)"/>
+ <circle cx="259" cy="231" r="117" fill="url(#sun)" stroke="#fff4bc" stroke-width="6"/>
+ <g transform="translate(23 39) rotate(-8 570 227)">
+  <path d="M350 125l380 36v80l-380-34Z" fill="#050d18" stroke="#574136" stroke-width="6"/>
+  <use href="#tower" transform="translate(312 120) scale(.88 .85)"/>
+  <use href="#tower" transform="translate(675 90) scale(.83 .96)"/>
+  <use href="#tower" transform="translate(482 43) scale(1.08 1.28)"/>
+ </g>
+ <path d="M-10 443L95 464L151 553H-10" fill="#c88738" stroke="#ffdf94" stroke-width="7"/>
+ <path d="M-5 471l87 16 37 64H-5" fill="#203657" stroke="#111628" stroke-width="6"/>
+ <path d="M1 501l91 16m-52-35 24 68" stroke="#6491cc" stroke-width="5"/>
+</svg>

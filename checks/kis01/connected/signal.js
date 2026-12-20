@@ -12,11 +12,11 @@ function signalFace(){
    (GMQSignal.day(d)?circle(x,y,6,'none',ice,2)+circle(x,y,2,sun,'none'):
     at(x,y,1,path('M0 -14L2 -4L8 0L2 4L0 14L-2 4L-8 0L-2 -4Z',sun,white,1)))+
    (!d.opened?rect(65,16,23,32,sun,4)+circle(77,32,7,ink,white,2)+circle(78,30,2,ice,'none'):'')+
-   rect(42,90,16,5,d.observed?ice:sun,2);
+   rect(42,90,16,5,GMQSignal.day(d)?sun:ice,2);
 }
 function inspectSignal(){
  const d=signalLog,done=!GMQSignal.day(d);
- say(!d.opened?'Our drone is back at KIS. Its last photo shows an alien ship.':done?'Scout’s star shines on the flight map.':'Scout’s flight log is still open.',[
+ say(!d.opened?'Scout is missing. Its last photo is on the flight map.':done?'The star marks Scout’s last message. We still haven’t heard from Scout.':'Scout’s flight plan is still open.',[
    [!d.opened?'Look closer':done?'Look back':'Keep tracing',()=>{
      say('Scout’s last photo');
      signalView=mountSignal(panel(),d,()=>{
@@ -26,9 +26,8 @@ function inspectSignal(){
 }
 function askBeaAboutSignal(){
  const d=signalLog;
- const line=d.pilot?'“They took a photo of Scout? I wonder what they call us!”':
-   d.observed?'“A flash in the window? Try looking closer.”':
-   !GMQSignal.day(d)?'“You found the star! Can you see the ship through the telescope?”':
-   '“I look for Scout’s picture every month. Have you seen the one in Navigation Bay?”';
+ const line=GMQSignal.day(d)?
+   '“Scout sent us a photo every month. I keep hoping another one will come.”':
+   '“Thanks for marking that star. I’ll keep listening for Scout.”';
  say(line,[['Back',bea],leave]);
 }

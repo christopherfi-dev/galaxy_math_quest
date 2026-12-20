@@ -6,16 +6,15 @@ function plot(d,m,p=m){
  act(d,'mark',m);act(d,'field',0);act(d,'value',p[0]);act(d,'value',p[1]);
  return act(d,'check');
 }
-test('The star is the start of the first day. The telescope and a closer look are separate decisions.',()=>{
- const d=S.example();act(d,'open');act(d,'aim');assert.ok(!d.observed);
+test('The star locates a photo. No later encounter can be triggered.',()=>{
+ const d=S.example();act(d,'open');
  for(const p of [[3,4],[6,2],[8,5],[5,8]]){
    assert.ok(!plot(d,p));assert.deepEqual(S.here(d),p);held(d);
  }
  assert.equal(S.day(d),0);
- assert.equal(d.observed,false);
- act(d,'window');assert.equal(d.pilot,false);
- act(d,'aim');held(d);assert.equal(d.observed,true);assert.equal(d.pilot,false);
- act(d,'window');held(d);assert.equal(d.pilot,true);
+ const saved=clone(d);
+ act(d,'aim');act(d,'window');assert.deepEqual(d,saved);
+ assert.equal(d.story,'missing');
 });
 test('Forward, swapped, mismatched, erased, undone and partial answers stay distinct',()=>{
  const d=S.example();act(d,'open');
@@ -29,7 +28,7 @@ test('Forward, swapped, mismatched, erased, undone and partial answers stay dist
  assert.deepEqual(d.entry,[3,null]);assert.equal(S.day(d),4);
  assert.ok(!plot(d,[3,4]));assert.ok(d.tries.at(-1).helped);held(d);
 });
-test('10,000 return logs independently flown forward arrive at KIS after four or five stops',()=>{
+test('10,000 plans checked forward end at KIS after four or five stops',()=>{
  let seed=117;const rng=()=>((seed=seed*16807%2147483647)-1)/2147483646;
  const lengths=new Set();
  for(let n=0;n<10000;n++){
@@ -52,25 +51,24 @@ test('10,000 return logs independently flown forward arrive at KIS after four or
 test('A changed stop, bogus photo or edited flight cannot grant progress',()=>{
  const d=S.example();act(d,'open');plot(d,[3,4]);
  for(const fn of [s=>s.stops[0][0]++,s=>s.days[3][1]++,s=>s.tries[0].mark[0]++,
-    s=>s.entry[1]=11,s=>s.observed=true,s=>s.pilot=true,s=>s.tries=[],s=>s.marks.push([-1,1])]){
+    s=>s.entry[1]=11,s=>s.story='found',s=>s.tries[0].correct=false,s=>s.tries=[],s=>s.marks.push([-1,1])]){
    const bad=clone(d);fn(bad);assert.equal(S.restore(bad),null);
  }
 });
-test('The camera trial reopens with Scout while keeping unfinished or finished work',()=>{
- const legacy=d=>{
-   const {observed,pilot,...old}=clone(d);
-   return {...old,received:observed,blue:pilot};
+test('Camera and return-story saves retain marks, entries and completed plans only',()=>{
+ const legacy=(d,flags)=>{
+   const {story,...old}=clone(d);
+   return {...old,...flags};
  };
- const d=S.example();act(d,'open');plot(d,[3,4]);
- act(d,'help');act(d,'mark',[6,2]);act(d,'value',6);
- const draft=S.restore(legacy(d));
- assert.equal(draft.opened,false);held(draft);act(draft,'open');
- assert.deepEqual(draft,d);
- for(const p of [[6,2],[8,5],[5,8]])plot(d,p);
- act(d,'aim');act(d,'window');
- const recovered=S.restore(legacy(d));held(recovered);
- assert.equal(S.day(recovered),0);assert.equal(recovered.opened,false);
- assert.equal(recovered.observed,false);assert.equal(recovered.pilot,false);
- act(recovered,'open');act(recovered,'aim');act(recovered,'window');
- assert.deepEqual(recovered,d);
+ for(const flags of [{received:true,blue:true},{observed:true,pilot:true}]){
+   const d=S.example();act(d,'open');plot(d,[3,4]);
+   act(d,'help');act(d,'mark',[6,2]);act(d,'value',6);
+   const draft=S.restore(legacy(d,flags));
+   assert.equal(draft.opened,false);held(draft);act(draft,'open');
+   assert.deepEqual(draft,d);
+   for(const p of [[6,2],[8,5],[5,8]])plot(d,p);
+   const recovered=S.restore(legacy(d,flags));held(recovered);
+   assert.equal(S.day(recovered),0);assert.equal(recovered.opened,false);
+   act(recovered,'open');assert.deepEqual(recovered,d);
+ }
 });

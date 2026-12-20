@@ -21,7 +21,6 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
 .signalDesk .sigScene{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
 .signalDesk .sigIntro{display:flex;gap:12px;align-items:center}
 .signalDesk .sigDrone{width:24%;flex:none;border-radius:10px;overflow:hidden}
-#closeLook .signalDesk button.sigHidden{position:absolute;left:47%;top:50%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:50%;cursor:zoom-in}
 .signalDesk .sigTitle{margin:0;font:800 clamp(23px,2.7vw,32px)/1.14 system-ui,sans-serif;color:#ffe297;letter-spacing:-.55px}
 .signalDesk .sigTitle:focus{outline:none!important}
 .signalDesk .sigLead,.signalDesk .sigQuote{font-size:clamp(18px,2.1vw,22px);max-width:38em}
