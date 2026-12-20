@@ -1,5 +1,7 @@
 # Can the ship keep its shield on?
 
+**Update · [The cargo ship](CARGO.md)** adds a second, independent attempt with 24 cells. The account below describes the original single ship. Its repair is still the introduction.
+
 20 December 2026 · [Energy Grid](../../archive/2026-12-20-grid/Backup-Dial.html) · [Station](../../archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](../../archive/2026-12-20-grid/KIS-First-Day-Grid.html) · [Source dcea5d4](https://github.com/christopherfi-dev/galaxy_math_quest/commit/dcea5d4d0579af7551cc5cc5c51d9c0e95d21e9e)
 
 From Arrival Dock, go left into **Shield Bay**. Inspect the four rows of blue lights to the right of the back door. A mechanic needs to switch off section D for repairs. The cadet can test a backup plan for the practice ship. The player can leave at any time. No other practice or companion is required.

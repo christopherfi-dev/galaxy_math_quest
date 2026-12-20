@@ -1,5 +1,9 @@
 # A walk through KIS Station
 
+**Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](../shield/grid/CARGO.md) · [Both repairs](../archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](../archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](../archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
+
+In Shield Bay, inspect the four rows. The first successful backup unlocks **Next ship** in the same simulator. Existing saves keep their first result. Test a partial cargo plan across a room exit and reload. The two repairs share one activity in both station walks. Earlier builds follow.
+
 **Energy Grid at dcea5d4** · [Station](../archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](../archive/2026-12-20-grid/KIS-First-Day-Grid.html) · [Two routes, upgrade and regression checks](../shield/grid/README.md). Go left from Arrival. Tap the rows of cells on the right in Shield Bay. The room and the standalone exercise use one control panel. The station stores the draft alongside the earlier wave activity.
 
 **Shuttle 3 at 1e6a1a3** · [Station](../archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](../archive/2026-12-20-sharing/KIS-First-Day-Sharing.html) · [Both methods and checks](../shield/repair/TWO_WAYS.md). Arrival Dock → ship → Look at the pad → Repair shield. After finding 35, the player can tap units or enter a share. The presentation, saved work and delivery logic are shared with the standalone exercise.

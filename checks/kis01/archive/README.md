@@ -150,6 +150,12 @@ Marc asked for a clearer instruction and a choice after the 35 arrive. The child
 
 The previous grid required moving and typing. Either method can now prepare the same backup plan. Setting the dial requires the child to compare what one working section held before with what it will hold after the change. Old drafts remain usable. The four waves on the neighbouring screen are unchanged.
 
+## 20 December 2026 · A cargo ship needs the same repair
+
+Marc wanted another opportunity to apply the idea independently. [Two ships](2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) keeps the first job and adds a second. The cadet keeps 24 cells working across three rows and sets the dial without the gold comparison unless they ask. Build daf5272 added the second job. Build 7ec1ccc keeps the target visible once D is empty.
+
+[Station](2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html) · [Files and hashes](2026-12-20-cargo-grid/files.tsv) · [Screens and checks](2026-12-20-cargo-grid/evidence/) · [Design and reproduction](../shield/grid/CARGO.md)
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

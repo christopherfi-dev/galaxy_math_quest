@@ -1,5 +1,9 @@
 # A practice flight in Shield Bay
 
+**Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](../shield/grid/CARGO.md) · [Both repairs](../archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](../archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](../archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
+
+The second backup uses 24 cells. Keep both methods available and watch how a pupil works out the increase in each row. Earlier trials follow.
+
 **20 December · [New Energy Grid in Shield Bay](grid/README.md)** · [Backup dial](../archive/2026-12-20-grid/Backup-Dial.html) · [Station](../archive/2026-12-20-grid/KIS-Energy-Grid.html). A child can finish the plan with cells or a number. The backup dial asks for the increase. The earlier three-decision comparison below records the original interaction.
 
 **20 December update** · The [Shuttle 3 repair](repair/README.md) takes place in Arrival Dock. It is a trial for Shield Calibration. The two activities in this room remain independent.

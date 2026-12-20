@@ -1,5 +1,9 @@
 # KIS Station design notebook
 
+**Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](shield/grid/CARGO.md) · [Both repairs](archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
+
+Choose **Next ship** after the first backup. Can the cadet keep 24 cells working on a cargo ship and set the dial independently? The comparison highlights the extra cells only on request. Earlier builds follow.
+
 **Shield Bay · dcea5d4** · [Backup dial and playtests](shield/grid/README.md) · [Try the grid](archive/2026-12-20-grid/Backup-Dial.html) · [Station](archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](archive/2026-12-20-grid/KIS-First-Day-Grid.html). A mechanic needs to switch off D. Can the other three sections keep the shield on?
 
 **Share the repair energy · 1e6a1a3** · [Two ways to share](shield/repair/TWO_WAYS.md) · [Repair](archive/2026-12-20-sharing/Shuttle-3-Sharing.html) · [Station](archive/2026-12-20-sharing/KIS-Shield-Sharing.html) · [First day](archive/2026-12-20-sharing/KIS-First-Day-Sharing.html). A child can tap out the 35 units, enter an equal share or change methods along the way.

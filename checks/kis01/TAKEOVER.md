@@ -1,10 +1,22 @@
 # Take over KIS Station 07
 
+## A second backup in Shield Bay · 20 December 2026
+
+**Energy Grid · Two ships · 7ec1ccc** · [Design and screenshots](shield/grid/CARGO.md) · [Both repairs](archive/2026-12-20-cargo-grid/Energy-Grid-Two-Ships.html) · [Station](archive/2026-12-20-cargo-grid/KIS-Cargo-Grid.html) · [First day](archive/2026-12-20-cargo-grid/KIS-First-Day-Cargo-Grid.html)
+
+Start at KIS. Follow AGENTS.md. Use the current development branch codex/tally-build-07. The private /grid/, /station/ and /arrival/ previews have separate saves. Use /grid/#cargo to review the second ship alone with an isolated save. Public games, classroom settings and graduation are unchanged. Earlier builds follow this entry.
+
+In Shield Bay, inspect the rows beside the back door. After the first backup, **Next ship** offers a cargo ship. A cadet who completed the original can continue immediately. Keep the second attempt optional within the same activity. Preserve both ways to share the cells and the freedom to choose the order of the 15 jobs.
+
+**Watch the learner.** Can they move six cells equally or enter a new share of eight, then work out why the dial needs two? Leave the blue comparison unmarked until they ask for Help. Look for their reasoning before offering a hint. The automated checks cover old saves, both routes, six screen sizes and all 729 placement orders. A pupil and a physical iPad remain to be observed.
+
+**Next review.** Compare the last two [Asteroid Field](shield/README.md#does-the-child-see-the-rows) formations. Both total 30. Check whether pupils notice the change in arrangement. Keep the original arrays for comparison, KIS-01–03 open, and the earlier Shuttle 3, graduation and editable package checks on the list.
+
 ## Energy Grid · 20 December 2026
 
 [Backup dial and evidence](shield/grid/README.md) · [Grid alone](archive/2026-12-20-grid/Backup-Dial.html) · [Station](archive/2026-12-20-grid/KIS-Energy-Grid.html) · [First day](archive/2026-12-20-grid/KIS-First-Day-Grid.html) · [History](archive/README.md)
 
-**Current guest.** [Build dcea5d4](https://github.com/christopherfi-dev/galaxy_math_quest/commit/dcea5d4d0579af7551cc5cc5c51d9c0e95d21e9e) plus the evidence commit on `codex/tally-build-07`. Start at KIS. Follow AGENTS.md. Keep the private /grid/ exercise, /station/ walk and /arrival/ first visit in separate saves. Preserve all earlier routes, including both Shuttle 3 options. Public games, classroom and graduation remain unchanged. Older entries below are historical.
+**Previous guest.** [Build dcea5d4](https://github.com/christopherfi-dev/galaxy_math_quest/commit/dcea5d4d0579af7551cc5cc5c51d9c0e95d21e9e) plus the evidence commit on `codex/tally-build-07`. Start at KIS. Follow AGENTS.md. Keep the private /grid/ exercise, /station/ walk and /arrival/ first visit in separate saves. Preserve all earlier routes, including both Shuttle 3 options. Public games, classroom and graduation remain unchanged. Older entries below are historical.
 
 **What the cadet decides.** Go left from Arrival, then tap the four rows to the right of the back door in Shield Bay. The mechanic needs section D off. Count the original 12, plan an equal split by moving cells or entering 4, then set the backup dial to the increase of 1. The comparison lines up the old and proposed cells for A. Keep both drafts on method changes and room exits. The two shield jobs teach different things. Shuttle 3 needs new energy. Energy Grid has the same total in fewer sections. This trial preserves all 15 jobs and the child's freedom to choose their order.
 

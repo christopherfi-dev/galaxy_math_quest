@@ -29,7 +29,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | System | Activity | What the child changes or tests |
 |---|---|---|
 | Shield | Asteroid Field | Use rows and rocks per row to set protection for each practice wave. Show what one row covers. |
-| Shield | Energy Grid | [Test the backup](shield/grid/README.md) while D is off. Keep the total at 12. Move cells or set the amount per row, then set the dial to the increase. |
+| Shield | Energy Grid | [Test the backup](shield/grid/CARGO.md) while D is off. Keep all 12 cells working, then try 24 on the cargo ship. Move cells or enter the share, then set the dial to the increase. On the second ship, Help can highlight the difference. |
 | Shield | Shield Calibration | [Repair Shuttle 3](shield/repair/TWO_WAYS.md) from Arrival. Balance 60 in five sections, request the amount missing from 95 and share it equally by tapping or entering a number. Keep the real tokens and teacher check as an alternative. |
 | Engine Core | Engine Plugs | Count matching sockets. Let the child see each kind filled and the engine light come on. |
 | Engine Core | Heat Scan | Build bars from the pipe readings. Use the comparison to identify where cooling is needed. |

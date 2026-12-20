@@ -1132,3 +1132,13 @@ The new question asks for the same value as exactly ten ones. The learner reads 
 **KIS-02 carryover.** A previous guest saved A and C placements and a 1 on the keypad. Both reappeared after changing to the new build. A phone route finished by moving cells with an incorrect digit still stored in the other draft. The tablet finished with 4 while the movement draft remained incomplete. Earlier testing exposed a rejected 1 turning into 14 when a child changed tools and pressed 4. The next digit now replaces the rejected attempt.
 
 **Observation limits.** The first phone view still asked the child to move a cell after D was empty. The updated view asks the child to check the plan. All 27 placement sequences conserve 12. The six equal orders pass. Six simulated sizes, the saved result, and all four neighbouring waves passed. An unprompted learner should still show us what the dial changes. Keep KIS-01–03 and physical device observations open.
+
+### KIS-03 | Can a cadet do the next one independently?
+
+**20 December 2026 · [Second Energy Grid repair at 7ec1ccc](../kis01/shield/grid/CARGO.md).** Marc liked the introduction and wanted one more attempt with slightly harder numbers. **Next ship** takes the cadet to a cargo ship. Four rows of six become three rows of eight. Two extra cells go in each working row. Moving cells and entering the share are both valid. Only Help colours the difference on the second dial comparison. The extra practice stays inside the same job.
+
+**Counterexample.** Placing three, two and one touches every working row and leaves D empty. It still leaves an uneven shield. The check requires the same amount in each row. All 729 sequences kept 24 cells and exactly 90 passed. An overfull row originally shrank its cells relative to the others. The revised rows share a scale. The target now stays visible after the last cell moves.
+
+**KIS-02 carryover.** A completed single-ship save opened the new job without a replay. A partial cargo plan and the finished result survived reloads. [Evidence](../kis01/archive/2026-12-20-cargo-grid/evidence/) covers both station walks, six simulated sizes and 52 passing rules and mechanics tests.
+
+**Still open.** Ask a learner what the dial changes. Observe whether they continue when one cell has gone to each row and three remain. Keep KIS-01–03 open for pupil and physical iPad review. Next check whether the two Asteroid Field formations of 30 invite reasoning or answer repetition.

@@ -1,0 +1,7 @@
+PASS 320 568 both ships, drafts, equal groups, dial, help and replay
+PASS 844 390 both ships, drafts, equal groups, dial, help and replay
+PASS 375 667 both ships, drafts, equal groups, dial, help and replay
+PASS 390 844 both ships, drafts, equal groups, dial, help and replay
+PASS 1024 768 both ships, drafts, equal groups, dial, help and replay
+PASS 768 1024 both ships, drafts, equal groups, dial, help and replay
+PASS visible controls at least 44 px, no scrolling or overflow
