@@ -1027,6 +1027,61 @@ def play(p,opts):
             assert e('S.cards.length')==cards
             btn('Back to the room');go('shield');go('dock')
             print('counts and choices',e('rehearsal.story.racks'))
+        elif opts.journey=='alloc':
+            cards=e('S.cards.length')
+            go('nav')
+            touch('nav_power');photo('gate');room('nav')
+            check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
+            touch('cargo')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button').nth(i).tap()
+            p.locator('#actions input').fill('30');btn('Weigh')
+            check('rehearsal.story.loaded')
+            go('power');photo('dark')
+            def hit(key):
+                p.locator(f'[data-pb="{key}"]').tap()
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+            def state():return e('rehearsal.story.powerBench')
+            def bench(label):
+                touch('alloc');btn(label)
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+            bench('Use the bench');photo('start')
+            hit('row0');hit('pile0');hit('send');photo('miss')
+            if opts.width==390:
+                p.set_viewport_size(dict(width=390,height=614))
+                hit('send');photo('short')
+                p.set_viewport_size(dict(width=390,height=844))
+            hit('help');hit('real');photo('real');hit('back')
+            hit('crew');hit('pass');hit('more')
+            saved=state()
+            btn('Back to the room');go('nav');go('power')
+            check('!badFeet.length')
+            p.reload(timeout=45000);reset();room('power')
+            bench('Keep building');photo('resume')
+            assert state()==saved
+            hit('less');hit('bin0-0')
+            other={390:0,768:1,1024:2}[opts.width]
+            for i,row in enumerate([[1,2,3,7],[1,1,9,3],[1,0,9,7],[0,9,3,3]]):
+                if i==other:row[0]=0;row[1]+=10
+                hit('row'+str(i))
+                for k,n in enumerate(row):
+                    if not n:continue
+                    p.locator('#pbQty').select_option(str(n))
+                    hit('pile'+str(k))
+                if i==1:
+                    hit('crew');photo('crew');hit('pass');photo('half')
+            photo('ready');hit('send');photo('done')
+            final=state()
+            assert final['done'] and {m[0] for m in final['moves']}=={1,2}
+            btn('Back to the room');photo('lit')
+            check('!badFeet.length')
+            p.reload(timeout=45000);reset();room('power');bench('Look back')
+            assert state()==final
+            btn('Back to the room')
+            check('rehearsal.story.loaded&&!rehearsal.story.powerWires&&!rehearsal.story.scanned')
+            assert e('S.cards.length')==cards
+            print('Trays',final['trays'],'two pilots, reload, send, review')
+            go('nav')
         elif opts.journey=='circuit':
             cards=e('S.cards.length')
             go('nav')
@@ -1189,7 +1244,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)

@@ -36,6 +36,7 @@ function goThere(id){
 }
 function closeLook(){
  signalView?.stop();
+ powerBenchView?.stop();
  fuelView?.stop();
  starView?.suspend();
  if(targetView&&targetHost.isConnected)targetView.suspend();
@@ -165,6 +166,7 @@ const connection={
    if(!selected && p.id==='model'){present(inspectModel);return true}
    if(!selected && p.id==='racks'){present(inspectRacks);return true}
    if(!selected && p.id==='board'){present(inspectCircuit);return true}
+   if(!selected && p.id==='alloc'){present(inspectAllocation);return true}
    if(!selected && (p.id==='battle'||p.id==='grid')){
      present(()=>inspectShield(p.id));return true;
    }

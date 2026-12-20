@@ -1,0 +1,11 @@
+room dock
+room nav
+room nav
+room power
+room nav
+room power
+room power
+room power
+Trays [[1, 2, 3, 7], [0, 11, 9, 3], [1, 0, 9, 7], [0, 9, 3, 3]] two pilots, reload, send, review
+room nav
+PASS alloc
