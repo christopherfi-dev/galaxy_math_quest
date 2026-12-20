@@ -434,7 +434,10 @@ def play(p,opts):
                     photo(label)
                 earlier=e('[S.cadet,S.ship,S.parts,S.launched,rehearsal.story.shuttleRepair,rehearsal.story.shieldPractice.battle]')
                 station('grid')
-                if opts.previous:
+                # The earlier single-ship guest can already have a finished
+                # test. Carry that result forward before asking for the next job.
+                first_only=bool(opts.previous and p.locator('.eg').count())
+                if opts.previous and not first_only:
                     digits(12);tapkey('Test')
                     for i in (0,2):p.locator('#shieldDesk button.bank').nth(i).tap()
                     digits(1);photo('previous');btn('Back to the room')
@@ -468,8 +471,41 @@ def play(p,opts):
                 btn('1');btn('Start backup');backup('balanced')
                 assert saved()['step']==3 and p.locator('.eg-cell').count()==12
                 btn('Back to Shield Bay');photo('result')
+                if first_only:opts.previous=None
                 p.reload(timeout=120000);reset();station('grid','Look back')
-                assert saved()['step']==3
+                assert saved()['step']==3 and saved()['job']==0
+                backup('old-success' if first_only else 'first-ship')
+                if first_only:
+                    btn('Back to Shield Bay');station('grid','Next ship')
+                else:btn('Next ship')
+                assert saved()['job']==1 and saved()['step']==0
+                backup('cargo');number(12);btn('Check total')
+                assert saved()['step']==0
+                number(24);btn('Check total');backup('cargo-choice')
+                btn('Move cells')
+                for i in (0,2,1):move(i)
+                btn('Enter a number');number(4);btn('Check plan')
+                assert saved()['step']==1 and saved()['digits']=='4'
+                btn('Back to Shield Bay');station('grid','Keep practising')
+                assert saved()['moves']==[0,2,1] and saved()['digits']=='4'
+                btn('Move cells');backup('cargo-resumed')
+                if opts.width==390:
+                    for i in (2,0,1):move(i)
+                    backup('cargo-moved')
+                else:
+                    btn('Enter a number');number(8);backup('cargo-eight')
+                btn('Check plan');backup('cargo-dial')
+                assert saved()['step']==2 and p.locator('.eg-plan .eg-new').count()==0
+                btn('1');btn('Start backup');assert saved()['step']==2
+                btn('Help');backup('cargo-help')
+                assert p.locator('.eg-plan .eg-new').count()==2
+                btn('Back to grid');btn('2');btn('Start backup');backup('cargo-safe')
+                assert saved()['step']==3 and p.locator('.eg-cell').count()==24
+                btn('Back to Shield Bay');photo('cargo-result')
+                p.reload(timeout=120000);reset();station('grid','Look back')
+                assert saved()['step']==3 and saved()['job']==1
+                assert p.locator('.eg-new').count()==6
+                print('PASS first result, cargo plan, 24 cells, extra dial, help, reload')
                 assert earlier==e('[S.cadet,S.ship,S.parts,S.launched,rehearsal.story.shuttleRepair,rehearsal.story.shieldPractice.battle]')
                 print('PASS both drafts, shield test, return, other practices, identity and parts')
             btn('Back to the room' if opts.journey=='waves' else 'Back to Shield Bay')

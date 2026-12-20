@@ -48,7 +48,12 @@ function mountGrid(root,m,{write,leave,replay}){
  function submit(){
    stop();
    if(help){help=false;render();return}
-   if(m.step===3){if(replay)replay();else leave?.();return}
+   if(m.step===3){
+     if(G.next(m)){write(m,true);render()}
+     else if(replay)replay();
+     else leave?.();
+     return;
+   }
    const old=m.step;
    G.submit(m);write(m,m.step!==old);
    if(m.step!==old)render();
@@ -56,6 +61,10 @@ function mountGrid(root,m,{write,leave,replay}){
  }
  send.onclick=submit;
  function drawRows(){
+   const {base,gain,each}=G.spec(m);
+   // Keep all three rows at the same scale, even with an uneven draft.
+   const columns=Math.max(each,...[0,1,2].map(i=>G.count(m,i)));
+   rack.style.setProperty('--eg-columns',columns);
    rack.replaceChildren();
    function line(name,blue,gold,style='',action=null){
      const row=window.document.createElement(action?'button':'div');
@@ -71,21 +80,25 @@ function mountGrid(root,m,{write,leave,replay}){
      rack.append(row);
    }
    if(m.step===2){
-     line('Before',3,0,'eg-before');
-     line('Backup',3,1,'eg-plan');
+     line('Before',base,0,'eg-before');
+     // The second pilot can compare the rows unaided. Help restores the
+     // original colour clue without changing the selected dial setting.
+     if(m.job===1&&!help)line('Backup',each,0,'eg-plan');
+     else line('Backup',base,gain,'eg-plan');
      return;
    }
    const moving=m.step===1&&m.method==='tap'&&!help;
    const tap=moving&&G.loose(m)>0;
-   if(moving)prompt.textContent=tap?'Tap a row to move a cell from D.':'D is empty. Check your plan.';
+   if(moving)prompt.textContent=!tap?'D is empty. Check your plan.':
+     m.job===1?'Give each row the same amount.':'Tap a row to move a cell from D.';
    for(let i=0;i<3;i++){
-     line('ABC'[i],G.base,G.count(m,i)-G.base,'',tap?()=>{
+     line('ABC'[i],base,G.count(m,i)-base,'',tap?()=>{
        stop();G.move(m,i);write(m);drawRows();
        $('.eg-undo').disabled=!m.moves.length;
        updateEntry();(G.loose(m)?rack.children[i]:send).focus({preventScroll:true});
      }:null);
    }
-   if(!m.step)line('D',G.base,0,'eg-service');
+   if(!m.step)line('D',base,0,'eg-service');
    else if(m.step===1)line('D off',0,G.loose(m),'eg-loose');
    else line('D off',0,0,'eg-off');
  }
@@ -118,12 +131,23 @@ function mountGrid(root,m,{write,leave,replay}){
  }
  function render(){
    const s=m.step,mode=s===1?m.method:'';
+   const cargo=m.job===1;
+   const {base,each,gain,total}=G.spec(m);
    root.dataset.stage=s;
+   root.dataset.job=m.job;
+   $('h2').textContent=cargo?'Cargo ship':'Energy Grid';
    root.dataset.plan=mode;
    root.classList.toggle('sr-hinting',help);
    root.classList.toggle('sr-input',!help&&(s===0||mode==='number'));
    root.classList.toggle('sr-healthy',s===3);
-   const text=[
+   const text=cargo?[
+     ['“We need to fix D before we can take off.”','How many power cells in all?'],
+     mode==='tap'?['D is off. Move its cells.','']:
+     mode==='number'?['D is off. Share all the cells equally.','How many in each working row?']:
+     ['D is off. Its cells still work.','Share the cells equally across A, B and C.'],
+     ['Compare row A before and after.','How many extra cells for A? Set the dial.'],
+     ['Each row has 2 more cells. All 24 are working.','The cargo ship can fly!']
+   ]:[
      ['D needs repairs. Can we keep the shield on?','How many power cells in all?'],
      mode==='tap'?['Share the gold cells equally.','']:
      mode==='number'?['Share all 12 cells equally across A, B and C.','How many cells in each row?']:
@@ -133,16 +157,17 @@ function mountGrid(root,m,{write,leave,replay}){
    ];
    const hints=[
      ['Each blue block is one cell.','Count one row at a time. Include D.'],
-     ['Each blue cell stays in its row.','Move the gold ones so each row has the same number of cells.'],
+     cargo?['The blue cells stay in place.','Give each row one gold cell. Repeat until D is empty.']:
+       ['Each blue cell stays in its row.','Move the gold ones so each row has the same number of cells.'],
      ['Look at row A.','Match the blue cells. Which cells are new?']
    ];
    const [why,what]=help?hints[s]:text[s];
    intro.textContent=why;prompt.textContent=what;
-   $('.eg-model').innerHTML=gridShip(s);
+   $('.eg-model').innerHTML=gridShip(s,cargo);
    drawRows();work.replaceChildren();
    hint.hidden=help||s===3;
-   send.hidden=!help&&(mode==='choose'||(s===3&&!replay));
-   send.textContent=help?'Back to grid':['Check total','Check plan','Start backup','Try again'][s];
+   send.hidden=!help&&(mode==='choose'||(s===3&&cargo&&!replay));
+   send.textContent=help?'Back to grid':['Check total','Check plan','Start backup',cargo?'Try again':'Next ship'][s];
    if(help)notice.textContent='';
    else{
      if(s===0||mode==='number')numberPad();
@@ -153,7 +178,8 @@ function mountGrid(root,m,{write,leave,replay}){
        button(work,'Undo',()=>{stop();G.undo(m);write(m);render()},'eg-undo').disabled=!m.moves.length;
        button(work,'Enter a number',()=>choose('number'));
      }else if(s===2)dial();
-     else work.innerHTML='<div class="sr-result"><span>3 + 1 = 4</span><span>3 × 4 = 12</span></div>';
+     else work.innerHTML='<div class="sr-result"><span>'+base+' + '+gain+' = '+each+
+       '</span><span>'+G.active+' × '+each+' = '+total+'</span></div>';
      updateEntry();
    }
    requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});

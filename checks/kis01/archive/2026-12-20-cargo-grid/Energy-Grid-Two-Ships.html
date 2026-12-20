@@ -1,0 +1,647 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Shield Bay · Energy Grid</title>
+<style>
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 20% 25%,#164261,#041323 72%);color:white}
+#closeLook:has(.sr){
+  box-sizing:border-box;max-width:none;width:min(97vw,1050px);max-height:97dvh;
+  background:radial-gradient(ellipse at 92% 8%,#1a4764,transparent 65%),#0c223b;
+  border:2px solid #4e839e;border-radius:24px;color:#f2fbff;padding:clamp(11px,2.25vmin,22px);
+  font:600 clamp(17px,2.1vw,22px)/1.28 system-ui,sans-serif;overflow:auto;
+}
+#closeLook:has(.sr) #msg,#closeLook:has(.sr) .return,#closeLook .sr [hidden]{display:none}
+#closeLook .sr{
+ display:grid;width:100%;align-items:center;gap:12px clamp(16px,2.4vw,30px);min-width:0;
+ grid-template-areas:"display head" "display info" "display work" "display notice" "display actions";
+ grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+}
+#closeLook .sr:focus{outline:none}
+#closeLook .sr *{box-sizing:border-box}
+#closeLook .sr header{display:flex;align-items:center;gap:8px;grid-area:head;padding:0;margin:0;background:transparent}
+#closeLook .sr h2{font:800 clamp(21px,2.75vw,31px)/1.1 system-ui,sans-serif;letter-spacing:-.035em;color:#90efdf;margin:0 auto 0 0}
+#closeLook .sr button{
+ display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;
+ border-radius:13px;padding:9px 12px;border:1.5px solid #6993b0;cursor:pointer;touch-action:manipulation;
+ font:700 clamp(16px,1.9vw,21px)/1.15 system-ui,sans-serif;
+ background:linear-gradient(#21506f,#163752);color:#f3faff;
+}
+#closeLook .sr button.sr-voice{padding:0}
+#closeLook .sr button:focus-visible{outline:3px solid #94ffeb;outline-offset:2px}
+#closeLook .sr button:active{transform:translateY(1px)}
+#closeLook .sr .sr-display{
+ grid-area:display;width:100%;background:
+ radial-gradient(ellipse at 68% 88%,#37316caa,transparent 56%),
+ radial-gradient(ellipse at 0% 24%,#194869,transparent 60%),
+ radial-gradient(1px 1px at 22% 5%,#f9eeb2 85%,transparent 99%) 0 0/93px 77px,
+ radial-gradient(.9px .9px at 76% 52%,#98b3ea 85%,transparent 99%) 0 0/47px 59px,#081730;
+ border-radius:19px;overflow:hidden;border:1px solid #4f7197;
+}
+#closeLook .sr .sr-gauge{display:flex;align-items:center;gap:12px;background:#0b2038;padding:12px 15px;color:#c7def0;font-size:clamp(16px,1.85vw,21px)}
+#closeLook .sr-gauge b,#closeLook .sr-gauge strong{font-weight:850;font-size:1.22em;vertical-align:baseline;color:#fff}
+#closeLook .sr-gauge div{flex:1;height:15px;padding:2px;border:1px solid #64869e;background:#06152b;border-radius:12px;overflow:hidden}
+#closeLook .sr-gauge i{display:block;height:100%;border-radius:10px;background:linear-gradient(#aaf0ff,#409fe9)}
+#closeLook .sr-healthy .sr-gauge i{background:#70f5bf}
+#closeLook .sr-scene{width:100%;margin:auto}
+#closeLook .sr-dial{display:block;width:100%;max-height:70dvh;user-select:none}
+#closeLook .sr-level{font:800 35px system-ui,sans-serif;letter-spacing:-1px;pointer-events:none}
+#closeLook .sr-sector[role=button]{cursor:pointer;touch-action:manipulation}
+#closeLook .sr-sector:focus{outline:none}
+#closeLook .sr-sector:focus-visible .sr-plate{stroke:white;stroke-width:5}
+#closeLook .sr-info{grid-area:info}
+#closeLook .sr-info p{margin:0 0 .48em;color:#d5eaf9;font:inherit}
+#closeLook .sr h3{margin:0;font:800 clamp(22px,2.5vw,29px)/1.18 system-ui,sans-serif;color:#102842;letter-spacing:-.018em;background:#fff2c7;border-left:7px solid #ffc14c;padding:10px 13px;border-radius:3px 11px 11px 3px}
+#closeLook .sr-work{grid-area:work}
+#closeLook .sr-work:empty{display:none}
+#closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#closeLook .sr output{display:inline-block;min-width:3.15em;text-align:center;color:#abffed;background:#081a31;border:2px solid #71e9d7;border-radius:12px;padding:3px 9px;font-weight:800}
+#closeLook .sr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#closeLook .sr-grid button{font-size:clamp(20px,2.2vw,25px);min-height:clamp(46px,6.55vh,59px);padding:5px}
+#closeLook .sr-grid [data-unit=clear]{font-size:17px}
+#closeLook .sr .sr-feedback{grid-area:notice;margin:0;color:#ffcf8e;min-height:2.5em;display:flex;align-items:center;font-size:clamp(16px,1.85vw,20px)}
+#closeLook .sr-changes{display:flex;justify-content:space-evenly;width:100%;color:#94efdc;font-size:1.1em}
+#closeLook .sr-changes span:first-child{color:#ffe1a1}
+#closeLook .sr-healthy .sr-feedback{color:#8df1dc}
+#closeLook .sr .sr-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:nowrap}
+#closeLook .sr .sr-actions button{flex:auto;padding:9px 7px;min-height:52px}
+#closeLook .sr button.sr-main{background:linear-gradient(#8ae3d4,#63c7bd);box-shadow:inset 0 -3px #175e7655;border-color:#bafbf4;color:#10253d}
+#closeLook .sr button:disabled{opacity:.48;cursor:default}
+#closeLook .sr[data-step=balance] .sr-main{background:#183750;color:white;border-color:#6795b3;box-shadow:none}
+#closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
+#closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
+#closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
+#closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
+#closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
+#closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
+#closeLook .sr .sr-gauge[hidden]{display:none}
+#closeLook .sr[data-method=tap] .sr-level,#closeLook .sr-plus{font:800 28px system-ui,sans-serif;pointer-events:none}
+#closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 20px);display:flex;align-items:center}
+#closeLook .sr[data-method=choose]:not(.sr-hinting) .sr-work,
+#closeLook .sr[data-method=tap]:not(.sr-hinting) .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#closeLook .sr[data-method=choose] .sr-work button{flex-direction:column;gap:8px;padding:17px 4px;border:2px solid #82b8d2}
+#closeLook .sr[data-method=choose] .sr-feedback{display:none}
+#closeLook .sr[data-method=tap] .sr-work button{padding:6px 4px}
+#closeLook .sr .sr-equation button{margin-left:auto;font-size:clamp(16px,1.8vw,20px)}
+#closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .sr-gauge i{transition:width .6s ease}
+ #closeLook .sr-impact{animation:srStrike .86s ease-in both}
+ #closeLook .sr-bounce{animation:srGlow .5s ease-out both}
+ #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
+ @keyframes srStrike{0%{opacity:0;transform:translateY(-65px)}28%{opacity:1;transform:translateY(1px)}55%{opacity:1;transform:translate(16px,-17px)}100%{opacity:0;transform:translate(48px,-70px)}}
+ @keyframes srGlow{0%,100%{opacity:0}35%{opacity:1}}
+ @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook:has(.sr){width:min(97vw,604px);padding:clamp(9px,2.4vw,16px)}
+ #closeLook .sr{grid-template-areas:"head" "info" "display" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
+ #closeLook .sr .sr-gauge{padding:6px 11px;font-size:clamp(16px,3.5vw,20px)}
+ #closeLook .sr .sr-dial{max-height:42dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 16px)}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:39dvh}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:20px;gap:6px}
+ #closeLook .sr[data-method=number] .sr-equation button{padding:4px 8px}
+ #closeLook .sr[data-method=number] output{min-width:2.5em;padding:4px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:10px 3px;font-size:16px}
+ #closeLook .sr .sr-stock{padding:6px 11px}
+ #closeLook .sr.sr-input .sr-dial{max-height:30dvh}
+ #closeLook .sr .sr-info{font-size:clamp(17px,4.65vw,22px)}
+ #closeLook .sr h3{font-size:clamp(20px,5.4vw,26px);padding:8px 10px}
+ #closeLook .sr-info p{margin-bottom:5px}
+ #closeLook .sr-grid{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #closeLook .sr-grid [data-unit=clear]{font-size:15px;padding:0}
+ #closeLook .sr-grid button{min-height:clamp(46px,6.1dvh,56px);padding:2px}
+ #closeLook .sr .sr-equation{margin-bottom:7px}
+ #closeLook .sr .sr-actions button{min-height:48px}
+ #closeLook .sr .sr-feedback{font-size:clamp(16px,3.5vw,20px)}
+}
+@media(max-width:460px) and (max-height:760px){
+ #closeLook .sr{gap:6px}
+ #closeLook .sr.sr-input .sr-dial{max-height:25dvh}
+ #closeLook .sr .sr-dial{max-height:38dvh}
+ #closeLook .sr .sr-actions button,#closeLook .sr-grid button{min-height:44px}
+ #closeLook .sr-grid{gap:4px}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:4px}
+ #closeLook .sr h3{font-size:18px;padding:6px 8px}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:34dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 12px)}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:6px 2px;gap:4px}
+ #closeLook .sr[data-method=choose] .sr-work svg{height:32px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:18px}
+ #closeLook .sr .sr-equation{margin:0 0 5px;font-size:20px}
+}
+@media(max-width:350px){
+ #closeLook:has(.sr){width:99vw;max-height:99dvh;padding:6px}
+ #closeLook .sr{gap:4px}
+ #closeLook .sr.sr-input .sr-dial{max-height:21dvh}
+ #closeLook .sr .sr-dial{max-height:36dvh}
+ #closeLook .sr .sr-gauge{padding:4px 8px}
+ #closeLook .sr h2{font-size:19px}
+ #closeLook .sr .sr-info p{font-size:15px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr .sr-feedback{font-size:15px}
+ #closeLook .sr-grid [data-unit=clear]{font-size:14px}
+}
+@media(min-width:741px) and (max-height:600px){
+ #closeLook:has(.sr){padding:7px;width:99vw;max-height:99dvh}
+ #closeLook .sr{gap:5px 14px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .sr .sr-dial{max-height:78dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 10px)}
+ #closeLook .sr .sr-stock{padding:4px 9px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:5px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #closeLook .sr-grid button,#closeLook .sr .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .sr .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .sr .sr-gauge{padding:5px 8px}
+}
+
+@media(max-width:740px),(max-aspect-ratio:9/10),(min-width:741px) and (max-height:600px){
+ #closeLook .sr-grid [data-unit=back]{grid-column:6;grid-row:1}
+ #closeLook .sr-grid [data-unit=clear]{grid-column:6;grid-row:2}
+}
+/* The instruction, keypad and actions share Shuttle 3's controls. */
+#closeLook .eg .sr-display{background:#071a2e}
+#closeLook .eg-ship{display:block;width:100%;height:auto;border-bottom:1px solid #5d87aa}
+#closeLook .eg-rack{display:grid;gap:9px;padding:14px}
+#closeLook .eg .eg-row{display:flex;justify-content:flex-start;align-items:center;gap:7px;width:100%;border:1px solid #375674;background:#122e48;border-radius:12px;min-height:clamp(54px,8.4vh,69px);padding:5px 12px;font-size:clamp(19px,2.3vw,25px);box-sizing:border-box}
+#closeLook .eg button.eg-row{background:linear-gradient(#255478,#183a59);border-color:#72b4d3;touch-action:manipulation}
+#closeLook .eg-row strong{width:23%;text-align:left;white-space:nowrap}
+#closeLook .eg-cells{display:flex;gap:5px;flex:1;align-items:center}
+#closeLook .eg-cell{display:block;width:min(15%,38px);aspect-ratio:1/1.07;border-radius:24%;border:2px solid #b3f7ff;background:linear-gradient(150deg,#9bfaff,#23b9dc 70%,#197ca7);box-shadow:0 3px #155675,inset 0 -4px #0a629955,0 0 9px #64ebff45}
+#closeLook .eg-cell:before{content:"";display:block;margin:10% auto;width:65%;height:14%;background:#ffffffaa;border-radius:10px}
+#closeLook .eg-cell.eg-new{border-color:#fff2a6;background:linear-gradient(150deg,#fff092,#ffbb33 70%,#ff861f);box-shadow:0 3px #965126,inset 0 -4px #cc672855,0 0 9px #ffd27355}
+#closeLook .eg .eg-loose,#closeLook .eg .eg-service{color:#ffdc7a;border-color:#cd9456}
+#closeLook .eg .eg-loose{background:#392f31;border-style:dashed}
+#closeLook .eg .eg-off{background:#102535;color:#b1c8d9;min-height:44px}
+#closeLook .eg .eg-none{font-size:.82em;color:#ccd9ef}
+#closeLook .eg-add{font-size:28px;line-height:1;color:#9cf9e9}
+#closeLook .eg .eg-before strong,#closeLook .eg .eg-plan strong{width:32%}
+#closeLook .eg .eg-before,#closeLook .eg .eg-plan{min-height:78px}
+#closeLook .eg .eg-plan{border-color:#ffc45d}
+#closeLook .eg .eg-dial{position:relative;width:min(100%,397px,57dvh);aspect-ratio:2;margin:auto}
+#closeLook .eg-dial svg{width:100%;height:100%;display:block}
+#closeLook .eg .eg-dial button{position:absolute;transform:translate(-50%,-50%);padding:0;width:17%;height:34%;font-size:clamp(20px,2.5vw,28px);border-radius:50%;border:2px solid #6a99bd;box-shadow:0 3px 0 #07172e}
+#closeLook .eg .eg-dial button[aria-pressed=true]{background:#ffdb75;color:#071c33;border-color:white}
+#closeLook .eg[data-plan=choose] .sr-work,#closeLook .eg[data-plan=tap] .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#closeLook .eg[data-plan=choose] .sr-work button{min-height:70px;border:2px solid #77b1ca}
+#closeLook .eg[data-plan] .sr-work>button{padding:7px 4px}
+#closeLook .eg .sr-actions button{line-height:1.08}
+#closeLook .eg[data-stage="3"] .eg-row:not(.eg-off){border-color:#45cba7}
+#closeLook .eg.sr-healthy .sr-feedback:empty,#closeLook .eg[data-plan=choose] .sr-feedback:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .eg[data-stage="3"] .eg-ship ellipse{animation:egHold 1.1s ease-out}
+ #closeLook .eg[data-stage="3"] .eg-freighter{animation:egFly 1.3s ease-out}
+ @keyframes egHold{0%{opacity:.15}55%{stroke-width:11}100%{opacity:1}}
+ @keyframes egFly{0%{transform:translate(-20px,5px)}100%{transform:translate(0,0)}}
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook .eg-rack{padding:8px;gap:5px}
+ #closeLook .eg{row-gap:clamp(5px,.91dvh,9px)}
+ #closeLook .eg .eg-row{min-height:clamp(44px,5.75dvh,60px);font-size:clamp(18px,4vw,23px);padding:3px 8px}
+ #closeLook .eg-cell{width:min(14%,3.7dvh,34px)}
+ #closeLook .eg .eg-ship{max-height:13dvh}
+ #closeLook .eg .sr-equation{font-size:20px;gap:7px}
+ #closeLook .eg .sr-equation button{padding:4px 8px;min-height:44px}
+ #closeLook .eg .sr-equation output{min-width:2.65em}
+ #closeLook .eg .eg-before,#closeLook .eg .eg-plan{min-height:clamp(46px,7dvh,69px)}
+ #closeLook .eg .eg-dial{width:min(96%,37dvh,369px);min-width:267px}
+ #closeLook .eg .sr-feedback{min-height:2.4em}
+}
+@media(max-height:775px) and (max-width:740px){
+ #closeLook .eg .eg-ship{max-height:12dvh}
+ #closeLook .eg.sr-input .eg-ship{max-height:9.5dvh}
+ #closeLook .eg-rack{gap:4px;padding:6px}
+ #closeLook .eg .eg-row{min-height:40px;font-size:17px}
+ #closeLook .eg button.eg-row{min-height:44px}
+ #closeLook .eg.sr-input .eg-row{min-height:clamp(30px,5.4dvh,40px);padding:1px 7px}
+ #closeLook .eg .sr-info p{line-height:1.15}
+ #closeLook .eg .sr-actions button{padding:4px 3px}
+ #closeLook .eg .sr-equation{font-size:18px;margin-bottom:4px}
+ #closeLook .eg .sr-work>button{font-size:16px}
+}
+@media(max-width:350px){
+ #closeLook .eg.sr-input .eg-model{display:none}
+ #closeLook .eg .eg-ship{max-height:10dvh}
+ #closeLook .eg .eg-before,#closeLook .eg .eg-plan{min-height:35px}
+ #closeLook .eg .sr-actions button{font-size:15px}
+ #closeLook .eg .sr-equation button{font-size:15px}
+}
+@media(min-width:741px) and (max-height:600px){
+ #closeLook .eg .eg-ship{max-height:24dvh}
+ #closeLook .eg .eg-row{min-height:44px;padding:3px 9px}
+ #closeLook .eg-rack{gap:5px;padding:7px}
+ #closeLook .eg-cell{width:min(14%,7dvh)}
+ #closeLook .eg .eg-dial{width:min(74%,36dvh);min-width:260px}
+ #closeLook .eg .sr-equation button{min-height:44px;padding:3px 9px}
+ #closeLook .eg .sr-actions button{font-size:16px}
+ #closeLook .eg .sr-feedback{font-size:15px;min-height:2.3em}
+}
+
+/* Keep the first six cells in the same columns during the comparison.
+   Overfilled rows can still hold all twelve while a child experiments. */
+#closeLook .eg[data-job="1"] .eg-cells{gap:4px;min-width:0}
+#closeLook .eg[data-job="1"] .eg-cell{width:min(calc((100% + 4px) / var(--eg-columns) - 4px),33px,3.7dvh);min-width:0;flex-shrink:1}
+#closeLook .eg[data-job="1"] .eg-row strong{width:20%}
+#closeLook .eg[data-job="1"] .eg-rack .eg-before strong,
+#closeLook .eg[data-job="1"] .eg-rack .eg-plan strong{width:30%}
+#closeLook .eg[data-job="1"] .eg-row.eg-loose strong{min-width:2.8em}
+@media(max-width:460px){
+ #closeLook .eg[data-job="1"] .eg-cell{border-width:1.5px}
+ #closeLook .eg[data-job="1"] .eg-cells{gap:3px}
+ #closeLook .eg .sr-actions button{padding-inline:5px}
+}
+
+</style></head><body><main id="closeLook"><div id="gridPanel"></div></main><script>
+// The loose cells belong to D. A plan can move them, never create more.
+const BackupGrid=(()=>{
+ const active=3;
+ const jobs=[3,6].map(base=>{
+   const total=(active+1)*base,each=total/active;
+   return {base,total,each,gain:each-base};
+ });
+ const spec=m=>jobs[m.job===1?1:0];
+ const fresh=(job=0)=>({job:job===1?1:0,step:0,digits:'',moves:[],method:'choose',notice:'',replace:false});
+ // Only a completed test leads to the independent cargo job. Keep the
+ // same state object in the guest save and the open control panel.
+ function next(m){
+   if(m.job!==0||m.step!==3)return false;
+   Object.assign(m,fresh(1));return true;
+ }
+ const distribution=m=>Array.from({length:spec(m).base},(_,i)=>i%active);
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<active;
+ function restore(raw){
+   const m=fresh();
+   if(!raw||!Number.isInteger(raw.step)||raw.step<0||raw.step>3)return m;
+   // Older saves contain just the original ship, including its completed state.
+   m.job=raw.job===1?1:0;
+   const {base}=spec(m);
+   m.step=raw.step;
+   if(m.step!==3&&typeof raw.digits==='string'&&/^\d{0,3}$/.test(raw.digits))m.digits=raw.digits;
+   if(m.step===1){
+     if(Array.isArray(raw.moves))m.moves=raw.moves.filter(valid).slice(0,base);
+     // The earlier desk recorded both drafts at once.
+     m.method=['number','tap'].includes(raw.method)?raw.method:
+       m.moves.length?'tap':m.digits?'number':'choose';
+   }
+   if(m.step>=2)m.moves=distribution(m);
+   if(m.step===2&&Number(m.digits)>4)m.digits='';
+   m.replace=raw.replace===true&&m.step<2;
+   if(m.step!==3&&typeof raw.notice==='string')m.notice=raw.notice;
+   return m;
+ }
+ const showMoves=m=>m.step>=2||m.method==='tap';
+ const count=(m,i)=>spec(m).base+(showMoves(m)?m.moves.filter(n=>n===i).length:0);
+ const loose=m=>m.step===1?spec(m).base-(showMoves(m)?m.moves.length:0):0;
+ function method(m,kind){
+   if(m.step!==1||!['number','tap'].includes(kind))return;
+   m.method=kind;m.notice='';
+ }
+ function move(m,i){
+   if(m.step!==1||m.method==='number'||!valid(i))return;
+   method(m,'tap');
+   if(!loose(m)){m.notice='D is empty. Use Undo to move one back.';return}
+   m.moves.push(i);
+ }
+ function undo(m){
+   if(m.step!==1||m.method!=='tap')return;
+   m.moves.pop();m.notice='';
+ }
+ function key(m,k){
+   if(m.step===3||m.step===1&&m.method!=='number')return;
+   if(k==='back')m.digits=m.digits.slice(0,-1);
+   else if(k==='clear')m.digits='';
+   else if(typeof k==='string'&&/^\d$/.test(k)){
+     if(m.step===2&&Number(k)>4)return;
+     if(m.step===2||m.replace||m.digits.length>=2||m.digits==='0')m.digits='';
+     m.digits+=k;
+   }else return;
+   m.notice='';m.replace=false;
+ }
+ function issue(m){
+   const {base,total,each,gain}=spec(m);
+   if(m.step===1&&m.method==='choose')return 'Choose how to share the cells.';
+   if(m.step===1&&m.method==='tap'){
+     if(loose(m))return 'Move the gold cells from D first.';
+     if([0,1,2].some(i=>count(m,i)!==each))return 'One row has more. Undo a move and try again.';
+     return '';
+   }
+   if(!m.digits)return m.step===2?'Choose a number on the dial.':'Choose a number first.';
+   const n=Number(m.digits);
+   if(m.step===0&&n!==total){
+     if(n===base)return 'That counts one row. Count all four rows.';
+     if(n===active+1)return 'Four rows. How many cells are in each?';
+     return n<total?'There are more cells. Count each row.':'Too many. Count each cell once.';
+   }
+   if(m.step===1&&n!==each){
+     if(m.job===1){
+       if(n===total)return 'That is the whole shield. How many in one row?';
+       if(n===base)return 'That leaves D’s cells unused. Try again.';
+       return n<each?'Some cells are left over.':'The ship needs more cells for that plan.';
+     }
+     if(n===gain)return 'That counts the extra cell. Count the blue ones too.';
+     if(n===total)return 'That is the whole shield. How many in one row?';
+     if(n>total)return 'That is more than the whole shield has.';
+     return n*active<total?'That uses '+n*active+' cells. Use all 12.':'That needs '+n*active+' cells. You have 12.';
+   }
+   if(m.step===2&&n!==gain){
+     if(m.job===1)return n<gain?'That adds too few cells. Compare the rows.':'That adds too many. Compare the rows.';
+     if(n===each)return '4 is the new total for A. Count only the extra cells.';
+     if(n===base)return '3 is what A had before. What did A gain?';
+     return n===0?'Look for a cell that was added.':'That adds too many. Match the blue cells.';
+   }
+   return '';
+ }
+ function submit(m){
+   if(m.step===3)return;
+   m.notice=issue(m);
+   if(m.notice){
+     // Preserve a rejected attempt for inspection across method changes.
+     // The next digit starts a fresh attempt, unless the child edits it first.
+     if(m.step===0||m.method==='number')m.replace=true;
+     return;
+   }
+   m.replace=false;
+   if(m.step===1&&m.method==='number')m.moves=distribution(m);
+   m.step++;m.digits='';m.method='choose';
+ }
+ return {fresh,restore,method,move,undo,key,submit,count,loose,spec,next,active};
+})();
+if(typeof module==='object'&&module.exports)module.exports=BackupGrid;
+
+// A model freighter inside the Shield Bay simulator. All power cells live
+// in the rows below, so the picture introduces no second set to count.
+function gridShip(step,cargo=false){
+ const active=step===3,testing=step===1||step===2;
+ const glow=active?'#68ffc9':testing?'#ffc77b':'#65dcff';
+ const stars=Array.from({length:58},(_,i)=>
+   '<circle cx="'+(i*113%491)+'" cy="'+((i*i*17+23*i+7)%137)+'" r="'+(.6+i%4*.3)+'" opacity="'+(.3+i%6*.13)+'"/>').join('');
+ return `<svg class="eg-ship" role="img" aria-label="${cargo?'Cargo':'Practice'} ship. ${active?'Backup shield on.':testing?'Testing the backup plan.':'Shield on.'}" viewBox="0 0 492 144" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="eg-sky" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#091830"/><stop offset=".57" stop-color="#23356a"/><stop offset="1" stop-color="#60488f"/></linearGradient>
+  <linearGradient id="eg-planet" x1="0" y1="0" x2=".68" y2=".85"><stop stop-color="#ffdd96"/><stop offset=".38" stop-color="#f59b86"/><stop offset=".66" stop-color="#b55a94"/><stop offset="1" stop-color="#582f78"/></linearGradient>
+  <linearGradient id="eg-steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#c6e3ee"/><stop offset=".52" stop-color="#89a6c3"/><stop offset="1" stop-color="#355485"/></linearGradient>
+  <linearGradient id="eg-glass" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#c9feff"/><stop offset=".38" stop-color="#52cfe8"/><stop offset="1" stop-color="#143962"/></linearGradient>
+  <radialGradient id="eg-dome"><stop offset=".5" stop-color="${glow}" stop-opacity="0"/><stop offset=".88" stop-color="${glow}" stop-opacity=".16"/><stop offset="1" stop-color="${glow}" stop-opacity=".63"/></radialGradient>
+ </defs>
+ <rect width="492" height="144" fill="url(#eg-sky)"/>${cargo?'<rect width="492" height="144" fill="#042b45" opacity=".56"/>':''}<g fill="#fff">${stars}</g>
+ <g transform="${cargo?'translate(418 39) rotate(20) scale(.82)':'translate(60 39) rotate(-24)'}">
+  <circle r="28" fill="url(#eg-planet)"/>
+  <path d="M-20 -20Q-6 -14 20 -19M-27 -8Q-10 -3 27 -6" stroke="#ffe8b9" opacity=".35" stroke-width="4" fill="none"/>
+  <path d="M-29 -6C-98 0 -15 16 39 5Q65 0 29 -6" fill="none" stroke="#ffc1c4" stroke-width="4"/>
+ </g>
+ <path d="M337 146Q407 88 512 72V155Z" fill="#1b3059" stroke="#88c7fa" stroke-width="4"/>
+ <path d="M372 144L435 116L460 117L488 99L506 98V148Z" fill="#334674"/>
+ <ellipse cx="246" cy="72" rx="151" ry="64" fill="url(#eg-dome)" stroke="${glow}" stroke-width="${active?5:3}" ${testing?'stroke-dasharray="13 7"':''}/>
+ <path d="M132 40Q169 17 229 16M324 121Q359 114 376 95" stroke="#effeff" opacity=".73" stroke-linecap="round" stroke-width="3" fill="none"/>
+ <g class="eg-freighter" stroke="#0a1b35" stroke-linejoin="round" stroke-width="3">
+  ${cargo?`<path d="M174 50Q129 52 111 67Q144 78 175 76M175 87Q135 85 123 94Q142 105 175 101" fill="#79dfff" stroke="#3774b7"/>
+  <path d="M157 67L126 66L157 58M159 97L136 94L159 90" fill="#faffff" stroke="none"/>
+  <path d="M174 91L159 42L173 28L202 48H290L288 99Z" fill="#248887"/>
+  <path d="M161 72H288L300 44H326L349 64L368 74V91L334 103H178Z" fill="url(#eg-steel)"/>
+  <path d="M296 68L306 49H325L345 66Z" fill="url(#eg-glass)"/>
+  <path d="M321 50L330 66M293 73H354" fill="none" stroke="#19395c"/>
+  <path d="M187 86H285L301 78H368V91L334 103H183Z" fill="#37b7a9"/>
+  <path d="M201 93H284L300 86H350" fill="none" stroke="#a2ffef" stroke-width="4"/>
+  <path d="M209 99H282L270 108H216Z" fill="#456c87"/>
+  <path d="M168 49H204V98H166Z" fill="url(#eg-steel)"/>
+  <path d="M176 52H157V75H176M176 84H160V101H176" fill="#4c7899"/>
+  <path d="M156 55V71M159 87V99" stroke="#a7fffa" stroke-width="5"/>
+  <rect x="202" y="39" width="84" height="43" rx="6" fill="#f59547"/>
+  <path d="M208 45H280M208 77H280" stroke="#ffdc7a" stroke-width="4"/>
+  <path d="M218 40V81M270 40V81" stroke="#754338" stroke-width="6"/>
+  <path d="M235 65L244 54L253 65M244 57V71" stroke="#fff5bf" fill="none" stroke-width="5"/>
+  <path d="M358 83H366" stroke="${glow}" stroke-width="5"/>`:`
+  <path d="M178 63Q148 54 114 72Q144 90 178 81" fill="#3bc7ff" stroke="#2884d1"/>
+  <path d="M181 68L129 72L181 77" stroke="none" fill="#dcffff"/>
+  <path d="M193 73L162 31L185 32L239 61L291 55Q321 53 331 66L351 71Q372 79 338 88L298 91L241 91L194 112L175 109L204 83Z" fill="#ee854b"/>
+  <path d="M190 61L248 60L274 42L300 42L328 61L346 65Q372 74 346 84L301 91H184Z" fill="url(#eg-steel)"/>
+  <path d="M268 58L280 46H299L321 60Z" fill="url(#eg-glass)"/>
+  <path d="M296 46L308 60M263 65H333" stroke="#1d4870"/>
+  <path d="M324 77L326 88L348 84L354 76Z" fill="#ffaf41" stroke="none"/>
+  <path d="M195 61V90H167L163 56H193Z" fill="url(#eg-steel)"/>
+  <path d="M165 62H154V83H166" fill="#3377ac"/>
+  <path d="M169 70L191 72M208 72H252" stroke="#f29f42" stroke-width="8"/>
+  <path d="M217 79H287L239 108H195Z" fill="url(#eg-steel)"/>
+  <path d="M201 99H246L234 107H196Z" fill="#ffac4d" stroke="none"/>
+  <path d="M275 74H310" stroke="#234069" stroke-width="8" stroke-linecap="round"/>
+  <path d="M276 73H307" stroke="${glow}" stroke-width="3" stroke-linecap="round"/>
+ ` }
+ </g></svg>`;
+}
+
+function mountGrid(root,m,{write,leave,replay}){
+ const G=BackupGrid;
+ const $=q=>root.querySelector(q);
+ const audio=window.speechSynthesis;
+ const stop=()=>audio?.cancel();
+ let help=false;
+ root.className='sr eg';
+ root.tabIndex=-1;
+ root.innerHTML=`<header><h2>Energy Grid</h2>
+ <button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+ <button type="button" class="sr-help">Help</button></header>
+ <div class="sr-display"><div class="eg-model"></div><div class="eg-rack"></div></div>
+ <div class="sr-info"><p></p><h3></h3></div>
+ <div class="sr-work"></div><p class="sr-feedback" role="status"></p>
+ <div class="sr-actions"><button type="button" class="sr-exit">Back to Shield Bay</button><button type="button" class="sr-main"></button></div>`;
+ const rack=$('.eg-rack'),work=$('.sr-work'),prompt=$('h3'),intro=$('.sr-info p'),
+   notice=$('.sr-feedback'),voice=$('.sr-voice'),hint=$('.sr-help'),back=$('.sr-exit'),send=$('.sr-main');
+ back.hidden=!leave;
+ back.onclick=()=>{stop();leave?.()};
+ voice.hidden=!audio||!window.SpeechSynthesisUtterance;
+ voice.onclick=()=>{
+   stop();
+   const labels=Array.from(rack.children,b=>b.getAttribute('aria-label')).join('. ');
+   const words=[intro.textContent,prompt.textContent,labels,notice.textContent].join(' ');
+   const say=new SpeechSynthesisUtterance(words);
+   say.lang='en';say.rate=.88;audio.speak(say);
+ };
+ hint.onclick=()=>{stop();help=true;render()};
+ function button(where,label,fn,cls=''){
+   const b=window.document.createElement('button');
+   b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;where.append(b);return b;
+ }
+ function choose(kind){
+   stop();G.method(m,kind);write(m);render();
+ }
+ function updateEntry(){
+   notice.textContent=m.notice;
+   const out=$('output');
+   if(out)out.textContent=m.digits||'?';
+   if(m.step===2&&!help){
+     for(const b of work.querySelectorAll('button[data-value]'))b.setAttribute('aria-pressed',b.dataset.value===m.digits);
+     const needle=$('.eg-needle');
+     needle.style.opacity=m.digits?'1':'0';
+     needle.setAttribute('transform','rotate('+(-80+40*Number(m.digits))+' 150 136)');
+   }
+ }
+ function type(k){stop();G.key(m,k);write(m);updateEntry()}
+ function submit(){
+   stop();
+   if(help){help=false;render();return}
+   if(m.step===3){
+     if(G.next(m)){write(m,true);render()}
+     else if(replay)replay();
+     else leave?.();
+     return;
+   }
+   const old=m.step;
+   G.submit(m);write(m,m.step!==old);
+   if(m.step!==old)render();
+   else updateEntry();
+ }
+ send.onclick=submit;
+ function drawRows(){
+   const {base,gain,each}=G.spec(m);
+   // Keep all three rows at the same scale, even with an uneven draft.
+   const columns=Math.max(each,...[0,1,2].map(i=>G.count(m,i)));
+   rack.style.setProperty('--eg-columns',columns);
+   rack.replaceChildren();
+   function line(name,blue,gold,style='',action=null){
+     const row=window.document.createElement(action?'button':'div');
+     const n=blue+gold;
+     row.className='eg-row '+style;
+     const label=name==='D off'?'D is off. '+gold+' gold cells left to move':
+       name+', '+n+' cells'+(gold?', including '+gold+' gold':'')+(action?'. Add a cell':'');
+     row.setAttribute('aria-label',label);
+     const cells=Array.from({length:n},(_,i)=>'<i class="eg-cell'+(i>=blue?' eg-new':'')+'"></i>').join('');
+     row.innerHTML='<strong>'+name+'</strong><span class="eg-cells">'+cells+'</span>'+
+       (action?'<span class="eg-add">+</span>':name==='D off'&&!n?'<span class="eg-none">Empty</span>':'');
+     if(action){row.type='button';row.onclick=action}
+     rack.append(row);
+   }
+   if(m.step===2){
+     line('Before',base,0,'eg-before');
+     // The second pilot can compare the rows unaided. Help restores the
+     // original colour clue without changing the selected dial setting.
+     if(m.job===1&&!help)line('Backup',each,0,'eg-plan');
+     else line('Backup',base,gain,'eg-plan');
+     return;
+   }
+   const moving=m.step===1&&m.method==='tap'&&!help;
+   const tap=moving&&G.loose(m)>0;
+   if(moving)prompt.textContent=!tap?'D is empty. Check your plan.':
+     m.job===1?'Give each row the same amount.':'Tap a row to move a cell from D.';
+   for(let i=0;i<3;i++){
+     line('ABC'[i],base,G.count(m,i)-base,'',tap?()=>{
+       stop();G.move(m,i);write(m);drawRows();
+       $('.eg-undo').disabled=!m.moves.length;
+       updateEntry();(G.loose(m)?rack.children[i]:send).focus({preventScroll:true});
+     }:null);
+   }
+   if(!m.step)line('D',base,0,'eg-service');
+   else if(m.step===1)line('D off',0,G.loose(m),'eg-loose');
+   else line('D off',0,0,'eg-off');
+ }
+ function numberPad(){
+   work.innerHTML='<div class="sr-equation"><span>'+(m.step?'Each row':'In all')+'</span><output aria-label="Cells">?</output></div><div class="sr-grid"></div>';
+   if(m.step)button($('.sr-equation'),'Move cells',()=>choose('tap'));
+   for(const k of ['1','2','3','4','5','6','7','8','9','clear','0','back']){
+     const b=button($('.sr-grid'),k==='back'?'⌫':k==='clear'?'Clear':k,()=>type(k));
+     b.dataset.unit=k;
+     if(k==='back')b.setAttribute('aria-label','Erase one digit');
+   }
+ }
+ function dial(){
+   work.innerHTML=`<div class="eg-dial" role="group" aria-label="Extra cells per section">
+    <svg viewBox="0 0 300 150" aria-hidden="true">
+     <path d="M38 117A114 114 0 0 1 262 117" stroke="#07172c" fill="none" stroke-width="18"/>
+     <path d="M38 117A114 114 0 0 1 262 117" stroke="#68c7d8" fill="none" stroke-dasharray="3 7" stroke-width="10"/>
+     <path d="M67 136A83 83 0 0 1 233 136Z" fill="#0a1a32" stroke="#527998" stroke-width="2"/>
+     <path class="eg-needle" d="M142 136L150 55L158 136Z" fill="#ffcb69"/>
+     <circle cx="150" cy="136" r="12" fill="#5f8da4" stroke="#a0dae4" stroke-width="3"/>
+    </svg></div>`;
+   const face=$('.eg-dial');
+   for(let n=0;n<=4;n++){
+     const angle=(n-2)*40*Math.PI/180;
+     const b=button(face,String(n),()=>type(String(n)));
+     b.dataset.value=String(n);
+     b.style.left=(50+39*Math.sin(angle))+'%';
+     b.style.top=(91-72*Math.cos(angle))+'%';
+   }
+ }
+ function render(){
+   const s=m.step,mode=s===1?m.method:'';
+   const cargo=m.job===1;
+   const {base,each,gain,total}=G.spec(m);
+   root.dataset.stage=s;
+   root.dataset.job=m.job;
+   $('h2').textContent=cargo?'Cargo ship':'Energy Grid';
+   root.dataset.plan=mode;
+   root.classList.toggle('sr-hinting',help);
+   root.classList.toggle('sr-input',!help&&(s===0||mode==='number'));
+   root.classList.toggle('sr-healthy',s===3);
+   const text=cargo?[
+     ['“We need to fix D before we can take off.”','How many power cells in all?'],
+     mode==='tap'?['D is off. Move its cells.','']:
+     mode==='number'?['D is off. Share all the cells equally.','How many in each working row?']:
+     ['D is off. Its cells still work.','Share the cells equally across A, B and C.'],
+     ['Compare row A before and after.','How many extra cells for A? Set the dial.'],
+     ['Each row has 2 more cells. All 24 are working.','The cargo ship can fly!']
+   ]:[
+     ['D needs repairs. Can we keep the shield on?','How many power cells in all?'],
+     mode==='tap'?['Share the gold cells equally.','']:
+     mode==='number'?['Share all 12 cells equally across A, B and C.','How many cells in each row?']:
+     ['D is off. Its 3 cells still work.','Share all 12 cells equally across A, B and C.'],
+     ['Each row will have 4 cells. Look at row A.','How many extra cells for A? Set the dial.'],
+     ['Each row has 1 more cell. All 12 are working.','Backup on! The shield held.']
+   ];
+   const hints=[
+     ['Each blue block is one cell.','Count one row at a time. Include D.'],
+     cargo?['The blue cells stay in place.','Give each row one gold cell. Repeat until D is empty.']:
+       ['Each blue cell stays in its row.','Move the gold ones so each row has the same number of cells.'],
+     ['Look at row A.','Match the blue cells. Which cells are new?']
+   ];
+   const [why,what]=help?hints[s]:text[s];
+   intro.textContent=why;prompt.textContent=what;
+   $('.eg-model').innerHTML=gridShip(s,cargo);
+   drawRows();work.replaceChildren();
+   hint.hidden=help||s===3;
+   send.hidden=!help&&(mode==='choose'||(s===3&&cargo&&!replay));
+   send.textContent=help?'Back to grid':['Check total','Check plan','Start backup',cargo?'Try again':'Next ship'][s];
+   if(help)notice.textContent='';
+   else{
+     if(s===0||mode==='number')numberPad();
+     else if(mode==='choose'){
+       button(work,'Move cells',()=>choose('tap'));
+       button(work,'Enter a number',()=>choose('number'));
+     }else if(mode==='tap'){
+       button(work,'Undo',()=>{stop();G.undo(m);write(m);render()},'eg-undo').disabled=!m.moves.length;
+       button(work,'Enter a number',()=>choose('number'));
+     }else if(s===2)dial();
+     else work.innerHTML='<div class="sr-result"><span>'+base+' + '+gain+' = '+each+
+       '</span><span>'+G.active+' × '+each+' = '+total+'</span></div>';
+     updateEntry();
+   }
+   requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
+ }
+ root.onkeydown=e=>{
+   if(help||m.step===3||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='Enter'&&e.target===root){e.preventDefault();e.stopPropagation();submit();return}
+   if(m.step===1&&m.method!=='number')return;
+   if(/^\d$/.test(e.key)||e.key==='Backspace'){
+     e.preventDefault();e.stopPropagation();type(e.key==='Backspace'?'back':e.key);
+   }
+ };
+ render();return stop;
+}
+
+// A private, standalone review link can start on the second job. It
+// never reads or writes the full exercise or the station's progress.
+const cargoOnly=location.hash==='#cargo';
+const key=cargoOnly?'kis-backup-cargo-01':'kis-backup-grid-01';
+function write(m){try{localStorage.setItem(key,JSON.stringify(m))}catch{}}
+function play(m){
+ write(m);
+ mountGrid(document.getElementById('gridPanel'),m,{write,replay:()=>play(BackupGrid.fresh(cargoOnly?1:0))});
+}
+let previous;
+try{previous=JSON.parse(localStorage.getItem(key))}catch{}
+const saved=BackupGrid.restore(previous);
+play(cargoOnly&&saved.job!==1?BackupGrid.fresh(1):saved);
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>

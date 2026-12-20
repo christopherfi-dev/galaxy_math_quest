@@ -22,7 +22,7 @@ def play(b,opts,width,height):
         if max(size[:4])>1 or min(size[4:])<44:
             print('BAD FIT',width,name,size)
             fits.append((width,name))
-        if width in (390,1024) or name in ('total','tap','dial','number','end') or (width,name) in fits:
+        if width in (390,1024) or name in ('total','tap','dial','number','end','cargo','cargo-tap','cargo-dial','cargo-done') or (width,name) in fits:
             p.screenshot(path=opts.out/f'{width}-{name}.jpg',quality=90)
     def hit(label):p.get_by_role('button',name=label,exact=True).tap()
     def keys(n):
@@ -66,8 +66,57 @@ def play(b,opts,width,height):
     assert count()==12 and step()==3
     p.wait_for_timeout(600);snap('end')
     if width in (390,1024):p.reload();assert step()==3
+    hit('Next ship');snap('cargo')
+    assert count()==24 and step()==0
+    assert p.locator('.eg').get_attribute('data-job')=='1'
+    keys(12);hit('Check total');assert step()==0
+    keys(24);hit('Check total');assert step()==1;snap('cargo-choice')
+    hit('Move cells');row(0);row(2);snap('cargo-tap');assert count()==24
+    if width in (390,1024,320):
+        for _ in range(4):row(0)
+        hit('Check plan');message('Undo');snap('cargo-uneven')
+        assert count()==24
+        assert p.evaluate('''()=>{
+          const cells=[...document.querySelectorAll('.eg-row:not(.eg-loose) .eg-cell')];
+          const widths=cells.map(x=>x.getBoundingClientRect().width);
+          return Math.max(...widths)-Math.min(...widths)<1;
+        }''')
+        for _ in range(4):hit('Undo')
+    hit('Enter a number');keys(4);hit('Check plan');assert step()==1
+    snap('cargo-number')
+    if width in (390,1024):
+        p.reload();assert p.locator('output').inner_text()=='4'
+    hit('Move cells');assert p.locator('.eg-loose .eg-new').count()==4
+    if width in (390,768,320):
+        for i in [1,1,2,0]:row(i)
+        assert p.locator('.eg-add').count()==0
+        snap('cargo-even')
+    else:
+        hit('Enter a number');keys(8)
+    hit('Check plan');assert step()==2;snap('cargo-dial')
+    assert p.locator('.eg-plan .eg-new').count()==0
+    assert p.locator('.eg-before .eg-cell').count()==6 and p.locator('.eg-plan .eg-cell').count()==8
+    assert p.evaluate('''()=>{
+       const coords=sel=>[...document.querySelectorAll(sel+' .eg-cell')].map(el=>el.getBoundingClientRect().x);
+       const after=coords('.eg-plan');
+       return coords('.eg-before').every((x,i)=>Math.abs(x-after[i])<1);
+    }''')
+    hit('1');hit('Start backup');assert step()==2;message('too few')
+    hit('Help');snap('cargo-help')
+    assert p.locator('.eg-plan .eg-new').count()==2
+    hit('Back to grid')
+    assert p.locator('.eg-dial [aria-pressed=true]').inner_text()=='1'
+    hit('2');hit('Start backup');assert step()==3 and count()==24
+    snap('cargo-done')
+    assert p.locator('.eg-new').count()==6
+    if width in (390,1024):p.reload();assert step()==3 and count()==24
     hit('Try again');assert step()==0 and count()==12
-    print('PASS',width,height,'both drafts, correction, 4 vs 1, replay')
+    if width==390:
+        p.goto('http://localhost:8937/grid/?review#cargo');assert count()==24 and step()==0
+        keys(24);hit('Check total');hit('Enter a number');keys(8);hit('Check plan')
+        hit('2');hit('Start backup');hit('Try again');assert step()==0 and count()==24
+        p.goto('http://localhost:8937/grid/?full');assert count()==12 and step()==0
+    print('PASS',width,height,'both ships, drafts, equal groups, dial, help and replay')
     p.close()
 
 if __name__=='__main__':

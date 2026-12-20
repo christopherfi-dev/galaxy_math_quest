@@ -86,3 +86,77 @@ test('Only the visible method can pass. Undo and return retain each draft.',()=>
  m=G.restore({step:1,moves:[5,-1,'0',2,1,1,1],digits:'x'});
  assert.deepEqual(m.moves,[2,1,1]);assert.equal(m.digits,'');checkTotal(m);
 });
+
+function cargoPlan(){
+ const m=G.fresh(1);
+ enter(m,24);assert.equal(m.step,1);
+ return m;
+}
+function cargoTotal(m){
+ const counts=[0,1,2].map(i=>G.count(m,i));
+ assert.equal(counts.reduce((a,b)=>a+b,0)+G.loose(m),24);
+}
+test('One-ship saves resume at their result. The child starts the next job exactly once.',()=>{
+ const first=G.fresh();
+ assert.equal(G.next(first),false);
+ const saved=G.restore({step:3,digits:'',moves:[1,2,0]});
+ assert.equal(saved.job,0);checkTotal(saved);
+ assert.equal(G.next(saved),true);
+ assert.deepEqual(saved,G.fresh(1));
+ assert.equal(G.next(saved),false);
+ for(const [answer,step] of [[12,0],[24,1]]){enter(saved,answer);assert.equal(saved.step,step)}
+ G.method(saved,'number');enter(saved,4);assert.equal(saved.step,1);
+ enter(saved,8);assert.equal(saved.step,2);
+ enter(saved,1);assert.equal(saved.step,2);
+ enter(saved,2);assert.equal(saved.step,3);
+ assert.equal(G.next(saved),false);
+ assert.deepEqual(G.restore(saved),saved);cargoTotal(saved);
+});
+test('All 729 cargo placements conserve 24 and only 90 equal splits pass',()=>{
+ let wins=0;
+ for(let i=0;i<3**6;i++){
+   const m=cargoPlan();
+   G.method(m,'tap');
+   const extras=[0,0,0];
+   for(let pos=0;pos<6;pos++){
+     const row=Math.floor(i/3**pos)%3;
+     G.submit(m);assert.equal(m.step,1);
+     G.move(m,row);extras[row]++;cargoTotal(m);
+   }
+   G.move(m,1);assert.equal(m.moves.length,6);
+   const ok=extras.every(n=>n===2);
+   G.submit(m);assert.equal(m.step,ok?2:1);
+   if(ok)wins++;
+   else{
+     for(let pos=0;pos<6;pos++)G.undo(m);
+     assert.equal(G.loose(m),6);
+     for(const row of [0,1,2,2,1,0])G.move(m,row);
+     G.submit(m);assert.equal(m.step,2);
+   }
+   assert.deepEqual([0,1,2].map(r=>G.count(m,r)),[8,8,8]);
+   cargoTotal(m);
+ }
+ assert.equal(wins,90);
+});
+test('Cargo accepts only 8 as a share, then only 2 as the increase',()=>{
+ for(let n=0;n<100;n++){
+   const m=cargoPlan();G.method(m,'number');enter(m,n);
+   if(n!==8){assert.equal(m.step,1);enter(m,8)}
+   assert.equal(m.step,2);cargoTotal(m);
+   const dial=n%5;enter(m,dial);
+   if(dial!==2){assert.equal(m.step,2);enter(m,2)}
+   assert.equal(m.step,3);cargoTotal(m);
+ }
+});
+test('After returning to cargo, a placement in all three rows can still be uneven',()=>{
+ let m=cargoPlan();G.method(m,'tap');
+ for(const i of [0,1,2,0,0,2])G.move(m,i);
+ G.submit(m);assert.equal(m.step,1);
+ G.method(m,'number');enter(m,4);
+ m=G.restore(JSON.parse(JSON.stringify(m)));
+ G.method(m,'tap');assert.deepEqual(m.moves,[0,1,2,0,0,2]);
+ G.undo(m);G.undo(m);G.move(m,2);G.move(m,1);
+ G.submit(m);assert.equal(m.step,2);cargoTotal(m);
+ enter(m,1);m=G.restore(m);assert.equal(m.digits,'1');
+ enter(m,2);assert.equal(m.step,3);cargoTotal(m);
+});
