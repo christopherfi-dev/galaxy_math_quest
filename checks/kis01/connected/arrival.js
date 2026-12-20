@@ -20,7 +20,7 @@ function meetJo(){
    ['Who flew with you?',()=>say('“Pip and Nia. Bea took our picture.”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const lesson=['How do I fly mine?',()=>say('“Your ship needs five parts. You choose what to try first.”',[
-   ['What do the lights do?',()=>say('“They show where your shield goes. Look under your ship.”',[['Back',meetJo],leave])],
+   ['What do the lights do?',()=>say(ShuttleRepair.complete(repair)?'“Five green lights! You fixed all five sections of that shield.”':'“One light for each section of your shield. Look at the pad under your ship.”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const knock=['Why two taps?',()=>{
    s.knowsKnock=true;save();
@@ -38,11 +38,18 @@ function meetJo(){
  say(s.knocked?'Jo taps her screen twice. “Ready when you are.”':'Jo taps her screen twice. “Every pilot remembers their first ship.”',[...choices,leave]);
 }
 function inspectPad(){
+ const full=ShuttleRepair.complete(repair);
+ const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';
+ const message=full?'Shuttle 3 has a full shield. All five lights are green.':
+   'The pad connects to Shuttle 3. Jo says, “Help fix its shield. One day you may need to fix yours.”';
+ say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],leave]);
+}
+function inspectSharing(){
  const action=mat.done?'Look back':mat.seen?'Keep practising':'Try it';
  say('Each light stands for one part of your shield.',[
    [action,openMat,true],
    ['Show an example',()=>say('You have 35 tokens. Share them equally across the five parts. How many tokens go on each part?',[
-     ['Back',inspectPad],leave])],leave]);
+     ['Back',inspectSharing],leave])],leave]);
 }
 function inspectShip(){
  const choices=[['Look at the pad',inspectPad],['Look under the wing',wingDoor]];
@@ -51,5 +58,5 @@ function inspectShip(){
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
  const ship=S.ship?'The '+S.ship:'Your ship';
- say(ship+' is on the pad. '+(mat.done?'Five green lights shine under it.':'Five lights shine along the edge.'),[...choices,leave]);
+ say(ship+' is on the pad. '+(ShuttleRepair.complete(repair)?'Five green lights shine under it.':'A message from Shuttle 3 flashes on the pad.'),[...choices,leave]);
 }

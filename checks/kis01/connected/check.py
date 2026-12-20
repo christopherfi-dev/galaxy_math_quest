@@ -7,8 +7,8 @@ def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
-    p.set_default_timeout(20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons') else 45000)
+    p.set_default_timeout(20000 if opts.journey in ('alloc','air','day','cannons','shuttle') else 7200)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -112,14 +112,71 @@ def play(p,opts):
     if p.locator('#cadpick').is_visible():
         btn('Cadet 8' if opts.journey=='day' else 'Cadet 1')
         btn('Skip')
-        if opts.journey=='day':p.locator('[data-ship]').first.tap()
+        if opts.journey=='day' or (opts.journey=='shuttle' and opts.width==390):p.locator('[data-ship]').first.tap()
         else:btn('Later')
     reset()
     finish_text()
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='cannons':
+        if opts.journey=='shuttle':
+            import math
+            def state():return e('rehearsal.story.shuttleRepair')
+            def pad():
+                edge(1388,880);btn('Look at the pad')
+            def stage(step):
+                assert state()['phase']==step,state()
+                check('''(()=>{
+                   const d=document.querySelector('#closeLook'),b=d.getBoundingClientRect();
+                   return d.open && d.scrollHeight<=d.clientHeight+1 && d.scrollWidth<=d.clientWidth+1 &&
+                     b.bottom<=innerHeight+1 && b.right<=innerWidth+1 &&
+                     Array.from(d.querySelectorAll('.sr button')).filter(x=>x.offsetWidth)
+                       .every(x=>x.offsetWidth>=44&&x.offsetHeight>=44)
+                })()''')
+                photo(step)
+            def wedge(i):
+                b=p.locator('.sr-dial').bounding_box()
+                r=min(b['width']/420,b['height']/400)*132
+                a=(i+.5)*math.tau/5
+                p.touchscreen.tap(round(b['x']+b['width']/2+r*math.sin(a)),round(b['y']+b['height']/2-r*math.cos(a)))
+            def number(n):
+                for d in str(n):p.locator(f'.sr [data-unit="{d}"]').tap()
+            if opts.previous:
+                pad();btn('Try it');photo('old-mat');btn('Back to the room')
+                before=e('rehearsal.story.shipMat')
+                opts.previous=None
+                p.reload(timeout=120000);reset()
+                assert before==e('rehearsal.story.shipMat')
+            before=e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
+            if opts.width==390:assert before[1]
+            pad();photo('call');btn('Repair shield');stage('find')
+            wedge(2);wedge(0);wedge(2);wedge(3);stage('balance')
+            saved=state()
+            assert saved['levels']==[13,12,9,14,12] and saved['from']==3,saved
+            btn('Back to dock');go('shield');go('dock')
+            pad();btn('Continue repair')
+            assert state()==saved
+            for i in [2,3,2,0,2]:wedge(i)
+            stage('order');number(3)
+            p.reload(timeout=120000);reset();pad();btn('Continue repair')
+            assert state()['digits']=='3'
+            number(5);btn('Get energy');stage('share')
+            number(19);btn('Send energy');photo('full-or-extra')
+            assert state()['reserve']==35 and '19 is full' in state()['notice']
+            number(7);btn('Send energy');stage('fixed')
+            btn('Test shield');stage('tested');btn('Back to dock')
+            touch('jo');btn('How do I fly mine?');btn('What do the lights do?')
+            assert 'You fixed' in p.locator('#msg').inner_text()
+            photo('jo-reply');btn('Leave')
+            p.reload(timeout=120000);reset();photo('green')
+            check(r'document.querySelectorAll(".pad-light [fill=\"#59ffb4\"]").length===5')
+            pad();btn('Check shield');assert state()['phase']=='tested'
+            btn('Back to dock')
+            assert before==e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
+            pad();btn('Practise sharing');btn('Show an example')
+            assert '35 tokens' in p.locator('#msg').inner_text()
+            print('PASS transfer, revisit, partial digits, reserve, test, Jo, separate mat and Shield Bay, cadet, ship, parts and cards')
+        elif opts.journey=='cannons':
             def state():return e('rehearsal.story.cannon')
             def tile(i):p.locator('#numbers button').nth(i).tap()
             def action(label):
@@ -386,7 +443,7 @@ def play(p,opts):
             cards=e('S.cards.length')
             def mat_open(choice):
                 edge(1388,880)
-                btn('Look at the pad');btn(choice)
+                btn('Look at the pad');btn('Practise sharing');btn(choice)
                 check('document.querySelector("#closeLook").open')
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
             def slice_tap(i):
@@ -480,7 +537,7 @@ def play(p,opts):
             edge(1388,880)
             btn('Look at the pad')
             photo('pad')
-            btn('Show an example');photo('example')
+            btn('Practise sharing');btn('Show an example');photo('example')
             check('document.body.innerText.includes("35 tokens")')
             btn('Leave')
             peer=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
@@ -1464,9 +1521,9 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
-    args.add_argument('--previous',type=Path,help='Start the cannons route in this archived station guest')
+    args.add_argument('--previous',type=Path,help='Start the cannons or shuttle route in this archived station guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)
     cfg=args.parse_args()

@@ -1,0 +1,130 @@
+#closeLook:has(.sr){
+  box-sizing:border-box;max-width:none;width:min(97vw,1050px);max-height:97dvh;
+  background:radial-gradient(ellipse at 92% 8%,#1a4764,transparent 65%),#0c223b;
+  border:2px solid #4e839e;border-radius:24px;color:#f2fbff;padding:clamp(11px,2.25vmin,22px);
+  font:600 clamp(17px,2.1vw,22px)/1.28 system-ui,sans-serif;overflow:auto;
+}
+#closeLook:has(.sr) #msg,#closeLook:has(.sr) .return,#closeLook .sr [hidden]{display:none}
+#closeLook .sr{
+ display:grid;width:100%;align-items:center;gap:12px clamp(16px,2.4vw,30px);min-width:0;
+ grid-template-areas:"display head" "display info" "display work" "display notice" "display actions";
+ grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+}
+#closeLook .sr:focus{outline:none}
+#closeLook .sr *{box-sizing:border-box}
+#closeLook .sr header{display:flex;align-items:center;gap:8px;grid-area:head;padding:0;margin:0;background:transparent}
+#closeLook .sr h2{font:800 clamp(21px,2.75vw,31px)/1.1 system-ui,sans-serif;letter-spacing:-.035em;color:#90efdf;margin:0 auto 0 0}
+#closeLook .sr button{
+ display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;
+ border-radius:13px;padding:9px 12px;border:1.5px solid #6993b0;cursor:pointer;touch-action:manipulation;
+ font:700 clamp(16px,1.9vw,21px)/1.15 system-ui,sans-serif;
+ background:linear-gradient(#21506f,#163752);color:#f3faff;
+}
+#closeLook .sr button.sr-voice{padding:0}
+#closeLook .sr button:focus-visible{outline:3px solid #94ffeb;outline-offset:2px}
+#closeLook .sr button:active{transform:translateY(1px)}
+#closeLook .sr .sr-display{
+ grid-area:display;width:100%;background:
+ radial-gradient(ellipse at 68% 88%,#37316caa,transparent 56%),
+ radial-gradient(ellipse at 0% 24%,#194869,transparent 60%),
+ radial-gradient(1px 1px at 22% 5%,#f9eeb2 85%,transparent 99%) 0 0/93px 77px,
+ radial-gradient(.9px .9px at 76% 52%,#98b3ea 85%,transparent 99%) 0 0/47px 59px,#081730;
+ border-radius:19px;overflow:hidden;border:1px solid #4f7197;
+}
+#closeLook .sr .sr-gauge{display:flex;align-items:center;gap:12px;background:#0b2038;padding:12px 15px;color:#c7def0;font-size:clamp(16px,1.85vw,21px)}
+#closeLook .sr-gauge b,#closeLook .sr-gauge strong{font-weight:850;font-size:1.22em;vertical-align:baseline;color:#fff}
+#closeLook .sr-gauge div{flex:1;height:15px;padding:2px;border:1px solid #64869e;background:#06152b;border-radius:12px;overflow:hidden}
+#closeLook .sr-gauge i{display:block;height:100%;border-radius:10px;background:linear-gradient(#aaf0ff,#409fe9)}
+#closeLook .sr-healthy .sr-gauge i{background:#70f5bf}
+#closeLook .sr-scene{width:100%;margin:auto}
+#closeLook .sr-dial{display:block;width:100%;max-height:70dvh;user-select:none}
+#closeLook .sr-level{font:800 35px system-ui,sans-serif;letter-spacing:-1px;pointer-events:none}
+#closeLook .sr-sector[role=button]{cursor:pointer;touch-action:manipulation}
+#closeLook .sr-sector:focus{outline:none}
+#closeLook .sr-sector:focus-visible .sr-plate{stroke:white;stroke-width:5}
+#closeLook .sr-info{grid-area:info}
+#closeLook .sr-info p{margin:0 0 .48em;color:#d5eaf9;font:inherit}
+#closeLook .sr h3{margin:0;font:750 clamp(21px,2.4vw,28px)/1.2 system-ui,sans-serif;color:#ffe29a;letter-spacing:-.018em}
+#closeLook .sr-work{grid-area:work}
+#closeLook .sr-work:empty{display:none}
+#closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#closeLook .sr output{display:inline-block;min-width:3.15em;text-align:center;color:#abffed;background:#081a31;border:2px solid #71e9d7;border-radius:12px;padding:3px 9px;font-weight:800}
+#closeLook .sr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#closeLook .sr-grid button{font-size:clamp(20px,2.2vw,25px);min-height:clamp(46px,6.55vh,59px);padding:5px}
+#closeLook .sr-grid [data-unit=clear]{font-size:17px}
+#closeLook .sr .sr-feedback{grid-area:notice;margin:0;color:#ffcf8e;min-height:2.5em;display:flex;align-items:center;font-size:clamp(16px,1.85vw,20px)}
+#closeLook .sr-changes{display:flex;justify-content:space-evenly;width:100%;color:#94efdc;font-size:1.1em}
+#closeLook .sr-changes span:first-child{color:#ffe1a1}
+#closeLook .sr-healthy .sr-feedback{color:#8df1dc}
+#closeLook .sr .sr-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:nowrap}
+#closeLook .sr .sr-actions button{flex:auto;padding:9px 7px;min-height:52px}
+#closeLook .sr button.sr-main{background:linear-gradient(#ffe798,#ffbd58);box-shadow:inset 0 -3px #c27a3a55;border-color:#fff1b2;color:#10253d}
+#closeLook .sr button:disabled{opacity:.48;cursor:default}
+#closeLook .sr[data-step=balance] .sr-main{background:#183750;color:white;border-color:#6795b3;box-shadow:none}
+#closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
+#closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
+#closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
+#closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .sr-gauge i{transition:width .6s ease}
+ #closeLook .sr-impact{animation:srStrike .86s ease-in both}
+ #closeLook .sr-bounce{animation:srGlow .5s ease-out both}
+ #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
+ @keyframes srStrike{0%{opacity:0;transform:translateY(-65px)}28%{opacity:1;transform:translateY(1px)}55%{opacity:1;transform:translate(16px,-17px)}100%{opacity:0;transform:translate(48px,-70px)}}
+ @keyframes srGlow{0%,100%{opacity:0}35%{opacity:1}}
+ @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook:has(.sr){width:min(97vw,604px);padding:clamp(9px,2.4vw,16px)}
+ #closeLook .sr{grid-template-areas:"head" "display" "info" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
+ #closeLook .sr .sr-gauge{padding:6px 11px;font-size:clamp(16px,3.5vw,20px)}
+ #closeLook .sr .sr-dial{max-height:42dvh}
+ #closeLook .sr.sr-input .sr-dial{max-height:30dvh}
+ #closeLook .sr .sr-info{font-size:clamp(17px,4.65vw,22px)}
+ #closeLook .sr h3{font-size:clamp(19px,5.1vw,25px)}
+ #closeLook .sr-info p{margin-bottom:5px}
+ #closeLook .sr-grid{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #closeLook .sr-grid [data-unit=clear]{font-size:15px;padding:0}
+ #closeLook .sr-grid button{min-height:clamp(46px,6.1dvh,56px);padding:2px}
+ #closeLook .sr .sr-equation{margin-bottom:7px}
+ #closeLook .sr .sr-actions button{min-height:48px}
+ #closeLook .sr .sr-feedback{font-size:clamp(16px,3.5vw,20px)}
+}
+@media(max-width:460px) and (max-height:760px){
+ #closeLook .sr{gap:6px}
+ #closeLook .sr.sr-input .sr-dial{max-height:25dvh}
+ #closeLook .sr .sr-dial{max-height:38dvh}
+ #closeLook .sr .sr-actions button,#closeLook .sr-grid button{min-height:44px}
+ #closeLook .sr-grid{gap:4px}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:4px}
+ #closeLook .sr h3{font-size:18px}
+ #closeLook .sr .sr-equation{margin:0 0 5px;font-size:20px}
+}
+@media(max-width:350px){
+ #closeLook:has(.sr){width:99vw;max-height:99dvh;padding:6px}
+ #closeLook .sr{gap:4px}
+ #closeLook .sr.sr-input .sr-dial{max-height:21dvh}
+ #closeLook .sr .sr-dial{max-height:36dvh}
+ #closeLook .sr .sr-gauge{padding:4px 8px}
+ #closeLook .sr h2{font-size:19px}
+ #closeLook .sr .sr-info p{font-size:15px}
+ #closeLook .sr h3{font-size:17px}
+ #closeLook .sr .sr-feedback{font-size:15px}
+ #closeLook .sr-grid [data-unit=clear]{font-size:14px}
+}
+@media(min-width:741px) and (max-height:600px){
+ #closeLook:has(.sr){padding:7px;width:99vw;max-height:99dvh}
+ #closeLook .sr{gap:5px 14px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .sr .sr-dial{max-height:78dvh}
+ #closeLook .sr h3{font-size:17px}
+ #closeLook .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #closeLook .sr-grid button,#closeLook .sr .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .sr .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .sr .sr-gauge{padding:5px 8px}
+}
+
+@media(max-width:740px),(max-aspect-ratio:9/10),(min-width:741px) and (max-height:600px){
+ #closeLook .sr-grid [data-unit=back]{grid-column:6;grid-row:1}
+ #closeLook .sr-grid [data-unit=clear]{grid-column:6;grid-row:2}
+}

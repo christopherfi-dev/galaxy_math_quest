@@ -35,6 +35,7 @@ function goThere(id){
  host.select(exit);
 }
 function closeLook(){
+ stopRepair?.();stopRepair=null;
  stopRange?.();stopRange=null;
  signalView?.stop();
  powerBenchView?.stop();

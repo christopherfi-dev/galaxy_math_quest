@@ -1,0 +1,20 @@
+// A remote job on a visiting shuttle. Neither the cadet's hull nor the
+// optional sharing mat is replaced or reset by completing this call.
+const repair=s.shuttleRepair=ShuttleRepair.restore(s.shuttleRepair);
+let stopRepair;
+function repairShuttle(){
+ say('Shield repair');
+ const desk=document.createElement('section');
+ panel().append(desk);
+ stopRepair=mountRepair(desk,repair,{
+   leave:closeLook,
+   write(_state,changed){
+     save();
+     if(!changed||!ShuttleRepair.complete(repair))return;
+     drawFurniture('dock',host.engine.roomEls.ks_dock);
+     lines=[...lines.slice(-3),{text:repair.phase==='tested'?
+       'Shuttle 3 passed the shield test.':'Shuttle 3 has a full shield.'}];
+     drawLog();
+   }
+ });
+}

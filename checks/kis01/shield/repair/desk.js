@@ -1,0 +1,149 @@
+function mountRepair(root,state,{write,leave,replay}){
+ const R=ShuttleRepair;
+ const $=q=>root.querySelector(q);
+ const audio=window.speechSynthesis;
+ let help=false;
+ const stop=()=>audio?.cancel();
+ const wording={
+   find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
+   balance:['Close the gap. Share the 60 units equally.','Tap a section that can give 1 unit.'],
+   order:['No gaps! Each section has 12 units.','How many more units will fill the whole shield?'],
+   share:['You got 35 repair units. Share them equally.','How many will you add to each of the 5 sections?'],
+   fixed:['The shield is full!','Each section had 12. You added 7 to each.'],
+   tested:['The shield held! Shuttle 3 is safe.','All 5 sections have 19 units each.']
+ };
+ const hints={
+   find:['Compare the numbers on the shield.','A smaller number means less protection. Where is the smallest number?'],
+   balance:['Move 1 unit at a time.','Try moving energy from a bigger number to a smaller one. You still have 60 units in all.'],
+   order:['Count up from 60 to 95.','How far is it from 60 to 90? How much farther is it from 90 to 95? Add both jumps.'],
+   share:['Make 5 equal groups.','You can count by fives. Each time you count 5, every section gets 1 more. Stop at 35.']
+ };
+ root.className='sr';
+ root.tabIndex=-1;
+ root.innerHTML=`<header><h2>Shield repair</h2><button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button type="button" class="sr-help">Help</button></header>
+ <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>95</strong></span></div>
+ <div class="sr-scene"></div></div>
+ <div class="sr-info"><p class="sr-context"></p><h3></h3></div>
+ <div class="sr-work"></div>
+ <p class="sr-feedback" role="status"></p>
+ <div class="sr-actions"><button type="button" class="sr-exit">Back to dock</button><button type="button" class="sr-main"></button></div>`;
+ const voice=$('.sr-voice'),hint=$('.sr-help'),work=$('.sr-work'),msg=$('.sr-feedback'),main=$('.sr-main'),back=$('.sr-exit');
+ const keys=['1','2','3','4','5','6','7','8','9','clear','0','back'];
+ function read(){
+   stop();
+   const levels=state.phase==='find'||state.phase==='balance'?state.levels.join(', ')+'. ':'';
+   const words='Now '+R.sum(state.levels)+'. Full 95. '+levels+$('.sr-info').innerText+' '+msg.innerText;
+   const u=new SpeechSynthesisUtterance(words);u.lang='en';u.rate=.88;audio.speak(u);
+ }
+ voice.hidden=!audio||!window.SpeechSynthesisUtterance;
+ voice.onclick=read;
+ if(!leave)back.hidden=true;
+ back.onclick=()=>{stop();leave?.()};
+ hint.onclick=()=>{stop();help=true;draw()};
+ function note(){
+   msg.textContent=state.notice;
+   if(!state.notice&&state.phase==='balance'&&state.from===null&&state.moves.length){
+     const [giver,receiver]=state.moves[state.moves.length-1].map(i=>state.levels[i]);
+     const change=window.document.createElement('span');
+     change.className='sr-changes';
+     for(const equation of [(giver+1)+' − 1 = '+giver,(receiver-1)+' + 1 = '+receiver]){
+       const part=window.document.createElement('span');
+       part.textContent=equation;change.append(part);
+     }
+     msg.append(change);
+   }
+   const out=$('output');
+   if(out)out.textContent=state.digits||'?';
+ }
+ function type(k){
+   R.key(state,k);write(state);note();
+ }
+ function act(){
+   stop();
+   if(help){help=false;draw();return}
+   const prev=state.phase;
+   if(R.entry(state))R.submit(state);
+   else if(state.phase==='balance')R.undo(state);
+   else if(prev==='tested'&&replay)return replay();
+   else if(R.complete(state))R.test(state);
+   write(state,prev!==state.phase);
+   if(prev===state.phase&&R.entry(state)){note();return}
+   draw(state.phase==='tested'?'test':state.phase==='fixed'?'send':'');
+ }
+ main.onclick=act;
+ function select(i){
+   stop();
+   const prev=state.phase;
+   R.touch(state,i);
+   write(state,state.phase!==prev);
+   draw();
+   const focus=$('[data-sector="'+i+'"][tabindex]');
+   if(focus)focus.focus({preventScroll:true});
+   else root.focus({preventScroll:true});
+ }
+ function draw(action=''){
+   const phase=state.phase;
+   root.dataset.step=phase;
+   root.classList.toggle('sr-hinting',help);
+   root.classList.toggle('sr-input',!help&&R.entry(state));
+   root.classList.toggle('sr-healthy',R.complete(state));
+   const now=R.sum(state.levels);
+   $('.sr-gauge b').textContent=now;
+   $('.sr-gauge i').style.width=100*now/R.full+'%';
+   const scene=$('.sr-scene');
+   scene.innerHTML=repairPicture(state,action);
+   scene.querySelectorAll('[role="button"]').forEach(b=>{
+     if(help){b.removeAttribute('tabindex');b.removeAttribute('role');return}
+     b.onclick=()=>select(+b.dataset.sector);
+     b.onkeydown=e=>{
+       if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();select(+b.dataset.sector)}
+     };
+   });
+   const [intro,task]=help?hints[phase]:wording[phase];
+   $('.sr-context').textContent=intro;
+   $('h3').textContent=!help&&phase==='balance'&&state.from!==null?
+    'Where should that unit go? Tap a section.':task;
+   work.replaceChildren();
+   hint.hidden=help||R.complete(state);
+   main.hidden=!help&&phase==='find';
+   main.disabled=false;
+   main.textContent=help?'Back to repair':({
+    balance:state.from!==null?'Cancel move':'Undo move',order:'Get energy',share:'Send energy',
+    fixed:'Test shield',tested:replay?'Repair again':'Test again'
+   })[phase]||'';
+   if(!help&&phase==='balance'&&state.from===null&&!state.moves.length)main.disabled=true;
+   if(help){
+     msg.textContent='';
+     if(phase==='order')work.innerHTML='<div class="sr-jumps"><span>60</span><b>+ ?</b><span>90</span><b>+ ?</b><span>95</span></div>';
+     if(phase==='share')work.innerHTML='<div class="sr-fives">'+Array.from({length:5},()=>'<span>+1</span>').join('')+'</div>';
+   }else if(R.entry(state)){
+     const equation=phase==='order'?'60 + <output aria-label="Extra units">?</output> = 95':'+ <output aria-label="Units to add">?</output> to each';
+     work.innerHTML='<div class="sr-equation">'+equation+'</div><div class="sr-grid"></div>';
+     for(const k of keys){
+       const b=window.document.createElement('button');
+       b.type='button';b.dataset.unit=k;
+       b.textContent=k==='back'?'⌫':k==='clear'?'Clear':k;
+       if(k==='back')b.setAttribute('aria-label','Delete a digit');
+       b.onclick=()=>type(k);
+       $('.sr-grid').append(b);
+     }
+     note();
+   }else{
+     if(R.complete(state))work.innerHTML='<div class="sr-result"><span>'+
+       (phase==='fixed'?'5 × 7 = 35</span><span>12 + 7 = 19':'12 + 7 = 19</span><span>5 × 19 = 95')+'</span></div>';
+     note();
+   }
+   if(action==='test')msg.textContent='All five sections stopped the rocks.';
+ }
+ root.onkeydown=e=>{
+   if(help||!R.entry(state))return;
+   if(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Delete'){
+     e.preventDefault();e.stopPropagation();type(e.key==='Backspace'?'back':e.key==='Delete'?'clear':e.key);
+   }else if(e.key==='Enter'&&e.target===root){
+     e.preventDefault();e.stopPropagation();act();
+   }
+ };
+ draw();
+ requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
+ return stop;
+}
