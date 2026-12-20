@@ -41,7 +41,7 @@ These are proposed visible consequences for the existing task names and reasonin
 | Navigation | Coordinate Plotting | Trial [Scout’s monthly photos](navigation/signal/README.md). Plot each pair from zero to locate the last photo. Save the trail. Scout is still missing. |
 | Navigation | Cargo Load | Choose the supplies, weigh the lift and see the Power route clear. Keep the manifest for Voltara. |
 | Power | Circuit Connection | Pick wires by place value. Only the matching circuit powers the ship. |
-| Power | Power Allocation | [Battery swap trial](power/swap/README.md). Give each robot the same power in smaller batteries. Let the child open a pack or use real blocks. |
+| Power | Power Allocation | [Call Earth](power/swap/RADIO.md). Practise with three robots, then power five radios in any order using equal values in smaller batteries. The cadet chooses a signal. Earth replies and Jo remembers. |
 | Power | Emergency Power | Use block values to read the reserve and protect life support. Compare counting blocks with counting units. |
 
 ## What would change our minds?

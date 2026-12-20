@@ -1,5 +1,7 @@
 # Battery swap
 
+**Current version** · [Call Earth](RADIO.md) keeps these three robots for practice. The five radio robots are a new mission. The rest of this page records the original three-robot build.
+
 **Power Bay · Power Allocation trial · 20 December 2026 · 92ad50f**
 
 [Practice](../../archive/2026-12-20-swap/Battery-Swap.html) · [Walking guest](../../archive/2026-12-20-swap/KIS-Battery-Swap.html) · [Rebuild](../../connected/README.md#rebuild-the-local-walk) · [Public KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Public Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)

@@ -1,5 +1,7 @@
 # A walk through KIS Station
 
+**Fourteen of 15 jobs at `3242032`** · [Walk](../archive/2026-12-20-radio/KIS-Call-Earth.html) · [Practice and mission](../archive/2026-12-20-radio/Call-Earth.html) · [Teaching questions](../power/swap/RADIO.md). Clear the Navigation lift. Find the robot face beside the wires in Power Bay. After a test call, see Jo at the Arrival Dock.
+
 **Fourteen of 15 jobs at `92ad50f`** · [Walk](../archive/2026-12-20-swap/KIS-Battery-Swap.html) · [Practice](../archive/2026-12-20-swap/Battery-Swap.html) · [Teaching questions](../power/swap/README.md). Clear the Navigation lift. Find the robot face next to the wires in Power Bay.
 
 **Thirteen of 15 jobs at `9c7fb91`** · [Station walk](../archive/2026-12-20-finish/KIS-Scout-Map-Complete.html) · [Scout’s last photo](../archive/2026-12-20-finish/Scout-Map-Complete.html) · [Comparison and questions](../navigation/signal/README.md). Look for the flight map above the Navigation drawer. Try a visit to Bea before and after finding the star.
@@ -113,11 +115,13 @@ node plugs-model.test.js
 node ../engine/heat.test.js
 node ../survey/routes.test.js
 node ../power/swap/model.test.js
+node ../power/swap/crew.test.js
 node ../power/swap/compare.js
 mkdir -p "$work/power" "$work/evidence/original-power"
 (cd "$work/evidence/original-power" && python3 -B "$root/checks/kis01/flight-checks/allocation_reference.py" "$work/kis.html" "$work/tally.html" "$work/docs/rooms/img")
 python3 -B ../power/swap/pack.py "$work/power/Swap.html"
 python3 -B ../power/swap/check.py "$work/power"
+python3 -B ../power/swap/upgrade.py "$work/power"
 python3 -B check.py "$work/connected.html" alloc --out "$work/evidence/alloc-390" --width 390
 node ../navigation/signal/route.test.js
 mkdir -p "$work/signal"

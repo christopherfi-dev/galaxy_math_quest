@@ -2,17 +2,17 @@
 
 ## Current Power Bay walk · 20 December 2026
 
-[Battery swap](power/swap/README.md) · [Practice](archive/2026-12-20-swap/Battery-Swap.html) · [Full guest](archive/2026-12-20-swap/KIS-Battery-Swap.html) · [14 of 15 working activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+[Call Earth at 3242032](power/swap/RADIO.md) · [Practice and mission](archive/2026-12-20-radio/Call-Earth.html) · [Full walk](archive/2026-12-20-radio/KIS-Call-Earth.html) · [14 of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
-Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the register and role handoff at one revision. Push and verify every deliverable. Owner-authorised private previews use /power/ for Battery swap, /station/ for the walk, /signal/ for Scout, /fuel/ for Fuel and / for Star Map. Keep public and classroom versions unchanged.
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the review register and role handoff at one revision. Save, push and verify every deliverable in GitHub. Keep owner-only Cloud previews at /power/ for the full exercise, /power/?crew=1 for a separately saved mission, /station/ for the walk, /signal/ for Scout, /fuel/ for Fuel and / for Star Map. No public or classroom changes.
 
-**Marc’s classroom correction overrides the earlier fixed digital supply.** Pupils could keep tapping without understanding groups. Large piles were difficult to read. They found that all leftovers automatically finished the last bin. [We reproduced that in every solution](archive/2026-12-20-swap/evidence/compare.log). Do not reinstate the [four-bin guest](archive/2026-12-20-power/Power-Bench.html) as the default. Preserve the physical partner option and the history.
+**Marc’s direction** · Pupils got lost in repeated taps and large piles. They could [finish the last bin automatically](archive/2026-12-20-swap/evidence/compare.log). Keep [Pip, Bo and Dot](power/swap/README.md) as the introduction. Use the pictures again with less guidance for five to ten robots in the story. An exact fit at the end is acceptable if earlier decisions involve reasoning. Keep the real-block option.
 
-**Proposed replacement at 92ad50f** · The robot panel beside the wires in Power Bay now gives three separate battery exchanges. Keep `alloc` in the existing Power job slot. Old saves stay separate. No credit for the new trial. Scout stays missing. Preserve the map ending.
+**Draft** · From the robot panel in Power Bay, practise and then power five radios in any order. Once the line to Earth works, try a voice call or Jo’s two taps. Talk to Jo at the Arrival Dock after the reply. The mission is part of the existing Power Allocation job. Previous practice progress carries over. Keep the old bench save separate. No launch change, card or new credit. Scout stays missing.
 
-**Evaluate before adopting.** Let a child try Pip without explaining the interface. Can they explain why four objects contain 13 units and why Bo needs 12 tens for 120? Can they apply it to Dot? Compare before and after opening the pack. Watch for guessing. Real device, pupil, independent review and Marc’s acceptance remain open. Keep KIS-01–03 and editable KIS 07 recovery open.
+**Review before adoption** · Leave Lux until last. Can a learner explain why 110 units give 11 tens? When the last robot needs ones, a pupil can copy the remainder. Observe their earlier decisions without prompting. Check the story connection and whether five feels right. The touch runs cover mechanics. Physical iPad, unaided pupil, fresh player and Marc’s review remain open. Preserve KIS-01–03 and the editable KIS 07 recovery question.
 
-**Later** · Emergency Power is the last outstanding job. Check the same classroom risk before adapting a physical reserve problem. Can a child distinguish the number of pieces from their value and predict what is left?
+**Later** · Emergency Power remains the last outstanding job. Check for the same classroom risk before adapting a reserve problem.
 
 ## Previous Navigation walk · 20 December 2026
 

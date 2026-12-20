@@ -29,7 +29,7 @@ Each line follows a tap. Offer later steps one at a time. These are proposed ope
 | Navigation · flight map | Navigation · Coordinate Plotting | [Trial](../navigation/signal/README.md) · “Where did Scout see the ship? Each photo has two numbers. Use them to draw Scout’s path.” |
 | Navigation · trolley | Navigation · Cargo Load | “Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.” Retain all 11 valid loads. |
 | Power · wire board | Power · Circuit Connection | “Look at the number. Connect one wire for each place.” Keep the first board solved on return. |
-| Power · robot panel | Power · Power Allocation † | [Battery swap](../power/swap/README.md). “My 10 won’t fit. I need ones!” Use a new supply for each robot. |
+| Power · robot panel | Power · Power Allocation † | [Call Earth](../power/swap/RADIO.md). Three separate practice exchanges lead to five robots sharing the power for a radio call. |
 | Power · spare cells | Power · Emergency Power | “How much spare power is here?” Then “Send just what life support needs.” |
 | Mess · kitchen, mug shelf and photos | Free exploration | Choose a mug, talk to Bea or look in the fridge. Keep the social space free of compulsory tasks. |
 

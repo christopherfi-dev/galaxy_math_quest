@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**Call Earth at `3242032`** · [Practice and mission](archive/2026-12-20-radio/Call-Earth.html) · [Full walk](archive/2026-12-20-radio/KIS-Call-Earth.html) · [Five robots and the last amount](power/swap/RADIO.md) · [Resume](TAKEOVER.md)
+
 **Battery swap at `92ad50f`** · [Practice](archive/2026-12-20-swap/Battery-Swap.html) · [Full walk](archive/2026-12-20-swap/KIS-Battery-Swap.html) · [Why the four bins were retired](power/swap/README.md) · [Resume](TAKEOVER.md)
 
 **Scout’s last photo at `9c7fb91`** · [Plot the photos](archive/2026-12-20-finish/Scout-Map-Complete.html) · [Walk the station](archive/2026-12-20-finish/KIS-Scout-Map-Complete.html) · [What do the coordinates tell us?](navigation/signal/README.md) · [Resume](TAKEOVER.md)
@@ -32,7 +34,7 @@ The [room plan](discoveries/ROOMS.md) places 15 activities. At `92ad50f` **fourt
 | Engine Core | Engine Plugs, Heat Scan, Star Map in Survey | — |
 | Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay | — |
 | Navigation | Cargo Load, Fuel Calculation, Coordinate Plotting | — |
-| Power | Circuit Connection, Power Allocation (Battery swap trial) | Emergency Power |
+| Power | Circuit Connection, Power Allocation (Battery swap and Call Earth trial) | Emergency Power |
 
 The [design process](../../WORLD_DESIGN.md) pairs working maths with watching a first player. The art is temporary. Keep secrets optional and check an ordinary walk between activities. Use the [role trials](../tally07/REVIEW_LOG.md#17-december-2026--two-fresh-role-trials-on-1b5d6cfe) to distinguish a reviewer who knows the issue from someone exploring unaided.
 

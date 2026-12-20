@@ -1,6 +1,6 @@
 # Power Bay • What can a pilot do without a hint?
 
-**Current trial** · [Battery swap](swap/README.md) replaces the four digital rows. Keep the small numbers and a chance to open a group. The earlier studies below are historical.
+**Current trial** · [Battery swap](swap/README.md) introduces regrouping. In [Call Earth](swap/RADIO.md), five robots share one supply. The cadet powers them to test the radio before leaving for Voltara. The four digital rows below are historical.
 
 **In the walk** · [Wire the landing lights](WIRING.md) keeps two related numbers and unfinished connections from the [earlier selection trial](CIRCUIT.md). The six-wire variation with zeroes below is a separate proposal.
 
