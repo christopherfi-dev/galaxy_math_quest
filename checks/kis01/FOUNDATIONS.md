@@ -33,6 +33,8 @@ The [KIS 07 guest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/0
 
 - **Engine Plugs** can show one-to-one counting and sorting by kind. A correctly counted set alone gives little evidence about skip counting.
 - **Heat Scan** uses one square per dot. Keep interpreting a graph with a scale of two, five or ten as a separate opportunity. **Coordinate Plotting** contributes spatial reasoning beyond the twelve entries.
+- **Emergency Power** asks for the value of a [shared reserve](power/air/README.md). Can the child show which batteries Pip already packed, finish the tray and explain what is left? Watch for treating a 10 as one unit. The helper takes over some planning, so observe how the child explains their own part.
+
 - **Power Allocation** trials [Break apart](power/swap/LIGHTS.md). Exchange hundreds for tens and share the last two totals between lights and radios. Can the child show where five tens went and explain how the parts make the original power? Watch for counting every piece or copying the balance. Keep real blocks available.
 - A child who succeeds at **Cargo Load** may have repeatedly entered 30. Ask which exchange they predict will help. [The 27-ton case](navigation/README.md) needs at least two swaps.
 

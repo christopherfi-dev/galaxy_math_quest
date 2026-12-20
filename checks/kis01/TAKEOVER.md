@@ -1,6 +1,18 @@
 # Take over KIS Station 07
 
-## Current Power Bay walk · 20 December 2026
+## Current station walk · 20 December 2026
+
+[Emergency Power at a7e5e6f](power/air/README.md) · [Practice](archive/2026-12-20-air/Emergency-Power.html) · [Station](archive/2026-12-20-air/KIS-Emergency-Power.html) · [All 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
+
+Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md, the permanent register and role handoff at one revision. Always push and verify every deliverable. Owner-only previews use /air/ for Emergency Power and /station/ for the walk. Keep /power/, /power/?crew=1, /power/?crew=pair, /signal/, /fuel/ and / working. No classroom or public change.
+
+**New proposal** · The three robot introductions and five radio robots stay in place. Try the separate fan with the red ribbon in Power Bay. Preserve both original reserve readings and exchanges. Pip starts the tray and the cadet supplies the missing ones or tens. No computed sum is shown. Marc has yet to review this division of the work. Ask a pupil to point out what Pip already put in and explain why the second job has fewer batteries.
+
+**A concrete review failure** · The first walk passed but [the room claimed that the running pumps were off](archive/2026-12-20-air/before/old-message.jpg). The [corrected return](archive/2026-12-20-air/evidence/station/390-lit.jpg) uses the Tally reading guard when a system changes. Check the room after leaving every activity. A correct internal state can still tell the child the wrong story.
+
+**Next** · Play a cadet’s day across rooms. Without an answer sheet, can the player choose where to go, find out why a system matters, take an optional detour, return to unfinished work and see the result? Compare with Tally before adding art or changing gates. All 15 interactions are in the guest. Owner acceptance, real pupils, physical iPad, independent play, KIS-01–03, the editable KIS 07 package and production readiness remain open. Keep Scout missing and keep graduation, ship parts and launch decisions separate.
+
+## Previous Power Bay walk · 20 December 2026
 
 [Break apart at 7aad044](power/swap/LIGHTS.md) · [Practice and mission](archive/2026-12-20-lights/Break-Apart.html) · [Station walk](archive/2026-12-20-lights/KIS-Break-Apart.html) · [14 of 15 activities](README.md#how-much-of-the-station-can-i-play) · [Rebuild](connected/README.md#rebuild-the-local-walk)
 
@@ -14,7 +26,7 @@ Continue as Conductor on `codex/tally-build-07`. Read AGENTS.md, WORLD_DESIGN.md
 
 **Review before adoption** · In the pair preview choose Sol then Echo. Check that the child sees the new question after Check total. Can they explain what happened to five of the 23 tens, and split one of Echo’s tens without help? Watch whether the pictures invite counting every tiny cell. Pupil, owner, physical iPad and independent play checks remain open. Preserve KIS-01–03 and the editable KIS 07 recovery question.
 
-**Later** · Emergency Power remains the last outstanding job. Check for the same classroom risk before adapting a reserve problem.
+**Follow-up** · [Emergency Power](power/air/README.md) is now a separate trial at the fan.
 
 ## Previous Navigation walk · 20 December 2026
 

@@ -1,0 +1,12 @@
+room dock
+room nav
+room nav
+room power
+room nav
+room power
+room power
+room power
+room power
+room nav
+Emergency Power [{'unit': 1, 'load': [1, 1, 5]}, {'unit': 10, 'load': [0, 6, 4]}] gate, no early spend, two drafts, fan, full reload, other jobs and cards unchanged
+PASS air

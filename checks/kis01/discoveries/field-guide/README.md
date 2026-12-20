@@ -220,7 +220,7 @@ Keep the first board solved, preserve the second board’s wires, and restore th
 |---|---|
 | Circuit board | Choose one wire per place. Restore round, number, wire order and selections. Later try an empty place or repeated digit. |
 | Robot panel | [Break apart](../../power/swap/LIGHTS.md). Try real blocks or open the packs. Power five radios to reach Earth. Save some batteries for the lights on the last two. Try two taps and tell Jo. |
-| Emergency cells | Read the reserve. Exchange blocks without changing value. Send exactly what life support needs. |
+| Emergency cells | [Emergency Power](../../power/air/README.md). Try the fan with the red ribbon. Read the reserve, break apart a battery and finish Pip’s tray. Use what is left for the air pumps. |
 | Wired battery | Listen to the hum. It is already connected. Leave the cells available beside it. |
 | Fuse box and floor plate | Use the spare fuse once. The room brightens. Lift the loose plate and let the pupil leave the chip. Keep the existing reward once. |
 | Technician | Use a visiting crew member for the first test. Ask about the lamp or walk away. Delay a new character order. |

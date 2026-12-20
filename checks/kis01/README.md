@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**All 15 jobs have playable interactions at `a7e5e6f`** · [Walk the station](archive/2026-12-20-air/KIS-Emergency-Power.html) · [Test spare power](archive/2026-12-20-air/Emergency-Power.html) · [What changed](power/air/README.md) · [Resume](TAKEOVER.md)
+
 **Break apart at `7aad044`** · [Try the robots](archive/2026-12-20-lights/Break-Apart.html) · [Station](archive/2026-12-20-lights/KIS-Break-Apart.html) · [Why the last two have lights](power/swap/LIGHTS.md) · [Resume](TAKEOVER.md)
 
 **Call Earth at `3242032`** · [Practice and mission](archive/2026-12-20-radio/Call-Earth.html) · [Full walk](archive/2026-12-20-radio/KIS-Call-Earth.html) · [Five robots and the last amount](power/swap/RADIO.md) · [Resume](TAKEOVER.md)
@@ -28,15 +30,15 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring wa
 
 ## How much of the station can I play?
 
-The [room plan](discoveries/ROOMS.md) places 15 activities. At `92ad50f` **fourteen have working interactions in the walking guest**. Other studies and the released game have their own coverage. A playable practice can still need maths, story, movement and classroom review.
+The [room plan](discoveries/ROOMS.md) places 15 activities. At `a7e5e6f` **all 15 can be played in the walking prototype**. The next check is whether a child can find them, understand what is at stake and recognise what they changed. Pupil, hardware, story, movement and classroom review remain open.
 
-| Ship system | Working in the connected walk | Described in the walk |
+| Ship system | Playable in the connected walk |
 |---|---|---|
-| Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay | — |
-| Engine Core | Engine Plugs, Heat Scan, Star Map in Survey | — |
-| Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay | — |
-| Navigation | Cargo Load, Fuel Calculation, Coordinate Plotting | — |
-| Power | Circuit Connection, Power Allocation (Battery swap and Call Earth trial) | Emergency Power |
+| Shield | Shield Calibration at Arrival, Asteroid Field and Energy Grid in Shield Bay |
+| Engine Core | Engine Plugs, Heat Scan, Star Map in Survey |
+| Weapons | Weapons Coding at the Launch lock, Ammo Count and Target Practice in Weapons Bay |
+| Navigation | Cargo Load, Fuel Calculation, Coordinate Plotting |
+| Power | Circuit Connection, Power Allocation (Break apart and Call Earth), [Emergency Power](power/air/README.md) |
 
 The [design process](../../WORLD_DESIGN.md) pairs working maths with watching a first player. The art is temporary. Keep secrets optional and check an ordinary walk between activities. Use the [role trials](../tally07/REVIEW_LOG.md#17-december-2026--two-fresh-role-trials-on-1b5d6cfe) to distinguish a reviewer who knows the issue from someone exploring unaided.
 

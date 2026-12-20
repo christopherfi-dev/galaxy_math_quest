@@ -112,6 +112,10 @@ At [f307f57](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f307f
 
 [Practice and mission](2026-12-20-lights/Break-Apart.html) · [Station](2026-12-20-lights/KIS-Break-Apart.html) · [Design](../power/swap/LIGHTS.md) · [Evidence](2026-12-20-lights/evidence/) · [Manifest](2026-12-20-lights/files.tsv). At 7aad044, packs break into two rows of five. Share the last two totals between lights and radios. Append `?crew=pair` to the served standalone URL to try just the last pair.
 
+## 20 December 2026 · Emergency Power
+
+[Practice](2026-12-20-air/Emergency-Power.html) · [Station](2026-12-20-air/KIS-Emergency-Power.html) · [Before](2026-12-20-air/before/) · [Evidence](2026-12-20-air/evidence/) · [Design](../power/air/README.md) · [Manifest](2026-12-20-air/files.tsv). At a7e5e6f all 15 jobs have playable interactions. Test both air systems from one stock of batteries and check the ribbon and room words.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

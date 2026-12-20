@@ -1,5 +1,7 @@
 # Power Bay • What can a pilot do without a hint?
 
+**Emergency Power** · [Test the spare batteries](air/README.md). Pip helps with two trays. The real remainder powers the second system. The gauge practice below is separate.
+
 **Current trial** · [Break apart](swap/LIGHTS.md) lets the child share power between a light and a radio. Keep the three [practice robots](swap/README.md) before the [five-robot mission](swap/RADIO.md). The four digital rows below are historical.
 
 **In the walk** · [Wire the landing lights](WIRING.md) keeps two related numbers and unfinished connections from the [earlier selection trial](CIRCUIT.md). The six-wire variation with zeroes below is a separate proposal.
