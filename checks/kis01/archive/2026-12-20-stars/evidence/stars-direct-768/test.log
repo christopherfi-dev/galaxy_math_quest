@@ -1,0 +1,7 @@
+room dock
+room mess
+room survey
+Trip {'maps': [[[5, 10]], [[10, 5, 1], [25, 1, 5]], [[5, 25, 10, 1, 1], [25, 5, 1, 5, 1]]], 'leg': 2, 'phase': 'land', 'choice': 1, 'answers': [['15'], ['16', ''], ['', '37']], 'help': [], 'tries': [{'leg': 0, 'path': 0, 'water': 15, 'helped': False, 'result': 'land'}, {'leg': 1, 'path': 0, 'water': 16, 'helped': False, 'result': 'land'}, {'leg': 2, 'path': 1, 'water': 37, 'helped': False, 'result': 'land'}], 'log': [0, 0, 1], 'refill': '', 'checks': [], 'filled': False}
+room mess
+room dock
+PASS stars-direct
