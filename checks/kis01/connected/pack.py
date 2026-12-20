@@ -19,7 +19,8 @@ def build(client=None,images=IMAGES):
     pictures['robot']='data:image/webp;base64,'+base64.b64encode((images/'robot.webp').read_bytes()).decode()
     pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
     power=here.parent/'power'
-    drawing=(here.parent/'engine/heat.css').read_text()+(power/'schematic.css').read_text().replace('.schematic','#closeLook .schematic')
+    survey=here.parent/'survey'
+    drawing=(survey/'flight.css').read_text()+(here.parent/'engine/heat.css').read_text()+(power/'schematic.css').read_text().replace('.schematic','#closeLook .schematic')
     header='<meta charset="utf-8">'
     assert html.startswith(header)
     html=header+"""<meta http-equiv="Content-Security-Policy"
@@ -79,7 +80,8 @@ def build(client=None,images=IMAGES):
     adapter+='\n'.join((target/f).read_text() for f in ('rules.js','wall.js'))
     adapter+='\n'.join((power/f).read_text() for f in ('wires.js','schematic.js'))
     adapter+='\n'.join((here.parent/'engine'/f).read_text() for f in ('heat.js','scan.js'))
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','target.js','connect.js'))
+    adapter+='\n'.join((survey/f).read_text() for f in ('routes.js','sky.js','flight.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','target.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+adapter+source_js+'\n'+scene+'\n})(card);')
     return html
 if __name__=='__main__':

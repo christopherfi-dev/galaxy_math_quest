@@ -1,0 +1,36 @@
+✔ declining keeps the gate locked, taking once opens it and survives reload (9.243543ms)
+✔ an old offer, exit or setback cannot act in another room (1.482637ms)
+✔ practice recovery survives reload, resolves once and keeps inventory (6.355305ms)
+✔ bad room definitions fail before play (4.242224ms)
+✔ reject blocked feet, missing paths and snapped endpoints (162.816421ms)
+✔ incompatible progress is refused without being rewritten (2.627848ms)
+✔ a valid endpoint cannot excuse walking through a wall (0.669528ms)
+✔ a new world uses the station profile and cannot override the gate or pause (92.559488ms)
+✔ map follows door directions, access and discoveries, including the reverse lock (1.930474ms)
+✔ a hidden room never leaks a name or connector on the map before discovery (0.958922ms)
+✔ reject an incomplete foreground outline (0.453903ms)
+✔ an older save restores the original pass without creating the new find (0.840349ms)
+✔ no key can be lost by putting, dropping or giving it away (1.432562ms)
+✔ one room and surface own the exact item through save, return and moving it (0.847854ms)
+✔ cancel, changed location and a recipient withdrawing an offer preserve ownership (0.873261ms)
+✔ use never gives, reload never confirms, and a confirmed gift returns once (1.227697ms)
+✔ putting down and recovering invalidates an earlier offer (0.583386ms)
+✔ a conflicting or inaccessible saved location cannot silently destroy progress (3.191719ms)
+✔ a hidden find occupies its box without naming the contents (1.456728ms)
+✔ changing the chosen lantern invalidates earlier offers and pickups (0.391656ms)
+✔ a second drop needs room for an independent tap (0.907806ms)
+✔ similar items need distinct labels and a valid container picture (1.006552ms)
+✔ an old save under the new box keeps the lantern on reachable floor (1.387237ms)
+✔ a two-column map room keeps vertical links on its east square (0.535146ms)
+✔ both approaches to Navigation agree and the whole wide footprint is reserved (5.223778ms)
+✔ Bag shows the current world first without changing ownership or discovery order (0.409409ms)
+✔ a service passage needs a reciprocal sill and keeps the public map intact (1.864845ms)
+✔ two previous floors map independently and only once on upgrade (1.481174ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.324137

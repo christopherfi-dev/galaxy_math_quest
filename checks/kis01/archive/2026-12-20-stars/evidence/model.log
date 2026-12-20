@@ -1,0 +1,12 @@
+✔ 12 drops run out at the white star. Changing one digit reaches the satellite (5.614731ms)
+✔ two drafts, right sum but too little water, then a voluntary refill (3.426722ms)
+✔ 1,000 trips, every water setting up to 125 on every path, both choices of second flight (586.755764ms)
+✔ reject invalid completed trips and negative water (0.588616ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 608.596269

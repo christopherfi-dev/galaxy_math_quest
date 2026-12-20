@@ -9,7 +9,7 @@ const layout={
    mine:[867,273,154,155,1080,554],mugs:[1049,196,323,235,1230,540],
    photo:[1406,185,177,198,1450,545]},
  survey:{kit:[409,143,236,296,614,552],parcel:[676,265,190,167,777,553],
-   sample:[979,182,186,253,1050,548],starmap:[1254,127,312,298,1390,555]},
+   sample:[979,182,186,253,1050,548],starmap:[1254,127,312,298,1390,657]},
  launch:{radio:[402,219,194,202,591,550],console:[683,136,326,292,862,545],
    drones:[1192,138,240,281,1288,550],door:[1642,265,235,348,1535,660]},
  nav:{hop:[407,103,366,184,611,540],drawer:[424,312,330,119,730,545],
@@ -51,7 +51,7 @@ const doors={
  east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
 };
 const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
-const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'crates',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'lock',console:'desk',cargo:'trolley',sample:'jar',starmap:'sky'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'crates',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'lock',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map'};
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){

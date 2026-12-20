@@ -466,6 +466,86 @@ def play(p,opts):
             check('rehearsal.story.open&&!rehearsal.story.taken.magnet')
             go('nav');go('dock');touch('locker');btn('Take')
             check('rehearsal.story.taken.magnet');print('boxes',code)
+        elif opts.journey in ('stars','stars-direct'):
+            direct=opts.journey=='stars-direct'
+            cards=e('S.cards.length')
+            go('mess');go('survey');photo('room-before')
+            def state():return e('rehearsal.story.starTrip')
+            def fits():
+                check('document.querySelector("#closeLook").open')
+                check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
+                check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
+                assert p.locator('.starPilot').count()==1
+            def open_map(label='Keep flying'):
+                touch('starmap');btn(label);fits()
+            def hit(k):
+                p.locator(f'.starPilot button:not(.laneHit)[data-flight="{k}"]').tap()
+                fits()
+            def put(n):
+                for x in str(n):hit('digit'+x)
+            def shown():
+                return p.locator('.addend').evaluate_all("a=>a.map(x=>Number(x.innerText))")
+            def fly():
+                hit('fly')
+                p.locator('[data-flying]').wait_for(state='detached',timeout=14000)
+                fits()
+            def back():btn('Back to the room')
+            def same(label):
+                before=state()
+                p.reload(timeout=45000);reset();room('survey');open_map(label)
+                assert before==state()
+            open_map('Try a flight');photo('first')
+            assert shown()==[5,10]
+            if not direct:
+                hit('guide');photo('guide');hit('guide')
+                put(12);fly();photo('short')
+                assert state()['tries'][-1]['result']=='short'
+                hit('erase');hit('digit5')
+                # A committed flight can be interrupted without a second attempt.
+                hit('fly');back();open_map()
+                assert len(state()['log'])==1 and len(state()['tries'])==2
+                hit('replay');p.locator('[data-flying]').wait_for(state='detached')
+            else:
+                put(15);fly()
+            hit('next');photo('fork')
+            assert state()['choice'] is None
+            if not direct:
+                p.locator('.laneHit.low').tap()
+                put(1);hit('choose0');put(2);photo('partial')
+                before=state()
+                back();go('mess');go('survey');open_map()
+                assert state()==before
+                same('Keep flying')
+                photo('resume')
+                assert state()['answers'][1]==['2','1']
+                hit('choose1');hit('erase')
+            else:hit('choose0')
+            put(sum(shown()));fly();assert state()['phase']=='land'
+            hit('next');photo('homeward')
+            for path in [0,1]:
+                hit('choose'+str(path))
+                total=sum(shown())
+                if total<=40:
+                    ok=path
+                elif not direct:
+                    put(total);fly()
+                    assert state()['tries'][-1]['result']=='over'
+                    assert 'is right' in p.locator('.pilotInfo').inner_text()
+                    photo('over')
+            hit('choose'+str(ok));put(sum(shown()));photo('ready')
+            fly();photo('land')
+            assert len(state()['log'])==3 and state()['phase']=='land'
+            back();photo('room-after');open_map('Look back')
+            if not direct:
+                hit('next');photo('log')
+                total=sum(shown());put(total);fly();photo('full')
+                assert state()['filled']
+                same('Look back')
+            else:
+                assert len(state()['tries'])==3 and not state()['filled']
+            print('Trip',state())
+            assert e('S.cards.length')==cards
+            back();go('mess');go('dock')
         elif opts.journey in ('heat','heat-direct'):
             direct=opts.journey=='heat-direct'
             cards=e('S.cards.length')
@@ -958,7 +1038,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Expect instruction-only screens on the archived wrench guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[768,1024],default=1024)
