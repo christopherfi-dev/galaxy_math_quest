@@ -107,7 +107,7 @@ function mountSignal(parent,d,persist){
      words(col,'sigResult','Scout saw the ship near the star at '+xy+'.');
      const end=add(col,'div','sigEnding');
      lastPhoto(end);
-     words(end,'sigLead','Scout is still missing. Bea will keep listening.');
+     words(end,'sigLead','Scout is still missing. Bea in the Dining Hall will keep listening.');
      return;
    }
    head(col,'You found the spot!');

@@ -42,3 +42,7 @@
 #kisArrival .kis-island{position:absolute;inset:5%;width:90%;height:90%;z-index:1;filter:drop-shadow(0 8px 9px #001029)}
 #kisArrival p.kis-reply{color:#98f9ed;font-size:.9em}
 #kisArrival [data-ask]{min-width:110px}
+#kisPaused{width:min(400px,88vw);box-sizing:border-box;padding:24px;border:2px solid #85c7eb;border-radius:22px;background:#102c46;color:#f4fafc;font:600 19px/1.35 system-ui;text-align:center}
+#kisPaused::backdrop{background:#051323d9}
+#kisPaused h2{margin:0;color:#ffe08e}
+#kisPaused button{padding:13px 18px;border:0;border-radius:14px;font:inherit;background:#ffcf62;color:#10263a}

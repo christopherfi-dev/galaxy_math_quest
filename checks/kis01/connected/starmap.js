@@ -13,7 +13,7 @@ function starFace(){
 function inspectStars(){
  const done=trip.log.length===3;
  const started=trip.tries.length||trip.answers[0][0];
- say(done?'Your ship is back. The engine stayed cool.':'Star Map is a practice flight. Water keeps the engine cool.',[
+ say(done?'Three practice flights! Each light shows one flight. Only Shield tasks earn a part today.':'Try three practice flights. Water keeps the engine cool. Only Shield tasks earn a part today.',[
    [done?'Look back':started?'Keep flying':'Try a flight',()=>{
      say('Star Map');
      starView=mountStarMap($('actions'),trip,roomArt.dockShip,()=>{

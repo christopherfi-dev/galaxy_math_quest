@@ -8,12 +8,19 @@ sys.path.insert(0,str(shared))
 from preview import source, IMAGES
 from draw import draw_script
 
-def build(client=None,images=IMAGES,arrival=False):
+def build(client=None,images=IMAGES,arrival=False,fresh=False):
     html=source(client).replace('trail-demo-gmq-', 'gmq-rehearsal-kis-connected-01-')
     def once(old,new):
         nonlocal html
         assert html.count(old)==1,old
         html=html.replace(old,new)
+    # Guard both save records in this private guest, including the Tally
+    # reload helper which can answer another tab's request for a lost save.
+    once('let S, widget = null;', (here/'guest-tab.js').read_text()+'\nlet S, widget = null;')
+    once('function save() { try { invCheckUse();', 'function save() { if(!kisTab.current())return;try { invCheckUse();')
+    once('localStorage.setItem(KEY, j); saveCh.postMessage', 'if(!kisTab.store(KEY,j))return; saveCh.postMessage')
+    once('localStorage.setItem(KEY, m.have); sessionStorage', 'if(!kisTab.store(KEY,m.have))return; sessionStorage')
+    once('localStorage.setItem(KEY, j); } catch (e) {} try { sessionStorage', 'if(!kisTab.store(KEY,j))return; } catch (e) {} try { sessionStorage')
     pictures={p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()
               for p in sorted(images.glob('cadet_[1-8]_*.webp'))}
     assert all(f'cadet_{n}_front' in pictures for n in range(1,9))
@@ -58,6 +65,9 @@ def build(client=None,images=IMAGES,arrival=False):
     once("b = S.mode === 'arrive' ? 7 : S.beat;", "b = S.kisOpening==='ride'?7:S.kisOpening;")
     once("if (S.mode === 'intro' || S.mode === 'arrive') { drawIntro(dt);",
          "if (Number.isInteger(S.kisOpening) || S.kisOpening==='ride') { drawIntro(dt);")
+    # Let the island photo sit on the same starfield without a cropped caption.
+    camera=next(line for line in html.splitlines() if line.startswith('  else if (b === 2) { earth(w * .26'))
+    once(camera,'  else if (b === 2) return;')
     once('else if (b === 4) bigStation(w * .5, h * .5, m * .22, true);',
          'else if (b === 4) return;')
     once("rocket(w * .5, h * .42 + Math.sin(tNow * 30) * 1.5, m * .42, -Math.PI / 2, { flame: true, damage: true });",
@@ -70,6 +80,8 @@ def build(client=None,images=IMAGES,arrival=False):
     once("if (READ.open || widget || FLY) return; clearInterval(tm); widget = { kind: 'cards' }",
          "if (READ.open || widget || FLY || MENU.open || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }")
     once("why: c.why, whyHead: 'How you got it'", """why: n>1 ? [...new Set(owned().filter(k=>k.id===c.id).map(k=>k.why).filter(Boolean))].join(' ') : c.why, whyHead: 'How you got it'""")
+    once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
+         'Finish a Shield task to earn a battle card. You can find cards in secret places too.')
     once('Tally · Flight 2','KIS Station')
     once('aria-label="Your mission on Voltara"','aria-label="Your KIS mission"')
     once('id="status" data-m="ship"', 'id="status" hidden')
@@ -96,6 +108,7 @@ def build(client=None,images=IMAGES,arrival=False):
     adapter+='\n'+'\n'.join((lift/f).read_text() for f in ('model.js','crates.js','desk.js'))
     for old,new in [
       ('...photos,leave]',"...photos,['Scout’s photo',askBeaAboutSignal],leave]"),
+      ('localStorage.setItem(key,JSON.stringify(s))', 'kisTab.store(key,JSON.stringify(s))'),
       ('spec=definition()', 'spec=withWorkshop(definition())'),
       ("key='kis-between-flights-v1'", "key='kis-connected-story-01'"),
       ("b.onclick=fn;", "b.onclick=panel.id==='numbers'?fn:()=>present(fn);"),
@@ -131,15 +144,18 @@ def build(client=None,images=IMAGES,arrival=False):
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
     scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+(here/'opening.js').read_text()+'\n'+adapter+source_js+'\n'+scene+'\n})(card,save);kisBegin();')
-    if arrival:
-        html=html.replace('gmq-rehearsal-kis-connected-01-', 'gmq-rehearsal-kis-arrival-01-')
-        html=html.replace('kis-connected-story-01', 'kis-arrival-story-01')
+    if arrival or fresh:
+        slot='cadet' if fresh else 'arrival'
+        html=html.replace('gmq-rehearsal-kis-connected-01-', f'gmq-rehearsal-kis-{slot}-01-')
+        html=html.replace('kis-connected-story-01', f'kis-{slot}-story-01')
     return html
 if __name__=='__main__':
     opt=argparse.ArgumentParser()
     opt.add_argument('--client',type=Path)
     opt.add_argument('--images',type=Path,default=IMAGES)
-    opt.add_argument('--arrival',action='store_true',help='Separate owner save for a new cadet')
+    slot=opt.add_mutually_exclusive_group()
+    slot.add_argument('--fresh',action='store_true',help='Use the separate, persistent first-day review slot')
+    slot.add_argument('--arrival',action='store_true',help='Separate owner save for a new cadet')
     opt.add_argument('out',type=Path)
     args=opt.parse_args()
-    args.out.write_text(build(args.client,args.images,args.arrival))
+    args.out.write_text(build(args.client,args.images,args.arrival,args.fresh))

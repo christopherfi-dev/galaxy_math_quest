@@ -133,6 +133,9 @@ const connection={
  walking:()=>{paceHeld=false},
  bind(api){
    host=api;
+   // Create the shell’s empty job record on the first visit as well as
+   // on returns. A passive reopen should only refresh the save time.
+   TJ();
    const a=api.world.state;
    if(!s.armFixed || !plan.rooms[a.robotRoom] || !Number.isFinite(a.rx) || !Number.isFinite(a.ry)){
      Object.assign(a,{robotRoom:robotHome.room,rx:robotHome.x,ry:robotHome.y,robotFlip:false});

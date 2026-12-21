@@ -3,7 +3,7 @@
 const KIS_PAGES = [
   ['Earth needs your help!', 'It’s 2028. Our cities are crowded. Our oceans are dirty. It’s getting harder to grow food.'],
   ['Project Second Home', 'Could people live on another world? Earth needs explorers to find out.'],
-  ['Why you?', 'Kids ask questions grown-ups sometimes miss. Look at Sal’s photo. What should Sal check next?'],
+  ['Why you?', 'Kids ask questions grown-ups sometimes miss. Sal is an explorer. Look at Sal’s photo. What would you ask about?'],
   ['Your flight school', 'You’re a cadet. That means you’re learning to fly at Kepler International Space Station. We call it KIS.'],
   ['A ship of your own', 'The crew has some old ships to fix. This one is yours to rebuild. It needs five parts to fly.'],
   ['Five galaxies', 'Out there, help may be far away. Learn to fly, protect your ship and fix it. Tell Earth what you find.'],
@@ -76,7 +76,7 @@ function kisStory(i){
   const [title,words]=KIS_PAGES[i];
   const last=i===KIS_PAGES.length-1;
   const topic=rehearsal.story.kisQuestion;
-  const reply=i===3 && topic ? 'Sal says, “I’ll check the '+topic+'. Call me from the Survey Room!”' : '';
+  const reply=i===3 && topic ? 'Sal says, “I’ll show you the '+topic+'. Find my jar in the Survey Room!”' : '';
   if(!kisArrival.contains(cv))cv.replaceWith(kisCanvasHome);
   kisPage(`<div class="kis-kicker">${last?'Jo, your pilot':'Galaxy Math Quest'} · ${i+1} of ${KIS_PAGES.length}</div>
     <div class="kis-sky">${i===2?kisIsland():i===4?'<img src="'+roomArt.dockShip+'" alt="Your orange ship">':''}</div>
@@ -126,17 +126,21 @@ function kisNames(first=false){
   $('shipmore').onclick=()=>kisNames(first);
   $('leave').onclick=finish;
   kisArrival.querySelectorAll('[data-ship]').forEach(b=>b.onclick=()=>{
-    SHIPPICK.then=()=>{SHIPPICK.then=null;finish();rehearsal.repaint();say('You name your ship '+S.ship+'.')};
+    SHIPPICK.then=()=>{
+      SHIPPICK.then=null;finish();rehearsal.repaint();
+      say('You name your ship '+S.ship+'.'+(first?' '+kisWelcome:''));
+    };
     shipTake(offers[+b.dataset.ship],b);
   });
 }
+const kisWelcome='Jo says, “You choose where to start. I’m here if you need me.”';
 function kisReady(){
   kisSaveStep('done');
   kisArrival.close();
   drawStatus();
   rehearsal.repaint();
   // The dock is immediately playable. A name choice gets its own acknowledgement.
-  lines=[{text:'Jo says, “You choose where to start. I’ll be here if you need me.”'}];
+  lines=[{text:kisWelcome}];
   drawLog();
 }
 function kisBegin(){

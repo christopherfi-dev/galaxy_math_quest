@@ -136,5 +136,8 @@ function floorPlan(){
  }
  return {id:'kis-connected-01',layout:3,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
    get mission(){return missionText()},
-   get control(){return shieldClue()},hint:'Look around.'};
+   get control(){
+     if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'Looking for Sal? Try the radio by the jar. '+shieldClue();
+     return shieldClue();
+   },hint:'Look around.'};
 }

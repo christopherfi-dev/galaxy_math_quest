@@ -44,6 +44,10 @@ def play(p,opts):
         p.get_by_role('button',name=name,exact=True).tap()
         p.wait_for_timeout(350)
         assert not errors,errors
+    def shuttle_button():
+        # Older guests call the remote repair screen a pad.
+        btn('Look at the pad' if p.get_by_role('button',name='Look at the pad',exact=True).is_visible()
+            else 'Check Shuttle 3' if e('!!S.done.calib') else 'Help Shuttle 3')
     def cargo_total(value):
         if p.locator('.cl').count():
             for digit in str(value):p.locator(f'.cl [data-unit="{digit}"]').tap()
@@ -270,8 +274,10 @@ def play(p,opts):
             def observed_rewards():
                 print('Observed',e('({jobIds:Object.keys(S.done||{}).filter(k=>S.done[k]),cards:S.cards.length,jobCards:S.cards.filter(c=>c.st).length,logEntries:S.log.length})'))
             observed_rewards()
+            jobs=['grid','calib','battle'] if opts.grid_first else ['calib','battle','grid']
             def progress(count):
-                btn('Back to dock' if count==1 else 'Back to Shield Bay')
+                task=jobs[count-1]
+                btn('Back to dock' if task=='calib' else 'Back to Shield Bay')
                 check('!document.getElementById("closeLook").open')
                 if opts.prior:
                     check('!READ.open')
@@ -284,35 +290,52 @@ def play(p,opts):
                 if count==3:assert 'Coach Rae' in text and 'Shield Bay' in text,text
                 print('PASS',text)
                 observed_rewards()
-                task=['calib','battle','grid'][count-1]
-                assert e('S.log.map(l=>l.task)')==['calib','battle','grid'][:count]
-                assert e('S.cards.filter(c=>c.st).map(c=>c.task)')==['calib','battle','grid'][:count]
+                assert e('S.log.map(l=>l.task)')==jobs[:count]
+                assert e('S.cards.filter(c=>c.st).map(c=>c.task)')==jobs[:count]
                 assert e('S.cards.at(-1).task')==task
-                if count==1 and opts.leave_before_test:
-                    before=e('S.cards[0].id')
+                if task=='calib' and opts.leave_before_test:
+                    before=e('S.cards.at(-1).id')
                     p.reload(timeout=120000);reset()
-                    assert before==e('S.cards[0].id')
+                    assert before==e('S.cards.at(-1).id')
                     print('PASS closed with first card unseen, returned to same award')
                 reward()
                 assert e('GMQCards.unseen(S.cards).length')==0
                 print('PASS card accepted, saved evidence',e('S.log.at(-1)'))
+                if task=='calib':
+                    p.locator('#moreBtn').tap();p.locator('#m_cards').tap()
+                    p.locator('#cardbook').tap()
+                    p.locator(f'.gmqc-tile[data-o="{count-1}"]').first.tap()
+                    p.get_by_text('How you got it',exact=True).wait_for()
+                    assert 'For repairing Shuttle 3’s shield at the Arrival Dock.' in p.locator('body').inner_text()
+                    photo('book')
+                    p.locator('#gmqc-back').tap()
+                    p.locator('#gmqc-close').tap()
+                    print('PASS real card book explains the repair at Arrival Dock')
 
             check('!!S.ship')
-            edge(1388,880);btn('Look at the pad');btn('Repair shield')
+            def grid_task():
+                station('grid')
+                units('.eg',12);btn('Check total');btn('Enter a number')
+                units('.eg',4);btn('Check plan');btn('1');btn('Start backup')
+                check('rehearsal.story.shieldPractice.grid.job===0 && rehearsal.story.shieldPractice.grid.step===3')
+                photo('first-backup');progress(jobs.index('grid')+1)
+            if opts.grid_first:
+                go('shield');grid_task();go('dock')
+            edge(1388,880);shuttle_button();btn('Repair shield')
             for i in (2,0,2,3,2,3,2,0,2):wedge(i)
             units('.sr',35);btn('Get energy');btn('Enter a number')
             units('.sr',7);btn('Send energy')
             if opts.leave_before_test:
                 check('rehearsal.story.shuttleRepair.phase==="fixed" && S.done.calib')
-                photo('fixed-before-test');progress(1)
+                photo('fixed-before-test');progress(jobs.index('calib')+1)
                 p.reload(timeout=120000);reset()
                 check('rehearsal.story.shuttleRepair.phase==="fixed" && S.done.calib && !READ.open')
                 photo('fixed-reload')
-                print('PASS 1 of 3 persisted without tapping Test shield')
+                print('PASS repair credit persisted without tapping Test shield')
             else:
                 btn('Test shield')
                 check('rehearsal.story.shuttleRepair.phase==="tested"')
-                photo('shuttle-tested');progress(1)
+                photo('shuttle-tested');progress(jobs.index('calib')+1)
             go('shield');station('battle')
             for n in (12,6,30):
                 digits(n);tapkey('Charge');tapkey('Next wave')
@@ -320,12 +343,8 @@ def play(p,opts):
             for _ in range(5):tapkey('Increase cells in each row')
             tapkey('Test shield')
             check('rehearsal.story.shieldPractice.battle.step===4')
-            photo('four-waves');progress(2)
-            station('grid')
-            units('.eg',12);btn('Check total');btn('Enter a number')
-            units('.eg',4);btn('Check plan');btn('1');btn('Start backup')
-            check('rehearsal.story.shieldPractice.grid.job===0 && rehearsal.story.shieldPractice.grid.step===3')
-            photo('first-backup');progress(3)
+            photo('four-waves');progress(jobs.index('battle')+1)
+            if not opts.grid_first:grid_task()
             room('shield')
             print('PASS Shuttle 3 repair, four waves and first grid', 'without notices on prior guest' if opts.prior else 'with all three notices')
             if not opts.prior:
@@ -379,7 +398,14 @@ def play(p,opts):
                 assert e('S.ship')==ship and e('S.kisShield.choice')==choice
                 check('S.parts.includes("Shield") && !S.pv?.Shield')
                 assert 'Arrival Dock' in p.locator('#mission').text_content()
+                coach()
+                p.locator('#coach [data-coach="carry"]').wait_for(timeout=12000)
+                assert 'Arrival Dock' in p.locator('#coach').inner_text()
+                assert e('S.kisShield.choice')==choice
                 assert not p.locator('[data-coach=add]').count()
+                photo('recovered')
+                act('carry');wait()
+                check('!S.pv?.Shield')
                 go('dock')
                 edge(1388,880)
                 check('!S.pv?.Shield')
@@ -413,7 +439,7 @@ def play(p,opts):
         elif opts.journey=='shuttle':
             def state():return e('rehearsal.story.shuttleRepair')
             def pad():
-                edge(1388,880);btn('Look at the pad')
+                edge(1388,880);shuttle_button()
             def stage(step):
                 assert state()['phase']==step,state()
                 check('''(()=>{
@@ -846,7 +872,7 @@ def play(p,opts):
             cards=e('S.cards.length')
             def mat_open(choice):
                 edge(1388,880)
-                btn('Look at the pad');btn('Practise sharing');btn(choice)
+                shuttle_button();btn('Practise sharing');btn(choice)
                 check('document.querySelector("#closeLook").open')
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
             def slice_tap(i):
@@ -938,7 +964,7 @@ def play(p,opts):
             check('TS().x===1040 && TS().y===819')
             btn('Leave')
             edge(1388,880)
-            btn('Look at the pad')
+            shuttle_button()
             photo('pad')
             btn('Practise sharing');btn('Show an example');photo('example')
             check('document.body.innerText.includes("35 tokens")')
@@ -1014,7 +1040,7 @@ def play(p,opts):
             check('rehearsal.story.knocked')
             go('mess');go('dock');p.reload(timeout=45000);reset()
             touch('jo');photo('return')
-            check('document.body.innerText.includes("Ready when you are")')
+            check('document.body.innerText.includes("Come back safe, Cadet")')
             btn('Leave')
         elif opts.journey=='past':
             photo('start')
@@ -1968,6 +1994,7 @@ if __name__=='__main__':
     args.add_argument('html',type=Path)
     args.add_argument('journey',choices=['exhibits','photos','sandwich','cargo','qualify','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--leave-before-test',action='store_true',help='In qualify, leave as soon as the shield is full and check credit after reloading')
+    args.add_argument('--grid-first',action='store_true',help='In qualify, restore the grid before visiting Shuttle 3')
     args.add_argument('--standard',action='store_true',help='In qualify, take Standard without the optional lesson')
     args.add_argument('--prior',action='store_true',help='Compare earlier controls or the guest before Shield notices')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')

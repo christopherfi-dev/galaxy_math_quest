@@ -24,11 +24,11 @@ function missionText(){
  if(a.added)return a.count+' of 5 parts added. Your shield can stop rocks. Try it on your ship!';
  if(a.choice||shieldCourse.count()===3)return shieldReport();
  if(shieldCourse.count())return shieldReport()+' Three tasks earn one part. Five parts let you fly.';
- return 'Rebuild your ship. Earn five parts to fly. Each part takes three training tasks.';
+ return 'Rebuild your ship. Today you can earn the Shield Generator. Finish three Shield tasks.';
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
- if(!S.done.calib)return 'Shuttle 3 needs help. Check the pad under your ship at the Arrival Dock.';
+ if(!S.done.calib)return 'At the Arrival Dock, tap your ship. Choose “Help Shuttle 3” to fix another ship’s shield.';
  if(!S.done.battle&&!S.done.grid)return 'In Shield Bay, look for the screen with rocks and the grid of lights.';
  if(!S.done.battle)return 'In Shield Bay, can you protect the ship on the screen with rocks?';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
@@ -48,8 +48,8 @@ function announceShield(){
 }
 function visitRae(){
  const a=shieldCourse.state();
- if(a.choice){
-   tSay(a.added?'“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”':shieldReport());
+ if(a.added){
+   tSay('“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”');
    return;
  }
  if(shieldCourse.count()===3){
@@ -62,7 +62,7 @@ function visitRae(){
  }
  tSay('Coach Rae says, “A shield stops rocks from hitting your ship.” '+shieldReport(),[
    ['Can I help?',()=>tSay(shieldClue())],
-   ['What are those pictures?',()=>tSay('“Those are four kinds of shields. Look at the wall above the robot.”')],
+   ['What are those pictures?',()=>tSay('“Those are four kinds of shields. Look for the four pictures on the left.”')],
    ['Leave',()=>{}]
  ]);
 }

@@ -1,0 +1,20 @@
+room dock
+Observed {'jobIds': [], 'cards': 0, 'jobCards': 0, 'logEntries': 0}
+PASS Shield Generator · 1 of 3 tasks complete. Two more tasks to earn this part.
+Observed {'jobIds': ['calib'], 'cards': 1, 'jobCards': 1, 'logEntries': 1}
+PASS card accepted, saved evidence {'task': 'calib', 'what': 'Shield Calibration', 'room': 'Arrival Dock', 'skill': 'Balance and share energy equally', 'result': 'Completed', 'tries': 3, 'misses': 0, 'help': False, 'sections': [19, 19, 19, 19, 19]}
+room shield
+PASS Shield Generator · 2 of 3 tasks complete. One more task to earn this part.
+Observed {'jobIds': ['calib', 'battle'], 'cards': 2, 'jobCards': 2, 'logEntries': 2}
+PASS card accepted, saved evidence {'task': 'battle', 'what': 'Asteroid Field', 'room': 'Shield Bay', 'skill': 'Count cells and match rows and columns', 'result': 'Completed', 'tries': 4, 'misses': 0, 'help': False, 'waves': 4}
+PASS Shield Generator · 3 of 3 tasks complete. Congratulations! You earned your Shield Generator. See Coach Rae in Shield Bay.
+Observed {'jobIds': ['calib', 'battle', 'grid'], 'cards': 3, 'jobCards': 3, 'logEntries': 3}
+PASS card accepted, saved evidence {'task': 'grid', 'what': 'Energy Grid', 'room': 'Shield Bay', 'skill': 'Share cells equally and compare the change', 'result': 'Completed', 'tries': 3, 'misses': 0, 'help': False, 'steps': 3}
+room shield
+PASS Shuttle 3 repair, four waves and first grid with all three notices
+room shield
+room dock
+room dock
+PASS full reload before and after installation and My ship
+PASS Standard without lesson, Later, same result on return, installation, unchanged deck and dock shield
+PASS qualify

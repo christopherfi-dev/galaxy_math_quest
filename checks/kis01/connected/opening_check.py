@@ -68,11 +68,14 @@ def visit(browser,opts,width):
             open_page('arrival')
             assert e('S.kisOpening===1 && !document.querySelector("#cadpick")')
             fits('resume-story')
+            tap('#next');fits('ask')
+            tap('[data-ask=water]');fits('water')
+            assert 'Find my jar' in p.locator('.kis-reply').inner_text()
             tap('#skipintro')
         elif width==768:tap('#skipintro')
         else:
             for i in range(1,7):
-                fits('story-'+str(i+1));tap('#next')
+                fits('story-'+str(i+1));tap('[data-ask=hill]' if i==2 else '#next')
             p.locator('#shipmore').wait_for(state='visible',timeout=36000)
         fits('naming')
         assert p.locator('#kisArrival [data-ship]').count()==3
@@ -91,6 +94,8 @@ def visit(browser,opts,width):
         name=p.locator('[data-ship="1"]').inner_text()
         tap('[data-ship="1"]')
         assert e('S.ship')==name
+        if width!=390:
+            assert 'You choose where to start' in p.locator('body').inner_text()
         photo('painted');dismiss()
         assert e('!kisArrival.open && TS().room==="ks_dock" && rehearsal.engine.matesAt()[0].look!==2')
         photo('dock')

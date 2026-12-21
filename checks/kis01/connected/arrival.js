@@ -31,22 +31,35 @@ function meetJo(){
  if(card)choices.push(card.choice);
  if(s.seenPhoto)choices.push(['The old photo',joPhoto]);
  if(radioCrew.reply){
-   choices.push(['Earth answered!',()=>say(radioCrew.reply==='taps'?
+   choices.push(['Earth answered!',()=>{
+     if(radioCrew.reply==='taps'){s.knowsKnock=true;save()}
+     say(radioCrew.reply==='taps'?
      '“They tapped twice too? That’s how we say ‘Come back safe.’”':
      '“Good. Now you know how to call home when you reach Voltara.”',
-     [['Back',meetJo],leave])]);
+     [['Back',meetJo],leave]);
+   }]);
  }
  if(choices.length)choices.push(['More questions',()=>say('“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
  else choices.push(ship,knock,lesson);
  signalJo();
- const greeting=card?card.line:s.knocked?'“Ready when you are.”':S.pv?.Shield?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':S.kisShield?.choice?'“Let’s see that new shield! Take it over to your ship.”':S.done.calib?'“Thanks for fixing Shuttle 3! Do you know how to keep a shield on during a repair?”':'“Every pilot remembers their first ship.”';
+ // Remember the highest milestone even if the cadet has learnt the knock.
+ // Keep both the souvenir and the radio conversation available.
+ const progress=S.pv?.Shield?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':
+   S.kisShield?.choice?'“Let’s see that new shield! Take it over to your ship.”':
+   shieldCourse.count()===3?'“You earned your Shield Generator! See Coach Rae in Shield Bay.”':
+   S.done.calib&&S.done.grid?'“You fixed Shuttle 3 and started the backup! Can you stop a whole shower of rocks?”':
+   S.done.calib?'“Thanks for fixing Shuttle 3! Do you know how to keep a shield on during a repair?”':
+   S.done.grid?'“The backup is running! Can you help Shuttle 3? A rock hit its shield.”':
+   S.done.battle?'“You stopped those rocks! Can you fix the damage on Shuttle 3?”':'';
+ const greeting=card?card.line+(progress?' '+progress:''):
+   progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
  say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 function inspectPad(){
  const full=ShuttleRepair.complete(repair);
  const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';
  const message=full?'Shuttle 3 is safe. All five sections of its shield are full.':
-   '“A rock hit Shuttle 3. Can you fix its shield from here? One day you may need to fix yours.”';
+   '“A rock hit another ship, Shuttle 3. Can you use this pad to fix its shield? One day you may need to fix yours.”';
  say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],leave]);
 }
 function inspectSharing(){
@@ -57,7 +70,7 @@ function inspectSharing(){
      ['Back',inspectSharing],leave])],leave]);
 }
 function inspectShip(){
- const choices=[['Look at the pad',inspectPad],['Look under the wing',wingDoor]];
+ const choices=[[S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],['Look under the wing',wingDoor]];
  if(s.knowsKnock)choices.push(['Knock twice',()=>{
    s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
@@ -68,7 +81,7 @@ function inspectShip(){
    return say(a.added?shieldReport()+' '+a.count+' of 5 parts added.':
       'You brought the '+PVER.Shield[a.choice.i][0]+' back to '+a.ship+'. Ready to add it?', [...choices,leave]);
  }
- say((S.ship||'Your ship')+' needs five parts to fly. '+(S.done.calib||shieldCourse.count()?shieldReport():'Shuttle 3 is calling for help. The pad is flashing.'),[...choices,leave]);
+ say((S.ship||'Your ship')+' needs five parts to fly. '+(S.done.calib?shieldReport():'Shuttle 3 is calling for help. This pad can reach it.'),[...choices,leave]);
 }
 
 // Only a deliberate action at the hull can install the saved choice.
@@ -81,6 +94,7 @@ function dockShield(add){
  const i=a.choice.i,name=PVER.Shield[i][0];
  drawStatus();
  const status=add?'You added the '+name+' to '+a.ship+'!':'The '+name+' protects '+a.ship+'.';
+ lines=[...lines.slice(-3),{text:status}];drawLog();
  say(status,[[add?'Test my shield':'Test again',()=>dockShield(false),true],leave]);
  const scene=document.createElement('div');
  scene.className='kis-test '+(add?'new':'bounce');

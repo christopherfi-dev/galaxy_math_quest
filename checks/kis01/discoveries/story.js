@@ -359,6 +359,7 @@ function askSal(){
    ['See the shore',seeShore],['Tilt the jar',tiltJar],['Back',fieldReport],leave]);
 }
 function fieldReport(){
+ if(!s.kisSalVisit){s.kisSalVisit=true;save()}
  const call=s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. Look at the trees in my photo!”':
    s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back. Tilt the jar!”':
    'A radio sits beside Sal’s jar and two photos of an island.';

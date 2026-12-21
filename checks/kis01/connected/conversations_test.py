@@ -78,7 +78,7 @@ def check(page, args):
 
     def seed(patch):
         evaluate("""patch=>{
-          const key=Object.keys(localStorage).find(k=>/^kis-(connected|arrival)-story-01$/.test(k));
+          const key=Object.keys(localStorage).find(k=>/^kis-(connected|arrival|cadet)-story-01$/.test(k));
           localStorage.setItem(key,JSON.stringify({...rehearsal.story,...patch}));
         }""", patch)
         reload()
@@ -133,6 +133,8 @@ def check(page, args):
             return
         assert 'Earth answered!' in labels and 'More questions' in labels
         tap('Earth answered!')
+        if mode=='taps' and not args.baseline:
+            assert evaluate('rehearsal.story.knowsKnock')
         assert ('tapped twice' if mode=='taps' else 'Voltara') in page.locator('#cardtext').inner_text()
         tap('Back')
         owner(who)

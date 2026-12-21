@@ -15,7 +15,7 @@ function mountStarMap(parent,d,ship,persist){
  function hydration(n){return n+(n===1?' drop':' drops')}
  function pathName(i){return 'Path '+(i?'B':'A')}
  function cue(){
-   if(d.phase==='home')return 'Add the drops you used on all three flights.';
+   if(d.phase==='home')return 'Add the first two trips. Then add the trip home.';
    if(d.choice===null)return 'Tap a path to try it. You can change paths.';
    if(d.leg===0)return `Start at ${d.maps[0][0][1]}. Count on ${d.maps[0][0][0]} more.`;
    if(d.leg===2)return 'Make a group of 10 first. Can you fly with 40 drops or less?';
@@ -43,7 +43,7 @@ function mountStarMap(parent,d,ship,persist){
    el(title,'h1','',home?'Flight log':'To '+(d.leg===0?'the satellite':d.leg===1?'the telescope':'KIS Station'));
    if(!home)button(top,'guideKey',guide?'Close guide':'Star guide','guide');
    else if(d.filled)el(top,'span','full','Tank full');
-   const q=el(box,'p','pilotTask',home?(d.filled?'Ready for another trip!':'How many drops did you use in all?'):
+   const q=el(box,'p','pilotTask',home?(d.filled?'Three practice flights complete!':'How many drops did you use in all?'):
      land?(d.leg===2?'Home safe! The engine stayed cool.':'You made it! The engine stayed cool.'):
      d.leg===0?`Cool the engine. You need ${route[0]} drops, then ${route[1]} more.`:
      d.leg===1?'Choose a path. Add the drops on your path.':'You have 40 drops. Which path can you fly?');
