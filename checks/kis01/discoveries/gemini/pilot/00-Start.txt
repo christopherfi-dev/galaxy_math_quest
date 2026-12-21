@@ -2,7 +2,13 @@ KIS    /    Two first tests for Google Gemini
 
 1. Ships. Attach Skipper.webp in Gemini. Paste 01-Five-ships.txt. Save the full original sheet as Five-ships. Keep the original even if the background is imperfect. This sheet is for comparing outlines.
 
-2. Room. Start a fresh chat to avoid magenta spill. Attach only Dining-plan.png. Paste 02-Dining-Hall.txt. Save the full original as Dining-Hall. Tally supplies the gameplay standard. The new guide supplies the look of KIS.
+2. Room. Choose just one message in the 2-Room folder.
+
+If Gemini already has Dining-plan.png and asked five questions, attach Tally-Galley.webp in that chat and paste Reply-to-Gemini.txt. Keep the existing sketch.
+
+For a new attempt, start a fresh chat. Attach Dining-plan.png and Tally-Galley.webp together. Paste 02-Dining-Hall.txt. The blue plan fixes the layout. Tally shows the painted finish and how to make a passage look open. The text settles any differences.
+
+For either route, download the original full-size painting as Dining-Hall.
 
 Stop there. Check both pictures at game size before making more. Keep the original downloaded files. Screenshots and chat thumbnails lose detail.
 

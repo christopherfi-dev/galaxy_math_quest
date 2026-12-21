@@ -1,5 +1,6 @@
-PASS all seven ZIP files identical to source
-PASS 390 844 copy, fallback, 2 downloads, all 5 choices, map prompt, layout
-PASS 1024 768 copy, fallback, 2 downloads, all 5 choices, map prompt, layout
-PASS 768 1024 copy, fallback, 2 downloads, all 5 choices, map prompt, layout
-PASS 320 568 copy, fallback, 2 downloads, all 5 choices, map prompt, layout
+PASS all nine ZIP files identical to source
+PASS 390 844 prompt and reply, copy, fallback, 3 downloads, all 5 choices, map prompt, layout
+PASS 1024 768 prompt and reply, copy, fallback, 3 downloads, all 5 choices, map prompt, layout
+PASS 768 1024 prompt and reply, copy, fallback, 3 downloads, all 5 choices, map prompt, layout
+PASS 320 568 prompt and reply, copy, fallback, 3 downloads, all 5 choices, map prompt, layout
+PASS 1366 768 prompt and reply, copy, fallback, 3 downloads, all 5 choices, map prompt, layout

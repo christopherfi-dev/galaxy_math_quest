@@ -216,7 +216,7 @@ At a877a9f the cases displayed the four versions and compared them with Standard
 
 ## 21 December 2026 · Two Gemini requests
 
-[One download for the MacBook](2026-12-21-gemini/KIS-Gemini-Mac.zip) includes the standalone Art Desk and the full seven-file kit.
+[One download for the MacBook](2026-12-21-gemini/KIS-Gemini-Mac.zip) includes the standalone Art Desk and the nine kit files.
 
 [Current brief and source record](2026-12-21-gemini/README.md) · [ZIP](2026-12-21-gemini/KIS-Gemini-First-Test.zip). Five new shapes in one perspective on magenta. New three-exit Dining Hall plan with pearl, silver, cobalt and honey trim. Earlier art packs remain as historical comparisons. No returned paintings or game changes yet.
 
@@ -225,6 +225,10 @@ At a877a9f the cases displayed the four versions and compared them with Standard
 ## 21 December 2026 · A question remembered after a detour
 
 [Guest files, two unbriefed visits, audit, checks and rebuild](2026-12-21-flight/README.md) · [Current first day and character guide](../connected/FIRST_DAY.md). The first visitor followed Scout and mistook practice lights for possible progress. Another earned a battle card for helping Shuttle 3, understood 1 of 3 and recognised the island on the way to Sal. Both found a reply to their opening question. The informed audit caught a tab that could replace a saved part choice. Keep all three private save slots distinct. See the [roadmap](../ROADMAP.md) before adding Engine.
+
+## 21 December 2026 · Which Tally example should Gemini see?
+
+[Reference decision and five answers](2026-12-21-gemini/README.md#which-parts-of-tally-travel-to-kis) · [Tally Galley](../discoveries/gemini/pilot/Tally-Galley.webp) · [Reply for the existing chat](../discoveries/gemini/pilot/Reply-to-Gemini.txt). The KIS sketch fixes the layout. Use the Galley for the finish and the open passages. The revised pack supersedes the sketch-only request. Check the first painting behind real game layers before commissioning more.
 
 ## Recover the files without this conversation
 

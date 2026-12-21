@@ -1,0 +1,15 @@
+Please paint one finished KIS Dining Hall now. Keep the full 16:9 frame of Dining-plan.png, including the foreground wall ends and the open middle exit. The blue plan sets the exact camera, floor, wall and window positions. Keep the view of Earth in place of any back door.
+
+Use the attached Tally-Galley.webp only for the fine painted outlines, soft shadows where surfaces meet and the visible depth through both side passages. KIS is a newer, sunlit flight school in the same game. Give it pearl enamel, brushed silver, cobalt trim and a satin blue-grey floor. Leave out Tally’s rust-red palette, pipes, kitchen fittings, door tracks and furniture. These five decisions override any conflicting sketch details.
+
+1. Flatten both side thresholds. Each thin honey-gold stripe is paint set flush into one continuous floor. Remove the white raised lip, dark riser and small second doorway inside each passage. Keep the outer frames exactly where they are. Show a lit corridor receding to the left and another to the right, with floor seams continuing through each opening. A child should see three walkable exits at a glance. Keep the bottom gap open all the way to the image edge.
+
+2. Put one small recessed planter high on the right side wall, above the outer end of the right doorway, below the blue trim. Three to five short green leaves, tucked against the wall. Keep the door outline and window completely clear. If it would overlap either, leave it out.
+
+3. Put a soft peach sunrise on Earth’s curved horizon in the left third of the window, about 44% across the whole image. Keep blue ocean and white clouds. Let a broad, faint patch of warm light fall towards the lower right. Feather its edges so it cannot look like a ramp.
+
+4. Use warm ivory recessed diffusers in the upper cobalt trim. Remove the diagonal yellow dashes inside both doorways. Keep highlights narrow, the deck satin and the gold strips unlit.
+
+5. Choose a clean hand-painted adventure game background, with opaque gouache shading and fine blue-grey ink contours like the Galley. Avoid watery washes. Give the metal clean, precise edges and softened reflections. Keep the shapes readable on a tablet.
+
+Leave the room empty for the game. No furniture, characters, props, shadows for missing objects, arrows, signs, text or interface. Return one full-size opaque PNG, ideally 3840 × 2160.

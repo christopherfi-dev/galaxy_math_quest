@@ -21,7 +21,7 @@ textarea{display:block;width:100%;height:265px;color:#1b3157;background:#f0f6ff;
 #status{color:#9ef0d2;font-weight:650;margin-top:4px;font-size:14px}#status:empty{display:none}
 h3{font-size:17px;margin:13px 0 5px}ul{margin:7px 0 0;padding-left:21px}li+li{margin-top:6px}
 #next{font-size:15px;color:#baceeb;margin:14px 2px 4px}select{width:100%;margin-top:8px}
-#compare{border-top:1px solid #405472;margin-top:20px;padding-top:5px}
+#which{margin-top:12px}#which button{flex:1;font-size:15px}#compare{margin-top:14px}
 .swatches{display:flex;height:20px;margin:12px 0 6px;border-radius:6px;overflow:hidden}.swatches i{flex:1}
 #compare p,footer{font-size:14px;margin:8px 0 12px}
 footer{color:#b3c8e7}footer a{color:#cce5ff} [hidden]{display:none!important}
@@ -30,6 +30,9 @@ footer{color:#b3c8e7}footer a{color:#cce5ff} [hidden]{display:none!important}
 <main>
 <header><span class="logo">KIS</span><div><small>Galaxy Math Quest</small><h1>Gemini art desk</h1></div></header>
 <nav aria-label="Picture requests"><button>1 · Ships</button><button>2 · Room</button><button>Later</button></nav>
+<div id="which" class="tools" role="group" aria-label="Gemini conversation" hidden>
+  <button id="fresh">New chat</button><button id="reply">Reply to Gemini</button>
+</div>
 <article>
 <div>
   <figure id="ref"><img id="pic" alt=""><a class="save" id="save">Save reference</a></figure>
@@ -37,8 +40,11 @@ footer{color:#b3c8e7}footer a{color:#cce5ff} [hidden]{display:none!important}
   <p>Choose the ship on the returned sheet. Check the position against the picture.</p>
   <select aria-label="Choose a design"><option>Manta · top left</option><option>Tug · top middle</option><option>Halo · top right</option><option>Twin · bottom left</option><option>Sailfin · bottom middle</option><option>Map icon · approved ship</option></select>
   </div>
-  <div id="compare" hidden><div class="swatches"><i style="background:#fffdf6"></i><i style="background:#b6c4df"></i><i style="background:#2853cb"></i><i style="background:#ffbd59"></i><i style="background:#8092b5"></i></div><p>Pearl · Silver · Cobalt · Honey · Slate</p>
-  <details><summary>Compare with Tally Station</summary><img src="@@Tally.webp@@" alt="Tally Dock with exposed pipes, turquoise lights and grey metal"><p>Keep Tally’s camera and walking feel. This picture is for comparison only. Leave it out of the Gemini request.</p></details></div>
+  <div id="compare" hidden>
+  <figure><img id="tally" src="@@Tally.webp@@" alt="Tally Galley with soft painted shadows and open side passages"><a class="save" id="tallySave" download="Tally-Galley.webp">Save Tally-Galley.webp</a></figure>
+  <p>Borrow the painted edges and open corridors. Keep the KIS colours below.</p>
+  <div class="swatches"><i style="background:#fffdf6"></i><i style="background:#b6c4df"></i><i style="background:#2853cb"></i><i style="background:#ffbd59"></i><i style="background:#8092b5"></i></div><p>Pearl · Silver · Cobalt · Honey · Slate</p>
+  </div>
 </div>
 <div>
   <span id="step" class="eyebrow"></span><h2 id="heading"></h2>
@@ -55,23 +61,30 @@ footer{color:#b3c8e7}footer a{color:#cce5ff} [hidden]{display:none!important}
 <script>
 const prompts=@@prompts@@;
 const refs=['@@Skipper.webp@@','@@Dining-plan.png@@'];
+const roomChecks=['Three clear ways out. Follow the level floor through both sides and out the bottom.','Earth in the window. A soft sunrise on the left. No back door or furniture.','Keep the floor and back wall clear for the cook, fridge and passing cadets.'];
+const roomNext='Save the original image at full size. Check it with the characters in place before making another room.';
 const sections=[
   ['One comparison sheet','Five different ships','Attach Skipper.webp in Gemini. Paste the prompt to compare five new shapes in the same paint.',['Three ships above, two below. All five have different outlines.','Solid magenta fills every gap. No cropped tips or pink reflections.'],'Next, start a fresh Gemini chat for the Dining Hall.'],
-  ['Layout and colour guide','A brighter Dining Hall','Start a fresh chat. Attach only Dining-plan.png. Ask for one painted room using the prompt below.',['Two open side passages and a clear gap at the bottom.','Enough room for the fridge and two passing cadets. No objects painted in.'],'Stop after these two pictures. Check the shapes and the walking routes before making more.'],
+  ['Two references · One painting','A brighter Dining Hall','Attach both pictures in a new chat. Dining-plan.png sets the KIS layout. Tally-Galley.webp shows the painted finish. Paste the prompt below.',roomChecks,roomNext],
   ['One approved design','Full-size ship','Attach the original comparison sheet. Ask Gemini for one clean cutout.',['Compare wing tips, cockpit and gaps with the original.','Choose Map icon only after the ship is approved.'],'One dock view can also serve the naming screen and My ship.'],
-  ['Only when needed','Map icon','Attach the approved single ship. Ask for a small, simple view from above.',['The nose points right. The game rotates the icon.','Can you still recognise your ship when it is tiny?'],'Keep the map icon as a separate file.']
+  ['Only when needed','Map icon','Attach the approved single ship. Ask for a small, simple view from above.',['The nose points right. The game rotates the icon.','Can you still recognise your ship when it is tiny?'],'Keep the map icon as a separate file.'],
+  ['Five answers · One new attachment','Continue the Dining Hall','Gemini already has the blue KIS plan. Attach Tally-Galley.webp in that same chat and paste this reply.',roomChecks,roomNext]
 ];
 const e=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')];
 
-function show(i){
-
- const j=i===2&&e('select').selectedIndex===5?3:i;
+e('#tallySave').href=e('#tally').src;
+function show(i,reply=false){
+ const j=reply?4:i===2&&e('select').selectedIndex===5?3:i;
  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
  const [tag,title,body,checks,next]=sections[j];
  e('#step').textContent=tag;e('#heading').textContent=title;e('#brief').textContent=body;e('#next').textContent=next;
  e('#criteria').replaceChildren(...checks.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  e('#read').open=false;e('#status').textContent='';
- e('#ref').hidden=i===2;e('#choose').hidden=i!==2;e('#compare').hidden=i!==1;
+ e('#which').hidden=i!==1;
+ e('#fresh').setAttribute('aria-pressed',!reply);
+ e('#reply').setAttribute('aria-pressed',reply);
+ e('.copy').textContent=reply?'Copy reply':'Copy prompt';
+ e('#ref').hidden=i===2||reply;e('#choose').hidden=i!==2;e('#compare').hidden=i!==1;
  if(i<2){
   const file=['Skipper.webp','Dining-plan.png'][i];e('#pic').src=refs[i];e('#pic').alt=i?'KIS room plan with three openings and a view of Earth':'Orange and cream KIS ship, the paint reference';
   e('#pic').className=i?'':'ship'; e('#save').href=refs[i]; e('#save').download=file; e('#save').textContent='Save '+file;
@@ -80,10 +93,17 @@ function show(i){
  e('textarea').value=prompts[j].replace('POSITION',pos).replace('NAME',name);
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(i));e('select').onchange=()=>show(2);
+e('#fresh').onclick=()=>show(1);
+e('#reply').onclick=()=>show(1,true);
 e('.copy').onclick=async()=>{
  const field=e('textarea'),t=field.value;
- try{await navigator.clipboard.writeText(t);if(field.value===t)e('#status').textContent='Copied. Paste it in Gemini with the reference.'}
+ try{await navigator.clipboard.writeText(t);if(field.value===t)e('#status').textContent='Copied. Paste it in Gemini.'}
  catch{e('#read').open=true;field.focus();field.select();field.setSelectionRange(0,t.length);e('#status').textContent='Prompt selected. Choose Copy.'}
 };
-show(location.hash==='#room'?1:location.hash==='#later'?2:0);
+function openSection(){
+ const reply=location.hash==='#reply';
+ show(reply||location.hash==='#room'?1:location.hash==='#later'?2:0,reply);
+}
+window.addEventListener('hashchange',openSection);
+openSection();
 </script></html>

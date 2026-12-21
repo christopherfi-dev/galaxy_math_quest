@@ -7,17 +7,18 @@ out=here.parents[2]/'archive/2026-12-21-gemini'
 files=sorted(here.glob('0[1-4]-*.txt'))
 texts=[x.read_text().strip() for x in files]
 assert len(files)==4
+reply=(here/'Reply-to-Gemini.txt').read_text().strip()
 with zipfile.ZipFile(out/'KIS-Gemini-First-Test.zip') as z:
-    assert len(z.namelist())==7 and z.testzip() is None
+    assert len(z.namelist())==9 and z.testzip() is None
     for name in z.namelist():
         base=Path(name).name
-        original=(out/base if base.endswith('.png') else here.parents[2]/'story/ship.webp' if base.endswith('.webp') else here/base)
+        original=(out/base if base.endswith('.png') else here.parents[2]/'story/ship.webp' if base=='Skipper.webp' else here/base)
         assert original.read_bytes()==z.read(name)
-    print('PASS all seven ZIP files identical to source')
+    print('PASS all nine ZIP files identical to source')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('chromium'))
-    for w,h in [(390,844),(1024,768),(768,1024),(320,568)]:
-        ctx=b.new_context(viewport=dict(width=w,height=h),has_touch=True,is_mobile=True,permissions=['clipboard-read','clipboard-write'])
+    for w,h in [(390,844),(1024,768),(768,1024),(320,568),(1366,768)]:
+        ctx=b.new_context(viewport=dict(width=w,height=h),has_touch=True,is_mobile=w<1366,permissions=['clipboard-read','clipboard-write'])
         p=ctx.new_page()
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -47,7 +48,27 @@ with sync_playwright() as pw:
             assert d.value.suggested_filename==key
             source=out/key if i else here.parents[2]/'story/ship.webp'
             assert Path(d.value.path()).read_bytes()==source.read_bytes()
-        p.locator('#compare summary').tap()
+        with p.expect_download() as d:
+            p.locator('#tallySave').tap()
+        assert d.value.suggested_filename=='Tally-Galley.webp'
+        assert Path(d.value.path()).read_bytes()==(here/'Tally-Galley.webp').read_bytes()
+        p.locator('#reply').tap()
+        assert p.locator('#ref').is_hidden() and p.locator('#tallySave').is_visible()
+        assert p.locator('textarea').input_value()==reply
+        p.locator('.copy').tap()
+        p.wait_for_function("document.querySelector('#status').textContent.startsWith('Copied')",timeout=2500)
+        assert p.evaluate('navigator.clipboard.readText()')==reply
+        fit()
+        if w in (390,1024):
+            p.screenshot(path=out/f'{w}-reply.jpg',quality=87,full_page=True)
+        p.locator('#fresh').tap()
+        assert p.locator('textarea').input_value()==texts[1] and p.locator('#ref').is_visible()
+        p.goto(url+'#reply')
+        p.wait_for_function("document.querySelector('#reply').getAttribute('aria-pressed')==='true'")
+        assert p.locator('textarea').input_value()==reply
+        p.goto(url+'#room')
+        p.wait_for_function("document.querySelector('#fresh').getAttribute('aria-pressed')==='true'")
+        assert p.locator('textarea').input_value()==texts[1]
         fit()
         p.locator('nav button').last.tap()
         for k in range(6):
@@ -64,5 +85,5 @@ with sync_playwright() as pw:
         fit()
         assert not errors,errors
         ctx.close()
-        print('PASS',w,h,'copy, fallback, 2 downloads, all 5 choices, map prompt, layout')
+        print('PASS',w,h,'prompt and reply, copy, fallback, 3 downloads, all 5 choices, map prompt, layout')
     b.close()
