@@ -13,7 +13,7 @@ const cast={
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
    ['The cannons in Launch Bay?',()=>s.cannon?.tested?'“Two gold stars! You hit both targets. Thanks, Cadet!”':
-     s.cannon?.open?'“You passed my safety test! Want to fire both cannons?”':
+     s.cannon?.open?'“Your practice cannons are ready! Want to fire them together?”':
      '“Pilots need to know when to hold their fire. In Launch Bay, try to hit just the odd numbers.”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},

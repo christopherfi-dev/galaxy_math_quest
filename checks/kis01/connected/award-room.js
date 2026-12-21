@@ -99,6 +99,7 @@ function visitPip(answers){
 function talkToPip(answers){
  const added=engineCourse.state().added;
  const lead=added?'“Your engine can start! Try it at the dock.”':
+    engineCourse.count()===3?'“You finished all three tasks. Your Engine Core is yours whenever you’re ready.”':
     (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
  const options=added||engineCourse.count()===3?[]:[['What can I try?',()=>tSay(engineClue())]];
  tSay('Pip says, '+lead,[...options,...answers,['Leave',()=>{}]]);

@@ -47,6 +47,12 @@ For example, in Navigation the child packs seven crates, includes both starred c
 
 **Save** a job list with stable IDs, room, credit, prompt, student action, incorrect attempt, retry, resume state and observable reasoning. Identify previews separately from playable tasks. See [KIS foundations](checks/kis01/FOUNDATIONS.md) and [placement decisions](checks/kis01/discoveries/ROOMS.md).
 
+### Check the words the player can actually reach
+
+Use the assembled game and list the exact words a pupil encounters in each room. Include actions, optional people, secrets, wrong attempts, help, speech, narrow screens, rewards and returns. Trace any wording supplied by older games or replaced at build time. A second reader can split the work by room. Record where the line appears, what the pupil can know then, what they might care about, what their answer changes and whether to keep or revise it. Short labels can do their job in a word. A question needs a reason to ask it.
+
+Try any two linked clues in both orders, as the first tap available. Give the player no destination. Listen for what they expect to happen before seeing the result. Try leaving, declining, returning after success and making a valid choice the author did not predict. Check the log below the picture after each change. A correct lock number proves the lock works. Record separately whether the note gave the child a reason to try it. [KIS review example](checks/kis01/archive/2026-12-21-text-review/README.md).
+
 ### 3. Watch a fresh player
 
 Use a fresh save. Give the player the ordinary starting screen. Withhold code, solutions, the teacher map and the author's expected route. If using an independent reviewer, describe their actual access. Give them time before asking, “What caught your eye?” or “Can you show me another way back?” Log the first tap, hesitation, misread words, guesses, help, choices and return visit. Keep observations anonymous.

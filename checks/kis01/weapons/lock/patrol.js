@@ -1,6 +1,9 @@
 // The same personal set of numbers survives upgrades, practice and reloads.
 // New groups preserve earlier correct selections and any completed test.
-function mountRange(root,grid,{write,leave}){
+function mountRange(root,saved,{write,leave}){
+ // A cadet who opened the old number lock can still try the new activity.
+ // Preserve any unlock, stars and the original draw during a replay.
+ let grid=saved.practice||saved;
  const speaker=window.speechSynthesis,stop=()=>speaker?.cancel();
  const $=q=>root.querySelector(q);
  const odd=k=>grid.nums[k]%2===1;
@@ -23,7 +26,7 @@ function mountRange(root,grid,{write,leave}){
  let paused=grid.paused??window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let help=false,notice='';
  root.className='patrol';
- root.innerHTML=`<header><h2>Nia’s safety test</h2><span></span></header>
+ root.innerHTML=`<header><h2 tabindex="-1" autofocus>Nia’s safety test</h2><span></span></header>
  <p class="brief"></p>
  <div class="space" role="group" aria-label="Practice flight"></div>
  <div class="lesson" hidden><p><b>6 is even.</b> Every dot has a partner.</p>
@@ -31,7 +34,7 @@ function mountRange(root,grid,{write,leave}){
  <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●● &nbsp; <em>●</em></div>
  <p>Look at the last digit. An odd number ends in <b>1, 3, 5, 7 or 9</b>.</p></div>
  <p role="status" class="reply"></p>
- <div class="tools"><button class="pause"></button><button class="help">Help</button><button class="voice">Read to me</button></div>
+ <div class="tools"><button class="again" hidden></button><button class="pause"></button><button class="help">Help</button><button class="voice">Read to me</button></div>
  <footer><button class="exit">Back to Launch Bay</button><button class="gold"></button></footer>`;
  const space=$('.space'),reply=$('.reply'),pause=$('.pause'),assist=$('.help'),read=$('.voice'),advance=$('.gold');
  const current=()=>grid.groups[grid.round];
@@ -46,10 +49,13 @@ function mountRange(root,grid,{write,leave}){
  function render(shot=false){
    stop();
    space.hidden=help;$('.lesson').hidden=!help;
-   $('header span').textContent=grid.open?'Passed':count();
+   const passed=!!grid.groups||grid.passed;
+   $('.again').hidden=!grid.open;
+   $('.again').textContent=passed?'Practise again':'Try moving targets';
+   $('header span').textContent=grid.open?(passed?'Passed':'Unlocked'):count();
    $('.brief').textContent=help?'Which numbers are odd?':grid.open?
-    'You kept our ships safe! Both practice cannons are ready.':
-    'Tap the odd numbers to fire. Let the even ones pass. They’re our ships!';
+    (passed?'You kept our ships safe! ':'')+'Both practice cannons are ready.':
+    'Tap every odd number to hit a practice target. Our ships have even numbers. Let them pass!';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
    advance.textContent=help?'Back to the test':grid.open?(grid.tested?'Fire again':'Test cannons'):
@@ -69,12 +75,12 @@ function mountRange(root,grid,{write,leave}){
      b.style.setProperty('--time',(3.5+.38*(i*5%6))+'s');
      b.style.animationDelay=(-.7*(i+1))+'s';
      lane.append(b);space.append(lane);
-     b.addEventListener('click',()=>{
+     b.addEventListener('click',event=>{
        if(help||grid.mistake||grid.open||b.disabled)return;
        stop();
        if(!odd(id)){
          grid.mistake=grid.nums[id]+' is even. The safety switch stopped your shot. Let that ship pass.';
-         write(grid);update();return;
+         write(grid);update();if(event.detail===0)advance.focus({preventScroll:true});return;
        }
        if(!paused){
          const stage=space.getBoundingClientRect(),target=b.getBoundingClientRect();
@@ -88,6 +94,7 @@ function mountRange(root,grid,{write,leave}){
        grid.lit.push(id);
        notice='Hit! '+grid.nums[id]+' is odd.';
        write(grid);update();
+       if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
      });
    });
    update();
@@ -105,6 +112,12 @@ function mountRange(root,grid,{write,leave}){
    say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
  }
  $('.exit').onclick=leave;
+ $('.again').onclick=()=>{
+   stop();
+   saved.practice={...makeLock(),paused};
+   mountRange(root,saved,{write,leave});
+   root.querySelector('h2').focus({preventScroll:true});
+ };
  pause.onclick=()=>{paused=!paused;grid.paused=paused;motion();write(grid)};
  assist.onclick=()=>{help=true;render();advance.focus({preventScroll:true})};
  read.hidden=!speaker||!window.SpeechSynthesisUtterance;
@@ -114,7 +127,7 @@ function mountRange(root,grid,{write,leave}){
     .map(el=>el.innerText.replace(/●/g,'')).join('. ');
    const voice=new SpeechSynthesisUtterance(words);voice.lang='en';voice.rate=.9;speaker.speak(voice);
  };
- advance.onclick=()=>{
+ advance.onclick=event=>{
    stop();
    if(help){help=false;render();assist.focus({preventScroll:true});return}
    if(grid.open){grid.tested=true;render(true);write(grid,true);return}
@@ -134,8 +147,15 @@ function mountRange(root,grid,{write,leave}){
      grid.round++;
      if(grid.round===grid.groups.length)grid.open=true;
    }
+   if(grid.open&&grid!==saved){
+     saved.passed=true;
+     saved.paused=paused;
+     saved.heldLast=grid.heldLast;
+     delete saved.practice;
+     grid=saved;
+   }
    write(grid,grid.open);render();
-   if(!grid.open)space.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+   if(!grid.open&&event.detail===0)space.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
  };
  render();return stop;
 }

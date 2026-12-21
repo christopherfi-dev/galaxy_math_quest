@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         }""",job)
         p.tap('.sr-voice')
         speech=p.evaluate('spoken')
-        print('Dial',job,speech)
+        print('Dial',job,speech.strip())
         assert 'gold' not in speech and 'Before, ' in speech and 'Backup, ' in speech
         assert ('Before, 6 cells. Backup, 8 cells' if job else 'Before, 3 cells. Backup, 4 cells') in speech
     print('PASS equivalent fractions, percent still required, both read-aloud comparisons')

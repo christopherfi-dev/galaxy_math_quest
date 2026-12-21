@@ -1,0 +1,14 @@
+room dock
+room nav
+room launch
+All 36 original numbers present. Prior hits [0]
+errors []
+Traceback (most recent call last):
+  File "/workspace/quest/checks/kis01/connected/check.py", line 2141, in <module>
+    play(p,cfg)
+  File "/workspace/quest/checks/kis01/connected/check.py", line 671, in play
+    patrol(p,photo,btn,touch,reset,stand,inspect,state)
+  File "/workspace/quest/checks/kis01/connected/patrol_check.py", line 44, in patrol
+    assert state()['round']==0 and not state()['lit']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

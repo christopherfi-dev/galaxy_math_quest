@@ -41,7 +41,7 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state):
     fire(0);inspect('held')
     assert state()['mistake'] and not any(b.is_enabled() for n,b in group())
     keep();advance()
-    assert state()['round']==0 and not state()['lit']
+    assert state()['round']==0 and set(state()['lit'])==set(data['lit'])-set(data['groups'][0])
     advance();inspect('miss')
     assert 'flew past' in state()['mistake']
     advance()
@@ -55,7 +55,7 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state):
         total=sum(n%2 for n,b in group())
         counts.append(total)
         if not total:inspect('no-shot')
-        for j in range(total):fire(1)
+        for j in range(sum(n%2 for n,b in group() if b.is_enabled())):fire(1)
         assert sum(b.is_disabled() for n,b in group())==total
         advance()
         if i<5:assert state()['round']==i+1 and not state().get('mistake')

@@ -6,6 +6,8 @@ Marc read the paper first. “Someone wrote, ‘Count the boxes in the stack.’
 
 We had planned to try both orders. The old journey tried a code first. Another test counted painted boxes without reading the paper. These tests could pass with a meaningless sentence. The Conductor accepted that evidence too readily. From now on, record the first words a new player sees, their prediction, what happens and what changes on return. A completed walk through the intended solution alone cannot settle those questions.
 
+[Follow-up, actual changes and play evidence](../2026-12-21-range/README.md). The counts below describe the original release.
+
 ## Read the decisions
 
 Six agents took separate assignments. The Conductor traced controls and compared their decisions with the assembled guest. The second passes on controls and labels came from two of those six. Each entry links to a pinned line, quotes the words or template, rates sense and interest separately, and explains what to keep or try. The suggested wording is editorial advice. It has not all been put into the game.
