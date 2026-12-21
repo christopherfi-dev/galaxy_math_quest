@@ -1,0 +1,95 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const award=require('./shield-award.js');
+const all={calib:true,battle:true,grid:true};
+const opening=[2,4,2,2];
+const empty=()=>({done:{},parts:[],pv:{}});
+const noop=()=>{};
+const bag=()=>opening;
+
+test('Three different jobs, any order, one notice per job. No early choice or extra credit.',()=>{
+ for(const first of Object.keys(all))for(const second of Object.keys(all)){
+   if(first===second)continue;
+   const s=empty(), course=award(s,bag,noop);
+   assert.equal(course.credit({[first]:true}),1);
+   assert.equal(course.acknowledge(),1);
+   assert.equal(course.credit({[first]:true}),1);
+   assert.equal(course.acknowledge(),undefined);
+   assert.equal(course.credit({[second]:true}),2);
+   assert.equal(course.acknowledge(),2);
+   assert.equal(course.choose('draw'),false);
+   assert.equal(course.choose('safe'),false);
+   assert.equal(course.boost(),false);
+   assert.deepEqual(s.parts,[]);
+   assert.equal(course.credit(all),3);
+   assert.equal(course.acknowledge(),3);
+   assert.equal(course.credit(all),3);
+   assert.equal(course.acknowledge(),undefined);
+   assert.deepEqual(s.parts,['Shield']);
+   assert.equal(course.add(),false);
+   assert.equal(course.state().count,0);
+ }
+});
+test('One equal chance per token, save before reveal, no second roll on return or second addition',()=>{
+ for(const boost of [false,true]){
+   const counts=[0,0,0,0];
+   for(let i=0;i<10;i++){
+     let s=empty(),snapshot,rolls=0;
+     function make(){return award(s,bag,()=>{snapshot=JSON.stringify(s)},()=>{rolls++;return (i+.5)/10})}
+     let a=make();a.credit(all);
+     if(boost){
+       assert.equal(a.boost(),true);
+       assert.equal(a.boost(),false);
+       assert.deepEqual(a.state().originalBag,opening);
+       assert.equal(s.kisGoldLesson,'Shield');
+       s=JSON.parse(snapshot);a=make();
+     }
+     assert.equal(a.choose('draw'),true);
+     s=JSON.parse(snapshot);a=make();
+     assert.equal(a.state().added,false);
+     assert.equal(a.choose('draw'),false);
+     assert.equal(a.boost(),false);
+     assert.equal(rolls,1);
+     counts[a.state().choice.i]++;
+     assert.equal(a.add(),true);
+     s=JSON.parse(snapshot);a=make();
+     assert.equal(a.add(),false);
+     assert.equal(a.state().count,1);
+     assert.equal(s.pv.Shield.n,1);
+     assert.equal(s.pv.Shield.i,s.kisShield.choice.i);
+   }
+   assert.deepEqual(counts,boost?[0,4,2,4]:opening);
+ }
+});
+test('Standard uses no random numbers and respects other installed parts and a spent lesson',()=>{
+ const s=empty();s.kisGoldLesson='Engine Core';s.pv.Navigation={n:1,how:'safe',i:1};s.pvN=1;
+ const a=award(s,bag,noop,()=>assert.fail('no roll for Standard'));
+ a.credit(all);
+ assert.equal(a.boost(),false);
+ assert.equal(a.choose('safe'),true);
+ assert.equal(a.choose('draw'),false);
+ assert.equal(a.add(),true);
+ assert.equal(a.state().count,2);
+ assert.deepEqual(s.pv.Shield,{i:1,how:'safe',n:2});
+ assert.equal(s.kisGoldLesson,'Engine Core');
+});
+test('Use the archived client rules for gold cap, red streak, last part and dynamic odds',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../archive/2026-12-21-display-guide/KIS-Displays.html'),'utf8');
+ const rules=html.slice(html.indexOf('function pvBag('),html.indexOf('const pvPick = '));
+ const cases=[[[3,3],[3,5,2,0],false],[[0,0],[0,4,2,4],false],[[1,2,1,2],[0,0,0,10],false],[[0],[1,4,2,3],[0,4,2,4]],[[3],[2,5,2,1],[0,5,2,3]]];
+ for(const [prior,expected,bonus] of cases){
+   const s=empty();
+   prior.forEach((i,n)=>s.pv['part'+n]={i,n:n+1,how:'draw'});
+   const pvBag=vm.runInNewContext(rules+'\npvBag',{S:s});
+   const a=award(s,pvBag,noop);
+   a.credit(all);
+   assert.deepEqual([...a.state().bag],expected);
+   assert.equal(a.boost(),!!bonus);
+   assert.deepEqual([...a.state().bag],bonus||expected);
+   assert.deepEqual([...pvBag('Shield')],expected);
+   assert.equal(a.state().canBoost,false);
+ }
+});

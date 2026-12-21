@@ -1,0 +1,25 @@
+540 320 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 42, 'movement': 0}
+540 320 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 42, 'movement': 0}
+540 320 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 42, 'movement': 0}
+568 320 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 36.6, 'movement': 0}
+568 320 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 36.6, 'movement': 0}
+568 320 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 36.6, 'movement': 0}
+844 390 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 34.8, 'movement': 0}
+844 390 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 34.8, 'movement': 0}
+844 390 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 34.8, 'movement': 0}
+320 568 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 6, 'movement': 0}
+320 568 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 6, 'movement': 0}
+320 568 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 6, 'movement': 0}
+360 640 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 6, 'movement': 0}
+360 640 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 6, 'movement': 0}
+360 640 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 6, 'movement': 0}
+390 844 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 12, 'movement': 0}
+390 844 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 12, 'movement': 0}
+390 844 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 12, 'movement': 0}
+768 1024 fraction {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 12, 'movement': 0}
+768 1024 percent {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 12, 'movement': 0}
+768 1024 hint {'w': 0, 'h': 0, 'min': 44, 'rows': 2, 'overlaps': 0, 'textGap': 12, 'movement': 0}
+1024 768 fraction {'w': 0, 'h': 0, 'min': 45.6875, 'rows': 2, 'overlaps': 0, 'textGap': 11.5, 'movement': 0}
+1024 768 percent {'w': 0, 'h': 0, 'min': 45.6875, 'rows': 2, 'overlaps': 0, 'textGap': 11.5, 'movement': 0}
+1024 768 hint {'w': 0, 'h': 0, 'min': 45.6875, 'rows': 2, 'overlaps': 0, 'textGap': 11.5, 'movement': 0}
+Pass

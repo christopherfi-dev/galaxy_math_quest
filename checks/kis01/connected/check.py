@@ -329,6 +329,10 @@ def play(p,opts):
                 assert choice['how']=='draw' and choice['i']>0
                 check('!S.pv?.Shield')
                 act('later');wait()
+                ship=e('S.ship')
+                p.reload(timeout=120000);reset();room('shield')
+                assert e('S.ship')==ship and e('S.kisShield.choice')==choice
+                check('S.parts.includes("Shield") && !S.pv?.Shield')
                 coach()
                 assert e('S.kisShield.choice')==choice
                 act('add');photo('installed')
@@ -337,6 +341,14 @@ def play(p,opts):
                 act('done');wait();go('dock')
                 check('!!rehearsal.engine.roomEls.ks_dock.querySelector("[data-prop=shield-field]")')
                 photo('protected-ship')
+                p.reload(timeout=120000);reset();room('dock')
+                assert e('S.pv.Shield.i')==choice['i'] and e('S.ship')==ship
+                p.locator('#moreBtn').tap();p.locator('#m_ship').tap(timeout=8000)
+                p.locator('.kis-course').wait_for(timeout=8000)
+                assert '1 of 5' in p.locator('.kis-course').inner_text()
+                assert e('PVER.Shield[S.pv.Shield.i][0]') in p.locator('.kis-course').inner_text()
+                photo('my-ship')
+                print('PASS full reload before and after installation and My ship')
                 print('PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield')
         elif opts.journey=='shuttle':
             def state():return e('rehearsal.story.shuttleRepair')

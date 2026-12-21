@@ -1,0 +1,443 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>
+body{margin:0}
+.chance-lesson{
+ --gap:clamp(7px,1.5dvh,12px);
+ --key:clamp(44px,6.7dvh,56px);
+ container:chance / inline-size;
+ max-width:540px;margin:auto;text-align:center;
+ font:600 clamp(16px,2.1vw,20px)/1.25 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;color:#f4faff;
+}
+.chance-board{display:grid;gap:var(--gap);justify-items:center;text-wrap:balance}
+.chance-story strong{display:block;color:#ffdf86}
+.chance-question{font-size:1.15em;font-weight:800;color:#ffdf86}
+.chance-lesson button{
+ box-sizing:border-box;min-width:44px;min-height:var(--key);padding:0 5px;margin:0;
+ font:inherit;font-weight:750;line-height:1.1;color:inherit;cursor:pointer;touch-action:manipulation;
+ border:1px solid #7ba5c6;border-radius:12px;background:#1d4465;box-shadow:0 3px #061629;
+}
+.chance-lesson button:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:1}
+.chance-lesson button:active{box-shadow:inset 0 2px 6px #061629}
+.chance-tray{
+ display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:clamp(3px,.95vw,10px);
+ padding:clamp(6px,1.2vw,12px);box-sizing:border-box;width:min(100%,clamp(280px,62dvh,460px));
+ background:linear-gradient(#091a31,#183a5c);border:2px solid #6091b3;border-radius:20px;
+ box-shadow:inset 0 3px 10px #030d22,0 2px #061629;
+}
+.chance-lesson [data-token]{
+ position:relative;aspect-ratio:1;width:100%;min-height:44px;padding:0;border:0;border-radius:50%;
+ background:#051329;box-shadow:0 2px #44657e,inset 0 3px 6px #0009;
+}
+.chance-tray svg{position:absolute;inset:2%;width:96%;height:96%}
+.chance-tray [data-token][aria-pressed=true]::after{
+ content:"";position:absolute;right:0;bottom:0;width:37%;height:37%;
+ background:#f1ffff url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 12L10 17L19 7' fill='none' stroke='%23083041' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/cover;
+ border:2px solid #09263b;border-radius:50%;
+}
+.chance-tray [data-changed]{box-shadow:0 0 0 2px #fff1a7,0 0 12px #ffbc42}
+.chance-tray [data-changed] svg+svg{visibility:hidden}
+.chance-tray [data-changed]::before{
+ content:"";position:absolute;top:-4%;left:0;z-index:1;width:34%;height:34%;
+ background:linear-gradient(145deg,#fff,#fffbd8 48%,#ffd355);
+ clip-path:polygon(0 64%,42% 77%,2% 84%,0 64%,6% 18%,24% 8%,54% 51%,6% 18%,75% 0,95% 1%,79% 41%,75% 0,6% 18%);
+}
+.chance-answer{display:flex;align-items:center;justify-content:center;gap:.55em}
+.chance-answer [data-field]{
+ display:flex;align-items:center;justify-content:center;gap:.36em;
+ min-height:calc(var(--key) + 5px);border:2px solid #89bfe7;background:#071b34;padding:0 .54em;
+}
+.chance-answer [data-field][aria-pressed=true]{
+ background:#fff4cd;color:#0f2b46;border-color:#ffcd65;box-shadow:0 3px #c88a2c;
+}
+.chance-answer strong{font-size:1.32em;min-width:1.3em;border-bottom:2px solid transparent}
+.chance-answer [aria-pressed=true] strong{border-color:currentColor}
+.chance-answer [data-field=percent] strong{min-width:1.93em}
+.chance-answer [data-action=erase]{display:grid;place-items:center;min-width:var(--key)}
+.chance-feedback{
+ display:grid;align-content:center;min-height:2.55em;color:#d6f4ff;width:100%;font-weight:600;
+}
+.chance-pad,.chance-tools{display:grid;gap:clamp(5px,.8vw,9px);width:min(100%,422px)}
+.chance-pad{grid-template-columns:repeat(5,minmax(44px,1fr))}
+.chance-pad button{font-size:1.22em;background:linear-gradient(#2f5d85,#1e4768)}
+.chance-tools{grid-template-columns:1fr 1fr 1.33fr}
+.chance-tools [data-action=leave]{background:#0f2a44;padding:0 2px}
+.chance-tools [data-action=hint]{color:#ffe6b1;border-color:#cdba8f;background:#1f334a}
+.chance-tools [data-action=check]{background:#ffda7b;color:#0b233e;border-color:#fff0ba}
+@media(hover:hover){
+ .chance-lesson button:hover{filter:brightness(1.16)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .chance-tray [data-changed] svg:first-child{animation:chanceGold .65s ease-out}
+ .chance-tray [data-changed] svg+svg{animation:chanceRed .3s ease-in}
+ @keyframes chanceRed{
+   from{visibility:visible;transform:rotateY(0)}
+   to{visibility:visible;transform:rotateY(90deg)}
+ }
+ @keyframes chanceGold{
+   0%,46%{transform:rotateY(-90deg)}
+   82%{transform:rotateY(0) scale(1.12)}
+   100%{transform:scale(1)}
+ }
+}
+@media(max-height:640px){
+ .chance-lesson{--gap:6px;--key:44px;font-size:16px}
+}
+@container chance (max-width:355px){
+ .chance-question{font-size:1.03em}
+ .chance-answer{gap:5px}
+ .chance-answer [data-field]{gap:.22em;padding:0 .28em}
+ .chance-tray{gap:4px;padding:5px}
+}
+@container chance (max-width:280px){
+ .chance-answer{font-size:15px;gap:3px}
+ .chance-answer [data-field]{padding:0 .16em}
+ .chance-tray{gap:2px;padding:3px}
+}
+@media(max-height:580px){
+ @container chance (min-width:485px){
+  .chance-board{grid-template-columns:1fr 1fr;align-items:center;gap:5px 8px}
+  .chance-story,.chance-tray,.chance-feedback{grid-column:1}
+  .chance-question,.chance-answer,.chance-pad,.chance-tools{grid-column:2}
+  .chance-story{grid-row:1/3;align-self:start}
+  .chance-question{grid-row:1;min-height:2.5em;font-size:1em;display:grid;align-items:center}
+  .chance-answer{grid-row:2;gap:3px;font-size:15px}
+  .chance-answer [data-field]{min-height:44px;gap:3px;padding:0 2px}
+  .chance-tray{grid-row:2/4;align-self:end;gap:2px;padding:3px}
+  .chance-pad{grid-row:3}
+  .chance-feedback,.chance-tools{grid-row:4}
+  .chance-tools{grid-template-columns:1fr .8fr 1.12fr}
+  .chance-pad,.chance-tools{gap:4px}
+ }
+}
+#coach{
+ --pad:clamp(8px,1.9vw,20px);--gap:clamp(8px,1.55dvh,14px);
+ box-sizing:border-box;width:min(920px,97vw);max-width:none;max-height:97vh;max-height:97dvh;
+ margin:auto;padding:0 var(--pad) var(--gap);overflow:auto;overscroll-behavior:contain;
+ border:2px solid #77b8d7;border-radius:20px;box-shadow:0 8px 48px #020918ad;
+ color:#f4faff;text-align:center;font:600 clamp(16px,2.1vw,20px)/1.3 system-ui,sans-serif;
+ background:radial-gradient(ellipse at 50% 38%,#20476b,#0b1f38 80%);
+}
+#coach::backdrop{background:#030c21bd}
+#coach[data-stage=lesson],#coach[data-stage=reveal],#coach[data-stage=added]{width:min(674px,97vw)}
+#coach[data-stage=lesson]{--pad:8px}
+#coach-lesson{max-width:640px;margin:auto}
+#coach .rae-head{
+ display:flex;gap:.65em;align-items:center;text-align:left;padding:7px var(--pad);
+ margin:0 calc(-1 * var(--pad)) var(--gap);position:sticky;top:0;z-index:2;
+ border-bottom:1px solid #96d2ec82;background:linear-gradient(105deg,#224e74,#112c48);
+}
+#coach .rae-head img{width:3.5em;height:3.5em;object-fit:cover;object-position:50% 0}
+#coach .rae-head div>span{font-size:.85em;color:#adeaff}
+#coach #coach-title{color:#ffe198;font:800 1.45em/1.15 system-ui,sans-serif;letter-spacing:-.025em;margin:0;outline:none}
+#coach[data-stage=lesson] .rae-head{padding-block:4px;margin-bottom:6px}
+#coach[data-stage=lesson] .rae-head img{height:44px;width:44px}
+#coach[data-stage=lesson] #coach-title{font-size:1.05em}
+#coach [data-coach],#coach [data-shield]{
+ font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;padding:.5em .9em;
+ border-radius:12px;background:#0e2945;color:#f4faff;border:1px solid #87bed9;box-shadow:0 3px #061729;
+}
+#coach [data-coach]{font-weight:750}
+#coach [data-coach=later]{margin-left:auto;font-size:.95em}
+#coach .rae-rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+#coach [data-shield]{
+ position:relative;display:grid;justify-items:center;align-items:center;gap:.15em;
+ padding:.25em .18em .5em;background:radial-gradient(ellipse at 50% 36%,#2a547c,#091a33 72%);
+ min-width:0;border:2px solid #517599;box-shadow:inset 0 0 0 2px #081529,0 3px #07172d;
+}
+#coach [data-shield]>svg{width:80%;height:clamp(80px,14dvh,142px);filter:drop-shadow(0 3px 2px #050e22)}
+#coach .rae-coin{width:1.65em;position:absolute;top:.35em;left:.35em;z-index:1}
+#coach .rae-coin svg,#coach .rae-tokens svg{display:block;width:100%;height:auto}
+#coach [data-shield] strong{font-size:.98em;line-height:1.1;display:grid;place-items:center;min-height:2.2em;text-wrap:balance}
+#coach .rae-stats{display:block;font-weight:750;font-size:.94em;font-variant-numeric:tabular-nums}
+#coach .rae-stats span{color:var(--tier)}
+#coach [data-shield][aria-pressed=true]{border-color:var(--tier);box-shadow:inset 0 0 0 2px var(--tier),0 3px #07172d}
+#coach [data-shield][aria-pressed=true]>svg{filter:drop-shadow(0 0 4px var(--tier))}
+#coach .rae-key{display:block;margin:8px auto .4em;font-size:.86em;color:#cbe6ff}
+#coach .rae-read{
+ display:grid;place-items:center;min-height:2.7em;font-size:.93em;color:#0c2845;
+ background:#dff5ff;border-radius:10px;text-wrap:balance;padding:.15em .4em;
+}
+#coach .rae-offer{display:grid;align-items:center;grid-template-columns:26% 1fr;gap:var(--pad);margin:var(--gap) auto;max-width:820px;text-align:left}
+#coach .rae-offer b{color:#94f7bb}
+#coach .rae-offer strong,#coach #coach-bonus b{color:#ffdd80}
+#coach .rae-bag{position:relative;aspect-ratio:240/152;max-width:225px;width:100%}
+#coach .rae-bag>svg{display:block;width:100%;height:100%;position:absolute}
+#coach .rae-bag b{
+ position:absolute;top:3%;width:100%;text-align:center;
+ color:#fff3d6;text-shadow:0 1px 3px #371208,0 1px 2px #371208;font-size:.88em;
+}
+#coach .rae-tokens{position:absolute;inset:31% 6% auto;display:grid;grid-template-columns:repeat(5,1fr);background:#40252a;padding:2%;border-radius:18%}
+#coach .rae-try,#coach #coach-bonus{
+ background:#233958;border:1px solid #567192;border-radius:12px;padding:.38em .6em;
+ font-size:.93em;text-wrap:balance;
+}
+#coach .rae-try{display:flex;align-items:center;justify-content:center;gap:.8em}
+#coach [data-coach=challenge]{flex:none;color:#ffe399;border-color:#cfa967}
+#coach .rae-choices{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin:var(--gap) 0 4px}
+#coach [data-coach=safe],#coach [data-coach=draw],#coach [data-coach=add],#coach [data-coach=done]{
+ min-height:52px;padding:.55em .35em;font-weight:800;background:linear-gradient(#ffec98,#ffbf4f);
+ border-color:#ffeeaa;color:#11243b;box-shadow:0 3px #8b531b;
+}
+#coach [data-coach=safe]{background:linear-gradient(#a9f9c8,#5bdf9d);border-color:#ceffec;box-shadow:0 3px #1f8361}
+#coach .rae-result{padding:.35em .4em .6em}
+#coach .rae-sky{position:relative;display:grid;place-items:center;isolation:isolate;height:clamp(120px,29dvh,264px)}
+#coach .rae-sky::before{
+ content:"";position:absolute;inset:0;z-index:-1;opacity:.72;
+ background:radial-gradient(ellipse closest-side,var(--tier),transparent 88%),repeating-conic-gradient(from -8deg,#b6edff58 0deg 8deg,transparent 8deg 18deg);
+ mask-image:radial-gradient(ellipse closest-side,black 30%,transparent);
+}
+#coach .rae-sky svg{position:absolute;width:100%;height:97%;filter:drop-shadow(0 6px 4px #03152c)}
+#coach .rae-result>strong{display:block;font-size:1.55em;color:var(--tier);margin:.25em auto}
+#coach .rae-result .rae-stats{font-size:1.2em}
+#coach .rae-message{margin:1em auto;max-width:26em;text-wrap:balance;overflow-wrap:anywhere}
+#coach .rae-ship{color:#ffe399}
+#coach .rae-count{margin:.75em auto;color:#97ffcf;font-weight:800}
+#coach .rae-result [data-coach]{min-width:70%}
+#coach [data-coach]:focus-visible,#coach [data-shield]:focus-visible{outline:3px solid #ffe399;outline-offset:2px}
+@media(hover:hover){
+ #coach [data-shield]:hover{border-color:var(--tier)}
+ #coach [data-coach]:hover{filter:brightness(1.1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #coach[data-stage=reveal] .rae-sky svg{animation:rae-land .62s ease-out}
+ #coach[data-stage=reveal] .rae-sky::before{animation:rae-light .9s ease-out}
+ #coach #coach-bonus{animation:rae-glow .9s ease-out}
+ @keyframes rae-land{0%{transform:scale(.28) rotate(-18deg);opacity:0}65%{transform:scale(1.11) rotate(4deg)}}
+ @keyframes rae-light{0%{opacity:0;transform:scale(.5)}55%{opacity:1;transform:scale(1.15)}}
+ @keyframes rae-glow{25%{box-shadow:0 0 12px #ffd25e;border-color:#ffd25e}}
+}
+@media(max-width:670px),(max-height:510px){
+ #coach{--gap:7px;--pad:8px;border-radius:14px;font-size:16px}
+ #coach .rae-head{gap:7px}
+ #coach .rae-head img{width:46px;height:46px}
+ #coach #coach-title{font-size:1.16em}
+ #coach .rae-head div>span{font-size:.81em;line-height:1.13;display:block}
+ #coach [data-coach=later]{padding:.35em .62em}
+ #coach [data-shield]{padding:3px 1px 6px}
+ #coach [data-shield]>svg{height:clamp(56px,9dvh,82px)}
+ #coach [data-shield] strong{font-size:.9em;min-height:auto}
+ #coach .rae-coin{width:1.38em}
+ #coach .rae-key{margin:7px auto 4px}
+ #coach .rae-read{font-size:.9em}
+ #coach .rae-offer{font-size:.92em;grid-template-columns:36% 1fr}
+ #coach .rae-bag b{top:1%;font-size:.8em}
+ #coach .rae-try,#coach #coach-bonus{font-size:.9em;padding:5px;gap:5px}
+ #coach [data-coach=challenge]{padding:.35em .5em}
+}
+@media(max-width:610px){
+ #coach .rae-rack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){
+ #coach #coach-title{font-size:1em}
+ #coach [data-shield] strong{font-size:.86em}
+ #coach .rae-offer{grid-template-columns:35% 1fr;font-size:.87em}
+ #coach .rae-bag b{top:1%}
+ #coach .rae-try{font-size:.85em}
+ #coach [data-coach=safe],#coach [data-coach=draw]{font-size:.92em}
+}
+
+#coach .rae-none::after{
+ content:"";position:absolute;inset:45% -8%;transform:rotate(-45deg);
+ background:white;box-shadow:0 0 0 2px #132c46;border-radius:2px;
+}
+@media(max-width:430px){
+ #coach .rae-wide{display:none}
+}
+@media(max-width:370px) and (max-height:620px),(max-height:510px){
+ #coach{--gap:5px;line-height:1.2}
+ #coach .rae-head{padding-block:4px}
+ #coach .rae-bag b{top:1%;line-height:1}
+ #coach [data-shield]>svg{height:47px}
+ #coach [data-shield]{gap:1px;padding-block:2px 4px}
+ #coach .rae-read{min-height:1.8em}
+ #coach .rae-try{padding:3px}
+ #coach [data-coach=safe],#coach [data-coach=draw]{min-height:46px;padding-block:4px}
+}
+@media(min-width:550px) and (max-height:510px){
+ #coach .rae-offer{grid-template-columns:clamp(110px,29dvh,155px) 1fr}
+ #coach .rae-rack{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #coach .rae-sky{height:24dvh}
+ #coach .rae-message,#coach .rae-count{margin:.6em auto}
+}
+</style>
+<dialog id="coach" data-stage="lesson">
+<div class="rae-head"><img alt=""><div><span>Coach Rae</span><h2 id="coach-title">Shield challenge</h2></div><button type="button" data-coach="later">Later</button></div><section id="coach-lesson"></section></dialog>
+<script>
+const challenge = (function(document) {
+// The draw preview and the lesson show the same ten tokens, in the same slots.
+function chanceTokenColours(bag){
+ const colours=['red','green','blue','gold'].flatMap((colour,i)=>Array(bag[i]).fill(colour));
+ return [2,8,0,3,6,7,4,5,9,1].map(i=>colours[i]);
+}
+
+function chanceTokenIcon(colour){
+ const [face,rim,shine,stamp]={
+   red:['#ff6454','#a22d36','#ffb293','M40 19L61 54H19Z'],
+   green:['#48db87','#107061','#baffcc','M20 38L30 21H50L60 38L50 55H30Z'],
+   blue:['#7fd3ff','#285da7','#d8ffff','M40 16L60 38L40 60L20 38Z'],
+   gold:['#ffd25e','#b96516','#fff8ba','M40 15L47 30L64 32L51 44L55 60L40 51L25 60L29 44L16 32L33 30Z']
+ }[colour];
+ return `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" stroke-linejoin="round">
+   <circle cx="40" cy="43" r="36" fill="${rim}" stroke="#061629" stroke-width="3"/>
+   <circle cx="40" cy="38" r="35" fill="${face}" stroke="${shine}" stroke-width="2"/>
+   <circle cx="40" cy="38" r="32" fill="none" stroke="${rim}" stroke-width="5" stroke-dasharray="4.37 8.2" opacity=".62"/>
+   <circle cx="40" cy="38" r="27" fill="none" stroke="${rim}" stroke-width="2"/>
+   <path d="M17 18Q25 8 39 8" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".9" fill="none"/>
+   <path d="${stamp}" fill="${shine}" transform="translate(0 3)"/>
+   <path d="${stamp}" fill="#0c2843" stroke="${rim}" stroke-width="1.4"/>
+ </svg>`;
+}
+
+// Only the owner of the choice can save a bonus or draw a shield.
+function mountChanceLesson(root,bag,onSuccess,onLeave){
+ const colours=chanceTokenColours(bag), gold=bag[3], total=colours.length;
+ const swap=Math.min(bag[0],2), newGold=gold+swap;
+ const shapes={red:'triangle',green:'hexagon',blue:'diamond',gold:'star'};
+ const board=root.ownerDocument.createElement('div');
+ board.className='chance-lesson';
+ board.dataset.step='fraction';
+ board.innerHTML=`
+  <div class="chance-board">
+    <div class="chance-story">Each token has the same chance in your Shield draw.</div>
+    <div class="chance-tray" role="group" aria-label="Mark tokens as you count">
+      ${colours.map(colour=>`
+        <button type="button" data-token="${colour}" aria-label="${colour} ${shapes[colour]}" aria-pressed="false">
+         ${chanceTokenIcon(colour)}
+        </button>`).join('')}
+    </div>
+    <div class="chance-question">What fraction are gold stars?</div>
+    <div class="chance-answer">
+      <button type="button" data-field="gold"><strong></strong> Gold</button>
+      <span>out of</span>
+      <button type="button" data-field="total"><strong></strong> Total</button>
+      <button type="button" data-action="erase" aria-label="Erase last digit">
+       <svg width="27" height="22" viewBox="0 0 27 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M1.5 11L9 2H25V20H9ZM12 7L20 15M20 7L12 15"/>
+       </svg>
+      </button>
+    </div>
+    <div class="chance-feedback" role="status" aria-atomic="true"></div>
+    <div class="chance-pad" role="group" aria-label="Number pad">
+      ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-key="${n}">${n}</button>`).join('')}
+    </div>
+    <div class="chance-tools">
+      <button type="button" data-action="leave">Go back</button>
+      <button type="button" data-action="hint">Hint</button>
+      <button type="button" data-action="check">Check</button>
+    </div>
+  </div>`;
+ root.replaceChildren(board);
+ const find=q=>board.querySelector(q);
+ const answer=find('.chance-answer'), feedback=find('.chance-feedback');
+ const values={gold:'',total:'',percent:''};
+ const labels={gold:'Gold',total:'Total',percent:'Chance of gold'};
+ let active='gold', replace=false, done=false;
+
+ function show(){
+   answer.querySelectorAll('[data-field]').forEach(button=>{
+     const key=button.dataset.field, value=values[key];
+     button.setAttribute('aria-pressed',String(key===active));
+     button.setAttribute('aria-label',labels[key]+', '+(value?value+(key==='percent'?' percent':''):'blank'));
+     button.querySelector('strong').textContent=value||'?';
+   });
+ }
+ function select(key,message){
+   active=key;
+   replace=true;
+   feedback.textContent=message;
+   show();
+ }
+ function type(digit){
+   const previous=values[active];
+   let value;
+   if(digit==='erase')value=previous.slice(0,-1);
+   else if(replace||previous==='0')value=digit;
+   else value=previous+digit;
+   if(value.length>(active==='percent'?3:2)){
+     feedback.textContent='Tap the box to start again.';
+     return;
+   }
+   replace=false;
+   values[active]=value;
+   show();
+   const other=active==='gold'?'total':'gold';
+   const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
+   feedback.textContent=labels[active]+' '+(value||'blank')+(active==='percent'&&value?'%':'')+'.'+prompt;
+ }
+ function changeTray(){
+   board.dataset.step='percent';
+   const praise=`Yes! ${gold} out of ${total} is ${gold*10}%.`;
+   const news=swap===1?'I turned one red token gold!':'I turned two red tokens gold!';
+   find('.chance-story').innerHTML=`<strong>${praise}</strong> ${news}`;
+   let remaining=swap;
+   for(const token of board.querySelectorAll('[data-token]')){
+     token.setAttribute('aria-pressed','false');
+     if(token.dataset.token!=='red'||!remaining)continue;
+     remaining--;
+     token.dataset.token='gold';
+     token.dataset.changed='';
+     token.setAttribute('aria-label','Gold star, was a red triangle');
+     token.innerHTML=chanceTokenIcon('gold')+chanceTokenIcon('red');
+   }
+   const question='What’s the chance of gold now?';
+   find('.chance-question').textContent=question;
+   answer.querySelector('[data-field="gold"]').remove();
+   answer.querySelector('span').remove();
+   const percent=answer.querySelector('[data-field="total"]');
+   percent.dataset.field='percent';
+   percent.innerHTML='Gold <strong></strong>%';
+   select('percent','Give your answer as a percent.');
+   // Announce the changed tray, including the old chance, without giving the new one.
+   percent.setAttribute('aria-description',praise+' '+news+' '+question);
+   percent.focus();
+ }
+ function check(){
+   if(active==='percent'){
+     if(values.percent==='')return select('percent','What percent is gold now?');
+     if(values.percent===String(newGold))
+       return select('percent','Yes, that’s how many stars. What percent is that?');
+     if(values.percent!==String(newGold*10))
+       return select('percent','Try again. Count all the stars, even the new ones.');
+     done=true;
+     onSuccess();
+     return;
+   }
+   if(values.gold==='')return select('gold','How many gold stars do you see?');
+   if(values.total==='')return select('total','How many tokens are there in all?');
+   if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
+   if(values.total!==String(total))return select('total','Try Total again. Count every token in both rows.');
+   changeTray();
+ }
+ board.onclick=event=>{
+   const button=event.target.closest('button');
+   if(!button||done)return;
+   const {token,field,key,action}=button.dataset;
+   if(token){
+     const marked=button.getAttribute('aria-pressed')!=='true';
+     button.setAttribute('aria-pressed',String(marked));
+     feedback.textContent=`${token[0].toUpperCase()+token.slice(1)} ${shapes[token]} ${marked?'marked':'unmarked'}.`;
+   }else if(field)select(field,'Enter '+labels[field].toLowerCase()+'.');
+   else if(key!==undefined)type(key);
+   else if(action==='erase')type('erase');
+   else if(action==='hint')feedback.textContent=active==='percent'?
+     '1 out of 10 is 10%. Count by tens for the gold stars.':
+     'Count stars for Gold. Count both rows for Total.';
+   else if(action==='check')check();
+   else if(action==='leave'){
+     done=true;
+     onLeave();
+   }
+ };
+ select('gold','Tap a token to mark it as you count.');
+}
+
+return mountChanceLesson
+})({});
+const dialog = document.getElementById('coach'), section=document.getElementById('coach-lesson');
+dialog.showModal()
+function start(arr=[2,4,2,2]){
+ window.outcomes=[]
+ challenge(section,Object.freeze(arr),()=>outcomes.push('success'),()=>outcomes.push('leave'))
+}
+start()
+</script>
