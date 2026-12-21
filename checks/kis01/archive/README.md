@@ -262,6 +262,10 @@ The [C2 kit](2026-12-21-gemini-returns/README.md#one-correction-for-gemini) was 
 
 The [first integration](https://github.com/christopherfi-dev/galaxy_math_quest/commit/718e2bbd5cb290d922d3c00dce3b84444ff5b48e) preserves Lou’s corrected C2 and the reusable art. A [player without the source](2026-12-21-first-paint/visit/observations.md) tried the [candidate](https://github.com/christopherfi-dev/galaxy_math_quest/commit/a19ac41c17bde3579c25727d86fbc796674adbb0). [Follow-up](https://github.com/christopherfi-dev/galaxy_math_quest/commit/bd54e7087294ded65b5611a9f3605cd91554e34f) identifies Kit, clears stale text and distinguishes rotating a photo from turning it over. Marc found the very short interactions thin. [Revised game](https://github.com/christopherfi-dev/galaxy_math_quest/commit/c529241aae855be5a75f2da7a6bba5dd3dbc45ec) gives Bea a first-day memory, Kit a reason to want mustard and the child a mug they can recognise. Keep the next reply easy to find.
 
+## 21 December 2026 · Why count the crates?
+
+[First-tap review, route captures and comparison of the 15 training activities](2026-12-21-dock-reading/README.md). Marc tapped the paper before finding the locker. The earlier test entered the product from game data. Its pass could never establish whether the player recognised the clue. Review only. The game remains at the painted Dining Hall release.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).
