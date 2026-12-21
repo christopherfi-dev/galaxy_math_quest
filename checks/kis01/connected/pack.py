@@ -8,7 +8,7 @@ sys.path.insert(0,str(shared))
 from preview import source, IMAGES
 from draw import draw_script
 
-def build(client=None,images=IMAGES,arrival=False,fresh=False):
+def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False):
     html=source(client).replace('trail-demo-gmq-', 'gmq-rehearsal-kis-connected-01-')
     def once(old,new):
         nonlocal html
@@ -26,6 +26,9 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False):
     assert all(f'cadet_{n}_front' in pictures for n in range(1,9))
     pictures['robot']='data:image/webp;base64,'+base64.b64encode((images/'robot.webp').read_bytes()).decode()
     pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
+    if breakfast:
+        plate=here.parent/'archive/2026-12-21-art-review/dining-2.jpeg'
+        pictures['breakfast']='data:image/jpeg;base64,'+base64.b64encode(plate.read_bytes()).decode()
     power=here.parent/'power'
     survey=here.parent/'survey'
     fuel=here.parent/'navigation/fuel'
@@ -144,8 +147,25 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False):
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
     scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+(here/'opening.js').read_text()+'\n'+adapter+source_js+'\n'+scene+'\n})(card,save);kisBegin();')
-    if arrival or fresh:
-        slot='cadet' if fresh else 'arrival'
+    if breakfast:
+        # The art study has a separate pilot and story slot. No existing
+        # cadet is relocated and the normal arrival sequence is unchanged.
+        once("const kisReturning=", "if(!S.kisOpening){S.cadet=1;S.kisOpening='done'}\nconst kisReturning=")
+        once("const plan=floorPlan(),modal=", (here/'breakfast.js').read_text()+"\nconst plan=breakfastPlan(),modal=")
+        once("function roomDrawing(id,r) {", "function roomDrawing(id,r) {if(id==='mess')return roomArt.breakfast;")
+        once(" drawWorkshop(id,place);"," if(id==='mess')return breakfastArt(place);\n drawWorkshop(id,place);")
+        once(" interact(p){", " interact(p){if(p.id==='breakfast'){breakfastVisit();return true}")
+        # Keep Lou's name and walking path clear of the serving counter.
+        once("const start=id==='shield'?640:", "const start=id==='mess'?726:id==='shield'?640:")
+        once("const stride=id==='shield'?2:", "const stride=id==='mess'?5:id==='shield'?2:")
+        # Use the same painted outline for direct touch, a selected action
+        # and the companion. The shared movement and exit calls stay intact.
+        once("if (inBox(x, y, sp.box)) { tapSpot(sp); return; }",
+             "if (inBox(x, y, sp.box) && (!sp.hit || sp.hit(x,y))) { tapSpot(sp); return; }")
+        once("&&inBox(x,y,sp.box)))k=null;", "&&inBox(x,y,sp.box)&&(!sp.hit||sp.hit(x,y))))k=null;")
+        once("const matches=current().spots.filter(", "const matches=current().spots.filter(p=>!p.hit||p.hit(x,y)).filter(")
+    if arrival or fresh or breakfast:
+        slot='breakfast' if breakfast else 'cadet' if fresh else 'arrival'
         html=html.replace('gmq-rehearsal-kis-connected-01-', f'gmq-rehearsal-kis-{slot}-01-')
         html=html.replace('kis-connected-story-01', f'kis-{slot}-story-01')
     return html
@@ -156,6 +176,7 @@ if __name__=='__main__':
     slot=opt.add_mutually_exclusive_group()
     slot.add_argument('--fresh',action='store_true',help='Use the separate, persistent first-day review slot')
     slot.add_argument('--arrival',action='store_true',help='Separate owner save for a new cadet')
+    slot.add_argument('--breakfast',action='store_true',help='Separate private Dining Hall art study')
     opt.add_argument('out',type=Path)
     args=opt.parse_args()
-    args.out.write_text(build(args.client,args.images,args.arrival,args.fresh))
+    args.out.write_text(build(args.client,args.images,args.arrival,args.fresh,args.breakfast))

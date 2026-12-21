@@ -1,0 +1,3 @@
+OK 12 Mac ZIP files identical to sources
+PASS 390 844 eight requests, both downloads, clipboard, selection fallback, layout
+PASS 1366 768 eight requests, both downloads, clipboard, selection fallback, layout

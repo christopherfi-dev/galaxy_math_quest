@@ -1,0 +1,14 @@
+GALAXY MATH QUEST    /    KIS DINING HALL
+Use the second Dining Hall painting. It is already in the kit as Room.jpeg.
+Open Breakfast-Art-Desk.html in a browser on your MacBook, or use the text files.
+
+Please make just THREE single pictures for the first check. Start a fresh Gemini chat each time.
+1   Bea facing us       Attach Room.jpeg and Cadet.webp. Paste 01-Bea.txt.
+2   Closed fridge       Attach Room.jpeg. Paste 02-Fridge.txt.
+3   Serving counter     Attach Room.jpeg. Paste 03-Counter.txt.
+
+The pictures are references. Ask for one isolated object per file on a solid magenta background. Download the original images from Gemini. Keep their original format, preferably PNG. Save them as Bea-front, Fridge-closed and Counter. Please keep the full canvas and margins. No need to remove the pink or resize the files.
+
+Stop after those three. The room test will check Bea’s height and the sunrise, the fridge against the passage, and cups resting on the counter. If Gemini asks to repaint a room, keep Room.jpeg unchanged and request only the cutout.
+
+The numbered requests in Later are for after that check. The open fridge depends on the accepted closed fridge. The jar must come out independently. One plain mug serves the crew and player. The game supplies the symbols, ribbons, small clues and shadows. The game also has Kit’s island picture. Leave it alone. Save Bea’s other poses until her face and proportions are approved.

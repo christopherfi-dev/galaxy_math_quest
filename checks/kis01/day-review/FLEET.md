@@ -1,6 +1,6 @@
 # A ship a child can recognise
 
-**Current Gemini trial · 21 December 2026.** [Two Dining Halls and five ships](../archive/2026-12-21-art-review/README.md) · [Original prompts](../archive/2026-12-21-gemini/README.md). Test painting 2 further. It puts boots on the rear trim. Both rooms miss a low doorway tap and have hovering temporary mugs. Adjust the room boundaries and props before more scenery. Keep all five concepts. Manta is the suggested first dock trial. Review only, with no change to the game.
+**Current Gemini trial · 21 December 2026.** [Breakfast at KIS](../archive/2026-12-21-breakfast/README.md) · [Mac kit](../archive/2026-12-21-breakfast/KIS-Breakfast-Mac.zip) · [Two paintings and five ships](../archive/2026-12-21-art-review/README.md). An isolated guest tests the second room. The low taps, rear corners, booth and new counter have scripted evidence. Await front Bea, closed fridge and empty counter. Check all three in the room before more poses or props. Manta remains the proposed first dock trial. Keep normal game saves and the fresh opening separate.
 
 **21 December 2026 · Proposal for KIS** · [40 outlines](../discoveries/gemini/ships/SHAPES.md) · [Gemini pilot and references](../discoveries/gemini/ships/README.md) · [Training decisions](SHIP.md#why-cadets-earn-their-parts)
 

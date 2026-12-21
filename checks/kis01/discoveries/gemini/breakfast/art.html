@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIS · Breakfast art desk</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1c32;color:#eff6ff;margin:0;font:17px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(14px,4vw,44px)}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;line-height:1.1}h2{font-size:22px;line-height:1.25}
+p{color:#c4d7ee}small{font-size:12px;letter-spacing:.12em;font-weight:bold;text-transform:uppercase;color:#8ee4da}
+nav{display:flex;gap:7px;margin:18px 0 14px}button,select,a{font:inherit;color:#e5f2ff;background:#253f60;border-radius:11px;min-height:46px;padding:9px;border:1px solid #577694;cursor:pointer;text-decoration:none;font-weight:670;font-size:16px}
+nav button{flex:1}button[aria-pressed=true]{background:#edf6ff;color:#122842}article{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(12px,2.8vw,24px);border:1px solid #354d6a;border-radius:18px;background:#162c48}
+img{display:block;border-radius:10px;width:100%}a,#copy{display:block;width:100%;text-align:center;margin-top:8px}#copy{background:#ffd17c;color:#1e283b}#actor{display:flex;align-items:center;gap:18px;margin-top:13px}#actor img{max-height:112px;width:66px;object-fit:contain}#actor a{margin:0}
+#status{font-size:15px;color:#b5f0e0;margin:6px 0}details{margin:12px 0}summary{cursor:pointer;color:#afd6ff}textarea,select{width:100%;padding:10px;font:inherit;min-width:0}textarea{height:240px;border-radius:10px;margin-top:8px}
+[hidden]{display:none!important}footer{padding:14px 0;color:#b4cae2;font-size:15px}section{min-width:0}:focus-visible{outline:3px solid #ffbf60;outline-offset:2px}
+@media(max-width:695px){article{grid-template-columns:1fr;gap:14px}button,select{font-size:15px}nav button{padding:7px 3px}body{font-size:16px}#actor img{height:82px}#actor{margin-top:7px}nav{margin:12px 0}}
+</style><main>
+<small>Galaxy Math Quest &nbsp; · &nbsp; Gemini art desk</small>
+<h1>Breakfast at KIS</h1>
+<p>Make three separate pictures. Start a fresh chat for each one.</p>
+<nav aria-label="First three requests"><button>1 · Bea</button><button>2 · Fridge</button><button>3 · Counter</button></nav>
+<article>
+<section id="art">
+<div id="room"><img id="roomImg" src="@@Room.jpeg@@" alt="The trial background with Earth above two blue-framed openings"><a id="roomSave" download="Room.jpeg">Save Room.jpeg</a></div>
+<div id="actor"><img id="actorImg" src="@@Cadet.webp@@" alt="A KIS cadet in a space suit"><a id="actorSave" download="Cadet.webp">Save Cadet.webp</a></div>
+<p id="needed" hidden></p>
+</section>
+<section><small id="kicker"></small><h2 id="title"></h2><p id="how"></p>
+<button id="copy">Copy prompt</button><div id="status" role="status"></div>
+<details id="read"><summary>Read or select the prompt</summary><textarea readonly aria-label="Prompt for Gemini"></textarea></details>
+<small>Before you save</small><p id="check"></p>
+</section></article>
+<footer>Download the full original images with all the pink margins. Stop after the first three so we can check the fit in the game.</footer>
+<details id="later"><summary>Later · After the first three are checked</summary>
+<select aria-label="Later requests"><option>Choose a later object</option><option>4 · Open fridge</option><option>5 · Mustard jar</option><option>6 · Plain mug</option><option>7 · Breakfast booth</option><option>8 · Plate of toast</option></select>
+</details></main>
+<script>
+const prompts=@@copy@@;
+const rows=[
+ ['Bea, the cook','Attach Room.jpeg and Cadet.webp. Paste this prompt for one front view of Bea.','Keep both boots, the silver curls and the teal cap. Save as Bea-front.'],
+ ['The closed fridge','Attach Room.jpeg and paste this prompt. The front panel slides up to keep the side passage clear.','One closed fridge. Keep the handle, base and both feet. Save as Fridge-closed.'],
+ ['The serving counter','Attach Room.jpeg. Paste this prompt for a long, low cabinet under the window.','An empty top and a complete base. Leave the mugs and the gift for the game. Save as Counter.'],
+ ['The open fridge','Attach the accepted Fridge-closed image.','The feet stay put. The middle shelf is empty.'],
+ ['The mustard jar','Attach the accepted open fridge.','Look for the short yellow jar with a red lid.'],
+ ['One plain mug','Attach the accepted Counter image.','Keep the face blank and the handle opening pink.'],
+ ['The booth','Attach Room.jpeg.','One table and two facing benches. No food.'],
+ ['The plate','Attach the accepted booth image.','One bite missing. No furniture.']
+];
+const el=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')];
+for(const key of ['actor','room'])el('#'+key+'Save').href=el('#'+key+'Img').src;
+function choose(i){
+ tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ el('#room').hidden=i>=3&&i!==6;el('#actor').hidden=i!==0;
+ el('#needed').hidden=!el('#room').hidden;
+ el('#needed').textContent='Use your accepted picture from Gemini for this request.';
+ el('#kicker').textContent=i<3?'Picture '+(i+1)+' of 3':'Later · Picture '+(i+1);
+ if(i<3){el('select').selectedIndex=0;el('#later').open=false}
+ for(const [n,key] of ['title','how','check'].entries())el('#'+key).textContent=rows[i][n];
+ el('#status').textContent='';el('#read').open=false;el('textarea').value=prompts[i]
+}
+tabs.forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
+el('select').onchange=()=>{const n=el('select').selectedIndex;choose(n?n+2:0);el('article').scrollIntoView()};
+el('#copy').onclick=async()=>{
+ const field=el('textarea'),v=field.value;
+ try{await navigator.clipboard.writeText(v);if(field.value===v)el('#status').textContent='Copied. Paste it in Gemini.'}
+ catch{el('#read').open=true;field.focus();field.select();field.setSelectionRange(0,v.length);el('#status').textContent='Text selected. Choose Copy.'}
+}
+</script></html>
