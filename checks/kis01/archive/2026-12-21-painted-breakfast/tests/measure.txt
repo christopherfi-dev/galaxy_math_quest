@@ -1,0 +1,10 @@
+Bea-front.jpg      1664x2496   silhouette ( 323, 323) 1017x2049   aspect 0.496   edge margin 5.0%
+Fridge-closed.jpg  1664x2496   silhouette ( 458, 349)  746x1818   aspect 0.410   edge margin 13.2%
+Counter.jpg        4096x1024   silhouette ( 205, 184) 3687x 674   aspect 5.470   edge margin 5.0%
+Fridge-open.jpg    1664x2496   silhouette ( 458, 349)  746x1818   aspect 0.410   edge margin 13.2%
+Jar.jpg            2048x2048   silhouette ( 604, 404)  839x1248   aspect 0.672   edge margin 19.3%
+Mug.jpg            2048x2048   silhouette ( 412, 428) 1369x1228   aspect 1.115   edge margin 13.0%
+Booth.jpg          2336x1752   silhouette ( 325, 456) 1685x 970   aspect 1.737   edge margin 13.9%
+Booth-v1.jpg       2336x1752   silhouette ( 334, 439) 1667x 933   aspect 1.787   edge margin 14.3%
+Toast.jpg          2880x1440   silhouette ( 724, 257) 1433x 934   aspect 1.534   edge margin 17.3%
+Intersection / union of the fridge silhouettes, 1.0000

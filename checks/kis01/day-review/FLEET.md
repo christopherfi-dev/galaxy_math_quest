@@ -1,6 +1,6 @@
 # A ship a child can recognise
 
-**Current Gemini trial · 21 December 2026.** [Breakfast at KIS](../archive/2026-12-21-breakfast/README.md) · [Mac kit](../archive/2026-12-21-breakfast/KIS-Breakfast-Mac.zip) · [Two paintings and five ships](../archive/2026-12-21-art-review/README.md). An isolated guest tests the second room. The low taps, rear corners, booth and new counter have scripted evidence. Await front Bea, closed fridge and empty counter. Check all three in the room before more poses or props. Manta remains the proposed first dock trial. Keep normal game saves and the fresh opening separate.
+**Current Gemini trial · 21 December 2026.** [Breakfast with Bea and nine returned images](../archive/2026-12-21-painted-breakfast/README.md) · [Original brief](../archive/2026-12-21-breakfast/README.md) · [Two paintings and five ships](../archive/2026-12-21-art-review/README.md). Use Booth.jpg in the private trial. Retain Bea as the reference. Check Lou’s missing boot, the wrapped cup and island picture. Watch for unaided taps and small details on an iPad before requesting more art. Manta remains the proposed first dock trial. Keep normal saves and the fresh opening separate.
 
 **21 December 2026 · Proposal for KIS** · [40 outlines](../discoveries/gemini/ships/SHAPES.md) · [Gemini pilot and references](../discoveries/gemini/ships/README.md) · [Training decisions](SHIP.md#why-cadets-earn-their-parts)
 

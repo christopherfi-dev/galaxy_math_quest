@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakfast with Bea · KIS art review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e30;color:#f5f8fe;font:17px/1.5 system-ui,sans-serif}main{max-width:1010px;padding:clamp(13px,3vw,30px);margin:auto}header,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(22px,4vw,34px);letter-spacing:-.04em;margin:3px 0}small{color:#91e6db;font-weight:760;text-transform:uppercase;font-size:12px;letter-spacing:.12em}p{color:#c6d6e8;margin:7px 0 14px}nav{margin:12px 0}button,a{color:#e6f1ff;background:#243f60;font:inherit;font-size:16px;font-weight:680;min-height:44px;cursor:pointer;border:1px solid #567090;border-radius:10px;padding:8px 14px;text-decoration:none}a{background:#ffcc76;color:#192834;display:inline-block}button[aria-pressed=true]{background:#e3f3ff;color:#0d2c49}button:focus-visible,a:focus-visible{outline:3px solid #78e0d4;outline-offset:3px}figure{margin:0}#frame{position:relative;overflow:hidden;background:#07111e;border-radius:14px}img{display:block;width:100%;height:min(69vw,64vh,720px);object-fit:contain}figcaption{padding:12px 0;color:#e2efff;font-size:17px;line-height:1.45}strong{color:#ffd887}footer{margin-top:10px;padding:12px 0;color:#aac1db;border-top:1px solid #3d5471;font-size:14px}
+@media(max-width:580px){header a{font-size:14px;padding:10px}button{flex:1 0 28%;padding:6px;font-size:14px}body,figcaption{font-size:16px}nav{gap:5px}img{height:auto;min-height:58vw}}
+</style>
+<main><header><div><small>Galaxy Math Quest</small><h1>Breakfast with Bea</h1></div><a href="../kis-painted/">Play the room</a></header>
+<p>Compare the paintings at the same camera angle, then follow the cadet through breakfast.</p>
+<nav aria-label="Screenshots"></nav>
+<figure><div id="frame"><img id="shot" alt="" width="1024" height="768"></div><figcaption aria-live="polite"></figcaption></figure>
+<footer>Private review · Simulated tablet and phone screens · The public games are unchanged.</footer></main>
+<script>
+const items=[
+['New room','1024-v2','Bea, the cook','You can see her face and apron against the bright window. The wrapped mug sits apart from the four crew mugs. The island picture and wrapping still use temporary graphics.'],
+['Old room','before','Where we started','The same game with the earlier temporary furniture. Switch back to see how the painted counter and seats change the feel of the room.'],
+['Booth v1','1024-v1','Compare the legs','Look at the fine bars under the table. The other design has a single wide support that stays clear at a small size. Both seats face each other across the table.'],
+['Mustard','1024-fridge','The jar is visible','The same fridge opens in place. A child can take the mustard or leave it. The red lid helps the jar stand out above the helmet.'],
+['After taking','1024-taken','Only the jar leaves','The apples and milk stay put. The middle shelf is visibly empty.'],
+['My mug','1024-fish','One mug belongs to you','The cadet chose a fish. The marks on the other mugs can still tell a different story.'],
+['Toast','1024-toast','A reason to look closer','The child can inspect the crumbs or leave. Lou still has two boots in this temporary costume, even though the story calls for a sock.'],
+['Zoom','1024-zoom','Look at the details','The counter, mug marks and fridge can be seen more clearly. The artwork has to work for a child who never uses zoom, too.'],
+['Phone','390-fridge','Small-screen check','The jar is tiny at this scale. The whole fridge opens with a tap. The child can use the two big buttons to take the jar or leave it.']
+];
+const q=x=>document.querySelector(x);
+const buttons=items.map(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>pick(i);q('nav').appendChild(b);return b});
+function pick(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const [name,id,title,text]=items[i];q('img').style.height=id==='390-fridge'?'53vh':'';q('img').src=id+'.jpg';q('img').alt=name+' in the KIS Dining Hall';
+ let head=document.createElement('strong');head.textContent=title+'. ';q('figcaption').replaceChildren(head,text)
+}
+pick(0)
+</script></html>
