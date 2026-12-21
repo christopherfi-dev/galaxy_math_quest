@@ -1,0 +1,1729 @@
+source	line	fragments
+connected/guest-tab.js	15	A newer save
+connected/guest-tab.js	16	Game paused ◇ You played in another tab. Open your latest save here to keep playing. ◇ Open latest save
+connected/album.js	4	From above, a bent green island with a dark patch on the hill.
+connected/album.js	5	From the shore, three trees above the waves.
+connected/album.js	6	A girl in a pot helmet steers with a plate. A star marks her mug.
+connected/album.js	7	Three children in a pot and two helmets. The mugs show a star, a stripe, a moon and three dots.
+connected/album.js	8	You sit beside Bea, who holds the plate. Jo, Pip and Nia stand behind you. The mugs show a star, a stripe, a moon and three dots.
+connected/album.js	11	" width="100" height="100" viewBox="-30 -20 1260 840" role="img" aria-label="
+connected/album.js	23	B3
+connected/album.js	26	_front
+connected/album.js	34	C3
+connected/album.js	47	[data-album="C3"]
+connected/album.js	62	A7 ◇ B2
+connected/cargo.js	5	The lift is clear. You can walk to Power Bay.
+connected/cargo.js	7	Cargo lift
+connected/cargo.js	19	30 tons aboard! You can walk to Power Bay.
+connected/opening.js	4	Earth needs your help! ◇ It’s 2028. Our cities are crowded. Our oceans are dirty. It’s getting harder to grow food.
+connected/opening.js	5	Project Second Home ◇ Could people live on another world? Earth needs explorers to find out.
+connected/opening.js	6	Why you? ◇ Kids ask questions grown-ups sometimes miss. Sal is an explorer. Look at Sal’s photo. What would you ask about?
+connected/opening.js	7	Your flight school ◇ You’re a cadet. That means you’re learning to fly at Kepler International Space Station. We call it KIS.
+connected/opening.js	8	A ship of your own ◇ The crew has some old ships to fix. This one is yours to rebuild. It needs five parts to fly.
+connected/opening.js	9	Five galaxies ◇ Out there, help may be far away. Learn to fly, protect your ship and fix it. Tell Earth what you find.
+connected/opening.js	10	All aboard! ◇ “Buckle up, Cadet! I’ll fly you to KIS. Next time you leave the station, you’ll be the pilot.”
+connected/opening.js	15	Sal’s photo of a bent green island in blue water.
+connected/opening.js	16	Sal’s photo of a green island shaped like a bent finger, surrounded by blue water
+connected/opening.js	40	KIS Station
+connected/opening.js	42	flight canvas
+connected/opening.js	62	Galaxy Math Quest · KIS Station
+connected/opening.js	80	Sal says, “I’ll show you the
+connected/opening.js	82	Jo, your pilot ◇ Galaxy Math Quest
+connected/opening.js	83	Your orange ship
+connected/opening.js	86	The hill ◇ The water
+connected/opening.js	87	primary ◇ Maybe later ◇ Ride the shuttle ◇ Next
+connected/opening.js	88	Read to me
+connected/opening.js	89	Skip
+connected/opening.js	92	[data-ask]
+connected/opening.js	101	Your shuttle is docking at KIS Station.
+connected/opening.js	104	readme ◇ The hill, the water, or maybe later.
+connected/opening.js	106	[data-ask]
+connected/opening.js	112	name
+connected/opening.js	119	KIS Station · Arrival Dock
+connected/opening.js	120	Your orange ship
+connected/opening.js	121	“She’s yours to rebuild!” ◇ The ◇ Your ship
+connected/opening.js	122	Your ship needs five parts to fly. Finish three training tasks to earn each part. What will you call your ship? ◇ Which name do you want to paint on the side? ◇ What will you call it?
+connected/opening.js	124	Show me three more
+connected/opening.js	125	Keep my name ◇ Later
+connected/opening.js	127	shipmore
+connected/opening.js	129	[data-ship]
+connected/opening.js	132	You name your ship
+connected/opening.js	137	Jo says, “You choose where to start. I’m here if you need me.”
+connected/opening.js	150	name ◇ ride
+connected/opening.js	157	name
+connected/opening.js	165	Your ship
+connected/opening.js	166	Change the name ◇ Name my ship
+connected/opening.js	167	_front
+connected/opening.js	168	Your cadet
+connected/opening.js	169	Change my cadet
+connected/opening.js	171	[data-shipname]
+connected/opening.js	172	[data-cadetpick]
+connected/breakfast.js	40	breakfast ◇ table ◇ toast ◇ tray ◇ bench
+connected/breakfast.js	41	right ◇ A breakfast tray.
+connected/breakfast.js	59	There’s a plate on the table.
+connected/breakfast.js	60	Someone took one bite of toast and left the rest on the plate.
+connected/breakfast.js	61	Look under the table ◇ found ◇ This time you see two boot prints in the crumbs under the table. ◇ You spot a boot print in the crumbs. Right beside it is a tiny sock print!
+connected/breakfast.js	62	Leave
+connected/breakfast.js	66	" cy=" ◇ " rx=" ◇ " ry="
+connected/breakfast.js	77	" cy="78" rx="9" ry="5" fill="
+connected/breakfast.js	95	Star ◇ Stripe ◇ Moon ◇ Dots
+connected/layout.js	34	Jo checks the shuttle. Earth needs pilots. Try the ship or explore.
+connected/layout.js	35	Bea keeps a mug here for every pilot.
+connected/layout.js	36	Kit is on a lunch break. Sal left a jar here and is calling from Navigation Bay.
+connected/layout.js	37	The practice cannons are next to the flight desk.
+connected/layout.js	38	Pilots plan routes here. The lift carries supplies to Power.
+connected/layout.js	39	The crew tests shields here. Look closely at the equipment.
+connected/layout.js	40	Pip checks the plugs and hot pipes. Talk to Pip or look for Pip under Actions.
+connected/layout.js	41	Count the supplies or practise aiming.
+connected/layout.js	42	The crew keeps the lights and air on.
+connected/layout.js	43	Look at the old photos. Who has been here before?
+connected/layout.js	44	Small boots have been here.
+connected/layout.js	45	Someone kept more than spare parts here.
+connected/layout.js	54	parcel ◇ lunch ◇ ship ◇ photo ◇ card ◇ crates ◇ jo ◇ note ◇ poster ◇ map ◇ gauge ◇ lock ◇ desk ◇ trolley ◇ jar ◇ star map
+connected/layout.js	86	pushed ◇ crate ◇ The crate is beside the steps.
+connected/layout.js	105	left ◇ right ◇ back
+connected/layout.js	107	drones ◇ cannon ◇ cannons ◇ practice cannons ◇ cannon lock
+connected/layout.js	108	wing ◇ right ◇ hatch ◇ small door ◇ under the wing ◇ calib
+connected/layout.js	109	The star mug says “Jo”. The one with dots says “Bea”.
+connected/layout.js	117	crate ◇ blue door ◇ footprints
+connected/layout.js	118	The way is closed.
+connected/layout.js	133	_grille ◇ grille ◇ vent ◇ panel
+connected/layout.js	134	A metal grille.
+connected/layout.js	137	kis-connected-01 ◇ KIS Station ◇ dock
+connected/layout.js	140	survey ◇ To talk to Sal, tap the jar.
+connected/layout.js	141	engine ◇ survey
+connected/layout.js	142	shield
+connected/layout.js	144	For an engine, meet Pip in Engine Bay. For a shield, help Shuttle 3 at the dock.
+connected/layout.js	145	Look around.
+connected/cradle.js	21	" fill-opacity=".15" stroke="
+connected/cradle.js	29	" width="100" height="
+connected/cradle.js	36	Shield
+connected/cradle.js	37	Engine Core
+connected/cradle.js	41	Engine Core
+connected/cradle.js	94	(prefers-reduced-motion: reduce)
+connected/scenery.js	17	280)" cx="
+connected/scenery.js	24	H2000
+connected/scenery.js	26	M ◇ 450L
+connected/scenery.js	48	M ◇ 230v
+connected/scenery.js	55	807V1125H0ZM1193 965H2000 ◇ V1125H ◇ Z
+connected/scenery.js	66	fixture
+connected/scenery.js	67	px;z-index:
+connected/scenery.js	100	A5_1
+connected/scenery.js	114	C5_4
+connected/scenery.js	123	-base
+connected/scenery.js	136	_grille
+connected/scenery.js	139	M ◇ 95l7 -90
+connected/crew.js	4	Coach Rae
+connected/crew.js	5	Cadet Sam ◇ “I still feel like I’m flying!”
+connected/crew.js	6	Why? ◇ “My feet are on the floor. My tummy is still on the shuttle!”
+connected/crew.js	7	Your first day? ◇ “Yes! I was on your shuttle. I held on to my seat the whole way here!”
+connected/crew.js	8	Pip ◇ “My tin rolled away again. I could hear everything inside it rattling as it went!”
+connected/crew.js	9	What was inside? ◇ “I keep my bolts in there. I can fix an engine, but I can’t make that tin stay put!”
+connected/crew.js	10	What about the light? ◇ “It’s on! The plugs fit and the pipes are cool.” ◇ “It’s on! Every plug fits. Now I can check the pipes.” ◇ “The sockets need plugs. I count one shape at a time.”
+connected/crew.js	11	What are the pipes for? ◇ “Feel that? The water cooled all four pipes. Thanks!” ◇ “The engine gets hot. Water in the pipes cools it.”
+connected/crew.js	12	“My old helmet still fits. Just! Bea caught me trying to get it off.” ◇ “That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”
+connected/crew.js	13	Nia ◇ “Ready to test the model ship?”
+connected/crew.js	14	Why a model? ◇ “We can try things here without hurting a real ship.”
+connected/crew.js	15	The cannons in Launch Bay? ◇ “Two gold stars! You hit both targets. Thanks, Cadet!”
+connected/crew.js	16	“You opened the lock! Want to test the cannons?”
+connected/crew.js	17	“I need to test them. Can you open the lock on the practice cannons?”
+connected/crew.js	18	What should I watch? ◇ “Watch which way the ship turns when one cannon fires.”
+connected/crew.js	19	“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!” ◇ “Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”
+connected/crew.js	20	Cadet Lou
+connected/crew.js	23	told ◇ Lou grins. “I’ll check the dock. I hope that boot fits!”
+connected/crew.js	24	found ◇ Lou stamps twice. “Two boots! Thanks to you, I can run all the way to class without slipping.”
+connected/crew.js	25	Where was it? ◇ “It was under my seat on the shuttle. You’ll never guess what I found inside it. A piece of toast!” ◇ Leave
+connected/crew.js	26	They found a boot at the dock!
+connected/crew.js	28	“That sounds like my boot! I’ll run over to the dock. Well, maybe I’ll hop.”
+connected/crew.js	30	Lou looks down at one blue sock. “Have you seen my other boot? I had two when I left home.”
+connected/crew.js	31	Where did you leave it? ◇ “I took it off on the shuttle to get a stone out. My right boot has a red lace.”
+connected/crew.js	32	What happened? ◇ “I was late for breakfast. I got here in one boot and one sock!”
+connected/crew.js	33	Leave
+connected/crew.js	43	(prefers-reduced-motion: reduce)
+connected/crew.js	63	worker
+connected/crew.js	67	F ◇ B
+connected/crew.js	88	function
+connected/crew.js	89	Our new photo ◇ The old photo
+connected/crew.js	91	Leave
+connected/arrival.js	9	Boxes on the shelf.
+connected/arrival.js	10	Describe the rows ◇ rows. ◇ boxes in each row.
+connected/arrival.js	11	Look again
+connected/arrival.js	15	Your first ship? ◇ “The Flying Pan! We made it out of two chairs.”
+connected/arrival.js	16	Did it fly? ◇ “We pretended it could fly. My helmet was a pot!” ◇ Back
+connected/arrival.js	17	Who flew with you? ◇ “Pip and Nia. They got the two real helmets!” ◇ Back
+connected/arrival.js	18	Back
+connected/arrival.js	19	How do I fly mine? ◇ “You need five parts to fly. Finish three tasks to earn each part. You choose where to start.”
+connected/arrival.js	20	Why train here? ◇ “You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.” ◇ Back
+connected/arrival.js	21	How do I earn an engine? ◇ Back
+connected/arrival.js	22	How can I help? ◇ Back
+connected/arrival.js	23	Back
+connected/arrival.js	24	Why two taps?
+connected/arrival.js	26	“My pilot did that for me. It means ‘Come back safe.’” ◇ Back
+connected/arrival.js	33	The old photo
+connected/arrival.js	35	Earth answered!
+connected/arrival.js	37	taps
+connected/arrival.js	38	“They tapped twice too? That’s how we say ‘Come back safe.’”
+connected/arrival.js	39	“Good. Now you know how to call home when you reach Voltara.”
+connected/arrival.js	40	Back
+connected/arrival.js	43	More questions ◇ “What would you like to know?” ◇ Back
+connected/arrival.js	49	“Two parts on your ship! Can you start the engine and test the shield?”
+connected/arrival.js	50	“Pip sent your Engine Core! Tap your ship to add it.”
+connected/arrival.js	51	“I heard your engine start! You’ll need a shield to fly past rocks.”
+connected/arrival.js	52	“You earned your Engine Core! Go see Pip in Engine Bay.”
+connected/arrival.js	53	“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”
+connected/arrival.js	54	“Let’s see that new shield! Take it over to your ship.”
+connected/arrival.js	55	“You earned your Shield Generator! See Coach Rae in Shield Bay.”
+connected/arrival.js	56	“You fixed Shuttle 3 and started the backup! Can you stop a whole shower of rocks?”
+connected/arrival.js	57	“Thanks for fixing Shuttle 3! Do you know how to keep a shield on during a repair?”
+connected/arrival.js	58	“The backup is running! Can you help Shuttle 3? A rock hit its shield.”
+connected/arrival.js	59	“You stopped those rocks! Can you fix the damage on Shuttle 3?”
+connected/arrival.js	61	“Come back safe, Cadet.” ◇ “Every pilot remembers their first ship.”
+connected/arrival.js	62	Jo taps her screen twice.
+connected/arrival.js	66	Check shield ◇ Repair shield ◇ Continue repair
+connected/arrival.js	67	Shuttle 3 is safe. All five sections of its shield are full.
+connected/arrival.js	68	“A rock hit another ship, Shuttle 3. Can you use this pad to fix its shield? One day you may need to fix yours.”
+connected/arrival.js	69	Practise sharing
+connected/arrival.js	72	Look back ◇ Keep practising ◇ Try it
+connected/arrival.js	73	Practise sharing energy across five sections of a shield.
+connected/arrival.js	75	Show an example ◇ You have 35 tokens. Share them equally across the five parts. How many tokens go on each part?
+connected/arrival.js	76	Back
+connected/arrival.js	79	Check Shuttle 3 ◇ Help Shuttle 3 ◇ Look under the wing
+connected/arrival.js	80	Knock twice
+connected/arrival.js	82	Tap, tap. Jo smiles and taps twice, too.
+connected/arrival.js	86	Engine Core
+connected/arrival.js	87	Test my engine ◇ Add Engine Core
+connected/arrival.js	88	Test my shield ◇ Add Shield Generator
+connected/arrival.js	89	Pip saved the ◇ for
+connected/arrival.js	90	You have your shield. Add it to ◇ ?
+connected/arrival.js	91	of 5 parts added. Try a test on the pad.
+connected/arrival.js	93	More ◇ What else would you like to try?
+connected/arrival.js	98	Test my shield ◇ Add to my ship
+connected/arrival.js	99	of 5 parts added.
+connected/arrival.js	100	You brought the ◇ back to
+connected/arrival.js	102	Your ship ◇ needs five parts to fly. ◇ Shuttle 3 is calling for help. This pad can reach it.
+connected/arrival.js	114	You added the ◇ to ◇ The ◇ protects
+connected/arrival.js	116	Test my shield ◇ Test again
+connected/arrival.js	118	kis-test ◇ new ◇ bounce
+connected/arrival.js	129	of 5 parts added
+connected/arrival.js	130	A shield keeps rocks away from your ship. ◇ The rock bounced off. Your ship is safe!
+connected/arrival.js	140	Engine Core
+connected/arrival.js	142	You added the ◇ to ◇ The engine starts! ◇ stays on the pad.
+connected/arrival.js	144	Test my engine ◇ Test again
+connected/arrival.js	146	kis-test ◇ core-in ◇ core-running
+connected/arrival.js	154	Engine Core
+connected/arrival.js	155	Ready ◇ Running
+connected/arrival.js	159	of 5 parts added
+connected/arrival.js	160	The core gives your engine the power to start. ◇ Water flows through the pipes. Your engine stays cool!
+connected/workshop.js	4	Wrench ◇ Dock star chip
+connected/workshop.js	5	wing ◇ small door ◇ wrench ◇ dockvent ◇ vent ◇ ventchip
+connected/workshop.js	6	Empty.
+connected/workshop.js	12	A wrench. The open end fits around a bolt.
+connected/workshop.js	13	A little star chip from the vent in the Dock.
+connected/workshop.js	15	C5_3
+connected/workshop.js	20	For repairing the robot’s arm.
+connected/workshop.js	21	For opening the vent with the wrench.
+connected/workshop.js	30	Take the
+connected/workshop.js	32	You put the ◇ in your bag.
+connected/workshop.js	34	Leave it here ◇ You leave it here. You can come back for it.
+connected/workshop.js	39	A small door is under the wing.
+connected/workshop.js	40	Open the small door
+connected/workshop.js	43	The little space under the wing is empty.
+connected/workshop.js	44	There’s a wrench inside. Do you want to take it?
+connected/workshop.js	48	The vent is open. Cool air blows out.
+connected/workshop.js	49	A star chip shines inside. Do you want to take it?
+connected/workshop.js	51	Something shines behind the bars.
+connected/workshop.js	52	Try to open it ◇ The bolt is tight. You can’t turn it with your fingers.
+connected/workshop.js	55	“Look! I can wave again!”
+connected/workshop.js	56	How does it feel? ◇ “Much better! I can bend my arm now.”
+connected/workshop.js	57	The robot beeps. “Hello! My arm won’t lift.”
+connected/workshop.js	58	Look at the arm ◇ The arm hangs down. A bolt sticks out at the top.
+connected/workshop.js	59	Can you move? ◇ “I can roll. I can’t wave.”
+connected/workshop.js	60	Talk to the robot ◇ “I waved at every ship today. Then my arm went clunk!”
+connected/workshop.js	72	The bolt is tight. The robot waves.
+connected/workshop.js	79	You tighten the bolt. The robot lifts its arm. “Thanks! I’ll come with you.”
+connected/workshop.js	101	[data-art="robot"]
+connected/shield.js	10	Asteroid Field
+connected/shield.js	21	The ship made it through all four waves.
+connected/shield.js	30	Energy Grid
+connected/shield.js	42	Cargo ship ready. All 24 cells are working. ◇ Backup on. All 12 shield cells are working.
+connected/shield.js	71	The first shield held. A cargo ship needs help too.
+connected/shield.js	72	Next ship
+connected/shield.js	73	Look back
+connected/shield.js	76	“All 24 cells are working. We can take off!” ◇ The cargo ship is waiting for your backup plan.
+connected/shield.js	77	Look back ◇ Keep practising
+connected/shield.js	79	Rocks are heading for a little ship on the screen. ◇ A mechanic calls from the test ship. “I need to fix section D. Can you keep the shield on?”
+connected/shield.js	80	The ship made it through all four waves. ◇ “The backup worked! I can fix D now.”
+connected/shield.js	81	Look back ◇ Keep practising ◇ Try it
+connected/mat-model.js	5	My group ◇ Add 1 ◇ Take 1 back
+connected/mat-model.js	9	Tap a section to place your group. Or try Add 1.
+connected/mat-model.js	10	There are still tokens in the pile. Can you use them all?
+connected/mat-model.js	11	Some sections have more. How could you move a token?
+connected/mat-model.js	12	Count one section. How many are in it?
+connected/mat-model.js	13	Your groups match each other. Does your number match one group?
+connected/mat-model.js	27	Choose your group size first. Or try Add 1.
+connected/mat-model.js	28	That section already has your group.
+connected/mat-model.js	29	There are too few tokens left for that group.
+connected/mat-model.js	32	The pile is empty. Take 1 back to move a token.
+connected/mat-model.js	35	That section is empty.
+connected/mat.js	3	top right ◇ right ◇ bottom ◇ left ◇ top left
+connected/mat.js	10	M ◇ A81 81 0 0 1 ◇ L ◇ A184 184 0 0 0 ◇ Z
+connected/mat.js	11	section, ◇ token ◇ tokens
+connected/mat.js	18	" cy=" ◇ " r="
+connected/mat.js	22	" aria-label="
+connected/mat.js	31	Damaged test shuttle ◇ My ship
+connected/mat.js	38	Rocks hit this test shuttle. Where did they get through?
+connected/mat.js	39	Every side has the same protection. ◇ Share all 35 tokens equally across the five sections.
+connected/mat.js	48	Shield practice
+connected/mat.js	56	[role=button]
+connected/mat.js	62	No dents here. Look for a section with fewer tokens.
+connected/mat.js	65	You found a weak side.
+connected/mat.js	66	The rocks got through where there were fewer tokens.
+connected/mat.js	67	Try my shield
+connected/mat.js	76	Enter
+connected/mat.js	83	35 tokens · 5 sections
+connected/mat.js	84	Two sections have too few tokens. Tap either one.
+connected/mat.js	88	Balanced!
+connected/mat.js	89	You put ◇ tokens on each of the five sides. All 35 are in place.
+connected/mat.js	90	The five lights on your pad have turned green.
+connected/mat.js	96	1 token left ◇ tokens left
+connected/mat.js	102	How many in each?
+connected/mat.js	108	Erase a digit to change your number.
+connected/mat.js	109	Tap a section to put your group there.
+connected/mat.js	113	Erase one digit
+connected/mat.js	115	Clear
+connected/mat.js	118	Choose a number. Tap a section to give it that many tokens. ◇ Tap a section to add one token. ◇ Tap a section to take one token back.
+connected/mat.js	124	Check
+connected/mat.js	132	Try a smaller set
+connected/mat.js	133	Share 6 tokens between 3 ships. Give each ship one token at a time.
+connected/mat.js	136	Give one to each
+connected/mat.js	138	All shared
+connected/mat.js	139	Ship
+connected/mat.js	141	How many does each ship have? Can you try that with five sections?
+connected/mat.js	145	Start over?
+connected/mat.js	146	This puts all the tokens back and clears your number.
+connected/mat.js	147	Yes, start over
+connected/mat.js	151	Back to my shield ◇ Keep my work
+connected/mat.js	157	Help
+connected/mat.js	158	Start over
+connected/mat.js	161	Backspace
+connected/mat.js	162	Backspace
+connected/repair.js	6	Shield repair
+connected/repair.js	17	tested
+connected/repair.js	18	Shuttle 3 passed the shield test. ◇ Shuttle 3 has a full shield.
+connected/circuit-model.js	60	Connect three wires first. ◇ Too many wires. Tap a wire to disconnect it.
+connected/circuit-model.js	63	of 3 match. Check the place of each digit.
+connected/circuit.js	12	H34q6 0 9 5t11 3l12 -7h20
+connected/circuit.js	17	The landing lights are off. Two boards control them.
+connected/circuit.js	18	One row of landing lights is on. The other is still dark.
+connected/circuit.js	19	Both rows of landing lights are on.
+connected/circuit.js	24	Look back ◇ Keep practising ◇ Try it
+connected/circuit.js	31	Both rows are lit. A pilot can see where to land. ◇ Connect one wire for each digit. Tap again to disconnect.
+connected/circuit.js	42	Extra board ◇ Both rows are lit ◇ Board ◇ of 2
+connected/circuit.js	43	strong ◇ Four digits ◇ Lights on ◇ Landing lights
+connected/circuit.js	53	" x="
+connected/circuit.js	60	Review 1,432 ◇ Try 1,432
+connected/circuit.js	68	One row is lit. The digits have moved. Wire the new number.
+connected/circuit.js	69	Back to the lights
+connected/racks-model.js	36	A counter has no partner. Did a spare start a new row?
+connected/racks-model.js	37	One or more counters need a partner. Where could a spare finish a pair?
+connected/racks.js	3	Red ◇ Blue ◇ Green ◇ Gold ◇ White
+connected/racks.js	20	All five racks are locked. Every counter has a partner.
+connected/racks.js	22	The cannons fire in pairs. A single shot pushes the ship sideways.
+connected/racks.js	23	Look back ◇ Keep practising ◇ Try it
+connected/racks.js	28	Make pairs in every rack. Tap to add a spare. Tap again to take it back.
+connected/racks.js	42	rack, ◇ counters ◇ and a spare
+connected/racks.js	44	rack, ◇ counters, spare
+connected/racks.js	64	Both cannons can fire together.
+connected/racks.js	69	none
+connected/racks.js	71	Two counters side by side make a pair. The + marks a spare.
+connected/racks.js	72	Help
+connected/racks.js	77	Help ◇ Hide help
+connected/racks.js	80	gold ◇ Lock the racks
+connected/plugs.js	4	Diamond ◇ Circle ◇ Triangle ◇ Square
+connected/plugs.js	5	Every plug fits. The engine test light is on.
+connected/plugs.js	28	The test light is off. Each socket needs a plug of the same shape.
+connected/plugs.js	29	Look back ◇ Keep counting ◇ Look inside
+connected/plugs.js	35	Engine plugs
+connected/plugs.js	45	strong
+connected/plugs.js	56	Tap a socket to mark it. Tap again to undo.
+connected/plugs.js	75	Erase
+connected/plugs.js	77	Help
+connected/plugs.js	83	Test plugs
+connected/plugs.js	87	Choose a number for each shape.
+connected/plugs.js	97	Show marks ◇ Hide marks
+connected/plugs.js	99	All four kinds fit. ◇ Your marks are hidden.
+connected/plugs.js	100	Solid shapes are plugs. Outlines are empty. ◇ Tap a socket to mark it. Tap again to undo.
+connected/plugs.js	105	socket ◇ , plugged ◇ , empty
+connected/plugs.js	114	plugs, ◇ blank ◇ , spares left
+connected/plugs.js	116	Spare
+connected/plugs.js	118	Number of ◇ plugs
+connected/plugs.js	121	Hide help ◇ Help
+connected/plugs.js	125	Pick one shape. Count across each row. Mark each one as you go.
+connected/plugs.js	126	Engine Plugs complete. One Engine task.
+connected/plugs.js	127	Choose a shape, then tap a number.
+connected/plugs.js	128	Some sockets are empty. Some plugs are left over.
+connected/plugs.js	129	Which sockets still need a plug? ◇ Which plugs are left over?
+connected/plugs.js	133	Every plug fits! ◇ How many plugs of each shape do you need?
+connected/plugs.js	134	Light on ◇ Light off
+connected/heat.js	3	Water is flowing. All four pipes are cool.
+connected/heat.js	14	M ◇ l4 3-4 3
+connected/heat.js	20	double ◇ Keep testing ◇ Look back ◇ Keep scanning ◇ Scan pipes
+connected/heat.js	21	The engine is hot. Water cools the pipes.
+connected/heat.js	23	Heat scan
+connected/starmap.js	10	" x=" ◇ " y="
+connected/starmap.js	16	All three lights are on! Star Map counts as one Engine task.
+connected/starmap.js	17	Keep the engine cool all the way home. Each flight lights one lamp. Light all three to finish one Engine task.
+connected/starmap.js	18	Look back ◇ Keep flying ◇ Try a flight
+connected/starmap.js	19	Star Map
+connected/fuel.js	9	M
+connected/fuel.js	16	route selected. You landed with ◇ units of fuel.
+connected/fuel.js	17	Your flight plan is saved. ◇ Which route leaves the most fuel at Voltara? Test the routes here.
+connected/fuel.js	18	Look back ◇ Keep testing ◇ Test routes
+connected/fuel.js	19	Fuel Calculation
+connected/signal.js	10	M ◇ H89
+connected/signal.js	11	M ◇ L
+connected/signal.js	19	Scout is missing. Its last photo is on the flight map. ◇ The star marks Scout’s last message. We still haven’t heard from Scout. ◇ Your star map is still open.
+connected/signal.js	20	Look closer ◇ Look back ◇ Keep tracing
+connected/signal.js	21	Scout’s last photo
+connected/signal.js	30	“Scout sent us a photo every month. I keep hoping another one will come.”
+connected/signal.js	31	“Thanks for marking that star. I’ll keep listening for Scout.”
+connected/signal.js	32	Back
+connected/allocation.js	18	You tested the radio. Earth heard you.
+connected/allocation.js	19	The five robots carry your voice to Earth.
+connected/allocation.js	20	The practice robots are ready. Now test the radio to Earth.
+connected/allocation.js	21	The big batteries won’t fit these robots. Can you swap them for smaller ones with the same power?
+connected/allocation.js	22	Look back ◇ Radio crew ◇ Keep helping ◇ Help the robots
+connected/allocation.js	23	Battery swap
+connected/emergency.js	5	The ribbon is flying. The air pumps work on spare power.
+connected/emergency.js	6	Life support is on. The air pumps are still off.
+connected/emergency.js	7	What if your ship loses power? Help Lamp Bot test the spare batteries.
+connected/emergency.js	20	)" d="M0 0Q-16 -19 -4 -21Q7 -21 3 -11Z" fill="
+connected/emergency.js	31	Look back ◇ Keep testing ◇ Test spare power
+connected/emergency.js	32	Emergency Power
+connected/target.js	6	live ◇ Your round is waiting. ◇ The wall kept your last throw.
+connected/target.js	7	The target wall powers the model ship. Both cannons need the same power.
+connected/target.js	8	Open the wall ◇ Try it
+connected/target.js	11	Target practice
+connected/target.js	23	Both cannons are ready. You can test the model ship.
+connected/target.js	43	The model is ready. Each cannon has ◇ units of power. ◇ Only one cannon has power.
+connected/target.js	44	Fire one
+connected/target.js	45	Fire both
+connected/target.js	49	Both cannons fire together. The ship stays straight. ◇ One cannon fires. The ship turns.
+connected/lock.js	5	Practice cannons
+connected/lock.js	14	Both practice cannons hit their targets. ◇ The practice cannons are unlocked.
+connected/exhibit.js	6	" fill=" ◇ " stroke=" ◇ " stroke-width="
+connected/exhibit.js	9	" cy=" ◇ " r=" ◇ " fill=" ◇ " stroke=" ◇ " stroke-width="
+connected/exhibit.js	18	Shield
+connected/exhibit.js	42	Engine Core
+connected/exhibit.js	62	Navigation
+connected/exhibit.js	84	Weapons
+connected/exhibit.js	128	Engine Core ◇ It starts your engine for takeoff.
+connected/exhibit.js	129	It shows you the way to Voltara.
+connected/exhibit.js	130	It blocks rocks in space.
+connected/exhibit.js	131	Your cannons fire in pairs.
+connected/exhibit.js	132	It powers your lights and radio.
+connected/exhibit.js	139	exhibit-name
+connected/exhibit.js	140	exhibit-job
+connected/exhibit.js	144	Back to bay
+connected/exhibit.js	148	HP = health points ◇ More helps you last longer.
+connected/exhibit.js	149	AP = attack points ◇ More helps you hit harder.
+connected/exhibit.js	153	" aria-pressed="false" style="--tier:
+connected/exhibit.js	154	health points,
+connected/exhibit.js	157	HP ◇ AP
+connected/exhibit.js	160	Tap a picture to compare.
+connected/exhibit.js	161	Standard or Lucky Draw?
+connected/exhibit.js	162	[data-variant]
+connected/exhibit.js	169	Back to comparison ◇ Standard or Lucky Draw?
+connected/exhibit.js	172	Engine Core
+connected/exhibit.js	173	Finish three Engine tasks. Pip offers Standard or one draw. Two jobs are here. Try the Star Map in the Survey Room.
+connected/exhibit.js	174	Shield ◇ You can compare them here. Today you can earn the Engine Core and Shield Generator.
+connected/exhibit.js	175	You changed this draw. Standard or stronger. ◇ gold chances in ten.
+connected/exhibit.js	176	Finish three Shield tasks. Coach Rae offers Standard or a draw. You could get a weaker shield, the same one or a stronger one.
+connected/exhibit.js	186	Adds ◇ HP and ◇ AP to your ship.
+connected/exhibit.js	187	Compared with Standard ◇ HP · ◇ AP
+connected/display-walls.js	4	Engine Core ◇ Navigation ◇ Shield ◇ Weapons ◇ Power
+connected/display-walls.js	10	display
+connected/display-walls.js	13	display_ ◇ display ◇ wall display ◇ parts display ◇ pictures
+connected/display-walls.js	16	Four versions of the
+connected/display-walls.js	40	M ◇ l4 -2
+connected/display-walls.js	48	) scale( ◇ ) matrix(1
+connected/chance-lesson.js	22	" transform="translate(0 18)" fill="#0c2843" stroke="
+connected/chance-lesson.js	32	chance-lesson
+connected/chance-lesson.js	36	Each card has the same chance in your Shield draw.
+connected/chance-lesson.js	37	Mark cards as you count
+connected/chance-lesson.js	39	" aria-label="
+connected/chance-lesson.js	43	What fraction of the cards are gold?
+connected/chance-lesson.js	45	Gold
+connected/chance-lesson.js	46	out of
+connected/chance-lesson.js	47	Total
+connected/chance-lesson.js	48	Erase last digit
+connected/chance-lesson.js	55	Number pad
+connected/chance-lesson.js	59	Go back
+connected/chance-lesson.js	60	Hint
+connected/chance-lesson.js	61	Check
+connected/chance-lesson.js	68	Gold ◇ Total ◇ Chance of gold
+connected/chance-lesson.js	72	[data-field]
+connected/chance-lesson.js	75	percent ◇ blank
+connected/chance-lesson.js	76	strong ◇ ?
+connected/chance-lesson.js	95	Tap the box to start again.
+connected/chance-lesson.js	101	Gold
+connected/chance-lesson.js	106	percent ◇ Tap ◇ next.
+connected/chance-lesson.js	107	blank ◇ percent
+connected/chance-lesson.js	111	Yes! Here’s your chance of gold.
+connected/chance-lesson.js	112	out of
+connected/chance-lesson.js	113	Each card has a 10% chance.
+connected/chance-lesson.js	117	Turn 1 red card gold ◇ Turn 2 red cards gold
+connected/chance-lesson.js	118	out of ◇ equals ◇ percent.
+connected/chance-lesson.js	125	Before
+connected/chance-lesson.js	127	[data-action="turn"]
+connected/chance-lesson.js	128	What’s the chance of gold now?
+connected/chance-lesson.js	131	[data-token]
+connected/chance-lesson.js	137	Gold star, was a red triangle
+connected/chance-lesson.js	138	gold ◇ red
+connected/chance-lesson.js	140	[data-field="gold"]
+connected/chance-lesson.js	141	Gold now
+connected/chance-lesson.js	142	[data-field="total"]
+connected/chance-lesson.js	145	Count the gold stars again.
+connected/chance-lesson.js	147	Before, ◇ out of ◇ was ◇ percent.
+connected/chance-lesson.js	152	What percent is gold now?
+connected/chance-lesson.js	154	Yes, that’s how many stars. What percent is that?
+connected/chance-lesson.js	156	Try again. Count all the stars, even the new ones.
+connected/chance-lesson.js	161	How many gold stars do you see?
+connected/chance-lesson.js	162	How many cards are there in all?
+connected/chance-lesson.js	163	Try Gold again. Count just the stars.
+connected/chance-lesson.js	167	Try Total again. Count both rows. Type the whole number.
+connected/chance-lesson.js	182	marked ◇ unmarked
+connected/chance-lesson.js	183	Enter
+connected/chance-lesson.js	186	hint ◇ percent
+connected/chance-lesson.js	187	1 out of 10 is 10%. Count by tens for the gold stars.
+connected/chance-lesson.js	188	Count stars for Gold. Count both rows for Total.
+connected/chance-lesson.js	195	Tap a card to mark it as you count.
+connected/coach.js	5	Shield ◇ Engine Core
+connected/coach.js	10	coach-title
+connected/coach.js	12	[data-coach="
+connected/coach.js	13	HP = health points · AP = attack points
+connected/coach.js	14	HP ◇ AP
+connected/coach.js	21	Pip ◇ Coach Rae ◇ · 3 of 3
+connected/coach.js	23	added ◇ later ◇ Later
+connected/coach.js	37	" role="img" aria-label="
+connected/coach.js	42	the same
+connected/coach.js	48	1 red card ◇ 2 red cards
+connected/coach.js	50	No red left! You can draw ◇ Standard ◇ or a stronger shield.
+connected/coach.js	51	Take ◇ Standard ◇ for sure. Or draw once. You might gain health but lose attack, or the other way round.
+connected/coach.js	52	Take ◇ Standard ◇ for sure. Or draw one card. Your shield could be
+connected/coach.js	53	out of 10 = ◇ % chance of Nova. ◇ One draw. ◇ cards aren’t gold.
+connected/coach.js	54	challenge ◇ Try a challenge ◇ Turn ◇ gold for this draw only.
+connected/coach.js	55	Choose your Engine Core ◇ You kept the ships safe! ◇ You earned a shield!
+connected/coach.js	57	" style="--tier: ◇ " aria-pressed="false"
+connected/coach.js	58	, out of this draw ◇ health points,
+connected/coach.js	64	Tap a core to compare. It starts your engine. ◇ You earned a Shield Generator. ◇ Tap a shield to compare.
+connected/coach.js	66	Gold wins ◇ Stellar ◇ Nova
+connected/coach.js	69	safe ◇ Take Standard ◇ draw ◇ Lucky Draw
+connected/coach.js	70	[data-shield]
+connected/coach.js	76	The strongest shield.
+connected/coach.js	78	Guaranteed if you take Standard. ◇ HP, ◇ AP vs Standard.
+connected/coach.js	79	Out of this draw.
+connected/coach.js	83	Shield challenge
+connected/coach.js	98	Card battles · ◇ HP · ◇ AP
+connected/coach.js	101	For ◇ Walk to the Arrival Dock. Tap your ship to add it.
+connected/coach.js	102	later ◇ Later ◇ carry ◇ Take my ◇ add ◇ Add to my ship
+connected/coach.js	104	safe ◇ Your ◇ Lucky Draw
+connected/coach.js	117	coach-title
+connected/coach.js	137	Engine added! ◇ Shield added!
+connected/coach.js	141	You added the ◇ to ◇ It powers your engine. ◇ It blocks rocks in space. ◇ All five parts help your ship in card battles.
+connected/coach.js	142	of 5 parts added ◇ done ◇ Back to bay
+connected/shield-award.js	4	Engine Plugs ◇ Alien Artifacts ◇ Engine Bay ◇ Count sockets by shape
+connected/shield-award.js	5	For matching every plug to a socket in Engine Bay.
+connected/shield-award.js	6	Heat Scan ◇ Alien Species ◇ Engine Bay ◇ Make a bar graph and compare two quantities
+connected/shield-award.js	7	For finding the hottest pipe and cooling the engine in Engine Bay.
+connected/shield-award.js	8	Star Map ◇ Survey Room ◇ Add cooling costs and choose a route within a limit
+connected/shield-award.js	9	For keeping the engine cool on all three Star Map flights in the Survey Room.
+connected/shield-award.js	31	Engine Core
+connected/shield-award.js	37	Shield Calibration ◇ Arrival Dock ◇ Balance and share energy equally
+connected/shield-award.js	38	For repairing Shuttle 3’s shield at the Arrival Dock.
+connected/shield-award.js	39	Asteroid Field ◇ Shield Bay ◇ Count cells and match rows and columns
+connected/shield-award.js	40	For stopping all four waves in the Asteroid Field in Shield Bay.
+connected/shield-award.js	41	Energy Grid ◇ Shield Bay ◇ Share cells equally and compare the change
+connected/shield-award.js	42	For restoring backup power to the Energy Grid in Shield Bay.
+connected/shield-award.js	44	Shield
+connected/shield-award.js	47	Shield
+connected/shield-award.js	70	Completed
+connected/shield-award.js	77	· help opened
+connected/shield-award.js	78	· example opened
+connected/shield-award.js	92	For the ◇ task, in the ◇ Shield ◇ Engine ◇ Bay.
+connected/shield-award.js	134	Shield
+connected/shield-award.js	136	your ship
+connected/shield-award.js	147	Shield
+connected/award-room.js	19	_front
+connected/award-room.js	23	protects your ship from rocks.
+connected/award-room.js	24	Your ◇ is ready. Add it to your ship at the Arrival Dock.
+connected/award-room.js	25	Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.
+connected/award-room.js	26	Shield Generator · ◇ of 3 tasks complete.
+connected/award-room.js	30	Engine Core ◇ starts your engine.
+connected/award-room.js	31	Your ◇ Engine Core ◇ is ready. Add it to your ship at the Arrival Dock.
+connected/award-room.js	32	Engine Core · 3 of 3 tasks complete. See Pip in Engine Bay.
+connected/award-room.js	33	Engine Core · ◇ of 3 tasks complete.
+connected/award-room.js	36	Your engine is ready. Tap your ship at the Arrival Dock to test it.
+connected/award-room.js	38	Find Pip in Engine Bay. Check the plugs and cool the pipes.
+connected/award-room.js	39	In Engine Bay, find the panel with shapes. Each socket needs a plug.
+connected/award-room.js	40	In Engine Bay, look for hot spots on the pipes. Can you cool them?
+connected/award-room.js	41	Can you keep the engine cool in flight? Try the Star Map in the Survey Room.
+connected/award-room.js	45	Engine Core
+connected/award-room.js	46	2 of 5 parts added. Both tests are ready at the dock. The other bays are for practice today.
+connected/award-room.js	51	1 of 5 parts added. Meet Pip in Engine Bay to start your Engine Core.
+connected/award-room.js	52	1 of 5 parts added. For a shield, tap your ship and choose “Help Shuttle 3”.
+connected/award-room.js	55	Need a clue? Ask Coach Rae in Shield Bay. ◇ Try your ship at the Arrival Dock for another task.
+connected/award-room.js	56	Choose your first part. Meet Pip in Engine Bay or Coach Rae in Shield Bay. Three tasks earn one part.
+connected/award-room.js	60	At the Arrival Dock, tap your ship. Choose “Help Shuttle 3” to fix another ship’s shield.
+connected/award-room.js	61	In Shield Bay, look for the screen with rocks and the grid of lights.
+connected/award-room.js	62	In Shield Bay, can you protect the ship on the screen with rocks?
+connected/award-room.js	63	A mechanic needs backup power. Look for the grid of lights in Shield Bay.
+connected/award-room.js	75	Engine Core ◇ Shield Generator
+connected/award-room.js	76	Congratulations! You earned your ◇ Pip in Engine Bay. ◇ Coach Rae in Shield Bay.
+connected/award-room.js	77	One more task to earn this part. ◇ Two more tasks to earn this part.
+connected/award-room.js	78	of 3 tasks complete.
+connected/award-room.js	91	_front
+connected/award-room.js	92	Pip says, “I saved your engine for you.”
+connected/award-room.js	93	Pip says, “You earned your Engine Core! It gives your ship the power to start its engine.”
+connected/award-room.js	94	See my engine ◇ Choose my engine
+connected/award-room.js	95	Talk to Pip ◇ Later
+connected/award-room.js	101	“Your engine can start! Try it at the dock.”
+connected/award-room.js	102	“You kept the engine cool in flight!” ◇ “The engine needs plugs to start and water to stay cool.”
+connected/award-room.js	103	What can I try?
+connected/award-room.js	104	Pip says, ◇ Leave
+connected/award-room.js	109	“Your ◇ is on your ship. Now you can test it at the dock!”
+connected/award-room.js	116	Coach Rae says, “A shield stops rocks from hitting your ship.”
+connected/award-room.js	117	Can I help?
+connected/award-room.js	118	What are those pictures? ◇ “Those are four kinds of shields. Look for the four pictures on the left.”
+connected/award-room.js	119	Leave
+connected/award-room.js	124	kis-course
+connected/award-room.js	126	of 5 parts added
+connected/award-room.js	129	Engine Core
+connected/award-room.js	130	Shield Generator
+connected/award-room.js	137	On your ship ◇ of 3 tasks complete
+connected/award-room.js	139	See Pip in Engine Bay. ◇ See Coach Rae in Shield Bay.
+connected/connect.js	7	Look closer
+connected/connect.js	12	Back to the room
+connected/connect.js	13	return
+connected/connect.js	26	my mug ◇ parcel ◇ steps ◇ crate ◇ switch ◇ poster
+connected/connect.js	61	msg
+connected/connect.js	64	msg
+connected/connect.js	65	Tap something you notice.
+connected/connect.js	75	gold
+connected/connect.js	77	Leave ◇ Maybe later ◇ Back to Launch Bay ◇ Close
+connected/connect.js	84	The ladder leads up to Survey. ◇ The ladder leads down to the Old Store.
+connected/connect.js	85	Climb up ◇ Climb down ◇ _grille
+connected/connect.js	86	A scrap of paper flaps in the breeze. The grille opens from the other side.
+connected/connect.js	87	A scrap of paper flaps beside a yellow handle.
+connected/connect.js	88	Lift the yellow handle
+connected/connect.js	90	Cool air rushes in. Muddy boot prints go up the ladder.
+connected/connect.js	91	Climb up
+connected/connect.js	101	· Tap a person or thing · Cancel ×
+connected/connect.js	113	kis ◇ mustard ◇ quest ◇ other
+connected/connect.js	114	Jo’s moon card. It’s yours now.
+connected/connect.js	118	★
+connected/connect.js	119	l56 4
+connected/connect.js	125	A2_1 ◇ A1_4 ◇ A2_3 ◇ A2_2 ◇ Jar ◇ A2_5 ◇ C5_3
+connected/connect.js	175	_grille
+connected/connect.js	183	small
+connected/connect.js	184	Close the map. Walk through a door.
+connected/connect.js	197	cadet
+connected/connect.js	200	dock
+connected/connect.js	209	wall display ◇ parts display
+connected/connect.js	244	dock ◇ pushed
+connected/connect.js	249	nav_power ◇ The lift needs cargo. The trolley is by the back wall.
+connected/connect.js	262	hill ◇ water
+connected/draw.js	9	(prefers-reduced-motion: reduce)
+connected/paint/people.js	3	Sal ◇ “I brought a little of the island home.”
+connected/paint/people.js	4	Where is it? ◇ “I left a sealed jar on the table in the Survey Room. You can tilt it to see inside.”
+connected/paint/people.js	5	Why are your boots muddy? ◇ “I walked up the hill to get a better look. I even got mud on a photo!”
+connected/paint/people.js	8	A4_3 ◇ B4_4 ◇ B4_6
+connected/paint/people.js	9	B6_5 ◇ B6_8
+connected/paint/people.js	10	A5_2 ◇ B5_2
+connected/paint/people.js	11	A5_3 ◇ B5_3
+connected/paint/people.js	12	B6_1 ◇ B6_3
+connected/paint/people.js	17	B1_
+connected/paint/people.js	22	C2_ ◇ C1_
+connected/paint/dining.js	6	" rx=" ◇ " ry=" ◇ " fill="#10233d" opacity="
+connected/paint/dining.js	12	Fridge-open ◇ Fridge-closed
+connected/paint/dining.js	13	Jar
+connected/paint/dining.js	14	A6_6 ◇ A6_5 ◇ Bea-front
+connected/paint/dining.js	17	Counter
+connected/paint/dining.js	20	Mug
+connected/paint/dining.js	22	Star ◇ Stripe ◇ Moon ◇ Dots ◇ mug-
+connected/paint/dining.js	24	A1_1
+connected/paint/dining.js	26	Booth
+connected/paint/dining.js	28	Toast
+connected/paint/dining.js	48	) scale(1
+connected/paint/props.js	6	" preserveAspectRatio="none" x=" ◇ " y=" ◇ " width=" ◇ " height=" ◇ " href="
+connected/paint/props.js	11	A7
+connected/paint/props.js	12	B2
+connected/paint/props.js	13	C4
+connected/paint/props.js	14	A2_6
+connected/paint/props.js	15	C5_6 ◇ C5_5
+connected/paint/props.js	16	A2_1
+connected/paint/props.js	20	C5_4
+connected/paint/props.js	22	A2_5
+connected/paint/props.js	23	C5_2
+connected/paint/props.js	24	A2_4
+connected/paint/props.js	25	A4_2 ◇ B4_3
+connected/paint/props.js	27	A1_3 ◇ Jar
+connected/paint/props.js	28	A1_4
+connected/paint/props.js	29	A1_2
+connected/paint/props.js	30	A1_5
+connected/paint/props.js	32	A2_3
+connected/paint/props.js	33	A2_2
+connected/paint/props.js	34	A2_2
+connected/paint/props.js	36	A3_1 ◇ A3_3
+discoveries/story.js	1	use strict
+discoveries/story.js	9	save ◇ Story trial · This tab only
+discoveries/story.js	11	actions
+discoveries/story.js	13	gold
+discoveries/story.js	18	msg ◇ actions
+discoveries/story.js	21	Tap something you notice.
+discoveries/story.js	22	Leave
+discoveries/story.js	25	h1
+discoveries/story.js	32	spot- ◇ print ◇ Old photo ◇ loose ◇ Steps ◇ mine ◇ mug ◇ poster ◇ Light switch
+discoveries/story.js	45	tunnel ◇ dock ◇ It’s too dark to see the next step.
+discoveries/story.js	46	power ◇ The trolley is in the way. The lift is still here.
+discoveries/story.js	47	club ◇ It’s locked.
+discoveries/story.js	52	Gold stars mark rooms with things left to find. ◇ You are in the ◇ Close
+discoveries/story.js	55	repeat(
+discoveries/story.js	58	/ span 1 / span
+discoveries/story.js	59	here ◇ wide ◇ nav ◇ gate
+discoveries/story.js	62	★
+discoveries/story.js	68	There’s nothing else here.
+discoveries/story.js	69	Take ◇ is in your bag.
+discoveries/story.js	70	A2_1 ◇ A2_2 ◇ A2_3 ◇ A1_4
+discoveries/story.js	73	magnet ◇ Magnet on string
+discoveries/story.js	74	A dusty badge from the chest. ◇ A copy of the photo marked “Our first crew”. ◇ A small magnet. There’s a loop at the bottom. ◇ A long piece of blue string. ◇ The magnet held the steel clip. The card is plastic.
+discoveries/story.js	75	A star chart. It has a thin edge. ◇ A little steel key. There’s a cup on it. ◇ A yellow jar of mustard. ◇ A moon on the front. Two chairs and a cooking pot on the back.
+discoveries/story.js	81	What would you like to look at? ◇ Your bag is empty. ◇ Close
+discoveries/story.js	86	Use
+discoveries/story.js	87	Tap a person or an object. ◇ Cancel
+discoveries/story.js	89	Untie
+discoveries/story.js	90	Join with…
+discoveries/story.js	91	What would you like to join it to?
+discoveries/story.js	92	They won’t stay together. ◇ Bag
+discoveries/story.js	93	The string is tied to the loop. ◇ Use ◇ Where will you try it? ◇ Cancel ◇ magnet ◇ Bag
+discoveries/story.js	94	Cancel
+discoveries/story.js	97	Back
+discoveries/story.js	98	magnet ◇ The knot feels tight. ◇ keepsake ◇ Jo’s moon card. It’s yours now.
+discoveries/story.js	101	jo ◇ Jo looks at the card. “My moon card! Where did you find it?” ◇ Share the mustard with Kit?
+discoveries/story.js	104	jo ◇ Give it back ◇ Share
+discoveries/story.js	108	“You remembered! Would you like half of my sandwich?” ◇ “How did you know I love mustard? I’ll save half of my sandwich for you.”
+discoveries/story.js	110	Kit unties the bag. “Thanks for the mustard! Would you like the string? I’m finished with it.”
+discoveries/story.js	111	Take ◇ parcel ◇ You put the string in your bag.
+discoveries/story.js	112	Leave ◇ Kit leaves the string by the sandwich.
+discoveries/story.js	114	“It’s my favourite. Thank you for bringing it back.” ◇ Tell me about it ◇ See you
+discoveries/story.js	117	Not now
+discoveries/story.js	120	“I still have my moon card.” ◇ Tell me about it
+discoveries/story.js	121	“Where will you take our moon card first?” ◇ Voltara ◇ “Then look for the river from the sky.”
+discoveries/story.js	124	“A pilot gave me this on my first flight. May I give it to you for yours?”
+discoveries/story.js	125	Yes, please
+discoveries/story.js	127	Jo puts the card in your hand. “It’s yours. Tell me where you take it.”
+discoveries/story.js	129	Keep it, Jo ◇ Jo slips the card into her pocket. “I’ll keep it safe.”
+discoveries/story.js	137	keepsake ◇ jo ◇ “It’s yours now, pilot.”
+discoveries/story.js	138	keepsake ◇ kit ◇ “It’s not mine. Who wears a pot on their head?”
+discoveries/story.js	141	The desk reads your chart and gives it back. Small stars appear on the map. ◇ Map ◇ map
+discoveries/story.js	154	string ◇ well ◇ The string touches the key. It slips off.
+discoveries/story.js	155	card ◇ door ◇ There’s a keyhole here. No slot for a card.
+discoveries/story.js	156	kit ◇ jo ◇ “No thanks. You keep it.”
+discoveries/story.js	157	That didn’t work. You still have it.
+discoveries/story.js	160	Click! The steel key sticks to the magnet. ◇ The magnet stops here. The key is still below it. ◇ Look at the key ◇ well
+discoveries/story.js	163	none
+discoveries/story.js	166	A2_1
+discoveries/story.js	167	A2_3
+discoveries/story.js	169	h41v9m-9 0v-9
+discoveries/story.js	179	Read the instructions ◇ (Preview only.)
+discoveries/story.js	182	note ◇ Someone wrote, “Count the boxes in the stack.”
+discoveries/story.js	183	stack ◇ The boxes are stacked in equal rows.
+discoveries/story.js	185	A magnet lies on the shelf. It has a small loop.
+discoveries/story.js	186	What’s the secret code?
+discoveries/story.js	187	numeric ◇ Code ◇ actions
+discoveries/story.js	188	The locker stays shut. ◇ Try again
+discoveries/story.js	190	Enter ◇ Open ◇ Leave
+discoveries/story.js	193	There’s a bottle of milk on the top shelf and a few apples below.
+discoveries/story.js	194	You spot a jar of mustard in the fridge. Would you like to take it?
+discoveries/story.js	195	Yes, take it ◇ You put the mustard in your bag.
+discoveries/story.js	196	No, leave it ◇ You leave the mustard in the fridge.
+discoveries/story.js	198	mugs ◇ Four mugs sit in a row. Each one has a different mark, so the crew can tell them apart. ◇ Look underneath ◇ You find two names under the mugs. Jo’s name is under the star, and Bea’s is under the three dots.
+discoveries/story.js	203	The switch is on. The lamp is still glowing.
+discoveries/story.js	204	One corner lifts in the breeze. ◇ Look behind it ◇ A switch with a little lamp on it. ◇ Press
+discoveries/story.js	205	Click. A soft light shines through a crack in the floor.
+discoveries/story.js	207	lamp ◇ A warm lamp. Someone drew a tiny ship on the glass.
+discoveries/story.js	208	pipe ◇ A coil of hose. It smells like an old garden shed.
+discoveries/story.js	209	trail ◇ A trail of small boot prints leads around the corner. ◇ Follow the tracks ◇ tunnel_store
+discoveries/story.js	210	A dusty badge lies inside the chest.
+discoveries/story.js	212	You sit in the pilot’s seat and hold the plate like a steering wheel. From here, you can see Earth.
+discoveries/story.js	213	There’s a chair leg under the curtain. ◇ Pull it back ◇ Two chairs face a picture of Earth. The corner of a photo sticks out beside them.
+discoveries/story.js	214	cable ◇ The cable ends at a lamp by the curtain.
+discoveries/story.js	218	The photo is on its side. Kit wrote “Trees?” on the back. ◇ Rotate the photo ◇ From high above, the island looks like a bent finger. What could that green patch be? ◇ photo
+discoveries/story.js	221	Why did you write “Trees”? ◇ “That green patch looked like a forest to me. What do you think?”
+discoveries/story.js	222	“I saved half of my sandwich for you. It tastes much better with mustard!” ◇ What are you drawing?
+discoveries/story.js	223	Kit has opened the lunch bag and is getting ready to eat a cheese sandwich. ◇ Kit adds a wing to the ship on the lunch bag. “I think I forgot something.” ◇ What’s for lunch? ◇ Can I see?
+discoveries/story.js	226	Kit has saved the other half of the sandwich for you. ◇ Kit left the blue string beside the sandwich. You could take it with you.
+discoveries/story.js	227	A blue string holds Kit’s lunch bag shut. Someone drew a little ship on the paper. ◇ What’s inside? ◇ Ask about the knot
+discoveries/story.js	229	grate ◇ A key card with a steel clip rests on the bars. ◇ Just under the bars, a steel clip holds a plastic card.
+discoveries/story.js	230	well ◇ A steel key lies on the edge. A tiny cup is cut into it. ◇ A little key shines at the bottom. Your hand can’t reach it. ◇ Look closer ◇ It’s a long way down. There’s a tiny cup on the key.
+discoveries/story.js	231	drawer ◇ There’s a star chart inside. ◇ A thin slot runs across the drawer.
+discoveries/story.js	232	console ◇ Someone painted a star above the slot beside the flight controls.
+discoveries/story.js	233	door ◇ The door swings open. ◇ Go in ◇ launch_club ◇ A small cup is carved above the keyhole.
+discoveries/story.js	235	found ◇ “Dock to Launch. Lou picked up that boot. Over!”
+discoveries/story.js	237	“Dock to Launch. I found a white boot with a red lace under a seat on the shuttle. Does anyone know who lost it?”
+discoveries/story.js	238	tools ◇ A wrench and an oil can sit together. A rusty wheel left a mark on the lid.
+discoveries/story.js	239	model ◇ You fire one practice cannon. The little ship spins sideways.
+discoveries/story.js	240	cups ◇ One silver cup says “First flight”. Someone used it to hold pencils.
+discoveries/story.js	241	shore ◇ Someone left a muddy mark on this photo. Can you see where the waves meet the hill? ◇ Turn it over ◇ “My first landing. I packed two hats and no dry socks. — Sal”
+discoveries/story.js	242	frame ◇ A girl wears a cooking pot as a helmet and steers with a plate. Can you see the picture on her mug? ◇ Turn it over ◇ “The Flying Pan. To the Moon and back before lunch.”
+discoveries/story.js	243	lost ◇ A moon card lies on the floor. ◇ Turn it over ◇ Someone drew two chairs and a cooking pot on the back. ◇ function ◇ C5_1 ◇ Take ◇ You put the moon card in your bag.
+discoveries/story.js	245	The old photo
+discoveries/story.js	248	“Every pilot remembers their first ship.” ◇ What was yours? ◇ “The Flying Pan. Two chairs and a pot for a helmet!” ◇ Why the star? ◇ “I put one on everything. Even my mug.”
+discoveries/story.js	252	Kit says, “This is my third cheese sandwich this week. I wish I had some mustard to put on it.” ◇ Can I see your drawing?
+discoveries/story.js	254	Kit says, “I tied a knot I can open with one hand. All I have to do is pull this loop.”
+discoveries/story.js	255	Can I have the string? ◇ Kit pulls the loop and the bag opens. “Sure, you can keep the string.”
+discoveries/story.js	259	“Your idea! Now my sandwich has its own seat. I hope it likes flying.” ◇ Kit shows you the drawing. “I gave my ship two wings and one seat. What else does it need?”
+discoveries/story.js	260	A seat for your lunch!
+discoveries/story.js	263	Food ◇ Air filters ◇ Science kit ◇ Water ◇ Radio ◇ ★ Parts ◇ Wheels ◇ ★ Cells ◇ Suits ◇ Charts ◇ Extra food
+discoveries/story.js	265	The lift is clear. You can walk to Power Bay.
+discoveries/story.js	267	of 7 aboard.
+discoveries/story.js	268	load ◇ row ◇ actions
+discoveries/story.js	270	t
+discoveries/story.js	272	Take one off first.
+discoveries/story.js	276	Tons ◇ My total in tons ◇ numeric
+discoveries/story.js	278	Weigh
+discoveries/story.js	279	Check the stars and the number of crates.
+discoveries/story.js	281	Add the weights again.
+discoveries/story.js	282	Too light. ◇ Too heavy.
+discoveries/story.js	284	Leave
+discoveries/story.js	286	reset ◇ Clear this story on this device? ◇ Start fresh ◇ Cancel
+discoveries/story.js	297	Two scratches run across the floor. ◇ Push
+discoveries/story.js	298	Light falls on the steps under the box. ◇ Steps go down through the floor. ◇ Go down ◇ dock_tunnel
+discoveries/story.js	303	Your ◇ mug is full of water. Tiny drops run down the outside. ◇ Drink the water
+discoveries/story.js	304	You take a long drink and set your empty mug back on the counter.
+discoveries/story.js	308	Bea says, “I kept your ◇ mug right here. Would you like some cold water?” ◇ Yes, please ◇ Bea fills your mug with cold water and slides it across the counter.
+discoveries/story.js	311	Bea says, “On my first day, I used Jo’s mug by mistake. Which picture will help you spot your own mug?” ◇ Rocket ◇ Fish ◇ Sun
+discoveries/story.js	312	Bea paints a ◇ on your mug and sets it beside the other four.
+discoveries/story.js	313	Not now
+discoveries/story.js	316	The old photo
+discoveries/story.js	317	Bea grins. “I finally got to fly the ship, and you sat right beside me!”
+discoveries/story.js	318	Bea waves as you come in. “I can always tell which mug is yours now!”
+discoveries/story.js	319	Bea sets down her towel. “I saved that present with the red bow for you.”
+discoveries/story.js	320	My mug ◇ The parcel ◇ Whose mugs? ◇ “Jo picked the star for her mug. See those three little dots on the last one? That’s mine.”
+discoveries/story.js	325	Take a copy
+discoveries/story.js	326	print ◇ The old photo stays here. You have a copy.
+discoveries/story.js	328	New photo
+discoveries/story.js	329	Someone wrote “Our first crew” on the back of this photo. The children look like they’re ready to fly.
+discoveries/story.js	333	“That’s me wearing the cooking pot! Pip and Nia got to the helmets before I did.”
+discoveries/story.js	334	Who took the picture? ◇ “Bea took that photo. She was always behind the camera, so we never got a picture of her.”
+discoveries/story.js	338	“We built our first ship out of two chairs. I wanted a turn at the wheel, but I was holding the camera.”
+discoveries/story.js	339	Can I take your picture? ◇ “Then you’ll be missing from the photo! Let’s set the timer so we can both get in.”
+discoveries/story.js	340	Set the timer
+discoveries/story.js	342	Maybe later
+discoveries/story.js	343	A1_6
+discoveries/story.js	347	Bea sets the timer and grabs the plate. You slip into the other seat just as the camera clicks! ◇ This time Bea is flying the ship, and you’re right beside her. ◇ Old photo
+discoveries/story.js	352	It’s the same bent island! Look up the hill from the waves. ◇ Sal took both photos of the same island. What can you see from the shore that you missed from above? ◇ Back
+discoveries/story.js	360	Tiny green dots drift across the glass. The lid is shut tight. ◇ Back
+discoveries/story.js	364	I see green dots. ◇ I’ll draw those dots for Earth. I wonder what they are. Could they be alive?
+discoveries/story.js	365	Are there trees? ◇ Yes! I sat under one to dry my socks. Look up the hill in my photo.
+discoveries/story.js	366	Can we test another spot? ◇ Yes! I’ll mark the far shore on my map. I wonder if the water is green there too.
+discoveries/story.js	369	I brought that jar back from the island. I’m checking the map now.
+discoveries/story.js	370	Sal calls from Navigation Bay. “
+discoveries/story.js	371	Is the water safe? ◇ “I only tested one spot by the shore. The water might be different on the other side of the island.” ◇ Back
+discoveries/story.js	372	See the shore ◇ Tilt the jar ◇ Back
+discoveries/story.js	376	hill ◇ Sal calls from Navigation Bay. “You asked about the hill. What can you see on it from the shore?”
+discoveries/story.js	377	water ◇ Sal calls from Navigation Bay. “You asked about the water. I brought some back in this jar. What happens when you tilt it?”
+discoveries/story.js	378	Sal left this jar and two photos of an island.
+discoveries/story.js	379	I see green dots.
+discoveries/story.js	380	Your note to Sal says “
+discoveries/story.js	381	Tilt the jar ◇ See the shore ◇ Ask Sal
+discoveries/story.js	382	Change my note ◇ Leave a note
+discoveries/story.js	383	Which note will you send to Sal?
+discoveries/lock.js	29	The lock is open. The lights make a V. ◇ Tap every odd number. Tap again to turn a light off.
+discoveries/lock.js	40	msg ◇ Tap every odd number. Tap again to turn a light off.
+discoveries/lock.js	46	Try the lock
+discoveries/lock.js	49	number is ◇ numbers are
+discoveries/lock.js	50	msg ◇ even ◇ on ◇ odd ◇ off
+discoveries/lock.js	57	Back to Launch Bay
+discoveries/art.js	4	" y=" ◇ " width=" ◇ " height=" ◇ " rx=" ◇ " fill=" ◇ " stroke=" ◇ " stroke-width="
+discoveries/art.js	5	" cy=" ◇ " r=" ◇ " fill=" ◇ " stroke=" ◇ " stroke-width="
+discoveries/art.js	6	" fill=" ◇ " stroke=" ◇ " stroke-width="
+discoveries/art.js	8	) scale(
+discoveries/art.js	9	" y=" ◇ " text-anchor="middle" fill=" ◇ " font-size="
+discoveries/art.js	23	M
+discoveries/art.js	35	M
+discoveries/art.js	38	jo ◇ ★
+discoveries/art.js	40	cups ◇ ★
+discoveries/art.js	42	frame ◇ none ◇ ★
+discoveries/art.js	43	lost ◇ none ◇ ★
+discoveries/art.js	55	Star ◇ Stripe ◇ Moon ◇ Dots
+discoveries/art.js	65	chest ◇ ★
+discoveries/art.js	78	console ◇ ★
+discoveries/art.js	79	lock ◇ none ◇ V
+discoveries/art.js	82	cart ◇ none ◇ ★ ◇ ×
+discoveries/art.js	96	★ ◇ none
+discoveries/art.js	113	Star ◇ Stripe ◇ Moon ◇ Dots
+discoveries/rooms.js	3	Arrival Dock ◇ Dining Hall ◇ Survey Room ◇ Launch Bay
+discoveries/rooms.js	4	Engine Bay ◇ Shield Bay ◇ Weapons Bay ◇ Navigation Bay ◇ Power Bay ◇ Trophy Room ◇ Crawl Tunnel ◇ Old Store
+discoveries/rooms.js	6	Shield ◇ Shield Calibration ◇ Shield mat ◇ Can you protect all five sides? Share all the tokens equally. How many go on each side?
+discoveries/rooms.js	7	Shield ◇ Asteroid Field ◇ Rock screen ◇ Each rock needs one shield cell. How many cells will stop this wave?
+discoveries/rooms.js	8	Shield ◇ Energy Grid ◇ Shield sections ◇ One section broke. Share the same cells between the working sections. How many in each now?
+discoveries/rooms.js	9	Engine Core ◇ Engine Plugs ◇ Engine sockets ◇ Each socket needs a plug of the same shape. How many of each kind do we need?
+discoveries/rooms.js	10	Engine Core ◇ Heat Scan ◇ Cooling pipes ◇ Make a bar for each pipe. Which one needs the most water? How many more drops does it need than the other pipe on the gauge?
+discoveries/rooms.js	11	Engine Core ◇ Star Map ◇ Practice sky ◇ How many drops of water will keep the engine cool? Fly three routes to finish one Engine task.
+discoveries/rooms.js	12	Weapons ◇ Weapons Coding ◇ Practice cannon lock ◇ Light every odd number. What sign appears on the lock?
+discoveries/rooms.js	13	Weapons ◇ Ammo Count ◇ Supply racks ◇ The cannons fire in pairs. Which racks need a spare?
+discoveries/rooms.js	14	Weapons ◇ Target Practice ◇ Target wall ◇ Add each hit to your score. Stop on an even number from 32 to 40. Both ends count.
+discoveries/rooms.js	15	Navigation ◇ Fuel Calculation ◇ Fuel gauge ◇ Try all five routes. Which one leaves the most fuel when you land?
+discoveries/rooms.js	16	Navigation ◇ Coordinate Plotting ◇ Flight map ◇ Follow the moves for each day. Mark where you stop. Where is the hidden star?
+discoveries/rooms.js	17	Navigation ◇ Cargo Load ◇ Cargo trolley ◇ Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.
+discoveries/rooms.js	18	Power ◇ Circuit Connection ◇ Wire board ◇ Look at the number. Connect one wire for each place. Try both boards.
+discoveries/rooms.js	19	Power ◇ Power Allocation ◇ Partner bench ◇ You have 4,460 units. Work together. Can you give each system exactly what it needs?
+discoveries/rooms.js	20	Power ◇ Emergency Power ◇ Spare cells ◇ How much spare power is here? Send just what life support needs.
+discoveries/rooms.js	24	Locker ◇ Crates
+discoveries/rooms.js	25	Loose crate
+discoveries/rooms.js	26	Scrap of paper ◇ Ship and mat
+discoveries/rooms.js	27	Jo
+discoveries/rooms.js	28	Fridge ◇ Bea
+discoveries/rooms.js	29	Mugs ◇ Small parcel ◇ Photo
+discoveries/rooms.js	30	Kit ◇ Lunch
+discoveries/rooms.js	31	Sealed jar ◇ Practice sky
+discoveries/rooms.js	32	Radio ◇ Flight desk ◇ Practice cannon lock ◇ Blue door
+discoveries/rooms.js	33	Flight map ◇ Drawer
+discoveries/rooms.js	34	Fuel gauge ◇ Trolley
+discoveries/rooms.js	35	Rock screen ◇ Poster ◇ Shield sections
+discoveries/rooms.js	36	Floor grate ◇ Dark well
+discoveries/rooms.js	37	Engine sockets ◇ Toolbox ◇ Cooling pipes
+discoveries/rooms.js	38	Supply counter ◇ Model ship ◇ Target wall
+discoveries/rooms.js	39	Lamp ◇ Hose ◇ Footprints
+discoveries/rooms.js	40	Chest ◇ Curtain
+discoveries/rooms.js	41	Cable ◇ Small photograph
+discoveries/rooms.js	42	Trophies ◇ Old photo ◇ Trip photo ◇ On the floor
+discoveries/rooms.js	43	Wire board ◇ Partner bench ◇ Spare cells
+discoveries/rooms.js	45	Magnet ◇ Mustard ◇ String ◇ Key card ◇ Star chart ◇ Badge ◇ Photo copy ◇ Steel key ◇ Moon card
+discoveries/rooms.js	53	Empty.
+discoveries/rooms.js	55	jo ◇ Jo ◇ pilot ◇ keepsake
+discoveries/rooms.js	56	kit ◇ Kit ◇ cadet ◇ mustard
+discoveries/rooms.js	75	launch_club ◇ The door is locked.
+navigation/cargo/model.js	5	Food ◇ Air filters ◇ Science kit ◇ Water ◇ Radio ◇ Parts ◇ Wheels ◇ Cells ◇ Suits ◇ Charts ◇ Extra food
+navigation/cargo/model.js	28	Take a crate off the lift first.
+navigation/cargo/model.js	43	Fill all 7 places first.
+navigation/cargo/model.js	44	The lift needs both ★ crates.
+navigation/cargo/model.js	45	Enter your total for this load.
+navigation/cargo/model.js	49	Check the weights of the crates on the lift.
+navigation/cargo/model.js	53	Yes, ◇ tons! Try a ◇ heavier ◇ lighter ◇ load.
+navigation/cargo/desk.js	8	sr cl
+navigation/cargo/desk.js	9	Cargo lift
+navigation/cargo/desk.js	10	Read to me
+navigation/cargo/desk.js	11	Help
+navigation/cargo/desk.js	14	My total ◇ tons
+navigation/cargo/desk.js	16	Leave ◇ Weigh
+navigation/cargo/desk.js	17	h3
+navigation/cargo/desk.js	24	The lift is clear. ◇ Voltara needs the two ★ crates.
+navigation/cargo/desk.js	25	30 tons aboard! Power Bay is open. ◇ Pack 7 crates. Get 30 tons.
+navigation/cargo/desk.js	26	[data-crate]
+navigation/cargo/desk.js	30	Take off ◇ Load ◇ starred ◇ tons
+navigation/cargo/desk.js	32	Sent ◇ On lift
+navigation/cargo/desk.js	34	The seven marked crates are on your ship.
+navigation/cargo/desk.js	38	New load · ◇ = ? ◇ Last load · ◇ tons
+navigation/cargo/desk.js	39	Add the weights on the lift. ◇ Tap a crate to load it or take it off.
+navigation/cargo/desk.js	41	?
+navigation/cargo/desk.js	42	Try again ◇ Weigh
+navigation/cargo/desk.js	60	★ ◇ t ◇ ✓
+navigation/cargo/desk.js	63	cl-count
+navigation/cargo/desk.js	65	Clear
+navigation/cargo/desk.js	67	back ◇ Erase one digit
+navigation/cargo/desk.js	73	Subtract what came off. Add what went on.
+navigation/cargo/desk.js	74	Try a swap. You may need more than one. ◇ Choose both stars and five other crates. ◇ Add the checked weights. Look for pairs that make 10.
+navigation/cargo/desk.js	79	★ ◇ starred ◇ minus ◇ plus
+navigation/cargo/desk.js	81	en
+navigation/cargo/desk.js	85	Enter
+navigation/cargo/desk.js	86	Backspace
+navigation/cargo/desk.js	87	Backspace
+navigation/signal/route.js	52	Stay on the blue line above
+navigation/signal/route.js	53	You found ◇ across and ◇ up. Start with ◇ across.
+navigation/signal/route.js	54	You tapped ◇ across. Look for ◇ across.
+navigation/signal/route.js	55	You went ◇ up. Move ◇ down. ◇ up.
+navigation/signal/pictures.js	5	" cy=" ◇ " r=" ◇ " fill="#e7f3ff" opacity="
+navigation/signal/pictures.js	13	Scout, a gold drone with a blue lens and two solar panels
+navigation/signal/pictures.js	17	-63" fill="none" stroke="#77fff3" stroke-width="3" opacity=" ◇ " transform="translate(
+navigation/signal/pictures.js	26	" cy=" ◇ " r=" ◇ " fill="
+navigation/signal/pictures.js	36	" cy=" ◇ " r="
+navigation/signal/pictures.js	55	" cy="
+navigation/signal/pictures.js	62	" cy="
+navigation/signal/pictures.js	65	s" transform="
+navigation/signal/pictures.js	67	H ◇ V ◇ " fill="none" stroke="
+navigation/signal/pictures.js	69	" stroke="
+navigation/signal/pictures.js	72	" fill="
+navigation/signal/pictures.js	73	" y="455" width="38" height="38" rx="11" fill="
+navigation/signal/pictures.js	74	" y="483" fill="
+navigation/signal/pictures.js	77	" x=" ◇ " y="
+navigation/signal/pictures.js	78	Star map. Zero is at the bottom left. Blue numbers go across. Gold numbers go up.
+navigation/signal/game.js	12	[data-read]
+navigation/signal/game.js	13	en
+navigation/signal/game.js	23	h2
+navigation/signal/game.js	41	sigArt sigFrame
+navigation/signal/game.js	47	A huge dark ship with three towers blocks the light of a gold star.
+navigation/signal/game.js	53	Scout’s last photo
+navigation/signal/game.js	56	Every month, Scout sent a photo from space.
+navigation/signal/game.js	57	This was the last one. An alien ship was coming closer. Now Scout is missing.
+navigation/signal/game.js	58	Where did Scout see the ship? Each photo has two numbers. Use them to draw Scout’s path.
+navigation/signal/game.js	59	open ◇ Back to my map ◇ Open the star map
+navigation/signal/game.js	62	Scout’s photos
+navigation/signal/game.js	63	Each pair of numbers shows where Scout sent a photo.
+navigation/signal/game.js	68	Photo
+navigation/signal/game.js	69	across,
+navigation/signal/game.js	70	Now
+navigation/signal/game.js	74	brief ◇ Last photo
+navigation/signal/game.js	75	log ◇ Back to map ◇ Close list
+navigation/signal/game.js	80	[data-point]
+navigation/signal/game.js	86	Tap the first dot above ◇ Go up ◇ dots. Tap that spot.
+navigation/signal/game.js	87	Find ◇ up on the blue line.
+navigation/signal/game.js	88	Tap ◇ on the bottom row. ◇ Tap the dot where the numbers meet.
+navigation/signal/game.js	91	sigX ◇ → ◇ across
+navigation/signal/game.js	92	sigY ◇ ↑ ◇ up
+navigation/signal/game.js	93	Count the gold rings. ◇ Count the dots on the blue line.
+navigation/signal/game.js	94	Start at 0 in the bottom left. ◇ Start at 0 each time. Go across, then up.
+navigation/signal/game.js	98	undo ◇ Undo
+navigation/signal/game.js	99	help ◇ Show again ◇ Show me
+navigation/signal/game.js	106	You finished the map!
+navigation/signal/game.js	107	Scout saw the ship near the star at
+navigation/signal/game.js	110	Scout is still missing. Bea in the Dining Hall will keep listening.
+navigation/signal/game.js	113	You found the spot!
+navigation/signal/game.js	114	Scout took photo ◇ at
+navigation/signal/game.js	115	The next dot will start a trail. ◇ Follow the trail to the last photo.
+navigation/signal/game.js	117	next ◇ Next photo →
+navigation/signal/game.js	126	✓ ◇ Photo ◇ Navigation Bay
+navigation/signal/game.js	127	log ◇ My trail
+navigation/signal/game.js	128	read ◇ Read to me
+navigation/fuel/fuel.js	20	Coral ◇ Jade ◇ Amber ◇ Iris ◇ Azure
+navigation/fuel/fuel.js	66	You can land with an empty tank. ◇ Compare the two gauges.
+navigation/fuel/fuel.js	67	Where did your ship stop? Check the map.
+navigation/fuel/fuel.js	68	Count up from your fuel to the amount you need.
+navigation/fuel/fuel.js	69	The pump puts fuel into your tank. Check the two amounts.
+navigation/fuel/fuel.js	70	The ship used fuel on the way. Check how much is left.
+navigation/fuel/fuel.js	92	You can land there. Which tank has more fuel left?
+navigation/fuel/fuel.js	101	Tap Erase to change your answer.
+navigation/fuel/fuel.js	106	Enter the fuel amount first.
+navigation/fuel/instruments.js	12	)" stroke="
+navigation/fuel/instruments.js	15	" cy=" ◇ " r=" ◇ " fill="
+navigation/fuel/instruments.js	38	" cy=" ◇ " r=" ◇ " fill="
+navigation/fuel/simulator.js	19	en
+navigation/fuel/simulator.js	24	listen
+navigation/fuel/simulator.js	36	(prefers-reduced-motion: reduce)
+navigation/fuel/simulator.js	40	Flying…
+navigation/fuel/simulator.js	50	[data-fuel="
+navigation/fuel/simulator.js	54	h2
+navigation/fuel/simulator.js	60	strong
+navigation/fuel/simulator.js	68	Flight plan ready ◇ Which route leaves the most fuel? ◇ Pick a route to Voltara.
+navigation/fuel/simulator.js	69	p ◇ leaves ◇ units. That’s the most fuel left.
+navigation/fuel/simulator.js	70	Compare the fuel left when you land. ◇ Test all five routes. Each starts with 100 units.
+navigation/fuel/simulator.js	75	route ◇ fuelPath logged
+navigation/fuel/simulator.js	80	strong
+navigation/fuel/simulator.js	82	Possible ◇ Warning ◇ In progress ◇ To moon · ◇ units
+navigation/fuel/simulator.js	89	Stopped at moon ◇ Stopped at pump
+navigation/fuel/simulator.js	95	Resume ◇ Test
+navigation/fuel/simulator.js	97	✓
+navigation/fuel/simulator.js	99	p ◇ Find the route that leaves the most fuel.
+navigation/fuel/simulator.js	106	Ship at
+navigation/fuel/simulator.js	120	Numbers show fuel used to fly.
+navigation/fuel/simulator.js	123	status
+navigation/fuel/simulator.js	127	Moon ◇ Pump ◇ Voltara
+navigation/fuel/simulator.js	128	Can you reach the next stop? ◇ How much fuel is left? ◇ How much fuel is in the tank now? ◇ How much more fuel do you need? ◇ How will you mark this route?
+navigation/fuel/simulator.js	129	Can the fuel in the tank cover the next flight? ◇ Start with the fuel you had. Count back by the amount you used.
+navigation/fuel/simulator.js	130	You keep the fuel you had. The pump gives you more. ◇ Count up from what you have to what the flight needs.
+navigation/fuel/simulator.js	131	A possible route takes you all the way to Voltara.
+navigation/fuel/simulator.js	132	→
+navigation/fuel/simulator.js	133	You landed at ◇ Your ship is still at
+navigation/fuel/simulator.js	134	The pump sent fuel to your ship.
+navigation/fuel/simulator.js	135	Voltara ·
+navigation/fuel/simulator.js	140	All routes ◇ map
+navigation/fuel/simulator.js	144	Before flight ◇ Before refill ◇ In tank
+navigation/fuel/simulator.js	145	From pump ◇ Fuel used ◇ Fuel needed
+navigation/fuel/simulator.js	149	short ◇ Fuel short ◇ fill ◇ New fuel level ◇ Fuel left
+navigation/fuel/simulator.js	151	?
+navigation/fuel/simulator.js	152	in units
+navigation/fuel/simulator.js	155	digit
+navigation/fuel/simulator.js	156	back ◇ Erase ◇ erase
+navigation/fuel/simulator.js	159	Hide help ◇ Help ◇ help
+navigation/fuel/simulator.js	162	decision ◇ Possible ◇ Yes ◇ decide
+navigation/fuel/simulator.js	163	decision ◇ Warning ◇ No ◇ decide
+navigation/fuel/simulator.js	164	Check ◇ check
+navigation/fuel/simulator.js	172	route ◇ Navigation Bay
+navigation/fuel/simulator.js	173	strong
+navigation/fuel/simulator.js	174	of 5 tested
+navigation/fuel/simulator.js	175	listen ◇ Read to me
+navigation/fuel/simulator.js	183	Backspace
+survey/routes.js	7	Satellite ◇ Telescope ◇ KIS Station
+survey/routes.js	56	Tap Erase to change the number.
+survey/routes.js	60	Enter the number of drops first.
+survey/routes.js	65	Check the three amounts in the flight log.
+survey/sky.js	4	Red dwarf ◇ Yellow star ◇ White star ◇ Blue giant
+survey/sky.js	5	Small and cooler than the Sun. ◇ Our Sun is one. ◇ Hotter than our Sun. ◇ Huge and very hot.
+survey/sky.js	6	" cy=" ◇ " r=" ◇ " fill="
+survey/sky.js	7	) scale(
+survey/sky.js	11	" points="
+survey/sky.js	52	" stroke=" ◇ " stroke-width=" ◇ " stroke-dasharray="
+survey/sky.js	58	" stroke="
+survey/sky.js	59	B ◇ A
+survey/sky.js	64	Your ship ◇ pilot
+survey/sky.js	68	deg)
+survey/flight.js	16	B ◇ A
+survey/flight.js	18	Add the first two trips. Then add the trip home.
+survey/flight.js	19	Tap a path to try it. You can change paths.
+survey/flight.js	20	Start at ◇ more.
+survey/flight.js	21	Make a group of 10 first. Can you fly with 40 drops or less?
+survey/flight.js	22	Add two stars. Then add the last one.
+survey/flight.js	28	is right! You only have 40 drops. Try the other path.
+survey/flight.js	29	You only have 40 drops. Check your sum or change paths.
+survey/flight.js	31	short ◇ left. The ◇ needs
+survey/flight.js	32	left over. Use just enough water.
+survey/flight.js	42	tag ◇ KIS STATION ◇ STAR MAP / FLIGHT ◇ OF 3
+survey/flight.js	43	h1 ◇ Flight log ◇ To ◇ the satellite ◇ the telescope ◇ KIS Station
+survey/flight.js	44	Close guide ◇ Star guide ◇ guide
+survey/flight.js	45	Tank full
+survey/flight.js	46	Three practice flights complete! ◇ How many drops did you use in all?
+survey/flight.js	47	Home safe! Star Map complete. Engine Core · ◇ of 3 tasks. ◇ Home safe! The engine stayed cool. ◇ You made it! The engine stayed cool.
+survey/flight.js	48	Cool the engine. You need ◇ drops, then ◇ more.
+survey/flight.js	49	Choose a path. Add the drops on your path. ◇ You have 40 drops. Which path can you fly?
+survey/flight.js	57	strong
+survey/flight.js	68	strong
+survey/flight.js	76	low ◇ choose
+survey/flight.js	77	plus
+survey/flight.js	86	choose
+survey/flight.js	99	?
+survey/flight.js	100	Water in drops
+survey/flight.js	102	Find a path that needs 40 or less. ◇ Tap a path to see its sum.
+survey/flight.js	103	Water for the engine
+survey/flight.js	106	digit
+survey/flight.js	107	Erase ◇ erase
+survey/flight.js	110	Hide help ◇ Help ◇ help
+survey/flight.js	111	notice
+survey/flight.js	112	You replaced every drop. ◇ Refill the tank if you want to.
+survey/flight.js	113	You used exactly
+survey/flight.js	114	Only the stars on your path count. ◇ How many drops do you need?
+survey/flight.js	117	Replay ◇ replay
+survey/flight.js	118	Flight log ◇ Next flight ◇ next
+survey/flight.js	119	Refill ◇ Fly ◇ fly
+survey/flight.js	130	over
+survey/flight.js	136	[data-flight="
+survey/flight.js	140	(prefers-reduced-motion: reduce)
+survey/flight.js	149	on board.
+survey/flight.js	151	Pause
+survey/flight.js	152	Resume ◇ Pause
+survey/flight.js	153	Finish
+survey/flight.js	174	left.
+survey/flight.js	188	Backspace
+engine/heat.js	4	Pump ◇ Coil ◇ Core ◇ Jets
+engine/heat.js	32	Make a bar for each pipe first.
+engine/heat.js	34	of 4 bars match. Count the spots again.
+engine/heat.js	37	first
+engine/heat.js	39	That pipe can wait. Look for the tallest bar.
+engine/heat.js	44	Tap Erase to change the number.
+engine/heat.js	49	Enter the extra drops first.
+engine/heat.js	52	Too much water. Check the gap. ◇ Too little water. Check the gap.
+engine/scan.js	18	help
+engine/scan.js	23	[data-action="
+engine/scan.js	29	Water flowing ◇ Hot spots
+engine/scan.js	34	Choose ◇ pipe
+engine/scan.js	37	strong
+engine/scan.js	41	Hot spot
+engine/scan.js	49	Drops of water per pipe
+engine/scan.js	50	Water needed in drops
+engine/scan.js	62	drops
+engine/scan.js	67	drop ◇ drops
+engine/scan.js	72	first
+engine/scan.js	76	strong
+engine/scan.js	83	gap ◇ double ◇ cool ◇ tested
+engine/scan.js	96	PIP’S EXTRA TEST ◇ ENGINE BAY
+engine/scan.js	97	strong ◇ Hotter pipes ◇ Heat scan
+engine/scan.js	100	1 hot spot =
+engine/scan.js	101	h2 ◇ bars ◇ Count the hot spots. Tap the graph to build each bar.
+engine/scan.js	102	Which pipe needs the most water? Tap it first.
+engine/scan.js	103	How many more drops for ◇ than for ◇ ?
+engine/scan.js	104	All four pipes are cool! ◇ Extra test complete. The pipes are cool!
+engine/scan.js	112	Extra drops
+engine/scan.js	114	Erase
+engine/scan.js	120	more drop ◇ more drops
+engine/scan.js	123	Hide help ◇ Help ◇ help
+engine/scan.js	124	Tap above Pump to set its bar. Tap the top again to go down one.
+engine/scan.js	125	The tallest bar needs the most water.
+engine/scan.js	126	Count up in twos from the dotted line. ◇ Count up from the dotted line to the top of the tallest bar.
+engine/scan.js	127	bars ◇ Go up one step for each hot spot.
+engine/scan.js	128	first ◇ Tap a bar or the name below it.
+engine/scan.js	129	goes first. Set the extra water.
+engine/scan.js	130	Same scan. Each step is now 2 drops.
+engine/scan.js	131	Task complete! Want to try 2 drops per hot spot? ◇ You tried both settings.
+engine/scan.js	132	warning
+engine/scan.js	134	Check bars
+engine/scan.js	135	Test pump ◇ Send water
+engine/scan.js	136	Optional test
+engine/scan.js	141	Backspace
+power/wires.js	21	That end is busy. Tap your first choice to cancel.
+power/wires.js	31	Tap a connected end to unplug it first.
+power/wires.js	36	Connect every digit first.
+power/wires.js	39	correct. Check where each wire ends.
+power/schematic.js	28	H ◇ " cy="
+power/schematic.js	41	contact
+power/schematic.js	44	Digit ◇ Value
+power/schematic.js	49	Help
+power/schematic.js	51	gold checkPower ◇ Switch on
+power/schematic.js	54	Tap a digit, then its value. Tap a wire end to unplug it.
+power/schematic.js	57	M ◇ C
+power/schematic.js	60	M ◇ C
+power/schematic.js	61	C
+power/schematic.js	62	Q ◇ L ◇ 199 C
+power/schematic.js	66	" fill="none" stroke="
+power/schematic.js	81	Digit ◇ wired to ◇ Selected ◇ Free
+power/schematic.js	85	Hide help ◇ Help
+power/schematic.js	90	In ◇ , the ◇ means ◇ 0. In ◇ , it means
+power/schematic.js	91	Now tap its value. ◇ Now tap the digit.
+power/schematic.js	92	Dots show your saved wires. Choose where they go.
+power/schematic.js	93	Ready to test? Tap Switch on.
+power/schematic.js	98	[data-end]
+power/schematic.js	110	M ◇ Q
+power/schematic.js	116	[data-end]
+power/air/model.js	18	Air pumps ◇ Life support
+power/air/model.js	85	tray
+power/air/model.js	86	Start at
+power/air/model.js	90	You counted batteries. How much power is in each one?
+power/air/model.js	91	That’s too ◇ low. ◇ high. ◇ Check the numbers on the batteries.
+power/air/model.js	93	10 is one ten. We need exactly 10 tens. ◇ 100 is worth 100 ones. We need exactly 10 ones.
+power/air/model.js	94	Too few. ◇ Too many.
+power/air/model.js	97	Start with the 100s. Then count the tens and ones.
+power/air/model.js	98	Start at 10. Count the ones in Lamp Bot’s tray. ◇ Count the 100 first. Then count the other batteries.
+power/air/model.js	99	Count by tens. Each row has five batteries. ◇ Count by ones. Each row has five batteries.
+power/air/panel.js	7	" y="95" width="
+power/air/panel.js	8	107h ◇ " stroke="
+power/air/panel.js	17	" cy=" ◇ " r=" ◇ " fill="#fff" opacity="
+power/air/panel.js	29	" cy=" ◇ " r=" ◇ " stroke="
+power/air/panel.js	33	" width="70" height="12" rx="5" stroke="#132b41" stroke-width="4" fill="
+power/air/panel.js	39	)" d="M0 0C-12 -13 -33 -22 -26 -43Q-20 -60 1 -57C14 -56 23 -45 11 -31Q0 -17 0 0" fill="
+power/air/panel.js	44	" transform="translate(514 54) rotate(
+power/air/play.js	16	[data-air-say]
+power/air/play.js	17	en
+power/air/play.js	28	apCell apB
+power/air/play.js	46	ap ap
+power/air/play.js	48	Emergency Power
+power/air/play.js	49	help ◇ Help
+power/air/play.js	50	read ◇ Read to me
+power/air/play.js	54	Life support ◇ Air pumps
+power/air/play.js	56	lit ◇ ✓ ◇ on ◇ off
+power/air/play.js	60	The air is moving!
+power/air/play.js	61	Look at the red ribbon. The spare batteries passed the test.
+power/air/play.js	62	Still in the rack
+power/air/play.js	63	✓ Both systems are on
+power/air/play.js	64	again ◇ Try new batteries
+power/air/play.js	68	apRack apExample
+power/air/play.js	69	10 tens ◇ 10 ones
+power/air/play.js	70	apLot apRows
+power/air/play.js	74	Lamp Bot has ◇ Air pumps need ◇ Life support needs
+power/air/play.js	81	Choose a number below.
+power/air/play.js	83	Lamp Bot’s tray
+power/air/play.js	84	Spare batteries ◇ Batteries left
+power/air/play.js	86	Life support is on! Now start the air pumps. ◇ Test your ship’s spare batteries. Can you get the air moving?
+power/air/play.js	89	How many units are in Lamp Bot’s tray?
+power/air/play.js	90	How many units are left? ◇ How many units in all?
+power/air/play.js	91	How many ◇ will you add? ◇ Which battery is worth exactly 10 ◇ ?
+power/air/play.js	93	status
+power/air/play.js	95	?
+power/air/play.js	96	You chose
+power/air/play.js	103	break ◇ Break apart
+power/air/play.js	104	Break apart a
+power/air/play.js	113	erase ◇ Erase a digit
+power/air/play.js	115	ten ◇ one
+power/air/play.js	116	send ◇ Check tray ◇ Check power ◇ Add ◇ Add batteries
+power/air/play.js	119	[data-air="
+power/air/play.js	124	Backspace
+power/air/play.js	125	Backspace
+power/swap/model.js	4	Lamp Bot ◇ lamp ◇ Lamp Bot’s lamp is on!
+power/swap/model.js	5	Bo ◇ fan ◇ Bo’s fan is spinning!
+power/swap/model.js	6	Dot ◇ radio ◇ Dot’s radio is on!
+power/swap/model.js	44	× ◇ units of power.
+power/swap/model.js	46	Each ◇ gives you 10 ◇ Swap the 10. Keep the other ones. ◇ Include the tens the robot already has.
+power/swap/model.js	47	That’s the power. How many tens make it?
+power/swap/model.js	48	Each pack gives 10 ◇ You counted batteries. Try “Break apart”.
+power/swap/model.js	49	You counted the small ones. Add the ◇ s.
+power/swap/model.js	50	There are two 100s. Did you use both?
+power/swap/model.js	51	Now add the ◇ beside the pack ◇ s.
+power/swap/model.js	52	× ◇ too little ◇ too much ◇ power.
+power/swap/crew.js	5	Zip
+power/swap/crew.js	6	Lux
+power/swap/crew.js	7	Kip
+power/swap/crew.js	8	Sol
+power/swap/crew.js	9	Echo
+power/swap/crew.js	66	The gold batteries are for the light.
+power/swap/crew.js	67	That’s all the power. Save some for the light.
+power/swap/crew.js	68	That’s for the light. What is left?
+power/swap/crew.js	69	in all.
+power/swap/crew.js	71	Keep the same power.
+power/swap/crew.js	73	That’s the power. How many tens make it?
+power/swap/crew.js	74	You counted packs. What is each one worth?
+power/swap/crew.js	75	Did you count every large pack?
+power/swap/crew.js	76	Remember the small batteries too.
+power/swap/crew.js	77	units is ◇ too little ◇ too much ◇ power. Try again.
+power/swap/illustrations.js	13	114 26)" d="M114 26Q84 2 111 4Q125 4 114 26" fill="
+power/swap/illustrations.js	16	" cy="20" r="8" fill="
+power/swap/illustrations.js	25	0" fill="none" stroke="
+power/swap/illustrations.js	27	87q9 -18 18 0" fill="none" stroke="
+power/swap/illustrations.js	43	" y="133" width="12" height="13" rx="3" fill="
+power/swap/illustrations.js	58	L ◇ " fill="none" stroke=" ◇ " stroke-width=" ◇ " stroke-dasharray="
+power/swap/illustrations.js	61	" cy=" ◇ " r=" ◇ " fill="#d6e4ff" opacity="
+power/swap/illustrations.js	66	Earth
+power/swap/play.js	15	[data-say]
+power/swap/play.js	16	en
+power/swap/play.js	44	sxCell sxV
+power/swap/play.js	48	With real blocks
+power/swap/play.js	50	Use real blocks with a partner.
+power/swap/play.js	51	Build
+power/swap/play.js	52	Can you show the same power using only the smaller blocks? Swap jobs and try another number.
+power/swap/play.js	53	Show your teacher both ways. You can stop here.
+power/swap/play.js	54	Back to the robot
+power/swap/play.js	62	Both 100s are too big. I need tens! ◇ My ◇ won’t fit. I need
+power/swap/play.js	64	I need ◇ for my light.
+power/swap/play.js	65	I can hear you! ◇ My radio takes
+power/swap/play.js	66	Thanks! My ◇ works! ◇ Both hundreds are too big. I need tens!
+power/swap/play.js	68	in all ◇ Power needed ◇ ’s batteries
+power/swap/play.js	83	sxKey sxLight ◇ for light
+power/swap/play.js	84	, including ◇ for the light
+power/swap/play.js	91	Put back together ◇ Break apart
+power/swap/play.js	99	How many ◇ are left for the radio?
+power/swap/play.js	100	How many ◇ in all? ◇ give the same power?
+power/swap/play.js	101	?
+power/swap/play.js	102	Number of batteries
+power/swap/play.js	103	You chose
+power/swap/play.js	109	erase ◇ Erase a digit
+power/swap/play.js	111	Check total ◇ Send power
+power/swap/play.js	114	is on!
+power/swap/play.js	115	status
+power/swap/play.js	119	10 ones ◇ 10 tens
+power/swap/play.js	121	for the light + ◇ for the radio
+power/swap/play.js	122	✓ Light and radio ready ◇ ✓ Radio ready
+power/swap/play.js	124	Practice complete!
+power/swap/play.js	125	Start the mission →
+power/swap/play.js	127	next ◇ Meet ◇ →
+power/swap/play.js	139	powered, review ◇ needs power
+power/swap/play.js	142	✓
+power/swap/play.js	145	Earth answered! ◇ All five radios are on! ◇ Call Earth
+power/swap/play.js	146	status
+power/swap/play.js	148	One more! Power the light and the radio. ◇ Two left! Each robot needs power for a light and a radio. ◇ Before you fly to Voltara, test your radio. Five robots carry your voice to Earth.
+power/swap/play.js	152	units left
+power/swap/play.js	153	is on! ◇ Choose the last robot. ◇ Choose another robot. ◇ Choose a robot to power.
+power/swap/play.js	155	Your voice can reach Earth. What will you send?
+power/swap/play.js	156	“Can you hear me?”
+power/swap/play.js	157	Tap twice
+power/swap/play.js	160	You tap twice. Two taps come back from Earth. ◇ You ask, “Can you hear me?”
+power/swap/play.js	161	“Come back safe, Cadet.” ◇ “Loud and clear, Cadet! Call us when you reach Voltara.”
+power/swap/play.js	162	✓ Radio test complete
+power/swap/play.js	175	of 5 on ◇ Practice ◇ of 3
+power/swap/play.js	176	All robots
+power/swap/play.js	177	Real blocks
+power/swap/play.js	178	Read to me
+power/swap/play.js	187	[data-swap="
+power/swap/play.js	191	Backspace
+power/swap/play.js	192	Backspace
+weapons/lock/range.js	14	firing ◇ Two gold stars on the targets. ◇ A green V on the unlocked practice cannons. ◇ A closed lock on two practice cannons facing two targets.
+weapons/lock/stand.js	7	Light all the odd numbers to unlock both practice cannons.
+weapons/lock/stand.js	8	Tap again to turn a light off.
+weapons/lock/stand.js	10	kis-range
+weapons/lock/stand.js	11	Nia’s cannon test
+weapons/lock/stand.js	12	Read to me
+weapons/lock/stand.js	15	Help
+weapons/lock/stand.js	18	Cannon lock
+weapons/lock/stand.js	28	Both cannons hit their targets. ◇ You found the V! The lock is open.
+weapons/lock/stand.js	29	Nia’s test is complete. ◇ Want to try a test shot?
+weapons/lock/stand.js	31	Test again ◇ Test cannons ◇ Try the lock
+weapons/lock/stand.js	33	Back to Launch Bay ◇ New code
+weapons/lock/stand.js	60	Odd ◇ Even
+weapons/lock/stand.js	67	Can you put them in pairs?
+weapons/lock/stand.js	68	6 makes 3 pairs.
+weapons/lock/stand.js	69	7 makes 3 pairs with 1 left over. ◇ Look at the last digit. ◇ ends in ◇ , so it is odd.
+weapons/lock/stand.js	70	Leave the even numbers dark.
+weapons/lock/stand.js	72	Back to numbers
+weapons/lock/stand.js	82	Six makes three pairs. Six is even. Seven has one left over. Seven is odd. Look at the last digit. One hundred and twenty-seven ends in seven, so it is odd.
+weapons/lock/stand.js	85	en
+weapons/lock/stand.js	97	number is ◇ numbers are
+weapons/lock/stand.js	98	even ◇ on ◇ odd ◇ off ◇ Tap an odd number to light it up.
+weapons/targets/wall.html	83	KIS Station · Weapons Bay ◇ Target practice
+weapons/targets/wall.html	84	Stop on an ◇ even ◇ total from ◇ to&nbsp;
+weapons/targets/wall.html	88	Example ◇ 4 lights
+weapons/targets/wall.html	90	Target wall
+weapons/targets/wall.html	94	Power both cannons
+weapons/targets/wall.html	95	Tap one of the four lights. Add the number you hit.
+weapons/targets/wall.html	96	You have ◇ 6 seconds ◇ for each shot. Shoot or stop. Wait once for new lights. Wait twice and the round ends.
+weapons/targets/wall.html	97	Start quick round
+weapons/targets/wall.html	98	Practise without a timer
+weapons/targets/wall.html	99	Other ways to practise
+weapons/targets/wall.html	100	Nine targets
+weapons/targets/wall.html	101	Nine targets · Bouncy ball
+weapons/targets/wall.html	102	The bouncy ball can land one circle away. Count what it hits.
+weapons/targets/wall.html	103	With your teacher
+weapons/targets/wall.html	104	Stand behind the line. Wait until the wall is clear. Throw at a numbered circle. Write down each hit and add it. Stop on an even total from 32 to 40. Past 40? Start again.
+weapons/targets/wall.html	108	Your hits
+weapons/targets/wall.html	112	Stop &amp; add
+weapons/targets/wall.html	113	Continue
+weapons/targets/wall.html	118	What is your total?
+weapons/targets/wall.html	119	Check
+weapons/targets/wall.html	123	Show me
+weapons/targets/wall.html	124	New round
+weapons/targets/wall.js	17	socket ◇ on ◇ hit
+weapons/targets/wall.js	18	Hit ◇ Dark
+weapons/targets/wall.js	23	No timer ◇ Round over
+weapons/targets/wall.js	24	Bouncy ball ◇ Nine targets ◇ 1 refresh left ◇ No refresh left
+weapons/targets/wall.js	25	scaleX(
+weapons/targets/wall.js	32	Both cannons are ready! ◇ Your total is ◇ Time’s up ◇ Past 40 ◇ You stopped
+weapons/targets/wall.js	33	for each cannon. ◇ Give both cannons the same power.
+weapons/targets/wall.js	34	Look at your last throw. What else could you hit? ◇ You used your refresh. ◇ Try stopping sooner. ◇ The clock has stopped.
+weapons/targets/wall.js	37	question ◇ How much for each cannon? ◇ What is your total?
+weapons/targets/wall.js	40	Your sum is right. Try another round. ◇ Your sum is right. Aim for 32 or more.
+weapons/targets/wall.js	41	Your sum is right. Both cannons need equal shares. Try an even total.
+weapons/targets/wall.js	42	Invalid stop
+weapons/targets/wall.js	49	No hits yet
+weapons/targets/wall.js	61	socket hit
+weapons/targets/wall.js	62	Last hit
+weapons/targets/wall.js	64	socket ◇ Dark
+weapons/targets/wall.js	67	notice ◇ Your round is saved ◇ Last refresh! ◇ Hit ◇ Pick a light
+weapons/targets/wall.js	68	The same lights and time are waiting. ◇ Shoot or stop before time runs out.
+weapons/targets/wall.js	69	Take your time. The lights stay on. ◇ You can wait for new lights once. ◇ Shoot or stop. No more refreshes.
+weapons/targets/wall.js	71	Count where the ball lands. ◇ Add each hit. Stop when you are ready.
+weapons/targets/wall.js	72	notice ◇ Aimed at
+weapons/targets/wall.js	78	Last throw ◇ Hit
+weapons/targets/wall.js	94	grid
+weapons/targets/wall.js	113	Try two equal groups. ◇ Add the hits again. Try making ten.
+weapons/targets/wall.js	122	Example ◇ 4 lights
+weapons/targets/wall.js	123	time ◇ options
+shield/repair/model.js	30	tap
+shield/repair/model.js	32	Pick a section with a gold dot.
+shield/repair/model.js	35	Use “Take 1 back” to move a dot.
+shield/repair/model.js	57	string
+shield/repair/model.js	66	That section has
+shield/repair/model.js	67	balance
+shield/repair/model.js	72	There is no energy here. Choose another section.
+shield/repair/model.js	77	This section is full. Pick a different one.
+shield/repair/model.js	107	You have ◇ left to share.
+shield/repair/model.js	108	Check the gold numbers. They need to match.
+shield/repair/model.js	112	Choose a number first.
+shield/repair/model.js	116	That makes ◇ You need more. ◇ That is too much.
+shield/repair/model.js	121	19 is full. You have 12. How much do you add?
+shield/repair/model.js	122	That uses
+shield/repair/model.js	123	That takes
+shield/repair/model.js	131	fixed
+shield/repair/shuttle.js	9	M ◇ A
+shield/repair/shuttle.js	10	Upper right ◇ Right ◇ Bottom ◇ Left ◇ Upper left
+shield/repair/shuttle.js	15	L ◇ A94 94 0 0 0 ◇ Z
+shield/repair/shuttle.js	31	" cy="
+shield/repair/shuttle.js	33	section, ◇ units ◇ , plus
+shield/repair/shuttle.js	35	chosen ◇ " data-sector="
+shield/repair/shuttle.js	36	" fill="url(#sr- ◇ )" stroke="
+shield/repair/shuttle.js	38	" fill="none" stroke="
+shield/repair/shuttle.js	40	" stroke="
+shield/repair/shuttle.js	44	" y=" ◇ " text-anchor="middle" fill="
+shield/repair/shuttle.js	45	" y="
+shield/repair/shuttle.js	48	) scale(
+shield/repair/shuttle.js	56	send ◇ sr-charge ◇ Shuttle 3 and its five shield sections
+shield/repair/desk.js	8	Shuttle 3 came through the asteroid belt. A rock hit its shield! ◇ Tap the weakest section.
+shield/repair/desk.js	9	Close the gap. Share the 60 units equally. ◇ Tap a section that can give 1 unit.
+shield/repair/desk.js	10	No gaps! Each section has 12 units. ◇ How many more units fill the shield?
+shield/repair/desk.js	11	The repair energy is here! ◇ Share 35 units equally across 5 sections.
+shield/repair/desk.js	12	The shield is full! ◇ Each section had 12. You added 7 to each.
+shield/repair/desk.js	13	The shield held! Shuttle 3 is safe. ◇ All 5 sections have 19 units each.
+shield/repair/desk.js	16	Compare the numbers on the shield. ◇ A smaller number means less protection. Where is the smallest number?
+shield/repair/desk.js	17	Move 1 unit at a time. ◇ Try moving energy from a bigger number to a smaller one. You still have 60 units in all.
+shield/repair/desk.js	18	Count up from 60 to 95. ◇ How far is it from 60 to 90? How much farther is it from 90 to 95? Add both jumps.
+shield/repair/desk.js	19	Make 5 equal groups. ◇ You can count by fives. Each time you count 5, every section gets 1 more. Stop at 35.
+shield/repair/desk.js	21	sr
+shield/repair/desk.js	23	Read to me ◇ Shield repair ◇ Help
+shield/repair/desk.js	24	Now ◇ Full
+shield/repair/desk.js	25	Repair units
+shield/repair/desk.js	30	Back to dock
+shield/repair/desk.js	36	left. New units,
+shield/repair/desk.js	37	Tap to share, or enter a number.
+shield/repair/desk.js	38	Now
+shield/repair/desk.js	39	en
+shield/repair/desk.js	45	help
+shield/repair/desk.js	48	balance
+shield/repair/desk.js	51	sr-changes
+shield/repair/desk.js	59	?
+shield/repair/desk.js	100	[data-sector=" ◇ "][tabindex]
+shield/repair/desk.js	112	sr-hinting
+shield/repair/desk.js	120	left
+shield/repair/desk.js	123	[role="button"]
+shield/repair/desk.js	127	Enter
+shield/repair/desk.js	132	Share 35 units equally.
+shield/repair/desk.js	133	How many will you add to each of the 5 sections?
+shield/repair/desk.js	136	Share the 35 units equally.
+shield/repair/desk.js	137	Tap a section to take 1 back.
+shield/repair/desk.js	138	All 5 match! Send the energy.
+shield/repair/desk.js	139	The groups don’t match. Take 1 back. ◇ Tap a section to add 1 unit.
+shield/repair/desk.js	142	h3 ◇ balance
+shield/repair/desk.js	143	Where should that unit go? Tap a section.
+shield/repair/desk.js	148	Back to repair
+shield/repair/desk.js	149	Cancel move ◇ Undo move ◇ Get energy ◇ Send energy
+shield/repair/desk.js	150	Test shield ◇ Repair again ◇ Test again
+shield/repair/desk.js	155	order ◇ + ?
+shield/repair/desk.js	156	share
+shield/repair/desk.js	160	" cy="
+shield/repair/desk.js	161	Tap to share
+shield/repair/desk.js	162	Enter a number
+shield/repair/desk.js	165	Cancel ◇ Take 1 back
+shield/repair/desk.js	169	Enter a number
+shield/repair/desk.js	172	order ◇ Extra units ◇ ? ◇ Units to add ◇ each
+shield/repair/desk.js	174	Tap to share
+shield/repair/desk.js	178	back ◇ clear ◇ Clear
+shield/repair/desk.js	179	back ◇ Delete a digit
+shield/repair/desk.js	186	5 × 7 = 35 ◇ 5 × 19 = 95
+shield/repair/desk.js	189	test ◇ All five sections stopped the rocks.
+shield/repair/desk.js	193	Backspace ◇ Delete
+shield/repair/desk.js	194	Backspace ◇ Delete
+shield/repair/desk.js	195	Enter
+shield/grid/model.js	9	choose
+shield/grid/model.js	35	string
+shield/grid/model.js	48	D is empty. Use Undo to move one back.
+shield/grid/model.js	68	Choose how to share the cells.
+shield/grid/model.js	70	Move the gold cells from D first.
+shield/grid/model.js	71	One row has more. Undo a move and try again.
+shield/grid/model.js	74	Choose a number on the dial. ◇ Choose a number first.
+shield/grid/model.js	77	That counts one row. Count all four rows.
+shield/grid/model.js	78	Four rows. How many cells are in each?
+shield/grid/model.js	79	There are more cells. Count each row. ◇ Too many. Count each cell once.
+shield/grid/model.js	83	That is the whole shield. How many in one row?
+shield/grid/model.js	84	That leaves D’s cells unused. Try again.
+shield/grid/model.js	85	Some cells are left over. ◇ The ship needs more cells for that plan.
+shield/grid/model.js	87	That counts the extra cell. Count the blue ones too.
+shield/grid/model.js	88	That is the whole shield. How many in one row?
+shield/grid/model.js	89	That is more than the whole shield has.
+shield/grid/model.js	90	That uses ◇ cells. Use all 12. ◇ That needs ◇ cells. You have 12.
+shield/grid/model.js	93	That adds too few cells. Compare the rows. ◇ That adds too many. Compare the rows.
+shield/grid/model.js	94	4 is the new total for A. Count only the extra cells.
+shield/grid/model.js	95	3 is what A had before. What did A gain?
+shield/grid/model.js	96	Look for a cell that was added. ◇ That adds too many. Match the blue cells.
+shield/grid/ship.js	7	" cy=" ◇ " r=" ◇ " opacity="
+shield/grid/ship.js	8	Cargo ◇ Practice ◇ ship. ◇ Backup shield on. ◇ Testing the backup plan. ◇ Shield on.
+shield/grid/ship.js	24	" stroke-width="
+shield/grid/desk.js	7	sr eg
+shield/grid/desk.js	9	Energy Grid
+shield/grid/desk.js	10	Read to me
+shield/grid/desk.js	11	Help
+shield/grid/desk.js	15	Back to Shield Bay
+shield/grid/desk.js	16	h3
+shield/grid/desk.js	26	en
+shield/grid/desk.js	28	help
+shield/grid/desk.js	39	?
+shield/grid/desk.js	44	rotate(
+shield/grid/desk.js	75	eg-row
+shield/grid/desk.js	76	D off ◇ D is off. ◇ gold cells left to move
+shield/grid/desk.js	77	cells ◇ , including ◇ gold
+shield/grid/desk.js	81	D off ◇ Empty
+shield/grid/desk.js	86	Before
+shield/grid/desk.js	89	Backup
+shield/grid/desk.js	90	Backup
+shield/grid/desk.js	95	D is empty. Check your plan.
+shield/grid/desk.js	96	Give each row the same amount. ◇ Tap a row to move a cell from D.
+shield/grid/desk.js	104	D
+shield/grid/desk.js	105	D off
+shield/grid/desk.js	106	D off
+shield/grid/desk.js	109	Each row ◇ In all ◇ Cells ◇ ?
+shield/grid/desk.js	110	Move cells ◇ tap
+shield/grid/desk.js	112	back ◇ clear ◇ Clear
+shield/grid/desk.js	114	back ◇ Erase one digit
+shield/grid/desk.js	118	Extra cells per section
+shield/grid/desk.js	141	h2 ◇ Cargo ship ◇ Energy Grid
+shield/grid/desk.js	143	sr-hinting
+shield/grid/desk.js	147	“We need to fix D before we can take off.” ◇ How many power cells in all?
+shield/grid/desk.js	148	D is off. Keep all 24 cells.
+shield/grid/desk.js	149	D is off. Share all the cells equally. ◇ How many in each working row?
+shield/grid/desk.js	150	D is off. Its cells still work. ◇ Share the cells equally across A, B and C.
+shield/grid/desk.js	151	Compare row A before and after. ◇ How many extra cells for A? Set the dial.
+shield/grid/desk.js	152	Each row has 2 more cells. All 24 are working. ◇ The cargo ship can fly!
+shield/grid/desk.js	154	D needs repairs. Can we keep the shield on? ◇ How many power cells in all?
+shield/grid/desk.js	155	Share the gold cells equally.
+shield/grid/desk.js	156	Share all 12 cells equally across A, B and C. ◇ How many cells in each row?
+shield/grid/desk.js	157	D is off. Its 3 cells still work. ◇ Share all 12 cells equally across A, B and C.
+shield/grid/desk.js	158	Each row will have 4 cells. Look at row A. ◇ How many extra cells for A? Set the dial.
+shield/grid/desk.js	159	Each row has 1 more cell. All 12 are working. ◇ Backup on! The shield held.
+shield/grid/desk.js	162	Each blue block is one cell. ◇ Count one row at a time. Include D.
+shield/grid/desk.js	163	The blue cells stay in place. ◇ Give each row one gold cell. Repeat until D is empty.
+shield/grid/desk.js	164	Each blue cell stays in its row. ◇ Move the gold ones so each row has the same number of cells.
+shield/grid/desk.js	165	Look at row A. ◇ Match the blue cells. Which cells are new?
+shield/grid/desk.js	173	Back to grid ◇ Check total ◇ Check plan ◇ Start backup ◇ Try again ◇ Next ship
+shield/grid/desk.js	178	Move cells ◇ tap
+shield/grid/desk.js	179	Enter a number ◇ number
+shield/grid/desk.js	181	Undo ◇ eg-undo
+shield/grid/desk.js	182	Enter a number ◇ number
+shield/grid/desk.js	185	×
+shield/grid/desk.js	192	Enter
+shield/grid/desk.js	194	Backspace
+shield/grid/desk.js	195	Backspace
+shield/asteroids/model.js	47	Enter the number of cells first.
+shield/asteroids/model.js	51	That covers one row. What about the other rows?
+shield/asteroids/model.js	52	That counts the rows. How many rocks are in each?
+shield/asteroids/model.js	53	That’s the sum. Each row needs a full set of cells.
+shield/asteroids/model.js	54	Some rocks have no shield. Try more cells. ◇ Some cells are empty. Try fewer cells.
+shield/asteroids/model.js	58	Right number of cells. Some rocks are outside the shield.
+shield/asteroids/model.js	59	The rows fit. Make each row longer. ◇ The rows fit. Make each row shorter.
+shield/asteroids/model.js	60	Each row fits. Add more rows. ◇ Each row fits. Some rows are empty.
+shield/asteroids/model.js	61	Some rocks still need a cell. ◇ That needs more power than we have.
+shield/asteroids/sky.js	12	rows of ◇ rocks. ◇ Shield plan, ◇ cells. ◇ Every rock has one shield cell.
+shield/asteroids/sky.js	30	" cy=" ◇ " r=" ◇ " fill="#e0fcff" opacity="
+shield/asteroids/sky.js	35	" stroke-width=" ◇ " stroke-linecap="round"
+shield/asteroids/sky.js	46	" y=" ◇ " width=" ◇ " height="
+shield/asteroids/sky.js	49	) scale( ◇ ) rotate(
+shield/asteroids/sky.js	53	" x=" ◇ " y=" ◇ " width=" ◇ " height=" ◇ " rx=" ◇ " stroke-width="
+shield/asteroids/desk.js	5	sr af
+shield/asteroids/desk.js	6	Asteroid Field
+shield/asteroids/desk.js	7	Read to me
+shield/asteroids/desk.js	8	Help
+shield/asteroids/desk.js	12	Back to Shield Bay
+shield/asteroids/desk.js	14	h3
+shield/asteroids/desk.js	15	×
+shield/asteroids/desk.js	16	rows of
+shield/asteroids/desk.js	23	fit ◇ Shield plan. ◇ That needs ◇ cells.
+shield/asteroids/desk.js	24	Your answer is
+shield/asteroids/desk.js	26	en
+shield/asteroids/desk.js	32	[data-number="
+shield/asteroids/desk.js	33	[data-minus="
+shield/asteroids/desk.js	34	[data-plus="
+shield/asteroids/desk.js	36	Plan · ◇ cells
+shield/asteroids/desk.js	41	help
+shield/asteroids/desk.js	43	fit ◇ Match one row first. Then check the rows below it.
+shield/asteroids/desk.js	44	The gold band shows one row. Count by rows.
+shield/asteroids/desk.js	51	?
+shield/asteroids/desk.js	68	Cells ◇ ?
+shield/asteroids/desk.js	72	back ◇ clear ◇ Clear
+shield/asteroids/desk.js	73	back ◇ Erase one digit
+shield/asteroids/desk.js	79	rows ◇ Rows ◇ width ◇ Cells in each row
+shield/asteroids/desk.js	81	" data-minus=" ◇ " data-number=" ◇ " data-plus="
+shield/asteroids/desk.js	82	[data-minus]
+shield/asteroids/desk.js	83	[data-plus]
+shield/asteroids/desk.js	97	Wave ◇ of
+shield/asteroids/desk.js	98	Ship safe ◇ Shield held! ◇ 30 cells ready ◇ Shield off
+shield/asteroids/desk.js	102	You stopped all four waves!
+shield/asteroids/desk.js	103	Two shapes. The same 30 cells.
+shield/asteroids/desk.js	104	Try again
+shield/asteroids/desk.js	106	One cell for each rock.
+shield/asteroids/desk.js	107	You stopped ◇ rocks!
+shield/asteroids/desk.js	109	Next wave
+shield/asteroids/desk.js	111	The last wave has longer rows.
+shield/asteroids/desk.js	112	Use all 30 cells. Cover every rock.
+shield/asteroids/desk.js	113	Test shield
+shield/asteroids/desk.js	114	Your earlier total was
+shield/asteroids/desk.js	116	One shield cell stops one rock.
+shield/asteroids/desk.js	117	How many cells do you need?
+shield/asteroids/desk.js	118	Charge
+shield/asteroids/desk.js	124	Enter
+shield/asteroids/desk.js	125	Backspace
+shield/asteroids/desk.js	126	Backspace
+../../mechanics/world.js	3	use strict
+../../mechanics/world.js	17	Conflicting map directions at
+../../mechanics/world.js	27	Overlapping map rooms at
+../../mechanics/world.js	36	Invalid world ID or start
+../../mechanics/world.js	44	Bad room
+../../mechanics/world.js	47	Bad geometry
+../../mechanics/world.js	48	Bad foreground
+../../mechanics/world.js	52	Repeated or invalid target
+../../mechanics/world.js	54	Bad target
+../../mechanics/world.js	56	Bad action
+../../mechanics/world.js	58	Bad surface
+../../mechanics/world.js	60	Bad container
+../../mechanics/world.js	61	string
+../../mechanics/world.js	62	Bad item words
+../../mechanics/world.js	65	Bad recipient
+../../mechanics/world.js	66	Missing picture
+../../mechanics/world.js	69	Duplicate or invalid item
+../../mechanics/world.js	71	Give each item a distinct label:
+../../mechanics/world.js	76	Bad exit
+../../mechanics/world.js	77	Exit needs a walkable room and valid door
+../../mechanics/world.js	78	Wrong walk-in direction
+../../mechanics/world.js	81	Door leaf misses sill
+../../mechanics/world.js	90	Bad recipient item
+../../mechanics/world.js	97	Mismatched return sill
+../../mechanics/world.js	98	Unknown or movable key
+../../mechanics/world.js	109	Unreachable room or key behind its own gate
+../../mechanics/world.js	119	Bad floor migration
+../../mechanics/world.js	123	Unknown save layout. Preserve it for migration.
+../../mechanics/world.js	132	Unknown save. Preserve it for migration.
+../../mechanics/world.js	138	Unknown save. Preserve it for migration.
+../../mechanics/world.js	148	Unknown save. Preserve it for migration.
+../../mechanics/world.js	176	You can’t do that here.
+../../mechanics/world.js	177	That item is no longer in your bag.
+../../mechanics/world.js	178	Keep the
+../../mechanics/world.js	180	Choose who to give it to.
+../../mechanics/world.js	181	Choose someone here to give it to.
+../../mechanics/world.js	182	They hand it back to you.
+../../mechanics/world.js	184	There is no place to put it there.
+../../mechanics/world.js	185	Try “ ◇ the ◇ ” instead.
+../../mechanics/world.js	186	Choose Put or Give first.
+../../mechanics/world.js	188	in ◇ The ◇ is full. ◇ That place is already in use.
+../../mechanics/world.js	233	Bad map width
+../../mechanics/world.js	290	blocked feet
+../../mechanics/world.js	301	crosses a block
+../../mechanics/world.js	321	Expected Tally movement and controls
+../../mechanics/items.js	8	things/
+../../mechanics/items.js	19	[data-loose],[data-holder]
+../../mechanics/items.js	28	px;
+../../mechanics/items.js	50	px;z-index:
+../../mechanics/items.js	85	You put the ◇ back in your bag.
+../../mechanics/items.js	102	The ◇ is holding your
+../../mechanics/items.js	103	Ask for it back ◇ Let them keep it
+../../mechanics/items.js	105	You left the ◇ the
+../../mechanics/items.js	106	Pick up the ◇ Leave it here
+../../mechanics/items.js	119	the ◇ to the
+../../mechanics/items.js	123	The ◇ keeps the ◇ for you. ◇ You put
+../../mechanics/items.js	125	Give ◇ ? ◇ Give it ◇ Keep it in my bag
+../../mechanics/items.js	132	Keep the
+../../mechanics/items.js	133	give ◇ There is no one here to give it to.
+../../mechanics/items.js	138	Keep that in your bag.
+../../mechanics/items.js	139	Stop walking first.
+../../mechanics/items.js	142	You put the ◇ down. Tap it to pick it up again.
+../../mechanics/items.js	143	Walk a few steps first. There is already something here.
+../../mechanics/items.js	165	toy ◇ [data-tb="
+../../mechanics/items.js	182	Which one? ◇ Cancel
+../../mechanics/items.js	188	You can’t find that here.
+../../mechanics/room-controls.js	7	cardtext
+../../mechanics/room-controls.js	40	[data-tb]
+../../mechanics/room-controls.js	49	[data-tb]
+../../mechanics/room-controls.js	66	Read…
+../../mechanics/room-controls.js	67	[data-tb]
+../../mechanics/room-controls.js	71	Enter
+../../mechanics/room-controls.js	78	string
+../../mechanics/room-controls.js	87	Leave
+../../mechanics/shell.js	27	Give this room a distinct ID:
+../../mechanics/shell.js	37	Goodbye ◇ Control out.
+../../mechanics/shell.js	38	mission
+../../mechanics/shell.js	41	strong
+../../mechanics/shell.js	52	repeat(
+../../mechanics/shell.js	58	/ span 1 / span
+../../mechanics/shell.js	59	dm-cell ◇ dm-here ◇ dm-seen
+../../mechanics/shell.js	61	location
+../../mechanics/shell.js	63	map
+../../mechanics/shell.js	64	★
+../../mechanics/shell.js	68	dm-link dm- ◇ dm-
+../../mechanics/shell.js	75	locked ◇ Locked door ◇ Door ◇ to
+../../mechanics/shell.js	76	locked
+../../mechanics/shell.js	82	of ◇ rooms visited
+../../mechanics/shell.js	83	You are in the
+../../mechanics/shell.js	84	Visited ◇ Unvisited
+../../mechanics/shell.js	85	Locked ◇ Door
+../../mechanics/shell.js	95	You step back. Your things are still in your bag.
+../../mechanics/shell.js	97	Try again ◇ retry ◇ Leave ◇ leave
+../../mechanics/shell.js	106	the
+../../mechanics/shell.js	108	You put the ◇ in your bag.
+../../mechanics/shell.js	112	Simulate a setback ◇ Not now
+../../mechanics/shell.js	165	map
+../../mechanics/shell.js	166	hint
+../../mechanics/shell.js	167	call control
+../../mechanics/shell.js	168	bag ◇ inventory
+../../mechanics/shell.js	177	Which thing? Tap it in the room.
+../../mechanics/shell.js	179	look under ◇ look behind ◇ look in
+../../mechanics/shell.js	181	You find nothing ◇ the
+../../mechanics/shell.js	184	sit ◇ put ◇ give ◇ You can’t do that with the
+../../mechanics/shell.js	185	look at
+../../mechanics/shell.js	192	go ◇ take ◇ That won’t work here.
+../../mechanics/shell.js	212	[data-art="robot"]
+../../mechanics/shell.js	229	Tap one thing in the room.
+../../mechanics/shell.js	239	acts ◇ Actions ▾
+../../mechanics/shell.js	247	acts ◇ Actions ▾
+../../mechanics/shell.js	249	Choose something from your bag. ◇ Cancel
+../../mechanics/shell.js	250	Your bag is empty.
+../../mechanics/shell.js	261	aim ◇ · Choose a word or tap the picture ×
+../../mechanics/shell.js	269	acts ◇ Actions ▾

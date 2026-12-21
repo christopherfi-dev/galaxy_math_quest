@@ -1,0 +1,13 @@
+# First-contact review assignment
+
+The owner asked for independent analysis of every piece of text a student could see or interact with in each KIS room. Does it make sense? Is it engaging? Use the frozen source at eed5c27947ee4ee97e53c8101b1ac62585c22997, the active guest at ../2026-12-21-first-paint/KIS-Cadet.html and the assembly in ../../connected/pack.py. Scope is the game reachable in this guest. Other games, teachers' tools and unused prototype code have no bearing on a child's experience. Do include optional text, alternate choices and order, returns, rewards, errors, hints, buttons, accessible words and parameterised messages. Check what the child has seen by then, why they would care and what actually follows. Preserve a child's right to discover, refuse and retry. Aim for Grade 3 English with meaningful natural sentences. Useful short labels can stay brief. Never count an automated pass as evidence of pupil understanding.
+
+Use the assigned specialist role. Return a TSV with one line per decision about a specific line or closely related group of lines. No broad rubber stamp for a whole file. Read each string, including awkward leftovers, and group only when the same observation about sense and interest applies. Use ten tab-separated columns with the following literal header.
+
+    source	lines	where	words	sense	interest	reason	recommendation	proposed_words	status
+
+- source is a path relative to checks/kis01, e.g. connected/crew.js or ../.. /mechanics/shell.js without the space. For inherited client use archive/2026-12-21-first-paint/KIS-Cadet.html. One path per row. lines is a comma-separated list of 1-based source lines or inclusive ranges such as 5,7-12. These are the key to attaching the exact strings automatically. Cover all relevant lines.
+- where gives the room and situation. words quotes the wording or some exact text anchors for this group. Include labels and variants. Write concise reasons a teacher can use. Briefly explain both understanding and the child's incentive. List the next concrete move or something worth preserving. Proposed words should be child-ready where a line needs changing. A dash is fine when keeping it or changing a mechanic.
+- sense is clear, unclear or conflicts. interest is inviting, useful or flat. status is keep, revise, redesign, verify or unused. Use unused for dead strings where a reviewer might mistake them for active text. Use verify for unresolved reachability or evidence. Do not require a story for routine controls. Name any coverage limits explicitly in the handoff.
+
+Stay in your files only. The Conductor handles the register, commits and remote push. This is an editorial audit. No product changes by reviewers.
