@@ -1,0 +1,295 @@
+source	line	fragments
+connected/album.js	23	B3
+connected/album.js	26	_front
+connected/album.js	34	C3
+connected/album.js	47	[data-album="C3"]
+connected/album.js	62	A7 ◇ B2
+connected/opening.js	42	flight canvas
+connected/opening.js	106	[data-ask]
+connected/opening.js	129	[data-ship]
+connected/opening.js	150	name ◇ ride
+connected/opening.js	157	name
+connected/opening.js	171	[data-shipname]
+connected/opening.js	172	[data-cadetpick]
+connected/breakfast.js	66	" cy=" ◇ " rx=" ◇ " ry="
+connected/breakfast.js	77	" cy="78" rx="9" ry="5" fill="
+connected/cradle.js	21	" fill-opacity=".15" stroke="
+connected/cradle.js	29	" width="100" height="
+connected/cradle.js	36	Shield
+connected/cradle.js	37	Engine Core
+connected/cradle.js	41	Engine Core
+connected/cradle.js	94	(prefers-reduced-motion: reduce)
+connected/scenery.js	17	280)" cx="
+connected/scenery.js	24	H2000
+connected/scenery.js	26	M ◇ 450L
+connected/scenery.js	48	M ◇ 230v
+connected/scenery.js	55	807V1125H0ZM1193 965H2000 ◇ V1125H ◇ Z
+connected/scenery.js	66	fixture
+connected/scenery.js	67	px;z-index:
+connected/scenery.js	100	A5_1
+connected/scenery.js	114	C5_4
+connected/scenery.js	123	-base
+connected/scenery.js	136	_grille
+connected/scenery.js	139	M ◇ 95l7 -90
+connected/crew.js	43	(prefers-reduced-motion: reduce)
+connected/crew.js	67	F ◇ B
+connected/crew.js	88	function
+connected/arrival.js	86	Engine Core
+connected/arrival.js	118	kis-test ◇ new ◇ bounce
+connected/arrival.js	140	Engine Core
+connected/arrival.js	146	kis-test ◇ core-in ◇ core-running
+connected/arrival.js	154	Engine Core
+connected/workshop.js	15	C5_3
+connected/workshop.js	101	[data-art="robot"]
+connected/mat.js	10	M ◇ A81 81 0 0 1 ◇ L ◇ A184 184 0 0 0 ◇ Z
+connected/mat.js	18	" cy=" ◇ " r="
+connected/mat.js	76	Enter
+connected/mat.js	161	Backspace
+connected/mat.js	162	Backspace
+connected/circuit.js	12	H34q6 0 9 5t11 3l12 -7h20
+connected/circuit.js	53	" x="
+connected/racks.js	69	none
+connected/heat.js	14	M ◇ l4 3-4 3
+connected/starmap.js	10	" x=" ◇ " y="
+connected/fuel.js	9	M
+connected/signal.js	10	M ◇ H89
+connected/signal.js	11	M ◇ L
+connected/emergency.js	20	)" d="M0 0Q-16 -19 -4 -21Q7 -21 3 -11Z" fill="
+connected/exhibit.js	6	" fill=" ◇ " stroke=" ◇ " stroke-width="
+connected/exhibit.js	9	" cy=" ◇ " r=" ◇ " fill=" ◇ " stroke=" ◇ " stroke-width="
+connected/exhibit.js	18	Shield
+connected/exhibit.js	42	Engine Core
+connected/exhibit.js	62	Navigation
+connected/exhibit.js	84	Weapons
+connected/exhibit.js	153	" aria-pressed="false" style="--tier:
+connected/exhibit.js	162	[data-variant]
+connected/exhibit.js	172	Engine Core
+connected/display-walls.js	40	M ◇ l4 -2
+connected/display-walls.js	48	) scale( ◇ ) matrix(1
+connected/chance-lesson.js	22	" transform="translate(0 18)" fill="#0c2843" stroke="
+connected/chance-lesson.js	32	chance-lesson
+connected/chance-lesson.js	72	[data-field]
+connected/chance-lesson.js	127	[data-action="turn"]
+connected/chance-lesson.js	131	[data-token]
+connected/chance-lesson.js	138	gold ◇ red
+connected/chance-lesson.js	140	[data-field="gold"]
+connected/chance-lesson.js	142	[data-field="total"]
+connected/chance-lesson.js	186	hint ◇ percent
+connected/coach.js	10	coach-title
+connected/coach.js	12	[data-coach="
+connected/coach.js	70	[data-shield]
+connected/shield-award.js	31	Engine Core
+connected/shield-award.js	44	Shield
+connected/shield-award.js	47	Shield
+connected/shield-award.js	134	Shield
+connected/shield-award.js	147	Shield
+connected/award-room.js	19	_front
+connected/award-room.js	45	Engine Core
+connected/award-room.js	91	_front
+connected/award-room.js	124	kis-course
+connected/connect.js	13	return
+connected/connect.js	61	msg
+connected/connect.js	64	msg
+connected/connect.js	75	gold
+connected/connect.js	118	★
+connected/connect.js	119	l56 4
+connected/connect.js	125	A2_1 ◇ A1_4 ◇ A2_3 ◇ A2_2 ◇ Jar ◇ A2_5 ◇ C5_3
+connected/connect.js	175	_grille
+connected/connect.js	183	small
+connected/connect.js	244	dock ◇ pushed
+connected/connect.js	262	hill ◇ water
+connected/draw.js	9	(prefers-reduced-motion: reduce)
+connected/paint/people.js	8	A4_3 ◇ B4_4 ◇ B4_6
+connected/paint/people.js	9	B6_5 ◇ B6_8
+connected/paint/people.js	10	A5_2 ◇ B5_2
+connected/paint/people.js	11	A5_3 ◇ B5_3
+connected/paint/people.js	12	B6_1 ◇ B6_3
+connected/paint/people.js	17	B1_
+connected/paint/people.js	22	C2_ ◇ C1_
+connected/paint/dining.js	6	" rx=" ◇ " ry=" ◇ " fill="#10233d" opacity="
+connected/paint/dining.js	12	Fridge-open ◇ Fridge-closed
+connected/paint/dining.js	13	Jar
+connected/paint/dining.js	14	A6_6 ◇ A6_5 ◇ Bea-front
+connected/paint/dining.js	17	Counter
+connected/paint/dining.js	20	Mug
+connected/paint/dining.js	22	Star ◇ Stripe ◇ Moon ◇ Dots ◇ mug-
+connected/paint/dining.js	24	A1_1
+connected/paint/dining.js	26	Booth
+connected/paint/dining.js	28	Toast
+connected/paint/dining.js	48	) scale(1
+connected/paint/props.js	6	" preserveAspectRatio="none" x=" ◇ " y=" ◇ " width=" ◇ " height=" ◇ " href="
+connected/paint/props.js	11	A7
+connected/paint/props.js	12	B2
+connected/paint/props.js	13	C4
+connected/paint/props.js	14	A2_6
+connected/paint/props.js	15	C5_6 ◇ C5_5
+connected/paint/props.js	16	A2_1
+connected/paint/props.js	20	C5_4
+connected/paint/props.js	22	A2_5
+connected/paint/props.js	23	C5_2
+connected/paint/props.js	24	A2_4
+connected/paint/props.js	25	A4_2 ◇ B4_3
+connected/paint/props.js	27	A1_3 ◇ Jar
+connected/paint/props.js	28	A1_4
+connected/paint/props.js	29	A1_2
+connected/paint/props.js	30	A1_5
+connected/paint/props.js	32	A2_3
+connected/paint/props.js	33	A2_2
+connected/paint/props.js	34	A2_2
+connected/paint/props.js	36	A3_1 ◇ A3_3
+discoveries/story.js	1	use strict
+discoveries/story.js	11	actions
+discoveries/story.js	13	gold
+discoveries/story.js	18	msg ◇ actions
+discoveries/story.js	25	h1
+discoveries/story.js	55	repeat(
+discoveries/story.js	58	/ span 1 / span
+discoveries/story.js	59	here ◇ wide ◇ nav ◇ gate
+discoveries/story.js	70	A2_1 ◇ A2_2 ◇ A2_3 ◇ A1_4
+discoveries/story.js	163	none
+discoveries/story.js	166	A2_1
+discoveries/story.js	167	A2_3
+discoveries/story.js	169	h41v9m-9 0v-9
+discoveries/story.js	268	load ◇ row ◇ actions
+discoveries/story.js	343	A1_6
+discoveries/art.js	4	" y=" ◇ " width=" ◇ " height=" ◇ " rx=" ◇ " fill=" ◇ " stroke=" ◇ " stroke-width="
+discoveries/art.js	5	" cy=" ◇ " r=" ◇ " fill=" ◇ " stroke=" ◇ " stroke-width="
+discoveries/art.js	6	" fill=" ◇ " stroke=" ◇ " stroke-width="
+discoveries/art.js	8	) scale(
+discoveries/art.js	9	" y=" ◇ " text-anchor="middle" fill=" ◇ " font-size="
+discoveries/art.js	35	M
+navigation/cargo/desk.js	8	sr cl
+navigation/cargo/desk.js	17	h3
+navigation/cargo/desk.js	26	[data-crate]
+navigation/cargo/desk.js	63	cl-count
+navigation/cargo/desk.js	85	Enter
+navigation/cargo/desk.js	86	Backspace
+navigation/cargo/desk.js	87	Backspace
+navigation/signal/pictures.js	5	" cy=" ◇ " r=" ◇ " fill="#e7f3ff" opacity="
+navigation/signal/pictures.js	17	-63" fill="none" stroke="#77fff3" stroke-width="3" opacity=" ◇ " transform="translate(
+navigation/signal/pictures.js	26	" cy=" ◇ " r=" ◇ " fill="
+navigation/signal/pictures.js	36	" cy=" ◇ " r="
+navigation/signal/pictures.js	55	" cy="
+navigation/signal/pictures.js	62	" cy="
+navigation/signal/pictures.js	65	s" transform="
+navigation/signal/pictures.js	67	H ◇ V ◇ " fill="none" stroke="
+navigation/signal/pictures.js	69	" stroke="
+navigation/signal/game.js	80	[data-point]
+navigation/fuel/instruments.js	12	)" stroke="
+navigation/fuel/instruments.js	15	" cy=" ◇ " r=" ◇ " fill="
+navigation/fuel/instruments.js	38	" cy=" ◇ " r=" ◇ " fill="
+navigation/fuel/simulator.js	24	listen
+navigation/fuel/simulator.js	36	(prefers-reduced-motion: reduce)
+navigation/fuel/simulator.js	50	[data-fuel="
+navigation/fuel/simulator.js	54	h2
+navigation/fuel/simulator.js	75	route ◇ fuelPath logged
+navigation/fuel/simulator.js	123	status
+navigation/fuel/simulator.js	183	Backspace
+survey/sky.js	6	" cy=" ◇ " r=" ◇ " fill="
+survey/sky.js	7	) scale(
+survey/sky.js	11	" points="
+survey/sky.js	52	" stroke=" ◇ " stroke-width=" ◇ " stroke-dasharray="
+survey/sky.js	68	deg)
+survey/flight.js	130	over
+survey/flight.js	136	[data-flight="
+survey/flight.js	140	(prefers-reduced-motion: reduce)
+survey/flight.js	188	Backspace
+engine/heat.js	37	first
+engine/scan.js	18	help
+engine/scan.js	23	[data-action="
+engine/scan.js	83	gap ◇ double ◇ cool ◇ tested
+engine/scan.js	132	warning
+engine/scan.js	141	Backspace
+power/schematic.js	28	H ◇ " cy="
+power/schematic.js	57	M ◇ C
+power/schematic.js	60	M ◇ C
+power/schematic.js	61	C
+power/schematic.js	62	Q ◇ L ◇ 199 C
+power/schematic.js	66	" fill="none" stroke="
+power/schematic.js	98	[data-end]
+power/schematic.js	110	M ◇ Q
+power/schematic.js	116	[data-end]
+power/air/model.js	85	tray
+power/air/panel.js	7	" y="95" width="
+power/air/panel.js	8	107h ◇ " stroke="
+power/air/panel.js	17	" cy=" ◇ " r=" ◇ " fill="#fff" opacity="
+power/air/panel.js	29	" cy=" ◇ " r=" ◇ " stroke="
+power/air/panel.js	33	" width="70" height="12" rx="5" stroke="#132b41" stroke-width="4" fill="
+power/air/play.js	46	ap ap
+power/air/play.js	119	[data-air="
+power/swap/illustrations.js	13	114 26)" d="M114 26Q84 2 111 4Q125 4 114 26" fill="
+power/swap/illustrations.js	16	" cy="20" r="8" fill="
+power/swap/illustrations.js	25	0" fill="none" stroke="
+power/swap/illustrations.js	27	87q9 -18 18 0" fill="none" stroke="
+power/swap/illustrations.js	43	" y="133" width="12" height="13" rx="3" fill="
+power/swap/illustrations.js	58	L ◇ " fill="none" stroke=" ◇ " stroke-width=" ◇ " stroke-dasharray="
+power/swap/illustrations.js	61	" cy=" ◇ " r=" ◇ " fill="#d6e4ff" opacity="
+power/swap/play.js	187	[data-swap="
+weapons/lock/stand.js	10	kis-range
+weapons/lock/stand.js	85	en
+weapons/targets/wall.js	25	scaleX(
+weapons/targets/wall.js	94	grid
+weapons/targets/wall.js	123	time ◇ options
+shield/repair/model.js	30	tap
+shield/repair/model.js	57	string
+shield/repair/model.js	67	balance
+shield/repair/model.js	131	fixed
+shield/repair/shuttle.js	9	M ◇ A
+shield/repair/shuttle.js	15	L ◇ A94 94 0 0 0 ◇ Z
+shield/repair/shuttle.js	31	" cy="
+shield/repair/shuttle.js	36	" fill="url(#sr- ◇ )" stroke="
+shield/repair/shuttle.js	38	" fill="none" stroke="
+shield/repair/shuttle.js	40	" stroke="
+shield/repair/shuttle.js	48	) scale(
+shield/repair/desk.js	21	sr
+shield/repair/desk.js	45	help
+shield/repair/desk.js	100	[data-sector=" ◇ "][tabindex]
+shield/repair/desk.js	112	sr-hinting
+shield/repair/desk.js	123	[role="button"]
+shield/repair/desk.js	127	Enter
+shield/repair/desk.js	160	" cy="
+shield/repair/desk.js	193	Backspace ◇ Delete
+shield/repair/desk.js	194	Backspace ◇ Delete
+shield/repair/desk.js	195	Enter
+shield/grid/model.js	9	choose
+shield/grid/model.js	35	string
+shield/grid/ship.js	7	" cy=" ◇ " r=" ◇ " opacity="
+shield/grid/ship.js	24	" stroke-width="
+shield/grid/desk.js	7	sr eg
+shield/grid/desk.js	16	h3
+shield/grid/desk.js	28	help
+shield/grid/desk.js	44	rotate(
+shield/grid/desk.js	75	eg-row
+shield/grid/desk.js	143	sr-hinting
+shield/grid/desk.js	192	Enter
+shield/grid/desk.js	194	Backspace
+shield/grid/desk.js	195	Backspace
+shield/asteroids/sky.js	30	" cy=" ◇ " r=" ◇ " fill="#e0fcff" opacity="
+shield/asteroids/sky.js	35	" stroke-width=" ◇ " stroke-linecap="round"
+shield/asteroids/sky.js	46	" y=" ◇ " width=" ◇ " height="
+shield/asteroids/sky.js	49	) scale( ◇ ) rotate(
+shield/asteroids/sky.js	53	" x=" ◇ " y=" ◇ " width=" ◇ " height=" ◇ " rx=" ◇ " stroke-width="
+shield/asteroids/desk.js	5	sr af
+shield/asteroids/desk.js	14	h3
+shield/asteroids/desk.js	82	[data-minus]
+shield/asteroids/desk.js	83	[data-plus]
+shield/asteroids/desk.js	124	Enter
+shield/asteroids/desk.js	125	Backspace
+shield/asteroids/desk.js	126	Backspace
+../../mechanics/world.js	3	use strict
+../../mechanics/items.js	8	things/
+../../mechanics/items.js	19	[data-loose],[data-holder]
+../../mechanics/items.js	28	px;
+../../mechanics/items.js	50	px;z-index:
+../../mechanics/items.js	165	toy ◇ [data-tb="
+../../mechanics/room-controls.js	7	cardtext
+../../mechanics/room-controls.js	40	[data-tb]
+../../mechanics/room-controls.js	49	[data-tb]
+../../mechanics/room-controls.js	67	[data-tb]
+../../mechanics/room-controls.js	71	Enter
+../../mechanics/room-controls.js	78	string
+../../mechanics/shell.js	27	Give this room a distinct ID:
+../../mechanics/shell.js	52	repeat(
+../../mechanics/shell.js	58	/ span 1 / span
+../../mechanics/shell.js	68	dm-link dm- ◇ dm-
+../../mechanics/shell.js	212	[data-art="robot"]
