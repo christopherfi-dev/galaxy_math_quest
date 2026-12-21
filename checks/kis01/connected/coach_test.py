@@ -42,10 +42,12 @@ def play(p,opts,w,h):
     assert p.evaluate('S.kisShield.choice')==dict(i=1,how='safe')
     act('later');again()
     act('challenge');stage('lesson')
-    enter(1);hit('field','total');enter(9);lesson('check')
+    enter(1);hit('field','total');enter(1);lesson('check')
     assert 'Gold again' in panel.inner_text()
     enter(2);lesson('check')
     assert 'Total again' in panel.inner_text()
+    assert panel.locator('[data-field="total"] strong').inner_text()=='?'
+    assert panel.locator('[data-field="gold"] strong').inner_text()=='2'
     enter(10);lesson('check')
     p.wait_for_timeout(750)
     assert '20%' in panel.inner_text() and '40%' not in panel.inner_text()
@@ -55,6 +57,7 @@ def play(p,opts,w,h):
     enter(40);lesson('check')
     stage('choose')
     assert '40%' in panel.inner_text()
+    assert 'No red left!' in panel.inner_text() and 'weaker' not in panel.inner_text()
     assert colours()==['3' if x=='0' else x for x in initial]
     assert not panel.locator('[data-coach="challenge"]').count()
     p.reload()

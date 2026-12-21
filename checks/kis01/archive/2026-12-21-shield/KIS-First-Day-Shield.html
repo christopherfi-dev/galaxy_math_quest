@@ -30254,7 +30254,11 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    if(values.gold==='')return select('gold','How many gold stars do you see?');
    if(values.total==='')return select('total','How many tokens are there in all?');
    if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
-   if(values.total!==String(total))return select('total','Try Total again. Count every token in both rows.');
+   if(values.total!==String(total)){
+     // Make a fresh entry visible, preserving the child's star marks and numerator.
+     values.total='';
+     return select('total','Try Total again. Count both rows. Type the whole number.');
+   }
    changeTray();
  }
  board.onclick=event=>{
@@ -30335,6 +30339,9 @@ function showCoach(api){
  }
  function choose({bag,boosted,canBoost,changed=2,originalBag}){
    const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red token':'2 red tokens';
+   const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
+     'No red left! You can draw <b>Standard</b> or a stronger shield. You can still take Standard.':
+     'Take <b>Standard</b> for sure. Or draw a token. Your shield could be '+chances(bag)+'.';
    const bonus=boosted?`<div id="coach-bonus" role="status"><b>Nice work!</b> You turned ${swap} gold. Now ${bag[3]} out of 10 are gold. That’s a ${bag[3]*10}% chance for this Shield draw only.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Turn ${swap} gold for this draw only.</span></div>`:'';
    screen('choose','You earned a shield!',`
@@ -30348,7 +30355,7 @@ function showCoach(api){
     ${key}
     <div class="rae-read" role="status">Tap a shield to compare.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
-     <div>Take <b>Standard</b> for sure. Or draw a token. Your shield could be ${chances(bag)}.${bag[3]?' <strong>Gold gets you the Nova Shield!</strong>':''}</div>
+     <div>${offer}${bag[3]?' <strong>Gold gets you the Nova Shield!</strong>':''}</div>
     </div>
     ${bonus}
     <div class="rae-choices">${button('safe','Take Standard')}${button('draw','Lucky Draw')}</div>`);

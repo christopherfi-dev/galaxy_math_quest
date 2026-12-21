@@ -139,7 +139,11 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    if(values.gold==='')return select('gold','How many gold stars do you see?');
    if(values.total==='')return select('total','How many tokens are there in all?');
    if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
-   if(values.total!==String(total))return select('total','Try Total again. Count every token in both rows.');
+   if(values.total!==String(total)){
+     // Make a fresh entry visible, preserving the child's star marks and numerator.
+     values.total='';
+     return select('total','Try Total again. Count both rows. Type the whole number.');
+   }
    changeTray();
  }
  board.onclick=event=>{
