@@ -1,10 +1,12 @@
 # KIS Station · What is ready and what comes next
 
-[**Play the development guest**](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · 21 December 2026 · [Latest observations and builds](archive/2026-12-21-first-paint/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Conductor](CONDUCTOR.md) · [Five stages](../../WORLD_DESIGN.md#repeat-these-five-stages)
+[**Play the development guest**](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · 21 December 2026 · [Latest observations and builds](archive/2026-12-21-range/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Conductor](CONDUCTOR.md) · [Five stages](../../WORLD_DESIGN.md#repeat-these-five-stages)
 
 The guest has 15 activities. Two of five ship parts can be earned and installed in either order. The first six starter cards and two optional discovery awards work. A complete personal deck, flight to Voltara and a battle with a classmate are still ahead.
 
 ## What changed our priorities
+
+Marc’s first tap exposed a gap between solving a puzzle and understanding its purpose. [All-room language review](archive/2026-12-21-text-review/README.md) · [First corrections and replay](archive/2026-12-21-range/README.md). The paper offers a reason to look for a locker. The Launch Bay exercise now asks when to hold fire. Keep both orders of linked clues, the small screen, read-aloud behaviour and return after success in future reviews. Resolve misleading conditions before expanding the Weapons reward. Prioritise the exact water rule, whether the model is ready to fire after Ammo Count and what happens after choosing Later.
 
 The [earlier guest](archive/2026-12-21-roadmap/README.md) showed three marks without job cards. A pilot could wonder whether that meant they could fly. The opening now shows what a child can contribute and why training matters. Skip and naming later still work. Each Shield or Engine task awards one starter card. Three marks earn one part. The installed part changes the named ship.
 
@@ -32,7 +34,7 @@ The stages repeat. For example, changing Survey alters an Engine job, Kit’s lu
 |---|---|---|
 | Shield Generator | Arrival Dock · repair Shuttle 3. Shield Bay · four asteroid waves and the first backup grid. | **Playable.** Full power counts before the optional shield test. The second grid is practice. After 3 of 3, compare with Rae. Choose Standard, draw or return later. Add the saved part at the Arrival Dock. |
 | Engine Core | Engine Bay · Engine Plugs and Heat Scan. Survey Room · Star Map for cooling. | **Playable.** Match the plugs and cool the pipes. Three flights count as one task. Choose with Pip and add the core at the dock. The extra pump test and tank refill are optional. |
-| Weapons | Weapons Bay · Ammo Count and Target Practice. Launch Bay · Weapons Coding. | Three activities. Keep the cannon decision separate from unlocking the stand and from departure. Part award remains. |
+| Weapons | Weapons Bay · Ammo Count and Target Practice. Launch Bay · Nia’s safety test (Weapons Coding). | Practice. Shoot only the moving odd numbers. Let friendly even numbers pass. The separate wall still needs an even total from 32 to 40. Part award remains. |
 | Navigation | Navigation Bay · Fuel Calculation, Coordinate Plotting and Cargo Load. | Three activities. Cargo opens access to Power. Scout’s last sighting leaves Scout missing. Part award remains. |
 | Power | Power Bay · Circuit Connection, Power Allocation and Emergency Power. | Three activities. Preserve the wiring, robot and partly filled tray decisions. Part award remains. |
 
