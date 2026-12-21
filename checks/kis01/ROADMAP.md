@@ -40,7 +40,11 @@ The stages repeat. For example, changing Survey alters an Engine job, Kit’s lu
 
 Three jobs per part is the present model. Fifteen is a trial list, with room to add, move or replace jobs. [The older code can take away credit if an extra row is treated as compulsory](day-review/SYSTEMS.md#counterexamples-in-the-old-logic). Agree on which work counts separately from how many things can be played.
 
-## What to build next, in order
+## Current decision before building
+
+Marc wants a [fresh assessment](NEW_THREAD.md). Read the [open decisions and earlier mistakes](NEXT_CONDUCTOR.md#decisions-still-open) after capturing first impressions. Check KIS-04 on [the rotated My Ship screen](archive/2026-12-21-conductor/README.md). The order below is a proposal for the next Conductor to assess. The new review has priority over production.
+
+## Earlier implementation order to reconsider
 
 ### 1. Follow a Shield job into the card book
 

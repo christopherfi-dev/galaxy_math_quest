@@ -1,12 +1,12 @@
 # Galaxy Math Quest
 
-**New thread or returning after a break?** [Start as KIS Conductor](checks/kis01/CONDUCTOR.md) · [Review the activities by room](checks/kis01/ACTIVITY_REVIEW.md). Branch `codex/tally-build-07` holds the design and trials. Pages hosts the older playable comparisons.
+**New thread or returning after a break?** [Paste-ready new thread](checks/kis01/NEW_THREAD.md) · [Detailed Conductor handoff](checks/kis01/NEXT_CONDUCTOR.md) · [KIS Conductor](checks/kis01/CONDUCTOR.md) · [Review the activities by room](checks/kis01/ACTIVITY_REVIEW.md). Branch `codex/tally-build-07` holds the design and trials. Pages hosts the current development guest and the older comparisons.
 
 [Project history and recoverable KIS downloads](checks/kis01/archive/README.md) · [Current KIS handoff](checks/kis01/TAKEOVER.md)
 
 **Starting a new thread or world?** [Follow the world design process](WORLD_DESIGN.md) · [Resume KIS at the Arrival Dock](checks/kis01/TAKEOVER.md).
 
-[Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Play KIS Station](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
+[Play current KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Compare older KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
 
 **Building a world? Start with [Tally’s shared mechanics](WORLD_MECHANICS.md).** Run the two-room example, then change the room data. Keep the same walking, doors, controls and choices. The guide explains how to test a new room and which parts still need integration.
 

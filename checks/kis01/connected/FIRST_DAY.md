@@ -1,6 +1,6 @@
 # A cadet’s first day at KIS
 
-21 December 2026 · [Playable files and observations](../archive/2026-12-21-first-paint/README.md) · [Roadmap](../ROADMAP.md) · [Original day draft](../DAY_AT_KIS.md) · [Why Earth asked children](../day-review/WHY_KIDS.md)
+21 December 2026 · [Current release](../archive/2026-12-21-rewrite/README.md) · [Earlier art and cast observations](../archive/2026-12-21-first-paint/README.md) · [Roadmap](../ROADMAP.md) · [Original day draft](../DAY_AT_KIS.md) · [Why Earth asked children](../day-review/WHY_KIDS.md)
 
 Use this page for the current development guest. The earlier day is a source of possible scenes. Keep its history, including the ideas that changed. The playtest records distinguish AI visits and scripted checks from pupil observations.
 

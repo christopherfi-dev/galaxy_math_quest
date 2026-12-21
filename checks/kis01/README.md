@@ -1,6 +1,12 @@
 # KIS Station design notebook
 
-**[Current station roadmap](ROADMAP.md) · 21 December 2026.** [First visit, both choices and save audit](archive/2026-12-21-roadmap/README.md). Fifteen activities are playable. Shield alone can be earned and added. Next, connect a real repair to the starter deck, activity record and ship progress, then test a return. The review left gameplay and public releases unchanged.
+**Current handoff · 21 December 2026.** [Start a new thread](NEW_THREAD.md) · [Detailed Conductor brief](NEXT_CONDUCTOR.md) · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Roadmap](ROADMAP.md) · [Verified build](archive/2026-12-21-conductor/README.md).
+
+Engine Core and Shield Generator can both be earned and installed. Weapons, Navigation and Power have playable activities. Cargo opens the lift. The next assignment is a fresh assessment. Compare the actual guest and Tally before recommending another build.
+
+## Earlier milestones in their original context
+
+**Earlier Shield-only review · 21 December 2026.** [First visit, both choices and save audit](archive/2026-12-21-roadmap/README.md). Fifteen activities are playable. At this milestone Shield alone could be earned and added. The next trial connected a repair to the deck, activity record and ship progress. The review left gameplay and public releases unchanged.
 
 **21 December 2026 · [The Lucky Draw and card battles](archive/2026-12-21-card-draw/README.md)** · [First Day](archive/2026-12-21-card-draw/KIS-First-Day-Shield.html) · [Station](archive/2026-12-21-card-draw/KIS-Shield.html) · [Practice](archive/2026-12-21-card-draw/Coach-Rae.html) · [Shield progression](day-review/SHIP.md#coach-rae-and-the-shield-generator). Marc says battles with classmates motivate children to keep trying. Preserve the four spinning cards, flip, burst and gold-only banner. Rae teaches 20% beside the answer. Improving one Shield draw to 40% still leaves six chances in ten of a different shield. Four other equipment handoffs remain open. Private guest only.
 
@@ -68,7 +74,7 @@ The first Engine Plugs walk at `a329bc7` added the ninth activity. The wiring wa
 
 **Power Bay at `bedc2d5`** · [Player observations and pictures](power/CIRCUIT.md) · [Offline walk](archive/2026-12-19-circuit/KIS-Circuit.html) · [Resume as Conductor](TAKEOVER.md)
 
-## How much of the station can I play?
+## Earlier walking prototype at a7e5e6f
 
 The [room plan](discoveries/ROOMS.md) places 15 activities. At `a7e5e6f` **all 15 can be played in the walking prototype**. The next check is whether a child can find them, understand what is at stake and recognise what they changed. Pupil, hardware, story, movement and classroom review remain open.
 
@@ -152,4 +158,4 @@ The nine-room layout, the exact crew, Jo’s two knocks, the new photo and any c
 
 [Current handoff](TAKEOVER.md) · [Permanent review register](../tally07/REVIEW_LOG.md) · [Tally comparison checklist](TALLY_PARITY.md) · [Specialist roles](../tally07/roles/README.md)
 
-Keep design decisions, observations and proposed explanations separate. Save a link to each new room here. Preserve the current games for comparison. Start a future candidate from the verified KIS 07 sources described in the handoff.
+Keep design decisions, observations and proposed explanations separate. Save a link to each new room here. Preserve the current games for comparison. Use the [current, reproducible development guest](archive/2026-12-21-conductor/README.md) for further KIS work. Recover or reconstruct the older integration source before planning a classroom migration.

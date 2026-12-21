@@ -1,10 +1,14 @@
 # Resume KIS · 21 December 2026
 
+**Start here · Fresh assessment requested on 21 December 2026.** [Message for the new thread](../../kis01/NEW_THREAD.md) · [Full brief, corrections and remaining decisions](../../kis01/NEXT_CONDUCTOR.md) · [Exact files and recovery](../../kis01/archive/2026-12-21-conductor/README.md).
+
+Marc wants a fresh judgement before another build. Keep a first-time reviewer away from spoilers. Then compare the current guest with Tally, check the evidence and report what should change. The earlier proposal to extend Weapons is open to challenge. KIS-01 through KIS-03 remain open. KIS-04 records the My Ship rotation issue. No approval for new game changes follows from this transfer.
+
 **Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 
 **Grade 3 rewrite · KIS-01 and KIS-03 remain open.** Read the [original all-room decisions](../../kis01/archive/2026-12-21-text-review/README.md), the [moon locker and moving targets](../../kis01/archive/2026-12-21-range/README.md), then the [six writing assignments and combined release](../../kis01/archive/2026-12-21-rewrite/README.md). The game still gives one starter card per course task. Three tasks earn one part. Only Engine and Shield currently lead to an installation. Save the chosen part once and walk back to the ship at the dock. Keep the original card spin and the optional Shield lesson.
 
-[An independent player](../../kis01/archive/2026-12-21-rewrite/visit/observations.md) skipped the opening and correctly expected six tasks for two parts, yet thought the Survey Room could never count. The dock now names Survey. The star screen explains why Pip needs an exact amount and that all three flights count together. The visitor played the earlier draft. Ask a pupil what they predict before flying, then what changed after the last landing. Try paper first and locker first. In Launch Bay watch for a child choosing to let every ship pass. In Weapons Bay ask what the racks prepared and what powered the model, in both orders. Decide the Weapons credit rules before attaching a third course to rewards. Check a real iPad, including reading aloud. Keep KIS-02 open for visual and walking evidence.
+[An independent player](../../kis01/archive/2026-12-21-rewrite/visit/observations.md) skipped the opening and correctly expected six tasks for two parts, yet thought the Survey Room could never count. The dock now names Survey. The star screen explains why Pip needs an exact amount and that all three flights count together. The visitor played the earlier draft. Ask a pupil what they predict before flying, then what changed after the last landing. Try paper first and locker first. In Launch Bay watch for a child choosing to let every ship pass. In Weapons Bay ask what the racks prepared and what powered the model, in both orders. Decide the Weapons credit rules before attaching a third course to rewards. Check a real iPad, including reading aloud. KIS-02 concerns preserving accepted work on exit. Track walking and visual comparisons separately.
 
 Start at the Arrival Dock. Walk through the centre door into the Dining Hall and take the right passage to Survey. The painted room and returning crew now belong to the same guest as the two working ship courses. [Marc’s Grade 3 direction](../../kis01/connected/FIRST_DAY.md#writing-for-grade-3) applies to future worlds. Give dialogue a reason and a voice. Keep short replies for real choices. [An independent player](../../kis01/archive/2026-12-21-first-paint/visit/observations.md) found the footprints and the island connection. Ask a pupil what Bea’s story has to do with the mug before commissioning more rooms.
 
@@ -122,7 +126,7 @@ Marc requested a playable development guest on GitHub Pages. The public route is
 
 **KIS 07 takeover** — [Start here](../../kis01/TAKEOVER.md). The KIS 02 notes below are historical. Crates, Navigation to Launch and walking feel are open.
 
-# Current handoff · 17 December 2026
+## Earlier Tally handoff · 17 December 2026
 
 **Latest work** — [KIS Station 02](https://github.com/christopherfi-dev/galaxy_math_quest/tree/014cc0f9dc83b7b24201318d2a74f49b806d2a60/checks/kis01) trials a painted Engine Bay and three related repairs on the KIS development branch. Start with the updated first-look assignment and review the purpose of each job before fixing controls or requesting art. E01 is the first Gemini trial. Keep the art order open until the walking and interaction checks on that image. All findings remain open. Real pupil, school iPad, multiplayer and return testing are outstanding. The live game is unchanged.
 

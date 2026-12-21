@@ -1,6 +1,6 @@
 # A walk through KIS Station
 
-**Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../archive/2026-12-21-first-paint/README.md) · [Opening and cast](../connected/FIRST_DAY.md) · [Roadmap](../ROADMAP.md)
+**Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Fresh review](../NEW_THREAD.md) · [Build and review](../archive/2026-12-21-rewrite/README.md) · [Rebuild without Git history](../archive/2026-12-21-conductor/README.md) · [Opening and cast](../connected/FIRST_DAY.md) · [Roadmap](../ROADMAP.md)
 
 Start at the Arrival Dock. Walk through the centre door into the Dining Hall and take the right passage to Survey. The painted room and returning crew now belong to the same guest as the two working ship courses. [Marc’s Grade 3 direction](../connected/FIRST_DAY.md#writing-for-grade-3) applies to future worlds. Give dialogue a reason and a voice. Keep short replies for real choices. [An independent player](../archive/2026-12-21-first-paint/visit/observations.md) found the footprints and the island connection. Ask a pupil what Bea’s story has to do with the mug before commissioning more rooms.
 
