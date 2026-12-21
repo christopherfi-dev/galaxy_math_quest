@@ -1,6 +1,6 @@
 # A ship a child can recognise
 
-**Current Gemini trial · 21 December 2026.** [One conversation, three linked messages](../archive/2026-12-21-gemini-batches/README.md) · [Mac kit](../archive/2026-12-21-gemini-batches/KIS-Gemini-Batches.zip) · [Painted breakfast](../archive/2026-12-21-painted-breakfast/README.md). Marc wants multiple objects per sheet and multiple sheets per message. Reattach earlier designs wherever needed. A, B and C replace the one-object instructions. D and E are an optional Manta trial. Prompts prepared, returns pending. Check Lou’s sock, the old and new crew photos, object states and unaided tablet taps before adopting the art.
+**Gemini returns · 21 December 2026.** [All 18 originals and review](../archive/2026-12-21-gemini-returns/README.md) · [C2 correction kit](../archive/2026-12-21-gemini-returns/KIS-C2-Lou.zip) · [Original prompts](../archive/2026-12-21-gemini-batches/README.md). Keep A, B and C. Retry only Lou’s two-boot walk. The red lace changes in C2 cells 4, 6 and 7. For C3 try a line about Bea steering in place of the pot covering Jo’s eyes. Fit the chosen cadet to the actual chair near 61% across. Check all eight, the four mug marks, the old photo, Lou’s movement and the Bag privately. Static review only. No art or dialogue change in the playable guest. D and E remain optional Manta trials.
 
 **21 December 2026 · Proposal for KIS** · [40 outlines](../discoveries/gemini/ships/SHAPES.md) · [Gemini pilot and references](../discoveries/gemini/ships/README.md) · [Training decisions](SHIP.md#why-cadets-earn-their-parts)
 

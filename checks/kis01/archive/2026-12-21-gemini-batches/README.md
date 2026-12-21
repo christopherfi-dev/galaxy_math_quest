@@ -1,5 +1,7 @@
 # KIS Gemini art desk 04 · One conversation
 
+**Returns received.** [All three original ZIPs, 18 images, review and C2 prompt](../2026-12-21-gemini-returns/README.md). The guide below records the original requests.
+
 21 December 2026 · [Mac kit](KIS-Gemini-Batches.zip) · [Attachment list and checks](kit/00-READ-ME.txt) · [A](kit/Messages/A.txt) · [B](kit/Messages/B.txt) · [C](kit/Messages/C.txt) · [Optional dock trial](kit/Messages/D.txt) · [Optional map trial](kit/Messages/E.txt)
 
 **Marc’s direction.** Group many objects on one page. Ask for several independent pages in one message. Stay in one Gemini conversation and give later messages the earlier images they depend on. This replaces the instruction to start a fresh chat per object. The old packs remain historical records. The artist can go straight from A to B to C without waiting for the Conductor between groups.
