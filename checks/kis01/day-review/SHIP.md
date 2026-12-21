@@ -10,6 +10,26 @@
 
 **Current readiness.** [Roadmap](../ROADMAP.md) · [What a new cadet discovered and what both scripted choices showed](../archive/2026-12-21-roadmap/README.md). Calibration credit is present at full power, even before Test shield. The three marks and saved shield work. The job cards and activity log still need connecting.
 
+## Why cadets earn their parts
+
+**Marc’s story decision · 21 December 2026.** Earth needs the ideas children bring. KIS gives them a place to practise flying, protecting and repairing a ship while a crew is close enough to help. Far from KIS, the cadet may be the only person who can make a repair in time. That is why the crew asks to see what a cadet can do before handing over each part. The ship is theirs from the day they arrive.
+
+This replaces the 2023 idea of hiding essential parts around the station. Let children find the people, jobs, tools, secrets and surprise cards for themselves. They earn each of the five parts through three different training tasks for that system. Help, trying again and working with a friend belong in training. There is no extra test or requirement to finish without help.
+
+**Draft for Jo at the dock** · Give each line room to breathe. The reason for training is settled. The words are open to playtesting.
+
+> “If a rock hits your ship out there, you can call me on the radio.”
+>
+> “But I can’t pass you a wrench through the radio!”
+>
+> “So let’s practise here, together.”
+
+At the ship, “Your ship needs five parts to fly. Train with us to earn them. Three tasks for each part.” Let the cadet choose where to start.
+
+**Draft for Coach Rae after three Shield tasks.** “You fixed a shield, got through the rocks and started the backup power. You earned your Shield Generator! Come pick one out.” Rae can recognise the actual work even if the cadet did it in a different order. Keep Standard, Lucky Draw and Later.
+
+**Check what the player thinks they earned.** The [first AI visitor](../archive/2026-12-21-roadmap/visit/observations.md) understood that two tasks remained. They were unsure whether three meant a shield or permission to fly. After the first repair show “Shuttle 3 is safe! **Shield Generator · 1 of 3 tasks complete.** Two more to earn your Shield Generator.” After adding the first part show “**1 of 5 parts added.**” Use the real counts. After five parts are on the ship the cadet can choose when to leave. Ask a fresh player to show what changed and explain what they can do now.
+
 ## Coach Rae and the Shield Generator
 
 **Current revision.** Marc missed the first percentage above the pictures and told us the spinning cards are a favourite part of getting new equipment. [Current play and timing evidence](../archive/2026-12-21-card-draw/README.md). The earlier trial below establishes the three jobs and the equipment decision. Its pictured token bag and static result have been superseded by cards. Preserve the battle connection on every future part.

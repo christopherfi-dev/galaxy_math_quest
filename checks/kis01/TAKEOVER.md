@@ -1,6 +1,6 @@
 # Take over KIS Station 07
 
-**21 December 2026 · [Why Earth asked for children](day-review/WHY_KIDS.md)** · [Original site guide](day-review/SITE_2023.md). Marc wants the child’s imagination, their ship to rebuild, explicit tasks out of three and surprise battle cards preserved. Try the [first repair](ROADMAP.md) with one part to earn and five to add. The photo choice, draft lines and four more discovery awards are proposals. No playable change.
+**21 December 2026 · [Why Earth asked for children](day-review/WHY_KIDS.md)** · [Original site guide](day-review/SITE_2023.md). Marc wants the child’s imagination, their ship to rebuild, explicit tasks out of three and surprise battle cards preserved. [Cadets earn each part](day-review/SHIP.md#why-cadets-earn-their-parts) by showing what they can do while the crew is nearby. Test the [first repair](ROADMAP.md) with three tasks per part and five parts to fly. The photo choice, draft lines and four more discovery awards are proposals. No playable change.
 
 **[Current station roadmap](ROADMAP.md) · 21 December 2026.** [First visit, both choices and save audit](archive/2026-12-21-roadmap/README.md). Fifteen activities are playable. Shield alone can be earned and added. Next, connect a real repair to the starter deck, activity record and ship progress, then test a return. The review left gameplay and public releases unchanged.
 

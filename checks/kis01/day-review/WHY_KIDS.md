@@ -44,6 +44,8 @@ The first thing that changes is what Sal does and says. Both ideas deserve a res
 
 ## Why this maths earns that part
 
+**Owner clarification.** [Why cadets earn their parts](SHIP.md#why-cadets-earn-their-parts) is the story decision. The crew can coach a pilot over the radio, but a pilot far from KIS may have to make the repair themselves. Keep the specific dialogue open for testing.
+
 A pilot far from home may need to repair their own ship. That is why KIS lets a cadet learn on real jobs with the crew nearby. Keep the [jobs in their rooms](../ROADMAP.md). Let children notice something, use the maths, then see what they changed. A menu of assignments would lose the reason to walk around.
 
 | What happened | Proposed feedback |
