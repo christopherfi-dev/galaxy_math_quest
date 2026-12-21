@@ -11,6 +11,10 @@ def play(p,opts,w,h):
     p.goto('http://localhost:8964/shield-draw/')
     panel=p.locator('#coach')
     def stage(value):
+        if value=='reveal':
+            panel.locator('#pvcard').wait_for(timeout=8000)
+            assert panel.locator('.pvc').count()==4
+            assert panel.locator('#pvbig').evaluate('b=>Number(b.style.opacity)>0')==p.evaluate('S.kisShield.choice.i===3')
         assert not errors,errors
         assert panel.get_attribute('data-stage')==value,panel.inner_text()
         assert panel.evaluate('(d)=>d.scrollWidth<=d.clientWidth+1 && d.scrollHeight<=d.clientHeight+1'),(value,w,h)
@@ -49,6 +53,11 @@ def play(p,opts,w,h):
     assert panel.locator('[data-field="total"] strong').inner_text()=='?'
     assert panel.locator('[data-field="gold"] strong').inner_text()=='2'
     enter(10);lesson('check')
+    assert colours().count('gold')==2 and colours().count('red')==2
+    assert '20%' in panel.locator('.chance-equation').inner_text()
+    if opts.out:p.screenshot(path=opts.out/f'{w}-example.jpg',quality=88)
+    lesson('turn')
+    assert colours().count('gold')==4 and colours().count('red')==0
     p.wait_for_timeout(750)
     assert '20%' in panel.inner_text() and '40%' not in panel.inner_text()
     if opts.out:p.screenshot(path=opts.out/f'{w}-percent.jpg',quality=88)
@@ -62,7 +71,10 @@ def play(p,opts,w,h):
     assert not panel.locator('[data-coach="challenge"]').count()
     p.reload()
     assert colours().count('3')==4
-    act('draw');stage('reveal')
+    act('draw')
+    p.wait_for_timeout(900)
+    if opts.out:p.screenshot(path=opts.out/f'{w}-spin.jpg',quality=88)
+    stage('reveal')
     choice=p.evaluate('S.kisShield.choice')
     assert choice['i']>0 and choice['how']=='draw' and not p.evaluate('S.pv.Shield')
     p.reload();stage('reveal')
@@ -84,7 +96,7 @@ if __name__=='__main__':
     opt=parser.parse_args()
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=shutil.which('chromium'))
-        for w,h in [(390,664),(320,568),(768,1024),(1024,768)]:
+        for w,h in [(390,615),(320,568),(768,1024),(1024,768)]:
             p=b.new_page(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,offline=True)
             play(p,opt,w,h)
             p.close()

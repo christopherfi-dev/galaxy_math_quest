@@ -1,4 +1,4 @@
-// The draw preview and the lesson show the same ten tokens, in the same slots.
+// The draw preview and the lesson show the same ten cards, in the same slots.
 function chanceTokenColours(bag){
  const colours=['red','green','blue','gold'].flatMap((colour,i)=>Array(bag[i]).fill(colour));
  return [2,8,0,3,6,7,4,5,9,1].map(i=>colours[i]);
@@ -11,14 +11,15 @@ function chanceTokenIcon(colour){
    blue:['#7fd3ff','#285da7','#d8ffff','M40 16L60 38L40 60L20 38Z'],
    gold:['#ffd25e','#b96516','#fff8ba','M40 15L47 30L64 32L51 44L55 60L40 51L25 60L29 44L16 32L33 30Z']
  }[colour];
- return `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" stroke-linejoin="round">
-   <circle cx="40" cy="43" r="36" fill="${rim}" stroke="#061629" stroke-width="3"/>
-   <circle cx="40" cy="38" r="35" fill="${face}" stroke="${shine}" stroke-width="2"/>
-   <circle cx="40" cy="38" r="32" fill="none" stroke="${rim}" stroke-width="5" stroke-dasharray="4.37 8.2" opacity=".62"/>
-   <circle cx="40" cy="38" r="27" fill="none" stroke="${rim}" stroke-width="2"/>
-   <path d="M17 18Q25 8 39 8" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".9" fill="none"/>
-   <path d="${stamp}" fill="${shine}" transform="translate(0 3)"/>
-   <path d="${stamp}" fill="#0c2843" stroke="${rim}" stroke-width="1.4"/>
+ // The KIS draw cards have white borders and a rainbow shine on gold.
+ return `<svg width="80" height="112" viewBox="0 0 80 112" aria-hidden="true" stroke-linejoin="round">
+   <rect x="3" y="3" width="74" height="106" rx="10" fill="${face}" stroke="#f8fcff" stroke-width="4"/>
+   <path d="M6 40V13Q6 6 13 6H61Z" fill="${shine}"/>
+   <path d="M74 73V99Q74 106 67 106H19Z" fill="${rim}" opacity=".39"/>
+   ${colour==='gold'?'<path d="M6 81L74 35V51L6 97Z" fill="#ff9db0"/><path d="M7 98L74 52V67L17 106H13Q7 106 7 98Z" fill="#9fd3ff"/>':''}
+   <rect x="10" y="10" width="60" height="92" rx="5" fill="none" stroke="${rim}" stroke-width="2"/>
+   <path d="M17 22V17H27M53 95H63V90" fill="none" stroke="#0c2843" stroke-width="3" stroke-linecap="round"/>
+   <path d="${stamp}" transform="translate(0 18)" fill="#0c2843" stroke="${shine}" stroke-width="3"/>
  </svg>`;
 }
 
@@ -32,14 +33,14 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
  board.dataset.step='fraction';
  board.innerHTML=`
   <div class="chance-board">
-    <div class="chance-story">Each token has the same chance in your Shield draw.</div>
-    <div class="chance-tray" role="group" aria-label="Mark tokens as you count">
+    <div class="chance-story">Each card has the same chance in your Shield draw.</div>
+    <div class="chance-tray" role="group" aria-label="Mark cards as you count">
       ${colours.map(colour=>`
         <button type="button" data-token="${colour}" aria-label="${colour} ${shapes[colour]}" aria-pressed="false">
          ${chanceTokenIcon(colour)}
         </button>`).join('')}
     </div>
-    <div class="chance-question">What fraction are gold stars?</div>
+    <div class="chance-question">What fraction of the cards are gold?</div>
     <div class="chance-answer">
       <button type="button" data-field="gold"><strong></strong> Gold</button>
       <span>out of</span>
@@ -98,11 +99,24 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
    feedback.textContent=labels[active]+' '+(value||'blank')+(active==='percent'&&value?'%':'')+'.'+prompt;
  }
+ function example(){
+   board.dataset.step='example';
+   find('.chance-story').textContent='Yes! Here’s your chance of gold.';
+   find('.chance-question').innerHTML=`<div class="chance-equation"><span>${gold} out of ${total}</span> = <strong>${gold*10}%</strong></div>`;
+   feedback.textContent='Each card has a 10% chance.';
+   const turn=root.ownerDocument.createElement('button');
+   turn.type='button';
+   turn.dataset.action='turn';
+   turn.textContent=swap===1?'Turn 1 red card gold':'Turn 2 red cards gold';
+   turn.setAttribute('aria-description',`${gold} out of ${total} equals ${gold*10} percent.`);
+   find('.chance-tools').append(turn);
+   turn.focus();
+ }
  function changeTray(){
    board.dataset.step='percent';
-   const praise=`Yes! ${gold} out of ${total} is ${gold*10}%.`;
-   const news=swap===1?'I turned one red token gold!':'I turned two red tokens gold!';
-   find('.chance-story').innerHTML=`<strong>${praise}</strong> ${news}`;
+   find('[data-action="turn"]').remove();
+   const question='What’s the chance of gold now?';
+   find('.chance-story').textContent=question;
    let remaining=swap;
    for(const token of board.querySelectorAll('[data-token]')){
      token.setAttribute('aria-pressed','false');
@@ -113,16 +127,14 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
      token.setAttribute('aria-label','Gold star, was a red triangle');
      token.innerHTML=chanceTokenIcon('gold')+chanceTokenIcon('red');
    }
-   const question='What’s the chance of gold now?';
-   find('.chance-question').textContent=question;
    answer.querySelector('[data-field="gold"]').remove();
-   answer.querySelector('span').remove();
+   answer.querySelector('span').outerHTML='<span>Gold now</span> = ';
    const percent=answer.querySelector('[data-field="total"]');
    percent.dataset.field='percent';
-   percent.innerHTML='Gold <strong></strong>%';
-   select('percent','Give your answer as a percent.');
+   percent.innerHTML='<strong></strong>%';
+   select('percent','Count the gold stars again.');
    // Announce the changed tray, including the old chance, without giving the new one.
-   percent.setAttribute('aria-description',praise+' '+news+' '+question);
+   percent.setAttribute('aria-description',`Before, ${gold} out of ${total} was ${gold*10} percent. ${question}`);
    percent.focus();
  }
  function check(){
@@ -137,19 +149,23 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
      return;
    }
    if(values.gold==='')return select('gold','How many gold stars do you see?');
-   if(values.total==='')return select('total','How many tokens are there in all?');
+   if(values.total==='')return select('total','How many cards are there in all?');
    if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
    if(values.total!==String(total)){
      // Make a fresh entry visible, preserving the child's star marks and numerator.
      values.total='';
      return select('total','Try Total again. Count both rows. Type the whole number.');
    }
-   changeTray();
+   example();
  }
  board.onclick=event=>{
    const button=event.target.closest('button');
    if(!button||done)return;
    const {token,field,key,action}=button.dataset;
+   if(board.dataset.step==='example'&&action!=='leave'&&!token){
+     if(action==='turn')changeTray();
+     return;
+   }
    if(token){
      const marked=button.getAttribute('aria-pressed')!=='true';
      button.setAttribute('aria-pressed',String(marked));
@@ -166,5 +182,5 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
      onLeave();
    }
  };
- select('gold','Tap a token to mark it as you count.');
+ select('gold','Tap a card to mark it as you count.');
 }

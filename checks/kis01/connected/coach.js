@@ -32,16 +32,7 @@ function showCoach(api){
      remaining--;
      return 'gold';
    });
-   return `<div class="rae-bag">
-    <svg aria-hidden="true" viewBox="0 0 240 152" preserveAspectRatio="none">
-     <path d="M58 35L37 7Q42 0 76 7Q103 13 116 6Q124 1 152 8Q170 12 204 5L184 35Q234 56 236 112Q240 149 197 149H42Q1 149 4 112Q7 56 58 35Z"
-      fill="#724336" stroke="#efbc75" stroke-width="4" stroke-linejoin="round"/>
-     <path d="M58 35L19 73Q40 57 75 43L64 34 52 9ZM184 35L224 73Q200 55 165 44L176 34 186 9ZM90 35L99 13 104 35 96 47ZM133 35L144 9 152 35 149 45Z" fill="#b57947"/>
-     <path d="M56 32Q120 44 184 32Q205 20 204 35T186 34Q199 41 207 54" stroke="#ffd583" stroke-width="6" stroke-linecap="round" fill="none"/>
-    </svg>
-    <b>Draw bag</b>
-    <div class="rae-tokens">${tokens.map(c=>`<span data-token="${colours.indexOf(c)}" role="img" aria-label="${c} token">${chanceTokenIcon(c)}</span>`).join('')}</div>
-   </div>`;
+   return `<div class="rae-cards">${tokens.map(c=>`<span data-token="${colours.indexOf(c)}" role="img" aria-label="${c} card">${chanceTokenIcon(c)}</span>`).join('')}</div>`;
  }
  function chances(bag){
    const outcomes=[];
@@ -52,24 +43,24 @@ function showCoach(api){
    return outcomes.length?outcomes.join(', ')+' or '+last:last;
  }
  function choose({bag,boosted,canBoost,changed=2,originalBag}){
-   const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red token':'2 red tokens';
+   const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red card':'2 red cards';
    const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
-     'No red left! You can draw <b>Standard</b> or a stronger shield. You can still take Standard.':
-     'Take <b>Standard</b> for sure. Or draw a token. Your shield could be '+chances(bag)+'.';
-   const bonus=boosted?`<div id="coach-bonus" role="status"><b>Nice work!</b> You turned ${swap} gold. Now ${bag[3]} out of 10 are gold. That’s a ${bag[3]*10}% chance for this Shield draw only.</div>`:
+     'No red left! You can draw <b>Standard</b> or a stronger shield.':
+     'Take <b>Standard</b> for sure. Or draw one card. Your shield could be '+chances(bag)+'.';
+   const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of Nova.</b> One draw. ${10-bag[3]} cards aren’t gold.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Turn ${swap} gold for this draw only.</span></div>`:'';
    screen('choose','You earned a shield!',`
     <div class="rae-rack">${parts.map(([name,hp,ap],i)=>`
      <button type="button" data-shield="${i}" style="--tier:${PTIER[i][1]}" aria-pressed="false"
       aria-label="Inspect ${name}, ${colours[i]}${bag[i]?'':', out of this draw'}, ${hp} health points, ${ap} attack points">
-      <span class="rae-coin${bag[i]?'':' rae-none'}">${chanceTokenIcon(colours[i])}</span>
+      <span class="rae-badge${bag[i]?'':' rae-none'}">${chanceTokenIcon(colours[i])}</span>
       ${exhibitIcon('Shield',i)}
       <strong>${name}</strong>${stats(i)}
      </button>`).join('')}</div>
     ${key}
     <div class="rae-read" role="status">Tap a shield to compare.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
-     <div>${offer}${bag[3]?' <strong>Gold gets you the Nova Shield!</strong>':''}</div>
+     <div>${offer}${bag[3]?' <strong>Gold wins Nova.</strong>':''}</div>
     </div>
     ${bonus}
     <div class="rae-choices">${button('safe','Take Standard')}${button('draw','Lucky Draw')}</div>`);
@@ -89,27 +80,70 @@ function showCoach(api){
      screen('lesson','Shield challenge','<section id="coach-lesson"></section>');
      mountChanceLesson(find('#coach-lesson'),bag.slice(),()=>{api.boost();resume()},resume);
    });
-   for(const how of ['safe','draw'])action(how,()=>{api.choose(how);resume()});
+   for(const how of ['safe','draw'])action(how,()=>{
+     if(api.choose(how))reveal(api.state(),false);
+   });
  }
- function result({choice:{i,how},ship,added,count}){
-   const [name,,,info]=parts[i];
-   const title=added?'Shield added!':how==='draw'?`You drew ${colours[i]}!`:'You chose Standard!';
-   screen(added?'added':'reveal',title,`
+ function reveal({choice,ship},returning){
+   const {i,how}=choice;
+   const [name,hp,ap]=parts[i];
+   panel.dataset.stage='reveal';
+   panel.innerHTML=`<div class="rae-show"></div>
+     <div id="pvcard" style="--tier:${PTIER[i][1]}" hidden>
+       <div class="rae-outcome">${exhibitIcon('Shield',i)}
+         <div><h2 id="coach-title" aria-live="polite" tabindex="-1"></h2>
+           <div class="rae-battle">Card battles · ${hp} HP · ${ap} AP</div>
+         </div>
+       </div>
+       <div class="rae-destination">For <b class="rae-ship"></b></div>
+       <div class="rae-place">${button('later','Later')}${button('add','Add to my ship')}</div>
+     </div>`;
+   panel.setAttribute('aria-label',how==='safe'?'Your shield':'Lucky Draw');
+   panel.removeAttribute('aria-labelledby');
+   panel.scrollTop=0;
+   const stage=find('.rae-show');
+   const result=find('#pvcard');
+   find('.rae-ship').textContent=ship;
+   action('later',()=>panel.close());
+   action('add',()=>{if(api.add())resume()});
+   const ready=()=>{
+     if(!result.hidden)return;
+     result.hidden=false;
+     panel.removeAttribute('aria-label');
+     panel.setAttribute('aria-labelledby','coach-title');
+     find('#coach-title').textContent=name;
+     find('#coach-title').focus({preventScroll:true});
+   };
+   // Measure only when the dialog is visible. A resumed choice has no second spin.
+   requestAnimationFrame(()=>{
+     if(!stage.isConnected||!panel.open)return;
+     playPartDraw(stage,'Shield',choice,returning,ready);
+     const observer=new ResizeObserver(()=>{
+       if(!panel.open||!stage.isConnected){observer.disconnect();return}
+       const canvas=stage.querySelector('canvas');
+       if(canvas&&(canvas.width!==stage.clientWidth||canvas.height!==stage.clientHeight)){
+         playPartDraw(stage,'Shield',choice,true,ready);
+       }
+     });
+     observer.observe(stage);
+   });
+ }
+ function installed({choice:{i},ship,count}){
+   const [name]=parts[i];
+   screen('added','Shield added!',`
     <div class="rae-result" style="--tier:${PTIER[i][1]}">
      <div class="rae-sky">${exhibitIcon('Shield',i)}</div>
      <strong>${name}</strong>${stats(i)}${key}
-     <div class="rae-message">${added?
-       'You added the '+name+' to <b class="rae-ship"></b>! Your shield blocks rocks in space. You can repair damaged sections.':
-       info+' I’ll keep this one for <b class="rae-ship"></b>.'}</div>
-     ${added?`<div class="rae-count">${count} of 5 parts added</div>${button('done','Back to bay')}`:button('add','Add to my ship')}
+     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! It blocks rocks in space. All five parts help your ship in card battles.</div>
+     <div class="rae-count">${count} of 5 parts added</div>${button('done','Back to bay')}
     </div>`);
    find('.rae-ship').textContent=ship;
-   if(added)action('done',()=>panel.close());
-   else action('add',()=>{api.add();resume()});
+   action('done',()=>panel.close());
  }
  function resume(){
    const state=api.state();
-   if(state.choice)result(state);
+   if(state.added)installed(state);
+   else if(state.choice)reveal(state,true);
    else choose(state);
  }
  panel.addEventListener('close',()=>{panel.remove();api.onClose?.()},{once:true});

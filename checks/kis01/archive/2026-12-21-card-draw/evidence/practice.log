@@ -1,0 +1,4 @@
+PASS 390 615 four previews, leave, Standard, retries, 20%, changed tokens, 40%, reloads, installed, fresh draw, isolated storage
+PASS 320 568 four previews, leave, Standard, retries, 20%, changed tokens, 40%, reloads, installed, fresh draw, isolated storage
+PASS 768 1024 four previews, leave, Standard, retries, 20%, changed tokens, 40%, reloads, installed, fresh draw, isolated storage
+PASS 1024 768 four previews, leave, Standard, retries, 20%, changed tokens, 40%, reloads, installed, fresh draw, isolated storage

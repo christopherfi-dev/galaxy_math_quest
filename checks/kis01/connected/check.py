@@ -320,11 +320,20 @@ def play(p,opts):
                 act('challenge');photo('fraction')
                 hit('key',2);hit('field','total');hit('key',1);hit('key',0);hit('action','check')
                 assert '20%' in p.locator('#coach').inner_text()
-                p.wait_for_timeout(750);photo('percent')
+                assert p.locator('#coach [data-token="gold"]').count()==2
+                photo('example')
+                hit('action','turn');p.wait_for_timeout(720);photo('percent')
+                assert p.locator('#coach [data-token="gold"]').count()==4
+                assert '20%' in p.locator('#coach .chance-equation').inner_text()
                 hit('key',4);hit('key',0);hit('action','check')
                 assert '40%' in p.locator('#coach-bonus').inner_text()
                 assert p.locator('#coach [data-token="3"]').count()==4 and not p.locator('#coach [data-token="0"]').count()
-                photo('boost');act('draw');photo('reveal')
+                photo('boost');deck=e('JSON.stringify(S.cards)');act('draw')
+                p.locator('#coach .pvc').first.wait_for(timeout=6000)
+                p.wait_for_timeout(700);photo('orbit')
+                assert p.locator('#coach .pvc').count()==4
+                p.locator('#coach [data-coach="add"]').wait_for(timeout=12000)
+                photo('reveal')
                 choice=e('S.kisShield.choice')
                 assert choice['how']=='draw' and choice['i']>0
                 check('!S.pv?.Shield')
@@ -347,6 +356,8 @@ def play(p,opts):
                 p.locator('.kis-course').wait_for(timeout=8000)
                 assert '1 of 5' in p.locator('.kis-course').inner_text()
                 assert e('PVER.Shield[S.pv.Shield.i][0]') in p.locator('.kis-course').inner_text()
+                assert e('JSON.stringify(S.cards)')==deck
+                check('batShip()===undefined')
                 photo('my-ship')
                 print('PASS full reload before and after installation and My ship')
                 print('PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield')

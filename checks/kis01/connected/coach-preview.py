@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 from pack import here, IMAGES, source
+from draw import draw_script
 
 def pack(client,images):
     html=source(client)
@@ -12,6 +13,9 @@ def pack(client,images):
         i=html.index(begin)
         return html[i:html.index(end,i)]
     parts=between('const PVER = ','const pvPick = ')
+    parts+=between('function pvArt(', 'function pvChoose(')
+    parts+=between('let AC = null, soundOn = false;', 'const chime = ')+between('const chime = ', '\n\n')
+    parts+=draw_script(html)
     icons= (here/'exhibit.js').read_text().split('function showExhibit')[0]
     script='\n'.join((here/file).read_text() for file in ['shield-award.js','chance-lesson.js','coach.js'])
     css='\n'.join((here/file).read_text() for file in ['coach.css','chance-lesson.css'])

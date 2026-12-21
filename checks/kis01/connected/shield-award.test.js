@@ -93,3 +93,32 @@ test('Use the archived client rules for gold cap, red streak, last part and dyna
    assert.equal(a.state().canBoost,false);
  }
 });
+
+test('A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../archive/2026-12-21-card-draw/KIS-First-Day-Shield.html'),'utf8');
+ const line=prefix=>html.split('\n').find(row=>row.startsWith(prefix));
+ const rules=[
+   line('const PARTS = '),
+   html.slice(html.indexOf('const PVER = '),html.indexOf('const pvPick = ')),
+   line('const pvOf = '),
+   html.slice(html.indexOf('function batShip()'),html.indexOf('function batDone(')),
+   '({batShip,PARTS,pvBag})'
+ ].join('\n');
+ const expected=[['Quantum Deflector',25,5],['Standard Shield',30,5],['Neutron Wall',40,5],['Nova Shield',50,10]];
+ for(const bonus of [false,true])for(let slot=0;slot<10;slot++){
+   const s={...empty(),cards:['existing']};
+   const {batShip,PARTS,pvBag}=vm.runInNewContext(rules,{S:s});
+   const a=award(s,pvBag,noop,()=>(slot+.5)/10);
+   a.credit(all);
+   if(bonus)assert.equal(a.boost(),true);
+   assert.equal(a.choose('draw'),true);
+   assert.equal(batShip(),undefined);
+   assert.equal(a.add(),true);
+   assert.equal(batShip(),undefined);
+   // Complete only this isolated fixture, using the four other Standard parts.
+   for(const id of PARTS)if(id!=='Shield')s.pv[id]={i:1,how:'safe',n:++s.pvN};
+   const shield=batShip().find(v=>v.part==='Shield');
+   assert.deepEqual([shield.name,shield.hp,shield.ap],expected[s.pv.Shield.i]);
+   assert.deepEqual(s.cards,['existing']);
+ }
+});

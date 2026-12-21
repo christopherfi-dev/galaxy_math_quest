@@ -7,7 +7,6 @@
  font-variant-numeric:tabular-nums;color:#f4faff;
 }
 .chance-board{display:grid;gap:var(--gap);justify-items:center;text-wrap:balance}
-.chance-story strong{display:block;color:#ffdf86}
 .chance-question{font-size:1.15em;font-weight:800;color:#ffdf86}
 .chance-lesson button{
  box-sizing:border-box;min-width:44px;min-height:var(--key);padding:0 5px;margin:0;
@@ -18,17 +17,17 @@
 .chance-lesson button:active{box-shadow:inset 0 2px 6px #061629}
 .chance-tray{
  display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:clamp(3px,.95vw,10px);
- padding:clamp(6px,1.2vw,12px);box-sizing:border-box;width:min(100%,clamp(280px,62dvh,460px));
+ padding:clamp(6px,1.2vw,12px);box-sizing:border-box;width:min(100%,clamp(246px,44dvh,378px));
  background:linear-gradient(#091a31,#183a5c);border:2px solid #6091b3;border-radius:20px;
  box-shadow:inset 0 3px 10px #030d22,0 2px #061629;
 }
 .chance-lesson [data-token]{
- position:relative;aspect-ratio:1;width:100%;min-height:44px;padding:0;border:0;border-radius:50%;
+ position:relative;aspect-ratio:5/7;width:100%;min-height:44px;padding:0;border:0;border-radius:9px;
  background:#051329;box-shadow:0 2px #44657e,inset 0 3px 6px #0009;
 }
 .chance-tray svg{position:absolute;inset:2%;width:96%;height:96%}
 .chance-tray [data-token][aria-pressed=true]::after{
- content:"";position:absolute;right:0;bottom:0;width:37%;height:37%;
+ content:"";position:absolute;right:0;bottom:0;width:39%;aspect-ratio:1;
  background:#f1ffff url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 12L10 17L19 7' fill='none' stroke='%23083041' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/cover;
  border:2px solid #09263b;border-radius:50%;
 }
@@ -60,7 +59,26 @@
 .chance-tools{grid-template-columns:1fr 1fr 1.33fr}
 .chance-tools [data-action=leave]{background:#0f2a44;padding:0 2px}
 .chance-tools [data-action=hint]{color:#ffe6b1;border-color:#cdba8f;background:#1f334a}
-.chance-tools [data-action=check]{background:#ffda7b;color:#0b233e;border-color:#fff0ba}
+.chance-tools [data-action=check],.chance-tools [data-action=turn]{background:#ffda7b;color:#0b233e;border-color:#fff0ba}
+.chance-equation{
+ display:grid;grid-template-columns:auto auto auto;gap:.35em;align-items:center;
+ font-size:1.38em;line-height:1.2;font-weight:800;
+}
+.chance-equation strong{font-size:1.25em;color:#ffdb74}
+.chance-lesson[data-step=example] :is(.chance-pad,.chance-answer,[data-action=check],[data-action=hint]){display:none}
+.chance-lesson[data-step=example] .chance-question{
+ padding:.5em .7em;background:#071b34;border:2px solid #f8cd67;border-radius:14px;color:white;
+}
+.chance-lesson[data-step=example] .chance-tools{grid-template-columns:1fr 2.6fr}
+.chance-lesson[data-step=percent] :is(.chance-equation,.chance-answer){
+ display:grid;grid-template-columns:5.3em .85em 4em;gap:.15em;align-items:center;
+ font-size:clamp(18px,5.5cqi,25px);font-weight:800;padding-right:calc(var(--key) + 5px);
+}
+.chance-lesson[data-step=percent] .chance-question{font-size:1em}
+.chance-lesson[data-step=percent] .chance-answer{position:relative}
+.chance-lesson[data-step=percent] [data-action=erase]{position:absolute;right:0}
+.chance-lesson[data-step=percent] [data-field]{padding:0;gap:0}
+.chance-lesson[data-step=percent] [data-field] strong{font-size:1.1em}
 @media(hover:hover){
  .chance-lesson button:hover{filter:brightness(1.16)}
 }
@@ -81,7 +99,8 @@
  .chance-lesson{--gap:6px;--key:44px;font-size:16px}
 }
 @container chance (max-width:355px){
- .chance-question{font-size:1.03em}
+ .chance-question{font-size:1em}
+ .chance-equation{font-size:1.23em}
  .chance-answer{gap:5px}
  .chance-answer [data-field]{gap:.22em;padding:0 .28em}
  .chance-tray{gap:4px;padding:5px}
@@ -100,10 +119,16 @@
   .chance-question{grid-row:1;min-height:2.5em;font-size:1em;display:grid;align-items:center}
   .chance-answer{grid-row:2;gap:3px;font-size:15px}
   .chance-answer [data-field]{min-height:44px;gap:3px;padding:0 2px}
-  .chance-tray{grid-row:2/4;align-self:end;gap:2px;padding:3px}
+  .chance-tray{grid-row:2/4;align-self:end;gap:2px;padding:3px;width:238px}
+  .chance-lesson[data-step=example] .chance-board{grid-template-rows:40px 45px 91px 44px}
+  .chance-lesson[data-step=example] .chance-question{grid-row:1/3;padding:.38em}
+  .chance-lesson[data-step=example] .chance-equation{font-size:1.15em}
+  .chance-lesson[data-step=example] .chance-tools{grid-row:3/5;grid-template-columns:1fr}
+  .chance-lesson[data-step=example] [data-action=turn]{grid-row:1}
   .chance-pad{grid-row:3}
   .chance-feedback,.chance-tools{grid-row:4}
   .chance-tools{grid-template-columns:1fr .8fr 1.12fr}
+  .chance-lesson[data-step=percent] :is(.chance-equation,.chance-answer){font-size:18px}
   .chance-pad,.chance-tools{gap:4px}
  }
 }
