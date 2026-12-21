@@ -1,5 +1,5 @@
 """Rebuild the published guest from Git and the previous archived guest's embedded WebP files.
-Run against the game source at 718e2bbd5cb290d922d3c00dce3b84444ff5b48e.
+Run against the game source at c529241aae855be5a75f2da7a6bba5dd3dbc45ec.
 """
 from pathlib import Path
 import base64, hashlib, json, subprocess, sys, tempfile

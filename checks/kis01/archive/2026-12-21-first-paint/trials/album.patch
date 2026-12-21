@@ -1,0 +1,472 @@
+diff --git a/main/KIS-Cadet.html b/early/KIS-Cadet.html
+index ae62b39..6fe3fcc 100644
+--- a/main/KIS-Cadet.html
++++ b/early/KIS-Cadet.html
+@@ -23927,7 +23927,7 @@ function storyProp(type,s){
+  case 'lost':return t.keepsake?'':stamp('A2_5');
+  case 'radio':return stamp('C5_2');
+  case 'cups':return stamp('A2_4',18,0,64,100,358/266);
+- case 'kit':return stamp(s.unwrapped?'A4_2':'B4_3',0,0,100,100,205/246);
++ case 'kit':return stamp(s.unwrapped?'A4_2':'B4_3',0,0,100,100,236/296);
+  case 'parcel':return s.unwrapped?
+     stamp('A1_3',0,18,96,82,190/167)+(s.shared?stamp('Jar',66,2,34,49,190/167):'')+
+     (t.string?'':stamp('A1_4',3,2,50,38,190/167)):
+@@ -23955,26 +23955,10 @@ function breakfastArt(place){
+  // A single baseline for the refrigerator and both feet, with clearance at the passage.
+  sprite('fridge',s.cold?'Fridge-open':'Fridge-closed',493,461,139,460,shade(99,51,1.55));
+  if(s.cold&&!s.taken.mustard)sprite('mustard','Jar',545,298,34,461,shade(97,52,6));
+- const bea=s.newPhoto?'A6_6':s.seenPhoto?'A6_5':'Bea-front';
+- const bw=268*roomArt.sizes[bea][0]/roomArt.sizes[bea][1];
+- sprite('bea',bea,731-bw/2,440,bw,435);
++ sprite('bea','Bea-front',664,440,133,435);
+  sprite('counter','Counter',643,464,700,460,shade(99,50,4,.27));
+  // All seven player and crew marks share one enamel mug.
+  function cup(id,x,w,mark,full){
+-  sprite(id,'Mug',x,351,w,464,shade(96,42,7),mugMark(mark,full));
+- }
+- ['Star','Stripe','Moon','Dots'].forEach((name,i)=>cup('mug-'+name,1018+i*77,67,name,false));
+- if(s.mug)cup('mine',883,77,s.mug,s.full);
+- else sprite('mine','A1_1',882,351,90,465,shade(97,48,4));
+- place('photo',1349,212,158,158,374,shade(85,49,5)+art('photo',s));
+- const seat='Booth';
+- sprite('breakfast',seat,1335,906,318,906,shade(98,52,5,.29));
+- sprite('tray','Toast',1455,803,78,907,shade(64,48,34,.23));
+-}
+-
+-// The close-up and the counter use the same art, even after a refill.
+-function mugMark(mark,full){
+-  const bronze='#bc6321';
+   const glyph={
+    Star:path('M37 35L44 50L61 52L49 64L51 81L37 73L22 81L25 64L13 52L30 50Z','#243854','none'),
+    Moon:path('M45 37A22 22 0 1 0 58 72A23 23 0 0 1 45 37','#284066','none'),
+@@ -23984,14 +23968,16 @@ function mugMark(mark,full){
+    Rocket:path('M36 33L51 55L58 74L37 69L15 74L22 55Z',red)+circle(37,54,7,white),
+    Sun:many(8,i=>circle(37+22*Math.cos(.785*i),60+22*Math.sin(.785*i),3,bronze,'none'))+circle(37,60,14,sun,bronze)
+   }[mark];
+-  return glyph+(full?'<ellipse cx="39" cy="15" rx="31" ry="8" fill="#57cdeb" stroke="#268799" stroke-width="2"/>':'');
+-}
+-function paintedMug(mark,full){
+- const [w,h]=roomArt.sizes.Mug;
+- const height=100*h/w;
+- return '<g transform="translate(0 '+(50-height/2)+') scale(1 '+h/w+')">'+
+-  '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Mug+'"/>'+
+-  mugMark(mark,full)+'</g>';
++  sprite(id,'Mug',x,351,w,464,shade(96,42,7),glyph+(full?'<ellipse cx="39" cy="15" rx="31" ry="8" fill="#57cdeb" stroke="#268799" stroke-width="2"/>':''));
++ }
++ const bronze='#bc6321';
++ ['Star','Stripe','Moon','Dots'].forEach((name,i)=>cup('mug-'+name,1018+i*77,67,name,false));
++ if(s.mug)cup('mine',883,77,s.mug,s.full);
++ else sprite('mine','A1_1',882,351,90,465,shade(97,48,4));
++ place('photo',1349,212,158,158,374,shade(85,49,5)+art('photo',s));
++ const seat='Booth';
++ sprite('breakfast',seat,1335,906,318,906,shade(98,52,5,.29));
++ sprite('tray','Toast',1455,803,78,907,shade(64,48,34,.23));
+ }
+ 
+ 
+@@ -28106,7 +28092,6 @@ function art(type,s){
+  }
+ }
+ function mug(shape,full=false){
+- if(typeof paintedMug==='function')return paintedMug(shape,full);
+  const icon={Star:label(40,65,'★',40),Stripe:rect(4,45,70,12,red,0),Moon:circle(38,52,21,ink)+circle(47,45,18,paper,'none'),
+  Dots:many(3,i=>circle(20+i*19,52,6,ink)),Fish:path('M12 52Q33 22 54 48L68 35V70L54 56Q33 81 12 52Z',ice)+circle(26,50,3,ink),
+  Rocket:path('M37 20L54 46L63 72L37 60L14 72L22 46Z',red)+circle(37,43,6,white),
+@@ -28254,8 +28239,6 @@ function offer(id,what){
+  const item=world.here(id).item;
+  if(s.taken[item])return say('There’s nothing else here.');
+  say(what,[['Take',()=>{if(world.take(id)){show();say(labels[item]+' is in your bag.')}},true],leave]);
+- const tile={magnet:'A2_1',card:'A2_2',key:'A2_3',string:'A1_4'}[item];
+- if(tile&&typeof stamp==='function')picture(stamp(tile));
+ }
+ const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
+ const things={badge:'A dusty badge from the chest.',copy:'A copy of the photo marked “Our first crew”.',magnet:'A small magnet. There’s a loop at the bottom.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
+@@ -28292,9 +28275,9 @@ function give(id,k){
+    if(!choice.commit())return idle();
+    if(id==='kit'){
+      s.shared=true;
+-     if(s.unwrapped){show();return say(s.heardLunch?'“You remembered! Would you like half of my sandwich?”':'“How did you know I love mustard? I’ll save half of my sandwich for you.”')}
++     if(s.unwrapped){show();return say(s.heardLunch?'“You remembered! Want half my sandwich?”':'“Mustard! Just what I wanted. Want half?”')}
+      s.unwrapped=true;show();
+-     say('Kit unties the bag. “Thanks for the mustard! Would you like the string? I’m finished with it.”',[
++     say('Kit unties the parcel. “Thanks! Want this string? I’m done with it.”',[
+        ['Take',()=>{world.take('parcel');show();say('You put the string in your bag.')}],
+        ['Leave',()=>say('Kit leaves the string by the sandwich.')]]);
+    }else{
+@@ -28349,11 +28332,8 @@ function reach(success){
+  diagram.style.cssText='width:100%;max-width:360px;margin:auto';
+  diagram.innerHTML=svg(rect(0,0,300,138,ink)+path('M0 11H126M176 11H300M0 132H300','none',blue,8)+
+  (success?path('M146 0V74','none',ice,3):'')+
+- (typeof stamp==='function'?
+-    '<g transform="translate(162 '+(success?104:45)+') rotate(180) scale(.32)">'+stamp('A2_1')+'</g>'+
+-      stamp('A2_3',145,success?96:101,32,32):
+-    '<g transform="translate(161 '+(success?106:43)+') rotate(180) scale(.30)">'+magnet+'</g>'+
+-    circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5)),300,138);
++ '<g transform="translate(161 '+(success?106:43)+') rotate(180) scale(.30)">'+magnet+'</g>'+
++ circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5),300,138);
+  $('actions').prepend(diagram);
+ }
+ function touch(id){
+@@ -28366,7 +28346,7 @@ function touch(id){
+      ['Read the instructions',()=>say(jobs[id][3]+'  (Preview only.)',[leave])],leave]);
+  }
+  switch(id){
+- case 'note':return say('Someone wrote, “Count the boxes in the stack.”');
++ case 'note':say('Someone wrote, “Count the boxes in the stack.”');if(typeof stamp==='function')picture(art('note',s));return;
+  case 'stack':return say('The boxes are stacked in equal rows.');
+  case 'locker':
+    if(s.open)return offer(id,'A magnet lies on the shelf. It has a small loop.');
+@@ -28377,12 +28357,12 @@ function touch(id){
+     a.onkeydown=e=>{if(e.key==='Enter')present(check)};button('Open',check);button('Leave',idle);return}
+  case 'fridge':
+    if(!s.cold){s.cold=true;show()}
+-   if(s.taken.mustard)return say('There’s a bottle of milk on the top shelf and a few apples below.');
+-   return say('You spot a jar of mustard in the fridge. Would you like to take it?',[
++   if(s.taken.mustard)return say('Cold milk and apples.');
++   return say('You see a jar of mustard. Do you want to take it?',[
+      ['Yes, take it',()=>{if(world.take(id)){show();say('You put the mustard in your bag.')}},true],
+      ['No, leave it',()=>say('You leave the mustard in the fridge.')]
+    ]);
+- case 'mugs':return say('Four mugs sit in a row. Each one has a different mark, so the crew can tell them apart.',[['Look underneath',()=>say('You find two names under the mugs. Jo’s name is under the star, and Bea’s is under the three dots.')],leave]);
++ case 'mugs':return say('A star. A stripe. A moon. Three dots.',[['Look underneath',()=>say('The star mug says “Jo”. The one with dots says “Bea”.')],leave]);
+  case 'mine':return mugChoice();
+  case 'bea':return bea();
+  case 'loose':return steps();
+@@ -28393,40 +28373,40 @@ function touch(id){
+    }],leave])],leave]);
+  case 'lamp':return say('A warm lamp. Someone drew a tiny ship on the glass.');
+  case 'pipe':return say('A coil of hose. It smells like an old garden shed.');
+- case 'trail':return say('A trail of small boot prints leads around the corner.',[['Follow the tracks',()=>go(world.here('tunnel_store'))],leave]);
++ case 'trail':return say('Small boot prints turn a corner.',[['Follow the tracks',()=>go(world.here('tunnel_store'))],leave]);
+  case 'chest':s.chest=true;show();return offer(id,'A dusty badge lies inside the chest.');
+  case 'curtain':
+-   if(s.curtain)return say('You sit in the pilot’s seat and hold the plate like a steering wheel. From here, you can see Earth.');
+-   return say('There’s a chair leg under the curtain.',[['Pull it back',()=>{s.curtain=true;show();say('Two chairs face a picture of Earth. The corner of a photo sticks out beside them.')}],leave]);
++   if(s.curtain)return say('Two chairs and a plate for a steering wheel. You take the pilot’s seat.');
++   return say('There’s a chair leg under the curtain.',[['Pull it back',()=>{s.curtain=true;show();say('Two chairs face a picture of Earth. A photo peeks out.')}],leave]);
+  case 'cable':return say('The cable ends at a lamp by the curtain.');
+  case 'print':return oldPhoto();
+  case 'photo':
+    s.aerial=true;save();
+-   say('The photo is on its side. Kit wrote “Trees?” on the back.',[['Rotate the photo',()=>{say('From high above, the island looks like a bent finger. What could that green patch be?');picture(art('photo',s))}],leave]);
++   say('Kit wrote “Trees?” on the back.',[['Turn the photo',()=>{say('The island looks like a bent finger.');picture(art('photo',s))}],leave]);
+    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
+  case 'kit':{
+    const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. What do you think?”',[leave])]]:[];
+-   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,leave]);
+-   return say(s.unwrapped?'Kit has opened the lunch bag and is getting ready to eat a cheese sandwich.':'Kit adds a wing to the ship on the lunch bag. “I think I forgot something.”',[['What’s for lunch?',lunch],['Can I see?',drawing],...island,leave]);
++   if(s.shared)return say('“Want half? It’s really good with mustard.”',[['What are you drawing?',drawing],...island,leave]);
++   return say(s.unwrapped?'Kit has a cheese sandwich.':'Kit is drawing a ship on the lunch bag.',[['What’s for lunch?',lunch],['Can I see?',drawing],...island,leave]);
+  }
+  case 'parcel':
+-   if(s.unwrapped)return s.taken.string?say('Kit has saved the other half of the sandwich for you.'):offer(id,'Kit left the blue string beside the sandwich. You could take it with you.');
+-   return say('A blue string holds Kit’s lunch bag shut. Someone drew a little ship on the paper.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
++   if(s.unwrapped)return s.taken.string?say('Kit saved you half.'):offer(id,'The blue string is still here.');
++   return say('Blue string holds the paper shut.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
+  case 'sample':return fieldReport();
+  case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');
+  case 'well':return s.raised?offer(id,'A steel key lies on the edge. A tiny cup is cut into it.'):say('A little key shines at the bottom. Your hand can’t reach it.',[['Look closer',()=>say('It’s a long way down. There’s a tiny cup on the key.')],leave]);
+  case 'drawer':return s.drawer?offer(id,'There’s a star chart inside.'):say('A thin slot runs across the drawer.');
+- case 'console':return say('Someone painted a star above the slot beside the flight controls.');
++ case 'console':return say('A slot beside the flight controls. A star is painted above it.');
+  case 'door':return s.unlocked?say('The door swings open.',[['Go in',()=>go(world.here('launch_club'))],leave]):say('A small cup is carved above the keyhole.');
+  case 'radio':
+    if(s.boot==='found')return say('“Dock to Launch. Lou picked up that boot. Over!”');
+    if(!s.boot){s.boot='heard';save()}
+-   return say('“Dock to Launch. I found a white boot with a red lace under a seat on the shuttle. Does anyone know who lost it?”');
+- case 'tools':return say('A wrench and an oil can sit together. A rusty wheel left a mark on the lid.');
++   return say('“Dock to Launch. I found a boot on the shuttle. Red lace. Anyone missing one?”');
++ case 'tools':return say('A wrench and an oil can. There’s a rusty wheel mark on the lid.');
+  case 'model':return say('You fire one practice cannon. The little ship spins sideways.');
+  case 'cups':return say('One silver cup says “First flight”. Someone used it to hold pencils.');
+- case 'shore':say('Someone left a muddy mark on this photo. Can you see where the waves meet the hill?',[['Turn it over',()=>say('“My first landing. I packed two hats and no dry socks. — Sal”')],leave]);return picture(art('shore',s));
+- case 'frame':say('A girl wears a cooking pot as a helmet and steers with a plate. Can you see the picture on her mug?',[['Turn it over',()=>say('“The Flying Pan. To the Moon and back before lunch.”')],leave]);return picture(art('frame',s));
++ case 'shore':say('A photo of a green shore. The corner is muddy.',[['Turn it over',()=>say('“My first landing. I packed two hats and no dry socks. — Sal”')],leave]);return picture(art('shore',s));
++ case 'frame':say('Two chairs. A girl wearing a pot. A star on her mug.',[['Turn it over',()=>say('“The Flying Pan. To the Moon and back before lunch.”')],leave]);return picture(art('frame',s));
+  case 'lost':say('A moon card lies on the floor.',[['Turn it over',()=>{offer(id,'Someone drew two chairs and a cooking pot on the back.');if(typeof stamp==='function')picture(stamp('C5_1'))}],['Take',()=>{if(world.take(id)){show();say('You put the moon card in your bag.')}}],leave]);return picture(art('lost',s));
+  case 'jo':{
+    const topic=s.seenPhoto?[['The old photo',joPhoto]]:[];
+@@ -28436,14 +28416,14 @@ function touch(id){
+  }
+  }
+ }
+-function lunch(){s.heardLunch=true;save();say('Kit says, “This is my third cheese sandwich this week. I wish I had some mustard to put on it.”',[['Can I see your drawing?',drawing],leave])}
++function lunch(){s.heardLunch=true;save();say('“Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
+ function knot(){
+- say('Kit says, “I tied a knot I can open with one hand. All I have to do is pull this loop.”',[
+-   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit pulls the loop and the bag opens. “Sure, you can keep the string.”')}],leave]);
++ say('“Pull the loop and it comes undone. I can do it with one hand!”',[
++   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);
+ }
+ function drawing(){
+  const snack=path('M38 64L49 52L62 64Z',sun,red,2)+path('M38 69H62','none',red,3);
+- say(s.snackSeat?'“Your idea! Now my sandwich has its own seat. I hope it likes flying.”':'Kit shows you the drawing. “I gave my ship two wings and one seat. What else does it need?”',
++ say(s.snackSeat?'“See? I saved a seat for lunch. Your idea!”':'“Two wings. One seat. Did I forget anything?”',
+    s.snackSeat?[leave]:[['A seat for your lunch!',()=>{s.snackSeat=true;save();drawing()}],leave]);
+  picture(rect(1,2,98,96,paper)+path('M36 72L8 83L12 61L35 47M64 72L92 83L88 61L65 47M35 78Q26 36 50 10Q74 36 65 78Z','none',blue,3)+circle(50,35,8,'none',blue,3)+(s.snackSeat?snack:''));
+ }
+@@ -28484,56 +28464,50 @@ function steps(){
+ function mugChoice(){
+  if(s.mug){
+    if(s.full){
+-     say('Your '+s.mug.toLowerCase()+' mug is full of water. Tiny drops run down the outside.',[['Drink the water',()=>{
+-       s.full=false;show();say('You take a long drink and set your empty mug back on the counter.');picture(mug(s.mug));
++     say('Your '+s.mug.toLowerCase()+' mug is full.',[['Drink the water',()=>{
++       s.full=false;show();say('You drink the cool water.');picture(mug(s.mug));
+      }],leave]);
+      return picture(mug(s.mug,true));
+    }
+-   say('Bea says, “I kept your '+s.mug.toLowerCase()+' mug right here. Would you like some cold water?”',[['Yes, please',()=>{s.full=true;show();say('Bea fills your mug with cold water and slides it across the counter.');picture(mug(s.mug,true))}],leave]);
++   say('“I saved your '+s.mug.toLowerCase()+' mug. Want some water?”',[['Yes, please',()=>{s.full=true;show();say('Bea fills it to the top.');picture(mug(s.mug,true))}],leave]);
+    return picture(mug(s.mug));
+  }
+- say('Bea says, “On my first day, I used Jo’s mug by mistake. Which picture will help you spot your own mug?”',[...['Rocket','Fish','Sun'].map(symbol=>[symbol,()=>{
+-   s.mug=symbol;show();say('Bea paints a '+symbol.toLowerCase()+' on your mug and sets it beside the other four.');picture(mug(symbol));
++ say('“This mug is yours. Want a picture on it?”',[...['Rocket','Fish','Sun'].map(symbol=>[symbol,()=>{
++   s.mug=symbol;show();say('Bea turns your mug towards the door.');picture(mug(symbol));
+  }]),['Not now',idle]]);
+ }
+ function bea(){
+  const photos=s.seenPhoto?[['The old photo',camera]]:[];
+- say(s.newPhoto?'Bea grins. “I finally got to fly the ship, and you sat right beside me!”':
+-   s.mug?'Bea waves as you come in. “I can always tell which mug is yours now!”':
+-   'Bea sets down her towel. “I saved that present with the red bow for you.”',[
+-   [s.mug?'My mug':'The parcel',mugChoice],['Whose mugs?',()=>say('“Jo picked the star for her mug. See those three little dots on the last one? That’s mine.”')],...photos,['Scout’s photo',askBeaAboutSignal],leave]);
++ say(s.newPhoto?'“Look who made it into the picture!”':'Bea dries the mugs one by one.',[
++   [s.mug?'My mug':'The parcel',mugChoice],['Whose mugs?',()=>say('“The star is Jo’s. That one with the dots is mine.”')],...photos,['Scout’s photo',askBeaAboutSignal],leave]);
+ }
+ function oldPhoto(){
+  s.seenPhoto=true;save();
+  const choices=[];
+- if(!s.taken.copy && world.here('print'))choices.push(['Take a copy',()=>{
+-   if(world.take('print')){show();say('The old photo stays here. You have a copy.')}
+- }]);
++ if(!s.taken.copy)choices.push(['Take a copy',()=>{world.take('print');show();say('The old photo stays here. You have a copy.')}]);
+  if(s.newPhoto)choices.push(['New photo',newPhoto]);
+- say('Someone wrote “Our first crew” on the back of this photo. The children look like they’re ready to fly.',[...choices,leave]);
++ say('Someone wrote “Our first crew” on the back.',[...choices,leave]);
+  picture(family(false,s));
+ }
+ function joPhoto(){
+- say('“That’s me wearing the cooking pot! Pip and Nia got to the helmets before I did.”',[
+-   ['Who took the picture?',()=>say('“Bea took that photo. She was always behind the camera, so we never got a picture of her.”')],leave]);
++ say('“That’s me in the pot! Pip and Nia took the helmets.”',[
++   ['Who took the picture?',()=>say('“Bea did. She took all our photos.”')],leave]);
+ }
+ function camera(){
+  if(s.newPhoto)return newPhoto();
+- say('“We built our first ship out of two chairs. I wanted a turn at the wheel, but I was holding the camera.”',[
+-   ['Can I take your picture?',()=>{say('“Then you’ll be missing from the photo! Let’s set the timer so we can both get in.”',[
++ say('“We built that ship from two chairs. I was holding the camera.”',[
++   ['Can I take your picture?',()=>say('“I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.”',[
+      ['Set the timer',()=>{
+        s.newPhoto=true;save();newPhoto(true);
+-     }],['Maybe later',idle]]);
+-     if(typeof stamp==='function')picture(stamp('A1_6'));
+-   }],leave]);
++     }],['Maybe later',idle]])],leave]);
+ }
+ function newPhoto(first=false){
+- say(first===true?'Bea sets the timer and grabs the plate. You slip into the other seat just as the camera clicks!':'This time Bea is flying the ship, and you’re right beside her.',[['Old photo',oldPhoto],leave]);
++ say(first===true?'At the old chairs, Bea sets a timer. You sit beside her. Click!':'This time you’re both in the picture.',[['Old photo',oldPhoto],leave]);
+  picture(family(true,s));
+ }
+ 
+ function seeShore(){
+- say(s.aerial?'It’s the same bent island! Look up the hill from the waves.':'Sal took both photos of the same island. What can you see from the shore that you missed from above?',[['Back',fieldReport],leave]);
++ say(s.aerial?'It’s the same bent island! Look up the hill from the waves.':'One island. Two views. What do you see above the waves?',[['Back',fieldReport],leave]);
+  if(typeof albumIsland==="function")return albumIsland();
+  const tree=path('M0 0V12','none','#643e31',3)+circle(0,0,6,'#89c75d');
+  const hill=art('shore',s)+at(27,36,1,tree)+at(39,23,1.2,tree)+at(51,34,1,tree);
+@@ -28552,13 +28526,13 @@ const salReplies={
+ function askSal(){
+  const reply=salReplies[s.report]||'I brought that jar back from the island. I’m checking the map now.';
+  say('Sal calls from Navigation Bay. “'+reply+'”',[
+-   ['Is the water safe?',()=>say('“I only tested one spot by the shore. The water might be different on the other side of the island.”',[['Back',fieldReport],leave])],
++   ['Is the water safe?',()=>say('“I don’t know yet. I only tested one spot by the shore.”',[['Back',fieldReport],leave])],
+    ['See the shore',seeShore],['Tilt the jar',tiltJar],['Back',fieldReport],leave]);
+ }
+ function fieldReport(){
+  if(!s.kisSalVisit){s.kisSalVisit=true;save()}
+- const call=s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. What can you see on it from the shore?”':
+-   s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back in this jar. What happens when you tilt it?”':
++ const call=s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. Look at the trees in my photo!”':
++   s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back. Tilt the jar!”':
+    'Sal left this jar and two photos of an island.';
+  const choices=Object.keys(salReplies).filter(line=>s.tilted||line!=='I see green dots.');
+  say(s.report?'Your note to Sal says “'+s.report+'”':call,[
+@@ -28940,11 +28914,6 @@ function drawFurniture(id,host) {
+  }
+  if(id==='mess')return breakfastArt(place);
+  drawWorkshop(id,place);
+- if(roomArt.sizes && id==='survey'){
+-   place('survey-counter',623,342,580,114,445,
+-     '<ellipse cx="50" cy="98" rx="49" ry="4" fill="#10233d" opacity=".34"/>'+
+-     '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
+- }
+  for(const [key,,type] of views[id]){
+    const [x,y,w,h]=layout[id][key];
+    let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);
+@@ -28960,12 +28929,6 @@ function drawFurniture(id,host) {
+    if(key==='target')symbol=targetFace();
+    if(key==='model')symbol=modelFace();
+    if(key==='racks')symbol=rackFace();
+-   if(roomArt.sizes && id==='survey' && ['parcel','sample','kit'].includes(key)){
+-     const person=key==='kit';
+-     place(key,x,y,w,h,person?y+h:449,
+-       '<ellipse cx="50" cy="98" rx="'+(person?31:46)+'" ry="4" fill="#10233d" opacity=".38"/>'+symbol);
+-     continue;
+-   }
+    if(id==='dock'){
+      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
+      if(key==='jo'&&roomArt.sizes){place('jo',x,y,w,h,y+h,'<ellipse cx="50" cy="99" rx="42" ry="4" fill="#061629" opacity=".55"/>'+stamp('A5_1',0,0,100,100,w/h));continue}
+@@ -29016,9 +28979,9 @@ const cast={
+  shield:{name:'Coach Rae',look:6,x:764},
+  dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
+    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
+-   ['Your first day?', '“Yes! I was on your shuttle. I held on to my seat the whole way here!”']]},
+- engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again. I could hear everything inside it rattling as it went!”',answers:[
+-   ['What was inside?', '“I keep my bolts in there. I can fix an engine, but I can’t make that tin stay put!”'],
++   ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
++ engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again.”',answers:[
++   ['What was inside?', '“Bolts. I’m the mechanic. I fix engines, but I can’t make that tin stay put!”'],
+    ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
+    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
+    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
+@@ -29028,55 +28991,22 @@ const cast={
+      s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
+      '“I need to test them. Can you open the lock on the practice cannons?”'],
+    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
+-   memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
++   memory:()=>s.newPhoto?'“Did you hear us laugh? Jo’s pot slipped over her eyes just as the timer rang.”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
+  mess:{name:'Cadet Lou',look:4,x:1280}
+ };
+ function meetLou(){
+  if(s.boot==='told')return tSay('Lou grins. “I’ll check the dock. I hope that boot fits!”');
+- if(s.boot==='found')return tSay('Lou stamps twice. “Two boots! Thanks to you, I can run all the way to class without slipping.”',[
+-   ['Where was it?',()=>tSay('“It was under my seat on the shuttle. You’ll never guess what I found inside it. A piece of toast!”')],['Leave',()=>{}]]);
++ if(s.boot==='found')return tSay('Lou stamps twice. “Two boots! Thanks for telling me!”',[
++   ['Where was it?',()=>tSay('“Under my seat on the shuttle. I found my toast in it, too!”')],['Leave',()=>{}]]);
+  const news=s.boot==='heard'?[['They found a boot at the dock!',()=>{
+    s.boot='told';save();
+-   tSay('“That sounds like my boot! I’ll run over to the dock. Well, maybe I’ll hop.”');
++   tSay('“That could be mine! I’ll run over. Well, hop.”');
+  }]]:[];
+- tSay('Lou looks down at one blue sock. “Have you seen my other boot? I had two when I left home.”',[...news,
+-   ['Where did you leave it?',()=>tSay('“I took it off on the shuttle to get a stone out. My right boot has a red lace.”')],
++ tSay('Cadet Lou asks, “Have you seen my other boot?”',[...news,
++   ['Where did you leave it?',()=>tSay('“On the shuttle. I think. Look for a red lace.”')],
+    ['What happened?',()=>tSay('“I was late for breakfast. I got here in one boot and one sock!”')],
+    ['Leave',()=>{}]]);
+ }
+-// The station stage still owns feet, scale, depth sorting, names and input.
+-// A standing pose may turn or react. Only Lou has painted strides so far.
+-cast.nav={name:'Sal',look:7,x:933,question:'“I brought a little of the island home.”',answers:[
+- ['Where is it?', '“I left a sealed jar on the table in the Survey Room. You can tilt it to see inside.”'],
+- ['Why are your boots muddy?', '“I walked up the hill to get a better look. I even got mud on a photo!”']
+-]};
+-const crewPoses={
+- dock:['A4_3','B4_4','B4_6'],
+- shield:['B6_5','B6_8','B6_5'],
+- engine:['A5_2','B5_2','A5_2'],
+- weapons:['A5_3','B5_3','A5_3'],
+- nav:['B6_1','B6_3','B6_1']
+-};
+-function onDuty(id,t,face,walking,spoken=false){
+- if(id==='mess'){
+-   const found=s.boot==='found';
+-   if(!walking)return 'B1_'+((found?5:1)+(face==='back'?1:0));
+-   const i=Math.floor((t-(face==='back'?77:20))/2)%4;
+-   // The sock sheet's rear contacts are in the opposite phase from
+-   // the laced sheet. Alternate left and right over the supporting foot.
+-   const n=face==='front'?i+1:(found?i+5:[7,6,5,8][i]);
+-   return (found?'C2_':'C1_')+n;
+- }
+- return crewPoses[id][spoken?2:t>=48&&t<76?1:0];
+-}
+-function dressWorker(sprite,key){
+- if(!sprite||sprite.dataset.pose===key)return;
+- const [w,h]=roomArt.sizes[key];
+- sprite.parentElement._ratio=w/h;
+- sprite.src=roomArt[key];
+- sprite.dataset.pose=key;
+-}
+-
+ let paceTimer,paceHeld=false;
+ function startShift(id){
+  clearInterval(paceTimer);paceHeld=false;
+@@ -29102,13 +29032,11 @@ function startShift(id){
+    // must clear the wall and she must leave the rack approach open.
+    const start=id==='mess'?726:id==='shield'?640:nose?840:id==='dock'?759:id==='weapons'?734:640;
+    const stride=id==='mess'?5:id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
+-   const still=roomArt.sizes&&id!=='mess';
+-   const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
+-   const face=!still&&t>=77&&t<105?'back':'front';
++   const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
++   const face=t>=77&&t<105?'back':'front';
+    engine.setMates([{id:'worker',look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
+    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
+-   if(roomArt.sizes)dressWorker(sprite,onDuty(id,t,face,walking));
+-   else if(sprite){
++   if(sprite){
+      const key='cadet_'+look+'_'+(walking?'walk_'+(face==='front'?'F':'B')+'_'+(1+Math.floor(t/2)%4):face);
+      if(roomArt[key]&&sprite.dataset.pose!==key){sprite.src=roomArt[key];sprite.dataset.pose=key}
+    }
+@@ -29127,7 +29055,6 @@ function greet(){
+  engine.walkTo(x,nose?918:person.y,()=>{
+    paceHeld=false;
+    host.world.state.face=person.x>x?'right':'left';
+-   if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
+    if(mouth()==='shield'){visitRae();return}
+    if(mouth()==='mess')return meetLou();
+    const answers=crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
+@@ -31453,19 +31380,12 @@ function breakfastPlan(){
+   photo:[1350,200,148,173,1422,559]
+  };
+  cast.mess.x=1192;
+- if(roomArt.sizes)Object.assign(layout.survey,{
+-   kit:[415,220,205,246,614,552],parcel:[707,230,145,127,777,553],sample:[998,222,100,136,1050,548]
+- });
+  const spec=floorPlan(), r=spec.rooms.ks_mess;
+  if(roomArt.sizes){
+    // The study started at breakfast. The complete game starts at the dock.
+    // A previous save can have a player standing under the booth or inside
+    // one of the angled walls. Only the displaced parts of this room move.
+    spec.layout=4;
+-   for(const spot of spec.rooms.ks_survey.spots){
+-     if(spot.id==='parcel')spot.box=[626,228,906,456];
+-     if(spot.id==='sample')spot.box=[907,220,1200,456];
+-   }
+    r.formerFloor=[1,2,3].flatMap(from=>[
+      [0,0,2000,482],[0,0,540,720],[1460,0,2000,720],
+      [0,720,365,1125],[1635,720,2000,1125],[1304,766,2000,1125],
+@@ -31502,8 +31422,8 @@ function breakfastPlan(){
+ }
+ function breakfastVisit(){
+  if(selected){clearPick();return tSay('There’s a plate on the table.')}
+- tSay('Someone took one bite of toast and left the rest on the plate.',[
+-   ['Look under the table',()=>tSay(s.boot==='found'?'This time you see two boot prints in the crumbs under the table.':'You spot a boot print in the crumbs. Right beside it is a tiny sock print!')],
++ tSay('A slice of toast with one bite missing.',[
++   ['Look under the table',()=>tSay(s.boot==='found'?'Two boot prints in the crumbs.':'One boot print in the crumbs. Next to it, a little sock print!')],
+    ['Leave',()=>{}]]);
+ }
+ 
+@@ -31581,7 +31501,7 @@ function present(fn){
+    if(modal.open)modal.close();
+    tSay(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
+  }else{
+-   closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
++   closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Back to Launch Bay','Close'].includes(b.textContent));
+    if(!modal.open)modal.showModal();
+    modal.scrollTop=0;
+  }
+@@ -31669,9 +31589,6 @@ const connection={
+  paused(){return modal.open||exhibitOpen()||coachOpen()},
+  arrive(rid){
+    permit=null;selected=null;
+-   // Close the previous room’s caption without interrupting a reading card
+-   // or discarding a message that has another page.
+-   if(roomArt.sizes && !READ.open && !SAYQ.length){lines.length=0;drawLog()}
+    s.room=local(rid);
+    if(!s.seen.includes(s.room))s.seen.push(s.room);
+    save();refresh();startShift(s.room);

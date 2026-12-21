@@ -1,6 +1,6 @@
 # KIS Station · What is ready and what comes next
 
-[**Play the development guest**](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · 21 December 2026 · [Latest observations and builds](archive/2026-12-21-engine-core/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Conductor](CONDUCTOR.md) · [Five stages](../../WORLD_DESIGN.md#repeat-these-five-stages)
+[**Play the development guest**](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · 21 December 2026 · [Latest observations and builds](archive/2026-12-21-first-paint/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Conductor](CONDUCTOR.md) · [Five stages](../../WORLD_DESIGN.md#repeat-these-five-stages)
 
 The guest has 15 activities. Two of five ship parts can be earned and installed in either order. The first six starter cards and two optional discovery awards work. A complete personal deck, flight to Voltara and a battle with a classmate are still ahead.
 
@@ -10,7 +10,7 @@ The [earlier guest](archive/2026-12-21-roadmap/README.md) showed three marks wit
 
 A [curious visitor](archive/2026-12-21-flight/visit/observations.md) followed Scout and mistook practice lights for possible part credit. [A second visitor](archive/2026-12-21-flight/second/observations.md) repaired Shuttle 3, identified the card and understood 1 of 3. Both pursued the water question to Sal. Both tried tapping the map to travel. Keep the choice of where to go. The map now explains walking and Mission offers a next clue. Ask a pupil what the lights, task total and installation count mean.
 
-The [first art review](archive/2026-12-21-art-review/README.md) compares two paintings and five ships. The [returned sheets](archive/2026-12-21-gemini-returns/README.md) support a first room test. The ship trial remains separate. Keep the [historical day](DAY_AT_KIS.md) for alternatives. Use [the current crew](connected/FIRST_DAY.md) for poses, voices and props.
+The [first art review](archive/2026-12-21-art-review/README.md) compares two paintings and five ships. The [returned sheets](archive/2026-12-21-gemini-returns/README.md) are now in the [first painted room](archive/2026-12-21-first-paint/README.md). The ship trial remains separate. Keep the [historical day](DAY_AT_KIS.md) for alternatives. Use [the current crew](connected/FIRST_DAY.md) for poses, voices and props.
 
 ## Where we are in the plan
 
@@ -19,7 +19,7 @@ The [first art review](archive/2026-12-21-art-review/README.md) compares two pai
 | 1. Give each room a life | [A day in the station](DAY_AT_KIS.md), nine public rooms, three hidden places, conversations, moving cadets, discoveries and a return route. | Compare a curious visit with a hurried one. Decide whether the [proposed west loop](day-review/WORLD.md) earns two extra rooms. Check two cadets passing through the busy bays. |
 | 2. Make the maths do a job | [15 working activities](ACTIVITY_REVIEW.md), [12 foundation skills to check](FOUNDATIONS.md) and complete Shield and Engine choices. | Record the first attempt, help and a changed problem. Check counting in both directions, ordering close values, zeros and repeated place values. Keep percentages optional. |
 | 3. Watch a fresh player | [Two visits and independent audits](archive/2026-12-21-flight/README.md) informed the current opening. | Observe a real pupil going back to training after a detour and explaining what each count means. |
-| 4. Test one room and one ship | [Painted breakfast](archive/2026-12-21-painted-breakfast/README.md) uses the second painting and Booth.jpg. [Three batches returned](archive/2026-12-21-gemini-returns/README.md) with 86 object and pose regions and five paintings. | Retry C2’s red lace. Try the old and new photographs with all eight cadets, check the shot of Bea steering against Nia’s dialogue, test taps and mug marks on an iPad and watch Lou walk. D and E remain optional ship trials. |
+| 4. Test one room and one ship | [The Dining Hall in the guest](archive/2026-12-21-first-paint/README.md) includes the returned objects, two walks for Lou and the crew album. The selected cadet fits all eight versions. [First independent visit](archive/2026-12-21-first-paint/visit/observations.md). | Check the steps, mug marks and [Grade 3 conversations](connected/FIRST_DAY.md#writing-for-grade-3) with children on an iPad. Apply this process to the other rooms. D and E remain optional ship trials. |
 | 5. Integrate and compare | [Tally mechanics](../../WORLD_MECHANICS.md), guest saves, two installed parts, a restored card reveal and tests. | Repeat with real paintings, interrupted saves, complete equipment, a real iPad and two signed-in devices. Test the route to Voltara, return and a classmate battle. Release is a separate decision. |
 
 The stages repeat. For example, changing Survey alters an Engine job, Kit’s lunch, the shore call and a shortcut. Walk all four paths again before accepting a different floor plan.

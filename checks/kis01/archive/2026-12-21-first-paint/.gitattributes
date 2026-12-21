@@ -1,0 +1,2 @@
+# Context lines must retain the exact whitespace from the archived guests.
+trials/*.patch -text -diff
