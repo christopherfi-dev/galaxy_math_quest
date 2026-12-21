@@ -1638,6 +1638,57 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  #closeLook .kis-range .rangeActions .rangeExit{font-size:14px}
  #closeLook .kis-range h2{font-size:18px}
 }
+#closeLook:has(.patrol){width:min(96vw,690px);padding:clamp(9px,2vmin,18px);max-height:98dvh;background:linear-gradient(145deg,#153d60,#081933);font:600 clamp(16px,2.6vmin,20px)/1.23 system-ui,sans-serif}
+#closeLook:has(.patrol) :is(#msg,.return),#closeLook .patrol [hidden]{display:none}
+#closeLook .patrol{width:100%;display:grid;align-items:center;gap:clamp(7px,1.45vh,13px);grid-template-areas:"head" "brief" "space" "reply" "tools" "footer";grid-template-columns:minmax(0,1fr)}
+#closeLook .patrol :is(h2,p){margin:0}
+#closeLook .patrol :is(header,.tools,footer){display:flex;align-items:center;gap:6px}
+#closeLook .patrol header{grid-area:head;justify-content:space-between}
+#closeLook .patrol h2{font-size:1.2em;color:#ffdf87}
+#closeLook .patrol header span{font-size:.85em;color:#9febee}
+#closeLook .patrol .brief{grid-area:brief;font-size:1.11em}
+#closeLook .patrol :is(.space,.lesson){grid-area:space;background-color:#091c3c;border-radius:18px;border:2px solid #477baf;overflow:hidden}
+#closeLook .patrol .space{background-image:radial-gradient(1px 1px at 16px 22px,#a0e9ff,transparent),radial-gradient(1px 1px at 41px 53px,white,transparent),radial-gradient(ellipse at 74% 10%,#24588a,transparent 65%);background-size:47px 79px,89px 61px,100% 100%;display:grid;grid-template-columns:1fr 1fr;padding:7px}
+#closeLook .patrol .space svg{grid-column:1/-1}
+#closeLook .patrol .space>div{min-width:0;padding:5px;display:flex;align-items:center}
+#closeLook .patrol .space button{--size:clamp(54px,10.5vmin,80px);width:var(--size);height:var(--size);min-height:44px;flex:none;padding:0;border-radius:50%;border:3px solid #aeffff;box-shadow:inset 0 0 0 3px #1b627f,0 0 0 2px #06203c,0 0 14px #57cdff75;background:radial-gradient(circle at 45% 12%,#2667a5,#0a2041 80%);font-size:clamp(18px,3.6vmin,27px);font-weight:800;font-variant-numeric:tabular-nums;animation:flightPast var(--time) ease-in-out infinite alternate;touch-action:manipulation;position:relative;opacity:1}
+#closeLook .patrol .space>div:nth-child(even) button{animation-direction:alternate-reverse}
+@keyframes flightPast{from{left:0}to{left:calc(100% - var(--size))}}
+#closeLook .patrol .space:is(.still,.retry,:has(:focus-visible)) button,#closeLook .patrol .space button:is(:active,.hit){animation-play-state:paused}
+#closeLook .patrol .space button.hit{color:#082842;background:#7df4cb;border-color:#edff83;box-shadow:0 0 16px #7ff9b777}
+#closeLook .patrol .space button.hit::before{content:"✓";position:absolute;right:-4px;top:-6px;font-size:15px;color:#fff;background:#116251;border:2px solid white;border-radius:50%;width:21px;height:21px}
+#closeLook .patrol .lesson{padding:12px;line-height:1.4}
+#closeLook .patrol .lesson div{margin-bottom:10px;color:#71eaca;letter-spacing:2px}
+#closeLook .patrol .lesson :is(b,em){color:#ffdd86}
+#closeLook .patrol .reply{grid-area:reply;min-height:2.5em;color:#94f7db}
+#closeLook .patrol .reply.warn{color:#ffdf96}
+#closeLook .patrol .tools{grid-area:tools;font-size:.9em}
+#closeLook .patrol footer{grid-area:footer}
+#closeLook .patrol :is(.tools,footer) button{padding:5px;line-height:1.14;flex:auto;min-height:46px;min-width:44px}
+#closeLook .patrol footer .gold{flex:1.4}
+#closeLook .patrol .exit{flex:1}
+@media(orientation:landscape) and (max-height:600px){
+ #closeLook:has(.patrol){width:min(98vw,970px);font-size:16px}
+ #closeLook .patrol{grid-template-columns:1fr 1.25fr;grid-template-areas:"head space" "brief space" "reply space" "tools space" "footer space";column-gap:14px}
+ #closeLook .patrol .space button{--size:clamp(56px,21vh,82px);font-size:clamp(18px,6.3vh,25px)}
+ #closeLook .patrol header span{font-size:.8em}
+}
+@media(max-height:710px) and (orientation:portrait){
+ #closeLook .patrol .space button{--size:clamp(48px,8.2vh,58px);font-size:17px}
+ #closeLook .patrol .space>div{padding:3px}
+}
+#closeLook .patrol .space{position:relative}
+#closeLook .patrol .space .shot{position:absolute;bottom:0;left:50%;transform-origin:center bottom;width:3px;border-radius:4px;background:white;box-shadow:0 0 8px 2px #48dcff;pointer-events:none;animation:patrolShot .29s ease-out both}
+@keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
+@media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
+#closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+#closeLook:has(.dock-paper),#closeLook:has(.moon-code){width:min(94vw,490px);padding:clamp(16px,4vw,26px)}
+#closeLook:has(.dock-paper){background:repeating-linear-gradient(transparent 0 30px,#e9d8af70 30px 31px),linear-gradient(125deg,#fff9df,#fff5d1 82%,#f9e8b2);border:3px solid #e0aa4f;color:#172f50;box-shadow:0 12px 35px #06142bb3}
+#closeLook:has(.dock-paper) #msg,#closeLook:has(.moon-code) #msg{display:flex;align-items:center;gap:15px;font-size:clamp(20px,4vw,25px);font-weight:800}
+#closeLook .moon-seal{flex:none;width:52px;height:52px}
+#closeLook .dock-paper{font-weight:550;line-height:1.55;font-size:clamp(19px,4vw,22px)}
+#closeLook:has(.dock-paper) .return{margin-top:20px}
+#closeLook .moon-code{box-sizing:border-box;max-width:28%;font-size:22px;text-align:center;letter-spacing:.12em}
 #closeLook{box-sizing:border-box;width:min(650px,96vw);max-height:93dvh;margin:auto;color:#ecf7ff;background:#102b44;border:2px solid #78b9d0;border-radius:22px;padding:18px;font:18px/1.4 system-ui,sans-serif;overflow:auto}
 #closeLook::backdrop{background:#061228a8}
 #closeLook #msg{margin:0 0 14px;font-weight:600}
@@ -2745,7 +2796,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div id="tbrief" hidden><button id="trailBtn" type="button"><strong>✦ &nbsp; THE LOST SIGNAL &nbsp; / &nbsp; LEADS ›</strong><span id="nextLead"></span></button><button type="button" id="aim" hidden></button></div>
   <form id="say" autocomplete="off">
     <div class="sayrow">
-      <input id="cmd" type="text" maxlength="50" placeholder="like: push crate" autocapitalize="off" spellcheck="false" aria-label="What do you do?">
+      <input id="cmd" type="text" maxlength="50" placeholder="Try typing map" autocapitalize="off" spellcheck="false" aria-label="What do you do?">
       <button class="btn quiet" type="button" id="kbt" hidden>Small keys</button>
       <button class="btn" type="submit">Do it</button>
     </div>
@@ -2757,7 +2808,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div class="words" id="nouns" hidden></div>
   <div class="words" id="tradio" hidden><span class="lab">Radio</span><button class="word mbtn" type="button" id="tcall">Call Mission Control</button></div>
   <div class="words" id="bag"></div>
-  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">KIS Station</span></div>
+  <div class="words" id="menu"><span class="lab">More</span><button class="word mbtn" type="button" data-m="mission" id="m_mission" hidden>Mission</button><button class="word mbtn" type="button" data-m="ship" id="m_ship">My ship</button><button class="word mbtn" type="button" data-m="cards" id="m_cards">My cards</button><button class="word mbtn" type="button" data-m="words" id="m_words">Word book</button><button class="word mbtn" type="button" data-m="teacher" id="m_teacher" hidden inert style="display:none">Teacher</button><button class="snd" id="snd" type="button">Sound: off</button><button class="snd" id="mus" type="button">Music: off</button><span class="note" id="t_ver">KIS Station</span></div>
 
   <section class="box" id="report" aria-label="Mission report" hidden></section>
   <div id="panels">
@@ -6323,7 +6374,7 @@ function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 const ol = w => { cx.strokeStyle = INK; cx.lineWidth = w || 2; cx.stroke(); };
 const circ = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 7); };
-function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'ossaline' ? osPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'ossaline' ? 'like: look under bench' : S.mode === 'orrindell' ? 'like: look under stone' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
+function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'ossaline' ? osPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'ossaline' ? 'like: look under bench' : S.mode === 'orrindell' ? 'like: look under stone' : 'Try typing map';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
 function tState(c) { if (c.t === 'void') return 0; if (!S.poster && c.rooms.length && c.rooms.every(r => ROOMS[r].secret) && c !== G[14][15]) return 0;   /* the dark passage is not drawn at all, so its shape gives nothing away */ if (!c.rooms.some(r => S.seen.includes(r))) return c.rooms.some(r => !ROOMS[r].secret) ? 1 : 0; return c.rooms.includes(S.room) ? 3 : 2; }
 
 function drawFloor(x, y) {
@@ -23409,7 +23460,7 @@ function startWorld(spec, scene=null) {
   caseLead=()=>current().readyHint && Object.values(edges[state.room]).every(s=>world.canPass(s.id))
     ? current().readyHint : current().hint || spec.hint;
   tCall=()=>tSay(spec.control,[['Goodbye',()=>tSay('Control out.')]]);
-  drawMission=()=>{ $('mission').textContent=spec.mission; };
+  drawMission=()=>{const el=$('mission');el.hidden=false;el.setAttribute('aria-label','Your KIS mission');el.textContent=spec.mission;};
   $('tbrief').hidden=false;
   $('nextLead').textContent=spec.mission;
   $('trailBtn').querySelector('strong').textContent=spec.name;
@@ -23992,6 +24043,43 @@ function paintedMug(mark,full){
  return '<g transform="translate(0 '+(50-height/2)+') scale(1 '+h/w+')">'+
   '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Mug+'"/>'+
   mugMark(mark,full)+'</g>';
+}
+
+// Both ends of the clue use the same seal as the small drawings in the dock.
+// Opening the paper never gates the locker or changes a cadet's progress.
+function moonSeal(){
+ const seal=document.createElement('span');
+ seal.className='moon-seal';
+ seal.innerHTML='<svg viewBox="0 0 60 60" role="img" aria-label="A yellow moon"><circle cx="30" cy="30" r="28" fill="#17426a" stroke="#e6a84a" stroke-width="3"/><path d="M33 10A20 20 0 1 0 50 36A19 19 0 0 1 33 10" fill="#ffda69"/></svg>';
+ return seal;
+}
+function readDockPaper(){
+ say('For the next cadet');
+ const paper=document.createElement('div');
+ paper.className='dock-paper';
+ paper.textContent='I left you a surprise in my locker. I used the number of boxes stacked by the wall as my code.';
+ $('msg').prepend(moonSeal());
+ panel().append(paper);
+}
+function moonLocker(){
+ // Keep the original item offer, including leaving the magnet and returning.
+ if(s.open)return touch('locker');
+ say('What’s the secret code?');
+ $('msg').prepend(moonSeal());
+ const field=document.createElement('input');
+ field.inputMode='numeric';field.maxLength=2;
+ field.setAttribute('aria-label','Moon locker code, one or two digits');
+ field.className='moon-code';panel().append(field);
+ const unlock=()=>{
+   const digits=field.value.trim();
+   if(!/^[0-9]{1,2}$/.test(digits))return say('The lock needs one or two digits.',[['Try again',moonLocker],leave]);
+   if(Number(digits)!==s.stackRows*s.stackAcross)return say('The door stays shut. A yellow moon shines above the lock.',[['Try again',moonLocker],leave]);
+   s.open=true;
+   lines=[...lines.slice(-3),{text:'Click! The moon locker opens.'}];drawLog();
+   show();touch('locker');
+ };
+ field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();present(unlock)}};
+ button('Open',unlock,undefined,true);button('Leave',idle);
 }
 
 
@@ -27019,112 +27107,166 @@ function rangePicture(grid,small=false,shot=false){
  </svg>`;
 }
 
-// The guest supplies its existing numbers and selections. This view never
-// changes access to a room, a ship part, the target wall or a launch control.
-function mountRange(root,grid,{write,leave,newCode}){
- const speaker=window.speechSynthesis;
- const stop=()=>speaker?.cancel();
- const get=selector=>root.querySelector(selector);
- const prompt='Light all the odd numbers to unlock both practice cannons.';
- const firstTip='Tap again to turn a light off.';
- let help=false;
- root.className='kis-range';
- root.innerHTML=`<header><h2>Nia’s cannon test</h2>
-  <button type="button" class="rangeRead" aria-label="Read to me" title="Read to me">
-   <svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-    <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-linejoin="round"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
-  </button><button type="button" class="rangeHelp">Help</button></header>
-  <div class="rangeWindow"></div>
-  <p class="rangeGoal"></p>
-  <div id="numbers" role="group" aria-label="Cannon lock"></div>
-  <section class="pairLesson" hidden></section>
-  <p class="rangeNotice" role="status" aria-live="polite"></p>
-  <div class="rangeActions"><button type="button" class="rangeExit"></button>
-  <button type="button" class="rangeTry"></button></div>`;
- const tiles=get('#numbers'),lesson=get('.pairLesson'),read=get('.rangeRead'),explain=get('.rangeHelp'),
-  screen=get('.rangeWindow'),goal=get('.rangeGoal'),notice=get('.rangeNotice'),go=get('.rangeTry'),back=get('.rangeExit');
-
- function showRange(shot=false){
-   screen.innerHTML=rangePicture(grid,false,shot);
-   goal.textContent=grid.open?(grid.tested?'Both cannons hit their targets.':'You found the V! The lock is open.'):prompt;
-   notice.textContent=grid.open?(grid.tested?'Nia’s test is complete.':'Want to try a test shot?'):firstTip;
-   notice.classList.remove('checkAgain');
-   go.textContent=grid.open?(grid.tested?'Test again':'Test cannons'):'Try the lock';
-   explain.hidden=grid.open;
-   back.textContent=leave?'Back to Launch Bay':'New code';
-   back.hidden=!leave&&!grid.open;
- }
- const buttons=grid.nums.map((number,i)=>{
-   const b=window.document.createElement('button');
-   b.type='button';b.textContent=number;
-   b.onclick=()=>{
-     if(help||grid.open)return;
-     const k=grid.lit.indexOf(i);
-     if(k<0)grid.lit.push(i);else grid.lit.splice(k,1);
-     b.setAttribute('aria-pressed',k<0);
-     notice.classList.remove('checkAgain');
-     notice.textContent=firstTip;
-     write(grid);
-   };
-   tiles.append(b);
-   return b;
- });
- function showLights(){
-   buttons.forEach((b,i)=>{
-     b.disabled=grid.open;
-     b.setAttribute('aria-pressed',grid.lit.includes(i));
-     b.classList.toggle('sign',grid.open&&signCells.includes(i));
-   });
- }
- function example(n){
-   const pairs=Array.from({length:3},()=>'<span class="rangePair"><i></i><i></i></span>').join('');
-   return `<div class="pairExample"><strong>${n}</strong>${pairs}${n===7?'<i class="single"></i>':''}<b>${n===7?'Odd':'Even'}</b></div>`;
- }
- function showHelp(on){
-   help=on;stop();
-   tiles.hidden=on;lesson.hidden=!on;
-   explain.hidden=on;
-   if(on){
-     goal.textContent='Can you put them in pairs?';
-     lesson.innerHTML=example(6)+'<p>6 makes 3 pairs.</p>'+example(7)+
-       '<p>7 makes 3 pairs with 1 left over.</p><p>Look at the last digit. <strong>12<em>7</em></strong> ends in <strong>7</strong>, so it is odd.</p>';
-     notice.textContent='Leave the even numbers dark.';
-     notice.classList.remove('checkAgain');
-     go.textContent='Back to numbers';go.focus({preventScroll:true});
-   }else{
-     showRange();explain.focus({preventScroll:true});
+// The same personal set of numbers survives upgrades, practice and reloads.
+// New groups preserve earlier correct selections and any completed test.
+function mountRange(root,saved,{write,leave},resume=false){
+ // A cadet who opened the old number lock can still try the new activity.
+ // Preserve any unlock, stars and the original draw during a replay.
+ let grid=resume?saved.practice:saved;
+ const speaker=window.speechSynthesis,stop=()=>speaker?.cancel();
+ const $=q=>root.querySelector(q);
+ const odd=k=>grid.nums[k]%2===1;
+ function shuffle(items){
+   for(let i=items.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));
+     [items[i],items[j]]=[items[j],items[i]];
    }
+   return items;
  }
- explain.onclick=()=>showHelp(true);
- back.onclick=()=>{stop();if(leave)leave();else if(grid.open)newCode()};
+ if(!grid.open&&!grid.groups){
+   const ids=grid.nums.map((_,i)=>i);
+   const targets=shuffle(ids.filter(odd)),friends=shuffle(ids.filter(i=>!odd(i)));
+   const counts=shuffle([2,3,3,4,4]);
+   counts.splice(1+Math.floor(Math.random()*counts.length),0,0);
+   grid.groups=counts.map(n=>shuffle([...targets.splice(0,n),...friends.splice(0,6-n)]));
+   grid.lit=grid.lit.filter(odd);
+   grid.round=0;write(grid);
+ }
+ let paused=grid.paused??window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let help=false,notice='';
+ root.className='patrol';
+ root.innerHTML=`<header><h2 tabindex="-1" autofocus>Nia’s safety test</h2><span></span></header>
+ <p class="brief"></p>
+ <div class="space" role="group" aria-label="Practice flight"></div>
+ <div class="lesson" hidden><p><b>6 is even.</b> Every dot has a partner.</p>
+ <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●●</div><p><b>7 is odd.</b> One dot is left over.</p>
+ <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●● &nbsp; <em>●</em></div>
+ <p>Look at the last digit. An odd number ends in <b>1, 3, 5, 7 or 9</b>.</p></div>
+ <p role="status" class="reply"></p>
+ <div class="tools"><button class="again" hidden></button><button class="pause"></button><button class="help">Help</button><button class="voice">Read to me</button></div>
+ <footer><button class="exit">Back to Launch Bay</button><button class="gold"></button></footer>`;
+ const space=$('.space'),reply=$('.reply'),pause=$('.pause'),assist=$('.help'),read=$('.voice'),advance=$('.gold');
+ const current=()=>grid.groups[grid.round];
+ const count=()=>'Group '+(grid.round+1)+' of '+grid.groups.length;
+ function motion(){
+   space.classList.toggle('still',paused);
+   pause.textContent=paused?'Move targets':'Pause motion';
+ }
+ function say(line,warning=false){
+   reply.textContent=line;reply.classList.toggle('warn',warning);
+ }
+ function render(shot=false){
+   stop();
+   space.hidden=help;$('.lesson').hidden=!help;
+   const passed=!!grid.groups||grid.passed;
+   $('.again').hidden=!grid.open;
+   $('.again').textContent=saved.practice?'Resume practice':passed?'Practise again':'Try moving targets';
+   $('header span').textContent=grid.open?(passed?'Passed':'Unlocked'):count();
+   $('.brief').textContent=help?'Which numbers are odd?':grid.open?
+    (passed?'You kept our ships safe! ':'')+'Both practice cannons are ready.':
+    'Tap every odd number to hit a practice target. Our ships have even numbers. Let them pass!';
+   pause.hidden=grid.open||help;assist.hidden=grid.open||help;
+   motion();
+   advance.textContent=help?'Back to the test':grid.open?(grid.tested?'Fire again':'Test cannons'):
+    grid.mistake?'Try this group again':'Let them pass';
+   if(help){say('For example, 127 ends in 7, so it’s odd.');return}
+   if(grid.open){
+     space.innerHTML=rangePicture(grid,false,shot);
+     say(grid.tested?(shot?'Both shots hit their targets. You got two gold stars!':'Your two gold stars are still here. Want to fire again?'):
+       grid.heldLast?'You let all six ships pass safely. Try both cannons now.':'Try a test shot with both cannons.');
+     return;
+   }
+   say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
+   space.replaceChildren();
+   current().forEach((id,i)=>{
+     const lane=window.document.createElement('div'),b=window.document.createElement('button');
+     b.type='button';b.textContent=grid.nums[id];
+     b.style.setProperty('--time',(3.5+.38*(i*5%6))+'s');
+     b.style.animationDelay=(-.7*(i+1))+'s';
+     lane.append(b);space.append(lane);
+     b.addEventListener('click',event=>{
+       if(help||grid.mistake||grid.open||b.disabled)return;
+       stop();
+       if(!odd(id)){
+         grid.mistake=grid.nums[id]+' is even. The safety switch stopped your shot. Let that ship pass.';
+         write(grid);update();if(event.detail===0)advance.focus({preventScroll:true});return;
+       }
+       if(!paused){
+         const stage=space.getBoundingClientRect(),target=b.getBoundingClientRect();
+         const dx=target.x+target.width/2-stage.x-stage.width/2,dy=target.y+target.height/2-stage.bottom;
+         const flash=window.document.createElement('i');
+         flash.className='shot';
+         flash.style.height=Math.hypot(dx,dy)+'px';
+         flash.style.transform='rotate('+Math.atan2(dx,-dy)+'rad)';
+         space.append(flash);setTimeout(()=>flash.remove(),330);
+       }
+       grid.lit.push(id);
+       notice='Hit! '+grid.nums[id]+' is odd.';
+       write(grid);update();
+       if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
+     });
+   });
+   update();
+ }
+ function update(){
+   const hits=current().filter(id=>grid.lit.includes(id)).length;
+   space.querySelectorAll('button').forEach((b,i)=>{
+     const id=current()[i],hit=grid.lit.includes(id);
+     b.classList.toggle('hit',hit);
+     b.disabled=hit||!!grid.mistake;
+     if(hit)b.setAttribute('aria-label',grid.nums[id]+' hit');
+   });
+   space.classList.toggle('retry',!!grid.mistake);
+   advance.textContent=grid.mistake?'Try this group again':hits?'Let the rest pass':'Let them pass';
+   say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
+ }
+ $('.exit').onclick=leave;
+ $('.again').onclick=()=>{
+   stop();
+   if(!saved.practice)saved.practice={...makeLock(),paused};
+   mountRange(root,saved,{write,leave},true);
+   root.querySelector('h2').focus({preventScroll:true});
+ };
+ pause.onclick=()=>{paused=!paused;grid.paused=paused;motion();write(grid)};
+ assist.onclick=()=>{help=true;render();advance.focus({preventScroll:true})};
  read.hidden=!speaker||!window.SpeechSynthesisUtterance;
  read.onclick=()=>{
    stop();
-   const words=help?'Six makes three pairs. Six is even. Seven has one left over. Seven is odd. Look at the last digit. One hundred and twenty-seven ends in seven, so it is odd.':
-     goal.textContent+' '+notice.textContent;
-   const voice=new SpeechSynthesisUtterance(words);
-   voice.lang='en';voice.rate=.9;speaker.speak(voice);
+   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):null,reply,advance].filter(Boolean)
+    .map(el=>el.innerText.replace(/●/g,'')).join('. ');
+   const voice=new SpeechSynthesisUtterance(words);voice.lang='en';voice.rate=.9;speaker.speak(voice);
  };
- go.onclick=()=>{
+ advance.onclick=event=>{
    stop();
-   if(help)return showHelp(false);
-   if(grid.open){
-     grid.tested=true;
-     showRange(true);write(grid,true);
-     return;
+   if(help){help=false;render();assist.focus({preventScroll:true});return}
+   if(grid.open){grid.tested=true;render(true);write(grid,true);return}
+   if(grid.mistake){
+     grid.lit=grid.lit.filter(id=>!current().includes(id));
+     delete grid.mistake;
+     shuffle(current());notice='Try again. Fire only at odd numbers.';
+   }else{
+     const missed=current().find(id=>odd(id)&&!grid.lit.includes(id));
+     if(missed!==undefined){
+       grid.mistake=grid.nums[missed]+' flew past. It ends in '+grid.nums[missed]%10+', so it’s odd.';
+       write(grid);update();return;
+     }
+     grid.heldLast=!current().some(odd);
+     notice=grid.heldLast?'You let all six ships in the last group pass safely!':
+       'Our ships got through safely. Here comes the next group!';
+     grid.round++;
+     if(grid.round===grid.groups.length)grid.open=true;
    }
-   const {even,dark}=lockGaps(grid);
-   if(even||dark){
-     const report=(n,kind,state)=>n?n+' '+kind+' '+(n===1?'number is ':'numbers are ')+state+'.':'';
-     notice.textContent=grid.lit.length?[report(even,'even','on'),report(dark,'odd','off')].filter(Boolean).join(' '):'Tap an odd number to light it up.';
-     notice.classList.add('checkAgain');
-     return;
+   if(grid.open&&grid!==saved){
+     saved.passed=true;
+     saved.paused=paused;
+     saved.heldLast=grid.heldLast;
+     delete saved.practice;
+     grid=saved;
    }
-   grid.open=true;
-   showLights();showRange();write(grid,true);
+   write(grid,grid.open);render();
+   if(!grid.open&&event.detail===0)space.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
  };
- showLights();showRange();
- return stop;
+ render();return stop;
 }
 
 // A single five-section shield. Its battery and the repair supply are
@@ -27811,7 +27953,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
      const n=blue+gold;
      row.className='eg-row '+style;
      const label=name==='D off'?'D is off. '+gold+' gold cells left to move':
-       name+', '+n+' cells'+(gold?', including '+gold+' gold':'')+(action?'. Add a cell':'');
+       name+', '+n+' cells'+(gold&&(m.step!==2||help)?', including '+gold+' gold':'')+(action?'. Add a cell':'');
      row.setAttribute('aria-label',label);
      const cells=Array.from({length:n},(_,i)=>'<i class="eg-cell'+(i>=blue?' eg-new':'')+'"></i>').join('');
      row.innerHTML='<strong>'+name+'</strong><span class="eg-cells">'+cells+'</span>'+
@@ -28410,7 +28552,7 @@ function touch(id){
    return say(s.unwrapped?'Kit has opened the lunch bag and is getting ready to eat a cheese sandwich.':'Kit adds a wing to the ship on the lunch bag. “I think I forgot something.”',[['What’s for lunch?',lunch],['Can I see?',drawing],...island,leave]);
  }
  case 'parcel':
-   if(s.unwrapped)return s.taken.string?say('Kit has saved the other half of the sandwich for you.'):offer(id,'Kit left the blue string beside the sandwich. You could take it with you.');
+   if(s.unwrapped)return s.taken.string?say(s.shared?'Kit has saved the other half of the sandwich for you.':'Kit’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Kit left the blue string beside the sandwich. You could take it with you.');
    return say('A blue string holds Kit’s lunch bag shut. Someone drew a little ship on the paper.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
  case 'sample':return fieldReport();
  case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');
@@ -28497,7 +28639,7 @@ function mugChoice(){
  }]),['Not now',idle]]);
 }
 function bea(){
- const photos=s.seenPhoto?[['The old photo',camera]]:[];
+ const photos=s.seenPhoto?[[s.newPhoto?'Our new photo':'The old photo',camera]]:[];
  say(s.newPhoto?'Bea grins. “I finally got to fly the ship, and you sat right beside me!”':
    s.mug?'Bea waves as you come in. “I can always tell which mug is yours now!”':
    'Bea sets down her towel. “I saved that present with the red bow for you.”',[
@@ -28515,7 +28657,7 @@ function oldPhoto(){
 }
 function joPhoto(){
  say('“That’s me wearing the cooking pot! Pip and Nia got to the helmets before I did.”',[
-   ['Who took the picture?',()=>say('“Bea took that photo. She was always behind the camera, so we never got a picture of her.”')],leave]);
+   ['Who took the picture?',()=>say('“Bea took that photo. She wanted a turn at the wheel, but someone had to hold the camera!”')],leave]);
 }
 function camera(){
  if(s.newPhoto)return newPhoto();
@@ -28547,7 +28689,7 @@ function tiltJar(){
 const salReplies={
  'I see green dots.':'I’ll draw those dots for Earth. I wonder what they are. Could they be alive?',
  'Are there trees?':'Yes! I sat under one to dry my socks. Look up the hill in my photo.',
- 'Can we test another spot?':'Yes! I’ll mark the far shore on my map. I wonder if the water is green there too.'
+ 'Can we test another spot?':'Yes! Let’s try the far shore. What do you think we’ll find there?'
 };
 function askSal(){
  const reply=salReplies[s.report]||'I brought that jar back from the island. I’m checking the map now.';
@@ -28674,7 +28816,7 @@ const doors={
  east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
 };
 const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
-const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'crates',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'lock',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map'};
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){
@@ -28727,7 +28869,8 @@ function floorPlan(){
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
-     if(key==='drones')p.words=['cannon','cannons','practice cannons','cannon lock'];
+     if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
+     if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
      if(key==='print')r.spots.unshift(p);else r.spots.push(p);
@@ -29018,15 +29161,15 @@ const cast={
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
    ['Your first day?', '“Yes! I was on your shuttle. I held on to my seat the whole way here!”']]},
  engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again. I could hear everything inside it rattling as it went!”',answers:[
-   ['What was inside?', '“I keep my bolts in there. I can fix an engine, but I can’t make that tin stay put!”'],
+   ['Have you ever lost anything?', '“My tin of bolts rolled away once. I found it by following the rattle!”'],
    ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
    ['The cannons in Launch Bay?',()=>s.cannon?.tested?'“Two gold stars! You hit both targets. Thanks, Cadet!”':
-     s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
-     '“I need to test them. Can you open the lock on the practice cannons?”'],
+     s.cannon?.open?'“Your practice cannons are ready! Want to fire them together?”':
+     '“Pilots need to know when to hold their fire. In Launch Bay, try to hit just the odd numbers.”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
@@ -29145,7 +29288,7 @@ if(!s.stackRows){
  save();
 }
 function inspectBoxes(){
- say('Boxes on the shelf.',[
+ say('The boxes are stacked in neat rows against the wall.',[
    ['Describe the rows',()=>say(s.stackRows+' rows. '+s.stackAcross+' boxes in each row.',[
      ['Look again',inspectBoxes],leave])],leave]);
  picture(art('stack',s));
@@ -29187,7 +29330,7 @@ function meetJo(){
  const b=engineCourse.state();
  const progress=b.added&&S.pv?.Shield?'“Two parts on your ship! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
-   b.added?'“I heard your engine start! You’ll need a shield to fly past rocks.”':
+   b.added?'“Your Engine Core is in place! You’ll need a shield to fly past rocks.”':
    engineCourse.count()===3?'“You earned your Engine Core! Go see Pip in Engine Bay.”':
    S.pv?.Shield?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':
    S.kisShield?.choice?'“Let’s see that new shield! Take it over to your ship.”':
@@ -30869,9 +31012,11 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
    feedback.textContent=labels[active]+' '+(value||'blank')+(active==='percent'&&value?'%':'')+'.'+prompt;
  }
- function example(){
+ function example(equal=false){
    board.dataset.step='example';
-   find('.chance-story').textContent='Yes! Here’s your chance of gold.';
+   find('.chance-story').textContent=equal?
+     'Yes! '+values.gold+' out of '+values.total+' is the same chance. Here are our cards.':
+     'Yes! Here’s your chance of gold.';
    find('.chance-question').innerHTML=`<div class="chance-equation"><span>${gold} out of ${total}</span> = <strong>${gold*10}%</strong></div>`;
    feedback.textContent='Each card has a 10% chance.';
    const turn=root.ownerDocument.createElement('button');
@@ -30923,6 +31068,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    }
    if(values.gold==='')return select('gold','How many gold stars do you see?');
    if(values.total==='')return select('total','How many cards are there in all?');
+   if(Number(values.total)>0&&values.total!==String(total)&&Number(values.gold)*total===Number(values.total)*gold)return example(true);
    if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
    if(values.total!==String(total)){
      // Make a fresh entry visible, preserving the child's star marks and numerator.
@@ -31394,8 +31540,9 @@ function visitPip(answers){
 function talkToPip(answers){
  const added=engineCourse.state().added;
  const lead=added?'“Your engine can start! Try it at the dock.”':
+    engineCourse.count()===3?'“You finished all three tasks. Your Engine Core is yours whenever you’re ready.”':
     (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
- const options=added?[]:[['What can I try?',()=>tSay(engineClue())]];
+ const options=added||engineCourse.count()===3?[]:[['What can I try?',()=>tSay(engineClue())]];
  tSay('Pip says, '+lead,[...options,...answers,['Leave',()=>{}]]);
 }
 function visitRae(){
@@ -31751,6 +31898,8 @@ const connection={
    if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
    if(!selected && mouth()==='dock'){
      const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];
+     if(p.id==='note'&&typeof readDockPaper==='function'){present(readDockPaper);return true}
+     if(p.id==='locker'&&typeof moonLocker==='function'){present(moonLocker);return true}
      if(action){present(action);return true}
    }
    if(p.id==='nav_power'){tSay('The lift needs cargo. The trolley is by the back wall.');return true}
