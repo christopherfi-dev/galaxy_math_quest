@@ -1,5 +1,7 @@
 # A day at KIS
 
+> **Current cast and opening, 21 December 2026.** See [the playable day](connected/FIRST_DAY.md) before using this earlier design for dialogue or art. Lou lost a boot. Kit has lunch and sketches. Sal is back at KIS. Pip is the mechanic. Lamp Bot works in Power.
+
 [Read the story with linked choices](story/README.md) · [Original PDF](story/KIS.pdf)
 
 A first story draft for Project Second Home. Proposed characters, room changes and dialogue only. The question for this pass is whether someone the child chooses to meet feels worth visiting twice.

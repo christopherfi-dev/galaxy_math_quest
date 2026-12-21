@@ -1,6 +1,9 @@
 # A walk through KIS Station
 
-**[Current station roadmap](../ROADMAP.md) · 21 December 2026.** [First visit, both choices and save audit](../archive/2026-12-21-roadmap/README.md). Fifteen activities are playable. Shield alone can be earned and added. Next, connect a real repair to the starter deck, activity record and ship progress, then test a return. The review left gameplay and public releases unchanged.
+**Current private build · 21 December 2026** · [First visit](../archive/2026-12-21-flight/KIS-Cadet.html) · [Review, builds and tests](../archive/2026-12-21-flight/README.md) · [Opening and cast](../connected/FIRST_DAY.md) · [Roadmap](../ROADMAP.md)
+
+Start with the cadet. The station remembers a question about Sal’s island. Only the Shield path currently awards a part. Three real jobs each earn a starter battle card, and the owner takes the chosen generator from Rae to the named ship. [One visitor](../archive/2026-12-21-flight/visit/observations.md) followed Scout and practised flying. [Another](../archive/2026-12-21-flight/second/observations.md) earned Triple-Ten Wall and found Sal. The next comparison is Engine across two rooms. Keep the two separate card rewards for discovery and the missing Scout story. Earlier trials follow below.
+
 
 **21 December 2026 · [The Lucky Draw and card battles](../archive/2026-12-21-card-draw/README.md)** · [First Day](../archive/2026-12-21-card-draw/KIS-First-Day-Shield.html) · [Station](../archive/2026-12-21-card-draw/KIS-Shield.html) · [Practice](../archive/2026-12-21-card-draw/Coach-Rae.html) · [Shield progression](../day-review/SHIP.md#coach-rae-and-the-shield-generator). Marc says battles with classmates motivate children to keep trying. Preserve the four spinning cards, flip, burst and gold-only banner. Rae teaches 20% beside the answer. Improving one Shield draw to 40% still leaves six chances in ten of a different shield. Four other equipment handoffs remain open. Private guest only.
 

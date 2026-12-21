@@ -162,6 +162,15 @@ const connection={
    return !!gates[id] || id.endsWith('_grille');
  },
  map(cells){
+   // Two first-time visitors tried to travel by tapping a room. Leave
+   // paths and secrets alone and explain how the map relates to walking.
+   queueMicrotask(()=>{
+     const where=window.document.querySelector('#stationMap .dm-where');
+     if(!where||where.querySelector('small'))return;
+     const hint=window.document.createElement('small');
+     hint.textContent='Close the map. Walk through a door.';
+     where.append(hint);
+   });
    for(const cell of cells){
      const id=local(cell.id);
      if(id==='nav'&&!s.loaded)for(const link of cell.links)if(link.to==='ks_power')link.kind='locked';

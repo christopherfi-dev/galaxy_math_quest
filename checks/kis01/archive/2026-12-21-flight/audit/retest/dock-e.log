@@ -1,0 +1,12 @@
+49ab8938c528c68a1f6056c9c5e1e19e9d4cbf3e91adfd968da3e3ef71256a90 kis-cadet-story-01
+First dock load
+Changed pilot {'t': ['1797821544127', '1797821547913']}
+Changed story {}
+A after new tab {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821547913, 'book': [], 'story': None, 'storedStory': None}
+B only loaded {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821547913, 'book': [], 'story': None, 'storedStory': None}
+PASS second dock did not pause the first
+Changed pilot {}
+Changed story {'kisQuestion': ['None', 'water']}
+B after just story changed {'room': 'dock', 'stage': None, 'paused': True, 'local': None, 'stored': None, 'added': None, 'clock': 1797821547913, 'book': [], 'story': None, 'storedStory': 'water'}
+B resumed {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821556072, 'book': [], 'story': 'water', 'storedStory': 'water'}
+PASS independent story change, no stale write, correct reload

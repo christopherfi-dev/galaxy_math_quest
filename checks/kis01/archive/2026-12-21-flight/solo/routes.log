@@ -1,0 +1,16 @@
+PASS practice, guided and direct plots, wrong axis, undo, help, replay and invalid progress
+PASS old (8, 3) draft separated, all confirmed stops kept, mismatched history rejected
+PASS 10,000 generated trails, plot all and restore { '4': 5042, '5': 4958 }
+✔ navigation/signal/route.test.js (2589.435481ms)
+✔ 12 drops run out at the white star. Changing one digit reaches the satellite (10.618503ms)
+✔ two drafts, right sum but too little water, then a voluntary refill (23.144762ms)
+✔ 1,000 trips, every water setting up to 125 on every path, both choices of second flight (3460.383936ms)
+✔ reject invalid completed trips and negative water (0.71126ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3889.892303

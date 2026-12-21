@@ -46,16 +46,19 @@ def visit(browser,opts,width):
             open_page('station')
             p.touchscreen.tap(384,150)
             for _ in range(100):
-                if e('TS().room==="ks_mess" && !rehearsal.engine.busy'):break
+                if e('TS().room==="ks_mess" && !rehearsal.engine.busy && !rehearsal.engine.walking'):break
                 p.wait_for_timeout(100)
             else:raise AssertionError('Did not enter the Dining Hall')
             p.wait_for_timeout(600)
             saved=e('[TS().room,TS().x,TS().y,rehearsal.story.stackRows,rehearsal.story.stackAcross]')
+            print('Before upgrade', saved, flush=True)
             photo('old')
             station=opts.station
             open_page('station')
             assert e('!kisArrival.open && S.kisOpening==="done" && myCadet()===1')
-            assert e('[TS().room,TS().x,TS().y,rehearsal.story.stackRows,rehearsal.story.stackAcross]')==saved
+            current=e('[TS().room,TS().x,TS().y,rehearsal.story.stackRows,rehearsal.story.stackAcross]')
+            print('After upgrade',current,flush=True)
+            assert current==saved
             photo('resumed')
         open_page('arrival')
         fits('choose')
@@ -99,6 +102,14 @@ def visit(browser,opts,width):
         photo('painted');dismiss()
         assert e('!kisArrival.open && TS().room==="ks_dock" && rehearsal.engine.matesAt()[0].look!==2')
         photo('dock')
+        tap('#deckMap')
+        assert 'Walk through a door' in p.locator('#stationMap .dm-where').inner_text()
+        assert e('document.querySelectorAll("[data-deck-room]").length===9')
+        assert e('document.querySelector("#stationMap").scrollHeight<=document.querySelector("#stationMap").clientHeight+1')
+        photo('map')
+        p.locator('[data-deck-room=ks_shield]').tap()
+        assert e('TS().room==="ks_dock"')
+        tap('#stationMap button')
         if width==390:
             my_ship();tap('[data-shipname]');tap('#leave')
             assert e('S.ship')==name

@@ -17,6 +17,11 @@ def visit(browser, question=None):
     page.goto('http://localhost:8565/station/', timeout=90000)
     evaluate = page.evaluate
 
+    def photo(label):
+        if len(sys.argv)<3:return
+        out=Path(sys.argv[2])
+        out.mkdir(exist_ok=True,parents=True)
+        page.screenshot(path=out/(label+'.jpg'),quality=86)
     def tap(label):
         page.get_by_role('button', name=label, exact=True).tap()
         page.wait_for_timeout(160)
@@ -67,8 +72,15 @@ def visit(browser, question=None):
         tap('Back to the room')
     walk('mess_survey')
     reload()
+    if question:
+        tap('Call Control')
+        line('tap the jar')
+        photo('control-'+question)
+        tap('Goodbye')
+        page.tap('#cardok')
     walk('sample')
     line('You asked about the ' + question if question else 'two photos')
+    photo('sample-'+(question or 'skip'))
     tap('See the shore')
     tap('Back')
     tap('Tilt the jar')
@@ -81,6 +93,7 @@ def visit(browser, question=None):
     tap('Leave a note')
     tap('I see green dots.')
     line('Could they be alive?')
+    photo('note')
     tap('Back')
     tap('Change my note')
     tap('Are there trees?')
@@ -109,6 +122,7 @@ def visit(browser, question=None):
     walk('kit')
     tap('Can I see?')
     assert 'Your idea!' in page.locator('#msg').inner_text()
+    photo('sketch')
     tap('Leave')
     print('PASS three replies, revised note, one sample, Kit remembers a drawing')
     walk('survey_launch')
@@ -132,6 +146,7 @@ def visit(browser, question=None):
     line('Two boots!')
     tap('Where was it?')
     line('toast')
+    photo('boot')
     page.tap('#cardok')
     print('PASS no early news, Lou waits through refusal and reload, later return')
     walk('mess_engine')
@@ -142,6 +157,7 @@ def visit(browser, question=None):
     walk('worker')
     tap('The old photo')
     line('helmet')
+    photo('pip')
     page.tap('#cardok')
     walk('engine_shield')
     reload()
@@ -149,6 +165,7 @@ def visit(browser, question=None):
     walk('worker')
     tap('The old photo')
     line('Pip and I')
+    photo('nia')
     assert evaluate('[S.cards,S.parts,S.done,S.launched]') == progress
     assert not errors, errors
     page.close()
@@ -157,6 +174,6 @@ def visit(browser, question=None):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
-    for topic in (None, 'hill', 'water'):
+    for topic in ([sys.argv[3]] if len(sys.argv)>3 else ('water', 'hill', None)):
         visit(browser, topic)
     browser.close()

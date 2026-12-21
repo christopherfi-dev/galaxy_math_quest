@@ -1,5 +1,7 @@
 # Why did Earth ask a child to fly?
 
+> **Current cast and opening, 21 December 2026.** See [the playable day](../connected/FIRST_DAY.md) before using this earlier design for dialogue or art. Lou lost a boot. Kit has lunch and sketches. Sal is back at KIS. Pip is the mechanic. Lamp Bot works in Power.
+
 **21 December 2026 · Conductor story review** · [63 original pages and text copies](SITE_2023.md) · [Next playable check](../ROADMAP.md) · [Ship and card decisions](SHIP.md)
 
 Marc wants children to understand why Earth needs their imagination, rebuild a ship of their own and see exactly what they earn. Children in his class also valued the battle cards they found while exploring. The dialogue, pictures and choices below are proposals for testing. This review changes no game, save or release.

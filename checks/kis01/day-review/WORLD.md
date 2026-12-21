@@ -1,5 +1,7 @@
 # KIS on a school day
 
+> **Current cast and opening, 21 December 2026.** See [the playable day](../connected/FIRST_DAY.md) before using this earlier design for dialogue or art. Lou lost a boot. Kit has lunch and sketches. Sal is back at KIS. Pip is the mechanic. Lamp Bot works in Power.
+
 **World · KIS-01–03 · informed design review at `b6429a8`.** The [Cargo guest](../connected/README.md) at `8f86946` supplies the current rooms and [job locations](../ACTIVITY_REVIEW.md). The routines and expansion below are proposals for comparison. No new walk, painting, reward or graduation decision. Designer copy with spoilers.
 
 **Try a west loop in temporary scenery alongside the nine-room walk.** It gives cadets coming for supplies a way round Nia’s practice area, even when someone is using the model. It costs two crossings on a tour of the current work. Keep nine if people simply hunt for the missing racks or the new door hides the robot.

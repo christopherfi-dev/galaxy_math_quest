@@ -1,0 +1,8 @@
+b58df36cb0380656b59198771a90024ba204107fe0548aea33a514f486760cd9 kis-cadet-story-01
+In-memory comparison only, called host TJ before cadet selection
+First dock load
+Changed pilot {'t': ['1797821530863', '1797821535467']}
+Changed story {}
+Changed tally {}
+A after new tab {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821535467, 'book': [], 'story': None, 'storedStory': None}
+B only loaded {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821535467, 'book': [], 'story': None, 'storedStory': None}

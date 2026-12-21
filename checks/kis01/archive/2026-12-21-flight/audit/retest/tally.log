@@ -1,0 +1,7 @@
+b58df36cb0380656b59198771a90024ba204107fe0548aea33a514f486760cd9 kis-cadet-story-01
+First dock load
+Changed pilot {'t': ['1797821461415', '1797821466818'], 'tally': ["{'world': 'kis-connected-01', 'version': 1, 'room': 'ks_dock', 'x': 1000, 'y': 746, 'face': 'back', 'taken': {}, 'seen': ['ks_dock'], 'recovery': None, 'lit': True, 'showB': True, 'showC': True, 'darkOpt': 'a1', 'layout'", "{'world': 'kis-connected-01', 'version': 1, 'room': 'ks_dock', 'x': 1000, 'y': 746, 'face': 'back', 'taken': {}, 'seen': ['ks_dock'], 'recovery': None, 'lit': True, 'showB': True, 'showC': True, 'darkOpt': 'a1', 'layout'"]}
+Changed story {}
+Changed tally {'jobs': [None, {'done': {}, 'seen': {}, 'tries': {}, 'stamps': {}, 'rec': {}, 'j2': None, 'j4': None, 'v122': 1, 'tog': {}}]}
+A after new tab {'room': 'dock', 'stage': None, 'paused': True, 'local': None, 'stored': None, 'added': None, 'clock': 1797821466818, 'book': [], 'story': None, 'storedStory': None}
+B only loaded {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821466818, 'book': [], 'story': None, 'storedStory': None}

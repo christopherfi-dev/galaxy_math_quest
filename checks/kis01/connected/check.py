@@ -712,7 +712,7 @@ def play(p,opts):
                     check('Array.from(document.querySelectorAll("#shieldDesk button")).filter(b=>b.offsetWidth).every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)')
                     photo(name)
                 def other():
-                    return e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice.grid,rehearsal.story.shuttleRepair]')
+                    return e('[S.cadet,S.ship,S.parts,S.cards.filter(c=>c.task!=="battle"),S.launched,rehearsal.story.shieldPractice.grid,rehearsal.story.shuttleRepair]')
                 before=other()
                 station('battle')
                 if opts.previous:
@@ -749,7 +749,7 @@ def play(p,opts):
                 for _ in range(4):tapkey('Increase cells in each row')
                 screen('fit',30,'ready');tapkey('Test shield');screen('safe',30,'clear')
                 check('rehearsal.story.shieldPractice.battle.step===4')
-                btn('Back to Shield Bay');station('battle','Look back');screen('safe',30,'review')
+                btn('Back to Shield Bay');reward();station('battle','Look back');screen('safe',30,'review')
                 assert other()==before
                 print('PASS original quantities, same-total miss, changed plan, reload, history and unrelated saves')
             else:
@@ -805,7 +805,10 @@ def play(p,opts):
                 assert saved()['step']==3 and p.locator('.eg-cell').count()==12
                 btn('Back to Shield Bay');photo('result')
                 if first_only:opts.previous=None
-                p.reload(timeout=120000);reset();station('grid','Look back')
+                else:reward()
+                p.reload(timeout=120000);reset()
+                if first_only:reward()
+                station('grid','Look back')
                 assert saved()['step']==3 and saved()['job']==0
                 backup('old-success' if first_only else 'first-ship')
                 if first_only:
@@ -842,7 +845,9 @@ def play(p,opts):
                 assert earlier==e('[S.cadet,S.ship,S.parts,S.launched,rehearsal.story.shuttleRepair,rehearsal.story.shieldPractice.battle]')
                 print('PASS both drafts, shield test, return, other practices, identity and parts')
             btn('Back to Shield Bay')
-            assert e('S.cards.length')==cards
+            assert e('S.cards.length')==cards+1
+            assert e('S.cards.at(-1).task')==('grid' if opts.journey=='share' else 'battle')
+            check('S.log.length===1 && !S.cards.at(-1).unseen')
             check('!rehearsal.story.armFixed && !rehearsal.story.taken.wrench')
             go('dock')
         elif opts.journey=='vent':

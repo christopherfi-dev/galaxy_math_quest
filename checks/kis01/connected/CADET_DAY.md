@@ -1,5 +1,7 @@
 # Your first day starts at KIS
 
+> **Current cast and opening, 21 December 2026.** See [the playable day](../connected/FIRST_DAY.md) before using this earlier design for dialogue or art. Lou lost a boot. Kit has lunch and sketches. Sal is back at KIS. Pip is the mechanic. Lamp Bot works in Power.
+
 20 December 2026 · [New cadet guest](../archive/2026-12-20-first-day/KIS-First-Day.html) · [Regular station guest](../archive/2026-12-20-first-day/KIS-Station-Opening.html) · [Build and checks](README.md#rebuild-the-local-walk) · [KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) · [Tally demo](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/)
 
 ## What carries from one world to the next

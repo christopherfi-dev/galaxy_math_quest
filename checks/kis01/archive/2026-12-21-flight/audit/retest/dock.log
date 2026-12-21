@@ -1,0 +1,14 @@
+b58df36cb0380656b59198771a90024ba204107fe0548aea33a514f486760cd9 kis-cadet-story-01
+First dock load
+Changed pilot {'tally': ["{'world': 'kis-connected-01', 'version': 1, 'room': 'ks_dock', 'x': 1000, 'y': 746, 'face': 'back', 'taken': {}, 'seen': ['ks_dock'], 'recovery': None, 'lit': True, 'showB': True, 'showC': True, 'darkOpt': 'a1', 'layout'", "{'world': 'kis-connected-01', 'version': 1, 'room': 'ks_dock', 'x': 1000, 'y': 746, 'face': 'back', 'taken': {}, 'seen': ['ks_dock'], 'recovery': None, 'lit': True, 'showB': True, 'showC': True, 'darkOpt': 'a1', 'layout'"], 't': ['1797821428822', '1797821432324']}
+Changed story {}
+A after new tab {'room': 'dock', 'stage': None, 'paused': True, 'local': None, 'stored': None, 'added': None, 'clock': 1797821432324, 'book': [], 'story': None, 'storedStory': None}
+B only loaded {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821432324, 'book': [], 'story': None, 'storedStory': None}
+FIRST DOCK PAUSED
+A resumed {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821437554, 'book': [], 'story': None, 'storedStory': None}
+B after A resumed {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821437554, 'book': [], 'story': None, 'storedStory': None}
+Changed pilot {}
+Changed story {'kisQuestion': ['None', 'water']}
+B after just story changed {'room': 'dock', 'stage': None, 'paused': True, 'local': None, 'stored': None, 'added': None, 'clock': 1797821437554, 'book': [], 'story': None, 'storedStory': 'water'}
+B resumed {'room': 'dock', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821449294, 'book': [], 'story': 'water', 'storedStory': 'water'}
+PASS independent story change, no stale write, correct reload

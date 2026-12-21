@@ -1,5 +1,7 @@
 # The stories between lessons
 
+> **Current cast and opening, 21 December 2026.** See [the playable day](../connected/FIRST_DAY.md) before using this earlier design for dialogue or art. Lou lost a boot. Kit has lunch and sketches. Sal is back at KIS. Pip is the mechanic. Lamp Bot works in Power.
+
 **Conductor and teacher copy · Contains spoilers.** Keep the clues in their rooms. Never turn this guide into a quest list, map labels, task hints or a compulsory route.
 
 [Original day](../DAY_AT_KIS.md) · [Lunch and photo trials](README.md) · [Connected story](story.js) · [Movement and ladder](../connected/connect.js) · [Art decisions](../STORY_AND_ART.md)

@@ -362,7 +362,7 @@ function fieldReport(){
  if(!s.kisSalVisit){s.kisSalVisit=true;save()}
  const call=s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. Look at the trees in my photo!”':
    s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back. Tilt the jar!”':
-   'A radio sits beside Sal’s jar and two photos of an island.';
+   'Sal left this jar and two photos of an island.';
  const choices=Object.keys(salReplies).filter(line=>s.tilted||line!=='I see green dots.');
  say(s.report?'Your note to Sal says “'+s.report+'”':call,[
    ['Tilt the jar',tiltJar],['See the shore',seeShore],['Ask Sal',askSal],

@@ -1,0 +1,13 @@
+SHA256 acb4dfdc7f932679139ee5c6bf49b3af37e19f02afd2c9ba438f01b7f7abb1f0
+Start
+Recovered cards [['R06', 'calib', 1], ['A02', 'battle', 1], ['A18', 'grid', 1]]
+{'coach': None, 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': None, 'added': None, 'stored': None, 'mission': 'Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.'}
+{'coach': None, 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': None, 'added': None, 'stored': None, 'mission': 'Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.'}
+{'coach': 'reveal', 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': {'i': 3, 'how': 'draw'}, 'added': None, 'stored': {'i': 3, 'how': 'draw'}, 'mission': 'Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.'}
+{'coach': None, 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': {'i': 3, 'how': 'draw'}, 'added': None, 'stored': {'i': 3, 'how': 'draw'}, 'mission': 'Your Nova Shield is ready. Add it to your ship at the Arrival Dock.'}
+{'coach': None, 'read': 'Your Nova Shield is ready. Add it to your ship at the Arrival Dock.', 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': {'i': 3, 'how': 'draw'}, 'added': None, 'stored': {'i': 3, 'how': 'draw'}, 'mission': 'Your Nova Shield is ready. Add it to your ship at the Arrival Dock.'}
+Other, stale tab
+{'coach': 'choose', 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': None, 'added': None, 'stored': None, 'mission': 'Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.'}
+{'coach': 'reveal', 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': {'i': 1, 'how': 'safe'}, 'added': None, 'stored': {'i': 1, 'how': 'safe'}, 'mission': 'Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.'}
+After stale choice, reload original tab
+{'coach': None, 'read': False, 'room': 'shield', 'marks': {'calib': True, 'battle': True, 'grid': True}, 'choice': {'i': 1, 'how': 'safe'}, 'added': None, 'stored': {'i': 1, 'how': 'safe'}, 'mission': 'Your Standard Shield is ready. Add it to your ship at the Arrival Dock.'}

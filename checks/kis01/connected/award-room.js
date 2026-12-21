@@ -23,7 +23,8 @@ function missionText(){
  const a=shieldCourse.state();
  if(a.added)return a.count+' of 5 parts added. Your shield can stop rocks. Try it on your ship!';
  if(a.choice||shieldCourse.count()===3)return shieldReport();
- if(shieldCourse.count())return shieldReport()+' Three tasks earn one part. Five parts let you fly.';
+ if(shieldCourse.count())return shieldReport()+(S.done.calib?
+   ' Need a clue? Ask Coach Rae in Shield Bay.':' Try your ship at the Arrival Dock for another task.');
  return 'Rebuild your ship. Today you can earn the Shield Generator. Finish three Shield tasks.';
 }
 function shieldClue(){

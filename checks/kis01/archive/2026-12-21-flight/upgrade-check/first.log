@@ -1,0 +1,21 @@
+PASS 390
+FAILED 768 [] ★
+Cadet Lou
+Zoom +
+Map
+Dining Hall
+KIS Station
+Rebuild your ship. Today you can earn the Shield Generator. Finish three Shield tasks.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Traceback (most recent call last):
+  File "/workspace/quest/checks/kis01/connected/opening_check.py", line 132, in <module>
+    for width in ([args.width] if args.width else [390,768,1024]):visit(browser,args,width)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/quest/checks/kis01/connected/opening_check.py", line 58, in visit
+    assert e('[TS().room,TS().x,TS().y,rehearsal.story.stackRows,rehearsal.story.stackAcross]')==saved
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

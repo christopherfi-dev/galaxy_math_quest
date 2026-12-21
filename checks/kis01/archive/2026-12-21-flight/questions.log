@@ -1,0 +1,15 @@
+first ['Your first ship?', 'Why two taps?', 'How do I fly mine?', 'Leave']
+control ['The old photo', 'Earth answered!', 'More questions', 'Leave']
+before-kept ['Tell me about it', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+before-gift ['Voltara', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS radio before handover, single card, unchanged rewards
+after-kept ['Tell me about it', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+after-gift ['Voltara', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS radio after handover, single card, unchanged rewards
+waiting-for-radio ['Tell me about it', 'The old photo', 'More questions', 'Leave']
+after-gift-gift ['Voltara', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS radio after-gift handover, single card, unchanged rewards
+ordinary ['Your first ship?', 'Why two taps?', 'How do I fly mine?', 'Back', 'Leave']
+invitation ['Set the timer', 'Maybe later']
+after-photo ['Voltara', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS remembered taps, ship lesson, invitation deferred then taken, both photos without a copy

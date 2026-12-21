@@ -46,3 +46,5 @@
 #kisPaused::backdrop{background:#051323d9}
 #kisPaused h2{margin:0;color:#ffe08e}
 #kisPaused button{padding:13px 18px;border:0;border-radius:14px;font:inherit;background:#ffcf62;color:#10263a}
+#stationMap .dm-where small{display:block;color:#c0e5ff;text-align:center;font-size:.93em;margin-top:3px}
+#stationMap .dm-where{text-align:center}

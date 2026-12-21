@@ -1,0 +1,36 @@
+49ab8938c528c68a1f6056c9c5e1e19e9d4cbf3e91adfd968da3e3ef71256a90 kis-cadet-story-01
+A at Rae {'room': 'shield', 'stage': 'choose', 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821574844, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+Changed pilot {'t': ['1797821574844', '1797821580406']}
+Changed story {}
+A after B loaded {'room': 'shield', 'stage': 'choose', 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821580406, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+B only loaded {'room': 'shield', 'stage': None, 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821580406, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+A after B approached Rae {'room': 'shield', 'stage': 'choose', 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821582455, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+B after approach {'room': 'shield', 'stage': 'choose', 'paused': False, 'local': None, 'stored': None, 'added': None, 'clock': 1797821582455, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+B is at the same choice before A draws.
+A saved {'room': 'shield', 'stage': 'reveal', 'paused': False, 'local': {'i': 1, 'how': 'draw'}, 'stored': {'i': 1, 'how': 'draw'}, 'added': None, 'clock': 1797821583211, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+Other tab {'room': 'shield', 'stage': 'choose', 'paused': True, 'local': None, 'stored': {'i': 1, 'how': 'draw'}, 'added': None, 'clock': 1797821583211, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+Reveal Standard Shield
+Card battles · 30 HP · 5 AP
+For Audit Owl
+Walk to the Arrival Dock. Tap your ship to add it.
+Later
+Take my shield
+Stale scripted click, story update and pilot write blocked.
+Same page Rae Standard Shield
+Card battles · 30 HP · 5 AP
+For Audit Owl
+Walk to the Arrival Dock. Tap your ship to add it.
+Later
+Take my shield
+Changed pilot {'t': ['1797821583211', '1797821596423']}
+Changed story {}
+A after B resumed {'room': 'shield', 'stage': 'reveal', 'paused': False, 'local': {'i': 1, 'how': 'draw'}, 'stored': {'i': 1, 'how': 'draw'}, 'added': None, 'clock': 1797821596423, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+B resumed via Open latest save {'room': 'shield', 'stage': None, 'paused': False, 'local': {'i': 1, 'how': 'draw'}, 'stored': {'i': 1, 'how': 'draw'}, 'added': None, 'clock': 1797821596423, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+B visited Rae {'room': 'shield', 'stage': 'reveal', 'paused': False, 'local': {'i': 1, 'how': 'draw'}, 'stored': {'i': 1, 'how': 'draw'}, 'added': None, 'clock': 1797821598809, 'book': [['A21', 'calib'], ['D03', 'battle'], ['D13', 'grid']], 'story': 'water', 'storedStory': 'water'}
+Reopened page Rae Standard Shield
+Card battles · 30 HP · 5 AP
+For Audit Owl
+Walk to the Arrival Dock. Tap your ship to add it.
+Later
+Take my shield
+PASS same part after interruption, no installation
