@@ -66,6 +66,11 @@ function kisChoose(first){
     else {drawStatus();save()}
   });
   kisArrival.append($('cadpick'));
+  const looks=['Short brown hair and orange gloves','Two short braids and orange gloves','Straight black hair with a fringe','Red hair swept to one side','Short curls and blue gloves','Brown curls and orange gloves','Short blond hair and orange gloves','Two high puffs above the helmet'];
+  kisArrival.querySelectorAll('[data-cad]').forEach(btn=>{
+    btn.setAttribute('aria-description',looks[Number(btn.dataset.cad)-1]);
+    if(btn.classList.contains('on'))btn.setAttribute('aria-current','true');
+  });
   if(!first)kisArrival.append($('tpkeep'));
   const heading=kisArrival.querySelector('h2');
   heading.tabIndex=-1;
@@ -143,7 +148,7 @@ function kisNames(first=false){
     shipTake(offers[+b.dataset.ship],b);
   });
 }
-const kisWelcome='Jo says, “Take a look around. Come and talk to me when you’re ready.”';
+const kisWelcome='“I’m Jo, the pilot by the back door. Want to hear about my first ship?”';
 function kisReady(){
   kisSaveStep('done');
   kisArrival.close();

@@ -18,7 +18,7 @@ function meetJo(){
    ['Back',meetJo],leave])];
  const lesson=['How can I fly my ship?',()=>say('“You’ll need five parts to fly. Today you can earn an Engine Core and a Shield Generator. Each takes three tasks.”',[
    ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
-   ['How do I earn an engine?',()=>say(engineClue(),[['Back',meetJo],leave])],
+   ['How do I earn an engine?',()=>say(engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in Survey. Those are your three tasks.”',[['Back',meetJo],leave])],
    ['What about my shield?',()=>say(shieldClue(),[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const knock=['Why two taps?',()=>{

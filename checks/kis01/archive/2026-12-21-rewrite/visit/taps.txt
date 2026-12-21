@@ -1,0 +1,39 @@
+see
+
+see
+tap 410 227;see
+tap 639 718;see
+tap 514 658;see
+see
+tap 737 714;see
+tap 957 41;see
+tap 907 130;tap 519 200;wait 1550;see
+see
+tap 889 294;wait 2700;see
+tap 695 149;wait 1850;see
+see
+tap 749 708;wait 1100;see
+tap 272 713;wait 1200;see
+tap 76 578;tap 320 580;tap 944 649;wait 2200;see
+see
+tap 924 578;see
+tap 409 580;tap 944 652;wait 800;see;wait 2200;see
+tap 926 610;see
+tap 226 380;see
+tap 245 565;tap 76 564;tap 929 636;wait 4950;see
+tap 930 613;see
+tap 221 262;see
+tap 324 582;tap 490 581;tap 929 654;see
+tap 178 520;tap 320 581;tap 834 582;tap 933 652;wait 900;tap 931 649;see
+tap 920 607;see
+tap 662 544;tap 498 542;tap 896 618;wait 850;see
+tap 119 644;see
+tap 742 715;tap 669 453;wait 1450;see
+see
+tap 755 49;wait 950;see
+see;tap 739 719;tap 538 188;wait 2300;see
+tap 275 663;wait 850;see
+tap 244 489;wait 1500;tap 424 662;wait 700;see
+tap 239 522;wait 1600;tap 671 665;wait 900;see
+tap 475 659;wait 1450;see
+exit

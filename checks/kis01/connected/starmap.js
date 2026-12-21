@@ -14,7 +14,7 @@ function inspectStars(){
  const done=trip.log.length===3;
  const started=trip.tries.length||trip.answers[0][0];
  say(done?'All three lights are on! Star Map counts as one Engine task. '+engineReport():
-   'Stars heat up your engine. Pack just enough water to keep it cool. Land with no drops left to light a lamp. All three practice flights count as one Engine task.',[
+   'Pip needs to know exactly how much water cools the engine. All 3 flights together count as 1 Engine task.',[
    [done?(trip.phase==='home'?'See my flight log':'See my landing'):started?'Keep flying':'Try a flight',()=>{
      say('Star Map');
      starView=mountStarMap($('actions'),trip,roomArt.dockShip,()=>{

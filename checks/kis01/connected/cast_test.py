@@ -74,7 +74,7 @@ def visit(browser, question=None):
     reload()
     if question:
         tap('Call Control')
-        line('tap the jar')
+        line('Sal left a jar here')
         photo('control-'+question)
         tap('Goodbye')
         page.tap('#cardok')

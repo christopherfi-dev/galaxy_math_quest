@@ -97,6 +97,27 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
          'Finish an Engine or Shield task to earn a battle card. Explore KIS for hidden cards too. You can collect cards here and read what they do.')
     if painted:
+        # These are the controls inherited from the pinned guest. Adapt the
+        # KIS copy only. Keep the action words, room parser and timers intact.
+        once('Your word book is empty. When someone gives a name to something you just did, it goes in here.', 'There are no words in your book yet.')
+        once('Tap a thing in the picture.', 'Tap an item to see what you can do with it.')
+        once('Empty. Find things and take them.', 'Your bag is empty.')
+        for old,new,n in [
+            ('Your bag is empty. Find things and take them.', 'Your bag is empty. You can keep things you find as you explore.',2),
+            ('Type a command','Type an action',3),
+            ('Read…','Get ready…',6),
+            ('Take a look…','Get ready…',2),
+        ]:
+            assert html.count(old)==n,old
+            html=html.replace(old,new)
+        once('Go where? Tap a word below. Or tap the picture.', 'Which way? Tap a door or a direction.')
+        once("b.textContent+' · Tap a target  ×'", "b.textContent+(b.dataset.v==='go'?' · Tap a door or direction  ×':' · Tap a person or object  ×')")
+        once("The game did not start. Its code did not finish loading, or this browser is too old to read it. Reload the page. If it keeps happening on an iPad, check that iOS is 13 or newer.",
+             "The game is taking a while to start. Wait a moment, then reload the page. If you’re still stuck, ask a grown-up for help.")
+        once("The game cannot start: JavaScript is turned off or blocked on this device. On a school iPad or laptop, a school setting may block it. Ask the school's IT team to allow christopherfi-dev.github.io.",
+             "The game needs help to start. Please show this message to a grown-up. JavaScript is off or blocked for christopherfi-dev.github.io.")
+        once("const BEATLINES = { numerix: 'Dive into number riddles!', patternox: 'Navigate the ever-changing patterns!', metrica: 'Where numbers dance and play!', geometrica: 'A universe of wild shapes!', databa: 'A maze bursting with cosmic facts!' };",
+             "const BEATLINES = { numerix: 'Can you solve a number puzzle?', patternox: 'What comes next?', metrica: 'How far is it?', geometrica: 'What shapes do you see?', databa: 'What can a graph tell you?' };")
         once('placeholder="like: push crate"','placeholder="Try typing map"')
         once("'like: push crate'", "'Try typing map'")
         # The legacy teacher notes reveal secrets and refer to a different game.
@@ -109,6 +130,9 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     end=html.index('\n}',first)
     once(html[first:end],'  drawMission();kisIdentity();')
     controls='\n'.join((shared/f).read_text() for f in ('world.js','items.js','room-controls.js','shell.js'))
+    if painted:
+        controls=controls.replace("ok.disabled?'Read…'", "ok.disabled?'Get ready…'")
+        controls=controls.replace("map(s=>[s.name,s.name])","map(s=>[s.name,({jo:'Jo',kit:'Kit',bea:'Bea'})[s.id]||s.name])")
     # The story renders into a private template. The walking scene takes the
     # interaction panel only, so a room can never change via the paper links.
     adapter="""const rehearsal=(function(giveCard,storeShip){

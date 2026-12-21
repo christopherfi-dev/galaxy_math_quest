@@ -124,6 +124,12 @@ const symbols={wrench:wrenchIcon,ventchip:chipIcon,magnet,mustard:jar,string:rec
 window.stationIcons=Object.fromEntries(Object.entries(symbols).map(([key,mark])=>['kis:'+key,
  'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+mark+'</svg>')]));
 if(roomArt.sizes)for(const [id,key] of Object.entries({magnet:'A2_1',string:'A1_4',key:'A2_3',card:'A2_2',mustard:'Jar',keepsake:'A2_5',wrench:'C5_3'}))window.stationIcons['kis:'+id]=roomArt[key];
+if(roomArt.sizes){
+ // The string is part of the magnet when tied. Keep the same item and artwork.
+ const plain=roomArt.A2_1;
+ const tied='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><image href="'+plain+'" width="70" height="86"/><path d="M35 78 C18 93 64 107 84 82 S65 49 68 28 Q69 19 85 14" stroke="#152c5d" stroke-width="9" fill="none"/><path d="M35 78 C18 93 64 107 84 82 S65 49 68 28 Q69 19 85 14" stroke="#61bfff" stroke-width="5" fill="none"/></svg>');
+ Object.defineProperty(window.stationIcons,'kis:magnet',{enumerable:true,get:()=>s.tied?tied:plain});
+}
 window.stationRooms=Object.fromEntries(Object.entries(plan.rooms).map(([rid,r])=>[local(rid),roomDrawing(local(rid),r)]));
 plan.rooms.ks_store.spots.find(p=>p.id==='print').when=()=>!!s.curtain;
 plan.rooms.ks_club.spots.find(p=>p.id==='lost').when=()=>!s.taken.keepsake;
@@ -182,7 +188,7 @@ const connection={
      const where=window.document.querySelector('#stationMap .dm-where');
      if(!where||where.querySelector('small'))return;
      const hint=window.document.createElement('small');
-     hint.textContent='Close the map. Walk through a door.';
+     hint.textContent=cells.some(cell=>cell.star)?'★ There’s something to collect here. Close the map to walk.':'Close the map. Walk through a door.';
      where.append(hint);
    });
    for(const cell of cells){

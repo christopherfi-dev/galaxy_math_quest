@@ -48,7 +48,7 @@ function showCoach(api){
    const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red card':'2 red cards';
    const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
      'Take <b>Standard</b> or draw once for Standard or a stronger shield.':
-     engine?'Take <b>Standard</b> or draw once. A core might trade health for attack. You could also draw Standard.':
+     engine?'Take <b>Standard</b> or draw one card. You might gain HP but lose AP, or gain AP but lose HP.':
      'Take <b>Standard</b> or draw once. Your shield could be '+chances(bag)+'.';
    const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of gold.</b> ${10-bag[3]} cards aren’t gold.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Finish to turn ${swap} gold for this draw only.</span></div>`:'';

@@ -52,7 +52,7 @@ function missionText(){
  if(b.added&&!shieldCourse.count())return '1 of 5 parts added. For a shield, tap your ship at the dock and choose “Help Shuttle 3”.';
  if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineReport()+' '+engineClue();
  if(shieldCourse.count())return shieldReport()+' '+shieldClue();
- return 'Earn a part with three tasks. Meet Pip in Engine Bay or Coach Rae in Shield Bay. The other courses are for practice.';
+ return 'Each part takes 3 tasks. For an engine, try Engine Bay and the Survey Room. For a shield, try your ship and Shield Bay.';
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();

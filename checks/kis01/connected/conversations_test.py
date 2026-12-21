@@ -42,11 +42,12 @@ def check(page, args):
             page.screenshot(path=args.out / (name + '.jpg'), quality=88)
 
     def menu(name):
-        page.locator('#cardrow [data-tb]:enabled').first.wait_for()
-        labels = page.locator('#cardrow [data-tb]').all_text_contents()
+        selector = '#closeLook[open] #actions button' if page.locator('#closeLook[open]').count() else '#cardrow [data-tb]'
+        page.locator(selector+':enabled').first.wait_for()
+        labels = page.locator(selector).all_text_contents()
         print(name, labels)
         assert ('Leave' in labels or 'Maybe later' in labels) and len(labels) <= 5
-        assert evaluate("""[...document.querySelectorAll('#cardrow [data-tb]')].every(b=>{
+        assert page.locator(selector).evaluate_all("""buttons=>buttons.every(b=>{
           const r=b.getBoundingClientRect();
           return r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight;
         })""")
@@ -217,7 +218,7 @@ def check(page, args):
     touch('bea')
     tap('The old photo')
     tap('Can I take your picture?')
-    assert 'you’ll be missing' in page.locator('#cardtext').inner_text()
+    assert 'you’ll be missing' in page.locator('#closeLook[open] #msg, #cardtext:visible').inner_text()
     invitation = menu('invitation')
     # The earlier guest treated "Take a photo" as a portable find.
     action = 'Set the timer' if 'Set the timer' in invitation else 'Take a photo'

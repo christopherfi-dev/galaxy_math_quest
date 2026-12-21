@@ -104,7 +104,7 @@ def adapt(html: str) -> str:
     # The reveal counts saved kinds, the book counts opened kinds. A waiting
     # duplicate can be the third or later copy, including a second Spy.
     once("return 'Cards found: ' + got + ' of ' + tot;",
-         "return 'Different cards saved · ' + got + ' of ' + tot + (all.some(function (c) { return c && c.unseen; }) ? ' (including waiting cards)' : '');")
+         "return 'Different cards saved · ' + got + ' of ' + tot + (all.filter(function (c) { return c && c.unseen; }).length>1 ? ' (counts cards you haven’t opened yet)' : '');")
     once("<p>Cards found: ' + got + ' of ' + tot + '</p></div>",
          "<p>Different cards opened · ' + got + ' of ' + tot + '</p></div><p class=\"gmqc-none\">This book shows the full set. You can earn some of these cards at KIS.</p>")
     once('Still to find: ', 'Empty spaces · ')

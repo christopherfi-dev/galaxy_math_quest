@@ -1,0 +1,19 @@
+first ['What was your first ship?', 'Why two taps?', 'How can I fly my ship?', 'Leave']
+control ['The old photo', 'Earth answered!', 'More questions', 'Leave']
+before-kept ['Tell me about it', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+before-gift ['What should I look for?', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS radio before handover, single card, unchanged rewards
+after-kept ['Tell me about it', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+after-gift ['What should I look for?', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS radio after handover, single card, unchanged rewards
+waiting-for-radio ['Tell me about it', 'The old photo', 'More questions', 'Leave']
+after-gift-gift ['What should I look for?', 'The old photo', 'Earth answered!', 'More questions', 'Leave']
+PASS radio after-gift handover, single card, unchanged rewards
+ordinary ['What was your first ship?', 'Why two taps?', 'How can I fly my ship?', 'Back', 'Leave']
+Traceback (most recent call last):
+  File "/workspace/quest/checks/kis01/connected/conversations_test.py", line 279, in <module>
+    check(page,args)
+  File "/workspace/quest/checks/kis01/connected/conversations_test.py", line 220, in check
+    assert 'you’ll be missing' in page.locator('#cardtext').inner_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

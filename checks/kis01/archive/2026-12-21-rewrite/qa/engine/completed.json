@@ -1,0 +1,223 @@
+{
+ "plugs": {
+  "slots": [
+   1,
+   null,
+   1,
+   null,
+   null,
+   null,
+   2,
+   null,
+   0,
+   0,
+   null,
+   3,
+   null,
+   null,
+   0,
+   null,
+   2,
+   null,
+   0,
+   3,
+   1,
+   null,
+   1,
+   1,
+   3,
+   1,
+   3,
+   null,
+   0,
+   null,
+   null,
+   0,
+   2,
+   null,
+   0,
+   null
+  ],
+  "order": [
+   7,
+   6,
+   3,
+   4
+  ],
+  "marks": [],
+  "active": 1,
+  "covered": false,
+  "helped": true,
+  "attempts": [
+   {
+    "order": [
+     6,
+     7,
+     3,
+     4
+    ],
+    "helped": false
+   },
+   {
+    "order": [
+     7,
+     6,
+     3,
+     4
+    ],
+    "helped": true
+   }
+  ],
+  "started": true,
+  "tested": true,
+  "lit": true
+ },
+ "heat": {
+  "spots": [
+   8,
+   7,
+   5,
+   4
+  ],
+  "other": 3,
+  "bars": [
+   8,
+   7,
+   5,
+   4
+  ],
+  "stage": "tested",
+  "draft": "8",
+  "help": [
+   "double"
+  ],
+  "tries": [
+   {
+    "stage": "bars",
+    "value": [
+     8,
+     7,
+     5,
+     4
+    ],
+    "helped": false
+   },
+   {
+    "stage": "first",
+    "value": 0,
+    "helped": false
+   },
+   {
+    "stage": "gap",
+    "value": 4,
+    "helped": false
+   },
+   {
+    "stage": "double",
+    "value": 8,
+    "helped": true
+   }
+  ],
+  "started": true
+ },
+ "starTrip": {
+  "maps": [
+   [
+    [
+     5,
+     10
+    ]
+   ],
+   [
+    [
+     25,
+     5,
+     5
+    ],
+    [
+     10,
+     10,
+     1
+    ]
+   ],
+   [
+    [
+     10,
+     1,
+     10,
+     10,
+     10
+    ],
+    [
+     1,
+     1,
+     1,
+     10,
+     25
+    ]
+   ]
+  ],
+  "leg": 3,
+  "phase": "home",
+  "choice": null,
+  "answers": [
+   [
+    "15"
+   ],
+   [
+    "35",
+    ""
+   ],
+   [
+    "41",
+    "38"
+   ]
+  ],
+  "help": [
+   3
+  ],
+  "tries": [
+   {
+    "leg": 0,
+    "path": 0,
+    "water": 15,
+    "helped": false,
+    "result": "land"
+   },
+   {
+    "leg": 1,
+    "path": 0,
+    "water": 35,
+    "helped": false,
+    "result": "land"
+   },
+   {
+    "leg": 2,
+    "path": 0,
+    "water": 41,
+    "helped": false,
+    "result": "over"
+   },
+   {
+    "leg": 2,
+    "path": 1,
+    "water": 38,
+    "helped": false,
+    "result": "land"
+   }
+  ],
+  "log": [
+   0,
+   0,
+   1
+  ],
+  "refill": "88",
+  "checks": [
+   {
+    "water": 88,
+    "helped": true
+   }
+  ],
+  "filled": true
+ }
+}
