@@ -1,0 +1,18 @@
+room dock
+Observed {'jobIds': [], 'cards': 0, 'jobCards': 0, 'logEntries': 0}
+PASS Shield Generator · 1 of 3 activities complete.
+Observed {'jobIds': ['calib'], 'cards': 0, 'jobCards': 0, 'logEntries': 0}
+PASS 1 of 3 persisted without tapping Test shield
+room shield
+PASS Shield Generator · 2 of 3 activities complete.
+Observed {'jobIds': ['calib', 'battle'], 'cards': 0, 'jobCards': 0, 'logEntries': 0}
+PASS 3 of 3 complete! Congratulations! You earned your Shield Generator. See Coach Rae in Shield Bay.
+Observed {'jobIds': ['calib', 'battle', 'grid'], 'cards': 0, 'jobCards': 0, 'logEntries': 0}
+room shield
+PASS Shuttle 3 repair, four waves and first grid with all three notices
+room shield
+room dock
+room dock
+PASS full reload before and after installation and My ship
+PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield
+PASS qualify

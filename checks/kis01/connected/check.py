@@ -267,6 +267,9 @@ def play(p,opts):
         elif opts.journey=='qualify':
             # One cadet, one continuous walk. Check the words on the actual
             # reading card after returning from each successful test.
+            def observed_rewards():
+                print('Observed',e('({jobIds:Object.keys(S.done||{}).filter(k=>S.done[k]),cards:S.cards.length,jobCards:S.cards.filter(c=>c.st).length,logEntries:S.log.length})'))
+            observed_rewards()
             def progress(count):
                 btn('Back to dock' if count==1 else 'Back to Shield Bay')
                 check('!document.getElementById("closeLook").open')
@@ -280,14 +283,24 @@ def play(p,opts):
                 assert 'shield' in text.lower() and f'{count} of 3' in text,text
                 if count==3:assert 'Coach Rae' in text and 'Shield Bay' in text,text
                 print('PASS',text)
+                observed_rewards()
                 finish_text()
             check('!!S.ship')
             edge(1388,880);btn('Look at the pad');btn('Repair shield')
             for i in (2,0,2,3,2,3,2,0,2):wedge(i)
             units('.sr',35);btn('Get energy');btn('Enter a number')
-            units('.sr',7);btn('Send energy');btn('Test shield')
-            check('rehearsal.story.shuttleRepair.phase==="tested"')
-            photo('shuttle-tested');progress(1)
+            units('.sr',7);btn('Send energy')
+            if opts.leave_before_test:
+                check('rehearsal.story.shuttleRepair.phase==="fixed" && S.done.calib')
+                photo('fixed-before-test');progress(1)
+                p.reload(timeout=120000);reset()
+                check('rehearsal.story.shuttleRepair.phase==="fixed" && S.done.calib && !READ.open')
+                photo('fixed-reload')
+                print('PASS 1 of 3 persisted without tapping Test shield')
+            else:
+                btn('Test shield')
+                check('rehearsal.story.shuttleRepair.phase==="tested"')
+                photo('shuttle-tested');progress(1)
             go('shield');station('battle')
             for n in (12,6,30):
                 digits(n);tapkey('Charge');tapkey('Next wave')
@@ -302,7 +315,7 @@ def play(p,opts):
             check('rehearsal.story.shieldPractice.grid.job===0 && rehearsal.story.shieldPractice.grid.step===3')
             photo('first-backup');progress(3)
             room('shield')
-            print('PASS Shuttle 3 test, four waves and first grid', 'without notices on prior guest' if opts.prior else 'with all three notices')
+            print('PASS Shuttle 3 repair, four waves and first grid', 'without notices on prior guest' if opts.prior else 'with all three notices')
             if not opts.prior:
                 def coach():
                     person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
@@ -317,26 +330,36 @@ def play(p,opts):
                 assert p.locator('#coach [data-token="3"]').count()==2
                 for i in range(4):hit('shield',i)
                 check('!S.kisShield.choice')
-                act('challenge');photo('fraction')
-                hit('key',2);hit('key',1);hit('key',0);hit('action','check')
-                assert '20%' in p.locator('#coach').inner_text()
-                assert p.locator('#coach [data-token="gold"]').count()==2
-                photo('example')
-                hit('action','turn');p.wait_for_timeout(720);photo('percent')
-                assert p.locator('#coach [data-token="gold"]').count()==4
-                assert '20%' in p.locator('#coach .chance-equation').inner_text()
-                assert 'Before' in p.locator('#coach .chance-equation').inner_text()
-                hit('key',4);hit('key',0);hit('action','check')
-                assert '40%' in p.locator('#coach-bonus').inner_text()
-                assert p.locator('#coach [data-token="3"]').count()==4 and not p.locator('#coach [data-token="0"]').count()
-                photo('boost');deck=e('JSON.stringify(S.cards)');act('draw')
-                p.locator('#coach .pvc').first.wait_for(timeout=6000)
-                p.wait_for_timeout(700);photo('orbit')
-                assert p.locator('#coach .pvc').count()==4
+                deck=e('JSON.stringify(S.cards)')
+                if opts.standard:
+                    # Leave the lesson untouched, reserve the guaranteed shield.
+                    act('safe')
+                    check('!S.kisGoldLesson')
+                else:
+                    act('challenge');photo('fraction')
+                    hit('key',2);hit('key',1);hit('key',0);hit('action','check')
+                    assert '20%' in p.locator('#coach').inner_text()
+                    assert p.locator('#coach [data-token="gold"]').count()==2
+                    photo('example')
+                    hit('action','turn');p.wait_for_timeout(720);photo('percent')
+                    assert p.locator('#coach [data-token="gold"]').count()==4
+                    assert '20%' in p.locator('#coach .chance-equation').inner_text()
+                    assert 'Before' in p.locator('#coach .chance-equation').inner_text()
+                    hit('key',4);hit('key',0);hit('action','check')
+                    assert '40%' in p.locator('#coach-bonus').inner_text()
+                    assert p.locator('#coach [data-token="3"]').count()==4 and not p.locator('#coach [data-token="0"]').count()
+                    photo('boost');act('draw')
+                    p.locator('#coach .pvc').first.wait_for(timeout=6000)
+                    p.wait_for_timeout(700);photo('orbit')
+                    assert p.locator('#coach .pvc').count()==4
                 p.locator('#coach [data-coach="add"]').wait_for(timeout=12000)
                 photo('reveal')
                 choice=e('S.kisShield.choice')
-                assert choice['how']=='draw' and choice['i']>0
+                if opts.standard:
+                    assert choice==dict(how='safe',i=1)
+                    assert 'Standard Shield' in p.locator('#coach').inner_text()
+                else:
+                    assert choice['how']=='draw' and choice['i']>0
                 check('!S.pv?.Shield')
                 act('later');wait()
                 ship=e('S.ship')
@@ -361,7 +384,11 @@ def play(p,opts):
                 check('batShip()===undefined')
                 photo('my-ship')
                 print('PASS full reload before and after installation and My ship')
-                print('PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield')
+                if opts.standard:
+                    check('!S.kisGoldLesson && S.pv.Shield.how==="safe" && S.pv.Shield.i===1')
+                    print('PASS Standard without lesson, Later, same result on return, installation, unchanged deck and dock shield')
+                else:
+                    print('PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield')
         elif opts.journey=='shuttle':
             def state():return e('rehearsal.story.shuttleRepair')
             def pad():
@@ -1917,6 +1944,8 @@ if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
     args.add_argument('journey',choices=['exhibits','photos','sandwich','cargo','qualify','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('--leave-before-test',action='store_true',help='In qualify, leave as soon as the shield is full and check credit after reloading')
+    args.add_argument('--standard',action='store_true',help='In qualify, take Standard without the optional lesson')
     args.add_argument('--prior',action='store_true',help='Compare earlier controls or the guest before Shield notices')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')
     args.add_argument('--out',type=Path)

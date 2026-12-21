@@ -1,0 +1,23 @@
+KIS-First-Day-Shield.html 7f0845d67b7d142dfecd9845764fa52c0bc6e15966a072116cf517d43346ba26
+KIS-Shield.html 25e4a060cd1b48c339d3c6ef3c1d490f5b835e7f0a00e8443e7c4c5174a3070a
+Same program after normalising the two storage key prefixes.
+Room placements, separate from any claim about rewards
+calib Shield Calibration Shield Arrival Dock
+battle Asteroid Field Shield Shield Bay
+grid Energy Grid Shield Shield Bay
+core Engine Plugs Engine Core Engine Bay
+species Heat Scan Engine Core Engine Bay
+starmap Star Map Engine Core Survey Room
+drones Weapons Coding Weapons Launch Bay
+racks Ammo Count Weapons Weapons Bay
+target Target Practice Weapons Weapons Bay
+fuel Fuel Calculation Navigation Navigation Bay
+hop Coordinate Plotting Navigation Navigation Bay
+cargo Cargo Load Navigation Navigation Bay
+board Circuit Connection Power Power Bay
+alloc Power Allocation Power Power Bay
+blocks Emergency Power Power Power Bay
+15 jobs, 12 places, 5 systems
+Older deferred Shield: { i: 3, how: 'draw' } Guest reads: null
+Would raw handoff accept another draw? true Result { i: 1, how: 'draw' }
+No account imported. Compare a real migration against the invariant that a reserved result must survive.
