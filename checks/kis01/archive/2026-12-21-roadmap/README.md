@@ -28,3 +28,19 @@ python3 -B day-review/first-look/play.py "$game" "$out/visitor" 1024 768
 ```
 
 The last command is interactive. It accepts screenshot coordinates. Give a fresh player only the opening and the ordinary controls. Do not send the archive or this review.
+
+## First visit
+
+A fresh AI visitor saw only the ordinary opening. No source, destinations, job names, hints from the team or answers were supplied. [54 screenshots](visit) · [Full first-person record](visit/observations.md) · [Tap sequence and game hash](visit/taps.tsv) · [Offline driver](../../day-review/first-look/play.py). The visitor used the reading button but could not verify the sound. The visitor stopped at the dock after collecting a card.
+
+| Moment | Player action | Conductor reading |
+|---|---|---|
+| [Quick Otter](visit/012.jpg) | Chose another set of names. Looked for the name on the ship. Tapped before closing the acknowledgement. | The story says the pilot paints a name on the hull. Look for a readable consequence at the dock. Keep the choice to name it later. |
+| [Repair](visit/020.jpg) and [test](visit/035.jpg) | Followed the red crack and changing amounts, found the missing 35, switched from tapping to entering 7, tested against rocks. | Two ways of sharing served this player. They could distinguish the ship they helped. One successful route does not show how other children reason. |
+| [Shield Generator](visit/036.jpg) and [five lights](visit/038.jpg) | Read 1 of 3 as two jobs left. Wondered whether three would mean permission to fly. Looked under the wing. | The counter already names Shield Generator. The relationship between these three activities and building the whole ship remains easy to miss. Jo explains it [when asked](../../connected/arrival.js#L18-L21). A child can explore without having asked. |
+| [Wrench](visit/040.jpg), [Bag](visit/047.jpg) and [vent](visit/049.jpg) | Expected a direct tap to use the tool. Paused, then tried Use in the Bag. | Preserve that discovery and the physical route. The player recovered independently. |
+| [Meteor Net](visit/052.jpg) | Expected the chip alone. Saw why the card was earned, recognised defence, wondered about HP. Wanted to read the note and then talk to Jo. | This existing reward gives a useful model for identifying a maths job on a new card. Keep its optional vent origin separate. A rare card on this trip does not establish a fixed reward. |
+
+**Comparison to Tally.** [Tally Entry Hall](../../mechanics/tally-arrival.jpg) and [Quick Otter’s dock](visit/037.jpg) keep the same bottom controls. Tally’s visible mission gives a particular question to pursue. The guest still says to explore and learn how the ship works even after the first repair. Compare [the earlier goal behaviour](../../TALLY_PARITY.md) with [today’s generic prompts](../../connected/layout.js#L137-L139). Test a specific, optional question at the pad before adding more labels.
+
+The player never left the dock in this session. That is evidence of a worthwhile detour. It cannot tell us whether they would find the other jobs or Rae on a later visit. The [practice visitor](../2026-12-21-card-draw/evidence/visitor/observations.md) began with the instructor and was asked to improve their odds. The two visits answer different questions. A physical iPad and a pupil are still needed to judge reading and discovery in class.

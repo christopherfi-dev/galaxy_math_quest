@@ -4,7 +4,7 @@
 
 Marc said the children love battling each other. That is why the card ceremony matters. The earlier practice replaced a familiar event with a static result. It also put 20% above the pictures while the child was looking down at the answer. A player could miss the one idea the activity was meant to teach.
 
-Use [First Day](KIS-First-Day-Shield.html) for a new cadet, [Station](KIS-Shield.html) for the shorter entry, or [practice](Coach-Rae.html) to meet Rae immediately. Serve each file at the corresponding owner route. The two station saves and the practice save remain separate. Only practice has New practice, available after leaving the conversation. A pilot can return to their saved part in the station. They cannot reset a draw there.
+Use [First Day](KIS-First-Day-Shield.html) for a new cadet, [Station](KIS-Shield.html) for an independent save with the same opening, or [practice](Coach-Rae.html) to meet Rae immediately. Serve each file at the corresponding owner route. The two station saves and the practice save remain separate. Only practice has New practice, available after leaving the conversation. A pilot can return to their saved part in the station. They cannot reset a draw there.
 
 ## Give the example its own turn
 

@@ -1,6 +1,8 @@
 # A cadet’s day at KIS
 
-**Latest decision · [From cadet to pilot](SHIP.md).** Marc wants the cadet to learn and to build a personal ship with five chosen parts. Two fresh AI players on the latest First Day guest could see the repair work but could not tell how it helped their own ships. Next proposal is a working shield choice on the named hull. Graduation and choosing to leave are distinct. No change to gameplay or publication in this review. Previous steps follow.
+**[Current station roadmap](../ROADMAP.md) · 21 December 2026.** [First visit, both choices and save audit](../archive/2026-12-21-roadmap/README.md). Fifteen activities are playable. Shield alone can be earned and added. Next, connect a real repair to the starter deck, activity record and ship progress, then test a return. The review left gameplay and public releases unchanged.
+
+**Earlier review · [From cadet to pilot](SHIP.md).** Marc wants the cadet to learn and to build a personal ship with five chosen parts. Two fresh AI players on First Day Bag could see the repair work but could not tell how it helped their own ships. That finding led to the current Shield trial. Graduation and choosing to leave are distinct. No change to gameplay or publication in this review. Previous steps follow.
 
 20 December 2026 · Conductor review for KIS-01–03 · Team copy with spoilers
 
