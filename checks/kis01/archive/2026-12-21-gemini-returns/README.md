@@ -36,7 +36,7 @@ Count the children in the first picture, then the mugs. Someone was there withou
 
 ## One correction for Gemini
 
-[Download the C2 kit](KIS-C2-Lou.zip) · [Read the prompt](C2-retry.txt). Attach the two originals in `02-Attach` together and paste `01-Copy-into-Gemini.txt` once. Only C2 needs a new return. Keep the current sheet for comparison.
+[Open the C2 ZIP in Google Drive](https://drive.google.com/file/d/1zqJpSoADt1R-vsNwdMJR5Q7mCa7EHPQu/view?usp=drivesdk) · [GitHub archive](KIS-C2-Lou.zip) · [Read the prompt](C2-retry.txt). Attach the two originals in `02-Attach` together and paste `01-Copy-into-Gemini.txt` once. Only C2 needs a new return. Keep the current sheet for comparison.
 
 ![Standing, one sock, then both boots. Each row reads from left to right.](review/boots.jpg)
 

@@ -252,6 +252,8 @@ Marc recalled that one sheet could hold many objects and Gemini could return sev
 
 ## 21 December 2026 · Gemini returns A, B and C
 
+The [C2 kit](2026-12-21-gemini-returns/README.md#one-correction-for-gemini) was delivered as a Google Drive ZIP after the workspace link failed on a phone. The Drive copy matched all 3,916,908 bytes by size and SHA-256. Keep using verified Drive ZIP links for Gemini handoffs.
+
 [Original archives at ce2daf7](https://github.com/christopherfi-dev/galaxy_math_quest/tree/ce2daf77648c5570b06b0d309e0574cf8911431e/checks/kis01/archive/2026-12-21-gemini-returns/originals) · [Findings and comparison boards](2026-12-21-gemini-returns/README.md) · [One targeted correction](2026-12-21-gemini-returns/KIS-C2-Lou.zip). All 18 requested outputs arrived. The four mugs are countable in both crew photographs. Jo’s pot leaves her eyes visible. Preserve the timer picture and consider a small dialogue change. Fix the red lace before accepting C2. Check movement, the cadet in the empty chair and recognition on a real device before approving any release.
 
 ## Recover the files without this conversation
