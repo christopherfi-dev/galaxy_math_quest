@@ -1,0 +1,39 @@
+Return 6 SEPARATE original images in this one reply, in order, one downloadable image per code. Make all 6. Never put two codes on one page. Within a code, keep the requested cells together on ONE sheet. Put the short code outside the artwork in chat before its picture. If limited, stop after the last complete file.
+
+Paint original Galaxy Math Quest art for KIS Station, a warm, bright space adventure for young readers. Use the same KIS style throughout this conversation. Follow the named references for each output. A code such as A3 refers to the saved result of that earlier request. Preserve the established faces, costumes and colours. Use clean fine dark contours, hand-painted depth, warm upper-left sunlight, soft blue shadows and readable silhouettes. For objects and figures, use a gently elevated front camera unless a specific view is requested. Shade on the subject only. Every magenta cutout needs an opaque, perfectly flat #FF00FF background including through holes, with no spill, reflections, floor, scenery, gradient, glow, drop shadow, border or transparency pattern. No labels, letters, numerals, watermarks, grid lines, menus or extra items. Use maximum resolution, preferably original PNG, with a long edge of at least 2400 px if available. Use the stated defaults and proceed directly.
+
+B1 — Lou before and after
+Use A4.
+Landscape 4:3. Eight full-body poses in 4 columns × 2 rows, read left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Use only Lou from the LEFT column of A4. The two rows are the same person in matching views. Columns in both rows are FRONT, BACK, facing screen LEFT, facing screen RIGHT. Stand quietly in each view, hands relaxed. Register helmet, shoulders, knees and ground line between the rows.
+Top row — the anatomical RIGHT boot is missing. On that foot show a visibly smaller, soft sky-blue sock with a broad navy toe and ivory band. No hard sole or boot cuff on that foot. Keep the plain left boot on. No loose boot anywhere.
+Bottom row — the exact matching figure with both boots back on. The recovered right boot carries the single red lace from A4. Keep the left boot plain.
+In front view the changing foot is viewer-left. In back view it is viewer-right. In left-facing profile it is the far foot, in right-facing profile the near foot. Stagger the feet slightly to reveal both. Never mirror the costume.
+
+B2 — The shore below the hill
+Use A7.
+One landscape 3:2 painting, edge to edge. No paper border, frame, pin, text, captions, interface, collage, extra views or magenta.
+Stand at water level beside the inside of the elbow on A7, looking towards the hill at the broad end. Paint a second photograph of this same island. Keep the warm sand, the turquoise shallows and the green hill. Three clearly identifiable trees grow together on the slope directly above the rippling waves. Make their trunks and leafy tops visible to a child. Crop tightly around the slope and its beach. The distant tip is outside this view. No indication that the water is safe to drink. No people, signage, sample jars or footprints. The game supplies the paper and muddy corner.
+
+B3 — Our first crew
+Use A3, A5, Mug.jpg.
+One landscape 3:2 painting, edge to edge. No paper border, frame, pin, text, captions, interface, collage, extra views or magenta.
+An old, warm, slightly faded snapshot inside a space station. Three children are pretending two identical blue chairs are a ship with a view of Earth. Use the A3 chair twice, its plate as a steering wheel and both real helmets. Exactly THREE visible children, the childhood versions of A5. Left to right, young Jo is wearing the upside-down navy cooking pot with the handle sticking out to screen right, young Pip wears the amber helmet, young Nia wears the teal-striped helmet. Faces visible. Jo holds the plate. No cap. Keep their facial features recognisable.
+Very important. Put exactly FOUR matching plain Mug.jpg cups in a clear row on a low ledge in the lower quarter of the photo. Give all four a visible front, a right handle, equal size and a small gap. Keep them unmarked for game-added symbols. Do not associate one with a specific seat. No fourth person, photographer, reflection or camera. A child should see three faces and four cups without counting tiny details.
+
+B4 — Kit and Sam turn and talk
+Use A4.
+Square. Six full-body poses in 3 columns × 2 rows. Read each row from left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Keep the identities from the middle and right columns of A4. Top row is Kit only. Bottom row is Sam only. In each row use a relaxed profile facing screen left, then a relaxed profile facing screen right, then a front three-quarter conversational pose. Kit in the third cell looks up with a pencil in one hand. Sam in the last cell holds their tummy, amused after a shuttle ride. All standing. No Lou, furniture, paper, lunch or bag.
+
+B5 — Three crew members turn
+Use A5.
+Square. Six full-body poses in 3 columns × 2 rows. Read each row from left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Adults in the exact A5 outfits and column order. Jo, Pip and Nia in each row. Top row full figures in profile facing screen left. Bottom row full figures in profile facing screen right. Keep the pilot’s cap and bob, the mechanic’s tool belt and the instructor’s braid and cuff stripes. Keep consistent anatomy, seams and equipment in both directions. Relaxed hands. No background props.
+
+B6 — Sal and Coach Rae
+Use Rae-colours.webp, Bea-front.jpg.
+Landscape 4:3. Eight full-body poses in 4 columns × 2 rows, read left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Two different adults in Bea’s world. Columns in both rows are FRONT, BACK, facing screen LEFT, facing screen RIGHT. Keep the adult scale and head proportions of Bea. Empty hands.
+Top row — Sal, the explorer back from fieldwork. Short windswept dark hair with a silver lock, warm tan complexion, pine-green survey jacket with broad ochre collar, cream trousers and scuffed brown boots with dried mud at the soles. No loose equipment.
+Bottom row — Coach Rae, an adult with the warm brown complexion, dark curls and open expression suggested by Rae-colours.webp. Hair gathered in two low bunches. Cream and deep blue flight-school coaching suit with orange shoulder panels and a single simple curved blue shield patch on the chest. No helmet. Keep her distinct from a playable child. No cards or prizes.

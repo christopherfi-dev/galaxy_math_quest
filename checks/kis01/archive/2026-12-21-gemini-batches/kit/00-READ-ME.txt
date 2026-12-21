@@ -1,0 +1,53 @@
+KIS STATION   /   ONE GEMINI THREAD
+
+Unzip the kit. Open START.html in Safari or Chrome. No account or installation is needed for the guide. Run the prompts in Gemini.
+
+1. Attach every file inside 01-Attach. Paste Messages/A.txt once, or use the gold button in START.html.
+2. Save the original of each returned image individually. Use the short code as the filename and keep the real extension. A1.jpg is fine. Keep all the pink. Never split a sheet.
+3. Use the SAME conversation for B and C. Reattach the named outputs from the earlier messages. No need to send work back between them. D and E are a separate optional ship pair.
+4. If one result is missing or two sheets merge, use the individual Copy button for that code. Keep successful siblings. If a shape or face changes, reattach the parent and tell Gemini what to correct.
+5. Put the unedited results together in a new ZIP. Upload it to the existing updated images from GEMINI folder.
+https://drive.google.com/drive/folders/1TFQkQlj3pR_zl74Z8k5C9XrW6V8U9Lnz
+
+Keep the Examples folder off the prompt. It shows the original Tamber six-object sheet and Tally six-pose layout. For the KIS look, use only the KIS files listed here.
+
+
+A   Gather the pieces
+Attach   01-Attach/Bea-front.jpg   +   01-Attach/Cadet-back.webp   +   01-Attach/Cadet-front.webp   +   01-Attach/Dining.jpeg   +   01-Attach/Island-map.jpg   +   01-Attach/Mug.jpg
+Paste   Messages/A.txt
+   A1   Breakfast and Kit’s lunch   /   The gift and lunch are easy to tell apart. Blue cord appears only on the sealed packet and as a separate item.
+   A2   Things to discover   /   The magnet has an eyelet. The steel clip, the key and the keepsake are three different things. No solution appears on the note.
+   A3   The Flying Pan props   /   One chair to repeat, one recognisable pot and two different helmets. No people in the openings.
+   A4   Three new cadets   /   Check front/back identity and the red lace on Lou’s own right foot. The three cadets are design proposals. The player stays separate.
+   A5   Jo, Pip and Nia   /   The three adults are identifiable without captions. Jo wears a cap here. Pip is a human mechanic.
+   A6   Bea at work   /   Compare the face and apron against the original. Keep the original front as the master. The drying pose has one unmarked cup.
+   A7   Sal’s island from above   /   Match the bend to Island-map.jpg. Children can ask about the hill or water without seeing a ready-made answer.
+
+B   Follow the first designs
+Attach   A3 from Gemini   +   A4 from Gemini   +   A5 from Gemini   +   A7 from Gemini   +   01-Attach/Bea-front.jpg   +   01-Attach/Mug.jpg   +   02-Extra/Rae-colours.webp
+Paste   Messages/B.txt
+   B1   Lou before and after   /   One soft sock becomes a red-laced boot on the same foot. The head and standing height stay fixed.
+   B2   The shore below the hill   /   The canopy that was ambiguous from the air resolves into trees on the hill above the water.
+   B3   Our first crew   /   Three children, two chairs, two real helmets, Jo in a pot and four visible plain cups. Bea took this photo and is absent.
+   B4   Kit and Sam turn and talk   /   Kit’s pencil and Sam’s gesture fit the current conversations. Side views have empty hands.
+   B5   Three crew members turn   /   These complete the four standing directions for Jo, Pip and Nia.
+   B6   Sal and Coach Rae   /   Sal and Rae are proposals. Compare their size with Bea and make sure Rae cannot be mistaken for a player.
+
+C   Bring the stories together
+Attach   A2 from Gemini   +   A3 from Gemini   +   A5 from Gemini   +   B1 from Gemini   +   B3 from Gemini   +   01-Attach/Bea-front.jpg
+Paste   Messages/C.txt
+   C1   Lou walks in one sock   /   Check each foot and the 4 → 1 loop before use. Compare the ground line with B1 and check for skating.
+   C2   Lou walks in two boots   /   Check each foot and the 4 → 1 loop before use. Compare the ground line with B1 and check for skating.
+   C3   Bea sets the timer   /   The raw picture has four adults and a clear seat beside Bea. The game must add the chosen cadet before showing the five-person picture.
+   C4   Jo’s first flight   /   One child in a cooking pot, two chairs and her single star mug. This photograph belongs in the Trophy Room.
+   C5   Jo’s card and station objects   /   The card back repeats the chairs and pot. Check the two lockers align. The game inserts the magnet and sets the box count.
+
+D   Manta at the dock
+Attach   Ship/Five-ships.jpeg
+Paste   Messages/D.txt
+   D1   Manta at the dock   /   Check the crescent and near-wing access seam. The game supplies paint choices, name, Shield and lights.
+
+E   Manta from above
+Attach   D1 from Gemini
+Paste   Messages/E.txt
+   E1   Manta on the map   /   Compare the silhouette with D1 at 40 pixels. The game rotates this single view.

@@ -1,0 +1,8 @@
+Return ONE original image for the single request below. Follow its specified layout. Place its code only in the chat outside the image.
+
+Paint original Galaxy Math Quest art for KIS Station, a warm, bright space adventure for young readers. Use the same KIS style throughout this conversation. Follow the named references for each output. A code such as A3 refers to the saved result of that earlier request. Preserve the established faces, costumes and colours. Use clean fine dark contours, hand-painted depth, warm upper-left sunlight, soft blue shadows and readable silhouettes. For objects and figures, use a gently elevated front camera unless a specific view is requested. Shade on the subject only. Every magenta cutout needs an opaque, perfectly flat #FF00FF background including through holes, with no spill, reflections, floor, scenery, gradient, glow, drop shadow, border or transparency pattern. No labels, letters, numerals, watermarks, grid lines, menus or extra items. Use maximum resolution, preferably original PNG, with a long edge of at least 2400 px if available. Use the stated defaults and proceed directly.
+
+E1 — Manta on the map
+Use D1.
+One complete ship on solid #FF00FF. Keep at least 12% clear on every side.
+Square canvas. The exact same D1 Manta seen from directly overhead, nose exactly to screen RIGHT and tail left. No tilt or side perspective. Preserve wing shape, cockpit and colours. Simplify tiny seams so the silhouette survives at 40 pixels wide. Opaque canopy. No equipment, glow, exhaust, lettering, background scene or second angle.

@@ -1,6 +1,6 @@
 # A ship a child can recognise
 
-**Current Gemini trial · 21 December 2026.** [Breakfast with Bea and nine returned images](../archive/2026-12-21-painted-breakfast/README.md) · [Original brief](../archive/2026-12-21-breakfast/README.md) · [Two paintings and five ships](../archive/2026-12-21-art-review/README.md). Use Booth.jpg in the private trial. Retain Bea as the reference. Check Lou’s missing boot, the wrapped cup and island picture. Watch for unaided taps and small details on an iPad before requesting more art. Manta remains the proposed first dock trial. Keep normal saves and the fresh opening separate.
+**Current Gemini trial · 21 December 2026.** [One conversation, three linked messages](../archive/2026-12-21-gemini-batches/README.md) · [Mac kit](../archive/2026-12-21-gemini-batches/KIS-Gemini-Batches.zip) · [Painted breakfast](../archive/2026-12-21-painted-breakfast/README.md). Marc wants multiple objects per sheet and multiple sheets per message. Reattach earlier designs wherever needed. A, B and C replace the one-object instructions. D and E are an optional Manta trial. Prompts prepared, returns pending. Check Lou’s sock, the old and new crew photos, object states and unaided tablet taps before adopting the art.
 
 **21 December 2026 · Proposal for KIS** · [40 outlines](../discoveries/gemini/ships/SHAPES.md) · [Gemini pilot and references](../discoveries/gemini/ships/README.md) · [Training decisions](SHIP.md#why-cadets-earn-their-parts)
 

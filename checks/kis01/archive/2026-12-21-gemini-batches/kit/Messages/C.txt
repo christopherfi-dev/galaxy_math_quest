@@ -1,0 +1,40 @@
+Return 5 SEPARATE original images in this one reply, in order, one downloadable image per code. Make all 5. Never put two codes on one page. Within a code, keep the requested cells together on ONE sheet. Put the short code outside the artwork in chat before its picture. If limited, stop after the last complete file.
+
+Paint original Galaxy Math Quest art for KIS Station, a warm, bright space adventure for young readers. Use the same KIS style throughout this conversation. Follow the named references for each output. A code such as A3 refers to the saved result of that earlier request. Preserve the established faces, costumes and colours. Use clean fine dark contours, hand-painted depth, warm upper-left sunlight, soft blue shadows and readable silhouettes. For objects and figures, use a gently elevated front camera unless a specific view is requested. Shade on the subject only. Every magenta cutout needs an opaque, perfectly flat #FF00FF background including through holes, with no spill, reflections, floor, scenery, gradient, glow, drop shadow, border or transparency pattern. No labels, letters, numerals, watermarks, grid lines, menus or extra items. Use maximum resolution, preferably original PNG, with a long edge of at least 2400 px if available. Use the stated defaults and proceed directly.
+
+C1 — Lou walks in one sock
+Use B1.
+Landscape 4:3. Eight full-body poses in 4 columns × 2 rows, read left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Use only the TOP row of B1 for the costume. Show a soft blue sock on Lou’s anatomical RIGHT foot and the plain boot on the LEFT. No red lace and no detached shoe.
+Make two short walk cycles of this exact Lou. Top row facing straight towards us for all four frames, bottom row facing straight away for all four. The right foot appears on viewer-left in the top row and viewer-right in the bottom row. Keep the same camera, helmet, proportions, scale and centre point. Walk in place. No turn, running, floating or extra clothing changes.
+Four phases in order in each row. 1 right heel touches forward and left arm swings forward. 2 weight over right foot and left foot passes. 3 left heel touches forward and right arm swings forward. 4 weight over left and right foot passes. A small natural rise and fall. Keep the supporting foot on the same ground line. Leave all hands and both feet visible.
+
+C2 — Lou walks in two boots
+Use B1.
+Landscape 4:3. Eight full-body poses in 4 columns × 2 rows, read left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Use only the BOTTOM row of B1 for the costume. Both boots on. The red lace belongs to Lou’s anatomical RIGHT boot. Keep the left boot plain.
+Make two short walk cycles of this exact Lou. Top row facing straight towards us for all four frames, bottom row facing straight away for all four. The right foot appears on viewer-left in the top row and viewer-right in the bottom row. Keep the same camera, helmet, proportions, scale and centre point. Walk in place. No turn, running, floating or extra clothing changes.
+Four phases in order in each row. 1 right heel touches forward and left arm swings forward. 2 weight over right foot and left foot passes. 3 left heel touches forward and right arm swings forward. 4 weight over left and right foot passes. A small natural rise and fall. Keep the supporting foot on the same ground line. Leave all hands and both feet visible.
+
+C3 — Bea sets the timer
+Use B3, A5, Bea-front.jpg.
+One landscape 3:2 painting, edge to edge. No paper border, frame, pin, text, captions, interface, collage, extra views or magenta.
+Revisit B3 years later. Keep the same two blue chairs, Earth view, ledge, plate and exactly four unmarked mugs. Match the crop and lighting, with a little fresher colour. Photograph the four ADULTS only. Behind the chairs are the three friends from A5, left to right Jo laughing as the old saucepan slips over her eyes, with her chestnut bob and laughing mouth still visible. She wears no cap. Beside her are Pip squeezing into the same amber helmet and Nia in the teal-striped one. Their faces must remain easy to identify.
+Bea from Bea-front.jpg, in full teal kitchen outfit, sits on the LEFT chair in front of them. She turns slightly towards the empty RIGHT chair. Centre that seat near 68% of the image width with its cushion at about 70% image height. Keep a clear area above that seat for a small seated child to be composited by the game later. Keep faces and hands clear of that area. Keep the ledge and mugs below it. There must be four people on this base artwork. No generic child, placeholder silhouette, marks or timer graphics.
+
+C4 — Jo’s first flight
+Use B3.
+One landscape 3:2 painting, edge to edge. No paper border, frame, pin, text, captions, interface, collage, extra views or magenta.
+A different old keepsake photograph taken on the same afternoon as B3. Young Jo alone in the same upside-down cooking pot, holding the round plate as a steering wheel. Keep the two blue chairs visible and side by side, the empty second chair slightly crooked. One single cream mug with one unmistakable navy five-point star on its front sits in the foreground. Show the same Earth through the window. No other people, helmets, mugs, actual vehicles or labels. A child should recognise the two chairs and pot even if they find this photograph first.
+
+C5 — Jo’s card and station objects
+Use A2, A3.
+Landscape 3:2. Six independent objects in 3 columns × 2 rows. Read each row from left to right. Keep the support surface level and slightly visible from above. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Top row
+1. Back of the crescent card from A2, matching the front’s border, corners, size and orientation. Inside its pale centre a simple child’s navy drawing of the two A3 chairs side by side with the upside-down pot on one. No moon, people or writing on the back.
+2. A small squat red station radio with one stubby aerial, dark round speaker and two pale knobs. Leave the display blank.
+3. A stubby open-ended steel wrench with a short orange grip. No robot attached.
+Bottom row
+4. A single squat orange cargo box seen head on from just above, broad diagonal cross brace, feet flush with its base. Simple edges for stacking. No symbols.
+5. A plain blue-grey metal locker with a dark recessed blank keypad panel and thick vertical handle. Closed. No visible contents, code, text or note.
+6. The identical locker from the exact same angle, height and baseline, with the front panel slid up inside its casing. One empty shelf. No magnet, text, keys or code.

@@ -242,6 +242,10 @@ At a877a9f the cases displayed the four versions and compared them with Standard
 
 [Original ZIP, playable guest, art review and recovery](2026-12-21-painted-breakfast/README.md). Nine JPEGs supplied eight designs and a second booth. Compare [the proposed booth](2026-12-21-painted-breakfast/tests/1024-v2.jpg) with [the alternate](2026-12-21-painted-breakfast/tests/1024-v1.jpg). The game now fits the artwork once at natural proportions. The [fridge](2026-12-21-painted-breakfast/tests/1024-fridge.jpg) stays still when the [jar leaves](2026-12-21-painted-breakfast/tests/1024-taken.jpg). Lou’s temporary costume contradicts the missing boot clue. Keep that issue and unaided play on a tablet open.
 
+## 21 December 2026 · Gemini sheets in one conversation
+
+Marc recalled that one sheet could hold many objects and Gemini could return several sheets at once. [Batch guide and original references](2026-12-21-gemini-batches/README.md) · [Mac ZIP](2026-12-21-gemini-batches/KIS-Gemini-Batches.zip). Three messages request seven, six and five images. The next message uses the saved results it needs. Check the independent Manta pair separately. The guide was tested. Artwork is pending.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

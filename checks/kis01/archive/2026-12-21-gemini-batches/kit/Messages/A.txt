@@ -1,0 +1,68 @@
+Return 7 SEPARATE original images in this one reply, in order, one downloadable image per code. Make all 7. Never put two codes on one page. Within a code, keep the requested cells together on ONE sheet. Put the short code outside the artwork in chat before its picture. If limited, stop after the last complete file.
+
+Paint original Galaxy Math Quest art for KIS Station, a warm, bright space adventure for young readers. Use the same KIS style throughout this conversation. Follow the named references for each output. A code such as A3 refers to the saved result of that earlier request. Preserve the established faces, costumes and colours. Use clean fine dark contours, hand-painted depth, warm upper-left sunlight, soft blue shadows and readable silhouettes. For objects and figures, use a gently elevated front camera unless a specific view is requested. Shade on the subject only. Every magenta cutout needs an opaque, perfectly flat #FF00FF background including through holes, with no spill, reflections, floor, scenery, gradient, glow, drop shadow, border or transparency pattern. No labels, letters, numerals, watermarks, grid lines, menus or extra items. Use maximum resolution, preferably original PNG, with a long edge of at least 2400 px if available. Use the stated defaults and proceed directly.
+
+A1 — Breakfast and Kit’s lunch
+Use Dining.jpeg, Mug.jpg.
+Landscape 3:2. Six independent objects in 3 columns × 2 rows. Read each row from left to right. Keep the support surface level and slightly visible from above. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Top row
+1. The reference cream enamel mug wrapped in warm ivory gift paper, red ribbon and bow. Keep its right handle visible. No printed mark.
+2. A squat brown paper lunch packet tied with one vividly blue cord and an easy-to-see pull loop. Leave room for a child’s sketch on the paper.
+3. The same packet opened flat with one triangular cheese sandwich on the paper, pale bread and a thick golden slice. No string or jar.
+Bottom row
+4. That same single blue cord loose in one simple open coil. Thick enough to read as a line on a tablet.
+5. Sal’s sealed clear sample jar with a broad blue screw lid and pale turquoise water. Paint it opaque with room for game-drawn green dots. No mustard, label or dots.
+6. A small cream instant camera with a dark round lens and a raised amber timer button, sitting on two stubby feet.
+
+A2 — Things to discover
+Use Dining.jpeg.
+Landscape 3:2. Six independent objects in 3 columns × 2 rows. Read each row from left to right. Keep the support surface level and slightly visible from above. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Top row
+1. Red horseshoe magnet with two silver tips pointing up and one obvious small steel eyelet at the bottom of the curve. Nothing tied to it.
+2. Pale blue plastic key card with a single shiny steel clip protruding above it and one navy stripe. Keep the metal visually distinct from the plastic.
+3. A little solid steel key with a simple trophy cup cut through the round head, two broad teeth. The hole shows pink.
+Bottom row
+4. One silver two-handled trophy cup with a small flat blank plaque, used as a pencil pot. Match the key’s cup silhouette.
+5. One upright keepsake card with rounded corners, narrow honey-gold border, deep indigo face and a large ivory crescent moon. Straight on, no tilt, no statistics.
+6. A small cream note with a turned corner and one strip of ochre tape across its top. Leave its face blank.
+
+A3 — The Flying Pan props
+Use Dining.jpeg.
+Landscape 3:2. Six independent objects in 3 columns × 2 rows. Read each row from left to right. Keep the support surface level and slightly visible from above. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Top row
+1. A single simple low space-station chair with a worn marine-blue seat and pale frame, front view, four short feet. We will reuse it twice.
+2. A battered navy enamel saucepan with a cream rim and short honey-yellow handle pointing right, upright. A child could turn it upside down as a pretend helmet.
+3. A single round dinner plate seen face on, warm cream with a wide blue rim. It doubles as a pretend steering wheel.
+Bottom row
+4. An empty child-sized real flight helmet with a white shell, broad amber crown panel and clear face opening.
+5. A second empty child-sized flight helmet with the same fit, two teal crown stripes and round ear covers.
+6. A small open steel tin with a rolled blue rim, holding a few broad hexagonal bolts. Nothing scattered around it.
+
+A4 — Three new cadets
+Use Cadet-front.webp, Cadet-back.webp, Dining.jpeg.
+Square. Six full-body poses in 3 columns × 2 rows. Read each row from left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Top row, all facing us with empty hands. Bottom row, exact matching backs in the same column order. Three different primary school cadets, in the same white and orange flight-school world as the supplied cadet. New individuals must be distinguishable from the player. Use the references for cut, proportions and camera.
+Left column — Lou. Warm light skin, copper fringe, wide curious eyes, white flight helmet with a broad teal crown stripe and two amber ear discs. Wear BOTH boots. Anatomical right boot has a conspicuous red lace. That boot is on the viewer’s left in front view and viewer’s right from behind. Plain other boot.
+Centre — Kit. Brown skin, short tousled black hair, orange cadet coveralls with a cream chest panel and two teal pocket tabs. Helmet off.
+Right — Sam. Deep brown skin, a high puff of tight curls, navy and ivory cadet coveralls with a broad amber shoulder yoke. Helmet off. Give Sam a slightly wobbly first-day smile.
+
+A5 — Jo, Pip and Nia
+Use Bea-front.jpg, Dining.jpeg.
+Square. Six full-body poses in 3 columns × 2 rows. Read each row from left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+Three adult friends who grew up together. Match Bea’s world and adult proportions. Distinct faces and silhouettes. Empty relaxed hands. Top row fronts. Bottom row exact backs in the same order.
+Left — Jo the pilot. Medium brown skin, gently rounded cheeks, deep chestnut bob, a navy pilot cap with a golden band and one small gold star. Cream flight jacket with a blue scarf and navy trousers.
+Centre — Pip the human mechanic. Warm brown skin, dark springy quiff, broad eyebrows, compact build, ochre rolled sleeves, slate overalls and a short tool belt. No robot details.
+Right — Nia the instructor. Warm olive skin, oval face, straight black hair pulled into a high braided ponytail, cobalt uniform, two bright parallel ivory bands on each cuff. No weapon or tool in hand.
+
+A6 — Bea at work
+Use Bea-front.jpg, Mug.jpg.
+Square. Six full-body poses in 3 columns × 2 rows. Read each row from left to right. Same scale, centre and sole line within each row. Keep the entire figure including hair, aerials and feet inside its cell. Flat #FF00FF background. Keep 10% clear on all four sides of EACH invisible cell. No dividing lines.
+All six cells show the same adult cook in Bea-front.jpg. Preserve her exact age, skin tone, face, silver curls, teal head wrap, apron, orange cuffs, proportions and boots. Match the supplied mug exactly.
+Top row — the reference front pose as a calibration, strict profile facing screen left, strict profile facing screen right.
+Bottom row — straight back, front three-quarter drying one plain mug with a folded blue cloth, front smiling warmly and lifting a hand in greeting.
+Use empty hands except when drying the mug. Keep her whole body visible, including the working poses. No counter.
+
+A7 — Sal’s island from above
+Use Island-map.jpg.
+One landscape 3:2 painting, edge to edge. No paper border, frame, pin, text, captions, interface, collage, extra views or magenta.
+The screenshot is a shape guide only. Paint just the view inside the little island photograph. Look vertically down from high in the air. Preserve the silhouette of one bent finger, broad at bottom left, bending at a narrow elbow and tapering to the right near the top. Do not mirror it. Leave a margin of blue ocean all around it. Follow the narrow warm beach and turquoise shallows. A low hill at the broad end has one intriguing darker green patch. From this height a child should wonder what grows there. No individual tree crowns, buildings, people, ships or artificial marks. Keep its outline clear even on a tiny print.
