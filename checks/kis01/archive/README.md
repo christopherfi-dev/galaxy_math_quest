@@ -210,6 +210,10 @@ At a877a9f the cases displayed the four versions and compared them with Standard
 
 **Follow-up from Marc · [Why cadets earn their parts](../day-review/SHIP.md#why-cadets-earn-their-parts).** Practise with the crew while they are close enough to help. A pilot far away may have to fix the ship themselves. This replaces finding required parts in hiding places. Jo’s radio dialogue and Rae’s response are drafts. Story only.
 
+## 21 December 2026 · Recognising a ship in space
+
+[Digital ship proposal](../day-review/FLEET.md) · [40 shapes](../discoveries/gemini/ships/SHAPES.md) · [Gemini ZIP](../discoveries/gemini/ships/KIS-Ship-Trial.zip). Compare the existing ship with Manta, Tug and Halo. Test one return to the dock and one visible Shield before expanding. Current references and draft prompts only. No art commission or game change.
+
 ## Recover the files without this conversation
 
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).

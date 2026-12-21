@@ -1,0 +1,9 @@
+Paint one original single-seat spaceship for Galaxy Math Quest, a colourful exploration game for primary school children. This is one new ship for the same flight school as the little orange one in 01-Skipper.webp.
+
+Sweep two huge curved wings out from a tiny central cockpit to form a wide, shallow crescent. Curl each tip slightly upward. Leave one short tail at the centre.
+
+Use the outline described above. Match the reference's three-quarter view from slightly above, with the nose facing right and slightly towards us, the tail on the left and the nearer wing visible. Match the size of the single blue glass canopy relative to its pilot. Keep space beneath the near wing or side ledge for a small tool door. The ship rests level when parked. The game adds the landing supports.
+
+Use the warm cream enamel, slate-blue lower panels, dark fine outlines, broad orange paint panels, gentle wear and soft highlights from the reference. Keep the orange areas easy to recolour. Leave a clear pale panel for the ship name near the canopy. Leave the panel blank. Keep a quiet spot behind the canopy for equipment. The engine sockets are dark and idle. This hull is waiting to be rebuilt.
+
+02-Dock.jpg shows where the ship will sit. Use it for scale and lighting only. Make the ship recognisable when tiny. Use a few large shapes and simple seams. Keep the entire outline inside a landscape canvas at least 1600 pixels wide, with clear margin on every side. Return one isolated ship on transparent background if supported, otherwise smooth single-colour neutral grey. Leave real gaps between separated shapes. No checkerboard pattern, floor, cast shadow, landing gear, station, pilot, lettering, badge, numbers, glow, flames, part upgrades, guides, borders or extra views.

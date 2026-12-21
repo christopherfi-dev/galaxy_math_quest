@@ -1,5 +1,7 @@
 # KIS art plan • One room before a full station
 
+**21 December 2026 · [A ship a child can recognise](../day-review/FLEET.md)** · [Gemini pilot](../discoveries/gemini/ships/README.md). Explore choosing a shape and paint, carrying a saved part to the dock and seeing it change the ship. Start with the existing hull and one Shield. Forty concepts are available for comparison. This is a design proposal. The guest still uses one orange hull and adds the Shield at Rae.
+
 **Current trial · [One Dining Hall background](../STORY_AND_ART.md)** · [Brief](gemini/dining/01-Dining-Hall.txt) · [ZIP](../archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip) · [Story continuity](STORY_THREADS.md). Start here. Keep the photo, fridge, counter, people and everything a child can touch separate. The earlier Crew Mess package below predates the walking layout.
 
 **[Earlier Crew Mess concept](gemini/KIS-Gemini-Crew-Mess.zip)** · [View the first prompt](gemini/01-room.txt)

@@ -1,5 +1,7 @@
 # From cadet to pilot
 
+**21 December 2026 · [A ship a child can recognise](../day-review/FLEET.md)** · [Gemini pilot](../discoveries/gemini/ships/README.md). Explore choosing a shape and paint, carrying a saved part to the dock and seeing it change the ship. Start with the existing hull and one Shield. Forty concepts are available for comparison. This is a design proposal. The guest still uses one orange hull and adds the Shield at Rae.
+
 **21 December 2026 · [Why Earth asked for children](../day-review/WHY_KIDS.md)** · [Original site guide](../day-review/SITE_2023.md). Marc wants the child’s imagination, their ship to rebuild, explicit tasks out of three and surprise battle cards preserved. Try the [first repair](../ROADMAP.md) with one part to earn and five to add. The photo choice, draft lines and four more discovery awards are proposals. No playable change.
 
 **21 December 2026 · [The Lucky Draw and card battles](../archive/2026-12-21-card-draw/README.md)** · [First Day](../archive/2026-12-21-card-draw/KIS-First-Day-Shield.html) · [Station](../archive/2026-12-21-card-draw/KIS-Shield.html) · [Practice](../archive/2026-12-21-card-draw/Coach-Rae.html) · [Shield progression](../day-review/SHIP.md#coach-rae-and-the-shield-generator). Marc says battles with classmates motivate children to keep trying. Preserve the four spinning cards, flip, burst and gold-only banner. Rae teaches 20% beside the answer. Improving one Shield draw to 40% still leaves six chances in ten of a different shield. Four other equipment handoffs remain open. Private guest only.
