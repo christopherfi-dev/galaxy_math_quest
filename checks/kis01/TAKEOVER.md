@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**21 December 2026 · [Why Earth asked for children](day-review/WHY_KIDS.md)** · [Original site guide](day-review/SITE_2023.md). Marc wants the child’s imagination, their ship to rebuild, explicit tasks out of three and surprise battle cards preserved. Try the [first repair](ROADMAP.md) with one part to earn and five to add. The photo choice, draft lines and four more discovery awards are proposals. No playable change.
+
 **[Current station roadmap](ROADMAP.md) · 21 December 2026.** [First visit, both choices and save audit](archive/2026-12-21-roadmap/README.md). Fifteen activities are playable. Shield alone can be earned and added. Next, connect a real repair to the starter deck, activity record and ship progress, then test a return. The review left gameplay and public releases unchanged.
 
 **21 December 2026 · [The Lucky Draw and card battles](archive/2026-12-21-card-draw/README.md)** · [First Day](archive/2026-12-21-card-draw/KIS-First-Day-Shield.html) · [Station](archive/2026-12-21-card-draw/KIS-Shield.html) · [Practice](archive/2026-12-21-card-draw/Coach-Rae.html) · [Shield progression](day-review/SHIP.md#coach-rae-and-the-shield-generator). Marc says battles with classmates motivate children to keep trying. Preserve the four spinning cards, flip, burst and gold-only banner. Rae teaches 20% beside the answer. Improving one Shield draw to 40% still leaves six chances in ten of a different shield. Four other equipment handoffs remain open. Private guest only.

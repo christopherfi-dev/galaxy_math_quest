@@ -12,7 +12,7 @@
 
 A [new visitor](archive/2026-12-21-roadmap/README.md#first-visit) fixed Shuttle 3, saw 1 of 3, then found a wrench and earned [Meteor Net for opening the vent](archive/2026-12-21-roadmap/visit/052.jpg). They understood that two jobs remained but wondered whether finishing them meant they could fly. Preserve the detour. Let a child who returns to the pad find out what they are building.
 
-**First wording to try with a pupil.** “Shuttle 3 is safe! You finished 1 of 3 jobs for your Shield Generator.” Offer “What’s that for?” If asked, “It protects your ship from rocks. It’s one of five parts you need to fly.” Use the actual count. Make the next clue available through a person or Call Control. Watch what the player chooses before prompting them. This is a proposal.
+**First wording to try with a pupil.** “Shuttle 3 is safe!” **Shield Generator · 1 of 3 tasks complete.** “Two more to earn this part.” Offer “What’s that for?” If asked, “It protects your ship from rocks. It’s one of five parts you need to fly.” Use the actual count. Make the next clue available through a person or Call Control. See the [story review, draft and pupil checks](day-review/WHY_KIDS.md).
 
 ## Where we are in the plan
 
@@ -46,8 +46,9 @@ Three jobs per part is the present model. Fifteen is a trial list, with room to 
 
 **Systems and Play, then independent Audit.** The [current playthrough](archive/2026-12-21-roadmap/early.log) reached all three marks with no job cards or log entries. [KIS 07](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L2376-L2397) saves the job, log and starter card together. The vent and robot already offer [separate exploration rewards](connected/workshop.js#L71-L85). Keep those separate.
 
+- [ ] At the dock, show the ship to rebuild and why the crew chose a child. Keep Jo’s safe arrival. Check the skipped story too. Put Shuttle 3’s five lights on its own shield display. Show added parts on the player’s named ship. Test whether a player can explain both counts.
 - [ ] Start with the real Shuttle 3 repair. Save the activity evidence, one mark and one eligible starter card. The child can open My cards and recognise why it was earned at Arrival. Preserve older card IDs, reasons and the starter pack. Keep the shield test optional.
-- [ ] Interrupt before the card opens, reload, revisit the pad and replay. Check the same card is there once. Help, mistakes and any teacher-confirmed work must survive. Keep the room free to explore.
+- [ ] Interrupt before the card opens, reload, revisit the pad and replay. Check the same card is there once. Help, mistakes and any teacher-confirmed work must survive. Keep the room free to explore. Compare [six KIS 07 discovery awards with the current two](day-review/WHY_KIDS.md#what-makes-a-child-come-back). Keep discoveries optional and separate from training.
 - [ ] Repeat for waves and grid, including grid practice. On job three let the child receive the card, see 3 of 3, and find Rae without a task list. Test both orders and a detour. Explain the five repair lights separately from the total of installed parts.
 - [ ] Check the wall, Mission, Call Control, My ship and spoken guidance against the same saved state. Today the [wall](connected/exhibit.js#L158-L172) describes a draw in every bay and mentions a weaker result even when the two reds are gone. My ship points back to Rae for a pending result. Make clear which promises the player can act on.
 
