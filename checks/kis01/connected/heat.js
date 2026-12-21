@@ -26,6 +26,7 @@ function inspectHeat(){
        if(!changed)return;
        refresh();
        if(scan.stage==='cool'){
+         creditEngine();
          lines=[...lines.slice(-3),{text:coolReport}];drawLog();
        }
      });

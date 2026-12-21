@@ -1,0 +1,16 @@
+room dock
+room shield
+room engine
+Notice Engine Core · 1 of 3 tasks complete. In Engine Bay, look for hot spots on the pipes. Can you cool them?
+Notice Engine Core · 2 of 3 tasks complete. Can you keep the engine cool in flight? Try the Star Map in the Survey Room.
+room mess
+room survey
+Notice Engine Core · 3 of 3 tasks complete. Congratulations! You earned your Engine Core. See Pip in Engine Bay.
+room mess
+room engine
+room engine
+room shield
+room dock
+room dock
+PASS ['core', 'species', 'starmap'] {'i': 1, 'how': 'draw'} [{'task': 'core', 'what': 'Engine Plugs', 'room': 'Engine Bay', 'skill': 'Count sockets by shape', 'result': 'Completed after 1 correction · help opened', 'plugs': [2, 4, 7, 6], 'tries': 2, 'misses': 1, 'help': True}, {'task': 'species', 'what': 'Heat Scan', 'room': 'Engine Bay', 'skill': 'Make a bar graph and compare two quantities', 'result': 'Completed', 'bars': [5, 6, 8, 4], 'comparedPipe': 0, 'difference': 3, 'tries': 3, 'misses': 0, 'help': False}, {'task': 'starmap', 'what': 'Star Map', 'room': 'Survey Room', 'skill': 'Add cooling costs and choose a route within a limit', 'result': 'Completed after 1 correction', 'flights': 3, 'paths': [0, 0, 0], 'overLimitWithCorrectSum': 1, 'tries': 4, 'misses': 1, 'help': False}]
+PASS engine

@@ -169,8 +169,10 @@ function showExhibit(system){
    info.textContent=open?'Back to comparison':'Standard or Lucky Draw?';
    if(open){
      const a=shieldCourse.state();
-     read.textContent=system!=='Shield'?'These are the four models. You can compare them here. Only Shield Bay gives out parts in this visit.':
-       a.choice?shieldReport():a.boosted?'You changed this draw. Standard or stronger. Four gold chances in ten.':
+     read.textContent=system==='Engine Core'?
+       (engineCourse.count()===3?engineReport():'Finish three Engine tasks. Pip offers Standard or one draw. Two jobs are here. Try the Star Map in the Survey Room.'):
+       system!=='Shield'?'You can compare them here. Today you can earn the Engine Core and Shield Generator.':
+       a.choice?shieldReport():a.boosted?'You changed this draw. Standard or stronger. '+a.bag[3]+' gold chances in ten.':
        'Finish three Shield tasks. Coach Rae offers Standard or a draw. You could get a weaker shield, the same one or a stronger one.';
    }
    else read.innerHTML=comparison;

@@ -46,7 +46,9 @@ function startShift(id){
    const look=crew.look===myCadet()?1:crew.look;
    const stopped=READ.open||modal.open||coachOpen()||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
-   const t=reduced?0:ticks%120;
+   // Pip waits at the workbench once the cadet has earned the core.
+   const waiting=id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added;
+   const t=reduced||waiting?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
    // With a companion, keep the approach to the ship clear. The cadet
    // takes a short walk beside the nose instead of through the pair.
@@ -54,7 +56,7 @@ function startShift(id){
    // Nia tests the model ship. Even at the back of her path, her name
    // must clear the wall and she must leave the rack approach open.
    const start=id==='shield'?640:nose?840:id==='dock'?759:id==='weapons'?734:640;
-   const stride=id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
+   const stride=id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
    const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=t>=77&&t<105?'back':'front';
    engine.setMates([{id:'worker',look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
@@ -82,6 +84,7 @@ function greet(){
    if(mouth()==='mess')return meetLou();
    const answers=crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',()=>tSay(crew.memory())]);
+   if(mouth()==='engine')return visitPip(answers);
    tSay(crew.name+' '+crew.question,[...answers,['Leave',()=>{}]]);
  });
 }

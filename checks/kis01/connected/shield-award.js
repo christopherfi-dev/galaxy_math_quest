@@ -1,5 +1,35 @@
-// This guest offers one real equipment choice. Reuse the ship's own save,
-// bag and part numbers. The teaching bonus belongs to the Shield draw only.
+// One course owns its tasks, evidence, cards, reservation and installation.
+// Both courses share a single pilot, starter pack and installation order.
+const engineJobs={
+ core:{what:'Engine Plugs',oldTitle:'Alien Artifacts',room:'Engine Bay',skill:'Count sockets by shape',
+   why:'For matching every plug to a socket in Engine Bay.'},
+ species:{what:'Heat Scan',oldTitle:'Alien Species',room:'Engine Bay',skill:'Make a bar graph and compare two quantities',
+   why:'For finding the hottest pipe and cooling the engine in Engine Bay.'},
+ starmap:{what:'Star Map',room:'Survey Room',skill:'Add cooling costs and choose a route within a limit',
+   why:'For keeping the engine cool on all three Star Map flights in the Survey Room.'}
+};
+// Read only validated models. Extra tests and refill help must never
+// rewrite the child's first result, even when a card is recovered later.
+function engineEvidence(id,d){
+ let attempts,details;
+ if(id==='core'){
+   attempts=d.attempts;
+   details={plugs:d.order.slice()};
+ }else if(id==='species'){
+   attempts=d.tries.filter(a=>a.stage!=='double');
+   details={bars:d.bars.slice(),comparedPipe:d.other,difference:attempts.at(-1)?.value};
+ }else{
+   attempts=d.tries;
+   const over=attempts.filter(a=>a.result==='over'&&a.water===d.maps[a.leg][a.path].reduce((x,y)=>x+y,0)).length;
+   details={flights:d.log.length,paths:d.log.slice(),overLimitWithCorrectSum:over};
+ }
+ const misses=attempts.length-(id==='core'?1:3);
+ const help=attempts.some(t=>t.helped);
+ return {...details,tries:attempts.length,misses,help};
+}
+function engineAward(...args){
+ return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
+}
 function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  // Keep the KIS 07 task keys and log titles even when the work moves.
  // The visible reason belongs to the room where the work was done.
@@ -11,9 +41,13 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
    grid:{what:'Energy Grid',room:'Shield Bay',skill:'Share cells equally and compare the change',
      why:'For restoring backup power to the Energy Grid in Shield Bay.'}
  };
+ return equipmentAward('Shield','kisShield',course,pilot,bagFor,savePilot,random,training);
+}
+function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.random,training){
+ const shield=part==='Shield';
  const jobs=Object.keys(course);
- const record=pilot.kisShield??={};
- const saved=()=>pilot.pv?.Shield;
+ const record=pilot[slot]??={};
+ const saved=()=>pilot.pv?.[part];
  const count=()=>jobs.filter(id=>pilot.done?.[id]).length;
  // Only submitted decisions and help count. No digits, teacher codes,
  // practice rounds or extra attempts after a job has earned its mark.
@@ -32,9 +66,11 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
    const {what,room,skill}=course[id];
    const log=pilot.log??=[];
    // Never replace earlier evidence, including a teacher's confirmation.
-   if(log.some(l=>l&&(l.task===id||l.what===what)))return;
+   if(log.some(l=>l&&(l.task===id||l.what===what||(!l.task&&course[id].oldTitle&&l.what===course[id].oldTitle))))return;
    const row={task:id,what,room,skill,result:'Completed'};
-   const h=pilot.kisChecks?.[id];
+   const evidence=!shield&&work?engineEvidence(id,work):null;
+   if(evidence)Object.assign(row,evidence);
+   const h=evidence||pilot.kisChecks?.[id];
    if(h){
      for(const key of ['tries','misses','help','example'])if(h[key]!==undefined)row[key]=h[key];
      if(h.misses)row.result+=' after '+h.misses+(h.misses===1?' correction':' corrections');
@@ -53,7 +89,7 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  function deal(id){
    const {what,why}=course[id];
    const owned=pilot.cards??=[];
-   const oldWhy='For the '+what+' task, in the Shield Bay.';
+   const oldWhy='For the '+(course[id].oldTitle||what)+' task, in the '+(shield?'Shield':'Engine')+' Bay.';
    if(owned.some(c=>c?.st&&(c.task===id||c.why===oldWhy||c.why===why)))return;
    const {cards,rnd}=training;
    // Count starter slots, not finds. During recovery all three marks may
@@ -75,9 +111,12 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
      }
    }
    const n=count();
-   const earned=n===3&&!pilot.parts.includes('Shield');
-   if(earned)pilot.parts.push('Shield');
-   if(n!==before)record.notice=n;
+   const earned=n===3&&!pilot.parts.includes(part);
+   if(earned)pilot.parts.push(part);
+   if(n!==before){
+     record.notice=n;
+     pilot.kisLastPart=part;
+   }
    const dealt=pilot.cards?.length>cards;
    if(n!==before||earned||pilot.log?.length>logs||dealt)savePilot();
    // One pilot write includes the card, mark and log. If the player leaves
@@ -92,11 +131,11 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  }
  function state(){
    const choice=saved()||record.choice||null;
-   const boosted=pilot.kisGoldLesson==='Shield';
-   const bag=(record.bag||bagFor('Shield')).slice();
+   const boosted=shield&&pilot.kisGoldLesson==='Shield';
+   const bag=(record.bag||bagFor(part)).slice();
    return {bag,originalBag:record.originalBag||bag,changed:record.changed||0,boosted,choice,added:!!saved(),ship:pilot.ship||'your ship',
      count:Object.keys(pilot.pv||{}).filter(id=>pilot.pv[id]).length,
-     canBoost:count()===3&&!choice&&!pilot.kisGoldLesson&&bag[0]>0&&bag[3]>0};
+     canBoost:shield&&count()===3&&!choice&&!pilot.kisGoldLesson&&bag[0]>0&&bag[3]>0};
  }
  function boost(){
    const {bag,canBoost}=state();
@@ -127,10 +166,10 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  function add(){
    if(saved()||!record.choice||count()!==3)return false;
    pilot.pvN=(pilot.pvN||0)+1;
-   (pilot.pv??={}).Shield={...record.choice,n:pilot.pvN};
+   (pilot.pv??={})[part]={...record.choice,n:pilot.pvN};
    savePilot();
    return true;
  }
- return {check,credit,count,acknowledge,state,boost,choose,add};
+ return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=shieldAward;
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward});

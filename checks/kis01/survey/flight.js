@@ -1,4 +1,4 @@
-function mountStarMap(parent,d,ship,persist){
+function mountStarMap(parent,d,ship,persist,engineProgress){
  const R=GMQRoutes,art=routeSky(),doc=window.document;
  const box=doc.createElement('section');
  box.className='starPilot';parent.append(box);
@@ -44,7 +44,7 @@ function mountStarMap(parent,d,ship,persist){
    if(!home)button(top,'guideKey',guide?'Close guide':'Star guide','guide');
    else if(d.filled)el(top,'span','full','Tank full');
    const q=el(box,'p','pilotTask',home?(d.filled?'Three practice flights complete!':'How many drops did you use in all?'):
-     land?(d.leg===2?'Home safe! The engine stayed cool.':'You made it! The engine stayed cool.'):
+     land?(d.leg===2?(engineProgress?'Home safe! Star Map complete. Engine Core · '+engineProgress()+' of 3 tasks.':'Home safe! The engine stayed cool.'): 'You made it! The engine stayed cool.'):
      d.leg===0?`Cool the engine. You need ${route[0]} drops, then ${route[1]} more.`:
      d.leg===1?'Choose a path. Add the drops on your path.':'You have 40 drops. Which path can you fly?');
    q.tabIndex=-1;

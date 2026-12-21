@@ -88,6 +88,7 @@ function engineDesk(){
    }
    save();paint();
    if(d.lit){
+     creditEngine();
      lines=[...lines.slice(-3),{text:engineOn}];drawLog();
    }
  });
@@ -122,7 +123,7 @@ function engineDesk(){
    const {filled,spares}=GMQPlugs.result(d);
    const short=d.slots.some((k,i)=>k!==null&&!filled[i]);
    note.textContent=showingHelp?'Pick one shape. Count across each row. Mark each one as you go.':
-      d.lit?'The engine is ready for a test.':
+      d.lit?'Engine Plugs complete. One Engine task.':
       !d.tested?'Choose a shape, then tap a number.':
       short&&spares.some(Boolean)?'Some sockets are empty. Some plugs are left over.':
       short?'Which sockets still need a plug?':'Which plugs are left over?';

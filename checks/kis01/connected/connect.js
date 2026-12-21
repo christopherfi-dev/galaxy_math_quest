@@ -51,7 +51,7 @@ function closeLook(){
  if(modal.open)modal.close();
  selected=null;clearPick();
  leaveSpare();
- announceShield();
+ announceAward();
 }
 modal.oncancel=e=>{e.preventDefault();closeLook()};
 closeButton.onclick=closeLook;
@@ -133,6 +133,15 @@ const connection={
  walking:()=>{paceHeld=false},
  bind(api){
    host=api;
+   // The walking crew have no fixed hotspot. Offer the same approach by
+   // name in the ordinary Here list, including when the actor has moved.
+   const sceneryWords=hereWords;
+   hereWords=()=>{
+     const words=sceneryWords();
+     const person=cast[mouth()];
+     if(person&&!widget)words.unshift([person.name.toLowerCase(),person.name]);
+     return words;
+   };
    // Create the shell’s empty job record on the first visit as well as
    // on returns. A passive reopen should only refresh the save time.
    TJ();
@@ -178,7 +187,10 @@ const connection={
    }
  },
  command(text,select){
-   if(mouth()==='shield' && /^(?:talk to |speak to |ask |look at )?(?:coach rae|coach|rae)$/.test(text)){
+   const person=cast[mouth()];
+   const who=text.replace(/^(?:talk to |speak to |ask |look at |look |inspect )/,'');
+   if(person&&(person.name.toLowerCase()===who||
+      person.name.toLowerCase().split(' ').includes(who)&&who!=='cadet')){
      greet();return true;
    }
    if(mouth()==='dock' && /^(?:open |look at |inspect )?(?:the )?(?:hatch|small door|wing door)$|^look under (?:the )?wing$/.test(text)){
@@ -239,9 +251,9 @@ const connection={
    return true;
  }
 };
-kisIdentity.progress=shieldEntry;
+kisIdentity.progress=courseEntry;
 const rehearsal=startWorld(plan,connection);
-if(S.kisOpening==='done')setTimeout(announceShield,500);
+if(S.kisOpening==='done')setTimeout(announceAward,500);
 return {...rehearsal,story:s,repaint:refresh,askSal(topic){
  if(topic==='hill'||topic==='water'){s.kisQuestion=topic;save()}
 }};

@@ -1,0 +1,14 @@
+room dock
+room mess
+room survey
+Notice Engine Core · 1 of 3 tasks complete. In Engine Bay, find the panel with shapes. Each socket needs a plug.
+room mess
+room engine
+Notice Engine Core · 2 of 3 tasks complete. In Engine Bay, find the panel with shapes. Each socket needs a plug.
+Notice Engine Core · 3 of 3 tasks complete. Congratulations! You earned your Engine Core. See Pip in Engine Bay.
+room engine
+room shield
+room dock
+room dock
+PASS ['starmap', 'species', 'core'] {'i': 1, 'how': 'safe'} [{'task': 'starmap', 'what': 'Star Map', 'room': 'Survey Room', 'skill': 'Add cooling costs and choose a route within a limit', 'result': 'Completed after 1 correction', 'flights': 3, 'paths': [0, 1, 1], 'overLimitWithCorrectSum': 1, 'tries': 4, 'misses': 1, 'help': False}, {'task': 'species', 'what': 'Heat Scan', 'room': 'Engine Bay', 'skill': 'Make a bar graph and compare two quantities', 'result': 'Completed', 'bars': [4, 3, 2, 5], 'comparedPipe': 2, 'difference': 3, 'tries': 3, 'misses': 0, 'help': False}, {'task': 'core', 'what': 'Engine Plugs', 'room': 'Engine Bay', 'skill': 'Count sockets by shape', 'result': 'Completed after 1 correction · help opened', 'plugs': [3, 4, 5, 2], 'tries': 2, 'misses': 1, 'help': True}]
+PASS engine

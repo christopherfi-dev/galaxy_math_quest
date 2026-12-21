@@ -180,3 +180,20 @@
 @keyframes field-power{from{opacity:0;transform:scale(.5)}}
 @keyframes shield-rebound{0%{translate:300% -130%;rotate:-120deg;animation-timing-function:linear}48%{translate:-3% -14%;rotate:15deg;animation-timing-function:linear}100%{translate:320% 170%;rotate:180deg}}
 @keyframes shield-flash{0%,44%,100%{filter:none}49%{filter:brightness(2.7)}}
+.core-meter{position:absolute;right:4%;width:25%;top:12%;display:grid;justify-items:center;gap:5px;font:700 clamp(13px,3.6vw,19px)/1.2 system-ui;color:#fff}
+.core-meter svg{width:75%;filter:drop-shadow(0 0 6px var(--tint))}
+.core-meter div{display:flex;gap:4px;width:90%}
+.core-meter i{height:10px;background:#233e56;flex:1;border:1px solid #7791a8;border-radius:3px}
+.core-running i{background:#71edff;box-shadow:0 0 8px #6dfbff}
+.core-running .mounted-core{filter:drop-shadow(0 0 6px var(--tint))}
+@media(prefers-reduced-motion:no-preference){
+ .core-in .mounted-core{animation:slot-in .6s ease-out}
+ .core-running i{animation:meter-on .3s ease-out backwards}
+ .core-running i:nth-child(2){animation-delay:.3s}
+ .core-running i:nth-child(3){animation-delay:.6s}
+ .core-running .mounted-core{animation:engine-start .36s 3 alternate}
+}
+@keyframes meter-on{from{background:#233e56;box-shadow:none}}
+@keyframes engine-start{from{filter:none}to{filter:drop-shadow(0 0 12px var(--tint)) brightness(1.35)}}
+#closeLook:has(.heatDesk:is([data-stage="cool"],[data-stage="tested"])) .return{
+ background:#ffda7b;color:#102237;border-color:#fff0af}

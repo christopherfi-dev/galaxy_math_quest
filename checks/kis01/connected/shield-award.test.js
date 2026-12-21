@@ -250,3 +250,76 @@ test('A saved Shield contributes its own battle stats when all five parts are on
    assert.deepEqual(s.cards,['existing']);
  }
 });
+
+const motor={core:true,species:true,starmap:true};
+const lessons={cards,rnd:n=>Math.floor(n*.39)};
+test('Engine jobs can come in all six orders, including Survey first. No reward for revisiting.',()=>{
+ for(const first of Object.keys(motor))for(const last of Object.keys(motor)){
+   if(first===last)continue;
+   const middle=Object.keys(motor).find(k=>k!==first&&k!==last);
+   const s=empty(),e=award.engineAward(s,bag,noop,()=>0,lessons);
+   [first,middle,last].forEach((id,i)=>{
+     assert.equal(e.choose('safe'),false);
+     assert.equal(e.credit({[id]:true}),i+1);
+     assert.equal(e.acknowledge(),i+1);
+     assert.equal(e.credit({[id]:true}),i+1);
+     assert.equal(e.acknowledge(),undefined);
+     assert.equal(s.cards.length,i+1);
+     assert.equal(s.log.length,i+1);
+     assert.equal(s.parts.length,i===2?1:0);
+   });
+   assert.deepEqual(s.cards.map(c=>c.task),[first,middle,last]);
+   assert.deepEqual(s.parts,['Engine Core']);
+   assert.equal(e.state().canBoost,false);
+   assert.equal(e.boost(),false);
+ }
+});
+test('A find, six starter slots and two pending choices survive either installation order',()=>{
+ for(const firstEngine of [false,true]){
+   const s=empty();
+   s.cards=[{id:7,why:'Found in a secret room'}];
+   const a=award(s,bag,noop,()=>.9,lessons),e=award.engineAward(s,bag,noop,()=>0,lessons);
+   a.credit(all);e.credit(motor);
+   assert.equal(s.cards.length,7);
+   assert.equal(s.log.length,6);
+   assert.equal(a.boost(),true);
+   assert.deepEqual(e.state().bag,opening);
+   assert.equal(a.choose('safe'),true);
+   assert.equal(e.choose('draw'),true);
+   assert.deepEqual(s.pv,{});
+   const resumed=copy(s);
+   const sh=award(resumed,bag,noop,()=>assert.fail('reroll'),lessons);
+   const en=award.engineAward(resumed,bag,noop,()=>assert.fail('reroll'),lessons);
+   sh.credit(all);en.credit(motor);
+   for(const item of firstEngine?[en,sh]:[sh,en]){
+     assert.equal(item.choose('draw'),false);
+     assert.equal(item.add(),true);
+     assert.equal(item.add(),false);
+   }
+   assert.deepEqual(resumed.pv.Shield,{i:1,how:'safe',n:firstEngine?2:1});
+   assert.deepEqual(resumed.pv['Engine Core'],{i:3,how:'draw',n:firstEngine?1:2});
+   assert.equal(resumed.cards.length,7);
+   assert.equal(resumed.log.length,6);
+   assert.equal(resumed.kisGoldLesson,'Shield');
+ }
+});
+test('All ten Engine draw positions use the displayed odds, including an adjusted bag',()=>{
+ for(const odds of [opening,[2,3,2,3],[2,5,2,1]]){
+   const counts=[0,0,0,0];
+   for(let i=0;i<10;i++){
+     const e=award.engineAward(empty(),()=>odds,noop,()=>(i+.5)/10);
+     e.credit(motor);e.choose('draw');counts[e.state().choice.i]++;
+   }
+   assert.deepEqual(counts,odds);
+ }
+});
+test('Old Engine task names do not create a duplicate card or log when recovered',()=>{
+ const s=empty();
+ const old=['Alien Artifacts','Alien Species','Star Map'];
+ s.cards=old.map(what=>({st:1,why:'For the '+what+' task, in the Engine Bay.'}));
+ s.log=old.map(what=>({what}));
+ const e=award.engineAward(s,bag,noop,()=>0,lessons);
+ e.credit(motor);
+ assert.equal(s.cards.length,3);
+ assert.equal(s.log.length,3);
+});

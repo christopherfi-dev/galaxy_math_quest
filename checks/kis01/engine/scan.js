@@ -128,12 +128,12 @@ function mountHeat(parent,d,persist){
      stage==='first'?'Tap a bar or the name below it.':
      stage==='gap'?a+' goes first. Set the extra water.':
      stage==='double'?'Same scan. Each step is now 2 drops.':
-     stage==='cool'?'Try the same scan with 2 drops per hot spot?':'You tried both settings.';
+     stage==='cool'?'Task complete! Want to try 2 drops per hot spot?':'You tried both settings.';
    const info=el(foot,'div','heatNote'+(msg?' warning':''),msg||(hint?help:text));
    info.setAttribute('role','status');
    if(stage==='bars')press(foot,'primary','Check bars','check');
    if(asking)press(foot,'primary',step===2?'Test pump':'Send water','send');
-   if(stage==='cool')press(foot,'primary','Try 2 drops','extra');
+   if(stage==='cool')press(foot,'','Optional test','extra');
  }
  board.addEventListener('keydown',e=>{
    if(!['gap','double'].includes(d.stage)||e.altKey||e.ctrlKey||e.metaKey)return;

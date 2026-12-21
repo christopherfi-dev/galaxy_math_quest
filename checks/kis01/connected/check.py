@@ -8,7 +8,7 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
+    p.set_default_timeout(60000 if opts.journey in ('engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
     p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
@@ -148,7 +148,7 @@ def play(p,opts):
     if p.locator('#cadpick').is_visible():
         btn('Cadet 8' if opts.journey=='day' else 'Cadet 1')
         btn('Skip')
-        if opts.journey in ('day','qualify') or (opts.journey=='shuttle' and opts.width==390):p.locator('[data-ship]').first.tap()
+        if opts.journey in ('engine','day','qualify') or (opts.journey=='shuttle' and opts.width==390):p.locator('[data-ship]').first.tap()
         else:btn('Later')
     reset()
     finish_text()
@@ -184,7 +184,7 @@ def play(p,opts):
                     if i==3:photo(rid+'-gold')
                 last=case.locator('.ex-read').inner_text()
                 btn('Standard or Lucky Draw?')
-                assert ('three Shield tasks' if rid=='shield' else 'compare them here') in case.locator('.ex-read').inner_text()
+                assert ('three Shield tasks' if rid=='shield' else 'three Engine tasks' if rid=='engine' else 'compare them here') in case.locator('.ex-read').inner_text()
                 if rid=='shield':photo('rule')
                 btn('Back to comparison')
                 assert case.locator('.ex-read').inner_text()==last
@@ -268,6 +268,130 @@ def play(p,opts):
                 assert earlier==e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
                 print('PASS measured load, changes, resume, two swaps and separate progress')
             go('power')
+        elif opts.journey=='engine':
+            order=['starmap','species','core'] if opts.standard else ['core','species','starmap']
+            ship=e('S.ship')
+            def pipes():
+                touch('species');btn('Scan pipes')
+                def hit(k):p.locator('.heatDesk [data-action="'+k+'"]').tap()
+                def num(n):
+                    for x in str(n):hit('digit'+x)
+                counts=e('Array.from(document.querySelectorAll(".heatDesk .rail"),r=>r.querySelectorAll(".spot").length)')
+                assert len(counts)==4 and min(counts)>0
+                for i,n in enumerate(counts):hit('bar'+str(i*8+n-1))
+                hit('check');high=counts.index(max(counts));hit('first'+str(high))
+                other=e('rehearsal.story.heat.other')
+                gap=counts[high]-counts[other]
+                assert not e('!!S.done.species')
+                num(gap);hit('send');photo('pipes')
+                assert 'Optional test' in p.locator('.heatFoot').inner_text()
+                check("getComputedStyle(document.querySelector('#closeLook .return')).backgroundColor==='rgb(255, 218, 123)'")
+                check('S.done.species')
+                original=e('S.log.at(-1)')
+                hit('extra');hit('help');num(gap*2);hit('send')
+                assert e('S.log.at(-1)')==original and not original['help'] and original['tries']==3
+            def sockets():
+                touch('core');btn('Look inside')
+                desk=p.locator('#engineDesk')
+                labels=desk.locator('.engineSocket').evaluate_all('xs=>xs.map(x=>x.ariaLabel)')
+                counts=[sum(x.startswith(name) for x in labels) for name in ('Diamond','Circle','Triangle','Square')]
+                assert min(counts)>0
+                def plug(i,n):
+                    desk.locator('.plugChoice').nth(i).tap()
+                    desk.locator('.plugDigits').get_by_role('button',name=str(n),exact=True).tap()
+                for i,n in enumerate(counts):plug(i,n if i>1 else counts[1-i])
+                btn('Test plugs');check('!S.done.core')
+                btn('Help');plug(0,counts[0]);plug(1,counts[1]);btn('Test plugs')
+                check('S.done.core && S.log.at(-1).help && S.log.at(-1).misses===1')
+                photo('sockets')
+            def trip():
+                touch('starmap');photo('trip-brief');btn('Try a flight')
+                def hit(k):p.locator('.starPilot button:not(.laneHit)[data-flight="'+k+'"]').tap()
+                def fly():
+                    for v in str(sum(e('Array.from(document.querySelectorAll(".addend"),x=>Number(x.textContent))'))):
+                        hit('digit'+v)
+                    hit('fly')
+                    p.locator('[data-flying]').wait_for(state='detached',timeout=18000)
+                fly();hit('next');check('!S.done.starmap')
+                hit('choose1' if opts.standard else 'choose0')
+                fly();hit('next');check('!S.done.starmap')
+                over=e('rehearsal.story.starTrip.maps[2].findIndex(a=>a.reduce((x,y)=>x+y)>40)')
+                hit('choose'+str(over));fly()
+                check('!S.done.starmap')
+                hit('choose'+str(1-over));fly()
+                assert 'of 3 tasks' in p.locator('.pilotTask').inner_text()
+                photo('three-lights')
+                check('S.done.starmap && !S.log.at(-1).help && S.log.at(-1).overLimitWithCorrectSum===1')
+                before=e('S.log.at(-1)')
+                hit('next');hit('help');fly()
+                assert e('S.log.at(-1)')==before
+            if opts.standard:go('mess');go('survey')
+            else:go('shield');go('engine')
+            for i,task in enumerate(order):
+                if task=='starmap' and i:go('mess');go('survey')
+                if task=='species' and opts.standard:go('mess');go('engine')
+                {'core':sockets,'species':pipes,'starmap':trip}[task]()
+                check('!GMQCards.isOpen()')
+                btn('Back to the room')
+                p.locator('#cardok:enabled').wait_for(timeout=10000)
+                text=' '.join(p.locator('#cardtext p:not(#cardn)').all_inner_texts())
+                print('Notice',text)
+                assert f'{i+1} of 3' in text and 'Engine Core' in text
+                if i==2:assert 'Pip' in text
+                photo(f'job-{i+1}')
+                assert e('S.cards.filter(c=>c.st).map(c=>c.task)')==order[:i+1]
+                assert e('S.log.map(l=>l.task)')==order[:i+1]
+                if i==0:
+                    before=e('S.cards[0].id');p.reload(timeout=80000);reset()
+                    assert before==e('S.cards[0].id')
+                reward()
+            if not opts.standard:go('mess');go('engine')
+            check("S.parts.includes('Engine Core') && !S.pv?.['Engine Core']")
+            if opts.out:
+                import json
+                (opts.out/'completed.json').write_text(json.dumps(e('(({plugs,heat,starTrip})=>({plugs,heat,starTrip}))(rehearsal.story)'),indent=1)+'\n')
+            def pip(action):
+                if opts.standard:
+                    p.tap('#acts');p.locator('#nouns [data-w="pip"]').wait_for(timeout=4000)
+                    photo('actions')
+                    p.tap('#nouns [data-w="pip"]')
+                else:
+                    person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+                    x,y=point(person['x'],person['y']-person['h']/2)
+                    p.touchscreen.tap(x,y)
+                wait();photo('pip');btn(action)
+                p.locator('#coach[open]').wait_for(timeout=8000)
+            pip('Choose my engine');photo('choices')
+            assert not p.locator('[data-coach=challenge]').count()
+            assert p.locator('#coach [data-token]').count()==10
+            for j in range(4):p.locator(f'#coach [data-shield="{j}"]').tap()
+            btn('Later');wait();check('!S.kisEngine.choice')
+            pip('Choose my engine')
+            btn('Take Standard' if opts.standard else 'Lucky Draw')
+            if not opts.standard:photo('spin')
+            p.locator('[data-coach=carry]').wait_for(timeout=13000)
+            photo('reserved')
+            choice=e('S.kisEngine.choice')
+            check("!S.pv?.['Engine Core'] && !S.kisGoldLesson")
+            p.reload(timeout=80000);reset();room('engine')
+            assert choice==e('S.kisEngine.choice') and ship==e('S.ship')
+            pip('See my engine')
+            btn('Take my engine');wait()
+            go('shield');go('dock')
+            edge(1388,880);check("!S.pv?.['Engine Core']")
+            btn('Add Engine Core');p.wait_for_timeout(850);photo('installed')
+            assert '1 of 5' in p.locator('#closeLook').inner_text()
+            btn('Test my engine');p.wait_for_timeout(1080);photo('test')
+            btn('Leave');wait()
+            p.reload(timeout=80000);reset();room('dock');photo('dock-finished')
+            assert choice['i']==e("S.pv['Engine Core'].i")
+            check("S.pvN===1 && S.cards.length===3 && S.log.length===3 && !S.launched")
+            assert p.locator('.mounted-core').count()>=1
+            p.tap('#moreBtn');p.tap('#m_ship')
+            p.locator('.kis-course').wait_for(timeout=8000)
+            photo('menu')
+            assert e("PVER['Engine Core'][S.pv['Engine Core'].i][0]") in p.locator('.kis-course').inner_text()
+            print('PASS',order,choice,e('S.log'))
         elif opts.journey=='qualify':
             # One cadet, one continuous walk. Check the words on the actual
             # reading card after returning from each successful test.
@@ -1297,7 +1421,7 @@ def play(p,opts):
             hit('choose'+str(ok));put(sum(shown()));photo('ready')
             fly();photo('land')
             assert len(state()['log'])==3 and state()['phase']=='land'
-            back();photo('room-after');open_map('Look back')
+            back();photo('room-after');reward();open_map('Look back')
             if not direct:
                 hit('next');photo('log')
                 total=sum(shown());put(total);fly();photo('full')
@@ -1306,7 +1430,7 @@ def play(p,opts):
             else:
                 assert len(state()['tries'])==3 and not state()['filled']
             print('Trip',state())
-            assert e('S.cards.length')==cards
+            assert e('S.cards.length')==cards+1
             back();go('mess');go('dock')
         elif opts.journey in ('heat','heat-direct'):
             direct=opts.journey=='heat-direct'
@@ -1386,8 +1510,7 @@ def play(p,opts):
             assert p.locator('.heatDesk .flow').count()==4
             assert data()['tries'][-1]['helped']==(not direct)
             photo('cool')
-            back();photo('cool-room')
-            assert 'Water is flowing' in p.locator('#log .new').inner_text()
+            back();photo('cool-room');reward();check('S.done.species')
             desk('Look back')
             if not direct:
                 hit('extra');photo('extra')
@@ -1402,7 +1525,7 @@ def play(p,opts):
                 assert not data()['help'] and len(data()['tries'])==3
             before=data()
             back();go('shield');go('engine');desk('Look back')
-            assert data()==before and e('S.cards.length')==cards
+            assert data()==before and e('S.cards.length')==cards+1
             print('Heat',data())
             back();go('shield');go('dock')
         elif opts.journey in ('plugs','plug-direct'):
@@ -1471,12 +1594,12 @@ def play(p,opts):
             assert state()['attempts'][-1]['helped']!=direct
             print('Orders',state()['attempts'])
             btn('Back to the room');photo('on')
-            assert 'test light is on' in p.locator('#log .new').inner_text()
+            reward();check('S.done.core')
             p.reload(timeout=45000);reset();room('engine');bench('Look back')
             assert state()['lit'] and visible()[2]=='Light on'
             btn('Back to the room')
             go('shield');go('dock')
-            assert e('S.cards.length')==cards
+            assert e('S.cards.length')==cards+1
         elif opts.journey in ('target','target-other','target-time'):
             cards=e('S.cards.length')
             go('shield');go('weapons');photo('bay')
@@ -1997,7 +2120,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['exhibits','photos','sandwich','cargo','qualify','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['engine','exhibits','photos','sandwich','cargo','qualify','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--leave-before-test',action='store_true',help='In qualify, leave as soon as the shield is full and check credit after reloading')
     args.add_argument('--grid-first',action='store_true',help='In qualify, restore the grid before visiting Shuttle 3')
     args.add_argument('--standard',action='store_true',help='In qualify, take Standard without the optional lesson')

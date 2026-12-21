@@ -48,3 +48,4 @@
 #kisPaused button{padding:13px 18px;border:0;border-radius:14px;font:inherit;background:#ffcf62;color:#10263a}
 #stationMap .dm-where small{display:block;color:#c0e5ff;text-align:center;font-size:.93em;margin-top:3px}
 #stationMap .dm-where{text-align:center}
+#partsbox .kis-course{display:grid} #partsbox .kis-course>div{display:flex;align-items:center;gap:10px} #partsbox .kis-course>div+div{padding-top:10px;border-top:1px solid #476477}

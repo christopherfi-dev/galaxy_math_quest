@@ -37,7 +37,7 @@ const decor={
  launch:['#385ab9','control','The practice cannons are next to the flight desk.'],
  nav:['#48479b','map','Pilots plan routes here. The lift carries supplies to Power.'],
  shield:['#1f759c','power','The crew tests shields here. Look closely at the equipment.'],
- engine:['#b45032','engine','The crew checks the plugs and keeps the engine cool.'],
+ engine:['#b45032','engine','Pip checks the plugs and hot pipes. Talk to Pip or look for Pip under Actions.'],
  weapons:['#a93959','hangar','Count the supplies or practise aiming.'],
  power:['#37775a','power','The crew keeps the lights and air on.'],
  club:['#8c582b','living','Look at the old photos. Who has been here before?'],
@@ -137,7 +137,10 @@ function floorPlan(){
  return {id:'kis-connected-01',layout:3,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
    get mission(){return missionText()},
    get control(){
-     if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'To talk to Sal, tap the jar. '+shieldClue();
-     return shieldClue();
+     if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'To talk to Sal, tap the jar. '+engineClue();
+     if(s.room==='engine'||s.room==='survey')return engineClue();
+     if(s.room==='shield')return shieldClue();
+     if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
+     return 'For an engine, meet Pip in Engine Bay. For a shield, help Shuttle 3 at the dock.';
    },hint:'Look around.'};
 }

@@ -1,8 +1,14 @@
 // Every surface reads the same three jobs and the same equipment reservation.
 // A starter belongs to the pilot even if the desk closes before its reveal.
-const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,{
+const trainingPack={
  cards:GMQCards,rnd,onCards(){drawCards(S.cards.length-1);cardsSoon()}
-});
+};
+const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
+const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
+function creditEngine(){
+ return engineCourse.credit({core:plugs.lit,species:GMQHeat.cool(scan),starmap:trip.log.length===3},
+    {core:plugs,species:scan,starmap:trip});
+}
 function creditShield(){
  return shieldCourse.credit({
    calib:ShuttleRepair.complete(repair),
@@ -19,13 +25,35 @@ function shieldReport(){
  if(n===3)return 'Shield Generator · 3 of 3 tasks complete. See Coach Rae in Shield Bay.';
  return 'Shield Generator · '+n+' of 3 tasks complete.';
 }
+function engineReport(){
+ const n=engineCourse.count(),a=engineCourse.state();
+ if(a.added)return PVER['Engine Core'][a.choice.i][0]+' starts your engine.';
+ if(a.choice)return 'Your '+PVER['Engine Core'][a.choice.i][0]+' is ready. Add it to your ship at the Arrival Dock.';
+ if(n===3)return 'Engine Core · 3 of 3 tasks complete. See Pip in Engine Bay.';
+ return 'Engine Core · '+n+' of 3 tasks complete.';
+}
+function engineClue(){
+ if(engineCourse.state().added)return 'Your engine is ready. Tap your ship at the Arrival Dock to test it.';
+ if(engineCourse.count()===3)return engineReport();
+ if(!S.done.core&&!S.done.species&&S.done.starmap)return 'Find Pip in Engine Bay. Check the plugs and cool the pipes.';
+ if(!S.done.core)return 'In Engine Bay, find the panel with shapes. Each socket needs a plug.';
+ if(!S.done.species)return 'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
+ return 'Can you keep the engine cool in flight? Try the Star Map in the Survey Room.';
+}
 function missionText(){
- const a=shieldCourse.state();
- if(a.added)return a.count+' of 5 parts added. Your shield can stop rocks. Try it on your ship!';
- if(a.choice||shieldCourse.count()===3)return shieldReport();
+ const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
+ const lastEngine=S.kisLastPart==='Engine Core';
+ if(a.added&&b.added)return '2 of 5 parts added. Both tests are ready at the dock. The other bays are for practice today.';
+ if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
+ if(a.choice&&!a.added)return shieldReport();
+ if(n===3&&!b.added)return engineReport();
+ if(shieldCourse.count()===3&&!a.added)return shieldReport();
+ if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to start your Engine Core.';
+ if(b.added&&!shieldCourse.count())return '1 of 5 parts added. For a shield, tap your ship and choose “Help Shuttle 3”.';
+ if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineReport()+' '+engineClue();
  if(shieldCourse.count())return shieldReport()+(S.done.calib?
    ' Need a clue? Ask Coach Rae in Shield Bay.':' Try your ship at the Arrival Dock for another task.');
- return 'Rebuild your ship. Today you can earn the Shield Generator. Finish three Shield tasks.';
+ return 'Choose your first part. Meet Pip in Engine Bay or Coach Rae in Shield Bay. Three tasks earn one part.';
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
@@ -34,18 +62,46 @@ function shieldClue(){
  if(!S.done.battle)return 'In Shield Bay, can you protect the ship on the screen with rocks?';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
 }
-function announceShield(){
- if(!S.kisShield?.notice)return;
- if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open){
-   clearTimeout(announceShield.timer);
-   announceShield.timer=setTimeout(announceShield,300);return;
+function announceAward(){
+ if(!S.kisShield?.notice&&!S.kisEngine?.notice)return;
+ if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
+   clearTimeout(announceAward.timer);
+   announceAward.timer=setTimeout(announceAward,300);return;
  }
- const n=shieldCourse.acknowledge();
+ const engine=!!S.kisEngine?.notice;
+ const n=(engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const news=n===3?'Congratulations! You earned your Shield Generator. See Coach Rae in Shield Bay.':
-   n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
- tSay('Shield Generator · '+n+' of 3 tasks complete. '+news);
+ const part=engine?'Engine Core':'Shield Generator';
+ const news=n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+   engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
+ tSay(part+' · '+n+' of 3 tasks complete. '+news);
+ if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
+}
+function offerPart(course,portrait,report){
+ course.acknowledge();
+ showCoach({...course,atBay:true,portrait,onClose:()=>{
+   refresh();drawStatus();
+   lines=[...lines.slice(-3),{text:report()}];drawLog();
+ }});
+}
+function visitPip(answers){
+ const a=engineCourse.state();
+ if(engineCourse.count()===3&&!a.added){
+    const choose=()=>offerPart(engineCourse,roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
+    return tSay(a.choice?'Pip says, “I saved your engine for you.”':
+      'Pip says, “You earned your Engine Core! It gives your ship the power to start its engine.”',[
+      [a.choice?'See my engine':'Choose my engine',choose,true],
+      ['Talk to Pip',()=>talkToPip(answers)],['Later',()=>{}]]);
+ }
+ talkToPip(answers);
+}
+function talkToPip(answers){
+ const added=engineCourse.state().added;
+ const lead=added?'“Your engine can start! Try it at the dock.”':
+    (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
+ const options=added?[]:[['What can I try?',()=>tSay(engineClue())]];
+ tSay('Pip says, '+lead,[...options,...answers,['Leave',()=>{}]]);
 }
 function visitRae(){
  const a=shieldCourse.state();
@@ -54,11 +110,7 @@ function visitRae(){
    return;
  }
  if(shieldCourse.count()===3){
-   shieldCourse.acknowledge();
-   showCoach({...shieldCourse,atBay:true,portrait:coachPortrait(),onClose:()=>{
-     refresh();drawStatus();
-     lines=[...lines.slice(-3),{text:shieldReport()}];drawLog();
-   }});
+   offerPart(shieldCourse,coachPortrait(),shieldReport);
    return;
  }
  tSay('Coach Rae says, “A shield stops rocks from hitting your ship.” '+shieldReport(),[
@@ -67,19 +119,29 @@ function visitRae(){
    ['Leave',()=>{}]
  ]);
 }
-function shieldEntry(box){
- const a=shieldCourse.state(),n=shieldCourse.count();
- const el=window.document.createElement('section');
- el.className='kis-course';
- if(a.choice)el.innerHTML=exhibitIcon('Shield',a.choice.i);
- const copy=window.document.createElement('div');
- const title=window.document.createElement('strong');
- title.textContent=a.added?'Shield Generator · '+a.count+' of 5 parts added':'Shield Generator · '+n+' of 3 tasks complete';
- copy.append(title,window.document.createElement('br'));
- copy.append(a.added||a.choice?shieldReport():n===3?'See Coach Rae in Shield Bay.':'Three tasks earn one part. You need five parts to fly.');
- el.append(copy);
- box.append(el);
+function courseEntry(box){
+ const list=window.document.createElement('section');
+ list.className='kis-course';
+ const total=window.document.createElement('strong');
+ total.textContent=engineCourse.state().count+' of 5 parts added';
+ list.append(total);
+ for(const [course,title,report,clue] of [
+   [engineCourse,'Engine Core',engineReport,engineClue],
+   [shieldCourse,'Shield Generator',shieldReport,shieldClue]
+ ]){
+   const a=course.state(),n=course.count();
+   const row=window.document.createElement('div');
+   if(a.choice)row.innerHTML=exhibitIcon(course.part,a.choice.i);
+   const copy=window.document.createElement('div');
+   const heading=window.document.createElement('strong');
+   heading.textContent=title+' · '+(a.added?'On your ship':n+' of 3 tasks complete');
+   copy.append(heading,window.document.createElement('br'));
+   copy.append(a.choice?report():n===3?(course===engineCourse?'See Pip in Engine Bay.':'See Coach Rae in Shield Bay.'):clue());
+   row.append(copy);list.append(row);
+ }
+ box.append(list);
  const lead=window.document.getElementById('nextLead');
  if(lead)lead.textContent=missionText();
 }
 creditShield();
+creditEngine();

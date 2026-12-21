@@ -34,7 +34,13 @@ function shipDecals(){
  const n=S.ship||'';
  const title=n?'<g transform="rotate(8 60 45)"><rect x="42" y="40" width="36" height="9" fill="#fff2ce" rx="2" stroke="#71533a" stroke-width=".5"/><text x="60" y="46.5" text-anchor="middle" font-family="system-ui" font-size="5.4" textLength="'+Math.min(32,n.length*3.4)+'" lengthAdjust="spacingAndGlyphs" font-weight="900" fill="#162947">'+esc(n)+'</text></g>':'';
  const generator=field?'<g class="mounted-generator" transform="translate(39 12) scale(.16 .24)">'+exhibitIcon('Shield',field.i).replace('<svg ','<svg width="100" height="100" ')+'</g>':'';
- return title+generator;
+ const core=S.pv?.['Engine Core'];
+ // A mounted reactor sits on the rear housing, away from the name and shield.
+ const engine=core?`<g class="mounted-core" transform="translate(12 24) scale(.21 .30)">
+   <circle cx="50" cy="50" r="48" fill="#0d253b" stroke="${PTIER[core.i][1]}" stroke-width="6"/>
+   ${exhibitIcon('Engine Core',core.i).replace('<svg ','<svg width="100" height="100" ')}
+   </g>`:'';
+ return title+generator+engine;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.

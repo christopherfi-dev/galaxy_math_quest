@@ -13,11 +13,14 @@ function starFace(){
 function inspectStars(){
  const done=trip.log.length===3;
  const started=trip.tries.length||trip.answers[0][0];
- say(done?'Three practice flights! Each light shows one flight. Only Shield tasks earn a part today.':'Try three practice flights. Water keeps the engine cool. Only Shield tasks earn a part today.',[
+ say(done?'All three lights are on! Star Map counts as one Engine task. '+engineReport():
+   'Keep the engine cool all the way home. Each flight lights one lamp. Light all three to finish one Engine task.',[
    [done?'Look back':started?'Keep flying':'Try a flight',()=>{
      say('Star Map');
      starView=mountStarMap($('actions'),trip,roomArt.dockShip,()=>{
-       save();drawFurniture('survey',host.engine.roomEls.ks_survey);
-     });
+       save();
+       if(trip.log.length===3&&!S.done.starmap)creditEngine();
+       drawFurniture('survey',host.engine.roomEls.ks_survey);
+     },()=>engineCourse.count());
    },true],leave]);
 }

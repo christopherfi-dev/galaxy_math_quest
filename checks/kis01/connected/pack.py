@@ -84,7 +84,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False):
          "if (READ.open || widget || FLY || MENU.open || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }")
     once("why: c.why, whyHead: 'How you got it'", """why: n>1 ? [...new Set(owned().filter(k=>k.id===c.id).map(k=>k.why).filter(Boolean))].join(' ') : c.why, whyHead: 'How you got it'""")
     once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
-         'Finish a Shield task to earn a battle card. You can find cards in secret places too.')
+         'Finish an Engine or Shield task to earn a battle card. You can find cards in secret places too.')
     once('Tally · Flight 2','KIS Station')
     once('aria-label="Your mission on Voltara"','aria-label="Your KIS mission"')
     once('id="status" data-m="ship"', 'id="status" hidden')
