@@ -1,5 +1,7 @@
 # From cadet to pilot
 
+**21 December · [Five walk-up displays](../day-review/DISPLAYS.md)** · [First Day](../archive/2026-12-21-display-guide/KIS-First-Day-Displays.html) · [Station](../archive/2026-12-21-display-guide/KIS-Displays.html). Marc’s 2023 Google Site supplied the part comparisons. KIS 07 supplied the updated stats. The guest adds 20 illustrations and an optional explanation. Preserve the physical tasks. The next step remains one complete Shield award on the cadet’s ship, with all three progress counts and a saved choice. No public rollout.
+
 [Conductor](../CONDUCTOR.md) · [Original day](../DAY_AT_KIS.md#11--your-turn) · [Five systems and their current jobs](../ACTIVITY_REVIEW.md) · [What changes can cost a returning pilot](SYSTEMS.md)
 
 ## What the owner wants to keep

@@ -1,5 +1,7 @@
 # Take over KIS Station 07
 
+**21 December · [Five walk-up displays](day-review/DISPLAYS.md)** · [First Day](archive/2026-12-21-display-guide/KIS-First-Day-Displays.html) · [Station](archive/2026-12-21-display-guide/KIS-Displays.html). Marc’s 2023 Google Site supplied the part comparisons. KIS 07 supplied the updated stats. The guest adds 20 illustrations and an optional explanation. Preserve the physical tasks. The next step remains one complete Shield award on the cadet’s ship, with all three progress counts and a saved choice. No public rollout.
+
 **21 December · [Three activities earn a part](day-review/SHIP.md#three-activities-earn-a-part).** Show 1 of 3, 2 of 3 and 3 of 3 for that system. Celebrate the part, offer Standard, Lucky Draw or Later, reveal the saved version and let the player add it. Explain its purpose on the named ship and show the separate total out of five. This sequence still needs integration in the connected walk.
 
 **Latest decision · [From cadet to pilot](day-review/SHIP.md).** Marc wants the cadet to learn and to build a personal ship with five chosen parts. Two fresh AI players on the latest First Day guest could see the repair work but could not tell how it helped their own ships. Next proposal is a working shield choice on the named hull. Graduation and choosing to leave are distinct. No change to gameplay or publication in this review. Previous steps follow.

@@ -1,5 +1,7 @@
 # KIS Station design notebook
 
+**21 December · [Five walk-up displays](day-review/DISPLAYS.md)** · [First Day](archive/2026-12-21-display-guide/KIS-First-Day-Displays.html) · [Station](archive/2026-12-21-display-guide/KIS-Displays.html). Marc’s 2023 Google Site supplied the part comparisons. KIS 07 supplied the updated stats. The guest adds 20 illustrations and an optional explanation. Preserve the physical tasks. The next step remains one complete Shield award on the cadet’s ship, with all three progress counts and a saved choice. No public rollout.
+
 **Latest decision · [From cadet to pilot](day-review/SHIP.md).** Marc wants the cadet to learn and to build a personal ship with five chosen parts. Two fresh AI players on the latest First Day guest could see the repair work but could not tell how it helped their own ships. Next proposal is a working shield choice on the named hull. Graduation and choosing to leave are distinct. No change to gameplay or publication in this review. Previous steps follow.
 
 **20 December · Current private guest at [6381430](https://github.com/christopherfi-dev/galaxy_math_quest/commit/638143014ec3821a11ea4eefbe1e85f495f7dd23)** · [Conductor](CONDUCTOR.md) · [First Day](archive/2026-12-20-bag/KIS-First-Day-Bag.html) · [Station](archive/2026-12-20-bag/KIS-Bag.html) · [Team review and checks](day-review/README.md)
