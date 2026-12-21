@@ -1,6 +1,8 @@
 # Resume Galaxy Math Quest at KIS
 
-**20 December 2026 · Conductor handoff · development branch `codex/tally-build-07`**
+**21 December · [Three activities earn a part](day-review/SHIP.md#three-activities-earn-a-part).** Show 1 of 3, 2 of 3 and 3 of 3 for that system. Celebrate the part, offer Standard, Lucky Draw or Later, reveal the saved version and let the player add it. Explain its purpose on the named ship and show the separate total out of five. This sequence still needs integration in the connected walk.
+
+**21 December 2026 · Conductor handoff · development branch `codex/tally-build-07`**
 
 > Resume as Conductor. Read this page at the current branch head and follow its source links. Start with the ship review and the two fresh player records. Compare the first working shield choice on the named ship before expanding the station.
 

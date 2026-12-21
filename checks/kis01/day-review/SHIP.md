@@ -10,6 +10,25 @@ The orange ship is already waiting at the dock. Treat it as the starting hull. K
 
 “Earn your wings” comes from the [sixth opening page](../connected/opening.js#L3-L9). Here it means graduating from flight school. The older [flight clearance](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L4361) follows the fifth installed part. Keep the pilot free to stay at school or leave for Voltara after the belt warning. A separate wings collectible, exam or sixth requirement has no basis in this decision.
 
+## Three activities earn a part
+
+**Owner clarification · 21 December 2026.** Keep visible progress for each system as the cadet learns, wherever the activities take place. Congratulate the cadet after the third distinct activity. Let them choose the standard version or take their chances in Lucky Draw. Show the result, let the player add it to their own ship, then explain what it does. Keep the explanation available in My ship. This is the design to restore in the connected walk. The wording below is a proposal.
+
+| Moment | Example seen by a cadet |
+|---|---|
+| First Engine Core job | **Engine Core · 1 of 3 activities complete** |
+| Second, even after visiting another room | **Engine Core · 2 of 3 activities complete** |
+| Third | **Engine Core · 3 of 3 activities complete** · “Congratulations! You earned your Engine Core!” |
+| Choose a version | “You can take the Standard Reactor. Or try the Lucky Draw. You might get a stronger one, the same one or a weaker one.” Show only outcomes possible for this draw. Offer **Take the Standard Reactor**, **Lucky Draw** and **Later**. |
+| Reveal | Show the actual version, its picture and its effects. Keep the result if the cadet leaves. Offer **Add to my ship**. |
+| After adding, if this was the first part | “You added the Standard Reactor to Vivid Nova! Your Engine Core starts the engine. You learned how to keep it cool.” **1 of 5 parts added**. Use the actual version, ship name if given, and current total. |
+
+The **three** count completed activities towards this part. The **five** count parts already added to the ship. Finishing a task, receiving a card, earning a part and installing it are different events. Replaying a job cannot advance the count twice. A return to My ship resumes any pending choice or reveal. Preserve the five systems and their different purposes in the table below. Extra practice can exist without silently changing what earns a part. Do not change the existing draw odds or old saves on the strength of this example.
+
+**Reference and gap.** KIS 07 [counts tasks and names the skill on the third](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L2300-L2309), [offers the standard part, draw or deferral](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L4563-L4577) and [counts installed parts](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L4603-L4608). Its third-task message switches to the reward. Marc wants 3 of 3 visible and the purpose explained after adding. Use “added” in student copy. The connected walk inherited code from that client, but its new activities and identity panel do not yet deliver this sequence.
+
+**Acceptance check.** Play the three jobs out of order, with a different system and a replay between them. Check each count and the third-job celebration. Try both choices in separate saves, postpone one, and return after the reveal. Check the added total changes only once. Ask the player to point to the part and explain its job. Keep the decision to launch separate from the fifth addition.
+
 ## What a player can see today
 
 | Moment | Evidence and consequence |
