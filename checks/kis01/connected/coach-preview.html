@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>KIS · Coach Rae’s shield practice</title>
+<style>
+html{color-scheme:dark;background:#07182e}
+body{margin:0;background:radial-gradient(ellipse at 35% 25%,#234676,transparent 69%);display:grid;place-items:center;min-height:100dvh;font:600 18px/1.45 system-ui,sans-serif;color:#f1f7ff}
+main{max-width:430px;text-align:center;padding:16px}
+main img{height:clamp(80px,24dvh,170px)}
+main h1{font-size:clamp(24px,6vw,32px);margin:.25em auto}
+main small{display:block;color:#8be7ec;text-transform:uppercase;letter-spacing:.09em}
+main button{display:block;width:100%;font:inherit;border-radius:14px;min-height:52px;cursor:pointer;margin:.6em 0;background:#153356;border:1px solid #819eba;color:#fff}
+main button#meet{background:#ffda72;color:#152436;border-color:#ffe7ac}
+main p{color:#cbe0fa;font-size:16px}
+/*css*/
+</style></head>
+<body><main>
+<small>Shield Bay · Practice</small>
+<img alt="Coach Rae" id="face">
+<h1 id="status">Meet Coach Rae</h1>
+<p>This practice starts after the three shield jobs. It uses a separate ship and does not change your station game.</p>
+<button type="button" id="meet">Talk to Coach Rae</button>
+<button type="button" id="again">New practice</button>
+</main>
+<script>
+'use strict';
+const portrait=/*portrait*/;
+document.getElementById('face').src=portrait;
+const key='kis-rae-practice-01';
+let S,course;
+/*parts*/
+function savePractice(){try{localStorage.setItem(key,JSON.stringify(S))}catch{}}
+function prepare(fresh){
+ S=null;
+ if(!fresh)try{S=JSON.parse(localStorage.getItem(key))}catch{}
+ if(!S)S={ship:'Vivid Nova',done:{},parts:[],pv:{}};
+ course=shieldAward(S,pvBag,savePractice);
+ course.credit({calib:true,battle:true,grid:true});
+ course.acknowledge();
+}
+function summary(){
+ const {choice,added}=course.state();
+ document.getElementById('status').textContent=added?PVER.Shield[choice.i][0]+' added to Vivid Nova':choice?'Your shield is ready':'Meet Coach Rae';
+}
+function openCoach(){
+ summary();
+ showCoach({...course,portrait,onClose:summary});
+}
+document.getElementById('meet').onclick=openCoach;
+document.getElementById('again').onclick=()=>{prepare(true);openCoach()};
+prepare(false);
+openCoach();
+</script></body></html>

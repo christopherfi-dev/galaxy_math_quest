@@ -62,5 +62,8 @@ function inspectShip(){
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
  const ship=S.ship?'The '+S.ship:'Your ship';
+ if(S.pv?.Shield){
+   return say(ship+' has a new shield. '+shieldReport(),[...choices,leave]);
+ }
  say(ship+' is on the pad. '+(ShuttleRepair.complete(repair)?'Five green lights shine under it.':'A message from Shuttle 3 flashes on the pad.'),[...choices,leave]);
 }

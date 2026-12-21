@@ -8,9 +8,9 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('exhibits','shuttle','share','waves','cargo','photos','sandwich') else
+    p.set_default_timeout(60000 if opts.journey in ('exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('exhibits','day','cannons','shuttle','share','waves','cargo','photos','sandwich') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -91,6 +91,21 @@ def play(p,opts):
         touch(prev+'_'+name)
         room(name)
         check('!READ.open')
+    def wedge(i):
+        import math
+        b=p.locator('.sr-dial').bounding_box()
+        r=min(b['width']/420,b['height']/400)*132
+        a=(i+.5)*math.tau/5
+        p.touchscreen.tap(round(b['x']+b['width']/2+r*math.sin(a)),round(b['y']+b['height']/2-r*math.cos(a)))
+    def units(panel,n):
+        for d in str(n):p.locator(f'{panel} [data-unit="{d}"]').tap()
+    def station(which,choice='Try it'):
+        touch(which);btn(choice)
+        check('document.getElementById("closeLook").open')
+    def tapkey(label):
+        p.locator('#shieldDesk').get_by_role('button',name=label,exact=True).tap()
+    def digits(value):
+        for digit in str(value):tapkey(digit)
     def aim(name):
         finish_text()
         p.tap('#packBtn')
@@ -129,7 +144,7 @@ def play(p,opts):
     if p.locator('#cadpick').is_visible():
         btn('Cadet 8' if opts.journey=='day' else 'Cadet 1')
         btn('Skip')
-        if opts.journey=='day' or (opts.journey=='shuttle' and opts.width==390):p.locator('[data-ship]').first.tap()
+        if opts.journey in ('day','qualify') or (opts.journey=='shuttle' and opts.width==390):p.locator('[data-ship]').first.tap()
         else:btn('Later')
     reset()
     finish_text()
@@ -249,8 +264,81 @@ def play(p,opts):
                 assert earlier==e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
                 print('PASS measured load, changes, resume, two swaps and separate progress')
             go('power')
+        elif opts.journey=='qualify':
+            # One cadet, one continuous walk. Check the words on the actual
+            # reading card after returning from each successful test.
+            def progress(count):
+                btn('Back to dock' if count==1 else 'Back to Shield Bay')
+                check('!document.getElementById("closeLook").open')
+                if opts.prior:
+                    check('!READ.open')
+                    return
+                p.locator('#cardok:enabled').wait_for(state='visible',timeout=12000)
+                check('READ.open')
+                text=' '.join(p.locator('#cardtext p:not(#cardn)').all_inner_texts())
+                photo(f'shield-{count}-of-3')
+                assert 'shield' in text.lower() and f'{count} of 3' in text,text
+                if count==3:assert 'Coach Rae' in text and 'Shield Bay' in text,text
+                print('PASS',text)
+                finish_text()
+            check('!!S.ship')
+            edge(1388,880);btn('Look at the pad');btn('Repair shield')
+            for i in (2,0,2,3,2,3,2,0,2):wedge(i)
+            units('.sr',35);btn('Get energy');btn('Enter a number')
+            units('.sr',7);btn('Send energy');btn('Test shield')
+            check('rehearsal.story.shuttleRepair.phase==="tested"')
+            photo('shuttle-tested');progress(1)
+            go('shield');station('battle')
+            for n in (12,6,30):
+                digits(n);tapkey('Charge');tapkey('Next wave')
+            for _ in range(3):tapkey('Decrease rows')
+            for _ in range(5):tapkey('Increase cells in each row')
+            tapkey('Test shield')
+            check('rehearsal.story.shieldPractice.battle.step===4')
+            photo('four-waves');progress(2)
+            station('grid')
+            units('.eg',12);btn('Check total');btn('Enter a number')
+            units('.eg',4);btn('Check plan');btn('1');btn('Start backup')
+            check('rehearsal.story.shieldPractice.grid.job===0 && rehearsal.story.shieldPractice.grid.step===3')
+            photo('first-backup');progress(3)
+            room('shield')
+            print('PASS Shuttle 3 test, four waves and first grid', 'without notices on prior guest' if opts.prior else 'with all three notices')
+            if not opts.prior:
+                def coach():
+                    person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+                    x,y=point(person['x'],person['y']-person['h']/2)
+                    p.touchscreen.tap(x,y);wait()
+                    p.locator('#coach[open]').wait_for(timeout=8000)
+                def hit(key,value):
+                    p.locator(f'#coach [data-{key}="{value}"]').tap(timeout=6000)
+                def act(value):hit('coach',value)
+                check('S.parts.includes("Shield") && !S.pv?.Shield')
+                coach();photo('meet-rae')
+                assert p.locator('#coach [data-token="3"]').count()==2
+                for i in range(4):hit('shield',i)
+                check('!S.kisShield.choice')
+                act('challenge');photo('fraction')
+                hit('key',2);hit('field','total');hit('key',1);hit('key',0);hit('action','check')
+                assert '20%' in p.locator('#coach').inner_text()
+                p.wait_for_timeout(750);photo('percent')
+                hit('key',4);hit('key',0);hit('action','check')
+                assert '40%' in p.locator('#coach-bonus').inner_text()
+                assert p.locator('#coach [data-token="3"]').count()==4 and not p.locator('#coach [data-token="0"]').count()
+                photo('boost');act('draw');photo('reveal')
+                choice=e('S.kisShield.choice')
+                assert choice['how']=='draw' and choice['i']>0
+                check('!S.pv?.Shield')
+                act('later');wait()
+                coach()
+                assert e('S.kisShield.choice')==choice
+                act('add');photo('installed')
+                assert e('S.pv.Shield.i')==choice['i']
+                assert '1 of 5' in p.locator('#coach').inner_text()
+                act('done');wait();go('dock')
+                check('!!rehearsal.engine.roomEls.ks_dock.querySelector("[data-prop=shield-field]")')
+                photo('protected-ship')
+                print('PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield')
         elif opts.journey=='shuttle':
-            import math
             def state():return e('rehearsal.story.shuttleRepair')
             def pad():
                 edge(1388,880);btn('Look at the pad')
@@ -264,13 +352,7 @@ def play(p,opts):
                        .every(x=>x.offsetWidth>=44&&x.offsetHeight>=44)
                 })()''')
                 photo(step)
-            def wedge(i):
-                b=p.locator('.sr-dial').bounding_box()
-                r=min(b['width']/420,b['height']/400)*132
-                a=(i+.5)*math.tau/5
-                p.touchscreen.tap(round(b['x']+b['width']/2+r*math.sin(a)),round(b['y']+b['height']/2-r*math.cos(a)))
-            def number(n):
-                for d in str(n):p.locator(f'.sr [data-unit="{d}"]').tap()
+            def number(n):units('.sr',n)
             if opts.previous and not state():
                 pad();btn('Try it');photo('old-mat');btn('Back to the room')
                 before=e('rehearsal.story.shipMat')
@@ -517,18 +599,11 @@ def play(p,opts):
         elif opts.journey in ('waves','share'):
             cards=e('S.cards.length')
             go('shield')
-            def tapkey(label):
-                p.locator('#shieldDesk').get_by_role('button',name=label,exact=True).tap()
-            def digits(value):
-                for digit in str(value):tapkey(digit)
             def readout(value):
                 assert p.locator('#shieldAnswer').text_content()==value
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
             def feedback(text):
                 assert text in p.locator('#shieldDesk .sr-feedback').inner_text()
-            def station(which,choice='Try it'):
-                touch(which);btn(choice)
-                check('document.getElementById("closeLook").open')
             if opts.journey=='waves':
                 def screen(stage,rocks,name):
                     check('document.querySelector("#shieldDesk").dataset.wave==="'+stage+'"')
@@ -580,8 +655,7 @@ def play(p,opts):
             else:
                 def saved():return e('rehearsal.story.shieldPractice.grid')
                 def move(n):p.locator('.eg button.eg-row').nth(n).tap()
-                def number(n):
-                    for digit in str(n):p.locator(f'.eg [data-unit="{digit}"]').tap()
+                def number(n):units('.eg',n)
                 def backup(label):
                     check('''(()=>{
                       const d=document.querySelector('#closeLook'),b=d.getBoundingClientRect();
@@ -1818,8 +1892,8 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['exhibits','photos','sandwich','cargo','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
-    args.add_argument('--prior',action='store_true',help='Use the earlier wrench or cargo controls for comparison')
+    args.add_argument('journey',choices=['exhibits','photos','sandwich','cargo','qualify','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('--prior',action='store_true',help='Compare earlier controls or the guest before Shield notices')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')
     args.add_argument('--out',type=Path)
     args.add_argument('--width',type=int,choices=[390,768,1024],default=1024)

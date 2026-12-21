@@ -1,6 +1,7 @@
 // Local blocking study only. Reuse the station classmate renderer for people
 // at work. Their stand-ins never change a real classmate or their rewards.
 const cast={
+ shield:{name:'Coach Rae',look:6,x:764},
  dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
    ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
@@ -28,7 +29,7 @@ function startShift(id){
  let ticks=0;
  const step=()=>{
    const look=crew.look===myCadet()?1:crew.look;
-   const stopped=READ.open||modal.open||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
+   const stopped=READ.open||modal.open||coachOpen()||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    const t=reduced?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
@@ -37,8 +38,8 @@ function startShift(id){
    const nose=id==='dock' && s.armFixed;
    // Nia tests the model ship. Even at the back of her path, her name
    // must clear the wall and she must leave the rack approach open.
-   const start=nose?840:id==='dock'?759:id==='weapons'?734:640;
-   const stride=nose?3:(id==='dock'||id==='weapons')?5:7;
+   const start=id==='shield'?640:nose?840:id==='dock'?759:id==='weapons'?734:640;
+   const stride=id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
    const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=t>=77&&t<105?'back':'front';
    engine.setMates([{id:'worker',look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
@@ -62,6 +63,7 @@ function greet(){
  engine.walkTo(x,nose?918:person.y,()=>{
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
+   if(mouth()==='shield'){visitRae();return}
    tSay(crew.name+' '+crew.question,[...crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]),['Leave',()=>{}]]);
  });
 }

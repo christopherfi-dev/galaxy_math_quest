@@ -11,6 +11,7 @@ function repairShuttle(){
    write(_state,changed){
      save();
      if(!changed||!ShuttleRepair.complete(repair))return;
+     creditShield();
      drawFurniture('dock',host.engine.roomEls.ks_dock);
      lines=[...lines.slice(-3),{text:repair.phase==='tested'?
        'Shuttle 3 passed the shield test.':'Shuttle 3 has a full shield.'}];

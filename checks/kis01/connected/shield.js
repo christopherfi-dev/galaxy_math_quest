@@ -16,6 +16,7 @@ function openField(){
      save();
      if(changed)drawFurniture('shield',host.engine.roomEls.ks_shield);
      if(changed&&m.step===formations.length){
+       creditShield();
        lines=[...lines.slice(-3),{text:'The ship made it through all four waves.'}];
        drawLog();
      }
@@ -35,6 +36,7 @@ function openBackup(){
      if(!changed)return;
      drawFurniture('shield',host.engine.roomEls.ks_shield);
      if(m.step===3){
+       creditShield();
        lines=[...lines.slice(-3),{text:m.job===1?'Cargo ship ready. All 24 cells are working.':'Backup on. All 12 shield cells are working.'}];
        drawLog();
      }

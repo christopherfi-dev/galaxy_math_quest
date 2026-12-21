@@ -19,6 +19,12 @@ function drawCradle(place,x,y,w,h){
         rect(-4.3,-3.9,8.6,8,'#182c41',1.6,ink,.5)+rect(-3,-2.4,6,4.8,(s.shipMat?.done||ShuttleRepair.complete(repair))?'#59ffb4':'#ffd458',1,'#fff4be',.6)+'</g>';
     });
   place('pad',x-45,y+103,w+90,205,1,pad);
+  // Only a part the cadet actually added powers the field around their hull.
+  if(S.pv?.Shield){
+    const c=PTIER[S.pv.Shield.i][1];
+    place('shield-field',x-20,y-15,w+40,h,865,`<path d="M2 75C-1 -4 102 -4 98 75Q55 93 2 75" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="1.4"/>
+      <path d="M10 47Q20 23 46 20" stroke="white" opacity=".7" stroke-width="1.1" fill="none"/>`);
+  }
   const leg=(x,y)=>'<g transform="translate('+x+' '+y+')">'+
     '<ellipse cy="2" rx="11" ry="3" opacity=".7" fill="#061628"/>'+
     path('M-1 -19L-4 0H1L4 -19Z','#8097a4',ink,1)+

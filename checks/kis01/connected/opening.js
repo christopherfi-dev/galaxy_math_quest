@@ -130,6 +130,7 @@ function kisIdentity(){
     <img alt="" src="${roomArt['cadet_'+myCadet()+'_front']}">
     <strong>Your cadet</strong>
     <button class="btn quiet" type="button" data-cadetpick>Change my cadet</button></div>`;
+  kisIdentity.progress?.(box);
   box.querySelector('[data-shipname]').onclick=()=>{if(!widget)kisNames()};
   box.querySelector('[data-cadetpick]').onclick=()=>{if(!widget||widget.kind==='tally')kisChoose(false)};
 }

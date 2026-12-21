@@ -51,6 +51,7 @@ function closeLook(){
  if(modal.open)modal.close();
  selected=null;clearPick();
  leaveSpare();
+ announceShield();
 }
 modal.oncancel=e=>{e.preventDefault();closeLook()};
 closeButton.onclick=closeLook;
@@ -145,7 +146,7 @@ const connection={
    bag=()=>invOpen();
  },
  hidden(id){return !!gates[id]&&!s.seen.includes(id.split('_')[1])},
- paused(){return modal.open||exhibitOpen()},
+ paused(){return modal.open||exhibitOpen()||coachOpen()},
  arrive(rid){
    permit=null;selected=null;
    s.room=local(rid);
@@ -165,6 +166,9 @@ const connection={
    }
  },
  command(text,select){
+   if(mouth()==='shield' && /^(?:talk to |speak to |ask |look at )?(?:coach rae|coach|rae)$/.test(text)){
+     greet();return true;
+   }
    if(mouth()==='dock' && /^(?:open |look at |inspect )?(?:the )?(?:hatch|small door|wing door)$|^look under (?:the )?wing$/.test(text)){
      select(host.world.here('wing'));return true;
    }
@@ -223,5 +227,7 @@ const connection={
    return true;
  }
 };
+kisIdentity.progress=shieldEntry;
 const rehearsal=startWorld(plan,connection);
+if(S.kisOpening==='done')setTimeout(announceShield,500);
 return {...rehearsal,story:s};
