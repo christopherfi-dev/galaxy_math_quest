@@ -37,3 +37,8 @@
  #closeLook .patrol .space button{--size:clamp(48px,8.2vh,58px);font-size:17px}
  #closeLook .patrol .space>div{padding:3px}
 }
+#closeLook .patrol .space{position:relative}
+#closeLook .patrol .space .shot{position:absolute;bottom:0;left:50%;transform-origin:center bottom;width:3px;border-radius:4px;background:white;box-shadow:0 0 8px 2px #48dcff;pointer-events:none;animation:patrolShot .29s ease-out both}
+@keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
+@media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
+#closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}

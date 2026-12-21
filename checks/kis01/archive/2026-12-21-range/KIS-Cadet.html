@@ -1677,6 +1677,11 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  #closeLook .patrol .space button{--size:clamp(48px,8.2vh,58px);font-size:17px}
  #closeLook .patrol .space>div{padding:3px}
 }
+#closeLook .patrol .space{position:relative}
+#closeLook .patrol .space .shot{position:absolute;bottom:0;left:50%;transform-origin:center bottom;width:3px;border-radius:4px;background:white;box-shadow:0 0 8px 2px #48dcff;pointer-events:none;animation:patrolShot .29s ease-out both}
+@keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
+@media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
+#closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
 #closeLook:has(.dock-paper),#closeLook:has(.moon-code){width:min(94vw,490px);padding:clamp(16px,4vw,26px)}
 #closeLook:has(.dock-paper){background:repeating-linear-gradient(transparent 0 30px,#e9d8af70 30px 31px),linear-gradient(125deg,#fff9df,#fff5d1 82%,#f9e8b2);border:3px solid #e0aa4f;color:#172f50;box-shadow:0 12px 35px #06142bb3}
 #closeLook:has(.dock-paper) #msg,#closeLook:has(.moon-code) #msg{display:flex;align-items:center;gap:15px;font-size:clamp(20px,4vw,25px);font-weight:800}
@@ -2791,7 +2796,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   <div id="tbrief" hidden><button id="trailBtn" type="button"><strong>✦ &nbsp; THE LOST SIGNAL &nbsp; / &nbsp; LEADS ›</strong><span id="nextLead"></span></button><button type="button" id="aim" hidden></button></div>
   <form id="say" autocomplete="off">
     <div class="sayrow">
-      <input id="cmd" type="text" maxlength="50" placeholder="Try: look at ship" autocapitalize="off" spellcheck="false" aria-label="What do you do?">
+      <input id="cmd" type="text" maxlength="50" placeholder="Try typing map" autocapitalize="off" spellcheck="false" aria-label="What do you do?">
       <button class="btn quiet" type="button" id="kbt" hidden>Small keys</button>
       <button class="btn" type="submit">Do it</button>
     </div>
@@ -6369,7 +6374,7 @@ function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 const ol = w => { cx.strokeStyle = INK; cx.lineWidth = w || 2; cx.stroke(); };
 const circ = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 7); };
-function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'ossaline' ? osPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'ossaline' ? 'like: look under bench' : S.mode === 'orrindell' ? 'like: look under stone' : 'like: push crate';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
+function setPlace() { const sv = $('stageview'), t = sv && !sv.hidden && sv.dataset.title ? sv.dataset.title : olPicOn() ? widget.pic.title : S.mode === 'intro' ? ['Earth, 2028', 'Earth, 2028', 'Earth, 2028', 'KIS Station', 'KIS Station', 'Five galaxies', 'Lift-off'][S.beat] : S.mode === 'arrive' ? 'KIS Station' : S.mode === 'space' ? (widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space') : S.mode === 'world' ? wKit(WORLD().at).name : S.mode === 'chrono' ? cPlaceName() : S.mode === 'xylo' ? xPlaceName() : S.mode === 'len' ? lPlaceName() : S.mode === 'star' ? sPlaceName() : S.mode === 'tally' ? tPlaceName() : S.mode === 'tamber' ? tmPlaceName() : S.mode === 'ossaline' ? osPlaceName() : S.mode === 'orrindell' ? orPlaceName() : S.mode === 'planet' ? VSC[V().sc].name : ROOMS[S.room].name; if (t !== placeText) { drawWords(); placeText = t; $('place').textContent = t; $('t_now').textContent = 'You are in: ' + t; $('cmd').placeholder = S.mode === 'space' ? 'like: fly to numerix' : S.mode === 'planet' ? 'like: talk butterfly' : S.mode === 'chrono' ? (C().at === 'map' ? 'like: go north' : 'like: talk keeper') : S.mode === 'world' ? 'like: touch rock' : S.mode === 'len' ? 'like: talk measuronian' : S.mode === 'xylo' ? 'like: look giant' : S.mode === 'star' ? 'like: look thermometer' : S.mode === 'tamber' ? 'like: look under mat' : S.mode === 'ossaline' ? 'like: look under bench' : S.mode === 'orrindell' ? 'like: look under stone' : 'Try typing map';      /* [135.3] Tamber's own example (found playing: it said push crate) */ } }
 function tState(c) { if (c.t === 'void') return 0; if (!S.poster && c.rooms.length && c.rooms.every(r => ROOMS[r].secret) && c !== G[14][15]) return 0;   /* the dark passage is not drawn at all, so its shape gives nothing away */ if (!c.rooms.some(r => S.seen.includes(r))) return c.rooms.some(r => !ROOMS[r].secret) ? 1 : 0; return c.rooms.includes(S.room) ? 3 : 2; }
 
 function drawFloor(x, y) {
@@ -23455,7 +23460,7 @@ function startWorld(spec, scene=null) {
   caseLead=()=>current().readyHint && Object.values(edges[state.room]).every(s=>world.canPass(s.id))
     ? current().readyHint : current().hint || spec.hint;
   tCall=()=>tSay(spec.control,[['Goodbye',()=>tSay('Control out.')]]);
-  drawMission=()=>{ $('mission').textContent=spec.mission; };
+  drawMission=()=>{const el=$('mission');el.hidden=false;el.setAttribute('aria-label','Your KIS mission');el.textContent=spec.mission;};
   $('tbrief').hidden=false;
   $('nextLead').textContent=spec.mission;
   $('trailBtn').querySelector('strong').textContent=spec.name;
@@ -24069,7 +24074,9 @@ function moonLocker(){
    const digits=field.value.trim();
    if(!/^[0-9]{1,2}$/.test(digits))return say('The lock needs one or two digits.',[['Try again',moonLocker],leave]);
    if(Number(digits)!==s.stackRows*s.stackAcross)return say('The door stays shut. A yellow moon shines above the lock.',[['Try again',moonLocker],leave]);
-   s.open=true;show();touch('locker');
+   s.open=true;
+   lines=[...lines.slice(-3),{text:'Click! The moon locker opens.'}];drawLog();
+   show();touch('locker');
  };
  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();present(unlock)}};
  button('Open',unlock,undefined,true);button('Leave',idle);
@@ -27154,12 +27161,13 @@ function mountRange(root,grid,{write,leave}){
     'Tap the odd numbers to fire. Let the even ones pass. They’re our ships!';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
-   advance.textContent=help?'Back to flight':grid.open?(grid.tested?'Test again':'Test cannons'):
+   advance.textContent=help?'Back to the test':grid.open?(grid.tested?'Fire again':'Test cannons'):
     grid.mistake?'Try this group again':'Let them pass';
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
    if(grid.open){
      space.innerHTML=rangePicture(grid,false,shot);
-     say(grid.tested?'Both shots hit their targets. You got two gold stars!':'Try a test shot with both cannons.');
+     say(grid.tested?'Both shots hit their targets. You got two gold stars!':
+       grid.heldLast?'You let all six ships pass safely. Try both cannons now.':'Try a test shot with both cannons.');
      return;
    }
    say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
@@ -27176,6 +27184,15 @@ function mountRange(root,grid,{write,leave}){
        if(!odd(id)){
          grid.mistake=grid.nums[id]+' is even. The safety switch stopped your shot. Let that ship pass.';
          write(grid);update();return;
+       }
+       if(!paused){
+         const stage=space.getBoundingClientRect(),target=b.getBoundingClientRect();
+         const dx=target.x+target.width/2-stage.x-stage.width/2,dy=target.y+target.height/2-stage.bottom;
+         const flash=window.document.createElement('i');
+         flash.className='shot';
+         flash.style.height=Math.hypot(dx,dy)+'px';
+         flash.style.transform='rotate('+Math.atan2(dx,-dy)+'rad)';
+         space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
        notice='Hit! '+grid.nums[id]+' is odd.';
@@ -27220,8 +27237,9 @@ function mountRange(root,grid,{write,leave}){
        grid.mistake=grid.nums[missed]+' flew past. It ends in '+grid.nums[missed]%10+', so it’s odd.';
        write(grid);update();return;
      }
-     notice=current().some(odd)?'Our ships got through safely. Here comes the next group!':
-       'All six were even. Good call holding your fire!';
+     grid.heldLast=!current().some(odd);
+     notice=grid.heldLast?'You let all six ships in the last group pass safely!':
+       'Our ships got through safely. Here comes the next group!';
      grid.round++;
      if(grid.round===grid.groups.length)grid.open=true;
    }
@@ -27915,7 +27933,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
      const n=blue+gold;
      row.className='eg-row '+style;
      const label=name==='D off'?'D is off. '+gold+' gold cells left to move':
-       name+', '+n+' cells'+(gold?', including '+gold+' gold':'')+(action?'. Add a cell':'');
+       name+', '+n+' cells'+(gold&&(m.step!==2||help)?', including '+gold+' gold':'')+(action?'. Add a cell':'');
      row.setAttribute('aria-label',label);
      const cells=Array.from({length:n},(_,i)=>'<i class="eg-cell'+(i>=blue?' eg-new':'')+'"></i>').join('');
      row.innerHTML='<strong>'+name+'</strong><span class="eg-cells">'+cells+'</span>'+
@@ -28601,7 +28619,7 @@ function mugChoice(){
  }]),['Not now',idle]]);
 }
 function bea(){
- const photos=s.seenPhoto?[['The old photo',camera]]:[];
+ const photos=s.seenPhoto?[[s.newPhoto?'Our new photo':'The old photo',camera]]:[];
  say(s.newPhoto?'Bea grins. “I finally got to fly the ship, and you sat right beside me!”':
    s.mug?'Bea waves as you come in. “I can always tell which mug is yours now!”':
    'Bea sets down her towel. “I saved that present with the red bow for you.”',[
@@ -28619,7 +28637,7 @@ function oldPhoto(){
 }
 function joPhoto(){
  say('“That’s me wearing the cooking pot! Pip and Nia got to the helmets before I did.”',[
-   ['Who took the picture?',()=>say('“Bea took that photo. She was always behind the camera, so we never got a picture of her.”')],leave]);
+   ['Who took the picture?',()=>say('“Bea took that photo. She wanted a turn at the wheel, but someone had to hold the camera!”')],leave]);
 }
 function camera(){
  if(s.newPhoto)return newPhoto();
@@ -28651,7 +28669,7 @@ function tiltJar(){
 const salReplies={
  'I see green dots.':'I’ll draw those dots for Earth. I wonder what they are. Could they be alive?',
  'Are there trees?':'Yes! I sat under one to dry my socks. Look up the hill in my photo.',
- 'Can we test another spot?':'Yes! I’ll mark the far shore on my map. I wonder if the water is green there too.'
+ 'Can we test another spot?':'Yes! Let’s try the far shore. What do you think we’ll find there?'
 };
 function askSal(){
  const reply=salReplies[s.report]||'I brought that jar back from the island. I’m checking the map now.';
@@ -30974,9 +30992,11 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
    feedback.textContent=labels[active]+' '+(value||'blank')+(active==='percent'&&value?'%':'')+'.'+prompt;
  }
- function example(){
+ function example(equal=false){
    board.dataset.step='example';
-   find('.chance-story').textContent='Yes! Here’s your chance of gold.';
+   find('.chance-story').textContent=equal?
+     'Yes! '+values.gold+' out of '+values.total+' is the same chance. Here are our cards.':
+     'Yes! Here’s your chance of gold.';
    find('.chance-question').innerHTML=`<div class="chance-equation"><span>${gold} out of ${total}</span> = <strong>${gold*10}%</strong></div>`;
    feedback.textContent='Each card has a 10% chance.';
    const turn=root.ownerDocument.createElement('button');
@@ -31028,6 +31048,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    }
    if(values.gold==='')return select('gold','How many gold stars do you see?');
    if(values.total==='')return select('total','How many cards are there in all?');
+   if(Number(values.total)>0&&values.total!==String(total)&&Number(values.gold)*total===Number(values.total)*gold)return example(true);
    if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
    if(values.total!==String(total)){
      // Make a fresh entry visible, preserving the child's star marks and numerator.
@@ -31500,7 +31521,7 @@ function talkToPip(answers){
  const added=engineCourse.state().added;
  const lead=added?'“Your engine can start! Try it at the dock.”':
     (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
- const options=added?[]:[['What can I try?',()=>tSay(engineClue())]];
+ const options=added||engineCourse.count()===3?[]:[['What can I try?',()=>tSay(engineClue())]];
  tSay('Pip says, '+lead,[...options,...answers,['Leave',()=>{}]]);
 }
 function visitRae(){

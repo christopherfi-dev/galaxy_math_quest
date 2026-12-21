@@ -54,10 +54,11 @@ with sync_playwright() as pw:
     p.tap('#moreBtn');p.tap('#acts');p.tap('#writeBtn')
     cmd=p.locator('#cmd')
     print('Example',cmd.get_attribute('placeholder'))
-    cmd.fill('look at ship');cmd.press('Enter');p.wait_for_timeout(4900)
+    assert cmd.get_attribute('placeholder')=='Try typing map'
+    cmd.fill('map');cmd.press('Enter');p.wait_for_timeout(640)
     shot('typed')
-    assert p.evaluate('READ.open')
-    dismiss()
+    p.get_by_role('button',name='Close map',exact=True).tap(timeout=4000)
+    p.wait_for_timeout(450)
     walk('note');shot('note');fits();tap('Back to the room')
     walk('locker');shot('locker');fits()
     tap('Open');tap('Try again')
@@ -67,10 +68,12 @@ with sync_playwright() as pw:
     code=str(p.evaluate('rehearsal.story.stackAcross*rehearsal.story.stackRows'))
     field.fill(code.zfill(2));tap('Open');tap('Leave')
     assert p.evaluate('rehearsal.story.open&&!rehearsal.story.taken.magnet')
+    shot('opened')
+    assert 'The door stays shut' not in p.locator('body').inner_text()
     walk('dock_nav');walk('nav_launch');walk('drones')
     shot('test');fits()
     assert p.locator('.patrol .pause').inner_text()=='Move targets'
-    tap('Help');shot('help');fits();tap('Back to flight')
+    tap('Help');shot('help');fits();tap('Back to the test')
     for el in p.locator('.patrol .space button').all():
         if int(el.inner_text())%2==0:el.tap();break
     shot('hold');fits()

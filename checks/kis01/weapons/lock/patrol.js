@@ -52,12 +52,13 @@ function mountRange(root,grid,{write,leave}){
     'Tap the odd numbers to fire. Let the even ones pass. They’re our ships!';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
-   advance.textContent=help?'Back to flight':grid.open?(grid.tested?'Test again':'Test cannons'):
+   advance.textContent=help?'Back to the test':grid.open?(grid.tested?'Fire again':'Test cannons'):
     grid.mistake?'Try this group again':'Let them pass';
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
    if(grid.open){
      space.innerHTML=rangePicture(grid,false,shot);
-     say(grid.tested?'Both shots hit their targets. You got two gold stars!':'Try a test shot with both cannons.');
+     say(grid.tested?'Both shots hit their targets. You got two gold stars!':
+       grid.heldLast?'You let all six ships pass safely. Try both cannons now.':'Try a test shot with both cannons.');
      return;
    }
    say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
@@ -74,6 +75,15 @@ function mountRange(root,grid,{write,leave}){
        if(!odd(id)){
          grid.mistake=grid.nums[id]+' is even. The safety switch stopped your shot. Let that ship pass.';
          write(grid);update();return;
+       }
+       if(!paused){
+         const stage=space.getBoundingClientRect(),target=b.getBoundingClientRect();
+         const dx=target.x+target.width/2-stage.x-stage.width/2,dy=target.y+target.height/2-stage.bottom;
+         const flash=window.document.createElement('i');
+         flash.className='shot';
+         flash.style.height=Math.hypot(dx,dy)+'px';
+         flash.style.transform='rotate('+Math.atan2(dx,-dy)+'rad)';
+         space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
        notice='Hit! '+grid.nums[id]+' is odd.';
@@ -118,8 +128,9 @@ function mountRange(root,grid,{write,leave}){
        grid.mistake=grid.nums[missed]+' flew past. It ends in '+grid.nums[missed]%10+', so it’s odd.';
        write(grid);update();return;
      }
-     notice=current().some(odd)?'Our ships got through safely. Here comes the next group!':
-       'All six were even. Good call holding your fire!';
+     grid.heldLast=!current().some(odd);
+     notice=grid.heldLast?'You let all six ships in the last group pass safely!':
+       'Our ships got through safely. Here comes the next group!';
      grid.round++;
      if(grid.round===grid.groups.length)grid.open=true;
    }

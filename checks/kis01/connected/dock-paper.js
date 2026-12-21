@@ -27,7 +27,9 @@ function moonLocker(){
    const digits=field.value.trim();
    if(!/^[0-9]{1,2}$/.test(digits))return say('The lock needs one or two digits.',[['Try again',moonLocker],leave]);
    if(Number(digits)!==s.stackRows*s.stackAcross)return say('The door stays shut. A yellow moon shines above the lock.',[['Try again',moonLocker],leave]);
-   s.open=true;show();touch('locker');
+   s.open=true;
+   lines=[...lines.slice(-3),{text:'Click! The moon locker opens.'}];drawLog();
+   show();touch('locker');
  };
  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();present(unlock)}};
  button('Open',unlock,undefined,true);button('Leave',idle);

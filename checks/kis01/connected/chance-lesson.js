@@ -106,9 +106,11 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
    feedback.textContent=labels[active]+' '+(value||'blank')+(active==='percent'&&value?'%':'')+'.'+prompt;
  }
- function example(){
+ function example(equal=false){
    board.dataset.step='example';
-   find('.chance-story').textContent='Yes! Here’s your chance of gold.';
+   find('.chance-story').textContent=equal?
+     'Yes! '+values.gold+' out of '+values.total+' is the same chance. Here are our cards.':
+     'Yes! Here’s your chance of gold.';
    find('.chance-question').innerHTML=`<div class="chance-equation"><span>${gold} out of ${total}</span> = <strong>${gold*10}%</strong></div>`;
    feedback.textContent='Each card has a 10% chance.';
    const turn=root.ownerDocument.createElement('button');
@@ -160,6 +162,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    }
    if(values.gold==='')return select('gold','How many gold stars do you see?');
    if(values.total==='')return select('total','How many cards are there in all?');
+   if(Number(values.total)>0&&values.total!==String(total)&&Number(values.gold)*total===Number(values.total)*gold)return example(true);
    if(values.gold!==String(gold))return select('gold','Try Gold again. Count just the stars.');
    if(values.total!==String(total)){
      // Make a fresh entry visible, preserving the child's star marks and numerator.

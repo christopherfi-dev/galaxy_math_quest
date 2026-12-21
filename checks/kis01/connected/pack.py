@@ -94,7 +94,8 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
          'Finish an Engine or Shield task to earn a battle card. You can find cards in secret places too.')
     if painted:
-        once('placeholder="like: push crate"','placeholder="Try: look at ship"')
+        once('placeholder="like: push crate"','placeholder="Try typing map"')
+        once("'like: push crate'", "'Try typing map'")
         # The legacy teacher notes reveal secrets and refer to a different game.
         once('id="m_teacher">Teacher', 'id="m_teacher" hidden inert style="display:none">Teacher')
     once('Tally · Flight 2','KIS Station')
@@ -166,6 +167,10 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
         assert scene.count(hook)==1
         scene=scene.replace(hook,(here/'paint/people.js').read_text()+'\n'+hook)
     once('netWhenIn(caseInit);',controls+'\n'+(here/'opening.js').read_text()+'\n'+adapter+source_js+'\n'+scene+'\n})(card,save);kisBegin();')
+    if painted:
+        # Restore the visible panel as well as its words after either boot path.
+        once("drawMission=()=>{ $('mission').textContent=spec.mission; };",
+             "drawMission=()=>{const el=$('mission');el.hidden=false;el.setAttribute('aria-label','Your KIS mission');el.textContent=spec.mission;};")
     if breakfast:
         # The art study has a separate pilot and story slot. No existing
         # cadet is relocated and the normal arrival sequence is unchanged.

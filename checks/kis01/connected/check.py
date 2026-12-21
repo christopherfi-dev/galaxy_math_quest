@@ -2050,7 +2050,7 @@ def play(p,opts):
                 btn('New photo');btn('Leave')
                 p.reload(timeout=120000);reset()
                 check('rehearsal.story.newPhoto&&!rehearsal.story.taken.copy&&!rehearsal.story.unlocked')
-                touch('bea');btn('The old photo');photo('kept')
+                touch('bea');btn(re.compile('^(The old photo|Our new photo)$'));photo('kept')
                 print('PASS both directions, no copy, Bea before Jo, delayed invitation, both photos and return')
             else:
                 btn('Take a copy');check('rehearsal.story.taken.copy')

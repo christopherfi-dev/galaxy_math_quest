@@ -45,7 +45,7 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state):
     advance();inspect('miss')
     assert 'flew past' in state()['mistake']
     advance()
-    btn('Help');inspect('help');btn('Back to flight')
+    btn('Help');inspect('help');btn('Back to the test')
     btn('Pause motion');x=positions();p.wait_for_timeout(320)
     assert positions()==x
     btn('Move targets')
@@ -65,6 +65,6 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state):
     inspect('unlock');keep()
     btn('Test cannons');p.wait_for_timeout(790);inspect('stars')
     assert state()['tested'] and board.locator('.rangeStar').count()==2
-    keep();btn('Test again');btn('Back to Launch Bay');stand()
+    keep();btn('Fire again');btn('Back to Launch Bay');stand()
     assert p.evaluate('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
     print('Passed groups',counts,'and replay. Both stars, no launch or part credit.')

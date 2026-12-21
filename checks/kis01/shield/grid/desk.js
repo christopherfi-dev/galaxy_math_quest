@@ -74,7 +74,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
      const n=blue+gold;
      row.className='eg-row '+style;
      const label=name==='D off'?'D is off. '+gold+' gold cells left to move':
-       name+', '+n+' cells'+(gold?', including '+gold+' gold':'')+(action?'. Add a cell':'');
+       name+', '+n+' cells'+(gold&&(m.step!==2||help)?', including '+gold+' gold':'')+(action?'. Add a cell':'');
      row.setAttribute('aria-label',label);
      const cells=Array.from({length:n},(_,i)=>'<i class="eg-cell'+(i>=blue?' eg-new':'')+'"></i>').join('');
      row.innerHTML='<strong>'+name+'</strong><span class="eg-cells">'+cells+'</span>'+

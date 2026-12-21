@@ -1,0 +1,8 @@
+0 0 False Try Gold again. Count just the stars.
+1 4 False Try Gold again. Count just the stars.
+1 5 True Each card has a 10% chance.
+2 10 True Each card has a 10% chance.
+4 20 True Each card has a 10% chance.
+Dial 0 Each row will have 4 cells. Look at row A. How many extra cells for A? Set the dial. Before, 3 cells. Backup, 4 cells 
+Dial 1 Compare row A before and after. How many extra cells for A? Set the dial. Before, 6 cells. Backup, 8 cells 
+PASS equivalent fractions, percent still required, both read-aloud comparisons

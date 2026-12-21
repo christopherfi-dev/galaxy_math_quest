@@ -313,7 +313,7 @@ function mugChoice(){
  }]),['Not now',idle]]);
 }
 function bea(){
- const photos=s.seenPhoto?[['The old photo',camera]]:[];
+ const photos=s.seenPhoto?[[s.newPhoto?'Our new photo':'The old photo',camera]]:[];
  say(s.newPhoto?'Bea grins. “I finally got to fly the ship, and you sat right beside me!”':
    s.mug?'Bea waves as you come in. “I can always tell which mug is yours now!”':
    'Bea sets down her towel. “I saved that present with the red bow for you.”',[
@@ -331,7 +331,7 @@ function oldPhoto(){
 }
 function joPhoto(){
  say('“That’s me wearing the cooking pot! Pip and Nia got to the helmets before I did.”',[
-   ['Who took the picture?',()=>say('“Bea took that photo. She was always behind the camera, so we never got a picture of her.”')],leave]);
+   ['Who took the picture?',()=>say('“Bea took that photo. She wanted a turn at the wheel, but someone had to hold the camera!”')],leave]);
 }
 function camera(){
  if(s.newPhoto)return newPhoto();
@@ -363,7 +363,7 @@ function tiltJar(){
 const salReplies={
  'I see green dots.':'I’ll draw those dots for Earth. I wonder what they are. Could they be alive?',
  'Are there trees?':'Yes! I sat under one to dry my socks. Look up the hill in my photo.',
- 'Can we test another spot?':'Yes! I’ll mark the far shore on my map. I wonder if the water is green there too.'
+ 'Can we test another spot?':'Yes! Let’s try the far shore. What do you think we’ll find there?'
 };
 function askSal(){
  const reply=salReplies[s.report]||'I brought that jar back from the island. I’m checking the map now.';
