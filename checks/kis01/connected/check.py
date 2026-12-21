@@ -1128,7 +1128,7 @@ def play(p,opts):
                     Object.assign(TS(),{x,y,layout});window.save();
                 }''',[layout,x,y])
                 p.reload(timeout=45000);reset()
-                check('TS().layout===3 && rehearsal.story.open && rehearsal.story.knowsKnock')
+                check('TS().layout===(roomArt.sizes?4:3) && rehearsal.story.open && rehearsal.story.knowsKnock')
                 check('rehearsal.story.stackAcross===4 && !rehearsal.story.taken.magnet')
                 assert e('[TS().x,TS().y]')==dest,(x,y,dest,e('[TS().x,TS().y]'))
                 print('restored',layout,x,y,dest)
@@ -1161,7 +1161,7 @@ def play(p,opts):
             }''')
             p.reload(timeout=45000);reset()
             check('rehearsal.story.stackRows===3 && rehearsal.story.stackAcross===3')
-            check('TS().layout===3 && TS().x===470 && TS().y===617')
+            check('TS().layout===(roomArt.sizes?4:3) && TS().x===470 && TS().y===617')
         elif opts.journey=='jo':
             touch('jo');photo('hello');btn('Your first ship?');btn('Did it fly?')
             btn('Back');btn('Why two taps?');photo('knocks');btn('Leave')

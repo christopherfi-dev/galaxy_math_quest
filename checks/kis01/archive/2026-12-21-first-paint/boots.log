@@ -1,0 +1,16 @@
+dock_mess ['ks_mess', None]
+mine ['ks_mess', None]
+[4, 'ks_mess', 1000, 840, 'Fish']
+PASS layout 3 to 4, clear of booth, retained mug
+C1 {'B1_1': [726, 866, 155], 'C1_1': [726, 851, 35], 'C1_2': [736, 861, 28], 'C1_3': [746, 831, 26], 'C1_4': [756, 841, 25], 'C1_7': [861, 866, 6], 'C1_6': [851, 856, 4], 'C1_5': [846, 846, 1], 'C1_8': [831, 836, 6]}
+mess_survey ['ks_survey', None]
+survey_launch ['ks_launch', None]
+radio ['ks_launch', 'heard']
+launch_survey ['ks_survey', 'heard']
+survey_mess ['ks_mess', 'heard']
+worker ['ks_mess', 'heard']
+mess_dock ['ks_dock', 'found']
+dock_mess ['ks_mess', 'found']
+C2 {'B1_5': [726, 866, 151], 'C2_1': [726, 851, 34], 'C2_2': [736, 861, 33], 'C2_3': [746, 831, 22], 'C2_4': [756, 841, 25], 'C2_5': [861, 866, 8], 'C2_6': [851, 856, 8], 'C2_7': [841, 846, 8], 'C2_8': [836, 836, 3]}
+worker ['ks_mess', 'found']
+PASS red lace story, both walking sheets, save, unchanged cadet and rewards

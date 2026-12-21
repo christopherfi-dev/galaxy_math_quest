@@ -62,7 +62,7 @@ def journey(b,width,height,choice,early):
     assert e('held("badge")&&s.newPhoto&&s.moved&&s.light')
     assert e('held("copy")')!=early
     go('tunnel');go('dock');go('mess')
-    if early:spot('photo');press('Turn the photo')
+    if early:spot('photo');press('Rotate the photo')
     go('survey');spot('sample');press('Tilt the jar');press('Back')
     press('Ask Sal');press('See the shore');press('Back');press('Leave a note')
     press('Are there trees?');go('mess');spot('photo');p.reload();go('survey');spot('sample')

@@ -62,7 +62,7 @@ def visit(browser, guest, out):
     walk('dock_mess')
     walk('photo')
     check(['A7'], 'kit', sideways=True)
-    tap('Turn the photo')
+    tap('Rotate the photo')
     check(['A7'], 'island')
     tap('Back to the room')
     p.evaluate('rehearsal.story.seenPhoto=true')

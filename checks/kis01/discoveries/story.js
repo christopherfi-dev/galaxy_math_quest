@@ -215,7 +215,7 @@ function touch(id){
  case 'print':return oldPhoto();
  case 'photo':
    s.aerial=true;save();
-   say('Kit wrote “Trees?” on the back.',[['Turn the photo',()=>{say('The island looks like a bent finger.');picture(art('photo',s))}],leave]);
+   say('Kit wrote “Trees?” on the back.',[['Rotate the photo',()=>{say('The island looks like a bent finger.');picture(art('photo',s))}],leave]);
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
  case 'kit':{
    const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. What do you think?”',[leave])]]:[];
@@ -224,7 +224,7 @@ function touch(id){
  }
  case 'parcel':
    if(s.unwrapped)return s.taken.string?say('Kit saved you half.'):offer(id,'The blue string is still here.');
-   return say('Blue string holds the paper shut.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
+   return say('Blue string ties Kit’s lunch bag shut.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
  case 'sample':return fieldReport();
  case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');
  case 'well':return s.raised?offer(id,'A steel key lies on the edge. A tiny cup is cut into it.'):say('A little key shines at the bottom. Your hand can’t reach it.',[['Look closer',()=>say('It’s a long way down. There’s a tiny cup on the key.')],leave]);
@@ -249,9 +249,9 @@ function touch(id){
  }
  }
 }
-function lunch(){s.heardLunch=true;save();say('“Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
+function lunch(){s.heardLunch=true;save();say('Kit says, “Cheese again. I wish I had some mustard.”',[['Can I see your drawing?',drawing],leave])}
 function knot(){
- say('“Pull the loop and it comes undone. I can do it with one hand!”',[
+ say('Kit says, “Pull the loop. I can untie it with one hand!”',[
    ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);
 }
 function drawing(){

@@ -1,0 +1,31 @@
+# e10967c4356410556216a931903fc1f49354489a91ffbcbc03da0c819726ebb9 1024 768
+000.jpg	start
+001.jpg	tap 855 540;wait 500
+002.jpg	wait 100
+003.jpg	tap 632 718;wait 1200
+004.jpg	tap 322 656;wait 1200
+005.jpg	tap 742 710;wait 300;tap 957 37;wait 250
+006.jpg	tap 907 131;tap 506 203;wait 1700
+007.jpg	wait 150
+008.jpg	tap 470 189;wait 1650
+009.jpg	tap 344 708;wait 350
+010.jpg	tap 339 498;tap 720 179;wait 1400
+011.jpg	wait 200
+012.jpg	tap 300 681;wait 450
+013.jpg	tap 288 609;tap 755 427;wait 1700
+014.jpg	tap 307 717;wait 350
+015.jpg	tap 741 708;tap 890 301;wait 1780
+016.jpg	tap 407 190;wait 1200
+017.jpg	tap 281 716;wait 250
+018.jpg	tap 361 710;wait 250
+019.jpg	tap 340 486;wait 250
+020.jpg	tap 248 493;tap 530 186;wait 1300
+021.jpg	wait 100
+022.jpg	tap 404 655;wait 280
+023.jpg	tap 245 502;tap 282 658;wait 600
+024.jpg	tap 245 491;tap 536 658;wait 420
+025.jpg	tap 308 665;wait 300
+026.jpg	tap 263 709;tap 716 660;tap 667 660;wait 470
+027.jpg	wait 140
+028.jpg	tap 358 711;wait 620
+029.jpg	tap 262 716;tap 670 446;wait 1580

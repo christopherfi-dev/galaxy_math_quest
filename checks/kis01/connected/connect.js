@@ -162,6 +162,9 @@ const connection={
  paused(){return modal.open||exhibitOpen()||coachOpen()},
  arrive(rid){
    permit=null;selected=null;
+   // Close the previous room’s caption without interrupting a reading card
+   // or discarding a message that has another page.
+   if(roomArt.sizes && !READ.open && !SAYQ.length){lines.length=0;drawLog()}
    s.room=local(rid);
    if(!s.seen.includes(s.room))s.seen.push(s.room);
    save();refresh();startShift(s.room);

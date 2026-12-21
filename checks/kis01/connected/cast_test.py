@@ -68,7 +68,7 @@ def visit(browser, question=None):
         assert not page.get_by_text('They found a boot', exact=False).count()
         tap('Leave')
         walk('photo')
-        tap('Turn the photo')
+        tap('Rotate the photo')
         tap('Back to the room')
     walk('mess_survey')
     reload()
