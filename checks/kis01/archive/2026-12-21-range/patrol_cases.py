@@ -42,9 +42,12 @@ with sync_playwright() as pw:
           q('.again').click();ok(v.practice&&!v.practice.open&&v.tested,'start replay');
           for(let i=0;i<6;i++){
             open(v);
+            ok(q('.gold').innerText==='Fire again'&&q('.again').innerText==='Resume practice','original cannons available');
+            q('.again').click();ok(v.practice.round===i,'resume saved practice');
             for(const b of root.querySelectorAll('.space button'))if(Number(b.textContent)%2)b.click();
             q('.gold').click();
           }
+          ok(q('.reply').innerText.includes('still here'),'no new award');
           ok(v.tested&&!v.practice&&v.passed&&v.open&&nums===JSON.stringify(v.nums),'preserve unlock and stars');
         }
         for(const tested of [false,true]){

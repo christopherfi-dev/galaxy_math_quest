@@ -1,9 +1,9 @@
 // The same personal set of numbers survives upgrades, practice and reloads.
 // New groups preserve earlier correct selections and any completed test.
-function mountRange(root,saved,{write,leave}){
+function mountRange(root,saved,{write,leave},resume=false){
  // A cadet who opened the old number lock can still try the new activity.
  // Preserve any unlock, stars and the original draw during a replay.
- let grid=saved.practice||saved;
+ let grid=resume?saved.practice:saved;
  const speaker=window.speechSynthesis,stop=()=>speaker?.cancel();
  const $=q=>root.querySelector(q);
  const odd=k=>grid.nums[k]%2===1;
@@ -51,7 +51,7 @@ function mountRange(root,saved,{write,leave}){
    space.hidden=help;$('.lesson').hidden=!help;
    const passed=!!grid.groups||grid.passed;
    $('.again').hidden=!grid.open;
-   $('.again').textContent=passed?'Practise again':'Try moving targets';
+   $('.again').textContent=saved.practice?'Resume practice':passed?'Practise again':'Try moving targets';
    $('header span').textContent=grid.open?(passed?'Passed':'Unlocked'):count();
    $('.brief').textContent=help?'Which numbers are odd?':grid.open?
     (passed?'You kept our ships safe! ':'')+'Both practice cannons are ready.':
@@ -63,7 +63,7 @@ function mountRange(root,saved,{write,leave}){
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
    if(grid.open){
      space.innerHTML=rangePicture(grid,false,shot);
-     say(grid.tested?'Both shots hit their targets. You got two gold stars!':
+     say(grid.tested?(shot?'Both shots hit their targets. You got two gold stars!':'Your two gold stars are still here. Want to fire again?'):
        grid.heldLast?'You let all six ships pass safely. Try both cannons now.':'Try a test shot with both cannons.');
      return;
    }
@@ -114,8 +114,8 @@ function mountRange(root,saved,{write,leave}){
  $('.exit').onclick=leave;
  $('.again').onclick=()=>{
    stop();
-   saved.practice={...makeLock(),paused};
-   mountRange(root,saved,{write,leave});
+   if(!saved.practice)saved.practice={...makeLock(),paused};
+   mountRange(root,saved,{write,leave},true);
    root.querySelector('h2').focus({preventScroll:true});
  };
  pause.onclick=()=>{paused=!paused;grid.paused=paused;motion();write(grid)};

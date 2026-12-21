@@ -1,2 +1,2 @@
-{'trials': 100, 'groupWithNoShot': [0, 18, 25, 13, 28, 16]}
+{'trials': 100, 'groupWithNoShot': [0, 16, 21, 25, 20, 18]}
 PASS old selections, old completions, 600 groups and 100 tests with reloads
