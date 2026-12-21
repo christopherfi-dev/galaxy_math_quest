@@ -2,7 +2,7 @@
 
 **MacBook download** · [KIS-Gemini-Mac.zip](KIS-Gemini-Mac.zip). Download and double-click the ZIP, then open KIS-Art-Desk.html in a browser. It works without ChatGPT. The kit includes nine files plus the self-contained prompt page. Under **2 · Room**, choose **Reply to Gemini** if the blue plan is already in the chat. Rebuild it with [mac_pack.py](mac_pack.py). The two room references and both room messages can be saved or copied from the page. Chromium loaded the extracted HTML offline at 1366 × 768 and returned the correct images and text. The Cloud browser blocked direct file navigation, so this check used the contents of the extracted page. Mac hardware and Safari remain untested.
 
-**21 December 2026 · Draft.** [Download the nine-file pack](KIS-Gemini-First-Test.zip) · [Phone guide](KIS-Art-Desk.html) · [Room layout and colours](Dining-plan.png) · [Sources](../../discoveries/gemini/pilot). These files contain prompts and references. There are no Gemini results yet. No game or classroom changes.
+**21 December 2026 · Draft.** [Download the nine-file pack](KIS-Gemini-First-Test.zip) · [Phone guide](KIS-Art-Desk.html) · [Room layout and colours](Dining-plan.png) · [Sources](../../discoveries/gemini/pilot). These files contain prompts and references. See the [two paintings and five ship results](../2026-12-21-art-review/README.md) before making any new requests. No game or classroom changes.
 
 ## Two requests
 

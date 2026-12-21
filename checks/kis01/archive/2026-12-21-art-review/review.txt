@@ -1,0 +1,2 @@
+PASS 390 844 both paintings, all 7 views, Tally, ship sheet and both cell sizes
+PASS 1024 768 both paintings, all 7 views, Tally, ship sheet and both cell sizes

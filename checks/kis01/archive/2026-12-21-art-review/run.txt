@@ -1,0 +1,20 @@
+Plate 1
+At ['ks_mess', 1000, 851, False]
+At ['ks_engine', 1375, 650, False]
+At ['ks_mess', 625, 650, False]
+At ['ks_survey', 625, 650, False]
+At ['ks_mess', 1375, 650, False]
+At ['ks_dock', 1000, 604, False]
+At ['ks_mess', 1000, 851, False]
+At ['ks_mess', 585, 555, True]
+Fridge reply You see a jar of mustard. Do you want to take it?
+Plate 2
+At ['ks_mess', 1000, 851, False]
+At ['ks_engine', 1375, 650, False]
+At ['ks_mess', 625, 650, False]
+At ['ks_survey', 625, 650, False]
+At ['ks_mess', 1375, 650, False]
+At ['ks_dock', 1000, 604, False]
+At ['ks_mess', 1000, 851, False]
+At ['ks_mess', 585, 555, True]
+Fridge reply You see a jar of mustard. Do you want to take it?

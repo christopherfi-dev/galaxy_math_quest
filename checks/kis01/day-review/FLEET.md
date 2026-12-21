@@ -1,6 +1,6 @@
 # A ship a child can recognise
 
-**Current Gemini trial · 21 December 2026.** [Five new ships on magenta and one bright Dining Hall](../archive/2026-12-21-gemini/README.md) · [ZIP](../archive/2026-12-21-gemini/KIS-Gemini-First-Test.zip). Use the two requests here first. These replace the earlier four-ship comparison and room references for this test. Await original results. No gameplay change.
+**Current Gemini trial · 21 December 2026.** [Two Dining Halls and five ships](../archive/2026-12-21-art-review/README.md) · [Original prompts](../archive/2026-12-21-gemini/README.md). Test painting 2 further. It puts boots on the rear trim. Both rooms miss a low doorway tap and have hovering temporary mugs. Adjust the room boundaries and props before more scenery. Keep all five concepts. Manta is the suggested first dock trial. Review only, with no change to the game.
 
 **21 December 2026 · Proposal for KIS** · [40 outlines](../discoveries/gemini/ships/SHAPES.md) · [Gemini pilot and references](../discoveries/gemini/ships/README.md) · [Training decisions](SHIP.md#why-cadets-earn-their-parts)
 

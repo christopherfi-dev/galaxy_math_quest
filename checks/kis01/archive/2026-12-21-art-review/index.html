@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakfast at KIS · Painting review</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0c1928;color:#f6f9fc;font:17px/1.5 system-ui,sans-serif}
+body{margin:0}main{max-width:1000px;margin:auto;padding:20px clamp(12px,3vw,30px) 44px}
+header,.bar,.tabs{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}
+strong,small{color:#ffc674}header small{letter-spacing:.1em;font-size:12px;text-transform:uppercase;font-weight:750}
+a{color:#aadfff}nav a{display:inline-block;padding:10px}button,select{min-height:46px;cursor:pointer;color:#e9f1fd;background:#172f49;border:1px solid #5f7b96;border-radius:10px;font:inherit;font-weight:640;font-size:16px;padding:8px 13px}button[aria-pressed=true]{background:#ffc573;color:#152030;border-color:#ffc573}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #78dbde;outline-offset:3px}
+h1,h2{font-size:clamp(24px,3.5vw,35px);line-height:1.08;color:#fff;margin:0 0 9px;letter-spacing:-.03em}p{margin:0 0 14px;color:#cbdaeb;max-width:81ch}
+.bar{justify-content:space-between;margin:16px 0 10px}img{display:block;width:100%;height:auto}figure{margin:0}figure img{max-height:64vh;width:100%;object-fit:contain;background:#08111f;border-radius:12px}
+figcaption{padding:11px 0;color:#e0f4ff}section{margin:18px 0 32px}#fleet{padding-top:25px;border-top:1px solid #466075}
+details{padding:10px 0}summary{color:#abe1ef;cursor:pointer;font-weight:600}details img{border-radius:12px;margin:8px 0}footer{border-top:1px solid #466075;padding-top:16px;font-size:14px;color:#b3c7d9}
+#hulls{display:flex;flex-flow:row wrap;gap:6px;justify-content:center;background:#182d45;padding:14px 5px;border-radius:10px;margin:15px 0}
+.tile{display:flex;flex:1 1 82px;flex-direction:column;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.cell{display:grid;place-items:center;height:64px}.hull{background-image:url(five-ships.jpeg);background-size:300% 200%;width:var(--size,64px);height:var(--size,64px);background-position:var(--at);background-repeat:no-repeat}
+#sheet{border-radius:10px}#size{margin:14px 0 10px}
+@media (max-width:580px){html{font-size:16px}main{padding-top:13px}nav a{padding:10px 4px}header{margin-bottom:8px}.bar .tabs,select{width:100%}.tabs button{flex:1;padding:8px}.tile{flex-basis:26%}#size button{font-size:15px}figure img{max-height:none}}
+</style>
+<main>
+<header><small>Galaxy Math Quest</small><nav><a href="#room">Dining Hall</a><a href="#fleet">Five ships</a></nav></header>
+<section id="room">
+<h1>Breakfast at KIS</h1>
+<p>Switch paintings to see the same moment in each room. These are screenshots of the guest game with its temporary people and props.</p>
+<div class="bar">
+<div class="tabs" role="group" aria-label="Dining Hall background"><button data-n="1">Painting 1</button><button data-n="2">Painting 2</button></div>
+<select aria-label="View" id="scene"><option value="entry">First look</option><option value="bare">Empty room</option><option value="rear">Boots at the back wall</option><option value="sill">Left doorway</option><option value="gap">Lower exit</option><option value="zoom">Mugs at full zoom</option><option value="fridge">Open the fridge</option></select>
+</div>
+<figure><img id="view" alt=""><figcaption aria-live="polite" id="caption"></figcaption></figure>
+<details><summary>Compare with Tally’s Galley</summary><img loading="lazy" src="Tally-Galley.webp" alt="Tally Galley with a table, three chairs and a cup"><p>The table and the single cup tell a little story about someone’s breakfast. Try a small bench and a half-eaten breakfast at KIS, with space for the crew to walk past. Build them as separate game objects.</p></details>
+</section>
+<section id="fleet">
+<h2>Can you spot your ship?</h2>
+<p>Try the small sizes. Look for a wing, a square cab, a ring, a pair of hulls and a tall sail. These are the original picture cells. A map view from above still needs its own test.</p>
+<div id="size" class="tabs" role="group" aria-label="Sheet cell size">
+<button data-size="0">Full sheet</button><button data-size="64">64 px</button><button data-size="40">40 px</button>
+</div>
+<div id="hulls"></div><img id="sheet" alt="Five KIS ship designs on magenta, three above and two below" src="five-ships.jpeg">
+<p style="margin-top:14px"><strong>First dock test</strong> &nbsp;Try Manta. Its wide wing gives a child somewhere to look for the small door. See whether they can spot a new shield behind the cockpit. Test Halo next. Its open ring will reveal any colour left around the edges.</p>
+</section>
+<footer>Design review · Simulated tablet at 1024 × 768 · Temporary art · No pupil testing<br><a href="https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/">Play Tally</a> &nbsp; <a href="https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/">Play KIS 07</a></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const notes={
+entry:['Bea’s hat hides the sunrise. The light on the floor and the fine panel joints make the room feel warm.','My pick for the next test. Earth is visible past Bea and the lower opening lines up with the exit. Look at the fridge overhanging the left corner.'],
+bare:['The side openings are quiet and the warm floor feels lived in. The wide bottom opening promises more space to walk out than the game allows.','The blue frames make the side routes easy to spot. The bottom gap matches the plan. The rear corners project farther into the floor.'],
+rear:['The right boot is close to the floor seam and the wall trim. Compare where the same boots land in Painting 2.','Look below the photograph on the right. The cadet can stand on the blue wall trim. The walkable floor needs to follow the new corner.'],
+sill:['I tapped low in the left opening. The cadet stopped on the threshold. A tap higher up went to Engine Bay.','The same low tap stops at the track. Both paintings need the touch area to cover the full opening.'],
+gap:['The tap was just inside the left edge of the wide lower gap. The cadet stayed at the side door. Tapping the middle led to Arrival Dock.','The same tap now lands on a wall. The cadet stayed at the side door, as expected. Tapping the middle led to Arrival Dock.'],
+zoom:['Look for daylight between the cups and shelf. The separate dark base under the shelf also needs to go.','The four cups float above the shelf. Keep the personal mug separate and give Bea a serving counter so every prop visibly rests on something.'],
+fridge:['The fridge still gives a choice. Leave the jar hidden until the child opens the fridge.','The fridge still gives a choice. Leave the jar hidden until the child opens the fridge.']
+};
+let n=2;
+const deep=location.hash.slice(1);
+if(Object.hasOwn(notes,deep))q('#scene').value=deep;
+function render(){
+ const key=q('#scene').value;
+ for(const btn of all('[data-n]'))btn.setAttribute('aria-pressed',Number(btn.dataset.n)===n);
+ q('#view').src=key==='bare'?'dining-'+n+'.jpeg':n+'-'+key+'.jpg';
+ q('#view').alt='Painting '+n+' · '+q('#scene').selectedOptions[0].text;
+ q('#caption').textContent=notes[key][n-1];
+}
+for(const b of all('[data-n]'))b.onclick=()=>{n=Number(b.dataset.n);render()};
+q('#scene').onchange=render;
+render();
+['Manta','Tug','Halo','Twin','Sailfin'].forEach((name,i)=>{
+ const tile=document.createElement('div');tile.className='tile';
+ tile.innerHTML='<div class="cell"><div class="hull" style="--at:'+((i%3)*50)+'% '+(i<3?0:100)+'%"></div></div>'+name;
+ q('#hulls').append(tile);
+});
+function size(px){
+ q('#sheet').style.display=px?'none':'block';
+ q('#hulls').style.display=px?'flex':'none';
+ q('#hulls').style.setProperty('--size',px+'px');
+ for(const b of all('[data-size]'))b.setAttribute('aria-pressed',Number(b.dataset.size)===px)
+}
+for(const b of all('[data-size]'))b.onclick=()=>size(Number(b.dataset.size));
+size(64);
+</script></html>

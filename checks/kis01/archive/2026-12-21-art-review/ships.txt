@@ -1,0 +1,8 @@
+Background sample at (2,2) (253, 2, 253) pixels exactly FF00FF 67
+Per 832 px cell. Main shape bounding box. Clear left, top, right, bottom margins in percent.
+Manta (737, 420) [5.2, 23.9, 6.2, 25.6]
+Tug (726, 534) [6.1, 19.6, 6.6, 16.2]
+Halo (533, 597) [18.1, 14.5, 17.8, 13.7]
+Twin (742, 490) [5.5, 22.1, 5.3, 19.0]
+Sailfin (708, 575) [7.5, 13.3, 7.5, 17.5]
+Empty clear

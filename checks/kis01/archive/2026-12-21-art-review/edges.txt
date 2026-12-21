@@ -1,0 +1,16 @@
+Plate 1
+At ['ks_mess', 1000, 851, False]
+Tap rear 1560 470
+At ['ks_mess', 1560, 470, False]
+Tap sill 226 750
+At ['ks_mess', 244, 756, False]
+Tap gap 750 1040
+At ['ks_mess', 244, 756, False]
+Plate 2
+At ['ks_mess', 1000, 851, False]
+Tap rear 1560 470
+At ['ks_mess', 1560, 470, False]
+Tap sill 226 750
+At ['ks_mess', 244, 756, False]
+Tap gap 750 1040
+At ['ks_mess', 244, 756, False]
