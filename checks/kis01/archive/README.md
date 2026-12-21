@@ -216,6 +216,8 @@ At a877a9f the cases displayed the four versions and compared them with Standard
 
 ## 21 December 2026 · Two Gemini requests
 
+[One download for the MacBook](2026-12-21-gemini/KIS-Gemini-Mac.zip) includes the standalone Art Desk and the full seven-file kit.
+
 [Current brief and source record](2026-12-21-gemini/README.md) · [ZIP](2026-12-21-gemini/KIS-Gemini-First-Test.zip). Five new shapes in one perspective on magenta. New three-exit Dining Hall plan with pearl, silver, cobalt and honey trim. Earlier art packs remain as historical comparisons. No returned paintings or game changes yet.
 
 ## Recover the files without this conversation

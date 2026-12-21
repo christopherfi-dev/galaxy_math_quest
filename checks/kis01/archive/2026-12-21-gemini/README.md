@@ -1,5 +1,7 @@
 # First Gemini test for KIS · five ships and the Dining Hall
 
+**MacBook download** · [KIS-Gemini-Mac.zip](KIS-Gemini-Mac.zip). Download and double-click the ZIP, then open KIS-Art-Desk.html in a browser. It works without ChatGPT. The kit includes the original seven files plus the self-contained prompt page. Rebuild it with [mac_pack.py](mac_pack.py). Both references and both initial prompts were verified using the extracted HTML in offline Chromium at 1366 × 768. This was a simulated desktop check. Mac hardware and Safari remain untested.
+
 **21 December 2026 · Draft.** [Download the seven-file pack](KIS-Gemini-First-Test.zip) · [Phone guide](KIS-Art-Desk.html) · [Room layout and colours](Dining-plan.png) · [Sources](../../discoveries/gemini/pilot). These files contain prompts and references. There are no Gemini results yet. No game or classroom changes.
 
 ## Two requests
