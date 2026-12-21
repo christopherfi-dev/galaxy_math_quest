@@ -33,7 +33,7 @@ const layout={
 const decor={
  dock:['#247e98','docking','Jo checks the shuttle. Earth needs pilots. Try the ship or explore.'],
  mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
- survey:['#157f75','observatory','Kit is on a lunch break. Sal is calling from the shore.'],
+ survey:['#157f75','observatory','Kit is on a lunch break. Sal left a jar here and is calling from Navigation Bay.'],
  launch:['#385ab9','control','The practice cannons are next to the flight desk.'],
  nav:['#48479b','map','Pilots plan routes here. The lift carries supplies to Power.'],
  shield:['#1f759c','power','The crew tests shields here. Look closely at the equipment.'],
@@ -135,6 +135,6 @@ function floorPlan(){
      exit:{shortcut:true,to:destination(to),dx:0,dy,enter:ladder[to].stand,walkIn:inside}});
  }
  return {id:'kis-connected-01',layout:3,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
-   mission:'Earth needs help. Explore the station and learn how your ship works.',
-   control:'Tap a person or a machine. Your map shows the rooms you can visit.',hint:'Look around.'};
+   get mission(){return missionText()},
+   get control(){return shieldClue()},hint:'Look around.'};
 }

@@ -57,7 +57,7 @@
 #coach .rae-try{display:flex;align-items:center;justify-content:center;gap:.8em}
 #coach [data-coach=challenge]{flex:none;color:#ffe399;border-color:#cfa967}
 #coach .rae-choices{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin:var(--gap) 0 4px}
-#coach [data-coach=safe],#coach [data-coach=draw],#coach [data-coach=add],#coach [data-coach=done]{
+#coach [data-coach=safe],#coach [data-coach=draw],#coach [data-coach=add],#coach [data-coach=carry],#coach [data-coach=done]{
  min-height:52px;padding:.55em .35em;font-weight:800;background:linear-gradient(#ffec98,#ffbf4f);
  border-color:#ffeeaa;color:#11243b;box-shadow:0 3px #8b531b;
 }

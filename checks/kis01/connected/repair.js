@@ -8,6 +8,7 @@ function repairShuttle(){
  panel().append(desk);
  stopRepair=mountRepair(desk,repair,{
    leave:closeLook,
+   check:event=>shieldCourse.check('calib',event),
    write(_state,changed){
      save();
      if(!changed||!ShuttleRepair.complete(repair))return;

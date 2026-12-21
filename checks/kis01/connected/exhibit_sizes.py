@@ -7,7 +7,7 @@ out=Path(sys.argv[1])
 out.mkdir(exist_ok=True,parents=True)
 t=Path(sys.argv[2]).read_text()
 constants=t[t.index("const PVER = "):t.index('/* THE BAG OF 10.')]
-html='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+(root/'exhibit.css').read_text()+'</style>'+''.join(re.findall(r'<style>.*?</style>',t,re.S)[:5])+'<body><script>'+constants+(root/'exhibit.js').read_text()+'</script>'
+html='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+(root/'exhibit.css').read_text()+'</style>'+''.join(re.findall(r'<style>.*?</style>',t,re.S)[:5])+'<body><script>'+constants+';const shieldCourse={state:()=>({})};'+(root/'exhibit.js').read_text()+'</script>'
 (out/'exhibit-test.html').write_text(html)
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium')
@@ -32,7 +32,7 @@ with sync_playwright() as p:
    rule=page.locator('#exhibit .ex-rule')
    previous=page.locator('.ex-read').inner_text()
    rule.tap()
-   assert '3 jobs' in page.locator('.ex-read').inner_text()
+   assert ('three Shield tasks' if family=='Shield' else 'compare them here') in page.locator('.ex-read').inner_text()
    dims.append(stats())
    if family=='Shield':page.screenshot(path=out/f'rule-{w}.png')
    rule.tap()
@@ -40,7 +40,7 @@ with sync_playwright() as p:
    rule.tap()
    cards.nth(0).tap()
    assert rule.get_attribute('aria-expanded')=='false'
-   assert '3 jobs' not in page.locator('.ex-read').inner_text()
+   assert 'three Shield tasks' not in page.locator('.ex-read').inner_text()
    print(w,family,max(a[0] for a in dims),max(a[1] for a in dims),max(a[2] for a in dims),dims[0][-1])
    if family=='Navigation':
     page.screenshot(path=out/f'{family}-{w}-selected.png')

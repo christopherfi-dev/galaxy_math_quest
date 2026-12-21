@@ -167,7 +167,12 @@ function showExhibit(system){
  function explain(open){
    info.setAttribute('aria-expanded',String(open));
    info.textContent=open?'Back to comparison':'Standard or Lucky Draw?';
-   if(open)read.textContent='After 3 jobs, pilots take Standard or try a draw. They may get a better or worse part.';
+   if(open){
+     const a=shieldCourse.state();
+     read.textContent=system!=='Shield'?'These are the four models. You can compare them here. Only Shield Bay gives out parts in this visit.':
+       a.choice?shieldReport():a.boosted?'You changed this draw. Standard or stronger. Four gold chances in ten.':
+       'Finish three Shield tasks. Coach Rae offers Standard or a draw. You could get a weaker shield, the same one or a stronger one.';
+   }
    else read.innerHTML=comparison;
  }
  info.onclick=()=>explain(info.getAttribute('aria-expanded')!=='true');

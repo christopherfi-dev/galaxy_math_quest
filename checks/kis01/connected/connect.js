@@ -230,4 +230,6 @@ const connection={
 kisIdentity.progress=shieldEntry;
 const rehearsal=startWorld(plan,connection);
 if(S.kisOpening==='done')setTimeout(announceShield,500);
-return {...rehearsal,story:s};
+return {...rehearsal,story:s,repaint:refresh,askSal(topic){
+ if(topic==='hill'||topic==='water'){s.kisQuestion=topic;save()}
+}};

@@ -199,7 +199,7 @@ def check(page, args):
     ordinary = menu('ordinary')
     assert {'Your first ship?', 'How do I fly mine?', 'Why two taps?', 'Back'} <= set(ordinary)
     tap('How do I fly mine?')
-    tap('What do the lights do?')
+    tap('How can I help?')
     assert 'Shuttle 3' in page.locator('#cardtext').inner_text()
     tap('Back')
     tap('More questions')

@@ -1,4 +1,4 @@
-function mountGrid(root,m,{write,leave,replay}){
+function mountGrid(root,m,{write,leave,replay,check}){
  const G=BackupGrid;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
@@ -25,7 +25,7 @@ function mountGrid(root,m,{write,leave,replay}){
    const say=new SpeechSynthesisUtterance(words);
    say.lang='en';say.rate=.88;audio.speak(say);
  };
- hint.onclick=()=>{stop();help=true;render()};
+ hint.onclick=()=>{stop();help=true;if(!m.job)check?.('help');render()};
  function button(where,label,fn,cls=''){
    const b=window.document.createElement('button');
    b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;where.append(b);return b;
@@ -55,7 +55,10 @@ function mountGrid(root,m,{write,leave,replay}){
      return;
    }
    const old=m.step;
-   G.submit(m);write(m,m.step!==old);
+   const answered=old===1&&m.method==='tap'?!G.loose(m):!!m.digits;
+   G.submit(m);
+   if(!m.job&&answered)check?.(m.step===old?'wrong':'correct');
+   write(m,m.step!==old);
    if(m.step!==old)render();
    else updateEntry();
  }

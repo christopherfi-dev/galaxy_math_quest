@@ -1,4 +1,4 @@
-// Two jobs, one physical reserve. Pip loads original batteries. The cadet
+// Two jobs, one physical reserve. Lamp Bot loads original batteries. The cadet
 // supplies the missing part from the single pack they choose to break apart.
 const GMQAir=(()=>{
  const stages=['read','break','load','read','break','load','done'];
@@ -95,7 +95,7 @@ const GMQAir=(()=>{
    }
    if(!b.help)return '';
    if(t.step==='read')return 'Start with the 100s. Then count the tens and ones.';
-   if(tray)return t.r?'Start at 10. Count the ones in Pip’s tray.':'Count the 100 first. Then count the other batteries.';
+   if(tray)return t.r?'Start at 10. Count the ones in Lamp Bot’s tray.':'Count the 100 first. Then count the other batteries.';
    if(t.step==='break')return t.r?'Count by tens. Each row has five batteries.':'Count by ones. Each row has five batteries.';
    return countOn;
  }

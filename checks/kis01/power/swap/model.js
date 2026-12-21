@@ -1,7 +1,7 @@
 // One independent exchange at a time. No inventory is carried to the next robot.
 const GMQSwap=(()=>{
  const robots=[
-   {name:'Pip',part:'lamp',win:'Pip’s lamp is on!',unit:1,large:1},
+   {name:'Lamp Bot',part:'lamp',win:'Lamp Bot’s lamp is on!',unit:1,large:1},
    {name:'Bo',part:'fan',win:'Bo’s fan is spinning!',unit:10,large:1},
    {name:'Dot',part:'radio',win:'Dot’s radio is on!',unit:10,large:2}
  ];

@@ -5,23 +5,38 @@ const cast={
  dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
    ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
- engine:{name:'Pip',look:2,x:1100,question:'“My tin rolled away again.”',answers:[
-   ['What was inside?', '“Bolts. Now I have to find them all.”'],
+ engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again.”',answers:[
+   ['What was inside?', '“Bolts. I’m the mechanic. I fix engines, but I can’t make that tin stay put!”'],
    ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
-   ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']]},
+   ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
+   memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
    ['The cannons in Launch Bay?',()=>s.cannon?.tested?'“Two gold stars! You hit both targets. Thanks, Cadet!”':
      s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
      '“I need to test them. Can you open the lock on the practice cannons?”'],
-   ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']]},
- mess:{name:'Cadet Lou',look:4,x:1280,question:'“Have you seen my other boot?”',answers:[
-   ['Where did you leave it?', '“On the shuttle. I think.”'],
-   ['What happened?', '“I was late for breakfast. I got here in one boot and one sock!”']]}
+   ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
+   memory:()=>s.newPhoto?'“Did you hear us laugh? Jo’s pot slipped over her eyes just as the timer rang.”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
+ mess:{name:'Cadet Lou',look:4,x:1280}
 };
+function meetLou(){
+ if(s.boot==='told')return tSay('Lou grins. “I’ll check the dock. I hope that boot fits!”');
+ if(s.boot==='found')return tSay('Lou stamps twice. “Two boots! Thanks for telling me!”',[
+   ['Where was it?',()=>tSay('“Under my seat on the shuttle. I found my toast in it, too!”')],['Leave',()=>{}]]);
+ const news=s.boot==='heard'?[['They found a boot at the dock!',()=>{
+   s.boot='told';save();
+   tSay('“That could be mine! I’ll run over. Well, hop.”');
+ }]]:[];
+ tSay('Cadet Lou asks, “Have you seen my other boot?”',[...news,
+   ['Where did you leave it?',()=>tSay('“On the shuttle. I think. Look for a red lace.”')],
+   ['What happened?',()=>tSay('“I was late for breakfast. I got here in one boot and one sock!”')],
+   ['Leave',()=>{}]]);
+}
 let paceTimer,paceHeld=false;
 function startShift(id){
  clearInterval(paceTimer);paceHeld=false;
+ // Let Lou go to the dock between visits. Reloading in Dining keeps the current conversation.
+ if(id!=='mess'&&s.boot==='told'){s.boot='found';save()}
  const crew=cast[id], engine=host.engine;
  engine.setMates([]);
  if(!crew)return;
@@ -64,6 +79,9 @@ function greet(){
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
    if(mouth()==='shield'){visitRae();return}
-   tSay(crew.name+' '+crew.question,[...crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]),['Leave',()=>{}]]);
+   if(mouth()==='mess')return meetLou();
+   const answers=crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
+   if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',()=>tSay(crew.memory())]);
+   tSay(crew.name+' '+crew.question,[...answers,['Leave',()=>{}]]);
  });
 }

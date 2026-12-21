@@ -163,3 +163,20 @@
  #engineDesk .countTools,#engineDesk .plugBottom{font-size:14px;gap:5px}
  #engineDesk .plugBottom button,#engineDesk .countTools button{padding:4px 7px}
 }
+/* The player tests the part on the same named ship they can see at the dock. */
+.kis-test{width:100%;display:grid;text-align:center;gap:8px}
+.kis-test strong{color:#ffe494;font-size:1.18em}
+.kis-test-stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 40% 48%,#284968,#08172d 82%);border-radius:18px;aspect-ratio:2/1;width:100%}
+.kis-test-hull{position:absolute;width:62%;left:10%;top:20%;filter:drop-shadow(0 8px 8px #020c1b)}
+.kis-test-field{position:absolute;inset:9% 21% 10% 3%;border-radius:50%;border:3px solid var(--tint);box-shadow:0 0 12px var(--tint),inset 0 0 24px var(--tint)}
+.kis-test-rock{position:absolute;left:79%;top:44%;width:8%;aspect-ratio:1;clip-path:polygon(0 32%,36% 0,79% 9%,100% 66%,72% 100%,24% 91%);background:radial-gradient(circle at 33% 40%,#955c40 12%,transparent 13%),linear-gradient(125deg,#ffcc85 31%,#b87147 32% 63%,#6c3f3b 64%)}
+@media(prefers-reduced-motion:no-preference){
+ .kis-test.new .mounted-generator{animation:slot-in .65s ease-out}
+ .kis-test.new .kis-test-field{animation:field-power .8s .4s both}
+ .kis-test.bounce .kis-test-rock{animation:shield-rebound 1.25s ease-in-out both}
+ .kis-test.bounce .kis-test-field{animation:shield-flash 1.25s ease-out}
+}
+@keyframes slot-in{from{translate:0 -45px}}
+@keyframes field-power{from{opacity:0;transform:scale(.5)}}
+@keyframes shield-rebound{0%{translate:300% -130%;rotate:-120deg;animation-timing-function:linear}48%{translate:-3% -14%;rotate:15deg;animation-timing-function:linear}100%{translate:320% 170%;rotate:180deg}}
+@keyframes shield-flash{0%,44%,100%{filter:none}49%{filter:brightness(2.7)}}

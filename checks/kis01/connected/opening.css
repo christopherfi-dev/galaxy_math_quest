@@ -38,3 +38,7 @@
 #partsbox .kis-course{display:flex;align-items:center;gap:12px;padding:12px;margin-top:10px;border:1px solid #82c4e3;border-radius:12px;color:#eaf8ff;background:#102941;font:500 16px/1.35 system-ui,sans-serif}
 #partsbox .kis-course svg{width:64px;max-width:24%;flex:none}
 #partsbox .kis-course strong{color:#91f7d5}
+
+#kisArrival .kis-island{position:absolute;inset:5%;width:90%;height:90%;z-index:1;filter:drop-shadow(0 8px 9px #001029)}
+#kisArrival p.kis-reply{color:#98f9ed;font-size:.9em}
+#kisArrival [data-ask]{min-width:110px}

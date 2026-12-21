@@ -103,7 +103,7 @@ function give(id,k){
    if(!choice.commit())return idle();
    if(id==='kit'){
      s.shared=true;
-     if(s.unwrapped){show();return say('“You remembered! Want half my sandwich?”')}
+     if(s.unwrapped){show();return say(s.heardLunch?'“You remembered! Want half my sandwich?”':'“Mustard! Just what I wanted. Want half?”')}
      s.unwrapped=true;show();
      say('Kit unties the parcel. “Thanks! Want this string? I’m done with it.”',[
        ['Take',()=>{world.take('parcel');show();say('You put the string in your bag.')}],
@@ -212,9 +212,11 @@ function touch(id){
    s.aerial=true;save();
    say('Kit wrote “Trees?” on the back.',[['Turn the photo',()=>{say('The island looks like a bent finger.');picture(art('photo',s))}],leave]);
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
- case 'kit':
-   if(s.shared)return say('“Want half? It’s really good with mustard.”',[['What are you drawing?',drawing],leave]);
-   return say(s.unwrapped?'Kit has a cheese sandwich.':'Kit is drawing a ship on the lunch bag.',[['What’s for lunch?',lunch],['Can I see?',drawing],leave]);
+ case 'kit':{
+   const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. What do you think?”',[leave])]]:[];
+   if(s.shared)return say('“Want half? It’s really good with mustard.”',[['What are you drawing?',drawing],...island,leave]);
+   return say(s.unwrapped?'Kit has a cheese sandwich.':'Kit is drawing a ship on the lunch bag.',[['What’s for lunch?',lunch],['Can I see?',drawing],...island,leave]);
+ }
  case 'parcel':
    if(s.unwrapped)return s.taken.string?say('Kit saved you half.'):offer(id,'The blue string is still here.');
    return say('Blue string holds the paper shut.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
@@ -224,7 +226,10 @@ function touch(id){
  case 'drawer':return s.drawer?offer(id,'There’s a star chart inside.'):say('A thin slot runs across the drawer.');
  case 'console':return say('A slot beside the flight controls. A star is painted above it.');
  case 'door':return s.unlocked?say('The door swings open.',[['Go in',()=>go(world.here('launch_club'))],leave]):say('A small cup is carved above the keyhole.');
- case 'radio':return say('“Dock to Launch. I found your other boot.”');
+ case 'radio':
+   if(s.boot==='found')return say('“Dock to Launch. Lou picked up that boot. Over!”');
+   if(!s.boot){s.boot='heard';save()}
+   return say('“Dock to Launch. I found a boot on the shuttle. Red lace. Anyone missing one?”');
  case 'tools':return say('A wrench and an oil can. There’s a rusty wheel mark on the lid.');
  case 'model':return say('You fire one practice cannon. The little ship spins sideways.');
  case 'cups':return say('One silver cup says “First flight”. Someone used it to hold pencils.');
@@ -245,8 +250,10 @@ function knot(){
    ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit opens the parcel. “Sure. Here you go.”')}],leave]);
 }
 function drawing(){
- say('“See? Two wings. And a place for my boots.”',[leave]);
- picture(rect(1,2,98,96,paper)+path('M36 72L8 83L12 61L35 47M64 72L92 83L88 61L65 47M35 78Q26 36 50 10Q74 36 65 78Z','none',blue,3)+circle(50,35,8,'none',blue,3)+path('M41 56V67H49M54 56V67H62','none',red,5));
+ const snack=path('M38 64L49 52L62 64Z',sun,red,2)+path('M38 69H62','none',red,3);
+ say(s.snackSeat?'“See? I saved a seat for lunch. Your idea!”':'“Two wings. One seat. Did I forget anything?”',
+   s.snackSeat?[leave]:[['A seat for your lunch!',()=>{s.snackSeat=true;save();drawing()}],leave]);
+ picture(rect(1,2,98,96,paper)+path('M36 72L8 83L12 61L35 47M64 72L92 83L88 61L65 47M35 78Q26 36 50 10Q74 36 65 78Z','none',blue,3)+circle(50,35,8,'none',blue,3)+(s.snackSeat?snack:''));
 }
 const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['★ Parts',4],['Wheels',2],['★ Cells',4],['Suits',2],['Charts',3],['Extra food',3]];
 function cargo(feedback=''){
@@ -329,20 +336,38 @@ function newPhoto(first=false){
  picture(family(true,s));
 }
 
+function seeShore(){
+ say(s.aerial?'It’s the same bent island! Look up the hill from the waves.':'One island. Two views. What do you see above the waves?',[['Back',fieldReport],leave]);
+ const tree=path('M0 0V12','none','#643e31',3)+circle(0,0,6,'#89c75d');
+ const hill=art('shore',s)+at(27,36,1,tree)+at(39,23,1.2,tree)+at(51,34,1,tree);
+ picture(at(0,0,.73,hill)+at(53,53,.47,art('photo',s)));
+}
+function tiltJar(){
+ s.tilted=true;save();
+ say('Tiny green dots drift across the glass. The lid is shut tight.',[['Back',fieldReport],leave]);
+ picture('<g transform="rotate(-20 50 50) scale(.8) translate(12 12)">'+art('sample',s)+'</g>');
+}
+const salReplies={
+ 'I see green dots.':'I’ll draw those dots for Earth. I wonder what they are. Could they be alive?',
+ 'Are there trees?':'Yes! I sat under one to dry my socks. Look up the hill in my photo.',
+ 'Can we test another spot?':'Yes! I’ll mark the far shore on my map. I wonder if the water is green there too.'
+};
+function askSal(){
+ const reply=salReplies[s.report]||'I brought that jar back from the island. I’m checking the map now.';
+ say('Sal calls from Navigation Bay. “'+reply+'”',[
+   ['Is the water safe?',()=>say('“I don’t know yet. I only tested one spot by the shore.”',[['Back',fieldReport],leave])],
+   ['See the shore',seeShore],['Tilt the jar',tiltJar],['Back',fieldReport],leave]);
+}
 function fieldReport(){
- const options=[['Tilt the jar',()=>{
-   say('Tiny green dots drift across the glass. The lid is shut tight.',[['Back',fieldReport],leave]);
-   picture('<g transform="rotate(-20 50 50) scale(.8) translate(12 12)">'+art('sample',s)+'</g>');
- }],['Ask Sal',()=>{
-   say('Sal answers on the radio. “I took a sample by the shore. My boots got wet.”',[
-     ['Is the water safe?',()=>say('“I don’t know yet. I only checked one spot.”',[['Back',fieldReport],leave])],
-     ['See the shore',()=>{
-       say(s.aerial?'Here’s that bent island again. This time you can see the waves.':'The shore and the island above it. What do you notice?',[['Back',fieldReport],leave]);
-       picture(at(0,25,.49,art('shore',s))+at(51,25,.49,art('photo',s)));
-     }],leave]);
- }],[s.report?'Change my note':'Leave a note',()=>{
-   const choices=['I see green dots.','Are there trees?','Can we test another spot?'];
-   say('What would you like to leave for Sal?',[...choices.map(line=>[line,()=>{s.report=line;save();fieldReport()}]),leave]);
- }],leave];
- say(s.report?'Your note is still beside the jar. “'+s.report+'”':'A radio sits beside Sal’s jar and two photos.',options);
+ const call=s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. Look at the trees in my photo!”':
+   s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back. Tilt the jar!”':
+   'A radio sits beside Sal’s jar and two photos of an island.';
+ const choices=Object.keys(salReplies).filter(line=>s.tilted||line!=='I see green dots.');
+ say(s.report?'Your note to Sal says “'+s.report+'”':call,[
+   ['Tilt the jar',tiltJar],['See the shore',seeShore],['Ask Sal',askSal],
+   [s.report?'Change my note':'Leave a note',()=>{
+     say('Which note will you send to Sal?',[...choices.map(line=>[line,()=>{
+       s.report=line;save();askSal();
+     }]),leave]);
+   }],leave]);
 }

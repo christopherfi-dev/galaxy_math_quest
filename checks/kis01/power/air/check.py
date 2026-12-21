@@ -29,6 +29,7 @@ def run(b,w,h):
     hit('break100');shot('wrong')
     assert '100 ones' in p.locator('.apMiss').inner_text()
     hit('break10');shot('tray')
+    assert 'Lamp Bot’s tray' in p.locator('.apTitle').inner_text()
     assert '112' not in p.locator('body').inner_text()
     hit('4');hit('send');shot('four')
     hit('1');hit('1');reload();hit('2');hit('send');shot('ones')

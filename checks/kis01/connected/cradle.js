@@ -13,11 +13,7 @@ function drawCradle(place,x,y,w,h){
     <ellipse cx="50" cy="49" rx="44" ry="36" stroke="#b29255" stroke-dasharray="3.5 2" stroke-width="2" fill="#425c6c"/>
     <ellipse cx="50" cy="48" rx="39" ry="31" fill="#576f7f" stroke="#85a7b7" stroke-width=".7"/>
     <ellipse cx="51" cy="48" rx="42" ry="34" fill="url(#contact)"/>`
-    +many(5,i=>{
-      const dx=(i-2)*12.5,dy=88-dx*dx*.019;
-      return '<g class="pad-light" transform="translate('+(50+dx)+' '+dy+') rotate('+(-dx*.6)+')">'+
-        rect(-4.3,-3.9,8.6,8,'#182c41',1.6,ink,.5)+rect(-3,-2.4,6,4.8,(s.shipMat?.done||ShuttleRepair.complete(repair))?'#59ffb4':'#ffd458',1,'#fff4be',.6)+'</g>';
-    });
+    +path('M28 84Q50 95 72 84','none','#ffcd66',2);
   place('pad',x-45,y+103,w+90,205,1,pad);
   // Only a part the cadet actually added powers the field around their hull.
   if(S.pv?.Shield){
@@ -30,7 +26,15 @@ function drawCradle(place,x,y,w,h){
     path('M-1 -19L-4 0H1L4 -19Z','#8097a4',ink,1)+
     path('M-7 0H5L7 3H-9Z','#475869',ink,1)+path('M-5 0H4','none','#a7c0cc',.8)+'</g>';
   place('calib',x,y,w,h,866,leg(24,72)+leg(51,78)+leg(74,77)+
-    '<image href="'+roomArt.dockShip+'" width="100" height="'+(100*w*464/(960*h))+'" preserveAspectRatio="none"/>');
+    '<image href="'+roomArt.dockShip+'" width="100" height="'+(100*w*464/(960*h))+'" preserveAspectRatio="none"/>'
+   +shipDecals());
+}
+function shipDecals(){
+ const field=S.pv?.Shield;
+ const n=S.ship||'';
+ const title=n?'<g transform="rotate(8 60 45)"><rect x="42" y="40" width="36" height="9" fill="#fff2ce" rx="2" stroke="#71533a" stroke-width=".5"/><text x="60" y="46.5" text-anchor="middle" font-family="system-ui" font-size="5.4" textLength="'+Math.min(32,n.length*3.4)+'" lengthAdjust="spacingAndGlyphs" font-weight="900" fill="#162947">'+esc(n)+'</text></g>':'';
+ const generator=field?'<g class="mounted-generator" transform="translate(39 12) scale(.16 .24)">'+exhibitIcon('Shield',field.i).replace('<svg ','<svg width="100" height="100" ')+'</g>':'';
+ return title+generator;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.

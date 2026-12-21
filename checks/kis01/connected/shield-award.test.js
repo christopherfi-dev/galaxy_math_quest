@@ -10,6 +10,134 @@ const empty=()=>({done:{},parts:[],pv:{}});
 const noop=()=>{};
 const bag=()=>opening;
 
+// Run the guest's real catalogue, starter algorithm and record constructor.
+const guest=fs.readFileSync(path.join(__dirname,'../archive/2026-12-21-card-draw/KIS-First-Day-Shield.html'),'utf8');
+const cards=vm.runInNewContext(guest.slice(guest.indexOf('window.GMQC_LIST ='),guest.indexOf('/* ===== GMQ CARDS: end'))+
+  '\nGMQCards.use(window.GMQC_LIST);GMQCards',{window:{}});
+const copy=value=>JSON.parse(JSON.stringify(value));
+function practice(pilot){
+ const saves=[],reveals=[];
+ const course=award(pilot,bag,()=>saves.push(copy(pilot)),()=>assert.fail('Equipment roll'),{
+   cards,rnd:limit=>Math.floor(limit*.46),
+   onCards(){assert.deepEqual(saves.at(-1),copy(pilot));reveals.push(pilot.cards.length)}
+ });
+ return {course,saves,reveals};
+}
+test('A submitted repair survives a return before Test or the reveal. Help and corrections persist.',()=>{
+ const draft=practice(empty());
+ draft.course.check('calib','wrong');
+ draft.course.check('calib','help');
+ draft.course.check('calib','key');
+ assert.equal(draft.course.credit({calib:false}),0);
+ assert.equal(draft.saves.length,2);
+ const ship=draft.saves.at(-1);
+ assert.deepEqual(ship.done,{});
+ assert.equal(ship.cards,undefined);
+ const {course,saves,reveals}=practice(ship);
+ course.check('calib','correct');
+ const repair={phase:'fixed',levels:[19,19,19,19,19]};
+ assert.equal(course.credit({calib:true},{calib:repair}),1);
+ assert.deepEqual(reveals,[1]);
+ const snapshot=saves.at(-1),entry=snapshot.log[0];
+ assert.equal(snapshot.done.calib,true);
+ assert.equal(entry.what,'Shield Calibration');
+ assert.equal(entry.room,'Arrival Dock');
+ assert.deepEqual(entry.sections,repair.levels);
+ assert.deepEqual([entry.tries,entry.misses,entry.help],[2,1,true]);
+ assert.match(entry.result,/1 correction · help opened/);
+ const [card]=snapshot.cards;
+ assert.equal(card.task,'calib');
+ assert.match(card.why,/Shuttle 3.*Arrival Dock/);
+ assert.equal(card.st,1);
+ assert.equal(cards.unseen(snapshot.cards)[0],card);
+ assert.ok(cards.starterPack(snapshot.packSeed).includes(card.id));
+ assert.deepEqual(snapshot.parts,[]);
+ const again=practice(snapshot);
+ again.course.check('calib','correct');
+ again.course.credit({calib:true},{calib:{...repair,phase:'tested'}});
+ assert.deepEqual(again.saves,[]);
+ assert.deepEqual(again.reveals,[]);
+ assert.equal(again.course.acknowledge(),1);
+ assert.deepEqual(snapshot.cards,[card]);
+});
+
+test('All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence',()=>{
+ const work={calib:{levels:[19,19,19,19,19]},battle:{step:4},grid:{step:3,job:0}};
+ for(const first of Object.keys(all))for(const second of Object.keys(all)){
+   if(first===second)continue;
+   const order=[first,second,Object.keys(all).find(id=>id!==first&&id!==second)];
+   const find=cards.record('A01','For opening the vent with the wrench.');
+   const pilot={...empty(),packSeed:4111,cards:[find]};
+   const {course,reveals}=practice(pilot);
+   const pack=Array.from(cards.starterPack(pilot.packSeed));
+   for(const [i,id] of order.entries()){
+     course.check(id,'correct');
+     course.credit({[id]:true},work);
+     assert.equal(pilot.cards.length,i+2);
+     const card=pilot.cards.at(-1);
+     assert.equal(card.task,id);
+     assert.equal(card.st,1);
+     assert.equal(card.n,cards.get(card.id).name);
+     const slot=pack.indexOf(card.id);
+     assert.ok(slot>=0);
+     pack.splice(slot,1);
+     assert.equal(pilot.log[i].task,id);
+     assert.match(card.why,id==='calib'?/Arrival Dock/:/Shield Bay/);
+   }
+   assert.equal(pilot.cards[0],find);
+   assert.equal(pilot.packSeed,4111);
+   assert.deepEqual(reveals,[2,3,4]);
+   const before=JSON.stringify([pilot.cards,pilot.log,pilot.kisChecks]);
+   course.check('grid','help');
+   course.credit(all,{...work,grid:{job:1,step:3}});
+   assert.equal(pilot.log.find(l=>l.task==='battle').waves,4);
+   assert.equal(pilot.log.find(l=>l.task==='grid').steps,3);
+   assert.equal(course.state().count,0);
+   assert.ok(course.choose('safe')&&course.add());
+   assert.equal(course.state().count,1);
+   assert.equal(JSON.stringify([pilot.cards,pilot.log,pilot.kisChecks]),before);
+ }
+});
+
+test('Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield',()=>{
+ const teacher={what:'Shield Calibration',skill:'Sharing',result:'Teacher confirmed'};
+ const old=[{id:'A01',why:'For the Shield Calibration task, in the Shield Bay.',st:1},
+   {id:'D05',task:'battle',why:'Earlier name',st:1}];
+ const pilot={...empty(),done:{...all},cards:copy(old),log:[teacher],
+   kisShield:{choice:{how:'draw',i:3}},kisChecks:{grid:{tries:6,misses:2,example:true}}};
+ const {course,saves,reveals}=practice(pilot);
+ assert.equal(course.credit({}),3);
+ assert.deepEqual(pilot.log[0],teacher);
+ assert.deepEqual(pilot.cards.slice(0,2),old);
+ assert.equal(pilot.cards[2].task,'grid');
+ assert.equal(pilot.log.length,3);
+ assert.equal(pilot.log[1].tries,undefined);
+ assert.match(pilot.log[2].result,/2 corrections · example opened/);
+ assert.deepEqual(pilot.parts,['Shield']);
+ assert.deepEqual(course.state().choice,{how:'draw',i:3});
+ assert.deepEqual(reveals,[3]);
+ assert.equal(saves.length,1);
+ const again=practice(saves[0]);
+ again.course.credit(all);
+ assert.deepEqual(again.saves,[]);
+ assert.deepEqual(again.reveals,[]);
+});
+
+test('Three old marks without cards recover in a single save, with no extra starter on a full pack',()=>{
+ for(const full of [true,false]){
+   const pilot={...empty(),done:{...all},parts:['Shield'],packSeed:52};
+   if(full)pilot.cards=cards.starterPack(52).map(id=>cards.record(id,'Earlier work',{st:1}));
+   const {course,saves,reveals}=practice(pilot);
+   course.credit({});
+   assert.equal(saves.length,1);
+   assert.deepEqual(reveals,full?[]:[3]);
+   assert.equal(pilot.cards.length,full?15:3);
+   assert.equal(pilot.log.length,3);
+   course.credit(all);
+   assert.equal(saves.length,1);
+ }
+});
+
 test('Three different jobs, any order, one notice per job. No early choice or extra credit.',()=>{
  for(const first of Object.keys(all))for(const second of Object.keys(all)){
    if(first===second)continue;

@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     page=new
     replace(prior)
     assert save()['history']==prior['history']
-    assert 'Pip’s tray' in p.locator('.apTitle').inner_text()
+    assert 'Lamp Bot’s tray' in p.locator('.apTitle').inner_text()
     hit(1,1,2,'send')
     assert p.locator('.apAmount').inner_text()=='10'
     assert 'Too many' in p.locator('.apMiss').inner_text()
@@ -48,4 +48,4 @@ with sync_playwright() as pw:
     assert save()['sent']==done['sent'] and save()['carried']==2 and save()['stage']==6
     assert 'The air is moving' in p.locator('.apTitle').inner_text()
     b.close()
-    print('PASS archived 10 and its feedback retained after counting Pip’s tray, prior first system and second selection restored, finished test stays finished')
+    print('PASS archived 10 and its feedback retained after counting Lamp Bot’s tray, prior first system and second selection restored, finished test stays finished')

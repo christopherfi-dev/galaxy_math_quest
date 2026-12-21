@@ -71,7 +71,7 @@ function mountAir(parent,d,save,again){
      for(let i=0;i<10;i++)cell(group,t.unit);
    }else if(load){
      const aim=add(visual,'div','apTargets');
-     for(const [label,value] of [['Pip has',t.packed],[t.r?'Air pumps need':'Life support needs',t.need]]){
+     for(const [label,value] of [['Lamp Bot has',t.packed],[t.r?'Air pumps need':'Life support needs',t.need]]){
        const block=add(aim,'div','apTarget');
        put(block,'apLabel',label);
        put(block,'apValue',value+' units');
@@ -80,13 +80,13 @@ function mountAir(parent,d,save,again){
      const cells=add(chosen,'div','apTen');
      if(!f.input)put(cells,'apBlank','Choose a number below.');
      for(let i=0;i<Number(f.input);i++)cell(cells,t.unit);
-   }else if(tray)rack(visual,t.tray,'Pip’s tray');
+   }else if(tray)rack(visual,t.tray,'Lamp Bot’s tray');
    else rack(visual,t.store,d.stage<3?'Spare batteries':'Batteries left');
    if(read&&!tray){
      put(side,'apText',t.r?'Life support is on! Now start the air pumps.':'Test your ship’s spare batteries. Can you get the air moving?');
    }
    const q=add(side,'div','apAsk');
-   const prompt=tray?'How many units are in Pip’s tray?':
+   const prompt=tray?'How many units are in Lamp Bot’s tray?':
      read?(t.r?'How many units are left?':'How many units in all?'):
      load?'How many '+t.word+' will you add?':'Which battery is worth exactly 10 '+t.word+'?';
    const question=put(q,'apTitle',prompt);

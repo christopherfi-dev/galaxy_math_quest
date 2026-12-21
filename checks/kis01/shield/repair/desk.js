@@ -1,4 +1,4 @@
-function mountRepair(root,state,{write,leave,replay}){
+function mountRepair(root,state,{write,leave,replay,check}){
  const R=ShuttleRepair;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
@@ -42,7 +42,7 @@ function mountRepair(root,state,{write,leave,replay}){
  voice.onclick=read;
  if(!leave)back.hidden=true;
  back.onclick=()=>{stop();leave?.()};
- hint.onclick=()=>{stop();help=true;draw()};
+ hint.onclick=()=>{stop();help=true;check?.('help');draw()};
  function note(){
    msg.textContent=state.notice;
    if(!state.notice&&state.phase==='balance'&&state.from===null&&state.moves.length){
@@ -77,7 +77,11 @@ function mountRepair(root,state,{write,leave,replay}){
    stop();
    if(help){help=false;draw();return}
    const prev=state.phase;
-   if(R.entry(state)||prev==='share')R.submit(state);
+   if(R.entry(state)||prev==='share'){
+     const answered=R.entry(state)?!!state.digits:state.method==='tap'&&!R.remaining(state);
+     R.submit(state);
+     if(answered)check?.(prev===state.phase?'wrong':'correct');
+   }
    else if(state.phase==='balance')R.undo(state);
    else if(prev==='tested'&&replay)return replay();
    else if(R.complete(state))R.test(state);
@@ -90,6 +94,7 @@ function mountRepair(root,state,{write,leave,replay}){
    stop();
    const prev=state.phase;
    R.touch(state,i);
+   if(prev==='find')check?.(state.phase===prev?'wrong':'correct');
    write(state,state.phase!==prev);
    draw();
    const focus=$('[data-sector="'+i+'"][tabindex]');

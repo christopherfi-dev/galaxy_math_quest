@@ -1,4 +1,4 @@
-// Pip is the lamp robot from the Power Bay introduction. The same instruments
+// Lamp Bot is the first robot from the Power Bay introduction. The same instruments
 // appear in the room and close up. A still picture also shows both outcomes.
 function airInstruments(level){
  const life=level>0,flow=level>1;

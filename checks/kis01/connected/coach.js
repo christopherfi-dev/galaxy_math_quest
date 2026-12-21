@@ -16,7 +16,7 @@ function showCoach(api){
    panel.innerHTML=`
     <div class="rae-head">
      <img alt="">
-     <div><span>Coach Rae${stage==='choose'?' · 3 of 3 <span class="rae-wide">activities </span>complete':''}</span>
+     <div><span>Coach Rae${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
       <h2 id="coach-title" tabindex="-1" autofocus>${title}</h2></div>
      ${stage==='added'?'':button('later','Later')}
     </div>${html}`;
@@ -49,7 +49,7 @@ function showCoach(api){
      'Take <b>Standard</b> for sure. Or draw one card. Your shield could be '+chances(bag)+'.';
    const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of Nova.</b> One draw. ${10-bag[3]} cards aren’t gold.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Turn ${swap} gold for this draw only.</span></div>`:'';
-   screen('choose','You earned a shield!',`
+   screen('choose',api.atBay?'You kept the ships safe!':'You earned a shield!',`
     <div class="rae-rack">${parts.map(([name,hp,ap],i)=>`
      <button type="button" data-shield="${i}" style="--tier:${PTIER[i][1]}" aria-pressed="false"
       aria-label="Inspect ${name}, ${colours[i]}${bag[i]?'':', out of this draw'}, ${hp} health points, ${ap} attack points">
@@ -58,7 +58,7 @@ function showCoach(api){
       <strong>${name}</strong>${stats(i)}
      </button>`).join('')}</div>
     ${key}
-    <div class="rae-read" role="status">Tap a shield to compare.</div>
+    <div class="rae-read" role="status">${api.atBay?'You earned a Shield Generator. ':''}Tap a shield to compare.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
      <div>${offer}${bag[3]?' <strong>Gold wins Nova.</strong>':''}</div>
     </div>
@@ -95,8 +95,8 @@ function showCoach(api){
            <div class="rae-battle">Card battles · ${hp} HP · ${ap} AP</div>
          </div>
        </div>
-       <div class="rae-destination">For <b class="rae-ship"></b></div>
-       <div class="rae-place">${button('later','Later')}${button('add','Add to my ship')}</div>
+       <div class="rae-destination">For <b class="rae-ship"></b>${api.atBay?'<br>Walk to the Arrival Dock. Tap your ship to add it.':''}</div>
+       <div class="rae-place">${button('later','Later')}${api.atBay?button('carry','Take my shield'):button('add','Add to my ship')}</div>
      </div>`;
    panel.setAttribute('aria-label',how==='safe'?'Your shield':'Lucky Draw');
    panel.removeAttribute('aria-labelledby');
@@ -105,7 +105,8 @@ function showCoach(api){
    const result=find('#pvcard');
    find('.rae-ship').textContent=ship;
    action('later',()=>panel.close());
-   action('add',()=>{if(api.add())resume()});
+   if(api.atBay)action('carry',()=>panel.close());
+   else action('add',()=>{if(api.add())resume()});
    const ready=()=>{
      if(!result.hidden)return;
      result.hidden=false;

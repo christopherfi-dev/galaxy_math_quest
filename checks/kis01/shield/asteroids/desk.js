@@ -1,4 +1,4 @@
-function mountAsteroids(root,m,{write,leave,replay}){
+function mountAsteroids(root,m,{write,leave,replay,check}){
  const A=AsteroidField,$=q=>root.querySelector(q);
  const audio=window.speechSynthesis,stop=()=>audio?.cancel();
  let clue=false;
@@ -38,6 +38,7 @@ function mountAsteroids(root,m,{write,leave,replay}){
  }
  function help(){
    stop();clue=!clue;
+   if(clue)check?.('help');
    hint.setAttribute('aria-pressed',String(clue));
    notice.textContent=!clue?'':A.mode(m)==='fit'?'Match one row first. Then check the rows below it.':
     'The gold band shows one row. Count by rows.';
@@ -55,7 +56,9 @@ function mountAsteroids(root,m,{write,leave,replay}){
  function submit(){
    stop();
    if(A.mode(m)==='safe'){if(replay)replay();else leave?.();return}
+   const answered=A.mode(m)==='fit'||(A.mode(m)==='count'&&m.digits);
    const why=A.test(m);
+   if(answered)check?.(why?'wrong':'correct');
    write(m,!why);
    if(why){notice.textContent=why;return}
    clue=false;render();

@@ -4,7 +4,7 @@ let spareView,spareAtEntry;
 function spareStatus(){
  return spare.stage===6?'The ribbon is flying. The air pumps work on spare power.':
    spare.sent.length?'Life support is on. The air pumps are still off.':
-   'What if your ship loses power? Help Pip test the spare batteries.';
+   'What if your ship loses power? Help Lamp Bot test the spare batteries.';
 }
 function leaveSpare(){
  if(!spareView)return;

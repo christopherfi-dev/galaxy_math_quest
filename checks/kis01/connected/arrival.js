@@ -16,8 +16,9 @@ function meetJo(){
    ['Did it fly?',()=>say('“We pretended it could fly. My helmet was a pot!”',[['Back',meetJo],leave])],
    ['Who flew with you?',()=>say('“Pip and Nia. They got the two real helmets!”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
- const lesson=['How do I fly mine?',()=>say('“Your ship needs five parts. You choose what to try first.”',[
-   ['What do the lights do?',()=>say(ShuttleRepair.complete(repair)?'“Five green lights! You fixed all five sections of that shield.”':'“One light for each section of Shuttle 3’s shield. Look at the pad under your ship.”',[['Back',meetJo],leave])],
+ const lesson=['How do I fly mine?',()=>say('“You need five parts to fly. Finish three tasks to earn each part. You choose where to start.”',[
+   ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
+   ['How can I help?',()=>say(shieldClue(),[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const knock=['Why two taps?',()=>{
    s.knowsKnock=true;save();
@@ -38,19 +39,19 @@ function meetJo(){
  if(choices.length)choices.push(['More questions',()=>say('“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
  else choices.push(ship,knock,lesson);
  signalJo();
- const greeting=card?card.line:s.knocked?'“Ready when you are.”':'“Every pilot remembers their first ship.”';
+ const greeting=card?card.line:s.knocked?'“Ready when you are.”':S.pv?.Shield?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':S.kisShield?.choice?'“Let’s see that new shield! Take it over to your ship.”':S.done.calib?'“Thanks for fixing Shuttle 3! Do you know how to keep a shield on during a repair?”':'“Every pilot remembers their first ship.”';
  say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 function inspectPad(){
  const full=ShuttleRepair.complete(repair);
  const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';
- const message=full?'Shuttle 3 has a full shield. All five lights are green.':
-   'The pad connects to Shuttle 3. Jo says, “Help fix its shield. One day you may need to fix yours.”';
+ const message=full?'Shuttle 3 is safe. All five sections of its shield are full.':
+   '“A rock hit Shuttle 3. Can you fix its shield from here? One day you may need to fix yours.”';
  say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],leave]);
 }
 function inspectSharing(){
  const action=mat.done?'Look back':mat.seen?'Keep practising':'Try it';
- say('Each light stands for one part of your shield.',[
+ say('Practise sharing energy across five sections of a shield.',[
    [action,openMat,true],
    ['Show an example',()=>say('You have 35 tokens. Share them equally across the five parts. How many tokens go on each part?',[
      ['Back',inspectSharing],leave])],leave]);
@@ -61,9 +62,39 @@ function inspectShip(){
    s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
- const ship=S.ship?'The '+S.ship:'Your ship';
- if(S.pv?.Shield){
-   return say(ship+' has a new shield. '+shieldReport(),[...choices,leave]);
+ const a=shieldCourse.state();
+ if(a.choice){
+   choices.unshift(a.added?['Test my shield',()=>dockShield(false),true]:['Add to my ship',()=>dockShield(true),true]);
+   return say(a.added?shieldReport()+' '+a.count+' of 5 parts added.':
+      'You brought the '+PVER.Shield[a.choice.i][0]+' back to '+a.ship+'. Ready to add it?', [...choices,leave]);
  }
- say(ship+' is on the pad. '+(ShuttleRepair.complete(repair)?'Five green lights shine under it.':'A message from Shuttle 3 flashes on the pad.'),[...choices,leave]);
+ say((S.ship||'Your ship')+' needs five parts to fly. '+(S.done.calib||shieldCourse.count()?shieldReport():'Shuttle 3 is calling for help. The pad is flashing.'),[...choices,leave]);
+}
+
+// Only a deliberate action at the hull can install the saved choice.
+// A field test is optional and can be replayed without earning anything.
+function dockShield(add){
+ if(s.room!=='dock')return idle();
+ if(add&&!shieldCourse.add())return inspectShip();
+ const a=shieldCourse.state();
+ if(!a.added)return inspectShip();
+ const i=a.choice.i,name=PVER.Shield[i][0];
+ drawStatus();
+ const status=add?'You added the '+name+' to '+a.ship+'!':'The '+name+' protects '+a.ship+'.';
+ say(status,[[add?'Test my shield':'Test again',()=>dockShield(false),true],leave]);
+ const scene=document.createElement('div');
+ scene.className='kis-test '+(add?'new':'bounce');
+ scene.style.setProperty('--tint',PTIER[i][1]);
+ scene.innerHTML=`
+  <div class="kis-test-stage" aria-hidden="true">
+   <div class="kis-test-field"></div>
+   <svg viewBox="0 0 100 68" class="kis-test-hull">
+     <image href="${roomArt.dockShip}" width="100" height="48.34"/>
+     <g transform="scale(1 .68)">${shipDecals()}</g>
+   </svg>
+   ${add?'':'<div class="kis-test-rock"></div>'}
+  </div>
+  <strong>${a.count} of 5 parts added</strong>
+  <span>${add?'A shield keeps rocks away from your ship.':'The rock bounced off. Your ship is safe!'}</span>`;
+ panel().prepend(scene);
 }

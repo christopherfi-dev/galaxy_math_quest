@@ -180,7 +180,7 @@ def play(p,opts):
                     if i==3:photo(rid+'-gold')
                 last=case.locator('.ex-read').inner_text()
                 btn('Standard or Lucky Draw?')
-                assert '3 jobs' in case.locator('.ex-read').inner_text()
+                assert ('three Shield tasks' if rid=='shield' else 'compare them here') in case.locator('.ex-read').inner_text()
                 if rid=='shield':photo('rule')
                 btn('Back to comparison')
                 assert case.locator('.ex-read').inner_text()==last
@@ -284,7 +284,19 @@ def play(p,opts):
                 if count==3:assert 'Coach Rae' in text and 'Shield Bay' in text,text
                 print('PASS',text)
                 observed_rewards()
-                finish_text()
+                task=['calib','battle','grid'][count-1]
+                assert e('S.log.map(l=>l.task)')==['calib','battle','grid'][:count]
+                assert e('S.cards.filter(c=>c.st).map(c=>c.task)')==['calib','battle','grid'][:count]
+                assert e('S.cards.at(-1).task')==task
+                if count==1 and opts.leave_before_test:
+                    before=e('S.cards[0].id')
+                    p.reload(timeout=120000);reset()
+                    assert before==e('S.cards[0].id')
+                    print('PASS closed with first card unseen, returned to same award')
+                reward()
+                assert e('GMQCards.unseen(S.cards).length')==0
+                print('PASS card accepted, saved evidence',e('S.log.at(-1)'))
+
             check('!!S.ship')
             edge(1388,880);btn('Look at the pad');btn('Repair shield')
             for i in (2,0,2,3,2,3,2,0,2):wedge(i)
@@ -352,7 +364,7 @@ def play(p,opts):
                     p.locator('#coach .pvc').first.wait_for(timeout=6000)
                     p.wait_for_timeout(700);photo('orbit')
                     assert p.locator('#coach .pvc').count()==4
-                p.locator('#coach [data-coach="add"]').wait_for(timeout=12000)
+                p.locator('#coach [data-coach="carry"]').wait_for(timeout=12000)
                 photo('reveal')
                 choice=e('S.kisShield.choice')
                 if opts.standard:
@@ -366,12 +378,21 @@ def play(p,opts):
                 p.reload(timeout=120000);reset();room('shield')
                 assert e('S.ship')==ship and e('S.kisShield.choice')==choice
                 check('S.parts.includes("Shield") && !S.pv?.Shield')
-                coach()
+                assert 'Arrival Dock' in p.locator('#mission').text_content()
+                assert not p.locator('[data-coach=add]').count()
+                go('dock')
+                edge(1388,880)
+                check('!S.pv?.Shield')
                 assert e('S.kisShield.choice')==choice
-                act('add');photo('installed')
+                btn('Add to my ship')
+                p.wait_for_timeout(1250)
+                photo('installed')
                 assert e('S.pv.Shield.i')==choice['i']
-                assert '1 of 5' in p.locator('#coach').inner_text()
-                act('done');wait();go('dock')
+                assert '1 of 5' in p.locator('#closeLook').inner_text()
+                btn('Test my shield');photo('bounce')
+                btn('Leave');wait()
+                check('S.pvN===1 && S.cards.length===3 && S.log.length===3')
+
                 check('!!rehearsal.engine.roomEls.ks_dock.querySelector("[data-prop=shield-field]")')
                 photo('protected-ship')
                 p.reload(timeout=120000);reset();room('dock')
@@ -449,12 +470,14 @@ def play(p,opts):
             btn('Send energy');stage('fixed')
             assert state()['levels']==[19]*5 and state()['reserve']==0
             print('PASS saved dots, one delivery via', 'tapping' if opts.width==390 else 'number')
-            btn('Test shield');stage('tested');btn('Back to dock')
-            touch('jo');btn('How do I fly mine?');btn('What do the lights do?')
-            assert 'You fixed' in p.locator('#msg').inner_text()
+            btn('Test shield');stage('tested');btn('Back to dock');reward()
+            check('S.cards.length===1&&S.cards[0].task==="calib"&&S.log.length===1')
+            before[3]=e('S.cards')
+            touch('jo');btn('How do I fly mine?');btn('How can I help?')
+            assert 'Shield Bay' in p.locator('#msg').inner_text()
             photo('jo-reply');btn('Leave')
             p.reload(timeout=120000);reset();photo('green')
-            check(r'document.querySelectorAll(".pad-light [fill=\"#59ffb4\"]").length===5')
+            check(r'document.querySelectorAll(".pad-light").length===0')
             pad();btn('Check shield');assert state()['phase']=='tested'
             btn('Back to dock')
             assert before==e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
@@ -865,7 +888,7 @@ def play(p,opts):
                 key('Check');feedback('pile');photo('six')
                 key('Clear');key('7');slice_tap(0);slice_tap(2)
                 key('Take 1 back');photo('before-jo');btn('Back to the room')
-                touch('jo');btn('How do I fly mine?');btn('What do the lights do?');btn('Leave')
+                touch('jo');btn('How do I fly mine?');btn('How can I help?');btn('Leave')
                 go('shield');go('dock');p.reload(timeout=45000);reset()
                 mat_open('Keep practising');snapshot([7,6,7,6,6],'7','Take 1 back');photo('after-jo')
                 key('My group')
@@ -897,7 +920,7 @@ def play(p,opts):
             check('rehearsal.story.shipMat.done')
             photo('balanced');btn('Back to the room')
             p.reload(timeout=45000);reset();photo('green')
-            check(r'document.querySelectorAll(".pad-light [fill=\"#59ffb4\"]").length===5')
+            check(r'document.querySelectorAll(".pad-light").length===0')
             mat_open('Look back')
             check('document.querySelectorAll(".balanced .powerToken").length===35')
             btn('Back to the room')
@@ -906,7 +929,7 @@ def play(p,opts):
             check('!rehearsal.story.taken.wrench && !rehearsal.story.shieldPractice.grid.step')
         elif opts.journey=='cradle':
             photo('arrival')
-            check('document.querySelectorAll(".pad-light").length===5')
+            check('document.querySelectorAll(".pad-light").length===0')
             check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1370,755)')
             check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1260,495)')
             check('rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,1370,589)')

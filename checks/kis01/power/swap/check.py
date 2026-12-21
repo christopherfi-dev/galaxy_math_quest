@@ -23,6 +23,7 @@ def play(b,w,h):
     def reload():
         s=p.evaluate('[model,radio]');p.reload();assert s==p.evaluate('[model,radio]')
     snap('first')
+    assert p.locator('.sxName').inner_text() == 'Lamp Bot'
     send(4);snap('counted')
     assert 'counted batteries' in p.locator('.sxMiss').inner_text()
     assert p.locator('[data-swap=open]').inner_text()=='Break apart'

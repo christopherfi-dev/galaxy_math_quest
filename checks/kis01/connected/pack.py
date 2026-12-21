@@ -65,6 +65,11 @@ def build(client=None,images=IMAGES,arrival=False):
     once("bigStation(sX, sY, R, true);","bigStation(sX, sY, R, false);")
     once("rocket(X + Math.sin(tNow * 25) * 1.5, Y, m * (.26 - e * .12), -.55, { flame: arr < .95, damage: true }); if (arr >= 1) shipReport();",
          "rocket(X, Y, m * (.26 - e * .12), -.55, { flame: arr < .95 }); if (arr >= 1) kisDock();")
+    # A training desk is a native dialog, distinct from the Tally toy.
+    # Defer the card until the desk and the reading guard both close.
+    once("if (READ.open || widget || FLY) return; clearInterval(tm); widget = { kind: 'cards' }",
+         "if (READ.open || widget || FLY || MENU.open || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }")
+    once("why: c.why, whyHead: 'How you got it'", """why: n>1 ? [...new Set(owned().filter(k=>k.id===c.id).map(k=>k.why).filter(Boolean))].join(' ') : c.why, whyHead: 'How you got it'""")
     once('Tally · Flight 2','KIS Station')
     once('aria-label="Your mission on Voltara"','aria-label="Your KIS mission"')
     once('id="status" data-m="ship"', 'id="status" hidden')

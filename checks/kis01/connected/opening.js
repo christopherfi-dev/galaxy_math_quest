@@ -1,12 +1,37 @@
-// Seven story pages from the KIS 07 release, blob 3e02d057.
+// Keep the seven original camera beats. The third lets the cadet ask a
+// question of their own. A child can skip, choose later or keep exploring.
 const KIS_PAGES = [
-  ['Earth Needs Your Help!', 'It is the year 2028. Earth has a big problem.'],
-  ['A big problem', 'Our cities are too crowded. The oceans are getting dirty. It is hard to grow food. We need a new place to live!'],
-  ['Project Second Home', 'Earth needs explorers. Their job is to find out where else people could live. You signed up to be a cadet. That means you are learning to fly!'],
-  ['Your flight school', 'Every cadet trains at Kepler International Space Station. We call it KIS. A shuttle will take you there.'],
-  ['A ship of your own', 'Your ship is waiting at the dock. Can you start its engine? Can you steer by the stars? The crew will teach you how.'],
-  ['Five galaxies', 'Look at all those worlds! Once you earn your wings, you can meet the people who live there. Send Earth a report about what you find.'],
-  ['All aboard!', '“Welcome aboard the shuttle, Cadet. Buckle up! I’ll fly you to KIS. Next time you leave the station, you’ll be the pilot.”']];
+  ['Earth needs your help!', 'It’s 2028. Our cities are crowded. Our oceans are dirty. It’s getting harder to grow food.'],
+  ['Project Second Home', 'Could people live on another world? Earth needs explorers to find out.'],
+  ['Why you?', 'Kids ask questions grown-ups sometimes miss. Look at Sal’s photo. What should Sal check next?'],
+  ['Your flight school', 'You’re a cadet. That means you’re learning to fly at Kepler International Space Station. We call it KIS.'],
+  ['A ship of your own', 'The crew has some old ships to fix. This one is yours to rebuild. It needs five parts to fly.'],
+  ['Five galaxies', 'Out there, help may be far away. Learn to fly, protect your ship and fix it. Tell Earth what you find.'],
+  ['All aboard!', '“Buckle up, Cadet! I’ll fly you to KIS. Next time you leave the station, you’ll be the pilot.”']];
+
+// A crop of the same bent island Kit keeps on the table. Save the shore
+// view and the sample for Survey. Neither choice buys progress or a prize.
+function kisIsland(){
+  return `<svg class="kis-island" viewBox="0 0 100 78" role="img" aria-label="Sal’s photo of a green island shaped like a bent finger, surrounded by blue water">
+    <defs>
+      <linearGradient id="sea" x2=".22" y2="1"><stop stop-color="#184886"/><stop offset="1" stop-color="#299dc6"/></linearGradient>
+      <linearGradient id="land" x2=".5" y2=".8"><stop stop-color="#acdb58"/><stop offset="1" stop-color="#368357"/></linearGradient>
+      <path id="coast" d="M19 70L26 41 56 28 76 31 55 43 38 43 42 61Z"/>
+    </defs>
+    <g transform="rotate(-4 50 39)">
+      <rect width="92" height="70" x="4" y="4" fill="#fff7da" rx="2"/>
+      <rect width="86" height="60" x="7" y="7" fill="url(#sea)"/>
+      <g transform="translate(3 -12)" stroke-linejoin="round">
+        <use href="#coast" fill="none" stroke="#4ed8d9" stroke-width="9" opacity=".53"/>
+        <use href="#coast" fill="none" stroke="#aef9e9" stroke-width="4.5"/>
+        <use href="#coast" fill="url(#land)" stroke="#fde6a2" stroke-width="2.4"/>
+        <path d="M24 61L30 46 37 56 33 53Z M40 37L55 31 65 32 52 35Z" fill="#a0cd59"/>
+        <path d="M30 46L28 57 33 53 37 56Z M55 31L52 35 65 32Z" fill="#246d50"/>
+        <path d="M49 59h8m10-13h5M62 63h11M16 35h7M50 70h4" fill="none" stroke="#92eced" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>`;
+}
 // This is the start of a KIS guest game. The demo's caseInit never runs.
 // The shell attaches the saved walking world before we let the player move.
 const kisArrival = document.createElement('dialog');
@@ -50,16 +75,22 @@ function kisStory(i){
   kisSaveStep(i);
   const [title,words]=KIS_PAGES[i];
   const last=i===KIS_PAGES.length-1;
+  const topic=rehearsal.story.kisQuestion;
+  const reply=i===3 && topic ? 'Sal says, “I’ll check the '+topic+'. Call me from the Survey Room!”' : '';
   if(!kisArrival.contains(cv))cv.replaceWith(kisCanvasHome);
   kisPage(`<div class="kis-kicker">${last?'Jo, your pilot':'Galaxy Math Quest'} · ${i+1} of ${KIS_PAGES.length}</div>
-    <div class="kis-sky">${i===4?'<img src="'+roomArt.dockShip+'" alt="Your orange ship">':''}</div>
-    <section aria-live="polite"><h2>${title}</h2><p>${words}</p></section>
+    <div class="kis-sky">${i===2?kisIsland():i===4?'<img src="'+roomArt.dockShip+'" alt="Your orange ship">':''}</div>
+    <section aria-live="polite"><h2>${title}</h2><p>${words}</p>${reply?'<p class="kis-reply">'+reply+'</p>':''}</section>
     <div class="kis-row">
-      <button class="primary" id="next">${last?'Ride the shuttle':'Next'}</button>
+      ${i===2?'<button class="primary" data-ask="hill">The hill</button><button class="primary" data-ask="water">The water</button>':''}
+      <button class="${i===2?'':'primary'}" id="next">${i===2?'Maybe later':last?'Ride the shuttle':'Next'}</button>
       ${window.speechSynthesis?'<button id="readme">Read to me</button>':''}
       <button id="skipintro">Skip</button></div>`);
   kisArrival.querySelector('.kis-sky').append(cv);
   size();
+  for(const btn of kisArrival.querySelectorAll('[data-ask]')){
+    btn.onclick=()=>{rehearsal.askSal(btn.dataset.ask);kisStory(i+1)};
+  }
   $('next').onclick=()=>{
     if(!last)return kisStory(i+1);
     kisSpeakStop();
@@ -69,9 +100,9 @@ function kisStory(i){
     kisArrival.querySelector('section').innerHTML='<h2>Your shuttle is docking at KIS Station.</h2>';
     $('next').remove();$('readme')?.remove();
   };
-  if($('readme'))$('readme').onclick=()=>{kisSpeakStop();speak(title+'. '+words)};
+  if($('readme'))$('readme').onclick=()=>{kisSpeakStop();speak(title+'. '+words+' '+reply+(i===2?' The hill, the water, or maybe later.':''))};
   $('skipintro').onclick=kisDock;
-  $('next').focus({preventScroll:true});
+  (kisArrival.querySelector('[data-ask]')||$('next')).focus({preventScroll:true});
 }
 function kisDock(){
   kisSpeakStop();
@@ -86,8 +117,8 @@ function kisNames(first=false){
   const offers=shipOffer();
   kisPage(`<div class="kis-kicker">KIS Station · Arrival Dock</div>
     <div class="kis-ship"><img alt="Your orange ship" src="${roomArt.dockShip}"></div>
-    <section><h2>${first?'“That’s yours,” says Jo.':S.ship?'The '+esc(S.ship):'Your ship'}</h2>
-      <p>${S.ship?'Which name do you want to paint on the side?':'What will you call it?'}</p></section>
+    <section><h2>${first?'“She’s yours to rebuild!”':S.ship?'The '+esc(S.ship):'Your ship'}</h2>
+      <p>${first?'Your ship needs five parts to fly. Finish three training tasks to earn each part. What will you call your ship?':S.ship?'Which name do you want to paint on the side?':'What will you call it?'}</p></section>
     <div class="kis-row names" aria-live="polite">${offers.map((n,i)=>`<button data-ship="${i}">${esc(n)}</button>`).join('')}</div>
     <div class="kis-row"><button id="shipmore">Show me three more</button>
       <button id="leave">${S.ship?'Keep my name':'Later'}</button></div>`);
@@ -95,7 +126,7 @@ function kisNames(first=false){
   $('shipmore').onclick=()=>kisNames(first);
   $('leave').onclick=finish;
   kisArrival.querySelectorAll('[data-ship]').forEach(b=>b.onclick=()=>{
-    SHIPPICK.then=()=>{SHIPPICK.then=null;finish();say('You paint “'+S.ship+'” on the side of your ship.')};
+    SHIPPICK.then=()=>{SHIPPICK.then=null;finish();rehearsal.repaint();say('You name your ship '+S.ship+'.')};
     shipTake(offers[+b.dataset.ship],b);
   });
 }
@@ -103,8 +134,9 @@ function kisReady(){
   kisSaveStep('done');
   kisArrival.close();
   drawStatus();
+  rehearsal.repaint();
   // The dock is immediately playable. A name choice gets its own acknowledgement.
-  lines=[{text:S.ship?'Your ship is on the pad.':'You can name your ship later in My ship.'}];
+  lines=[{text:'Jo says, “You choose where to start. I’ll be here if you need me.”'}];
   drawLog();
 }
 function kisBegin(){

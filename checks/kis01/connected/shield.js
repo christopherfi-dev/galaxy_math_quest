@@ -12,6 +12,7 @@ function openField(){
  desk.id='shieldDesk';panel().append(desk);
  stopField=mountAsteroids(desk,drills.battle,{
    leave:closeLook,
+   check:event=>shieldCourse.check('battle',event),
    write(m,changed){
      save();
      if(changed)drawFurniture('shield',host.engine.roomEls.ks_shield);
@@ -31,6 +32,7 @@ function openBackup(){
  panel().append(desk);
  stopGrid=mountGrid(desk,drills.grid,{
    leave:closeLook,
+   check:event=>shieldCourse.check('grid',event),
    write(m,changed){
      save();
      if(!changed)return;
