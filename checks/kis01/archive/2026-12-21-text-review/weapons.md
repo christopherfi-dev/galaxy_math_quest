@@ -10,8 +10,7 @@
 
 There is a reason to make pairs even if the child missed Nia. The model turns, and a newcomer has yet to learn what a counter stands for. Link two shots to two counters and match the motion a child can test.
 
-**Try**  
-One cannon makes the ship turn. Can you get the ammo ready in pairs, one shot for each cannon?
+**Try** One cannon makes the ship turn. Can you get the ammo ready in pairs, one shot for each cannon?
 
 ### 2 · Weapons Bay · Ammo Count · Open or resume
 
@@ -29,8 +28,7 @@ Short choices distinguish a first attempt, saved work and a finished display. A 
 
 Reversing a tap is reassuring. The child might tap an individual counter to move it or look for a pile of extras. Name the whole rack as the control. Leave the choice of racks open.
 
-**Try**  
-Make pairs in each rack. Tap a rack to add one spare. Tap it again to take the spare back.
+**Try** Make pairs in each rack. Tap a rack to add one spare. Tap it again to take the spare back.
 
 ### 4 · Weapons Bay · Ammo Count · Rack names
 
@@ -48,8 +46,7 @@ Each coloured stack also has a written name. That makes it possible to discuss o
 
 The spoken count stays at the original value when a spare appears. The trailing word could sound like a spare is already there. Pressed is the only clue. Name the original quantity and the toggle. Retain the pressed state.
 
-**Try**  
-Red rack, 5 counters to start. Add or remove one spare.
+**Try** Red rack, 5 counters to start. Add or remove one spare.
 
 ### 6 · Weapons Bay · Ammo Count · Accessible finished rack
 
@@ -99,8 +96,7 @@ The message names a visible outcome and gives a test the child can apply again. 
 
 A child who visits the model next may only see Fire one. Only the wall sets the model’s power, and the model can also fire both before the racks are locked. Celebrate paired ammo here. Keep the model and rack tasks independent in either order.
 
-**Try**  
-The ammo is ready! Each pair has one shot for each cannon.
+**Try** The ammo is ready! Each pair has one shot for each cannon.
 
 ### 12 · Weapons Bay · Ammo Count · Check with a spare on an even rack
 
@@ -166,8 +162,7 @@ Nia gives the test an owner. The lock identifies the object in front of the cade
 
 The current command explains a lock rule but gives no reason to wait before firing. A completed grid permits an automatic pair of hits. It cannot show restraint around even targets. Let a mix of odd and even targets cross the sight. Include turns with only even numbers. Reward waiting, allow another try and offer a slower pace. Keep the choice independent of any running total.
 
-**Try**  
-Nia’s practice targets are moving. Fire at odd numbers only. Let the even ones go by.
+**Try** Nia’s practice targets are moving. Fire at odd numbers only. Let the even ones go by.
 
 ### 20 · Launch Bay · Weapons Coding · Before a check and after a tap
 
@@ -225,8 +220,7 @@ Counts, including singular forms, tell the child if they need to remove lights, 
 
 The side-by-side cases isolate the one extra counter. The opening question sounds like a new tapping task, but the dots cannot be moved. Invite observation and name the objects. Keep the two examples.
 
-**Try**  
-Look at these pairs. Which group has one dot left over?
+**Try** Look at these pairs. Which group has one dot left over?
 
 ### 27 · Launch Bay · Weapons Coding · Help with larger numbers
 
@@ -252,8 +246,7 @@ The label leads to the same partly lit grid and preserves the child’s decision
 
 The short spoken sentences explain the numbers but omit what to do with even numbers. A listener needs the same restraint cue. End the reading with the visible even-number rule and describe the three pairs in seven.
 
-**Try**  
-Six makes three pairs. Six is even. Seven makes three pairs with one left over. Seven is odd. Look at the last digit. One hundred and twenty-seven ends in seven, so it is odd. Leave even numbers dark.
+**Try** Six makes three pairs. Six is even. Seven makes three pairs with one left over. Seven is odd. Look at the last digit. One hundred and twenty-seven ends in seven, so it is odd. Leave even numbers dark.
 
 ### 30 · Launch Bay · Weapons Coding · Unlocked grid
 
@@ -263,8 +256,7 @@ Six makes three pairs. Six is even. Seven makes three pairs with one left over. 
 
 All 16 odd choices are correct. Only 12 now shine bright green to make a V. A child could read the four dimmer choices as mistakes or think a V alone opens the lock. Explain that the sign appears after the whole check. Avoid giving away the pattern before it opens.
 
-**Try**  
-You found every odd number! The lock is open. See the green V?
+**Try** You found every odd number! The lock is open. See the green V?
 
 ### 31 · Launch Bay · Weapons Coding · Offer a shot
 
@@ -306,8 +298,7 @@ The guest always supplies leave. It cannot offer a fresh grid here. Exclude this
 
 The model gives the wall a purpose even without Nia. Equal power alone would allow half units, so children could reasonably split an odd total. Connect hits to indivisible units and equal sharing before play.
 
-**Try**  
-Each hit earns power points for the model ship. Share whole points equally between its two cannons.
+**Try** Each hit earns power points for the model ship. Share whole points equally between its two cannons.
 
 ### 36 · Weapons Bay · Target Practice · Return mid-round
 
@@ -325,8 +316,7 @@ The wall really pauses. The short reassurance makes it safe to come back after a
 
 After two timeouts before any hit there was no throw. The wall may also be holding a total, an unfinished share or a charged result. Use wording true in every saved state. Remind a returning child which object this is.
 
-**Try**  
-The wall saved your round.
+**Try** The wall saved your round.
 
 ### 38 · Weapons Bay · Target Practice · Start or reopen
 
@@ -336,8 +326,7 @@ The wall saved your round.
 
 A wall that can open sounds like a passage. The button returns to a game or the result of a round. Use play language for the first visit and include the finished state on return.
 
-**Try**  
-Try it · See my round
+**Try** Try it · See my round
 
 ### 39 · Weapons Bay · Target Practice · Hidden close-up message
 
@@ -363,8 +352,7 @@ This is a real next step on a separate object. It is true whether the child ente
 
 Firing just one lets the child discover the turn. A model-first visit supplies no reason to look for the wall afterwards. Keep the experiment available and point to the source of power.
 
-**Try**  
-Only one cannon has power. Try it! The target wall can power both.
+**Try** Only one cannon has power. Try it! The target wall can power both.
 
 ### 42 · Weapons Bay · Target Practice · Model with a charge
 
@@ -414,8 +402,7 @@ The sample lets a child preview the game with no time pressure. The labels disti
 
 The example lights are disabled. The invitation could prompt taps before a round has started or imply a fixed set of lights. Put starting first. Explain that both kinds of numbers are legal on this wall.
 
-**Try**  
-Start a round, then tap any lit number. Odd or even, add each hit to your total.
+**Try** Start a round, then tap any lit number. Odd or even, add each hit to your total.
 
 ### 48 · Weapons Bay · Target Practice · Quick rules
 
@@ -425,8 +412,7 @@ Start a round, then tap any lit number. Odd or even, add each hit to your total.
 
 A child could think a hit restores the free wait. It restores six seconds only. Stop is disabled until the first hit. Tie the free wait to the whole round and introduce stopping after a hit.
 
-**Try**  
-You have 6 seconds per shot. After a hit you can stop. Run out of time once and the lights change. Run out again in that round and it ends.
+**Try** You have 6 seconds per shot. After a hit you can stop. Run out of time once and the lights change. Run out again in that round and it ends.
 
 ### 49 · Weapons Bay · Target Practice · Choose pace
 
@@ -444,8 +430,7 @@ The child chooses when timing starts or can explore the same changing choices wi
 
 The bounce invites experimentation. The menu does not say that these two choices use a fixed untimed wall. Opening the details hides the ordinary modes in the guest. Describe the shared difference under the summary. Keep a way back to the first choices.
 
-**Try**  
-Other ways to practise · All nine numbers stay put. Take as long as you like.
+**Try** Other ways to practise · All nine numbers stay put. Take as long as you like.
 
 ### 51 · Weapons Bay · Target Practice · Bounce rule
 
@@ -463,8 +448,7 @@ A neighbouring number can change the sum. The instruction explains which one cou
 
 Clear rules make a real throw possible with a teacher. A child may expect a physical round to charge the on-screen model. The sharing step is missing. Name it as a separate practice game and add the same sharing decision after a successful stop. Keep the line and clear-wall instructions.
 
-**Try**  
-With your teacher, play away from the screen. Stand behind the line and wait until the wall is clear. Throw at a numbered circle. Write down each hit and add it. Stop on an even total from 32 to 40. How many points would each cannon get? Past 40? Try again.
+**Try** With your teacher, play away from the screen. Stand behind the line and wait until the wall is clear. Throw at a numbered circle. Write down each hit and add it. Stop on an even total from 32 to 40. How many points would each cannon get? Past 40? Try again.
 
 ### 53 · Weapons Bay · Target Practice · Score record
 
@@ -498,8 +482,7 @@ A child can decide when the hidden lights and remaining seconds come back. Keep 
 
 The question fits the hit list. All nonempty totals and shares fit in two digits. Blank or malformed entries can trigger browser-specific text instead of the custom maths feedback. Check the native prompt with blank and non-digit input on the target tablet. Offer a short local message if needed.
 
-**Try**  
-Enter a whole number using one or two digits.
+**Try** Enter a whole number using one or two digits.
 
 ### 57 · Weapons Bay · Target Practice · Reveal the share
 
@@ -509,8 +492,7 @@ Enter a whole number using one or two digits.
 
 This supplies the actual answer and powers the model. A pupil may expect just a hint. Name what will be revealed. Keep access to the model and distinguish this path in the evidence.
 
-**Try**  
-Show me the share
+**Try** Show me the share
 
 ### 58 · Weapons Bay · Target Practice · Restart from the result
 
@@ -520,8 +502,7 @@ Show me the share
 
 This returns to mode choice and discards a draft total or share even before the child checks it. An existing model charge survives. Make resetting the attempt explicit and keep leaving with a saved draft distinct.
 
-**Try**  
-Start over
+**Try** Start over
 
 ### 59 · Weapons Bay · Target Practice · Example on opening and replay
 
@@ -539,8 +520,7 @@ The same two odd and two even digits return on the example. The sample shows whe
 
 Live digits are actionable. The same command names disabled example and review buttons. A listener may hear an instruction to hit a number after the round ended. Use plain values for inactive boards. Identify the actual hit separately. Keep dark spaces disabled.
 
-**Try**  
-Live “Hit 5”. Example “5”. Review “5, last hit”.
+**Try** Live “Hit 5”. Example “5”. Review “5, last hit”.
 
 ### 61 · Weapons Bay · Target Practice · Clock modes
 
@@ -566,8 +546,7 @@ These remind the player which scoring rule is in use after the menu disappears. 
 
 Last refresh can sound like one remains when the count is zero. After waiting with no hit the child still cannot stop. The other messages use two names for waiting. Use one term and offer Stop only after the first hit. Show the remaining allowance even after a new hit.
 
-**Try**  
-You can wait once. · No waits left. · The lights changed! · Tap a light before time runs out. · Shoot or stop.
+**Try** You can wait once. · No waits left. · The lights changed! · Tap a light before time runs out. · Shoot or stop.
 
 ### 64 · Weapons Bay · Target Practice · Running record
 
@@ -593,8 +572,7 @@ A brief mark gives a sense of impact and the current hit remains in the notice a
 
 Hidden targets return unchanged. Time language sounds odd in both untimed modes, and the saved promise depends on local storage. Describe the pause accurately in both modes. Reserve a save claim for confirmed storage.
 
-**Try**  
-Round paused. Your lights are waiting. · Round paused. Your lights and remaining time are waiting.
+**Try** Round paused. Your lights are waiting. · Round paused. Your lights and remaining time are waiting.
 
 ### 67 · Weapons Bay · Target Practice · Untimed changing wall
 
@@ -604,8 +582,7 @@ Round paused. Your lights are waiting. · Round paused. Your lights and remainin
 
 Waiting is safe, but every hit changes the four choices. The phrase could also describe the fixed nine targets. Give the child a reason to plan before the next tap.
 
-**Try**  
-Take your time. The lights change only after a hit.
+**Try** Take your time. The lights change only after a hit.
 
 ### 68 · Weapons Bay · Target Practice · Fixed nine
 
@@ -639,8 +616,7 @@ This identifies a past choice rather than a live offer. The child can revisit th
 
 The heading confirms a deliberate decision. The second sentence is redundant and suggests a timer even in the untimed modes. Use the second line to direct attention to the actual hits in every mode.
 
-**Try**  
-You stopped. Look back at your hits.
+**Try** You stopped. Look back at your hits.
 
 ### 72 · Weapons Bay · Target Practice · Time ran out before a hit
 
@@ -650,8 +626,7 @@ You stopped. Look back at your hits.
 
 Two expired turns end play. The second sentence names only the first change and gives no next move to a hesitant child. Explain both waits and point to a route with thinking time.
 
-**Try**  
-Time’s up. You waited twice. Try a round without a timer.
+**Try** Time’s up. You waited twice. Try a round without a timer.
 
 ### 73 · Weapons Bay · Target Practice · Timeout after a hit
 
@@ -661,8 +636,7 @@ Time’s up. You waited twice. Try a round without a timer.
 
 The frozen board is earlier than the timeout. The best move could have been to stop instead of hitting anything else. After 32 a helpful offer is not guaranteed. Keep attention on the stopping decision and offer a slower replay.
 
-**Try**  
-Time’s up. Look at your hits. Was there a good time to stop?
+**Try** Time’s up. Look at your hits. Was there a good time to stop?
 
 ### 74 · Weapons Bay · Target Practice · Over the limit
 
@@ -672,8 +646,7 @@ Time’s up. Look at your hits. Was there a good time to stop?
 
 The last hit may have jumped from an odd total or bounced off the intended number. An earlier stop need not have been valid. Invite checking how much room remained before the last hit.
 
-**Try**  
-Past 40! How many more points could you fit before that last throw?
+**Try** Past 40! How many more points could you fit before that last throw?
 
 ### 75 · Weapons Bay · Target Practice · First answer with any hit
 
@@ -691,8 +664,7 @@ Even a failed round gives the child a real sum to calculate. The question leaves
 
 Grouping to ten is useful for some lists. A child with a single hit or repeated nines may have no obvious pair that makes ten. Offer the method as a possibility and allow other ways to check.
 
-**Try**  
-Check each hit. Are there any you could group to make 10?
+**Try** Check each hit. Are there any you could group to make 10?
 
 ### 77 · Weapons Bay · Target Practice · Correct sum after timeout or overshoot
 
@@ -710,8 +682,7 @@ A child gets credit for correct arithmetic even when the round failed for a sepa
 
 A lower bound alone includes 41 and odd totals. The full rule remains above but the retry cue can pull attention away from it. Restate the complete goal when guiding another attempt.
 
-**Try**  
-Your sum is right. Next time, stop on an even total from 32 to 40.
+**Try** Your sum is right. Next time, stop on an even total from 32 to 40.
 
 ### 79 · Weapons Bay · Target Practice · Correct sum, odd in range
 
@@ -721,8 +692,7 @@ Your sum is right. Next time, stop on an even total from 32 to 40.
 
 The child can add correctly yet wonder why half a point will not do. This is a chance to connect the failure to pairing. Say the cannons take whole points and leave a fresh plan to the child.
 
-**Try**  
-Your sum is right. If you share whole points equally, one is left over. Try an even total.
+**Try** Your sum is right. If you share whole points equally, one is left over. Try an even total.
 
 ### 80 · Weapons Bay · Target Practice · Correct even total and second question
 
@@ -748,8 +718,7 @@ A short hint suggests a strategy without supplying either share. The child still
 
 Both paths show the same outcome and power the model. The child could miss the separate invitation in the room log or mistake seeing the answer for solving it. Name the unit, invite a model test and distinguish a worked answer from a submitted share. Keep both routes playable.
 
-**Try**  
-Both cannons are ready! Each gets 18 points. Try the model ship. · Here’s how to share 36 points. Give each cannon 18. Try the model ship.
+**Try** Both cannons are ready! Each gets 18 points. Try the model ship. · Here’s how to share 36 points. Give each cannon 18. Try the model ship.
 
 ### 83 · Weapons Bay · Target Practice · Internal consistency guard
 
@@ -807,8 +776,7 @@ Names, colours and icons together make four orders distinguishable. The diamond 
 
 A child can use a mark as a memory aid but may expect a tap to insert a plug or count automatically. Explain the mark as an optional reminder while leaving the order to the pupil.
 
-**Try**  
-Want to keep track? Tap a socket you’ve counted. Tap again to remove the mark.
+**Try** Want to keep track? Tap a socket you’ve counted. Tap again to remove the mark.
 
 ### 90 · Engine Bay · Engine Plugs · Hide or restore marks
 
@@ -842,8 +810,7 @@ Blank separates an unanswered order from a deliberate zero. The selected shape h
 
 Several icons can follow a singular label. The spoken text gives no way to count how many remain, even when there is only one. Give each spare an accessible countable equivalent or share the same count in both views. Inflect for one.
 
-**Try**  
-1 spare circle plug · 2 spare circle plugs
+**Try** 1 spare circle plug · 2 spare circle plugs
 
 ### 94 · Engine Bay · Engine Plugs · Enter or change a quantity
 
@@ -869,8 +836,7 @@ A child can request or dismiss a counting strategy with no change to the order. 
 
 A useful method fails if the child hid earlier marks. The covered board disables the very action the hint recommends. Marking need not be compulsory. Give a counting strategy with a way to recover the tool when hidden.
 
-**Try**  
-Count one shape across each row. You can mark the ones you’ve counted. If your marks are hidden, tap Show marks first.
+**Try** Count one shape across each row. You can mark the ones you’ve counted. If your marks are hidden, tap Show marks first.
 
 ### 97 · Engine Bay · Engine Plugs · Making an order
 
@@ -880,8 +846,7 @@ Count one shape across each row. You can mark the ones you’ve counted. If your
 
 There are shapes both on the panel and on the order buttons. A first tap on the panel just marks a socket and leaves the old order selection active. Point to the four order buttons and let the child supply the count.
 
-**Try**  
-Choose a plug below the sockets. Tap how many you need.
+**Try** Choose a plug below the sockets. Tap how many you need.
 
 ### 98 · Engine Bay · Engine Plugs · Check a partial order
 
@@ -899,8 +864,7 @@ The test selects the first blank and retains other numbers. The child can finish
 
 The key is useful for comparing counts to results but is replaced by the marks notice when marks are hidden. A first test with marks covered loses the explanation. Keep the key alongside the marks notice when viewing a failed test.
 
-**Try**  
-Filled shapes are plugs. Outlines show empty sockets.
+**Try** Filled shapes are plugs. Outlines show empty sockets.
 
 ### 100 · Engine Bay · Engine Plugs · Both missing and extra
 
@@ -934,8 +898,7 @@ The test light answers the opening problem. The repeated success statements agre
 
 The fragment can sound like a running count even when this was the second or third job. The pupil wants to know what the light earned. Name the task’s contribution without resetting the total. Keep the actual progress and card in the reward sequence.
 
-**Try**  
-You finished Engine Plugs! That’s one of the three tasks for your Engine Core.
+**Try** You finished Engine Plugs! That’s one of the three tasks for your Engine Core.
 
 ### 104 · Engine Bay · Heat Scan · Before cooling
 
@@ -961,8 +924,7 @@ These distinguish a first scan, unfinished work and a completed result. The chil
 
 The normal pipes are already cool and this optional trial cannot undo that. A returning child could hear a requirement to finish it. Name the extra trial in the return choice. Leave the normal completion intact.
 
-**Try**  
-Continue optional test
+**Try** Continue optional test
 
 ### 107 · Engine Bay · Heat Scan · Completion, log and later visits
 
@@ -1004,8 +966,7 @@ Zero is never a complete reading. The child can look for a missing column withou
 
 The count lets a child compare tries without giving away which bars are right. The singular case reads “1 of 4 bars match.” Handle one matching bar in the singular. Keep the full arrangement for another look.
 
-**Try**  
-1 of the 4 bars matches. Count the spots again. · 2 of the 4 bars match. Count the spots again.
+**Try** 1 of the 4 bars matches. Count the spots again. · 2 of the 4 bars match. Count the spots again.
 
 ### 112 · Engine Bay · Heat Scan · Choose a smaller bar
 
@@ -1039,8 +1000,7 @@ This names the missing value without disclosing the difference. It also fits the
 
 Direction helps, but the gap is only outlined after help or completion. A child could adjust by one until the message changes without comparing the readings. Name the two bar tops and ask about the scale. Keep the draft and a further try.
 
-**Try**  
-Too much water. How many drops are between the tops of the two bars? · Too little water. How many drops does each step stand for?
+**Try** Too much water. How many drops are between the tops of the two bars? · Too little water. How many drops does each step stand for?
 
 ### 116 · Engine Bay · Heat Scan · Standard heading
 
@@ -1058,8 +1018,7 @@ The room and task identify the instrument without requiring a conversation or gi
 
 The same hot spots reappear immediately after all pipes have cooled. Hotter pipes can imply the repair failed, especially when returning mid-test. Keep Pip’s name and describe a trial using the saved scan. Make clear the real repair stands.
 
-**Try**  
-Pip’s extra test · What if the pipes were hotter? · Your pipes are cool. On this copy of the scan, each step means 2 drops.
+**Try** Pip’s extra test · What if the pipes were hotter? · Your pipes are cool. On this copy of the scan, each step means 2 drops.
 
 ### 118 · Engine Bay · Heat Scan · Pipe strip and repeated accessible dots
 
@@ -1069,8 +1028,7 @@ Pip’s extra test · What if the pipes were hotter? · Your pipes are cool. On 
 
 Individual dots let children count in their own way. Arrows replace them after cooling, with a text label for the changed state. Keep one accessible hot spot per visible dot. Hide decorative arrows from speech so the words carry the change.
 
-**Try**  
-Water flowing
+**Try** Water flowing
 
 ### 119 · Engine Bay · Heat Scan · Pipe choices, graph buttons and later labels
 
@@ -1096,8 +1054,7 @@ Both titles name the unit. Zero stays put as ticks change from ones to twos, giv
 
 A button correctly names one drop. The column can announce “Pump, 1 drops” when a child taps the bottom step. The child needs the current setting to compare it with the dots. Use the same singular rule for the group and its buttons. Preserve the chosen level as pressed.
 
-**Try**  
-Pump, 1 drop · Pump, 2 drops
+**Try** Pump, 1 drop · Pump, 2 drops
 
 ### 122 · Engine Bay · Heat Scan · Scale key
 
@@ -1115,8 +1072,7 @@ The key connects visible spots to the water axis. A fixed number of dots can now
 
 A child may expect repeated taps to add one each time. Tapping a chosen height sets the full bar and tapping its top again lowers it. Describe the tap at the desired height. Preserve counting choices and do not give any answers.
 
-**Try**  
-Count the hot spots on each pipe. Tap the height you want above its name. Each step stands for one spot.
+**Try** Count the hot spots on each pipe. Tap the height you want above its name. Each step stands for one spot.
 
 ### 124 · Engine Bay · Heat Scan · Requested help
 
@@ -1158,8 +1114,7 @@ The child has four valid readings and a reason to compare them. Either a bar or 
 
 The relationship is right. The pipe needs water and the bar represents that need. Saying so helps a child connect chart and object. Name the pipe as the object being cooled.
 
-**Try**  
-The tallest bar shows which pipe needs the most water.
+**Try** The tallest bar shows which pipe needs the most water.
 
 ### 129 · Engine Bay · Heat Scan · Named comparison
 
@@ -1177,8 +1132,7 @@ The first pipe always needs more. Both names are on the chart. The question asks
 
 Even after choosing a pipe, the child has no reason why entering just the difference cools all four. “Jets goes first” can also sound odd. Name the first pipe and explain that this control sets the extra amount. Let the child find it.
 
-**Try**  
-The Jets pipe goes first. The pump needs to know how much extra water to send it.
+**Try** The Jets pipe goes first. The pump needs to know how much extra water to send it.
 
 ### 131 · Engine Bay · Heat Scan · Amount and keypad
 
@@ -1196,8 +1150,7 @@ The label keeps the difference in view as the child enters digits. A dash distin
 
 The outline is useful for seeing the interval. A child may start by saying the lower pipe’s reading and give the taller reading as the answer. Speech alone does not locate the line. Use the two pipe names, count only the steps between heights and state the current scale. Allow subtraction too.
 
-**Try**  
-Start at the top of the Coil bar. Count the steps up to the top of the Pump bar. Each step is 1 drop. · This time count 2 drops for each step.
+**Try** Start at the top of the Coil bar. Count the steps up to the top of the Pump bar. Each step is 1 drop. · This time count 2 drops for each step.
 
 ### 133 · Engine Bay · Heat Scan · Send or test
 
@@ -1231,5 +1184,4 @@ The number sentence and named comparison appear after a correct decision and sca
 
 The child knows the extra work is over. The closing line misses the discovery that the amounts changed even though the dots stayed the same. Ask a short comparison after success, with no extra answer required.
 
-**Try**  
-You tried both settings! The dots stayed the same. What happened to the number of drops?
+**Try** You tried both settings! The dots stayed the same. What happened to the number of drops?

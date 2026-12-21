@@ -30,7 +30,9 @@ for t in sorted(here.glob('*.tsv')):
             assert 0<n<=length(src),(src,ls,length(src))
             covered.add((src,n))
     print(t.stem,len(rows),dict(Counter(r[-1] for r in rows)))
-    allRows.extend(rows)
+    # The data specialist traced each actual label after dynamic replacement.
+    # Keep the first pass in story.md, count the cross-check instead of both.
+    allRows.extend(r for r in rows if not (t.stem=='story' and r[0]=='discoveries/rooms.js'))
 print(len(allRows),dict(Counter(r[-1] for r in allRows)))
 extra=[r for r in read(here/'candidates.tsv') if (r[0],int(r[1])) not in covered]
 print(len(extra),'unmatched')
@@ -48,6 +50,6 @@ if '--write' in sys.argv:
             src,ls,where,words,sense,interest,reason,rec,new,state=row
             link='https://github.com/christopherfi-dev/galaxy_math_quest/blob/'+rev+'/'+path(src)+'#L'+str(next(numbers(ls)))
             out+=['### '+str(i)+' · '+where,'','> '+inline(words),'','**'+state.capitalize()+'** · '+sense+' · '+interest+' · ['+Path(src).name+' '+ls+']('+link+')','',inline(reason)+' '+inline(rec),'']
-            if new not in ('-','—'):out+=['**Try**  ',inline(new),'']
+            if new not in ('-','—'):out+=['**Try** '+inline(new),'']
         (here/(key+'.md')).write_text('\n'.join(out).rstrip()+'\n')
     (here/'technical.tsv').write_text('source\tline\tfragments\n'+''.join('\t'.join(r)+'\n' for r in extra))

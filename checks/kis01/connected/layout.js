@@ -51,7 +51,7 @@ const doors={
  east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
 };
 const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
-const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'crates',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'lock',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map'};
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){
@@ -104,7 +104,8 @@ function floorPlan(){
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
-     if(key==='drones')p.words=['cannon','cannons','practice cannons','cannon lock'];
+     if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
+     if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
      if(key==='print')r.spots.unshift(p);else r.spots.push(p);

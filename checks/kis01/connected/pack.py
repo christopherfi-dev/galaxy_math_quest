@@ -53,6 +53,8 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     drawing+=(field/'field.css').read_text()
     practice_lock=here.parent/'weapons/lock'
     drawing+=(practice_lock/'stand.css').read_text()
+    if painted:
+        drawing+=(practice_lock/'patrol.css').read_text()+(here/'dock-paper.css').read_text()
     header='<meta charset="utf-8">'
     assert html.startswith(header)
     html=header+"""<meta http-equiv="Content-Security-Policy"
@@ -91,6 +93,10 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     once("why: c.why, whyHead: 'How you got it'", """why: n>1 ? [...new Set(owned().filter(k=>k.id===c.id).map(k=>k.why).filter(Boolean))].join(' ') : c.why, whyHead: 'How you got it'""")
     once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
          'Finish an Engine or Shield task to earn a battle card. You can find cards in secret places too.')
+    if painted:
+        once('placeholder="like: push crate"','placeholder="Try: look at ship"')
+        # The legacy teacher notes reveal secrets and refer to a different game.
+        once('id="m_teacher">Teacher', 'id="m_teacher" hidden inert style="display:none">Teacher')
     once('Tally · Flight 2','KIS Station')
     once('aria-label="Your mission on Voltara"','aria-label="Your KIS mission"')
     once('id="status" data-m="ship"', 'id="status" hidden')
@@ -110,6 +116,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     """
     if painted:
         adapter+='\n'.join((here/name).read_text() for name in ('album.js','paint/props.js','paint/dining.js'))+'\n'
+        adapter+=(here/'dock-paper.js').read_text()+'\n'
     source_js='\n'.join((story/f).read_text() for f in ('rooms.js','art.js','lock.js','story.js'))
     # Replace the paper trolley with the shared playable scale. Leave the
     # original picture study intact for comparisons.
@@ -150,7 +157,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     adapter+='\n'.join((power/'swap'/f).read_text() for f in ('model.js','crew.js','illustrations.js','play.js'))
     adapter+='\n'.join((power/'air'/f).read_text() for f in ('model.js','panel.js','play.js'))
     adapter+=scout_art()+'\n'.join((signal/f).read_text() for f in ('route.js','pictures.js','game.js'))
-    adapter+='\n'.join((practice_lock/f).read_text() for f in ('range.js','stand.js'))
+    adapter+='\n'.join((practice_lock/f).read_text() for f in ('range.js','patrol.js' if painted else 'stand.js'))
     adapter+='\n'+'\n'.join((repair/f).read_text() for f in ('model.js','shuttle.js','desk.js'))
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
     scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','connect.js'))

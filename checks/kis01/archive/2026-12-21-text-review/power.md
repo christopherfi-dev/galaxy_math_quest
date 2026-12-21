@@ -34,8 +34,7 @@ The advice names place value, but this older test never runs at the current desk
 
 The dark lights and two boards suggest a job. The pilot's reason is hidden at the desk, and the number on a board has no role yet. Give the pilot a need before the first tap and connect the number to the light controls.
 
-**Try**  
-Pilots need these lights to land. Each board has a number to wire up. Can you light both rows?
+**Try** Pilots need these lights to land. Each board has a number to wire up. Can you light both rows?
 
 ### 5 · Power Bay · first success, log and return
 
@@ -61,8 +60,7 @@ A definite end matches the two lights at the bench. Children can leave without t
 
 The labels leave the choice with the cadet. Practising understates the chance to finish a real saved row. Name the task and the resumed work while keeping the exit and review.
 
-**Try**  
-Wire the lights / Keep wiring / Look back / Leave
+**Try** Wire the lights / Keep wiring / Look back / Leave
 
 ### 8 · Power Bay · hidden board message
 
@@ -88,8 +86,7 @@ Board count and runway distinguish the next job from how many rows are already l
 
 Two labels repeat the same fact above the same picture. This is the moment to show who benefits. Use the second line to explain the result, within the available space.
 
-**Try**  
-Both rows are lit / Pilots can see where to land!
+**Try** Both rows are lit / Pilots can see where to land!
 
 ### 11 · Power Bay · optional challenge or review
 
@@ -115,8 +112,7 @@ A count gives the visual change in words and keeps two rows distinct from three 
 
 The two saved arrangements make a good comparison. A gap between the number and sum relies on visual layout to express equality. Show the relationship as an equation, as on the extra board.
 
-**Try**  
-[number] = [first value] + [second value] + [third value]
+**Try** [number] = [first value] + [second value] + [third value]
 
 ### 14 · Power Bay · next board, also after return with no wires
 
@@ -126,8 +122,7 @@ The two saved arrangements make a good comparison. A gap between the number and 
 
 The puzzle reuses the same digits. Exactly two swap places and one stays put. After a break the old order is gone. Invite a comparison without giving the new values. Consider retaining the previous number for comparison.
 
-**Try**  
-One row is lit! Two digits swapped places. What is each digit worth now?
+**Try** One row is lit! Two digits swapped places. What is each digit worth now?
 
 ### 15 · Power Bay · optional 1,432 contacts
 
@@ -153,8 +148,7 @@ This example layout is available to the separate study. The guest shuffles two n
 
 A changed selection or a return can make the first choice hard to identify. The currently selected end is the one that cancels. Refer to the selected end and say what is already there.
 
-**Try**  
-That end already has a wire. Tap your selected end again to cancel.
+**Try** That end already has a wire. Tap your selected end again to cancel.
 
 ### 18 · Power Bay · drag to or from a used end
 
@@ -164,8 +158,7 @@ That end already has a wire. Tap your selected end again to cancel.
 
 This works without a pending choice. With one end already selected, tapping a used end produces the busy message instead. When a choice is pending, show the cancellation instruction first. Otherwise keep the unplug tip.
 
-**Try**  
-Tap your selected end again. Then tap the wire you want to unplug.
+**Try** Tap your selected end again. Then tap the wire you want to unplug.
 
 ### 19 · Power Bay · switch with missing links
 
@@ -183,8 +176,7 @@ The child can see which digit still lacks a wire and can keep all other links. K
 
 The count lets a child reconsider a match without giving away the right ends. Repeated guesses could also raise it. Keep the count. On retry direct attention to a digit's place and ask for an explanation on a changed board before inferring understanding.
 
-**Try**  
-[count] of [total] correct. What is each digit worth in its place?
+**Try** [count] of [total] correct. What is each digit worth in its place?
 
 ### 21 · Power Bay · contacts, seen and accessible
 
@@ -194,8 +186,7 @@ The count lets a child reconsider a match without giving away the right ends. Re
 
 The central digits form one number visually. The accessible names distinguish contacts but omit that whole number on both ordinary boards, so a listener must reconstruct it from separate controls. Give the group a spoken target before the digit buttons and retain the individual names.
 
-**Try**  
-Wire the number [number].
+**Try** Wire the number [number].
 
 ### 22 · Power Bay · optional explanation
 
@@ -221,8 +212,7 @@ The suggested action matches the button. The child decides when to test the ligh
 
 The two taps are manageable and reversible. Equal-looking numbers appear both inside the target and on the rim. Point to the middle and the edge at first contact. Retain the short unplug tip after a link.
 
-**Try**  
-Tap a digit in the middle. Then tap its value on the edge. Tap a wire end to unplug it.
+**Try** Tap a digit in the middle. Then tap its value on the edge. Tap a wire end to unplug it.
 
 ### 25 · Power Bay · contact state for assistive technology
 
@@ -256,8 +246,7 @@ Two positions change the worth of one digit. The example uses different digits f
 
 Both orders work. After returning with a saved choice, “its” has no named referent and the child may have forgotten the first tap. Include the selected digit or value without disclosing its match.
 
-**Try**  
-You picked the digit [digit]. Tap its value. / You picked [value]. Tap the digit that is worth that much.
+**Try** You picked the digit [digit]. Tap its value. / You picked [value]. Tap the digit that is worth that much.
 
 ### 29 · Power Bay · old unfinished selection
 
@@ -267,8 +256,7 @@ You picked the digit [digit]. Tap its value. / You picked [value]. Tap the digit
 
 Dots mark old value choices with no linked digits. A wrong old choice can stay dotted even after all digits are connected, hiding the test cue. Those buttons are announced as free. Call them earlier choices, describe dotted contacts, and give the complete-board test cue priority.
 
-**Try**  
-Dots show values you picked before. You can change them. / Earlier choice, free
+**Try** Dots show values you picked before. You can change them. / Earlier choice, free
 
 ### 30 · Power Bay · bench after either message
 
@@ -286,8 +274,7 @@ A short success line works for words or taps. The saved reply rewards a revisit 
 
 The purpose is clear, but this sounds complete even with no robots on and says nothing about the pending reply when all five are ready. Match the invitation to progress. Leave both calls open.
 
-**Try**  
-[count] of 5 robots are on. Can you help the rest send a message to Earth? / All five radios are ready. What will you send to Earth?
+**Try** [count] of 5 robots are on. Can you help the rest send a message to Earth? / All five radios are ready. What will you send to Earth?
 
 ### 32 · Power Bay · return after Dot, before mission
 
@@ -297,8 +284,7 @@ The purpose is clear, but this sounds complete even with no robots on and says n
 
 The promise of a call is a strong reason to continue. Choosing Radio crew here actually reopens Dot's victory and another start button. Name the intermediate stop or take this choice directly to the crew. Connect the two jobs.
 
-**Try**  
-You got Dot’s radio working! Can you do the same for the robots that call Earth? / Back to Dot
+**Try** You got Dot’s radio working! Can you do the same for the robots that call Earth? / Back to Dot
 
 ### 33 · Power Bay · practice invitation
 
@@ -372,8 +358,7 @@ The child has found the value but the robots need a battery count. The question 
 
 A matching number alone cannot show what the child counted. Counting smaller batteries is exactly what the task asks. The expanded version is a sound cue. Name the different sizes and invite opening. Retain the expanded version.
 
-**Try**  
-Those batteries come in two sizes. Try “Break apart” to see the smaller ones.
+**Try** Those batteries come in two sizes. Try “Break apart” to see the smaller ones.
 
 ### 42 · Power Bay · only loose cells entered
 
@@ -383,8 +368,7 @@ Those batteries come in two sizes. Try “Break apart” to see the smaller ones
 
 For Bo, 2 is a count of tens. Adding 100 to 2 gives 102, while swapping the 100 gives ten more tens. “Small ones” also sounds like ones in a tens task. Ask for the missing packs in the same unit as the answer. Avoid assuming how the input was found.
 
-**Try**  
-How many more ones can you get from the 10? / How many more tens can you get from the 100? / How many more tens can you get from both 100s?
+**Try** How many more ones can you get from the 10? / How many more tens can you get from the 100? / How many more tens can you get from both 100s?
 
 ### 43 · Power Bay · Dot, answer 11
 
@@ -410,8 +394,7 @@ The direction identifies the remaining cells and keeps the unit consistent. A pl
 
 A comparison is helpful. An unexplained multiplication by 10 can lose a young reader, especially with a three-digit guess. Name the number of batteries and what that gives. Handle a single battery and a single unit in the singular.
 
-**Try**  
-[n] batteries worth [unit] each give [product] units. That’s too little power. / That’s too much power.
+**Try** [n] batteries worth [unit] each give [product] units. That’s too little power. / That’s too much power.
 
 ### 46 · Power Bay · radio partners
 
@@ -437,8 +420,7 @@ A concrete reference matches the row of five or seven. The spoken group also sta
 
 Someone entering 110 instead of 11 tens has given units, while 11 counts all batteries. The same hint misses one of the two decisions. Distinguish the power reading from the total number of tens, then point back to the light.
 
-**Try**  
-[power] is the power in units. How many tens are left after you set some aside for the light? / That’s every battery. Which ones does the light need?
+**Try** [power] is the power in units. How many tens are left after you set some aside for the light? / That’s every battery. Which ones does the light need?
 
 ### 49 · Power Bay · entering the reserved five or seven
 
@@ -480,8 +462,7 @@ This recognises an accurate value such as 110 but asks for the number of tens. I
 
 For Lux this fires on 2, one pack and one loose ten. It can also fire after the pack has disappeared. The input cannot prove a counting strategy. Ask about value without guessing what the child did. Match the cue to the picture.
 
-**Try**  
-What is each big battery worth in smaller ones? / Count the little batteries in each group. Are there any more beside them?
+**Try** What is each big battery worth in smaller ones? / Count the little batteries in each group. Are there any more beside them?
 
 ### 54 · Power Bay · one group short
 
@@ -491,8 +472,7 @@ What is each big battery worth in smaller ones? / Count the little batteries in 
 
 The question points to a possible missing group, including Echo's third group. It gives no answer. Keep the focus on groups. Make it work when the packs are already open too.
 
-**Try**  
-Did you count every group of ten?
+**Try** Did you count every group of ten?
 
 ### 55 · Power Bay · loose cells omitted
 
@@ -502,8 +482,7 @@ Did you count every group of ten?
 
 Useful before opening. Once every cell is small this no longer identifies the loose cells, which can be one, two, three or four. Refer to the extra cells beside the groups.
 
-**Try**  
-Did you count the batteries beside the groups too?
+**Try** Did you count the batteries beside the groups too?
 
 ### 56 · Power Bay · other wrong crew totals
 
@@ -513,8 +492,7 @@ Did you count the batteries beside the groups too?
 
 The direction helps, but typing 8 tens produces 80 units without saying why the displayed number changed. A guess of 1 one also gives “1 units”. Echo the count and size before comparing. Use singular forms for one.
 
-**Try**  
-8 tens give 80 units. That’s too little power. Try again. / 1 battery gives 1 unit. That’s too little power. Try again.
+**Try** 8 tens give 80 units. That’s too little power. Try again. / 1 battery gives 1 unit. That’s too little power. Try again.
 
 ### 57 · Power Bay · radio map destination
 
@@ -532,8 +510,7 @@ A planet at the end of the chain gives the task a destination. The art is hidden
 
 Where speech is available it reads the marked story, quantities, feedback and questions. Robot buttons and both message choices are omitted. A listening child hears “What will you send?” with no replies. Include available choice names and relevant progress in the narration. Check the two message choices in a real voice.
 
-**Try**  
-Choose “Can you hear me?” or send two taps.
+**Try** Choose “Can you hear me?” or send two taps.
 
 ### 59 · Power Bay · optional practice away from screen
 
@@ -543,8 +520,7 @@ Choose “Can you hear me?” or send two taps.
 
 The optional route offers a partner and a way to build the same quantity with hands. Repeated headings take room without saying who does what. Give one partner a first job and the other the swap. Keep the short entry button.
 
-**Try**  
-With real blocks / One of you can build the robot’s batteries. The other can swap the blocks.
+**Try** With real blocks / One of you can build the robot’s batteries. The other can swap the blocks.
 
 ### 60 · Power Bay · partner build
 
@@ -562,8 +538,7 @@ The sum preserves the exact batteries for each practice robot without doing the 
 
 Taking turns is worthwhile. On Bo and Dot “smaller” can mean ones or tens if a box has all three sizes, though the robots ask for tens. Name the requested blocks for this robot and keep the chance to invent another example.
 
-**Try**  
-Can you make the same power with only [ones or tens]? Swap jobs and try another number.
+**Try** Can you make the same power with only [ones or tens]? Swap jobs and try another number.
 
 ### 62 · Power Bay · leave partner practice
 
@@ -573,8 +548,7 @@ Can you make the same power with only [ones or tens]? Swap jobs and try another 
 
 Showing both arrangements can reveal a strategy, but a solo cadet may have no teacher present. The manual has no way to mark practice done or unlock the call. Keep the option to stop and say how to continue in the game. Use the existing return button.
 
-**Try**  
-Show someone both ways. You can stop here or go back to send power to the robot. / Back to the robot
+**Try** Show someone both ways. You can stop here or go back to send power to the robot. / Back to the robot
 
 ### 63 · Power Bay · practice request, including read aloud
 
@@ -592,8 +566,7 @@ Lamp Bot and Bo each explain the size problem. Dot calls attention to two packs 
 
 The battery size and reserve are explicit. A new light appears, but the cadet has heard only about sending a radio message. Give the light a small reason tied to the visible result without prescribing subtraction.
 
-**Try**  
-My light shows I’m ready. It needs [5 or 7] [ones or tens].
+**Try** My light shows I’m ready. It needs [5 or 7] [ones or tens].
 
 ### 65 · Power Bay · unsolved radio partner
 
@@ -651,8 +624,7 @@ Original packs, groups of ten smaller cells and loose batteries preserve the val
 
 The voice clearly says the reserve is inside the ten. The first visible caption replaces the ten with the amount set aside and could look like the value of the group. Show the whole and the reserved part together, as the voice already does.
 
-**Try**  
-[5 or 7] of 10 for the light
+**Try** [5 or 7] of 10 for the light
 
 ### 72 · Power Bay · open and collapse picture
 
@@ -670,8 +642,7 @@ The child can inspect ten smaller batteries, collapse them and try again. Neithe
 
 The voice asks for equivalent power. On screen a child could reasonably count only visible small batteries in a folded set. This is especially weak for Echo's three closed packs. Use the fuller spoken question in both places.
 
-**Try**  
-How many [ones or tens] give the same power?
+**Try** How many [ones or tens] give the same power?
 
 ### 74 · Power Bay · answer display and spoken input
 
@@ -681,8 +652,7 @@ How many [ones or tens] give the same power?
 
 The empty field and echo make an answer editable. “Number of batteries” fits the total but can also mean all the batteries during a split. Give the field and the spoken echo the size and the intended share when relevant.
 
-**Try**  
-Tens for the radio / You chose [n] tens for the radio. / Ones in all / You chose [n] ones in all.
+**Try** Tens for the radio / You chose [n] tens for the radio. / Ones in all / You chose [n] ones in all.
 
 ### 75 · Power Bay · number pad and delete
 
@@ -724,8 +694,7 @@ A verified count and its power sit together. A child can revisit Lux and explain
 
 A split such as 5 and 18 is worth revisiting. The line omits the battery size and the whole must be inferred from the separate proof above. Connect both shares explicitly to the number of batteries, especially for tens.
 
-**Try**  
-5 tens for the light + 18 tens for the radio = 23 tens
+**Try** 5 tens for the light + 18 tens for the radio = 23 tens
 
 ### 80 · Power Bay · after Dot
 
@@ -735,8 +704,7 @@ A split such as 5 and 18 is worth revisiting. The line omits the battery size an
 
 The player has powered a radio, but the reason to continue is revealed only after pressing a generic mission button or leaving and returning. Let Dot introduce the call while the radio is working and name the destination on the button.
 
-**Try**  
-My radio works! Five more robots can help you call Earth. / Meet the radio crew →
+**Try** My radio works! Five more robots can help you call Earth. / Meet the radio crew →
 
 ### 81 · Power Bay · after Lamp Bot and Bo
 
@@ -754,8 +722,7 @@ A new name gives a small reason to continue while the child still controls the p
 
 A check mark tracks progress and the accessible name invites review. Sighted children may read the check as a finished, inactive tile and miss both the proof and split. Keep the labels and tell the player once that lit robots can be reopened.
 
-**Try**  
-Tap a robot with a tick to see where its power went.
+**Try** Tap a robot with a tick to see where its power went.
 
 ### 83 · Power Bay · radio map milestones
 
@@ -805,8 +772,7 @@ A name acknowledges the last send and the cadet picks who comes next. The first 
 
 The message choice gives the cadet a personal moment. “Tap twice” looks like a gesture instruction although one button press sends the knocks. The reply cannot then be changed. Name the message as an action and leave both choices unexplained until the reply. Keep the room exit available.
 
-**Try**  
-Your radio can reach Earth. What will you send? / “Can you hear me?” / Send two taps
+**Try** Your radio can reach Earth. What will you send? / “Can you hear me?” / Send two taps
 
 ### 89 · Power Bay · two taps, immediate reply and return
 
@@ -920,8 +886,7 @@ A child can count on from 112 to 115 or 14 to 64. The cue gives a method while l
 
 The second question draws attention to value. A number matching the count cannot prove how it was obtained. Keep the useful question and avoid claiming a strategy.
 
-**Try**  
-That’s how many batteries there are. How much power does each one give?
+**Try** That’s how many batteries there are. How much power does each one give?
 
 ### 103 · Power Bay · other incorrect rack or tray readings
 
@@ -955,8 +920,7 @@ Grouping by value is a practical route through the marked cells and still leaves
 
 The remaining cells on the opening tray include a ten and two ones. Counting objects after 100 suggests 103 instead of using their values. Ask for the values in the tray without supplying the total. Allow restored trays with no ten.
 
-**Try**  
-Start with 100. Add the numbers on the other batteries in the tray.
+**Try** Start with 100. Add the numbers on the other batteries in the tray.
 
 ### 107 · Power Bay · pump tray help
 
@@ -998,8 +962,7 @@ The voice covers the equipment, labels, questions, help, current answer and both
 
 The marks give every value without doing the sum. A spoken list such as 100, 10, 1, 1 can run together. The second rack ends with seven separate ones. Retain countable marks. Test the spoken list against a reading by battery size, without giving the total.
 
-**Try**  
-One battery worth 100, one worth 10 and two worth 1 each.
+**Try** One battery worth 100, one worth 10 and two worth 1 each.
 
 ### 112 · Power Bay · visible spare heading
 
@@ -1065,8 +1028,7 @@ Two rows of five show the required exchange. This is the value to match now, sep
 
 The child's own reading stays beside the goal. The pair makes the difference visible without giving it away. “Has” could include other batteries held by the robot. Tie the first number directly to the tray just read and keep the equipment target.
 
-**Try**  
-In Lamp Bot’s tray / [packed] units
+**Try** In Lamp Bot’s tray / [packed] units
 
 ### 120 · Power Bay · empty and selected extra batteries
 
@@ -1076,8 +1038,7 @@ In Lamp Bot’s tray / [packed] units
 
 Only the child's chosen batteries appear here. The empty prompt directs attention down, but the keypad is in the other column on wider screens. Once filled, the new row lacks a label. Name what the number controls and keep the label by the selected batteries.
 
-**Try**  
-Batteries to add / Choose how many.
+**Try** Batteries to add / Choose how many.
 
 ### 121 · Power Bay · tray reading
 
@@ -1087,8 +1048,7 @@ Batteries to add / Choose how many.
 
 The tray total is a distinct question. After breaking a battery, a new group appears with no explanation of who put it there or where the exchanged ten went. Explain that Lamp Bot has started the tray and the new batteries are available to finish it. Keep the reading separate.
 
-**Try**  
-Lamp Bot started this tray. Keep the batteries you just made beside it. How much power is in the tray so far?
+**Try** Lamp Bot started this tray. Keep the batteries you just made beside it. How much power is in the tray so far?
 
 ### 122 · Power Bay · first rack
 
@@ -1098,8 +1058,7 @@ Lamp Bot started this tray. Keep the batteries you just made beside it. How much
 
 A child can come straight from Navigation. “Units” has yet to be tied to the numbers on the batteries. Counting objects is a reasonable first interpretation. Explain the marks once and invite a total without prescribing a method.
 
-**Try**  
-Each number shows how much power that battery holds. How many units of power are there in all?
+**Try** Each number shows how much power that battery holds. How many units of power are there in all?
 
 ### 123 · Power Bay · second rack
 
@@ -1109,8 +1068,7 @@ Each number shows how much power that battery holds. How many units of power are
 
 A real system has started. The changed rack makes another reading worthwhile. The jump from 232 to 117 can still feel like a fresh pile if the first transfer was missed. Connect the change to what Lamp Bot just sent. Keep the remaining amount for the reader to work out.
 
-**Try**  
-Life support is on! We sent [first goal] units from this rack. How many units are left for the air pumps?
+**Try** Life support is on! We sent [first goal] units from this rack. How many units are left for the air pumps?
 
 ### 124 · Power Bay · first challenge
 
@@ -1120,8 +1078,7 @@ Life support is on! We sent [first goal] units from this rack. How many units ar
 
 Moving air is a concrete goal. Life support appears as the first target before the pumps, though the child has yet to learn why there are two jobs. Connect the two steps without revealing the amounts. Keep the test hypothetical.
 
-**Try**  
-Let’s see if the spare batteries can keep us breathing. Can you start life support and then get the air pumps moving?
+**Try** Let’s see if the spare batteries can keep us breathing. Can you start life support and then get the air pumps moving?
 
 ### 125 · Power Bay · exchange question
 
@@ -1147,8 +1104,7 @@ The named size distinguishes a count from a power difference. In round two the d
 
 The output echoes a useful check but has no explicit accessible name. A selection of one produces “You chose 1 tens” or “1 ones” even though the Add button handles singular forms. Match the spoken and written units to the question. Use singular when one is selected.
 
-**Try**  
-Units of power / You chose [n] units. / You chose one ten. / You chose one battery worth 1.
+**Try** Units of power / You chose [n] units. / You chose one ten. / You chose one battery worth 1.
 
 ### 128 · Power Bay · choice of single battery
 
@@ -1182,5 +1138,4 @@ Separate labels identify which reading will be tested. Neither control transfers
 
 The button restates the exact quantity before sending. “Add 1 one” is awkward to read and hear. The value of one ten still matters on a wrong choice. Preserve the quantity check. Use a natural singular label for each size.
 
-**Try**  
-Add a battery worth 1 / Add a battery worth 10
+**Try** Add a battery worth 1 / Add a battery worth 10

@@ -26,8 +26,7 @@ A personal choice comes first. The second instruction lives in the desk behind t
 
 Numbers distinguish buttons but give no way to imagine the portraits. The current portrait has a visual outline only. Give each portrait a distinguishing detail after checking the art. Announce the selected one when returning.
 
-**Try**  
-Cadet {number}, {visible detail}. Your current cadet.
+**Try** Cadet {number}, {visible detail}. Your current cadet.
 
 ### 4 · Change my cadet, decline
 
@@ -85,8 +84,7 @@ It gives children an explorer’s strength and asks them to use it now. Neither 
 
 A listener gets the island and water, but the hill in the adjacent choice has no introduction. The explanation should leave the green patch a mystery. Include the hill without identifying trees or claiming the water is safe.
 
-**Try**  
-Sal’s photo shows a curved green island in blue water. There’s a hill on the island.
+**Try** Sal’s photo shows a curved green island in blue water. There’s a hill on the island.
 
 ### 11 · Opening 3, fallback picture
 
@@ -120,8 +118,7 @@ Explains the earlier portrait label and the station name without requiring prior
 
 The remembered question rewards curiosity and provides a destination. A water jar makes sense. The hill is in a photo beside it. Another jar contains mustard in Dining. Give each reply a concrete reason to look in Survey. Keep silence after Maybe later.
 
-**Try**  
-Hill — Sal says, “I took another photo from the shore. It’s by my jar in the Survey Room!” Water — Sal says, “I brought some back! Look for my jar in the Survey Room.”
+**Try** Hill — Sal says, “I took another photo from the shore. It’s by my jar in the Survey Room!” Water — Sal says, “I brought some back! Look for my jar in the Survey Room.”
 
 ### 15 · Opening 5 of 7
 
@@ -163,8 +160,7 @@ The repeated emblem links the flight school and destination without more reading
 
 Five distinctive names make a wider world imaginable. They are painted on canvas and absent from Read to me. Offer an optional spoken map description. Require no recall for progress.
 
-**Try**  
-The map shows five galaxies. They’re called Numerix, Patternox, Metrica, Geometrica and Databa.
+**Try** The map shows five galaxies. They’re called Numerix, Patternox, Metrica, Geometrica and Databa.
 
 ### 20 · Opening 6, captions at canvas width 520 and up
 
@@ -182,8 +178,7 @@ The teasing subjects make two of the names understandable. They do not instruct 
 
 The slogans sound grand but the three subjects blur. A reader gets little sense of what Metrica or Databa might involve. Suggest one child-sized question per galaxy without promising an activity here.
 
-**Try**  
-What comes next in the pattern? / How far could you fly? / What can you learn from a chart?
+**Try** What comes next in the pattern? / How far could you fly? / What can you learn from a chart?
 
 ### 22 · Opening 6, old Patternox description
 
@@ -225,8 +220,7 @@ The last button gives the child control of the ride. The landing line makes the 
 
 It reads the questions and reply, but the photo description and the Jo speaker tag sit outside the spoken string. A listener hears choices about an unseen subject and a new “I”. Read the island description with the choices and identify Jo before her line. Check on a speaking device.
 
-**Try**  
-Sal’s photo shows a curved island in blue water. What would you ask about? The hill, the water, or maybe later? / Jo, your pilot, says…
+**Try** Sal’s photo shows a curved island in blue water. What would you ask about? The hill, the water, or maybe later? / Jo, your pilot, says…
 
 ### 27 · Opening, leave the story or ride
 
@@ -236,8 +230,7 @@ Sal’s photo shows a curved island in blue water. What would you ask about? The
 
 It skips all remaining pages and lands at naming. A child expecting to skip one page may miss Sal or Jo, though both remain available later. State the destination and keep the shortcut on every page and during the ride.
 
-**Try**  
-Skip to the dock
+**Try** Skip to the dock
 
 ### 28 · Dock, first visit including Skip
 
@@ -247,8 +240,7 @@ Skip to the dock
 
 The destination and ownership are strong. Someone who skipped the story has no speaker for “she”. The picture alone must explain the line. Welcome the child and identify the speaker and ship on either route.
 
-**Try**  
-Jo says, “Welcome to KIS! This ship is yours to rebuild.”
+**Try** Jo says, “Welcome to KIS! This ship is yours to rebuild.”
 
 ### 29 · Dock, before naming
 
@@ -258,8 +250,7 @@ Jo says, “Welcome to KIS! This ship is yours to rebuild.”
 
 A child can reasonably expect fifteen tasks to finish the ship. Only Engine and Shield award parts. A player who practises elsewhere first can work hard with no mark. Keep five as the goal. Make today’s two courses and the three-task rule visible even after Skip. Leave exploration optional.
 
-**Try**  
-Your ship needs five parts to fly. Today you can earn the Engine Core and the Shield Generator. Each takes three tasks. What will you call your ship?
+**Try** Your ship needs five parts to fly. Today you can earn the Engine Core and the Shield Generator. Each takes three tasks. What will you call your ship?
 
 ### 30 · My ship, first name later or rename
 
@@ -283,7 +274,7 @@ Trying another set and declining are genuine choices. The current name is protec
 
 **Keep** · clear · inviting · [KIS-Cadet.html 9544,9546,9551-9553](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L9544)
 
-The two 60-word lists give 3,586 allowed combinations. Animal and space names give personality. Unfamiliar names can be passed over. A set never repeats a word or the current name. Preserve filtered choice, free reshuffling and the option to return. Check long pairs such as Sparkling Dragonfly on the hull.
+The two 60-word lists give 3,586 allowed combinations after filtering. Animal and space names give personality. Unfamiliar names can be passed over. A set never repeats a word or the current name. Preserve filtered choice, free reshuffling and the option to return. Check long pairs such as Sparkling Dragonfly on the hull.
 
 ### 33 · Names deliberately filtered
 
@@ -317,8 +308,7 @@ Hearing the exact choice and seeing it repainted rewards authorship. It also wor
 
 Jo allows a detour instead of assigning an errand. If the ship is still unnamed there is no route back in her welcome. Keep her welcome. Add one sentence only for Later.
 
-**Try**  
-Jo says, “You choose where to start. I’m here if you need me. You can name your ship later in My ship.”
+**Try** Jo says, “You choose where to start. I’m here if you need me. You can name your ship later in My ship.”
 
 ### 37 · My ship, current identity
 
@@ -336,8 +326,7 @@ The label switches when a name exists, making the deferred choice recoverable. T
 
 The button invites trying another look. An empty image description and generic label do not identify which cadet is saved. Echo the selected portrait’s number and distinguishing detail in accessible text.
 
-**Try**  
-Your cadet is Cadet {number}, {visible detail}.
+**Try** Your cadet is Cadet {number}, {visible detail}.
 
 ### 39 · Any room, two browser tabs with different saves
 
@@ -347,8 +336,7 @@ Your cadet is Cadet {number}, {visible detail}.
 
 The interruption protects work and offers one recovery. “Tab” and “save” assume browser vocabulary. Changes can also occur without a deliberate second play. Use neutral words for the other copy and preserve the single recovery action. Test a pending draw from both copies.
 
-**Try**  
-Game paused. Your game changed in another window or tab. Open your latest save to keep playing. / Open latest save
+**Try** Game paused. Your game changed in another window or tab. Open your latest save to keep playing. / Open latest save
 
 ### 40 · Mission, My ship and conversations with 0–2 marks
 
@@ -364,10 +352,9 @@ A named course keeps a small count separate from the ship total. Seeing a mark s
 
 **Revise** · clear · useful · [award-room.js 25,32,37,59,139](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/connected/award-room.js#L25)
 
-Names and locations direct a return even when the last job was elsewhere. The child has earned a part but may still wait to choose one. Name the purpose of that visit, especially after Later.
+Names and locations direct a return even when the last job was elsewhere. The child has earned a part and may still wait to choose its version. Name the purpose of that visit, especially after Later.
 
-**Try**  
-See Coach Rae in Shield Bay to choose your shield. / See Pip in Engine Bay to choose your Engine Core.
+**Try** See Coach Rae in Shield Bay to choose your shield. / See Pip in Engine Bay to choose your Engine Core.
 
 ### 42 · Chosen but still waiting, including either order and reload
 
@@ -377,8 +364,7 @@ See Coach Rae in Shield Bay to choose your shield. / See Pip in Engine Bay to ch
 
 It remembers the exact reward and distinguishes earning from fitting. With two waiting, Mission shows one at a time and My ship still lists both. Keep the variant name. Include the actual trigger for adding it.
 
-**Try**  
-Your {variant} is ready. At the Arrival Dock, tap your ship to add it.
+**Try** Your {variant} is ready. At the Arrival Dock, tap your ship to add it.
 
 ### 43 · Installed, My ship, Jo and exhibit report
 
@@ -436,8 +422,7 @@ The clue explains why a map in another room belongs to an engine course. It leav
 
 “Choose” can suggest committing to a course or tapping a part. A child can mix courses or begin with Shuttle 3. This is the first strong opportunity to set today’s limits. Name today’s two parts and preserve the freedom to begin elsewhere.
 
-**Try**  
-Today you can earn an Engine Core and a Shield Generator. Each takes three tasks. Start anywhere. Pip in Engine Bay and Coach Rae in Shield Bay can help.
+**Try** Today you can earn an Engine Core and a Shield Generator. Each takes three tasks. Start anywhere. Pip in Engine Bay and Coach Rae in Shield Bay can help.
 
 ### 50 · Mission after partial Engine or Shield work
 
@@ -447,8 +432,7 @@ Today you can earn an Engine Core and a Shield Generator. Each takes three tasks
 
 The clue follows recent work and distinguishes the dock repair from the bay activities. An engine clue is more specific than the vague dock hint. Keep both routes. Give the dock visit a purpose without forcing its order.
 
-**Try**  
-Shuttle 3 needs help. Tap your ship at the Arrival Dock to answer.
+**Try** Shuttle 3 needs help. Tap your ship at the Arrival Dock to answer.
 
 ### 51 · Mission after Shield first, no Engine marks
 
@@ -458,8 +442,7 @@ Shuttle 3 needs help. Tap your ship at the Arrival Dock to answer.
 
 “Start” sounds like the engine test, which requires the core to have been earned and added. Make this the invitation to train.
 
-**Try**  
-1 of 5 parts added. Meet Pip in Engine Bay to start earning your Engine Core.
+**Try** 1 of 5 parts added. Meet Pip in Engine Bay to start earning your Engine Core.
 
 ### 52 · Mission after Engine first, no Shield marks
 
@@ -469,8 +452,7 @@ Shuttle 3 needs help. Tap your ship at the Arrival Dock to answer.
 
 The named option matches the hull menu. A child checking from another room needs the ship’s location. Keep the real button name and say where.
 
-**Try**  
-1 of 5 parts added. To earn a shield, tap your ship at the Arrival Dock and choose “Help Shuttle 3”.
+**Try** 1 of 5 parts added. To earn a shield, tap your ship at the Arrival Dock and choose “Help Shuttle 3”.
 
 ### 53 · Mission after both installations, either order
 
@@ -480,8 +462,7 @@ The named option matches the hull menu. A child checking from another room needs
 
 Finally sets the playable limit. Both tests can be repeated even if one was tried before the other installation. This deserves a celebration after six jobs. Keep the limit visible earlier and give the child a reason to revisit the hull.
 
-**Try**  
-You added both of today’s parts! That’s 2 of 5. You can test your engine and shield at the Arrival Dock or practise in the other bays.
+**Try** You added both of today’s parts! That’s 2 of 5. You can test your engine and shield at the Arrival Dock or practise in the other bays.
 
 ### 54 · Coach Rae, Jo, My ship and Control before rescue
 
@@ -507,8 +488,7 @@ Two distinct objects let the learner choose either job. No order or solution is 
 
 “With rocks” can sound like a tool for protecting the ship. The rocks are the danger. Put the danger next to the ship and give a separate visual cue.
 
-**Try**  
-Can you protect a ship from flying rocks? Look for the screen in Shield Bay.
+**Try** Can you protect a ship from flying rocks? Look for the screen in Shield Bay.
 
 ### 57 · Shield, only Energy Grid left
 
@@ -542,8 +522,7 @@ Celebration follows the whole set. Returning to the right person is a concrete n
 
 Pip remembers a reservation, but the noun changes from the core to the whole engine. It is the reactor the child chooses. Name the same part consistently and distinguish seeing from choosing.
 
-**Try**  
-“You earned an Engine Core! It gives your engine the power to start.” / “I saved your Engine Core for you.” / Choose my core / See my core
+**Try** “You earned an Engine Core! It gives your engine the power to start.” / “I saved your Engine Core for you.” / Choose my core / See my core
 
 ### 61 · Pip, optional chat and refusal
 
@@ -569,8 +548,7 @@ Pip links plugs and water to an engine and recognises actual flights. The final 
 
 This branch replaces the tin story in crew.js 8 but still offers “What was inside?” The cadet has heard of no container. This happens even after installation. Introduce the tin in the question itself or restore its setup alongside the live progress.
 
-**Try**  
-What’s in your tin, Pip?
+**Try** Pip, what do you keep in your tin?
 
 ### 64 · Pip at three marks, Talk to Pip before choosing
 
@@ -580,8 +558,7 @@ What’s in your tin, Pip?
 
 The report and hint can both send the child to the speaker already in front of them. They must leave and approach again to choose. At three marks, let Pip reopen the offer directly and remember any saved choice. Preserve other questions.
 
-**Try**  
-“Ready to look at your Engine Core?” / Choose my core / See my core / Later
+**Try** “Ready to look at your Engine Core?” / Choose my core / See my core / Later
 
 ### 65 · Rae, under three marks
 
@@ -599,8 +576,7 @@ The danger grounds the job and asking unlocks a clue for outstanding work. No pa
 
 The child has already noticed pictures. The reply repeats the count but gives little reason to open the case. Invite comparison and reassure the child that looking is safe.
 
-**Try**  
-“Those are four kinds of shields. Tap the display on the left to see how they differ. You can look before you choose.”
+**Try** “Those are four kinds of shields. Tap the display on the left to see how they differ. You can look before you choose.”
 
 ### 67 · Rae after installation
 
@@ -616,10 +592,9 @@ The name confirms the saved shield and the test can be repeated without another 
 
 **Revise** · clear · useful · [award-room.js 126,129-130,137,139](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/connected/award-room.js#L126)
 
-The two rows keep each set of marks apart from installations. A saved choice is named before it changes to On your ship. Only two rows for five parts leaves the future implicit. Label the two rows as today’s work and retain their dynamic clues.
+The two rows keep each set of marks apart from installations. A saved choice is named before its status changes to On your ship. Only two rows for five parts leaves the future implicit. Label the two rows as today’s work and retain their dynamic clues.
 
-**Try**  
-Today’s parts
+**Try** Today’s parts
 
 ### 69 · Actions in Engine, Navigation, Shield, Weapons and Power
 
@@ -627,7 +602,7 @@ Today’s parts
 
 **Keep** · clear · useful · [display-walls.js 4,10,13](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/connected/display-walls.js#L4)
 
-Each bay has one named case. The visible noun corresponds to the whole case and gives a second way to reach the pictures. Keep the five names matched to their headings.
+Each bay has one named case. The visible name refers to the whole case and gives a second way to reach the pictures. Keep the five names matched to their headings.
 
 ### 70 · Display aliases and fallback
 
@@ -661,8 +636,7 @@ Both tell a child why a ship would need the part. Each purpose can be tested on 
 
 Voltara is a promising destination, but a child can reach the case without meeting anyone who identifies it. There is no journey there in this visit. Name the kind of place and the future use.
 
-**Try**  
-This guide can help you find a planet called Voltara.
+**Try** This guide can help you find a planet called Voltara.
 
 ### 74 · Weapons display purpose
 
@@ -672,8 +646,7 @@ This guide can help you find a planet called Voltara.
 
 The fact connects to the model, but gives no reason to care about pairs. A single firing is possible in practice. Relate this to Nia’s experiment while leaving the effect for discovery.
 
-**Try**  
-Why fire two cannons together? Try one cannon on Nia’s model and watch the ship.
+**Try** Why fire two cannons together? Try one cannon on Nia’s model and watch the ship.
 
 ### 75 · Power display purpose
 
@@ -699,8 +672,7 @@ A heading names the system and its description supplies the job. Returning close
 
 The effects are tangible, but no battle is identified. A child might expect these numbers to change the rock job, launch or dock test. State the setting before interpreting the points. Repeat a short key on the award screen.
 
-**Try**  
-In card battles, health points (HP) help your ship last longer. Attack points (AP) help it hit harder.
+**Try** In card battles, health points (HP) help your ship last longer. Attack points (AP) help it hit harder.
 
 ### 78 · Twenty variant buttons
 
@@ -726,8 +698,7 @@ The invitation is small and safe. It offers information without spending a choic
 
 This resembles a binding choice at a display that only explains. In three bays it opens an availability notice and after a choice a progress report. Back restores the previous comparison. Make the button match its current purpose. Preserve the way back.
 
-**Try**  
-How can I earn one? / Can I earn this today? / See my part / Back to comparison
+**Try** How can I earn one? / Can I earn this today? / See my part / Back to comparison
 
 ### 81 · Engine display before and after three jobs
 
@@ -737,8 +708,7 @@ How can I earn one? / Can I earn this today? / See my part / Back to comparison
 
 The cross-room clue matters on a first visit. It can send a child back to a completed map and leaves the risk of the draw unexplained. At three marks the report changes correctly. Use the live missing-job clue and explain the choice without implying a draw here.
 
-**Try**  
-Pip offers the Standard Reactor or one draw for a surprise core. Finish three Engine tasks first. {clue for remaining work}
+**Try** Pip offers the Standard Reactor or one draw for a surprise core. Finish three Engine tasks first. {clue for remaining work}
 
 ### 82 · Navigation, Power or Weapons exhibit help
 
@@ -748,8 +718,7 @@ Pip offers the Standard Reactor or one draw for a surprise core. Finish three En
 
 Sets a real limit while preserving curiosity about other systems. Hidden behind a question about drawing, this may arrive too late. Keep these facts. Move the practice message beside the job description before a child starts work.
 
-**Try**  
-You can practise here. Today you can earn the Engine Core and Shield Generator.
+**Try** You can practise here. Today you can earn the Engine Core and Shield Generator.
 
 ### 83 · Rae’s case after the challenge or a saved choice
 
@@ -759,8 +728,7 @@ You can practise here. Today you can earn the Engine Core and Shield Generator.
 
 It remembers the improved tray. The fragment can sound like a promise of gold. After a choice the display properly uses the saved report. Connect the number to actual gold cards and the one remaining draw.
 
-**Try**  
-You changed your draw! {n} of the 10 cards are gold. You can draw a Standard Shield or a stronger one.
+**Try** You changed your draw! {n} of the 10 cards are gold. You can draw a Standard Shield or a stronger one.
 
 ### 84 · Shield case before choosing or finishing the lesson
 
@@ -770,8 +738,7 @@ You changed your draw! {n} of the 10 cards are gold. You can draw a Standard Shi
 
 The risk is honest before the challenge. The message still says to finish tasks when all three are done and the child has merely deferred. Switch the introduction at three marks and keep Rae’s explanation of the risk.
 
-**Try**  
-You earned a shield! See Coach Rae to take Standard or draw once. You might draw a weaker shield, Standard or a stronger one.
+**Try** You earned a shield! See Coach Rae to take Standard or draw once. You might draw a weaker shield, Standard or a stronger one.
 
 ### 85 · Standard selected or another picture selected
 
@@ -781,8 +748,7 @@ You earned a shield! See Coach Rae to take Standard or draw once. You might draw
 
 The Standard values anchor both differences. Equal attack on many pictures and opposing changes on some make real comparisons possible. The capitalised verb after the name reads like a second heading. Keep the reference, signs and units. Read the baseline as a sentence.
 
-**Try**  
-{Standard name} adds {hp} HP and {ap} AP to your ship.
+**Try** {Standard name} adds {hp} HP and {ap} AP to your ship.
 
 ### 86 · Engine case and Pip, HP/AP
 
@@ -808,8 +774,7 @@ Quantum trades health for attack. Stellar really has the highest health, while t
 
 The unusual names suggest exploration but two require specialist vocabulary. The picture, points and role are what let readers compare a guide that lasts longest with one that adds the most attack. Keep the names and explain the hard words on inspection.
 
-**Try**  
-An astrolabe helps you find your way by the stars. A cartographer makes maps.
+**Try** An astrolabe helps you find your way by the stars. A cartographer makes maps.
 
 ### 89 · Shield case and Rae, HP/AP
 
@@ -857,7 +822,7 @@ The exhibit uses the first three fields only. No coach offers Navigation, Weapon
 
 **Unused** · clear · useful · [KIS-Cadet.html 5177,5182](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L5177)
 
-Rae substitutes a shorter line for Nova. The guest uses tier colours, not those tier captions. Legacy fixed percentages also do not state the current bag. Use the live tray and Rae’s actual line for review.
+Rae substitutes a shorter line for Nova. The guest displays tier colours and skips these captions. The actual chances depend on earlier choices. Use the live tray and Rae’s actual line for review.
 
 ### 95 · Pip and Rae, choosing or returning
 
@@ -875,8 +840,7 @@ The speaker and full count explain why the choice appeared. Even where “tasks�
 
 A child may arrive without the display’s explanation. Expanding the units gives no reason why they matter or which is better for a battle. Add a practical interpretation before commitment.
 
-**Try**  
-In card battles, more HP helps your ship last longer. More AP helps it hit harder.
+**Try** In card battles, more HP helps your ship last longer. More AP helps it hit harder.
 
 ### 97 · Ten chances before and after a lesson
 
@@ -886,8 +850,7 @@ In card battles, more HP helps your ship last longer. More AP helps it hit harde
 
 The spoken sequence follows the pictured cards, including changed positions. It does not say how the colours map to the models unless the child also inspects them. Give the tray a short group name and keep each colour matched to its model.
 
-**Try**  
-One card will be drawn from these ten if you choose Lucky Draw.
+**Try** One card will be drawn from these ten if you choose Lucky Draw.
 
 ### 98 · Rae’s unmodified offer
 
@@ -897,8 +860,7 @@ One card will be drawn from these ten if you choose Lucky Draw.
 
 Even a weaker outcome is mentioned. In this guest the ordinary tray has all three possibilities. The choice is saved as soon as a button is tapped. Keep the risk and clarify the single chance before the buttons.
 
-**Try**  
-You can take the Standard Shield or draw once. The draw might give you a weaker shield, Standard or a stronger shield. You keep what you draw.
+**Try** You can take the Standard Shield or draw once. The draw might give you a weaker shield, Standard or a stronger shield. You keep what you draw.
 
 ### 99 · Pip’s offer
 
@@ -908,8 +870,7 @@ You can take the Standard Shield or draw once. The draw might give you a weaker 
 
 Red and blue trade different points, but the draw may also give Standard or a gold core with the same attack and more health. “Lose” can sound like damaging a ship. Explain the draw can repeat Standard. Ground changes in the green baseline and keep the comparison available.
 
-**Try**  
-Take the Standard Reactor or draw once. You could get Standard too. Some cores give you more health but less attack. Others hit harder but give you less health.
+**Try** Take the Standard Reactor or draw once. You could get Standard too. Some cores give you more health but less attack. Others hit harder but give you less health.
 
 ### 100 · Rae, optional lesson
 
@@ -919,8 +880,7 @@ Take the Standard Reactor or draw once. You could get Standard too. Some cores g
 
 The visible improvement gives a reason to try the maths. The number can change after an earlier installed draw. The lesson is optional and limited to Shield. Say that finishing is what saves the change. Keep both quantities and the exit.
 
-**Try**  
-Try a challenge / Finish it to turn {1 red card or 2 red cards} gold for this draw only.
+**Try** Try a challenge / Finish it to turn {1 red card or 2 red cards} gold for this draw only.
 
 ### 101 · Rae, successful challenge including later return
 
@@ -962,8 +922,7 @@ The spoken name includes the colour, actual scores and availability. The exclude
 
 The short names point back to the best health scores, though “Stellar” may be read as praise rather than a part. Echo the complete part name to help a child match the gold star.
 
-**Try**  
-Gold wins the Stellar Reactor. / Gold wins the Nova Shield.
+**Try** Gold wins the Stellar Reactor. / Gold wins the Nova Shield.
 
 ### 106 · Only two binding choices
 
@@ -973,8 +932,7 @@ Gold wins the Stellar Reactor. / Gold wins the Nova Shield.
 
 Both buttons make a permanent choice. A child can easily mistake Lucky Draw for a second explanation after seeing the same phrase on the wall. Keep both options visible. Warn before the tap that one result is saved.
 
-**Try**  
-Take Standard / Lucky Draw / You can choose once. We’ll save your part.
+**Try** Take Standard / Lucky Draw / You can choose once. We’ll save your part.
 
 ### 107 · Model feedback and exclusion
 
@@ -984,8 +942,7 @@ Take Standard / Lucky Draw / You can choose once. We’ll save your part.
 
 The differences are true, but “vs” and the fragment about exclusion are less direct than the exhibit’s comparison. The numbers still apply when the red option disappears. Use the display’s reference and name what changed. Preserve the highest shield claim.
 
-**Try**  
-The strongest shield. / Take Standard to get this one for sure. / Compared with Standard, {HP difference} and {AP difference}. / This one is out of your draw.
+**Try** The strongest shield. / Take Standard to get this one for sure. / Compared with Standard, {HP difference} and {AP difference}. / This one is out of your draw.
 
 ### 108 · Reveal and resumed choice
 
@@ -995,8 +952,7 @@ The strongest shield. / Take Standard to get this one for sure. / Compared with 
 
 The final name comes into focus even on a quiet return. This can be the first reference to card battles and comes after the choice. This guest has no battle to start. Retain the saved name and stats. Explain the future use before choosing.
 
-**Try**  
-For future card battles · {hp} HP · {ap} AP
+**Try** For future card battles · {hp} HP · {ap} AP
 
 ### 109 · Reveal, named and unnamed hull
 
@@ -1014,8 +970,7 @@ The destination and tap are specific. A child who deferred naming can still add 
 
 Both controls close the same panel. The reward is already saved and available at the dock either way. A child can think one action collects it and the other puts it back or permits another draw. Acknowledge the saved result. Offer one honest return action while leaving installation for the dock.
 
-**Try**  
-I’ve saved your {part}. You can add it at the dock whenever you’re ready. / Back to the bay
+**Try** I’ve saved your {part}. You can add it at the dock whenever you’re ready. / Back to the bay
 
 ### 111 · Legacy coach installation
 
@@ -1057,8 +1012,7 @@ The four backs create suspense. The ten chances are already resolved before thes
 
 The button is called Lucky Draw for every outcome. Only gold gets the banner. Hidden animation text also means a listener may hear just the model name. Preserve the gold-only celebration and add gold to the accessible result, including on return.
 
-**Try**  
-Gold! You got the {name}!
+**Try** Gold! You got the {name}!
 
 ### 116 · Chance tray feeding the visible choice
 
@@ -1092,8 +1046,7 @@ Shapes also distinguish colours. The child can count in any order and undo marks
 
 The form demands actual counts. In a tray with two gold cards a mathematically equivalent 1 out of 5 is rejected as a counting error. A child who knows equivalent fractions can be told to try again unfairly. If exact counts are the goal, ask for them explicitly and acknowledge equivalent reasoning where possible.
 
-**Try**  
-How many gold cards do you see? How many cards are there in all? Use the counts in this tray.
+**Try** How many gold cards do you see? How many cards are there in all? Use the counts in this tray.
 
 ### 120 · Rae’s input controls
 
@@ -1111,8 +1064,7 @@ The short names let a child correct a digit. Erasing from an empty Total also re
 
 It returns to the offer, while Later closes the whole panel. Both discard unfinished work, including the apparent red-to-gold change. A child can retry but may expect a previous step. Name the destination and disclose when the change is saved.
 
-**Try**  
-Back to shields / Finish the challenge to save your change.
+**Try** Back to shields / Finish the challenge to save your change.
 
 ### 122 · Rae’s lesson controls
 
@@ -1138,8 +1090,7 @@ A spoken label makes a missing number and the percentage unit explicit. The sele
 
 Tapping selects an entry for replacement but leaves the old number visible. “Start again” can sound like losing the whole lesson. Say which number will change.
 
-**Try**  
-Tap the number you want to change. Then type a new one.
+**Try** Tap the number you want to change. Then type a new one.
 
 ### 125 · Digits, automatic advance, field choice and emptying
 
@@ -1149,8 +1100,7 @@ Tap the number you want to change. Then type a new one.
 
 The automatic jump is helpful and the value is echoed. “Enter gold” and “Enter chance of gold” sound like form instructions and give no units. Keep the live value. Give a specific prompt for each selection.
 
-**Try**  
-How many are gold? / How many cards in all? / What percent are gold?
+**Try** How many are gold? / How many cards in all? / What percent are gold?
 
 ### 126 · First count correct, example and spoken equivalent
 
@@ -1160,8 +1110,7 @@ How many are gold? / How many cards in all? / What percent are gold?
 
 This uses the child’s own tray and teaches before asking. The percent symbol is new. A reader may need to hear why ten equal chances mean ten percent each. Keep the current numbers. Offer a concrete explanation with the example.
 
-**Try**  
-All 10 cards together make 100%. Each has the same chance, so each one is worth 10%.
+**Try** All 10 cards together make 100%. Each has the same chance, so each one is worth 10%.
 
 ### 127 · Previewing changed odds
 
@@ -1171,8 +1120,7 @@ All 10 cards together make 100%. Each has the same chance, so each one is worth 
 
 The visible change is exciting, but it still belongs to the lesson. A child who leaves now loses the change. Signal that there is one more step before the change counts.
 
-**Try**  
-Try turning {1 red card or 2 red cards} gold. Then work out your new chance to keep the change.
+**Try** Try turning {1 red card or 2 red cards} gold. Then work out your new chance to keep the change.
 
 ### 128 · Percentage step, old and new chances
 
@@ -1182,8 +1130,7 @@ Try turning {1 red card or 2 red cards} gold. Then work out your new chance to k
 
 The old value stays for comparison and is described on focus. The changed tray still needs counting. The percent sign alone may be missed. Name the unit in the main question as the blank-answer prompt does.
 
-**Try**  
-What percent of the cards are gold now?
+**Try** What percent of the cards are gold now?
 
 ### 129 · Newly changed token, accessible label
 
@@ -1209,8 +1156,7 @@ Rae recognises correct counting and leaves the conversion to the child. Hint rem
 
 The child may have counted perfectly and still need to connect a count to a percentage. Recounting alone does little for that difficulty. Refer back to the visible example, leaving skip-counting for requested help.
 
-**Try**  
-Check the stars, including the new ones. Look at the percent in the Before example. Want a hint?
+**Try** Check the stars, including the new ones. Look at the percent in the Before example. Want a hint?
 
 ### 132 · Missing counts
 
@@ -1228,8 +1174,7 @@ Each question names the missing quantity and selects its box. No work is taken a
 
 Different prompts separate part and whole. A wrong total is cleared while marks and the gold count stay. “Whole number” might sound like a new maths term. Keep the two distinct cues. Clarify total entry without naming the answer.
 
-**Try**  
-Count every card in both rows. Enter that number in Total.
+**Try** Count every card in both rows. Enter that number in Total.
 
 ### 134 · Requested hints
 
@@ -1245,7 +1190,7 @@ Both offer a method without giving the running count. The second-step hint helps
 
 **Unused** · clear · useful · [shield-award.js 4,6,8](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/connected/shield-award.js#L4)
 
-These are log or migration fields. A child in the guest sees the specific reason for the card, not these skills or old titles. Keep the historic titles out of the card explanation.
+These are log or migration fields. The child sees the specific reason for each card. These skills and old titles stay hidden. Keep the historic titles out of the card explanation.
 
 ### 136 · Engine plug card, reveal and book
 
@@ -1295,8 +1240,7 @@ The named ship distinguishes a rescue from upgrading the player’s own hull. No
 
 The four waves explain why one card comes after a set. The two location phrases sound slightly crowded. Keep the four waves and simplify the ending.
 
-**Try**  
-For stopping all four waves of rocks in Shield Bay.
+**Try** For stopping all four waves of rocks in Shield Bay.
 
 ### 142 · Energy Grid card, reveal and book
 
@@ -1322,8 +1266,7 @@ Evidence flags do not appear in this guest’s card explanation. They must not b
 
 The assembled string checks for duplicate old cards. It is never awarded afresh. If carried in, it could still say Alien Artifacts, Alien Species or give a wrong room. Check an older supported save in My cards. Preserve ownership and use the current reason when a historical task is known.
 
-**Try**  
-For matching every plug to a socket in Engine Bay. / For repairing Shuttle 3’s shield at the Arrival Dock.
+**Try** For matching every plug to a socket in Engine Bay. / For repairing Shuttle 3’s shield at the Arrival Dock.
 
 ### 145 · Saved part before naming
 
@@ -1341,8 +1284,7 @@ This works with “For” and “to” when a child chooses Later. It keeps nami
 
 The row counts every copy, even a waiting reward, while the book counts different opened cards. It can expose a waiting card’s name before the surprise. Label all copies and show a face-down tile for a waiting reward.
 
-**Try**  
-{n} cards in all, including copies / New card waiting
+**Try** {n} cards in all, including copies / New card waiting
 
 ### 147 · More, My cards with a collection
 
@@ -1352,8 +1294,7 @@ The row counts every copy, even a waiting reward, while the book counts differen
 
 There is one real route to the large readable cards. The small previews in the menu are static. Keep the direct button. Tell the child what to tap in the book.
 
-**Try**  
-Open my card book / In the book, tap a card to see what it does.
+**Try** Open my card book / In the book, tap a card to see what it does.
 
 ### 148 · More, My cards before earning any
 
@@ -1363,8 +1304,7 @@ Open my card book / In the book, tap a card to see what it does.
 
 The child can start with either course or discover a surprise. No location is spoiled. The guest lets children collect and inspect cards only. Keep the two real courses and mystery. Set expectations for battles.
 
-**Try**  
-Finish an Engine or Shield task to earn a battle card. You can find secret cards too. Today you can collect them and see what they do.
+**Try** Finish an Engine or Shield task to earn a battle card. You can find secret cards too. Today you can collect them and see what they do.
 
 ### 149 · Inherited practice credit panel
 
@@ -1422,8 +1362,7 @@ A future use helps the child understand the prize. Spy and Guard have complement
 
 Many cards block only part of a hit or rebuild a shield. A promise of safety sounds absolute. Use a conditional effect suitable for both types.
 
-**Try**  
-A defence card can block some damage or help your shield recover.
+**Try** A defence card can block some damage or help your shield recover.
 
 ### 156 · Expanded dodge help
 
@@ -1433,8 +1372,7 @@ A defence card can block some damage or help your shield recover.
 
 Wormhole Zip, Triple Illusion, Trap Net and Shadow Cloak have exceptions. This blanket summary can undo a child’s careful reading of the card. Point to the condition and keep the individual rule.
 
-**Try**  
-A dodge card can make an attack miss. Check when it works.
+**Try** A dodge card can make an attack miss. Check when it works.
 
 ### 157 · Expanded repair help
 
@@ -1444,8 +1382,7 @@ A dodge card can make an attack miss. Check when it works.
 
 The description fits most repairs but Drift moves points between parts and Revival brings lost parts back. Use a common idea broad enough for moving points.
 
-**Try**  
-A repair card helps you look after your ship’s parts in a battle.
+**Try** A repair card helps you look after your ship’s parts in a battle.
 
 ### 158 · Expanded reward and book detail
 
@@ -1463,8 +1400,7 @@ The same rarity and name appear on the face. A separate explanation makes a tiny
 
 A spare gives a repeat prize some value. “Deck” is unexplained here and a child cannot set up a battle in this guest. Make future use explicit and explain the deck.
 
-**Try**  
-You have a spare! In a future battle, you could put both copies in your deck, the cards you play with.
+**Try** You have a spare! In a future battle, you could put both copies in your deck, the cards you play with.
 
 ### 160 · Rare or epic duplicate
 
@@ -1474,8 +1410,7 @@ You have a spare! In a future battle, you could put both copies in your deck, th
 
 “Put one up” assumes a betting rule. This child cannot enter a challenge or lose a card here. It can make an earned reward feel unsafe. Reassure the child about both copies in this guest. Explain stakes when a real challenge is offered.
 
-**Try**  
-You have a spare! Both copies are in your card book.
+**Try** You have a spare! Both copies are in your card book.
 
 ### 161 · Card back
 
@@ -1501,8 +1436,7 @@ Reopening the book joins different reasons for the same card. A duplicate can pr
 
 The speech string uses textContent from adjacent elements with no intervening space. It can read “Spark ShotCommon cardWhat it doesAdd…” and fail to remove the opening label. A listener loses the boundaries that make the card readable. Build speech from separate fields with sentence pauses. Listen to a duplicate with two reasons on a device.
 
-**Try**  
-Spark Shot. Common card. Add 5 to your attack this round. You earned this card for matching every plug to a socket in Engine Bay.
+**Try** Spark Shot. Common card. Add 5 to your attack this round. You earned this card for matching every plug to a socket in Engine Bay.
 
 ### 164 · Reward waiting and acknowledgement
 
@@ -1512,8 +1446,7 @@ Spark Shot. Common card. Add 5 to your attack this round. You earned this card f
 
 A disabled “Read…” next to a working reading button can look like two speech controls. The card is already saved. Acknowledging it moves it out of waiting. Keep the reading pause, the real speech action and one clear acknowledgement.
 
-**Try**  
-Take a look… / Read to me / Add to my cards
+**Try** Take a look… / Read to me / Add to my cards
 
 ### 165 · Reveal and book totals
 
@@ -1523,8 +1456,7 @@ Take a look… / Read to me / Add to my cards
 
 The reveal counts distinct saved IDs, even ones still waiting. The book counts distinct opened IDs. Six tasks and two discoveries cannot fill 95 spaces in a fresh visit. Make the wider collection separate from today’s goals and align counts of waiting cards.
 
-**Try**  
-{n} different cards collected / The full set has 95 cards. You can find some of them at KIS.
+**Try** {n} different cards collected / The full set has 95 cards. You can find some of them at KIS.
 
 ### 166 · First copy and second or later copy
 
@@ -1534,8 +1466,7 @@ The reveal counts distinct saved IDs, even ones still waiting. The book counts d
 
 The surprise is clear and duplicates are counted. “Double” becomes odd if the same card arrives a third time from discoveries and training. Use a label valid for any repeat and preserve the count.
 
-**Try**  
-A new card! / Another copy! Now you have {n}.
+**Try** A new card! / Another copy! Now you have {n}.
 
 ### 167 · Book section labels, counts and jumps
 
@@ -1551,10 +1482,9 @@ A child can jump to the matching group without scrolling through all 95. The sam
 
 **Revise** · unclear · useful · [KIS-Cadet.html 9132-9133](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L9132)
 
-Copies appear on one tile and the spoken number helps. New marks the last opened item in collection order, even on another visit, and is absent from the button name. Use a lasting label and include it in the accessible name.
+Copies appear on one tile and the spoken number helps. New marks the last item in collection order among the opened cards, even on another visit, and is absent from the button name. Use a lasting label and include it in the accessible name.
 
-**Try**  
-Latest card / {name}, {n} copies
+**Try** Latest card / {name}, {n} copies
 
 ### 169 · Book, empty places and tap response
 
@@ -1564,8 +1494,7 @@ Latest card / {name}, {n} copies
 
 It suggests any activity or quest can earn cards. Most practice jobs give none and the full catalogue cannot be completed in this guest. Many identical buttons repeat the same message. Name only the actual earning routes. Keep undiscovered cards secret and consider one help button per section.
 
-**Try**  
-You haven’t found this card yet. Engine and Shield tasks earn cards. You might find a surprise while you explore.
+**Try** You haven’t found this card yet. Engine and Shield tasks earn cards. You might find a surprise while you explore.
 
 ### 170 · Waiting section and unopened tile
 
@@ -1615,8 +1544,7 @@ Only legacy or unknown records can display these fallback descriptions. No fresh
 
 Requires a saved card without an ID. The guest creates identified cards. The opening line says little about what was kept, and Turn them all does not replace each spoken face-down label. Check whether an older cadet slot can trigger migration. If so, update every turned label and explain what survived.
 
-**Try**  
-Your cards have new names and pictures. Each one keeps its old kind. Tap a card to turn it over.
+**Try** Your cards have new names and pictures. Each one keeps its old kind. Tap a card to turn it over.
 
 ### 176 · Loss notice from challenge battles
 
@@ -1625,3 +1553,259 @@ Your cards have new names and pictures. Each one keeps its old kind. Tap a card 
 **Unused** · unclear · flat · [KIS-Cadet.html 9116-9117,9119-9120](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L9116)
 
 No challenge battle or transfer is offered here. A duplicate warning may still imply loss. Keep loss language off the guest reward path.
+
+### 177 · Attack cards A01–A08
+
+> Spark Shot +5 / Comet Jab +6 / Odd Rocket +7 / Even Beam +8 / Nine-Star Burst +9 / Tens Torpedo +10 / Voltara Bolt +15 / Twin Tens +20 / Add {n} to your attack this round.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8404-8411](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8404)
+
+The lively names and badges invite counting. Each effect says exactly what increases and how long it lasts. Odd, Even and Twin Tens reward noticing a pattern. Keep the number and “this round” together.
+
+### 178 · Attack cards A13–A17, A19–A23
+
+> Pebble Popper +4 / Eleven Sparks +11 / Dozen Darts +12 / Thirteen Zaps +13 / Double-Seven Ray +14 / Clockwork Cannon +16 / Xylophora Thorn +18 / Two-Dozen Blast +24 / Quarter Cannon +25 / Triple-Ten Strike +30 / Add {n} to your attack this round.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8451-8455,8457-8461](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8451)
+
+The badge lets the child check a dozen or repeated group. Even if Xylophora is unfamiliar or “Quarter” lacks a whole, the effect states the actual number. Keep the fixed values and round limit. Treat the titles as flavour.
+
+### 179 · Attack cards A09, A18, A24
+
+> All Hands Fire 5× / Patrol Pop 2× / Fleet Flash 4× / Count your working parts. Add {n} for each one.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8412,8456,8462](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8412)
+
+The multiplier gives a reason to count. A new player can mistake installed parts on the dock for working parts during a battle. “Add” has no stated target. Name the target and when the count applies.
+
+**Try** In battle, count the parts that still work. Add {n} to your attack for each one.
+
+### 180 · Attack cards A10, A27
+
+> Hit and Hide +10 / Duck and Jab +5 / Add {n} to your attack. Block {10 or 15}. A broken shield comes back with {10 or 15} HP.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8413,8465](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8413)
+
+Two effects make an appealing trick. The badge only covers attack. “Block 15” lacks an object and HP can precede any visit to the case. Keep both values distinct and supply a nearby key for points.
+
+**Try** Add {n} to your attack. Block {m} damage. If your shield was broken, it comes back with {m} HP.
+
+### 181 · Attack cards A11, A12
+
+> Doubling Drive ×2 / Double your ship's AP for this attack. / Hundred Cannon 100s / Round your ship's AP up to the next hundred for this attack.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8414-8415](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8414)
+
+These unusually strong moves reward maths. AP may first appear on a secret card before a single display. The upward direction matters. Spell out attack points the first time, keeping the operation and its limit.
+
+**Try** Double your ship’s attack points for this attack. / Round your ship’s attack points up to the next hundred for this attack.
+
+### 182 · Attack cards A25–A26
+
+> Fix and Fire +10 / Rally Cry +5 / Add {n} to your attack. Repair 5 HP on one working part. / Repair 2 HP on every working part.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8463-8464](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8463)
+
+Repairing one part versus every part gives the two cards different value. The attack badge alone would miss that benefit. Keep both clauses and provide the common HP explanation on the detail page.
+
+### 183 · Block cards D01–D07, D13–D16, D20–D21
+
+> Dust Screen −8 / Ten-Tile Wall −10 / Dozen Deflector −12 / Double-Seven Wall −14 / Subtraction Shield −15 / Meteor Net −20 / Quarter Wall −25 / Foil Screen −6 / Cloud Cover −9 / Moon Rock Wall −11 / Ice Crystal Wall −13 / Rock Shell −18 / Triple-Ten Wall −30 / Block {n} of the attack on you. A broken shield comes back with {n} HP.
+
+**Revise** · unclear · useful · [KIS-Cadet.html 8416-8422,8466-8469,8473-8474](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8416)
+
+A minus sign on a prize can look like harm to the learner. “Block 8 of the attack on you” omits what is counted. The same value also restores a shield. Specify damage and keep the matching recovery number.
+
+**Try** Block {n} points of damage. If your shield is broken, it comes back with {n} HP.
+
+### 184 · Block and repair D08, D26
+
+> Patch and Block −15 / Hold and Heal −10 / Block {n}. A broken shield comes back with {n} HP. / Repair 5 HP on one working part. / Repair 2 HP on every working part.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8423,8479](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8423)
+
+The first number affects the shield and the last affects one or all working parts. Telegraphic verbs make those three effects hard to separate. Name the blocked damage first. Keep the distinct repair lines.
+
+**Try** Block {n} damage. A broken shield returns with {n} HP. Then repair {5 HP on one working part or 2 HP on each working part}.
+
+### 185 · Cards in hand D10, D17
+
+> Card Wall 4× / Card Fence 3× / Block {n} for each other card in your hand. A broken shield comes back with that many HP.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8424,8470](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8424)
+
+“Other” correctly excludes this card. “That many” could mean the number of cards, the multiplier or the product. A child has a collection but no hand here. Keep the grouping and identify the result used twice.
+
+**Try** Block {n} damage for each other card in your hand. A broken shield gets back as many HP as the total you worked out.
+
+### 186 · Dodge D09
+
+> Vanishing Act 0 / No attack hits you this round. A Spy still can. You still fire.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8425](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8425)
+
+The quick surprise preserves one exception and the child’s own action. A zero means avoiding damage from the attack. Keep the Spy exception beside the dramatic opening.
+
+### 187 · Dodge D11–D12
+
+> Wormhole Zip, zip / The enemy's attack misses you. A rare or epic card can still hit. / Triple Illusion, miss / Three ships fool the enemy: it misses. An epic card can still hit. / You still fire.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8426-8427](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8426)
+
+The two tricks have different limits. Each names an exception and retains a turn. The generic dodge description contradicts both. Preserve the individual exceptions and soften the category summary.
+
+### 188 · Discovery pool, dodge D28
+
+> Trap Net, net / Enemy plays an attack card? It misses you. You fire its hit back. If not, you do not fire.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8497](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8497)
+
+Turning an attack back is fun, but the final “If not” reaches back across several short sentences. The effect only happens against an attack card. Name both conditions and the returned hit.
+
+**Try** If the other ship plays an attack card, its shot misses you and bounces back at it. Otherwise, you don’t fire.
+
+### 189 · Discovery pool, dodge D29
+
+> Shadow Cloak 40+ / Hit of 40 or more? It misses you. Add 10 to your attack. Less? You do not fire.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8498](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8498)
+
+The threshold is an interesting risk. “Less?” follows 10, so it can point to the wrong number. Repeat the boundary in the second case.
+
+**Try** If a hit is 40 or more, it misses you. Add 10 to your attack. If the hit is under 40, you don’t fire.
+
+### 190 · Shield repair R05, R07, R12, D18–D19, D22–D23
+
+> Shield Spark +10 / Dome Top-Up +15 / Quarter Dome +25 / Bubble Patch +8 / Glow Coat +12 / Halo Ring +20 / Star Dome +30 / Add {n} HP to your Main Shield. A broken shield comes back.
+
+**Revise** · unclear · useful · [KIS-Cadet.html 8432,8434,8439,8471-8472,8475-8476](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8432)
+
+Magic names and a positive badge promise recovery. A new child may confuse Main Shield, the Shield Generator and Shuttle 3’s shield. There is no battle here to demonstrate them. Anchor the effect in a battle and explain HP beside the card.
+
+**Try** In battle, add {n} health points to your ship’s main shield. This works even if it broke.
+
+### 191 · Shield repair R06, D24
+
+> Nano Shield 3× / Card Castle 5× / Add {n} shield HP for each other card in your hand. A broken shield comes back.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8433,8477](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8433)
+
+An appealing chance to use equal groups. The child sees a book here, so “hand” has no immediate example. Explain a hand when the card is read. Leave the product to the child.
+
+**Try** Your hand is the cards you hold in a battle. Add {n} shield HP for each other card in your hand. A broken shield comes back.
+
+### 192 · Shield and part repair D25
+
+> Shell and Mend +10 / Main Shield +10. A broken shield comes back. Repair 5 HP on a working part.
+
+**Revise** · unclear · useful · [KIS-Cadet.html 8478](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8478)
+
+Two different targets share one badge. “Main Shield +10” reads like a label with no unit or action. Give each target its own complete instruction.
+
+**Try** Add 10 HP to your main shield, even if it broke. Repair 5 HP on one working part.
+
+### 193 · Full shield recovery R15, D27
+
+> Shield Reborn 100 / Your Main Shield goes back to full: 100 HP. / Star Harbour 100 / Main Shield to 100. / A broken shield comes back. / All working parts to full HP.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8442,8480](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8442)
+
+Both offer a full shield and only Star Harbour restores working parts too. The second card uses fragments and its badge hides the extra benefit. Keep the shield total. Add the second sentence for Star Harbour alone.
+
+**Try** Restore your main shield to 100 HP, even if it broke. / Star Harbour also brings every working part back to full health.
+
+### 194 · Single-part repairs R01–R04, R16–R18, R23–R24
+
+> Quick Patch +6 / Hull Tape +8 / Repair Bot +10 / Dozen Bolts +12 / Gum Patch +5 / Seven Stitches +7 / Wrench Spin +9 / Mega Mend +15 / Star Mechanic +20 / Repair {n} HP on one of your working parts.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8428-8431,8481-8483,8488-8489](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8428)
+
+The fix-it names suit a cadet who has helped repair a ship. The badge and sentence agree, and “working” limits the target. Keep the single target and give an HP key with first card help.
+
+### 195 · All-part repairs R09, R19–R20, R26
+
+> Fix-It Fleet +5 / Bolt Beetles +2 / Helper Drones +3 / Robot Crew +4 / Repair {n} HP on every one of your working parts.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8436,8484-8485,8491](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8436)
+
+Group names fit a team working on all parts. “Every one” tells a reader that the badge is per part. Keep the distinction from sharing a fixed total.
+
+### 196 · Shared repairs R08, R21, R25
+
+> Meteor Mend +20 / Patch Pack +10 / Comet Quilt +25 / Share {n} HP between your working parts, any way you like.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8435,8486,8490](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8435)
+
+The child controls the split. A single total gives a different choice from adding the same amount everywhere. Keep the freedom to share unequally.
+
+### 197 · Transfers R11 and R22
+
+> Galactic Drift 10 / Little Drift 5 / Move up to {n} HP from one working part to another.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8438,8487](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8438)
+
+“Up to” gives a choice and the source and destination make sense. A plain number on the badge fits moving points. Keep both working parts and the maximum explicit.
+
+### 198 · Rounding R10
+
+> Rounding Rover 10s / Round each damaged part up to a ten. A part already on a ten stays. Never past full HP.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8437](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8437)
+
+Rounding up deserves its own rule. “On a ten” is unfamiliar and the number to round is the part’s health score. Name the quantity and preserve both exceptions.
+
+**Try** Round each damaged part’s HP up to a number ending in 0. If it already ends in 0, leave it. Stop at full health.
+
+### 199 · Restoration R13 and R27
+
+> Stellar Revival +5 / Bring back one lost part. It returns with 5 HP. / Comeback Crew +5 / Bring back every lost part. Each one returns with 5 HP.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8440,8492](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8440)
+
+A child can distinguish one rescue from an entire crew’s effect. These are lost parts, unlike the working parts on other repairs. Preserve one versus every. Identify battle effects as future play.
+
+### 200 · Full repair R14
+
+> Repair Bay, full / Repair every working part to full HP.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8441](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8441)
+
+The word badge fits a benefit that varies per part. “Working” keeps this distinct from reviving a lost part. Keep the limit and place HP help near the first reading.
+
+### 201 · One target S01, S02, S04, S11
+
+> Probe Drone 3 / Sneak Circuit 4 / Databa Hacker 6 / Night Owl 7 / Spy! {n} damage to one enemy part. You choose it.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8443-8444,8446,8496](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8443)
+
+The player picks the target, which is a real strategic hook. “3 damage” reads like shorthand and can sound unfinished aloud. Keep the choice and make the damage a complete action.
+
+**Try** Spy! Choose one part on the other ship. It takes {n} points of damage.
+
+### 202 · Multiple chosen targets S03, S05, S06, S08–S10
+
+> Twin Probes 2+2 / Double Agent 4+4 / Triple Tap 3×3 / Tick Bug 1×3 / Shadow Pair 3+3 / Dust Mites 2×3 / Spy! {n} damage to each of {two or three} enemy parts. You choose them.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8445,8447-8448,8493-8495](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8445)
+
+The badges switch between addition and multiplication. The effect makes the number of targets clearer than the badge. A natural sentence can preserve that distinction. Put number of targets first, then damage per target.
+
+**Try** Spy! Choose {two or three} parts on the other ship. Each takes {n} points of damage.
+
+### 203 · All targets S07
+
+> Five-Part Swarm 4×5 / Spy! 4 damage to every enemy part.
+
+**Revise** · unclear · inviting · [KIS-Cadet.html 8449](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8449)
+
+The name links five parts to the swarm and no selection is needed. The abbreviated action is harder to read aloud. Use a complete sentence and keep “every”.
+
+**Try** Spy! Every part on the other ship takes 4 points of damage.
+
+### 204 · Guard G01
+
+> Station Guard, stop / Stops a Spy. The Spy card does nothing.
+
+**Keep** · clear · inviting · [KIS-Cadet.html 8450](https://github.com/christopherfi-dev/galaxy_math_quest/blob/eed5c27947ee4ee97e53c8101b1ac62585c22997/checks/kis01/archive/2026-12-21-first-paint/KIS-Cadet.html#L8450)
+
+The simple counter gives value to a card without a number. The second sentence explains the effect even to a new reader. Keep the named counter and the stop badge.

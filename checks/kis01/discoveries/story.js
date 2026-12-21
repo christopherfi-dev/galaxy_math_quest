@@ -223,7 +223,7 @@ function touch(id){
    return say(s.unwrapped?'Kit has opened the lunch bag and is getting ready to eat a cheese sandwich.':'Kit adds a wing to the ship on the lunch bag. “I think I forgot something.”',[['What’s for lunch?',lunch],['Can I see?',drawing],...island,leave]);
  }
  case 'parcel':
-   if(s.unwrapped)return s.taken.string?say('Kit has saved the other half of the sandwich for you.'):offer(id,'Kit left the blue string beside the sandwich. You could take it with you.');
+   if(s.unwrapped)return s.taken.string?say(s.shared?'Kit has saved the other half of the sandwich for you.':'Kit drew tiny stars around the ship on the lunch bag.'):offer(id,'Kit left the blue string beside the sandwich. You could take it with you.');
    return say('A blue string holds Kit’s lunch bag shut. Someone drew a little ship on the paper.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
  case 'sample':return fieldReport();
  case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');

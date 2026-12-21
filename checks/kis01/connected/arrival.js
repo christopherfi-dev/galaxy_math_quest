@@ -6,7 +6,7 @@ if(!s.stackRows){
  save();
 }
 function inspectBoxes(){
- say('Boxes on the shelf.',[
+ say('The boxes are stacked in neat rows against the wall.',[
    ['Describe the rows',()=>say(s.stackRows+' rows. '+s.stackAcross+' boxes in each row.',[
      ['Look again',inspectBoxes],leave])],leave]);
  picture(art('stack',s));
@@ -48,7 +48,7 @@ function meetJo(){
  const b=engineCourse.state();
  const progress=b.added&&S.pv?.Shield?'“Two parts on your ship! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
-   b.added?'“I heard your engine start! You’ll need a shield to fly past rocks.”':
+   b.added?'“Your Engine Core is in place! You’ll need a shield to fly past rocks.”':
    engineCourse.count()===3?'“You earned your Engine Core! Go see Pip in Engine Bay.”':
    S.pv?.Shield?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':
    S.kisShield?.choice?'“Let’s see that new shield! Take it over to your ship.”':

@@ -1,0 +1,70 @@
+"""Touch trials for Nia's safety test. Called from check.py with the real walking route."""
+def tap_in_motion(p,b):
+    box=b.bounding_box()
+    p.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
+    p.wait_for_timeout(110)
+
+def save_one(p):
+    if not p.locator('.patrol').count():
+        p.locator('#numbers button').nth(0).tap()
+        return 0
+    b=next(b for b in p.locator('.space button').all() if int(b.inner_text())%2)
+    tap_in_motion(p,b)
+    assert b.is_disabled()
+    return p.evaluate('rehearsal.story.cannon.lit[0]')
+
+def patrol(p,photo,btn,touch,reset,stand,inspect,state):
+    board=p.locator('.patrol .space')
+    def group():
+        return [(int(b.inner_text()),b) for b in board.locator('button').all()]
+    def fire(parity):
+        n,b=next((n,b) for n,b in group() if n%2==parity and b.is_enabled())
+        tap_in_motion(p,b)
+        assert str(n) in p.locator('.patrol .reply').inner_text()
+    def advance():
+        p.locator('.patrol .gold').tap()
+        p.wait_for_timeout(120)
+    def keep():
+        old=state()
+        btn('Back to Launch Bay')
+        p.reload(timeout=120000);reset();stand();touch('drones')
+        assert state()==old
+    data=state()
+    assert len(set(data['nums']))==36 and sorted(sum(data['groups'],[]))==list(range(36))
+    print('All 36 original numbers present. Prior hits',data['lit'])
+    assert len(group())==6 and not data.get('open')
+    def positions():return [b.bounding_box()['x'] for n,b in group()]
+    x=positions();p.wait_for_timeout(430)
+    assert max(abs(a-b) for a,b in zip(x,positions()))>1
+    fire(1);inspect('odd')
+    keep()
+    fire(0);inspect('held')
+    assert state()['mistake'] and not any(b.is_enabled() for n,b in group())
+    keep();advance()
+    assert state()['round']==0 and not state()['lit']
+    advance();inspect('miss')
+    assert 'flew past' in state()['mistake']
+    advance()
+    btn('Help');inspect('help');btn('Back to flight')
+    btn('Pause motion');x=positions();p.wait_for_timeout(320)
+    assert positions()==x
+    btn('Move targets')
+    counts=[]
+    for i in range(6):
+        assert state()['round']==i
+        total=sum(n%2 for n,b in group())
+        counts.append(total)
+        if not total:inspect('no-shot')
+        for j in range(total):fire(1)
+        assert sum(b.is_disabled() for n,b in group())==total
+        advance()
+        if i<5:assert state()['round']==i+1 and not state().get('mistake')
+    assert sorted(counts)==[0,2,3,3,4,4]
+    assert state()['open'] and not state().get('tested') and len(state()['lit'])==16
+    assert all(state()['nums'][i]%2 for i in state()['lit'])
+    inspect('unlock');keep()
+    btn('Test cannons');p.wait_for_timeout(790);inspect('stars')
+    assert state()['tested'] and board.locator('.rangeStar').count()==2
+    keep();btn('Test again');btn('Back to Launch Bay');stand()
+    assert p.evaluate('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
+    print('Passed groups',counts,'and replay. Both stars, no launch or part credit.')

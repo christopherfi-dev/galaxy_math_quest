@@ -34,8 +34,7 @@ Offers a social or investigative route. Both people have something to do. Retain
 
 It points to equipment but gives no reason to take care. Introduce Nia’s safety question.
 
-**Try**  
-Nia wants to see when you can hold your fire. Try the practice cannons.
+**Try** Nia wants to see when you can hold your fire. Try the practice cannons.
 
 ### 5 · Navigation hint
 
@@ -53,8 +52,7 @@ Gives the lift a destination without prescribing a load. Keep.
 
 A generic instruction gives no new clue after entering. Mention the immediate problem.
 
-**Try**  
-A mechanic needs to switch off part of a shield. Can you keep the ship safe?
+**Try** A mechanic needs to switch off part of a shield. Can you keep the ship safe?
 
 ### 7 · Engine hint
 
@@ -72,8 +70,7 @@ The redundant name is worth it if a child misses the mechanic in the scene. Keep
 
 Counting alone hides the impact of one spare and aiming sounds like the other room. Place the model at the centre of both activities.
 
-**Try**  
-Try firing one cannon on the model ship. What happens to the ship?
+**Try** Try firing one cannon on the model ship. What happens to the ship?
 
 ### 9 · Power hint
 
@@ -83,8 +80,7 @@ Try firing one cannon on the model ship. What happens to the ship?
 
 Real stakes, but no invitation to look for a fault. Ground a question in the equipment. Check the repaired state too.
 
-**Try**  
-Which machines need power to keep the air moving?
+**Try** Which machines need power to keep the air moving?
 
 ### 10 · Trophy Room hint
 
@@ -118,8 +114,7 @@ A reason to look again that leaves the curtain to the child. Keep.
 
 The singular crate and plural crates are easy to mix up. Map conflicts with the deck map. A lock suggests a door and jo loses its capital. Distinguish the physical objects and test typed aliases before renaming.
 
-**Try**  
-crate on floor · stack of crates · flight map · practice cannons · Jo
+**Try** crate on floor · stack of crates · flight map · practice cannons · Jo
 
 ### 14 · Dock after push
 
@@ -145,8 +140,7 @@ An alternate action reveals the same identities as examining the mugs. Keep the 
 
 A generic block explains less than the cargo or key dialogue. Some paths have their own handlers. Check the fallback after using Look on each gate.
 
-**Try**  
-The door is shut. I wonder what fits here.
+**Try** The door is shut. I wonder what fits here.
 
 ### 17 · Survey / Old Store
 
@@ -156,8 +150,7 @@ The door is shut. I wonder what fits here.
 
 The noun is difficult to match with the flapping scrap. The detailed line is much stronger. Prefer a physical description alongside the name.
 
-**Try**  
-A metal cover with narrow gaps.
+**Try** A metal cover with narrow gaps.
 
 ### 18 · Station and fallback
 
@@ -191,8 +184,7 @@ One return route remains available without duplicating several buttons. Some act
 
 Returning children can recognise a choice or a change. Crate remains ambiguous before pushing. Keep the change. Differentiate the loose crate.
 
-**Try**  
-crate on floor
+**Try** crate on floor
 
 ### 22 · Idle sentinel
 
@@ -210,8 +202,7 @@ Intercepted by the wrapper, so it cannot teach a child to explore. Do not rely o
 
 Names the destination and leaves control over the shortcut. Use the full Survey room name consistently.
 
-**Try**  
-The ladder leads up to the Survey Room.
+**Try** The ladder leads up to the Survey Room.
 
 ### 24 · Survey before discovery
 
@@ -221,8 +212,7 @@ The ladder leads up to the Survey Room.
 
 Points to a mystery. The second sentence assumes hidden knowledge and the paper may look collectible. Show how the cadet learns what is stuck.
 
-**Try**  
-The paper flutters in the breeze. You can’t reach the handle from this side.
+**Try** The paper flutters in the breeze. You can’t reach the handle from this side.
 
 ### 25 · Old Store before discovery
 
@@ -296,8 +286,7 @@ A predictable call ending. Text varies by local mission. Keep.
 
 A map star after scanning is exciting but missing from the legend. A pupil could expect a card or a completed job. Explain a star only after enabling it.
 
-**Try**  
-★ Something here is waiting to be found.
+**Try** ★ Something here is waiting to be found.
 
 ### 34 · Recovery examples
 
@@ -323,8 +312,7 @@ Provides an alternative when typed words fail. The player may have followed the 
 
 A guessed noun can produce awkward wording for a person or make a real clue sound absent. Check the target-specific route first and avoid “the” before people.
 
-**Try**  
-Try looking at it from another side.
+**Try** Try looking at it from another side.
 
 ### 37 · Unavailable action
 
@@ -334,8 +322,7 @@ Try looking at it from another side.
 
 Honest but does not distinguish a wrong action from the wrong target. Give an observable reason after a repeated failure.
 
-**Try**  
-What else could you try with it?
+**Try** What else could you try with it?
 
 ### 38 · Picking actions
 
@@ -345,8 +332,7 @@ What else could you try with it?
 
 Explains the two control paths. The × can be easy to overlook. Give the cancellation a spoken name.
 
-**Try**  
-Cancel action
+**Try** Cancel action
 
 ### 39 · Actions tray
 
@@ -380,8 +366,7 @@ Directions preserve ownership and explain occupied floor. Availability varies wi
 
 A short choice works with visible options. On its own the miss gives little direction. Repeat the object name where possible.
 
-**Try**  
-Try a name from the Here list.
+**Try** Try a name from the Here list.
 
 ### 43 · Developer exceptions
 
@@ -407,8 +392,7 @@ The item’s fate is clear. Generic refusals have little voice compared with KIS
 
 The location is vague. The specific preposition hint gives a testable next step. Prefer a named surface to “it there”.
 
-**Try**  
-There’s no room for that here.
+**Try** There’s no room for that here.
 
 ### 46 · Touch typing
 
@@ -418,8 +402,7 @@ There’s no room for that here.
 
 Relocatable keys, touch choice and a clear way out. “Command” is a tougher word for a new reader. Test a natural verb with a young reader.
 
-**Try**  
-Type an action
+**Try** Type an action
 
 ### 47 · Action example
 
@@ -429,8 +412,7 @@ Type an action
 
 Reveals the crate secret even if the player never tries it. Push is missing in the active parser. An example that fails undermines discovery. Use a real action with no spoiler.
 
-**Try**  
-Try “look at ship”
+**Try** Try “look at ship”
 
 ### 48 · Mission and menu labels
 
@@ -456,8 +438,7 @@ Useful destinations and unmistakable toggles. A teacher entry visible to a child
 
 The child can name a person or item without spelling. Two Go labels and commands with no valid targets are easy to misread. Test whether a player can use the two rows without guidance. Keep tap alternatives.
 
-**Try**  
-Which way?
+**Try** Which way?
 
 ### 51 · Reading guard
 
@@ -475,8 +456,7 @@ Brief, reversible pace cue. An OK only acknowledges the line. It does not mean t
 
 The promise is abstract and a fresh book is empty. The inherited dictionary does not establish which jobs add words. Verify a real word entry per lesson before promising it.
 
-**Try**  
-Your word book is empty. You can check again after training.
+**Try** Your word book is empty. You can check again after training.
 
 ### 53 · Bag with no items
 
@@ -486,8 +466,7 @@ Your word book is empty. You can check again after training.
 
 Three names for one bag plus a command to collect things without a reason. Use the same name as the button and make collecting optional.
 
-**Try**  
-Your bag is empty. You can carry things you choose to keep.
+**Try** Your bag is empty. You can carry things you choose to keep.
 
 ### 54 · Bag with items
 
@@ -497,8 +476,7 @@ Your bag is empty. You can carry things you choose to keep.
 
 Only actions present on a record are shown. KIS exposes Look and Use, even for a gift. A child may look for Give after tapping Give. Check gift selection from the actual tray. Use the known owner only after discovery.
 
-**Try**  
-Choose an item to see what you can do with it.
+**Try** Choose an item to see what you can do with it.
 
 ### 55 · Auto responses
 

@@ -1,0 +1,7 @@
+#closeLook:has(.dock-paper),#closeLook:has(.moon-code){width:min(94vw,490px);padding:clamp(16px,4vw,26px)}
+#closeLook:has(.dock-paper){background:repeating-linear-gradient(transparent 0 30px,#e9d8af70 30px 31px),linear-gradient(125deg,#fff9df,#fff5d1 82%,#f9e8b2);border:3px solid #e0aa4f;color:#172f50;box-shadow:0 12px 35px #06142bb3}
+#closeLook:has(.dock-paper) #msg,#closeLook:has(.moon-code) #msg{display:flex;align-items:center;gap:15px;font-size:clamp(20px,4vw,25px);font-weight:800}
+#closeLook .moon-seal{flex:none;width:52px;height:52px}
+#closeLook .dock-paper{font-weight:550;line-height:1.55;font-size:clamp(19px,4vw,22px)}
+#closeLook:has(.dock-paper) .return{margin-top:20px}
+#closeLook .moon-code{box-sizing:border-box;max-width:28%;font-size:22px;text-align:center;letter-spacing:.12em}

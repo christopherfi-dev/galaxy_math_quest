@@ -1,0 +1,39 @@
+#closeLook:has(.patrol){width:min(96vw,690px);padding:clamp(9px,2vmin,18px);max-height:98dvh;background:linear-gradient(145deg,#153d60,#081933);font:600 clamp(16px,2.6vmin,20px)/1.23 system-ui,sans-serif}
+#closeLook:has(.patrol) :is(#msg,.return),#closeLook .patrol [hidden]{display:none}
+#closeLook .patrol{width:100%;display:grid;align-items:center;gap:clamp(7px,1.45vh,13px);grid-template-areas:"head" "brief" "space" "reply" "tools" "footer";grid-template-columns:minmax(0,1fr)}
+#closeLook .patrol :is(h2,p){margin:0}
+#closeLook .patrol :is(header,.tools,footer){display:flex;align-items:center;gap:6px}
+#closeLook .patrol header{grid-area:head;justify-content:space-between}
+#closeLook .patrol h2{font-size:1.2em;color:#ffdf87}
+#closeLook .patrol header span{font-size:.85em;color:#9febee}
+#closeLook .patrol .brief{grid-area:brief;font-size:1.11em}
+#closeLook .patrol :is(.space,.lesson){grid-area:space;background-color:#091c3c;border-radius:18px;border:2px solid #477baf;overflow:hidden}
+#closeLook .patrol .space{background-image:radial-gradient(1px 1px at 16px 22px,#a0e9ff,transparent),radial-gradient(1px 1px at 41px 53px,white,transparent),radial-gradient(ellipse at 74% 10%,#24588a,transparent 65%);background-size:47px 79px,89px 61px,100% 100%;display:grid;grid-template-columns:1fr 1fr;padding:7px}
+#closeLook .patrol .space svg{grid-column:1/-1}
+#closeLook .patrol .space>div{min-width:0;padding:5px;display:flex;align-items:center}
+#closeLook .patrol .space button{--size:clamp(54px,10.5vmin,80px);width:var(--size);height:var(--size);min-height:44px;flex:none;padding:0;border-radius:50%;border:3px solid #aeffff;box-shadow:inset 0 0 0 3px #1b627f,0 0 0 2px #06203c,0 0 14px #57cdff75;background:radial-gradient(circle at 45% 12%,#2667a5,#0a2041 80%);font-size:clamp(18px,3.6vmin,27px);font-weight:800;font-variant-numeric:tabular-nums;animation:flightPast var(--time) ease-in-out infinite alternate;touch-action:manipulation;position:relative;opacity:1}
+#closeLook .patrol .space>div:nth-child(even) button{animation-direction:alternate-reverse}
+@keyframes flightPast{from{left:0}to{left:calc(100% - var(--size))}}
+#closeLook .patrol .space:is(.still,.retry,:has(:focus-visible)) button,#closeLook .patrol .space button:is(:active,.hit){animation-play-state:paused}
+#closeLook .patrol .space button.hit{color:#082842;background:#7df4cb;border-color:#edff83;box-shadow:0 0 16px #7ff9b777}
+#closeLook .patrol .space button.hit::before{content:"✓";position:absolute;right:-4px;top:-6px;font-size:15px;color:#fff;background:#116251;border:2px solid white;border-radius:50%;width:21px;height:21px}
+#closeLook .patrol .lesson{padding:12px;line-height:1.4}
+#closeLook .patrol .lesson div{margin-bottom:10px;color:#71eaca;letter-spacing:2px}
+#closeLook .patrol .lesson :is(b,em){color:#ffdd86}
+#closeLook .patrol .reply{grid-area:reply;min-height:2.5em;color:#94f7db}
+#closeLook .patrol .reply.warn{color:#ffdf96}
+#closeLook .patrol .tools{grid-area:tools;font-size:.9em}
+#closeLook .patrol footer{grid-area:footer}
+#closeLook .patrol :is(.tools,footer) button{padding:5px;line-height:1.14;flex:auto;min-height:46px;min-width:44px}
+#closeLook .patrol footer .gold{flex:1.4}
+#closeLook .patrol .exit{flex:1}
+@media(orientation:landscape) and (max-height:600px){
+ #closeLook:has(.patrol){width:min(98vw,970px);font-size:16px}
+ #closeLook .patrol{grid-template-columns:1fr 1.25fr;grid-template-areas:"head space" "brief space" "reply space" "tools space" "footer space";column-gap:14px}
+ #closeLook .patrol .space button{--size:clamp(56px,21vh,82px);font-size:clamp(18px,6.3vh,25px)}
+ #closeLook .patrol header span{font-size:.8em}
+}
+@media(max-height:710px) and (orientation:portrait){
+ #closeLook .patrol .space button{--size:clamp(48px,8.2vh,58px);font-size:17px}
+ #closeLook .patrol .space>div{padding:3px}
+}

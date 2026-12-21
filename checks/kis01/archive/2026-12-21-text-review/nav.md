@@ -42,8 +42,7 @@ Recognisable supplies with different weights make loading a choice. Extra food d
 
 A wrench and a lightning bolt help, but the two most important crates have the least precise names. Cells has several meanings. Name what the crew needs, including in the spoken buttons.
 
-**Try**  
-Spare parts / Power cells
+**Try** Spare parts / Power cells
 
 ### 6 · Navigation Bay · Eighth crate
 
@@ -69,8 +68,7 @@ The limit matches the counter and points to a repair the player can make. Keep t
 
 The star helps visually, but the speaker only expands the symbol in the introduction. The symbol may go silent in the spoken error. Use the same spoken description in the error.
 
-**Try**  
-Put both starred crates on the lift.
+**Try** Put both starred crates on the lift.
 
 ### 9 · Navigation Bay · No prediction
 
@@ -112,8 +110,7 @@ Names the machine the trolley serves. Students who came from the locked door can
 
 Reading the goal, swap and notice can support a second try. A spoken equation ends in = ? and omits the current load count. Speech engines may skip symbols. Include the count and say the question in words. Check on the target device.
 
-**Try**  
-You have {n} crates on the lift. {before} tons minus {off} plus {on}. How many tons now?
+**Try** You have {n} crates on the lift. {before} tons minus {off} plus {on}. How many tons now?
 
 ### 14 · Navigation Bay · Support button
 
@@ -155,8 +152,7 @@ A concrete scale action suits the job. It checks the child’s number before rev
 
 The destination gives a reason to send supplies. A trolley-first visitor has no reason for exactly 30 or clue that the lift blocks Power Bay. Get could mean at least. State the lift rule and consequence before the first choice. Keep the packing strategy open.
 
-**Try**  
-Voltara needs both starred crates. Pack 7 crates weighing exactly 30 tons so the lift can move and open the way to Power Bay.
+**Try** Voltara needs both starred crates. Pack 7 crates weighing exactly 30 tons so the lift can move and open the way to Power Bay.
 
 ### 19 · Navigation Bay · Spoken crate toggles
 
@@ -214,8 +210,7 @@ Makes a tap reversible from the outset. A child can safely experiment. Keep both
 
 This appears even when a required crate is missing. A player can add seven weights only to have Weigh refuse that load. Check the stars before asking for the total.
 
-**Try**  
-Are both starred crates on the lift? Then add the weights.
+**Try** Are both starred crates on the lift? Then add the weights.
 
 ### 26 · Navigation Bay · Painted crate buttons
 
@@ -225,8 +220,7 @@ Are both starred crates on the lift? Then add the weights.
 
 Stars show need and ticks show selection. The short t for tons is unexplained, which can hide the connection to My total. Make the unit match the prediction display. Keep star and tick distinct.
 
-**Try**  
-{weight} tons
+**Try** {weight} tons
 
 ### 27 · Navigation Bay · Number pad
 
@@ -276,8 +270,7 @@ A tick points to each chosen weight. Pairing is an optional strategy even when n
 
 A real destination gives the pilot a comparison worth making. Spare fuel has no stated use, and a child can arrive before learning this is practice. Keep the question and add a reason for a reserve.
 
-**Try**  
-Practise a flight to Voltara. What if you need to fly a little farther? Which route leaves the most fuel?
+**Try** Practise a flight to Voltara. What if you need to fly a little farther? Which route leaves the most fuel?
 
 ### 33 · Navigation Bay · Gauge while testing
 
@@ -295,8 +288,7 @@ The child can return partway through a calculation and find the same tank and di
 
 The result is remembered, but a return visit can sound like a real arrival before the ship is ready. The selected plan lives in this simulator. Name the practice run and keep the result.
 
-**Try**  
-You picked the {name} route. You had {n} units of fuel left on your practice flight.
+**Try** You picked the {name} route. You had {n} units of fuel left on your practice flight.
 
 ### 35 · Navigation Bay · Gauge actions
 
@@ -338,8 +330,7 @@ A pilot may think an empty tank means failure. This explains the boundary at the
 
 A child who does not know gauges gains little direction. The two readings have meaningful names. Point to the two named amounts and leave the comparison open.
 
-**Try**  
-Look at “In tank” and “Fuel needed”. Do you have enough?
+**Try** Look at “In tank” and “Fuel needed”. Do you have enough?
 
 ### 40 · Navigation Bay · Wrong route verdict
 
@@ -397,8 +388,7 @@ Both name a simple repair without discarding the flight. Erase has exactly this 
 
 The button reads all visible body text in order, including the number pad, while missing the ship’s image description and the heading tally. A listener may lose the decision in a string of digits. Build the reading around the current question, stop, readings, entry and feedback. Check in-device speech.
 
-**Try**  
-You’re at {place}. The tank has {tank} units. The next flight needs {cost}. Can you reach the next stop?
+**Try** You’re at {place}. The tank has {tank} units. The next flight needs {cost}. Can you reach the next stop?
 
 ### 47 · Navigation Bay · After a correct Yes
 
@@ -432,8 +422,7 @@ Keeps the final comparison in view when the child returns from one test. Retain 
 
 After three warnings and two arrivals, the pair of lines repeats the criterion. It never says to tap a result that was previously unavailable. Use the second line for the changed action.
 
-**Try**  
-Tap one of the routes that got you to Voltara.
+**Try** Tap one of the routes that got you to Voltara.
 
 ### 51 · Navigation Bay · Best plan
 
@@ -475,8 +464,7 @@ A check marks the selected plan. The remaining numbers let children compare both
 
 Each bar scales to the best tested arrival. The first positive result always looks full, even after a nearly empty landing on the 100-unit gauge. Label the comparison scale or retain one gauge scale across flight and results. Test whether a child reads these as full tanks.
 
-**Try**  
-Fuel left compared with the other routes
+**Try** Fuel left compared with the other routes
 
 ### 56 · Navigation Bay · Map labels and image text
 
@@ -494,8 +482,7 @@ The map names the four stops in order. The image text names the current stop, wh
 
 A number can be the cost of a leg the ship never flew. The dots give little clue that later costs are still hidden. Distinguish the required cost from fuel already spent.
 
-**Try**  
-Each number shows the fuel you need for that flight. Dots mean you’ll see the cost later.
+**Try** Each number shows the fuel you need for that flight. Dots mean you’ll see the cost later.
 
 ### 58 · Navigation Bay · Reach a leg
 
@@ -537,8 +524,7 @@ The word still links the question to a real stop. It gives the comparison a purp
 
 The location and balance give good evidence. Possible and Warning are unlike answers, and a child might warn about arriving almost empty. Only the optional help defines success. Ask about arrival directly. Use matching labels here and in the summary.
 
-**Try**  
-Did this route get you to Voltara? / Reached Voltara / Stopped early
+**Try** Did this route get you to Voltara? / Reached Voltara / Stopped early
 
 ### 63 · Navigation Bay · Reach help
 
@@ -548,8 +534,7 @@ Did this route get you to Voltara? / Reached Voltara / Stopped early
 
 Repeats the question using the less familiar meaning of cover. It gives a stuck pilot no new way to compare. Point out how to use both readings.
 
-**Try**  
-Find the number in your tank. Is it the same as the fuel you need, or more?
+**Try** Find the number in your tank. Is it the same as the fuel you need, or more?
 
 ### 64 · Navigation Bay · Remainder help
 
@@ -607,8 +592,7 @@ The labels distinguish what the player has, spends and gets. Numbers duplicate t
 
 Left and new level follow their questions. Fuel short sounds like an alarm and is awkward to hear as “Fuel short in units”. Name the extra amount needed in print and speech.
 
-**Try**  
-Extra fuel needed / Extra fuel needed in units
+**Try** Extra fuel needed / Extra fuel needed in units
 
 ### 71 · Navigation Bay · Entry controls
 
@@ -626,8 +610,7 @@ Straightforward digits, correction and submission support repeated attempts. No 
 
 An incorrect answer can replace the help text while the button still says Hide help. A child asking again may have to toggle twice. Keep help visible separately from the latest error, or reset the toggle when the hint disappears.
 
-**Try**  
-Help / Hide help
+**Try** Help / Hide help
 
 ### 73 · Navigation Bay · Desk heading and tally
 
@@ -653,8 +636,7 @@ The cross replaces the onward arrow. Nearby words confirm that the ship stayed b
 
 Hiding the entire miniTrack removes the stopped-location text on small screens. A shortfall survives, but the reason one pump could never help is harder to recall. Keep the location with the shortage even when the bars are hidden.
 
-**Try**  
-Moon · {n} short / Pump · {n} short
+**Try** Moon · {n} short / Pump · {n} short
 
 ### 76 · Dining Hall · Bea’s always-available question
 
@@ -664,8 +646,7 @@ Moon · {n} short / Pump · {n} short
 
 Bea may be the first person a child asks. Beside The old photo this sounds like another picture to view, but Bea responds with a memory instead. Make this a question about the drone, preserving the option before and after mapping.
 
-**Try**  
-What about Scout?
+**Try** What about Scout?
 
 ### 77 · Dining Hall · Bea before the final point
 
@@ -675,8 +656,7 @@ What about Scout?
 
 Her hope gives the puzzle a personal reason. Bea-first visitors have no way to know who Scout is or that they can see the photo somewhere else. Keep her voice and add a way to find the photo without requiring a visit.
 
-**Try**  
-“Our little drone Scout sent a photo every month. The last one’s on the map in Navigation Bay. I keep hoping another one will come.”
+**Try** “Our little drone Scout sent a photo every month. The last one’s on the map in Navigation Bay. I keep hoping another one will come.”
 
 ### 78 · Dining Hall · Bea after marking the star
 
@@ -702,8 +682,7 @@ Returns to the same person with mug and picture options intact. The separate Lea
 
 A missing sender and a photograph invite investigation even without Bea. Scout’s identity is available only later in an image description. Name the drone so the child knows who needs help.
 
-**Try**  
-Our little drone Scout is missing. Its last photo is here on the flight map.
+**Try** Our little drone Scout is missing. Its last photo is here on the flight map.
 
 ### 81 · Navigation Bay · Reopen before completion
 
@@ -713,8 +692,7 @@ Our little drone Scout is missing. Its last photo is here on the flight map.
 
 This sounds like the Star Map in Survey, which earns Engine credit. It also loses the reason for finding these points. Use Scout’s name for this map and recall what remains.
 
-**Try**  
-Your marks are still here. Where did Scout take the last photo?
+**Try** Your marks are still here. Where did Scout take the last photo?
 
 ### 82 · Navigation Bay · Reopen after completion
 
@@ -724,8 +702,7 @@ Your marks are still here. Where did Scout take the last photo?
 
 The unresolved ending is worth keeping. A child who has seen messages from Scout could take “haven’t heard” to mean there were none. Place the silence after the last photo.
 
-**Try**  
-The star marks where Scout took the last photo. We haven’t heard from Scout since.
+**Try** The star marks where Scout took the last photo. We haven’t heard from Scout since.
 
 ### 83 · Navigation Bay · Map actions
 
@@ -783,8 +760,7 @@ The child has seen what made the last picture unusual. The numbers answer a real
 
 Both take the pilot to the same chart, but Star Map is also a named task in Survey. A player looking for Engine credit could follow the wrong map. Use a distinct name on both routes.
 
-**Try**  
-Open Scout’s map / Back to Scout’s map
+**Try** Open Scout’s map / Back to Scout’s map
 
 ### 90 · Navigation Bay · Trail list heading
 
@@ -794,8 +770,7 @@ Open Scout’s map / Back to Scout’s map
 
 The list shows positions, with no pictures to browse. Sent and took could also be different places. The task asks where the pictures were taken. Say what the child can see and do with the pairs.
 
-**Try**  
-Scout’s photo spots / Each pair shows where Scout took a photo.
+**Try** Scout’s photo spots / Each pair shows where Scout took a photo.
 
 ### 91 · Navigation Bay · Past, present and future rows
 
@@ -869,8 +844,7 @@ The rings model one direction at a time, including on a second viewing. The play
 
 After a wrong-height tap, Undo first removes the miss and leaves the column lit. It never undoes a confirmed photo. A generic label hides this useful boundary. Name the reversible action for each state.
 
-**Try**  
-Clear my tap / Clear the blue line
+**Try** Clear my tap / Clear the blue line
 
 ### 100 · Navigation Bay · Final point and report
 
@@ -896,8 +870,7 @@ The child knows what has and has not been found. The named room invites an optio
 
 A real place is a payoff. Parentheses and a comma first appear without a key to their order, especially if the trail list stays closed. Bridge across and up to pair notation once, using the child’s own correct point.
 
-**Try**  
-You found photo {n}! We write {x} across and {y} up as ({x}, {y}).
+**Try** You found photo {n}! We write {x} across and {y} up as ({x}, {y}).
 
 ### 103 · Navigation Bay · First plotted point
 
@@ -915,8 +888,7 @@ A second point really does create a connecting line. The forecast rewards one mo
 
 The line ends at the latest solved point. Following it cannot reveal the next location and may suggest counting from that dot. Invite the child to extend the trail from fresh clues.
 
-**Try**  
-You’re making Scout’s trail! Start at 0 for the next photo.
+**Try** You’re making Scout’s trail! Start at 0 for the next photo.
 
 ### 105 · Navigation Bay · Continue after success
 
@@ -926,8 +898,7 @@ You’re making Scout’s trail! Start at 0 for the next photo.
 
 The next screen gives another pair of numbers. The only actual photo is the final one. A child expecting pictures may be disappointed repeatedly. Promise the next clue and keep the pause after a success.
 
-**Try**  
-Next pair →
+**Try** Next pair →
 
 ### 106 · Navigation Bay · Progress and list access
 
@@ -945,8 +916,7 @@ Counts match the generated four or five points. The current number holds after a
 
 The speaker reads tagged prompts, clues, results and rows. The photos, progress and map descriptions fall outside that list, so a listener misses what made the picture intriguing. Include the photo description with the story, announce the current number, and read coordinates in words once. Check on a device.
 
-**Try**  
-Photo {n} of {total}. Go {x} across and {y} up.
+**Try** Photo {n} of {total}. Go {x} across and {y} up.
 
 ### 108 · Navigation Bay · Coordinates in log and discoveries
 
@@ -956,8 +926,7 @@ Photo {n} of {total}. Go {x} across and {y} up.
 
 A conventional ordered pair is compact. New readers may need one explicit link to the words and order they just used. Keep the pair and model its meaning on the first correct tap.
 
-**Try**  
-({x}, {y}) means {x} across and {y} up.
+**Try** ({x}, {y}) means {x} across and {y} up.
 
 ### 109 · Navigation Bay · Stray tap after finding column
 
@@ -991,8 +960,7 @@ Gives a precise comparison with the child’s tap and leaves the vertical step o
 
 A relative move from the miss can work, but the main cue gives a height from zero. Two origins at once can confuse the next tap and the size of the gap is already supplied. Use one reference point by default. Offer a relative step on request.
 
-**Try**  
-You went {b} up. Start at the bottom of the blue line and count up {y} dots.
+**Try** You went {b} up. Start at the bottom of the blue line and count up {y} dots.
 
 ### 113 · Navigation Bay · Drone image name
 
@@ -1018,8 +986,7 @@ A shared zero and matching intervals let the child locate a point by counting ei
 
 The description orients a listener. A single image contains 121 transparent tap areas with no focusable point controls. A child relying on keyboard or screen-reader navigation cannot make the same choice. Provide equivalent independently selectable coordinates, keyboard operation and feedback for the child’s own mark. Preserve the two-number decision.
 
-**Try**  
-Scout’s map. Start at zero, at the bottom left. / {x} across, {y} up / Mark this spot
+**Try** Scout’s map. Start at zero, at the bottom left. / {x} across, {y} up / Mark this spot
 
 ### 116 · Survey Room · First use or return before completion
 
@@ -1029,8 +996,7 @@ Scout’s map. Start at zero, at the bottom left. / {x} across, {y} up / Mark th
 
 The engine gives this trip a purpose even before meeting Pip. A failed flight lights nothing. A child can also mistake the practice ship for the one at the dock. Introduce practice and the cooling supply. Specify which flights earn lights without prescribing how to count.
 
-**Try**  
-Practise flying home. Can you pack just enough water to keep the engine cool? Each time you get it right, a lamp lights up. Light all three to finish one Engine task.
+**Try** Practise flying home. Can you pack just enough water to keep the engine cool? Each time you get it right, a lamp lights up. Light all three to finish one Engine task.
 
 ### 117 · Survey Room · Return after earning credit
 
@@ -1048,8 +1014,7 @@ Confirms the change on the desk and separates three flights from one credit. The
 
 Try and Keep flying match start and resume. Look back can still open a third landing with Replay or a log offering an unfinished optional refill. It is unclear which will appear. Name the saved screen when complete. Preserve reopening without further work.
 
-**Try**  
-Try a flight / Keep flying / See my landing / See my flight log
+**Try** Try a flight / Keep flying / See my landing / See my flight log
 
 ### 119 · Survey Room · Wrapper heading
 
@@ -1083,8 +1048,7 @@ The child has a precise correction before a flight or refill and keeps the selec
 
 Each row contains several numbers and a total. A child can double-count a row or add every star again. Identify which three amounts to check without supplying the result.
 
-**Try**  
-Find the total drops for each flight. Count each flight just once.
+**Try** Find the total drops for each flight. Count each flight just once.
 
 ### 123 · Survey Room · Guide and shortage names
 
@@ -1174,8 +1138,7 @@ Starting at the larger visible amount gives a useful counting strategy. The sum 
 
 Some routes include a single 10 but no group of smaller terms making 10. A compulsory first step can stall a valid method. Allow spotting a ten or making one and keep the limit.
 
-**Try**  
-Can you spot a 10 or make one? Check if your path needs 40 drops or fewer.
+**Try** Can you spot a 10 or make one? Check if your path needs 40 drops or fewer.
 
 ### 134 · Survey Room · Second-flight help
 
@@ -1185,8 +1148,7 @@ Can you spot a 10 or make one? Check if your path needs 40 drops or fewer.
 
 The route has three stars. Literally counting stars produces three, unlike adding the different drop costs. Name what gets added.
 
-**Try**  
-Add the drops for two stars. Then add the drops for the last star.
+**Try** Add the drops for two stars. Then add the drops for the last star.
 
 ### 135 · Survey Room · Right sum above supply
 
@@ -1212,8 +1174,7 @@ Both a recalculation and a different path are sensible. The message avoids confi
 
 Remaining water and next cost are strong evidence for a retry. The star appears to need the water even though it is the engine being cooled. Put the need on the ship and keep the remaining amount.
 
-**Try**  
-{n} drops left. Your engine needs {cost} to pass the {star}.
+**Try** {n} drops left. Your engine needs {cost} to pass the {star}.
 
 ### 138 · Survey Room · Too much water
 
@@ -1223,8 +1184,7 @@ Remaining water and next cost are strong evidence for a retry. The star appears 
 
 A ship can reach the destination with spare water and still fail. Exact use is explained only after the attempt. A pilot saving a reserve made a reasonable choice. Explain the exact-use practice goal before launch and distinguish safe arrival from that goal.
 
-**Try**  
-You made it with {n} drops to spare. Try to land with none left this time.
+**Try** You made it with {n} drops to spare. Try to land with none left this time.
 
 ### 139 · Survey Room · In-flight header
 
@@ -1258,8 +1218,7 @@ The pilot can investigate the stars without losing the current route or digits. 
 
 The guide rewards curiosity with a science fact. Side by side, the fact and the water number can suggest a real property of stars instead of a practice rule. Explain the cost once above the guide.
 
-**Try**  
-In this practice flight, hotter stars heat your engine more. These drops keep it cool as you fly past.
+**Try** In this practice flight, hotter stars heat your engine more. These drops keep it cool as you fly past.
 
 ### 143 · Survey Room · After optional refill
 
@@ -1269,8 +1228,7 @@ In this practice flight, hotter stars heat your engine more. These drops keep it
 
 The three flights and Engine mark were complete before this calculation. The log total also exceeds 40, which was the homeward supply. Filling one tank can sound impossible. Mark completion before the refill. Describe replacing the water from all three flights separately.
 
-**Try**  
-You’re home! You put back every drop you used on all three flights.
+**Try** You’re home! You put back every drop you used on all three flights.
 
 ### 144 · Survey Room · Log before refill
 
@@ -1280,8 +1238,7 @@ You’re home! You put back every drop you used on all three flights.
 
 A supply job gives a reason to add the flight totals. On a return, the optional line can disappear behind Help or an error and the mandatory-looking question remains. Put credit and optionality in the persistent heading. Keep the calculation available after leaving.
 
-**Try**  
-Flights complete! Want to replace the water you used on all three flights? / Replace water
+**Try** Flights complete! Want to replace the water you used on all three flights? / Replace water
 
 ### 145 · Survey Room · First two landings
 
@@ -1315,8 +1272,7 @@ The connected mount always supplies the Engine counter. This shorter conclusion 
 
 The quantities are clear. The rule requiring no spare water is missing. The only visible mention of water here is hidden at widths up to 690 pixels, so a child starting in Survey may have no context. Put water, heat and exact use into the main task on all screens.
 
-**Try**  
-Stars heat your engine. Pack just enough water to land with none left. You’ll need {first} drops, then {second} more.
+**Try** Stars heat your engine. Pack just enough water to land with none left. You’ll need {first} drops, then {second} more.
 
 ### 149 · Survey Room · Second flight
 
@@ -1358,8 +1314,7 @@ The equation gathers only the chosen terms, or the three flight totals at home. 
 
 A tap reveals the numbers and a question mark. A child expecting the sum itself has been promised the answer. Describe what actually appears.
 
-**Try**  
-Tap a path to see which numbers to add.
+**Try** Tap a path to see which numbers to add.
 
 ### 154 · Survey Room · Third flight before choosing
 
@@ -1409,8 +1364,7 @@ The first line excludes the other route. The second asks for water after a route
 
 Next flight and Flight log are accurate. Replay shows the same result, without reopening the choice. Advancing removes this replay opportunity. In reduced motion it returns straight to the same screen. Label the viewing action explicitly and offer a readable result history for reduced motion.
 
-**Try**  
-Watch again / Next flight / Flight log
+**Try** Watch again / Next flight / Flight log
 
 ### 160 · Survey Room · Commit a prediction
 
@@ -1428,8 +1382,7 @@ Trying a number actually sends the practice craft along the route if the supply 
 
 Each subtraction gives a reason for the new supply. A line can change after about a second and reduced motion bypasses these steps entirely. A child who needs longer can miss why a route failed. Keep a readable list of steps from the last attempt on request, including with reduced motion.
 
-**Try**  
-See where the water went
+**Try** See where the water went
 
 ### 162 · Survey Room · During flight
 
@@ -1447,5 +1400,4 @@ A child can stop to inspect the current water reading and continue the same flig
 
 The prediction is already recorded. Finish may sound like ending the whole task or forcing a safe arrival. It only shows the result sooner. Name the action and retain the actual outcome.
 
-**Try**  
-Show result
+**Try** Show result

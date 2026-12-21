@@ -244,6 +244,8 @@ const connection={
    if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
    if(!selected && mouth()==='dock'){
      const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];
+     if(p.id==='note'&&typeof readDockPaper==='function'){present(readDockPaper);return true}
+     if(p.id==='locker'&&typeof moonLocker==='function'){present(moonLocker);return true}
      if(action){present(action);return true}
    }
    if(p.id==='nav_power'){tSay('The lift needs cargo. The trolley is by the back wall.');return true}

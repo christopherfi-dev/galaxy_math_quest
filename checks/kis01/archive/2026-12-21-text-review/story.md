@@ -10,8 +10,7 @@
 
 Marc could obey without knowing why. The note gives the method away, never says what the total can do and leaves the loose floor crate in doubt. It stays an order even after the door opens. Test a note with a moon, a reason to care and a single group to consider. Leave the code, strategy and timing to the child. Keep the original note readable after success.
 
-**Try**  
-Someone drew a moon and wrote, “I hid something in my locker. My code is the number of boxes in the stack by the wall.”
+**Try** Someone drew a moon and wrote, “I hid something in my locker. My code is the number of boxes in the stack by the wall.”
 
 ### 2 · Arrival Dock · paper version of stack
 
@@ -37,8 +36,7 @@ Opening the door pays off with a curious object whose loop suggests a later expe
 
 A secret is appealing, but nothing in this panel connects this locker to a clue elsewhere. Guessing is as plausible as looking around. Mirror the moon and hint at another mark. Keep the field available even if the child skipped the paper.
 
-**Try**  
-A yellow moon marks this locker. Where else have you seen that moon? Try a code if you have one.
+**Try** A yellow moon marks this locker. Where else have you seen that moon? Try a code if you have one.
 
 ### 5 · Arrival Dock · code field and actions
 
@@ -48,8 +46,7 @@ A yellow moon marks this locker. Where else have you seen that moon? Try a code 
 
 Open and Leave are clear. The generic field name gives little context if read by itself. The field accepts two characters and expects a number. Name the locker and the kind of input. Keep Enter, Open and Leave.
 
-**Try**  
-Moon locker code, one or two digits
+**Try** Moon locker code, one or two digits
 
 ### 6 · Arrival Dock · empty, nonnumeric, leading zero or wrong code
 
@@ -59,8 +56,7 @@ Moon locker code, one or two digits
 
 All failures get one dead end. A correct single digit written with a leading zero can fail the string comparison. Another try offers no new lead. Distinguish missing or malformed entries from a wrong guess. Decide how to treat a leading zero. Keep an exit to search again.
 
-**Try**  
-Enter a number with one or two digits. / The locker stays shut. Have you seen another yellow moon?
+**Try** Enter a number with one or two digits. / The locker stays shut. Have you seen another yellow moon?
 
 ### 7 · Arrival Dock · loose crate before a push
 
@@ -70,8 +66,7 @@ Enter a number with one or two digits. / The locker stays shut. Have you seen an
 
 Marks suggest movement but the button has no object. Another stack stands nearby. Name this separate crate and let the child decide to push.
 
-**Try**  
-Two scratches lead up to this crate. / Push the crate
+**Try** Two scratches lead up to this crate. / Push the crate
 
 ### 8 · Arrival Dock · steps exposed, with or without power
 
@@ -89,8 +84,7 @@ Both orders reveal a route. Turning on the light earlier visibly pays off. Keep 
 
 The obstacle makes sense, but there is no lead back to the distant switch if the player finds these first. Let the player notice an unlit lamp without naming the hidden switch. Test whether they come back.
 
-**Try**  
-It’s too dark to see the next step. There’s a lamp down there, but it’s off.
+**Try** It’s too dark to see the next step. There’s a lamp down there, but it’s off.
 
 ### 10 · Navigation Bay · paper exit
 
@@ -132,8 +126,7 @@ A small movement invites an experiment. Turning back still leaves the secret ava
 
 The click rewards exploration. The new crack sounds local, though the lit steps are at the dock. The switch is worth revisiting only if the child can connect the two places. Give the switch a destination clue and reflect whether the crate has moved. Leave the way in undisclosed.
 
-**Try**  
-A switch shows a little lamp and the words “Arrival Dock”. / Press it / Click! The little lamp lights up.
+**Try** A switch shows a little lamp and the words “Arrival Dock”. / Press it / Click! The little lamp lights up.
 
 ### 15 · Crawl Tunnel · lamp
 
@@ -175,8 +168,7 @@ A physical find rewards the detour. The line accurately promises a badge without
 
 A glimpse invites a discovery. The pronoun could refer to either the leg or the curtain. Name what will move.
 
-**Try**  
-Pull the curtain back
+**Try** Pull the curtain back
 
 ### 20 · Old Store · curtain pulled
 
@@ -202,8 +194,7 @@ The child now gets a turn at the game the old crew played. The plate links to bo
 
 The art reuses a hose coil. A player looking for a working lamp by the curtain can get stuck on a false lead. Let the cable point to the nearby curtain without suggesting a second switch.
 
-**Try**  
-A thick cable curls up beside the curtain.
+**Try** A thick cable curls up beside the curtain.
 
 ### 23 · Arrival Dock · stack first or after reading paper
 
@@ -213,8 +204,7 @@ A thick cable curls up beside the curtain.
 
 There is no clear shelf under the stack in the room view. The Actions list calls these crates and the separate floor box a crate. Call attention to the arrangement while leaving the total for the child. Use the same noun as the note and Actions.
 
-**Try**  
-These boxes are stacked by the wall. Every row looks the same.
+**Try** These boxes are stacked by the wall. Every row looks the same.
 
 ### 24 · Arrival Dock · optional stack description, new and saved layouts
 
@@ -232,8 +222,7 @@ Two to four rows of three or four boxes describe the saved picture, including th
 
 The name and chairs invite a follow-up. The fragment relies on Jo’s original greeting, which other stories replace. Keep the answer and make the optional question stand alone.
 
-**Try**  
-What was your first ship?
+**Try** What was your first ship?
 
 ### 26 · Arrival Dock · pretend flight and crew
 
@@ -259,8 +248,7 @@ A growing set of stories need not crowd out training. Back returns to Jo’s fir
 
 The long-term target matters. After a detour “mine” can lose its subject. Only two parts are earnable here, so choosing another bay first can feel like broken progress. Name the ship and both available choices. Distinguish current practice from eventual flight.
 
-**Try**  
-How can I fly my ship? / You’ll need five parts. Today you can earn an engine or a shield. Each takes three tasks. Which will you try first?
+**Try** How can I fly my ship? / You’ll need five parts. Today you can earn an engine or a shield. Each takes three tasks. Which will you try first?
 
 ### 29 · Arrival Dock · reason to train
 
@@ -286,8 +274,7 @@ The reply draws on the saved engine tasks. Useful even when a cadet started in S
 
 This sounds like a general invitation but always gives shield advice, even after installation. Name the part so the two choices are parallel.
 
-**Try**  
-What about my shield?
+**Try** What about my shield?
 
 ### 32 · Arrival Dock · Jo’s greeting and meaning
 
@@ -345,8 +332,7 @@ Jo gives a concrete next move when a choice is saved but not fitted. Keep the di
 
 Adding the core only shows Ready. The player can leave without starting the engine. This branch also outranks a shield waiting at Rae or already chosen. Report the visible installation. Use the shield’s actual next step when one is ready.
 
-**Try**  
-Your Engine Core is in! You can test it on the pad. / Your shield is ready too. Tap your ship to add it.
+**Try** Your Engine Core is in! You can test it on the pad. / Your shield is ready too. Tap your ship to add it.
 
 ### 39 · Arrival Dock · all engine marks, before a choice
 
@@ -372,8 +358,7 @@ The fitted field is visible. Jo connects the repair to the purpose of the player
 
 Excitement suits Jo. “Take it” can suggest searching the Bag when the choice is already waiting at the hull. Match the actual tap, as for the engine.
 
-**Try**  
-Let’s see that new shield! Tap your ship to add it.
+**Try** Let’s see that new shield! Tap your ship to add it.
 
 ### 42 · Arrival Dock · all shield marks, before a choice
 
@@ -407,8 +392,7 @@ The repair is still needed. Both routes credit something the child really did an
 
 The single greetings work. Jo can ask where the moon card will go and immediately ask a different question about a shield. The choices then span several topics. Keep single greetings. Put the second subject on its own turn and keep all discovered topics available.
 
-**Try**  
-Where will you take our moon card first? / How’s my ship doing?
+**Try** Where will you take our moon card first? / How’s my ship doing?
 
 ### 46 · Arrival Dock · Shuttle 3 repair, first visit, resume or finished
 
@@ -434,8 +418,7 @@ A real problem, another crew and a future use make this a strong first contact e
 
 The state labels are helpful. A player choosing between real repair and the mat has little reason to know which counts. Identify the mat as optional and preserve return to the actual repair.
 
-**Try**  
-Practise first / Try sharing energy on the practice mat. To earn a Shield mark, repair Shuttle 3.
+**Try** Practise first / Try sharing energy on the practice mat. To earn a Shield mark, repair Shuttle 3.
 
 ### 49 · Arrival Dock · example on request
 
@@ -445,8 +428,7 @@ Practise first / Try sharing energy on the practice mat. To earn a Shield mark, 
 
 This presents a question with no input here. “Parts” can also mean the five things needed to fly. The example supplies the repair quantity before the child finds it. Identify an example question and use sections. Consider a different total from the live repair.
 
-**Try**  
-See a practice question / Suppose you have 20 tokens to share equally among five shield sections. How many go on each section?
+**Try** See a practice question / Suppose you have 20 tokens to share equally among five shield sections. How many go on each section?
 
 ### 50 · Arrival Dock · hull actions
 
@@ -488,8 +470,7 @@ The child’s name for the ship, or “your ship”, gives the decision a person
 
 This is useful progress, but “your ship” can begin the line in lower case and a test can sound like another task. Keep the count and make the replay optional.
 
-**Try**  
-{ship} · {count} of 5 parts added. Want to try a test on the pad?
+**Try** {ship} · {count} of 5 parts added. Want to try a test on the pad?
 
 ### 55 · Arrival Dock · more than four actions
 
@@ -499,8 +480,7 @@ This is useful progress, but “your ship” can begin the line in lower case an
 
 The menu hides Shuttle 3, the wing and sometimes the knock. A child sent to choose Help Shuttle 3 may see only More. Name a likely destination in the overflow button. Check shield directions after reserving the engine and learning the knock.
 
-**Try**  
-Shuttle 3 and more
+**Try** Shuttle 3 and more
 
 ### 56 · Arrival Dock · shield fitted before engine choice
 
@@ -550,8 +530,7 @@ Ready is the right word before the optional start. The core now has a clear func
 
 The text reassures the child they will stay at school and brings back the cooling work. The unnamed fallback begins a new sentence in lower case. Preserve the link to the pipes. Capitalise the unnamed fallback at the start of a sentence.
 
-**Try**  
-The engine starts! Your ship stays on the pad.
+**Try** The engine starts! Your ship stays on the pad.
 
 ### 62 · Story storage failure · paper version
 
@@ -601,8 +580,7 @@ This would explain the stars. The walking guest assigns a different map handler,
 
 The message is true for several emptied containers. It wastes a chance to remind a returning player what they found or where it went. Give a short object-specific reminder, especially for the magnet and key.
 
-**Try**  
-The locker is empty. You took the magnet. / You already picked up the steel key.
+**Try** The locker is empty. You took the magnet. / You already picked up the steel key.
 
 ### 68 · Portable finds · choice and confirmation
 
@@ -612,8 +590,7 @@ The locker is empty. You took the magnet. / You already picked up the steel key.
 
 Take works alongside the pictured find. “Steel key is in your bag” and “Photo copy is in your bag” sound like inventory labels spoken aloud. Keep Take. Use a full sentence with the item name in lower case.
 
-**Try**  
-You put the {item} in your bag.
+**Try** You put the {item} in your bag.
 
 ### 69 · Bag · magnet before and after joining
 
@@ -623,8 +600,7 @@ You put the {item} in your bag.
 
 The label changes when tied but the Bag description and picture still show only the magnet. The loop is the useful clue before tying. Show the loop on the short card. Change the description and image once tied.
 
-**Try**  
-A small magnet has a loop at the bottom. / The blue string is tied to the magnet’s loop.
+**Try** A small magnet has a loop at the bottom. / The blue string is tied to the magnet’s loop.
 
 ### 70 · Bag · badge
 
@@ -642,8 +618,7 @@ The chest recalls the detour. It makes no promise of points or another prize. Pr
 
 The title recalls the picture. The Bag image has empty alt text, so a child who needs an image description loses the mug and crew details on return. Reuse the descriptive evidence from the enlarged print without naming the photographer.
 
-**Try**  
-“Our first crew.” Three children are ready to fly. Four mugs show a star, a stripe, a moon and three dots.
+**Try** “Our first crew.” Three children are ready to fly. Four mugs show a star, a stripe, a moon and three dots.
 
 ### 72 · Bag · string alone
 
@@ -725,8 +700,7 @@ The selected tool transfers directly to the live aim strip. These prompts are no
 
 The child can recover, but the same answer to every pair can discourage experimenting. A failed knot need not erase the rest of the plan. Name the attempted pair and keep the exit to the Bag.
 
-**Try**  
-The {first item} and the {second item} won’t stay together. You still have both.
+**Try** The {first item} and the {second item} won’t stay together. You still have both.
 
 ### 82 · Bag · joined or selected again
 
@@ -752,8 +726,7 @@ The second panel is for magnet and string only. The live gift description comes 
 
 Jo’s recognition rewards the search. Neither answer lets the child tell her where it was found. Let the child answer through the return action. Keep a refusal that leaves it in the Bag.
 
-**Try**  
-Jo looks at the card. “My moon card! I’ve been looking everywhere for it.” / Give it back / Not now
+**Try** Jo looks at the card. “My moon card! I’ve been looking everywhere for it.” / Give it back / Not now
 
 ### 85 · Survey Room · use mustard on Kit or the lunch bag
 
@@ -779,8 +752,7 @@ The only gift routes require a held item with its accepting recipient present. A
 
 Recognition matters, but Kit asks a question the child cannot answer. Future visits assume a saved half. Remember the kindness without requesting a decision that has no button.
 
-**Try**  
-Kit grins. “You remembered! I’ll save half of my sandwich for you.”
+**Try** Kit grins. “You remembered! I’ll save half of my sandwich for you.”
 
 ### 88 · Survey Room · share after untying without hearing the wish
 
@@ -822,8 +794,7 @@ The owner remembers keeping it. Another chance remains for a child who left earl
 
 A shared souvenir looks ahead to flight, but there is only one destination to choose and the question repeats every visit. Frame this as a hope about the planned trip or remember the answer after the first visit.
 
-**Try**  
-“I wonder what Voltara looks like from above.” / What should I look for? / “See if you can spot the river.”
+**Try** “I wonder what Voltara looks like from above.” / What should I look for? / “See if you can spot the river.”
 
 ### 93 · Arrival Dock · Jo offers the card back
 
@@ -841,8 +812,7 @@ The keepsake has a history. Both outcomes are acknowledged and the Bag reflects 
 
 Ownership is clear. Calling a first-day cadet a pilot may suggest permission to fly before training is complete. Keep the reassurance and point ahead to the child’s first flight.
 
-**Try**  
-“It’s yours now, Cadet. Take it on your first flight.”
+**Try** “It’s yours now, Cadet. Take it on your first flight.”
 
 ### 95 · Survey Room · show Kit the moon card
 
@@ -860,8 +830,7 @@ The drawing on the back supports Kit’s question. A joke gives the child a clue
 
 The map becomes useful, but the paper legend is absent. There may be no stars left if the visible finds have all been taken. Tell the child what a star means without revealing hidden rooms or promising stars will appear.
 
-**Try**  
-The desk gives your chart back. A star on the map means there’s still something to collect in that room.
+**Try** The desk gives your chart back. A star on the map means there’s still something to collect in that room.
 
 ### 97 · Shield Bay · use loose string at well
 
@@ -871,8 +840,7 @@ The desk gives your chart back. A star on the map means there’s still somethin
 
 A good clue about reach while the key is below. It can still claim contact after the child raises the key, unties the string and even takes the key. Keep the early clue. Check the key’s location first and resolve what “it” means.
 
-**Try**  
-The string reaches the key but slips off. / The key is already on the edge. / You already have the key.
+**Try** The string reaches the key but slips off. / The key is already on the edge. / You already have the key.
 
 ### 98 · Launch Bay · use key card at blue door
 
@@ -882,8 +850,7 @@ The string reaches the key but slips off. / The key is already on the edge. / Yo
 
 The explanation usefully distinguishes two keys. After unlocking, it sends a player back to a solved obstacle. Preserve the early response and offer entry once open.
 
-**Try**  
-This door is already open. / Go in / Leave
+**Try** This door is already open. / Go in / Leave
 
 ### 99 · Survey or Dock · offer the wrong object to Kit or Jo
 
@@ -957,8 +924,7 @@ The label tells a child what the tap will do. Kit’s guess invites comparison w
 
 The child can ask without rotating. Kit asks for an opinion but only Leave is offered, even after the child has seen the shore. Let the child agree or stay unsure, or let Kit wonder aloud. Avoid claiming the child has already seen the shore.
 
-**Try**  
-“That patch looked like a forest to me. I wish I could see it from the shore.”
+**Try** “That patch looked like a forest to me. I wish I could see it from the shore.”
 
 ### 108 · Survey Room · Kit after sharing
 
@@ -976,8 +942,7 @@ Kit remembers the real gift and still has time for a drawing. No obligation to k
 
 The forgotten detail invites a visit. “Can I see?” could mean the lunch or the sketch. Kit can repeat the uncertainty after adding the child’s idea. Name the drawing and acknowledge the extra seat if already suggested.
 
-**Try**  
-Can I see your drawing? / Kit points to the little seat you suggested. “I hope my lunch likes flying!”
+**Try** Can I see your drawing? / Kit points to the little seat you suggested. “I hope my lunch likes flying!”
 
 ### 110 · Survey Room · Kit after the knot, before sharing
 
@@ -987,8 +952,7 @@ Can I see your drawing? / Kit points to the little seat you suggested. “I hope
 
 The narration supplies the answer to the first question and gives no object for the second. The actual replies still offer a wish and a drawing. Give the lunch and drawing separate names. Keep the option to discover the mustard wish now.
 
-**Try**  
-Kit unpacks lunch and smooths out the drawing on the paper. / What’s for lunch? / Can I see the drawing?
+**Try** Kit unpacks lunch and smooths out the drawing on the paper. / What’s for lunch? / Can I see the drawing?
 
 ### 111 · Survey Room · tap lunch after taking string
 
@@ -998,8 +962,7 @@ Kit unpacks lunch and smooths out the drawing on the paper. / What’s for lunch
 
 The knot route sets unwrapped and taken.string without sharing. The line invents a promise, even if the child never spoke about food. It fits a shared lunch. Use shared to decide which line appears. Keep the knot-only route independent.
 
-**Try**  
-Kit’s cheese sandwich is on the paper. / Kit saved half of the sandwich for you.
+**Try** Kit’s cheese sandwich is on the paper. / Kit saved half of the sandwich for you.
 
 ### 112 · Survey Room · unwrapped, string left behind
 
@@ -1049,8 +1012,7 @@ The slot suggests a possible tool. The chart rewards trying it, with its purpose
 
 The star could tie the desk to the chart. The unscanned drawing has no star, and the same line after scanning misses the meaning of the newly lit stars. Draw the mark on the desk. Distinguish a return after scanning.
 
-**Try**  
-A star marks the slot beside the flight controls. / The desk has read your chart. Check the map for stars.
+**Try** A star marks the slot beside the flight controls. / The desk has read your chart. Check the map for stars.
 
 ### 118 · Launch Bay · blue door before key
 
@@ -1068,8 +1030,7 @@ This clue is useful in either discovery order and suggests a key instead of a ca
 
 A satisfying first effect and a voluntary next step. The picture already shows an open door on return. Keep Go in. Use a state description when revisiting.
 
-**Try**  
-The door is open. / Go in
+**Try** The door is open. / Go in
 
 ### 120 · Launch Bay · radio before and after Lou collects the boot
 
@@ -1087,8 +1048,7 @@ The caller gives the exact identifying detail without naming Lou too early. On r
 
 The child looking for a wrench is told one is here but cannot take it. Only the separate wing compartment supplies one. The pictured toolbox is closed. Leave the oil and rusty detail as colour. Avoid promising a second usable tool.
 
-**Try**  
-A rusty wheel left a mark on this toolbox. It smells of oil.
+**Try** A rusty wheel left a mark on this toolbox. It smells of oil.
 
 ### 122 · Weapons Bay · paper model
 
@@ -1106,8 +1066,7 @@ The live model gives a choice before firing and uses the power saved from Target
 
 The repurposed trophy is an appealing detail. The painted cup is singular and has a blank plaque, so “says” invites a search for missing print. Match the plaque to the inscription or use the visible joke.
 
-**Try**  
-Someone filled a silver trophy with pencils. There’s even a pen in there!
+**Try** Someone filled a silver trophy with pencils. There’s even a pen in there!
 
 ### 124 · Trophy Room · muddy shore photo
 
@@ -1117,8 +1076,7 @@ Someone filled a silver trophy with pencils. There’s even a pen in there!
 
 The mud links to Sal. The picture shows sand and trees between the water and hill, making the requested meeting point hard to find. Follow the visible evidence and leave the photographer a discovery.
 
-**Try**  
-There’s mud on this photo. What can you see between the waves and the hill?
+**Try** There’s mud on this photo. What can you see between the waves and the hill?
 
 ### 125 · Trophy Room · back of shore photo
 
@@ -1232,8 +1190,7 @@ The child knows why a mark matters before choosing. The short replies work becau
 
 Before the timer the topic opens Bea’s memory. Once the new photo exists, that same button immediately shows the new photo. Match the button to the picture it opens. Keep a route to the old print.
 
-**Try**  
-The old photo / Our new photo
+**Try** The old photo / Our new photo
 
 ### 139 · Dining Hall · Bea after timer
 
@@ -1267,8 +1224,7 @@ The bow points to a real object. The changed label gives the child ownership aft
 
 The clue is helpful, but the question asks about all four and Bea identifies two. A child may look for two missing answers. Ask about Bea’s own mug and keep the star link.
 
-**Try**  
-Which mug is yours? / “Jo picked the star. See the three little dots on the last mug? That one’s mine.”
+**Try** Which mug is yours? / “Jo picked the star. See the three little dots on the last mug? That one’s mine.”
 
 ### 143 · Old Store · copy from the original only
 
@@ -1302,8 +1258,7 @@ Jo recognises her younger self. The child learns two names before deciding wheth
 
 A child can take the new photo before talking to Jo. The blanket “never” then jars with a scene Jo just joined. Limit Jo’s recollection to the earlier picture. Recognise the timer if already used.
 
-**Try**  
-“Bea did. She was behind the camera that day.” / “Bea took that one. I’m glad she’s in our new photo!”
+**Try** “Bea did. She was behind the camera that day.” / “Bea took that one. I’m glad she’s in our new photo!”
 
 ### 147 · Dining Hall · Bea sees the old picture
 
@@ -1329,8 +1284,7 @@ Bea notices the same problem would happen to the cadet. Her solution includes th
 
 The click rewards the child’s idea. Jo, Pip and Nia also appear in the new picture without joining the scene, which matters if the child has yet to meet them. Add a brief arrival beat while keeping the decisive moment with Bea and the child.
 
-**Try**  
-Bea calls the old crew over. She sets the timer and grabs the plate. You slip into the other seat just as the camera clicks!
+**Try** Bea calls the old crew over. She sets the timer and grabs the plate. You slip into the other seat just as the camera clicks!
 
 ### 150 · Dining Hall or Old Store · new print revisited
 
@@ -1356,8 +1310,7 @@ The returning shape rewards recognising the island. The new angle is a useful di
 
 The first sentence works after Skip. “You missed” assumes an earlier look and an oversight, even if both pictures are new. Invite comparison in either order.
 
-**Try**  
-Sal took both photos of the same island. What can you see better from the shore?
+**Try** Sal took both photos of the same island. What can you see better from the shore?
 
 ### 153 · Survey Room · tilt jar and return
 
@@ -1391,8 +1344,7 @@ A direct witness can answer the question and connect it to the socks in the othe
 
 The jar looks blue. Green dots appear only after tilting. “Green there too” invents a result even if the jar was never tilted. A promised test has no playable follow-up. Welcome the suggestion as a plan. Avoid naming a colour or implying an immediate second sample.
 
-**Try**  
-“Good idea! I’ll mark the far shore for my next visit. I wonder what we’ll find there.”
+**Try** “Good idea! I’ll mark the far shore for my next visit. I wonder what we’ll find there.”
 
 ### 157 · Survey Room · Ask Sal without a note
 
@@ -1410,8 +1362,7 @@ Identifies the remote speaker, the jar’s origin and why Sal is elsewhere. The 
 
 The answer explains variation without declaring the water safe. A younger reader may still infer it is safe where Sal stood. State uncertainty before giving the reason.
 
-**Try**  
-“I don’t know yet. I tested only one spot by the shore. The water might be different on the other side.”
+**Try** “I don’t know yet. I tested only one spot by the shore. The water might be different on the other side.”
 
 ### 159 · Survey Room · explore the sample
 
@@ -1453,8 +1404,7 @@ The child sees their own observation or question again. A changed note brings a 
 
 A child can reach Bea before Navigation. The unexplained name beside an old crew photo may sound like another person in that picture. Introduce a separate topic in the label. Let Bea explain what is missing and keep her later response.
 
-**Try**  
-Tell me about Scout / Any news from Scout?
+**Try** Tell me about Scout / Any news from Scout?
 
 ### 164 · Shield, Dock, Engine, Weapons and Dining · approaching a person
 
@@ -1488,8 +1438,7 @@ A good reason to ask about the tin. visitPip supplies a different greeting and p
 
 The live greeting mentions plugs, water, progress or the installed engine. The question assumes a container that has never been introduced. Even the answer names it only at the end. Give the child a stand-alone question about a mechanic’s work and keep Pip’s joke.
 
-**Try**  
-Where do you keep your bolts? / “In a tin. It rolled away again! I can fix an engine, but I can’t make that tin stay put.”
+**Try** Where do you keep your bolts? / “In a tin. It rolled away again! I can fix an engine, but I can’t make that tin stay put.”
 
 ### 168 · Engine Bay · ask about test light before plugs fit
 
@@ -1499,8 +1448,7 @@ Where do you keep your bolts? / “In a tin. It rolled away again! I can fix an 
 
 The answer is practical. The panel is optional and the live introduction may not mention any light. A child could think of another bay. Name the engine light and say what it shows.
 
-**Try**  
-What makes the engine light come on? / “Every socket needs a plug that fits. I count one shape at a time.”
+**Try** What makes the engine light come on? / “Every socket needs a plug that fits. I count one shape at a time.”
 
 ### 169 · Engine Bay · light on, pipes still hot or already cool
 
@@ -1542,8 +1490,7 @@ An instructor has a good reason for a small ship. This gives permission to exper
 
 The child’s question assumes unexplained knowledge of equipment in another room. Nia gives a reason to go there but none for the number rule. A visitor who starts at the lock misses even this invitation. Let Nia introduce the remote test. Put her purpose on the Launch stand too. Preserve choice of order.
 
-**Try**  
-What else needs testing? / “I need to see if both practice cannons can hit their targets. They’re locked in Launch Bay. Can you help?”
+**Try** What else needs testing? / “I need to see if both practice cannons can hit their targets. They’re locked in Launch Bay. Can you help?”
 
 ### 174 · Weapons Bay · after unlocking or testing in Launch
 
@@ -1553,8 +1500,7 @@ What else needs testing? / “I need to see if both practice cannons can hit the
 
 The distinction is rewarding. Nia speaks as an eyewitness from another room and a player cannot start the test from her question here. Tie her knowledge to a report and say where the test happens. Keep both outcomes.
 
-**Try**  
-“The lock light is green! You can test the cannons in Launch Bay.” / “I got your results. Two gold stars! You hit both targets. Thanks, Cadet!”
+**Try** “The lock light is green! You can test the cannons in Launch Bay.” / “I got your results. Two gold stars! You hit both targets. Thanks, Cadet!”
 
 ### 175 · Weapons Bay · ask what to notice
 
@@ -1620,8 +1566,7 @@ The topic follows what the child has seen. The label changes after the timer and
 
 A little of an island is a good mystery and the location is useful on a first visit. After a call or a note, Sal forgets the whole exchange. The question can ask where a sample the child already tilted is. Keep the first lead. Reuse known observations and questions on return.
 
-**Try**  
-“Remember my jar in the Survey Room? I’m still checking the island map.” / Where did you collect the water?
+**Try** “Remember my jar in the Survey Room? I’m still checking the island map.” / Where did you collect the water?
 
 ### 183 · Navigation Bay · muddy boots
 
@@ -1655,8 +1600,7 @@ A serviceable label. The walk intercepts the table for the toast exchange before
 
 This merely names the scenery. Targeting ends without saying what happened to the selected item. Confirm the failed use and that the item remains available.
 
-**Try**  
-That didn’t work on the plate. You still have it.
+**Try** That didn’t work on the plate. You still have it.
 
 ### 187 · Dining Hall · toast and look underneath before recovery
 
@@ -1674,8 +1618,7 @@ An unfinished breakfast invites a closer look. Two different prints give the chi
 
 The new tracks reward a second look. “This time” assumes a previous inspection, but only Lou’s boot state is checked. Describe the evidence without assuming the child has seen the earlier print.
 
-**Try**  
-Two boot prints sit side by side in the crumbs under the table.
+**Try** Two boot prints sit side by side in the crumbs under the table.
 
 ### 189 · Dining Hall · provisional mug symbols
 
@@ -1717,8 +1660,7 @@ The distinctive mug and helmet support the same inference as the picture. The gi
 
 “In a pot” can sound as if the children are inside a cooking pot. A listener needs the visual relation between people and headgear to use the clue. Describe what each child wears. Keep the marks and leave the photographer unnamed.
 
-**Try**  
-One child wears a cooking pot as a hat. Two others wear helmets. The mugs show a star, a stripe, a moon and three dots.
+**Try** One child wears a cooking pot as a hat. Two others wear helmets. The mugs show a star, a stripe, a moon and three dots.
 
 ### 194 · Dining and Old Store · timer image description
 
@@ -1752,8 +1694,7 @@ The walking guest replaces this with separate wing and vent responses, each more
 
 The second sentence explains what the tool can do, but the Bag summary takes only the first, repeating the heading. Lead with the useful physical clue.
 
-**Try**  
-The open end of this wrench fits around a bolt.
+**Try** The open end of this wrench fits around a bolt.
 
 ### 198 · Bag · star chip
 
@@ -1763,8 +1704,7 @@ The open end of this wrench fits around a bolt.
 
 It recalls the find. The name suggests a useful device but there is no specific successful use and the vent card was already earned separately. Treat this as a keepsake or give it a real use. Keep the discovery distinct from the card payment.
 
-**Try**  
-A little star to remember the vent you opened at the dock.
+**Try** A little star to remember the vent you opened at the dock.
 
 ### 199 · Card book · robot and vent discovery reasons
 
@@ -1838,8 +1778,7 @@ The reason to help arrives before a clue. The player can ask about the problem o
 
 A funny noise gives the robot a voice. “Talk to the robot” is odd halfway through a conversation. Keep the response and ask the question it answers.
 
-**Try**  
-What happened to your arm?
+**Try** What happened to your arm?
 
 ### 208 · Shield Bay and return · successful or repeated wrench use
 
@@ -1865,8 +1804,7 @@ A chosen name makes the old hull personal. The lettering is compressed for long 
 
 The symbols make a plausible connection from either direction. They are small and neither interaction repeats the mark in words or picture. A child can miss the entire link. Carry the same large moon into both interactions and describe it in the text. Keep the loose crate visibly separate.
 
-**Try**  
-A yellow moon marks this locker.
+**Try** A yellow moon marks this locker.
 
 ### 211 · Dock and Shield · stack and reach diagrams
 
@@ -1908,8 +1846,7 @@ The symbol only appears while the badge remains. It rewards reopening a chest an
 
 Three fixed stars appear on the desk, even when the number of uncollected finds differs. Elsewhere three can mean completed tasks. Use one matching star as a map key and give the mark a meaning before scanning.
 
-**Try**  
-A star marks a room with something left to collect.
+**Try** A star marks a room with something left to collect.
 
 ### 216 · Launch Bay · old practice lock
 
@@ -2071,8 +2008,7 @@ The connected names are note, ship and jo. There is no separate visible mat to s
 
 The objects are easy to match to the counter. The room list lowercases these names, including Bea. Preserve short labels. Keep personal names capitalised when displayed.
 
-**Try**  
-fridge / Bea / mugs
+**Try** fridge / Bea / mugs
 
 ### 236 · Dining Hall · original parcel and photo labels
 
@@ -2090,8 +2026,7 @@ The connected guest assigns parcel or my mug and photo independently. The first 
 
 The walking list lowercases this personal name into “kit”, which can sound like a set of tools beside the equipment. Keep the display name distinct from a lower-case command.
 
-**Try**  
-Kit
+**Try** Kit
 
 ### 238 · Survey Room · original object labels
 
@@ -2173,8 +2108,7 @@ Concrete labels point to two workstations and one ordinary object. The distincti
 
 The live lesson calls the groups racks. “Counter” can mean the individual pieces, a desk or a device that counts. Use the object name a child will hear during the activity.
 
-**Try**  
-Supply racks
+**Try** Supply racks
 
 ### 248 · Weapons Bay · experiment and training targets
 
@@ -2216,8 +2150,7 @@ The photograph has a separate name and becomes available only after a deliberate
 
 The painted guest shows one trophy with pencils. Plural can send a child hunting for others. Use the visible object’s name.
 
-**Try**  
-Silver cup
+**Try** Silver cup
 
 ### 253 · Trophy Room · two pictures
 
@@ -2227,8 +2160,7 @@ Silver cup
 
 “Old photo” also names the crew print in conversations, but this is Jo alone. The two labels do little to distinguish the scenes. Use a visible clue for each picture without identifying the people.
 
-**Try**  
-Pot helmet photo / Shore photo
+**Try** Pot helmet photo / Shore photo
 
 ### 254 · Trophy Room · paper floor find
 
@@ -2262,8 +2194,7 @@ Compact, distinct names support deliberate trials. The card, steel key and moon 
 
 A child can see several photographs in different rooms. This title gives no clue which one they kept. Name the group pictured inside.
 
-**Try**  
-Crew photo
+**Try** Crew photo
 
 ### 258 · Paper interaction metadata
 

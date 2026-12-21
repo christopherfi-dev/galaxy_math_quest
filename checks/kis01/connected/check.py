@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse,re,shutil
+from patrol_check import patrol,save_one
 
 def play(p,opts):
     errors=[]
@@ -54,6 +55,7 @@ def play(p,opts):
         else:p.locator('#actions input').fill(str(value))
         btn('Weigh')
     def finish_text():
+        if p.locator('#closeLook[open] .dock-paper').count():btn('Back to the room')
         for _ in range(5):
             if not e('READ.open'):return
             p.locator('#cardok').tap(timeout=12000)
@@ -648,7 +650,7 @@ def play(p,opts):
                     const d=document.querySelector('#closeLook'),b=d.getBoundingClientRect();
                     return d.scrollHeight<=d.clientHeight+1 && d.scrollWidth<=d.clientWidth+1 &&
                       b.bottom<=innerHeight+1 && b.right<=innerWidth+1 &&
-                      Array.from(d.querySelectorAll('.kis-range button')).filter(x=>x.offsetWidth)
+                      Array.from(d.querySelectorAll('.kis-range button,.patrol button')).filter(x=>x.offsetWidth)
                        .every(x=>x.offsetWidth>=44&&x.offsetHeight>=44)
                 })()''')
             def stand():
@@ -665,35 +667,38 @@ def play(p,opts):
                 assert old==state()
                 photo('upgraded')
             edge(1142,300);inspect('start')
-            if state()['lit']:tile(0)
-            nums=state()['nums']
-            odds=[i for i,n in enumerate(nums) if n%2]
-            ev=next(i for i,n in enumerate(nums) if n%2==0)
-            tile(ev);tile(odds[0]);action('Try the lock');inspect('wrong')
-            assert '1 even number is on' in p.locator('.rangeNotice').inner_text()
-            action('Help');inspect('help');action('Back to numbers')
-            action('Back to Launch Bay');go('nav');go('launch')
-            edge(1480,260);inspect('kept')
-            assert state()['nums']==nums and state()['lit']==[ev,odds[0]]
-            tile(ev)
-            for i in odds[1:]:tile(i)
-            action('Try the lock');inspect('unlock');stand()
-            assert state()['open'] and not state().get('tested')
-            assert p.locator('#numbers .sign').count()==12
-            assert p.locator('#numbers [aria-pressed=true]').count()==16
-            action('Back to Launch Bay');photo('ready')
-            check('!document.querySelector("#closeLook").open')
-            touch('launch_club');stand();photo('still-closed');finish_text()
-            touch('drones');inspect('untested')
-            assert state()['open'] and not state().get('tested')
-            action('Test cannons');p.wait_for_timeout(850);inspect('stars')
-            assert state()['tested']
-            p.keyboard.press('Escape');p.wait_for_timeout(450);photo('done')
-            check('!document.querySelector("#closeLook").open')
-            p.reload(timeout=120000);reset();stand();photo('return')
-            assert state()['tested'] and state()['nums']==nums
-            check('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
-            touch('drones');action('Test again');action('Back to Launch Bay');stand()
+            if p.locator('.patrol').count():
+                patrol(p,photo,btn,touch,reset,stand,inspect,state)
+            else:
+                if state()['lit']:tile(0)
+                nums=state()['nums']
+                odds=[i for i,n in enumerate(nums) if n%2]
+                ev=next(i for i,n in enumerate(nums) if n%2==0)
+                tile(ev);tile(odds[0]);action('Try the lock');inspect('wrong')
+                assert '1 even number is on' in p.locator('.rangeNotice').inner_text()
+                action('Help');inspect('help');action('Back to numbers')
+                action('Back to Launch Bay');go('nav');go('launch')
+                edge(1480,260);inspect('kept')
+                assert state()['nums']==nums and state()['lit']==[ev,odds[0]]
+                tile(ev)
+                for i in odds[1:]:tile(i)
+                action('Try the lock');inspect('unlock');stand()
+                assert state()['open'] and not state().get('tested')
+                assert p.locator('#numbers .sign').count()==12
+                assert p.locator('#numbers [aria-pressed=true]').count()==16
+                action('Back to Launch Bay');photo('ready')
+                check('!document.querySelector("#closeLook").open')
+                touch('launch_club');stand();photo('still-closed');finish_text()
+                touch('drones');inspect('untested')
+                assert state()['open'] and not state().get('tested')
+                action('Test cannons');p.wait_for_timeout(850);inspect('stars')
+                assert state()['tested']
+                p.keyboard.press('Escape');p.wait_for_timeout(450);photo('done')
+                check('!document.querySelector("#closeLook").open')
+                p.reload(timeout=120000);reset();stand();photo('return')
+                assert state()['tested'] and state()['nums']==nums
+                check('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
+                touch('drones');action('Test again');action('Back to Launch Bay');stand()
             if opts.width==1024:
                 go('survey');go('mess');go('engine');go('shield');go('weapons')
                 person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
@@ -718,7 +723,7 @@ def play(p,opts):
             use('mustard','kit');btn('Share');btn('Take')
             check('rehearsal.story.shared && rehearsal.story.taken.string')
             go('launch');touch('drones')
-            p.locator('#numbers button').nth(0).tap()
+            remembered=save_one(p)
             photo('partly-lit');btn('Back to Launch Bay')
             go('nav');touch('nav_power');photo('locked')
             touch('cargo')
@@ -734,7 +739,7 @@ def play(p,opts):
             print('Power Bay reload seconds',round(monotonic()-started,2))
             reset();room('power');identity()
             go('nav');go('launch');touch('drones')
-            check('rehearsal.story.cannon.lit[0]===0')
+            check(f'rehearsal.story.cannon.lit[0]==={remembered}')
             photo('remembered');btn('Back to Launch Bay')
             go('survey');go('mess');go('engine');go('shield');go('weapons');go('shield')
             touch('poster');btn('Look behind it');btn('Press')
@@ -2001,9 +2006,9 @@ def play(p,opts):
             touch('launch_club')
             room('launch')
             touch('drones')
-            check('document.querySelectorAll("#numbers button").length===36')
+            check('document.querySelectorAll("#numbers button").length===36 || document.querySelectorAll(".patrol .space button").length===6')
             photo('lock')
-            p.locator('#numbers button').nth(0).tap()
+            remembered=save_one(p)
             btn('Back to Launch Bay')
             go('nav')
             touch('cargo')
@@ -2013,7 +2018,7 @@ def play(p,opts):
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');go('nav');go('launch')
-            touch('drones');check('rehearsal.story.cannon.lit[0]===0')
+            touch('drones');check(f'rehearsal.story.cannon.lit[0]==={remembered}')
             btn('Back to Launch Bay')
             go('survey');touch('survey_grille');room('survey')
             check('!rehearsal.story.passage')
@@ -2090,7 +2095,7 @@ def play(p,opts):
               return [b.x+m.x*b.width/2000,b.y+(m.y-m.h/2)*b.height/1125].map(Math.round)}''',person)
             p.touchscreen.tap(*xy);wait()
             photo('crew')
-            btn('What was inside?')
+            btn('Have you ever lost anything?' if p.get_by_text('Have you ever lost anything?',exact=True).count() else 'What was inside?')
             go('shield');go('weapons');go('shield')
             go('engine');go('mess');go('dock')
         elif opts.journey=='keys':

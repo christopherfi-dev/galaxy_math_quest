@@ -42,8 +42,7 @@ The larger total belongs to a named ship. The launch gives the second repair a p
 
 A new rescue is tempting, but a child counting three Shield jobs may expect a second mark. The first ship already counts. Call the next flight optional practice before the choice.
 
-**Try**  
-You finished the Energy Grid task! Want more practice? A cargo ship needs help too.
+**Try** You finished the Energy Grid task! Want more practice? A cargo ship needs help too.
 
 ### 6 · Shield Bay · First grid finished, two paths
 
@@ -53,8 +52,7 @@ You finished the Energy Grid task! Want more practice? A cargo ship needs help t
 
 One choice starts the second plan and replaces the first review. The other still lets the child see the first outcome. Name the object each choice opens and retain Leave.
 
-**Try**  
-Help the cargo ship / See my first plan
+**Try** Help the cargo ship / See my first plan
 
 ### 7 · Shield Bay · Cargo plan left unfinished
 
@@ -96,8 +94,7 @@ A person needs uninterrupted protection. The child still has to work out what ca
 
 These openings replay even while a stopped wave or a saved dial is waiting. A first-wave success then looks like an interruption or a restart. Recall the saved step before offering to continue.
 
-**Try**  
-Your shield stopped wave {n}. Ready for the next one? / You’re on wave {n}. Want to keep going? / You saved a plan. Ready to set the dial?
+**Try** Your shield stopped wave {n}. Ready for the next one? / You’re on wave {n}. Want to keep going? / You saved a plan. Ready to set the dial?
 
 ### 12 · Shield Bay · First grid success behind earlier returns
 
@@ -147,8 +144,7 @@ Position and number let a listener compare all five groups and pick a side. The 
 
 The test shuttle is clear. “My ship” may sound like a fitted part before the cadet earns one. The group name can travel without the board title. Identify the second image as practice too.
 
-**Try**  
-Damaged test shuttle with five shield sections / My practice shield with five sections
+**Try** Damaged test shuttle with five shield sections / My practice shield with five sections
 
 ### 18 · Arrival Dock · sharing practice · First inspection
 
@@ -190,8 +186,7 @@ The picture now explains why the distribution matters. The child has found a wea
 
 The orange hull makes it personal, but this opens a practice model even without an installed Shield. A later ship test is a different action. Name the practice so it works before and after earning a part.
 
-**Try**  
-Practise on my ship
+**Try** Practise on my ship
 
 ### 23 · Arrival Dock · sharing practice · Building or resuming the model
 
@@ -201,8 +196,7 @@ Practise on my ship
 
 The goal is clear. Children dealing one at a time may read the number as an optional group tool. Check also requires a matching number, unlike the remote repair. Say both things to show and leave the order open.
 
-**Try**  
-Share all 35 tokens equally across the five sections. Show your groups and enter how many go in each.
+**Try** Share all 35 tokens equally across the five sections. Show your groups and enter how many go in each.
 
 ### 24 · Arrival Dock · sharing practice · Supply counter
 
@@ -228,8 +222,7 @@ The named erase key and two-digit warning help a child edit just the prediction.
 
 With 4 already in a section, choosing 6 makes 6 there. “Give it” can suggest adding six more. A typed zero also gets the invitation but cannot be placed. Explain replacement and suppress the invitation at zero.
 
-**Try**  
-Choose a number above 0. Tap a section to make it hold that many tokens.
+**Try** Choose a number above 0. Tap a section to make it hold that many tokens.
 
 ### 27 · Arrival Dock · sharing practice · Single moves and return to the tool
 
@@ -255,8 +248,7 @@ Two rounds on three ships model a way to share. No five-section answer is suppli
 
 The dots show each round visually. Three identical ship names and repeated bullet characters can leave a listener guessing which group changed. Give each ship and the remainder a short spoken count.
 
-**Try**  
-You have {left} left to share. Ship {i} has {count}.
+**Try** You have {left} left to share. Ship {i} has {count}.
 
 ### 30 · Arrival Dock · sharing practice · End of Help
 
@@ -298,8 +290,7 @@ The completed ring connects the equal groups to protection and accounts for ever
 
 The five sections on the practice ring turn green. The dock pad in cradle.js has no matching set of lights and a practice win grants no ship part. Point to the five sections the child can see changing on the mat.
 
-**Try**  
-All five sections on your practice shield are green!
+**Try** All five sections on your practice shield are green!
 
 ### 35 · Arrival Dock · sharing practice · Three tools
 
@@ -309,8 +300,7 @@ All five sections on your practice shield are green!
 
 The single moves say exactly what changes. “My group” leaves a child guessing whether a tap sets a total or adds another group. Name the whole-group tool by its effect.
 
-**Try**  
-Set group size / Add 1 / Take 1 back
+**Try** Set group size / Add 1 / Take 1 back
 
 ### 36 · Arrival Dock · sharing practice · Check with no tokens out
 
@@ -320,8 +310,7 @@ Set group size / Add 1 / Take 1 back
 
 The advice assumes a group size and the right tool. A child returning with Take 1 back selected can tap an empty section and fail again. Offer a valid first move whatever the current tool.
 
-**Try**  
-Choose Add 1 and tap a section, or set a group size first.
+**Try** Choose Add 1 and tap a section, or set a group size first.
 
 ### 37 · Arrival Dock · sharing practice · Check with tokens left
 
@@ -355,8 +344,7 @@ Both responses protect the child’s valid layout and point to the missing link 
 
 A child who chose 0 already picked a number. Repeating the same request offers little help after trying to empty a group. Tell the child which sizes work and how to remove a token.
 
-**Try**  
-Choose a number above 0. To remove a token, use Take 1 back.
+**Try** Choose a number above 0. To remove a token, use Take 1 back.
 
 ### 41 · Arrival Dock · sharing practice · Repeated whole group
 
@@ -494,8 +482,7 @@ The alternatives describe actions a child can try. Either can finish the repair 
 
 A partial layout disappears in number mode and returns on switching back. The labels leave it unclear which draft will be sent. Tell switchers that each draft stays separate.
 
-**Try**  
-Your other plan is saved. Tap Send energy to use the plan you see.
+**Try** Your other plan is saved. Tap Send energy to use the plan you see.
 
 ### 58 · Arrival Dock · Shuttle 3 · Number method
 
@@ -593,8 +580,7 @@ The test answers the opening danger. The equations connect one section to the fu
 
 Five unlabelled numbers come before the problem. A listener cannot map them to a side or tell which source is selected from this reading alone. Read the task first and pair each level with its section name. Announce the current choice.
 
-**Try**  
-Shuttle 3 has {total} units out of 95. Upper right, {a}. Right, {b}. Bottom, {c}. Left, {d}. Upper left, {e}. You chose {section}.
+**Try** Shuttle 3 has {total} units out of 95. Upper right, {a}. Right, {b}. Bottom, {c}. Left, {d}. Upper left, {e}. You chose {section}.
 
 ### 70 · Arrival Dock · Shuttle 3 · Read-aloud, method and taps
 
@@ -604,8 +590,7 @@ Shuttle 3 has {total} units out of 95. Upper right, {a}. Right, {b}. Bottom, {c}
 
 Both options are audible. The five new amounts lack positions and may run into the last sentence. The earlier fixed charge can sound like the supply. Separate the spoken amounts and label the draft.
 
-**Try**  
-You have {left} left to share. You added {a} at the upper right, {b} on the right, {c} at the bottom, {d} on the left and {e} at the upper left.
+**Try** You have {left} left to share. You added {a} at the upper right, {b} on the right, {c} at the bottom, {d} on the left and {e} at the upper left.
 
 ### 71 · Arrival Dock · Shuttle 3 · Read-aloud, number checks and results
 
@@ -615,8 +600,7 @@ You have {left} left to share. You added {a} at the upper right, {b} on the righ
 
 The voice reads the prompt and feedback but skips the work area. A child hearing a correction may miss the number being corrected or the final equations. Read the current entry with its unit. Speak each completed equation as a sentence after success.
 
-**Try**  
-You entered {n} for the whole shield. / You plan to add {n} to each section. / Five groups of 19 make 95.
+**Try** You entered {n} for the whole shield. / You plan to add {n} to each section. / Five groups of 19 make 95.
 
 ### 72 · Arrival Dock · Shuttle 3 · Diagram and hull marking
 
@@ -634,8 +618,7 @@ One numbered hull sits inside five sections. The spoken label makes it clear who
 
 The labels locate each current charge and distinguish a proposed addition. A transfer can leave 1 and produce “1 units”. Handle the singular alongside the useful location and addition.
 
-**Try**  
-{position} section, 1 unit, plus {added}
+**Try** {position} section, 1 unit, plus {added}
 
 ### 74 · Arrival Dock · Shuttle 3 · Current and proposed charge
 
@@ -653,8 +636,7 @@ The white number stays at the current charge. A separate addition lets the pilot
 
 A smaller number than 14 could be 12 and still be wrong. The useful comparison should say which of the five is needed. Ask for the smallest number without locating it.
 
-**Try**  
-That section has {n} units. Which section has the fewest?
+**Try** That section has {n} units. Which section has the fewest?
 
 ### 76 · Arrival Dock · Shuttle 3 · Transfer limits
 
@@ -704,8 +686,7 @@ The amount still available points back to the supply, including when only one re
 
 A listener needs a way to identify the new amounts. The diagram already uses plus signs as well as gold. Identify the new amounts by meaning and sign.
 
-**Try**  
-Compare the amounts you added. Do all five numbers after the plus signs match?
+**Try** Compare the amounts you added. Do all five numbers after the plus signs match?
 
 ### 82 · Arrival Dock · Shuttle 3 · Entered the full section value
 
@@ -771,8 +752,7 @@ The same letters anchor both ships. Plus signs appear only while cells can move.
 
 Counts provide the quantity behind each picture. The last movable cell is announced as “1 gold cells”. Use a singular form for one cell.
 
-**Try**  
-D is off. 1 gold cell left to move.
+**Try** D is off. 1 gold cell left to move.
 
 ### 90 · Shield Bay · Energy Grid · Static row names in assistive technology
 
@@ -790,8 +770,7 @@ Noninteractive rows are plain divs with aria-label. Some readers may skip these 
 
 On the first ship the voice names the exact gold count the dial asks for. Cargo supplies that count on Help. This is a useful cue but weak evidence of finding the difference unaided. Keep both row totals audible. Offer a separate cue about new cells on request and record support used.
 
-**Try**  
-Row A before, {before} cells. Row A with backup, {after} cells. How many did A gain?
+**Try** Row A before, {before} cells. Row A with backup, {after} cells. How many did A gain?
 
 ### 92 · Shield Bay · Energy Grid · Read to me during planning
 
@@ -801,8 +780,7 @@ Row A before, {before} cells. Row A with backup, {after} cells. How many did A g
 
 The reading includes the question, rows and error but skips the current entry and the two ways to build a plan. The learner may lose a saved answer. Read the entry with its unit when present and both options at the choice.
 
-**Try**  
-You entered {n} cells in all. / You entered {n} in each row. / Move cells or enter a number.
+**Try** You entered {n} cells in all. / You entered {n} in each row. / Move cells or enter a number.
 
 ### 93 · Shield Bay · Energy Grid · Keypad output
 
@@ -812,8 +790,7 @@ You entered {n} cells in all. / You entered {n} in each row. / Move cells or ent
 
 The visible labels distinguish a total from one share. Both outputs have the same accessible name, so a listener landing on the field may lose that distinction. Use the quantity in each output name.
 
-**Try**  
-Cells in all / Cells in each working row
+**Try** Cells in all / Cells in each working row
 
 ### 94 · Shield Bay · Energy Grid · Keypad correction
 
@@ -847,8 +824,7 @@ Both variants explain the puzzle. The old row cannot work, yet its power is avai
 
 Both choices are clear initially. Switching to typing puts D’s cells back on display and hides the saved tap draft. The child needs to know which plan is checked. Give a brief reassurance on switching.
 
-**Try**  
-Your other plan is saved. Tap Check plan to test this one.
+**Try** Your other plan is saved. Tap Check plan to test this one.
 
 ### 98 · Shield Bay · Energy Grid · First ship, taps left
 
@@ -890,8 +866,7 @@ Both prompts ask for the resulting size of one working row. The later dial asks 
 
 This works from a fresh tap plan. A child with an uneven partial plan can run out partway through a round, and typing mode cannot move cells. D may already be empty. Adapt Help to the current method and remaining cells. Keep the next placement open.
 
-**Try**  
-Compare A, B and C. If a row has too many, go back to the grid and use Undo. / The blue cells stay. How many cells will each row have after sharing D’s cells?
+**Try** Compare A, B and C. If a row has too many, go back to the grid and use Undo. / The blue cells stay. How many cells will each row have after sharing D’s cells?
 
 ### 103 · Shield Bay · Energy Grid · Dial comparison
 
@@ -941,8 +916,7 @@ One extra cell in each working row explains how the same 12 protect the ship. Th
 
 The only forward action starts cargo. The task notice waits until exit, so a child may think both ships are needed to earn one mark. Name the optional practice on this button.
 
-**Try**  
-Extra practice on a cargo ship
+**Try** Extra practice on a cargo ship
 
 ### 109 · Shield Bay · Energy Grid · Cargo success and review
 
@@ -992,8 +966,7 @@ Unused cells remain on D. The instruction draws attention to the available suppl
 
 A cargo plan can leave A and B tied at 9 and C at 6. One Undo may remove a correct last placement in other plans. The child needs to know they can go farther back. Use a statement true for every uneven plan and allow repeated Undo.
 
-**Try**  
-The rows don’t match yet. Use Undo as many times as you need, then try again.
+**Try** The rows don’t match yet. Use Undo as many times as you need, then try again.
 
 ### 115 · Shield Bay · Energy Grid · No number selected
 
@@ -1043,8 +1016,7 @@ The old share leaves every loose cell unused. Other replies identify shortage or
 
 It helps distinguish an addition from a total but names the answer to the coming dial. One typed digit cannot reveal the strategy behind it. Redirect to the whole row without confirming the later gain.
 
-**Try**  
-Count the blue cells and the cells you would add. How many will one row have?
+**Try** Count the blue cells and the cells you would add. How many will one row have?
 
 ### 121 · Shield Bay · Energy Grid · Other first-ship shares
 
@@ -1158,8 +1130,7 @@ Both dimensions have distinct spoken names, current values and reversible one-st
 
 The live product helps compare plans with 30 and rules out inferring independent recall. A 1 by 1 plan produces “1 cells”. Handle one cell explicitly. Keep the product available for every adjustment.
 
-**Try**  
-Plan · 1 × 1 = 1 cell
+**Try** Plan · 1 × 1 = 1 cell
 
 ### 135 · Shield Bay · Asteroid Field · Help fitting a shape
 
@@ -1177,8 +1148,7 @@ The band isolates width before asking the learner to check the remaining rows. N
 
 The voice confirms a typed total and reads feedback. It omits the rock layout, so a listener using this button alone lacks the array needed to decide. Read the field description as well as the child’s entry. Preserve the total for the learner.
 
-**Try**  
-The rocks are in {rows} rows of {width}. Your answer is {n}.
+**Try** The rocks are in {rows} rows of {width}. Your answer is {n}.
 
 ### 137 · Shield Bay · Asteroid Field · Read-aloud on the last wave
 
@@ -1188,8 +1158,7 @@ The rocks are in {rows} rows of {width}. Your answer is {n}.
 
 The plan is read but the target arrangement is omitted. A child may hear only the old shield shape. A one-row or one-cell setting also produces a plural error. Name both arrangements separately and use singulars when needed.
 
-**Try**  
-The rocks form three rows of ten. Your plan has {rows} rows with {width} cells in each. / Your plan has one row of one cell.
+**Try** The rocks form three rows of ten. Your plan has {rows} rows with {width} cells in each. / Your plan has one row of one cell.
 
 ### 138 · Shield Bay · Asteroid Field · Final announcement and comparison
 
@@ -1207,8 +1176,7 @@ The last two pictures make it worth looking back. They show why the shield had t
 
 The spoken recap skips the small diagrams and equations. Without the image the listener may miss which two shapes saved the ship. Read the last two arrangements together after the shield holds.
 
-**Try**  
-You changed six rows of five into three rows of ten. Both shields used 30 cells.
+**Try** You changed six rows of five into three rows of ten. Both shields used 30 cells.
 
 ### 140 · Shield Bay · Asteroid Field · Standalone replay after success
 
@@ -1234,8 +1202,7 @@ The image describes the equal groups in the first three waves. It confirms full 
 
 The distinction between target and draft is essential. The two target dimensions are explicit here, so matching those numbers can succeed without multiplication. One row or cell needs singular wording. Keep the equivalent description and inflect both measures. Check understanding by asking what changed.
 
-**Try**  
-Three rows of ten rocks. Your shield has one row of one cell.
+**Try** Three rows of ten rocks. Your shield has one row of one cell.
 
 ### 143 · Shield Bay · Asteroid Field · Charge with no number
 
@@ -1261,8 +1228,7 @@ Each response names a useful quantity and asks the child to consider the other f
 
 “The sum” gives no clue which two numbers it refers to. A matching entry cannot establish which method the pupil used. Point to the repeated group without assuming an error strategy.
 
-**Try**  
-Each row needs its own set of cells. How many rocks are there when you count all the rows?
+**Try** Each row needs its own set of cells. How many rocks are there when you count all the rows?
 
 ### 146 · Shield Bay · Asteroid Field · Other charge totals too low or high
 
@@ -1272,8 +1238,7 @@ Each row needs its own set of cells. How many rocks are there when you count all
 
 The direction helps, but no cells appear over the rocks for an incorrect charge. “Empty” can suggest an uncharged cell even when the child chose more cells than needed. Describe what the plan would leave uncovered or unused.
 
-**Try**  
-Some rocks would get through. Try more cells. / You’d have cells left over. Try fewer.
+**Try** Some rocks would get through. Try more cells. / You’d have cells left over. Try fewer.
 
 ### 147 · Shield Bay · Asteroid Field · 30 cells, wrong shape
 
@@ -1291,8 +1256,7 @@ This accepts the pilot’s sensible attempt to reuse the shield and directs atte
 
 The number of rows is right, but the rows themselves visibly fall short or overshoot. “The rows fit” can contradict the picture. Name the dimension already correct. Invite a comparison of lengths.
 
-**Try**  
-You have the right number of rows. Each row is too short. / You have the right number of rows. Each row is too long.
+**Try** You have the right number of rows. Each row is too short. / You have the right number of rows. Each row is too long.
 
 ### 149 · Shield Bay · Asteroid Field · Right width, wrong number of rows
 
@@ -1302,8 +1266,7 @@ You have the right number of rows. Each row is too short. / You have the right n
 
 The child has matched row length. Saying every row fits can sound like success when whole rows remain exposed or unused. Confirm the length, then point to the unmatched rows.
 
-**Try**  
-Your rows are the right length. Some rocks still need a row. / Your rows are the right length. Some rows are empty.
+**Try** Your rows are the right length. Some rocks still need a row. / Your rows are the right length. Some rows are empty.
 
 ### 150 · Shield Bay · Asteroid Field · Both dimensions and total wrong
 
@@ -1313,5 +1276,4 @@ Your rows are the right length. Some rocks still need a row. / Your rows are the
 
 The shortfall points to unmatched rocks. Excess is described in power when the display measures available cells. A pupil can mistake this for a second limit. Keep the visual cue for short plans and name the same supply for long ones.
 
-**Try**  
-Some rocks still need a cell. / That plan needs more than 30 cells.
+**Try** Some rocks still need a cell. / That plan needs more than 30 cells.

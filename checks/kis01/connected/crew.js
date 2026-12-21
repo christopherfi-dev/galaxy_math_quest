@@ -6,15 +6,15 @@ const cast={
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
    ['Your first day?', '“Yes! I was on your shuttle. I held on to my seat the whole way here!”']]},
  engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again. I could hear everything inside it rattling as it went!”',answers:[
-   ['What was inside?', '“I keep my bolts in there. I can fix an engine, but I can’t make that tin stay put!”'],
+   ['Have you ever lost anything?', '“My tin of bolts rolled away once. I found it by following the rattle!”'],
    ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
    ['Why a model?', '“We can try things here without hurting a real ship.”'],
    ['The cannons in Launch Bay?',()=>s.cannon?.tested?'“Two gold stars! You hit both targets. Thanks, Cadet!”':
-     s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
-     '“I need to test them. Can you open the lock on the practice cannons?”'],
+     s.cannon?.open?'“You passed my safety test! Want to fire both cannons?”':
+     '“Pilots need to know when to hold their fire. In Launch Bay, try to hit just the odd numbers.”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
