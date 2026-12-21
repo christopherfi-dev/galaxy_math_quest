@@ -1,0 +1,7 @@
+MATCH pinned Tally input 3795226 8907d3e174658d7590cf6f9b11a4fc24ac5785eb6ef1e37558a96b248999e7b2
+MATCH old guest containing the cadets and robot 9350767 8e52c5960b2c56ef5b7f02dfa6972a330318eb7ba524c07121a42fbb25910f1c
+MATCH newly built painted guest 17448813 56e37a1400f24190a08784835f8243ea1700ef5486f1927d956249ccccbc73a3
+PASS byte-for-byte rebuild of archived KIS-Cadet.html
+MATCH https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/ 17448813 Git blob 29bd79988fd0db2a912eada0a397958abb53a981
+MATCH https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/ 9495263 Git blob 3e02d0579738851a03fb54b1d52c1561b3bbfcb8
+MATCH https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/ 3795226 Git blob 0b16759d4865b391c77d661964870f64a24a0b96
