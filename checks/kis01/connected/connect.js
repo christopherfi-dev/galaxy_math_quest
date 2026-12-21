@@ -74,7 +74,7 @@ function present(fn){
    if(modal.open)modal.close();
    tSay(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
-   closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Back to Launch Bay','Close'].includes(b.textContent));
+   closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
    if(!modal.open)modal.showModal();
    modal.scrollTop=0;
  }

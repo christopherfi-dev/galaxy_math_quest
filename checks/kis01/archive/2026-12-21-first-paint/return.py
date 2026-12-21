@@ -46,6 +46,7 @@ with sync_playwright() as pw:
         hereNow('mess')
         shot('welcome')
         walk(470,189)
+        shot('bea')
         tap('Fish')
         tap('Back to the room')
         walk(720,179)

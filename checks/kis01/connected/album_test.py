@@ -59,7 +59,32 @@ def visit(browser, guest, out):
 
     for label in ('Cadet 1', 'Skip', 'Later'):
         tap(label)
+    def show_turn(button, phrase, name):
+        choice=p.get_by_role('button',name=button,exact=True)
+        choice.wait_for()
+        p.wait_for_timeout(310)
+        bounds=choice.bounding_box()
+        assert bounds and bounds['height']>=44 and bounds['y']+bounds['height']<=p.viewport_size['height'], name
+        assert phrase in p.locator('body').inner_text(),name
+        p.screenshot(path=out/(name+'.jpg'),quality=90)
     walk('dock_mess')
+    walk('mine')
+    show_turn('Not now','by mistake','present')
+    tap('Not now')
+    assert not p.evaluate('rehearsal.story.mug')
+    walk('mine')
+    tap('Fish')
+    show_turn('Back to the room','beside the other four','my-mug')
+    assert p.locator('#actions image').evaluate("i=>i.href.baseVal===roomArt.Mug")
+    tap('Back to the room')
+    walk('mine')
+    tap('Yes, please')
+    show_turn('Back to the room','slides it across','refill')
+    tap('Back to the room')
+    walk('mine')
+    tap('Drink the water')
+    assert not p.evaluate('rehearsal.story.full')
+    tap('Back to the room')
     walk('photo')
     check(['A7'], 'kit', sideways=True)
     tap('Rotate the photo')
@@ -68,6 +93,7 @@ def visit(browser, guest, out):
     p.evaluate('rehearsal.story.seenPhoto=true')
     walk('bea')
     for label in ('The old photo', 'Can I take your picture?', 'Set the timer'):
+        if label=='Set the timer':show_turn('Maybe later','both get in','timer-choice')
         tap(label)
     for cadet in range(1, 9):
         if cadet > 1:
@@ -118,7 +144,7 @@ def visit(browser, guest, out):
     check(['B2'], 'trip-photo')
     tap('Leave')
     assert not errors, errors
-    print('PASS eight cadets, old print and copy icon, Kit’s turn, Sal’s views and both frames')
+    print('PASS mug refusal and choice, timer, eight cadets, old print and copy icon, Kit’s turn, Sal’s views and both frames')
     p.close()
 
 

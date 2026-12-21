@@ -127,7 +127,7 @@ def visit(browser, question=None):
     print('PASS three replies, revised note, one sample, Kit remembers a drawing')
     walk('survey_launch')
     walk('radio')
-    line('Red lace')
+    line('red lace')
     page.tap('#cardok')
     walk('launch_survey')
     walk('survey_mess')

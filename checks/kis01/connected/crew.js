@@ -4,9 +4,9 @@ const cast={
  shield:{name:'Coach Rae',look:6,x:764},
  dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
-   ['Your first day?', '“Yes! I came on the same shuttle as you.”']]},
- engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again.”',answers:[
-   ['What was inside?', '“Bolts. I’m the mechanic. I fix engines, but I can’t make that tin stay put!”'],
+   ['Your first day?', '“Yes! I was on your shuttle. I held on to my seat the whole way here!”']]},
+ engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again. I could hear everything inside it rattling as it went!”',answers:[
+   ['What was inside?', '“I keep my bolts in there. I can fix an engine, but I can’t make that tin stay put!”'],
    ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
@@ -16,19 +16,19 @@ const cast={
      s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
      '“I need to test them. Can you open the lock on the practice cannons?”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
-   memory:()=>s.newPhoto?'“Jo had her eyes shut! Good thing Bea was flying.”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
+   memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
 };
 function meetLou(){
  if(s.boot==='told')return tSay('Lou grins. “I’ll check the dock. I hope that boot fits!”');
- if(s.boot==='found')return tSay('Lou stamps twice. “Two boots! Thanks for telling me!”',[
-   ['Where was it?',()=>tSay('“Under my seat on the shuttle. I found my toast in it, too!”')],['Leave',()=>{}]]);
+ if(s.boot==='found')return tSay('Lou stamps twice. “Two boots! Thanks to you, I can run all the way to class without slipping.”',[
+   ['Where was it?',()=>tSay('“It was under my seat on the shuttle. You’ll never guess what I found inside it. A piece of toast!”')],['Leave',()=>{}]]);
  const news=s.boot==='heard'?[['They found a boot at the dock!',()=>{
    s.boot='told';save();
-   tSay('“That could be mine! I’ll run over. Well, hop.”');
+   tSay('“That sounds like my boot! I’ll run over to the dock. Well, maybe I’ll hop.”');
  }]]:[];
- tSay('Cadet Lou asks, “Have you seen my other boot?”',[...news,
-   ['Where did you leave it?',()=>tSay('“On the shuttle. I think. Look for a red lace.”')],
+ tSay('Lou looks down at one blue sock. “Have you seen my other boot? I had two when I left home.”',[...news,
+   ['Where did you leave it?',()=>tSay('“I took it off on the shuttle to get a stone out. My right boot has a red lace.”')],
    ['What happened?',()=>tSay('“I was late for breakfast. I got here in one boot and one sock!”')],
    ['Leave',()=>{}]]);
 }

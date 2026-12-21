@@ -92,6 +92,7 @@ function art(type,s){
  }
 }
 function mug(shape,full=false){
+ if(typeof paintedMug==='function')return paintedMug(shape,full);
  const icon={Star:label(40,65,'★',40),Stripe:rect(4,45,70,12,red,0),Moon:circle(38,52,21,ink)+circle(47,45,18,paper,'none'),
  Dots:many(3,i=>circle(20+i*19,52,6,ink)),Fish:path('M12 52Q33 22 54 48L68 35V70L54 56Q33 81 12 52Z',ice)+circle(26,50,3,ink),
  Rocket:path('M37 20L54 46L63 72L37 60L14 72L22 46Z',red)+circle(37,43,6,white),
