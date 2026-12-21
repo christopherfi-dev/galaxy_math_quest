@@ -23,7 +23,7 @@ with sync_playwright() as p,p.chromium.launch(executable_path='/usr/bin/chromium
      if(equation!==g+' out of 10 = '+g*10+'%')throw Error('wrong example '+equation)
      press('[data-action="turn"]')
      if(String(cards())!==String(before.map(c=>c==='red'?'gold':c)))throw Error('slots '+arr)
-     if(section.querySelector('.chance-equation').textContent!==equation)throw Error('wrong reference')
+     if(section.querySelector('.chance-equation').textContent!=='Before '+equation)throw Error('wrong reference')
      digits(g+r); check()
      if(outcomes.length)throw Error('count accepted as percent')
      digits((g+r)*10); check(); check()

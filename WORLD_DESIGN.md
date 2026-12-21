@@ -41,6 +41,8 @@ For each activity, identify the skill, the quantity or relationship visible in t
 
 For example, in Navigation the child packs seven crates, includes both starred crates and makes 30 tons. The lift can then move. Ask how they knew the load would work. Someone might open the lift by guessing. Try a changed example and listen for the strategy. If the task can be completed while ignoring the maths, record the shortcut and revise the interaction.
 
+**Connect learning to the next battle.** Marc reports that pupils love battling classmates and want to keep trying because of the card game. When a job earns equipment, let the child see what it does in the world and what it contributes to the ship in battle. Keep the familiar [four-card Lucky Draw](checks/kis01/archive/2026-12-21-card-draw/README.md). The one-off Shield challenge is a specific opportunity to learn about chance. Other systems keep their own decisions. Check what children actually noticed before treating a visible explanation as teaching.
+
 **Save** a job list with stable IDs, room, credit, prompt, student action, incorrect attempt, retry, resume state and observable reasoning. Identify previews separately from playable tasks. See [KIS foundations](checks/kis01/FOUNDATIONS.md) and [placement decisions](checks/kis01/discoveries/ROOMS.md).
 
 ### 3. Watch a fresh player

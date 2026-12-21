@@ -46,7 +46,11 @@ def play(p,opts,w,h):
     assert p.evaluate('S.kisShield.choice')==dict(i=1,how='safe')
     act('later');again()
     act('challenge');stage('lesson')
-    enter(1);hit('field','total');enter(1);lesson('check')
+    enter(2)
+    assert panel.locator('[data-field=total]').get_attribute('aria-pressed')=='true'
+    lesson('erase')
+    assert panel.locator('[data-field=gold] strong').inner_text()=='?'
+    enter(11);lesson('check')
     assert 'Gold again' in panel.inner_text()
     enter(2);lesson('check')
     assert 'Total again' in panel.inner_text()
@@ -60,6 +64,7 @@ def play(p,opts,w,h):
     assert colours().count('gold')==4 and colours().count('red')==0
     p.wait_for_timeout(750)
     assert '20%' in panel.inner_text() and '40%' not in panel.inner_text()
+    assert 'Before' in panel.locator('.chance-equation').inner_text()
     if opts.out:p.screenshot(path=opts.out/f'{w}-percent.jpg',quality=88)
     enter(4);lesson('check');lesson('hint')
     assert not p.evaluate('S.kisGoldLesson')

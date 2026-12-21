@@ -95,6 +95,12 @@ There is no single universal death rule in this Tally reference. For a new pract
 
 Keep existing consequences intact. In the reference, `hazEnd` handles turning back on a trip, `ratsEnd` returns the cadet to the ship in the meadow and `wispEnd` ends the encounter locally. Existing battle handlers own agreed card stakes and settlement. A future hazard needs an explicit safe return point, a record of what is kept or lost and a reload test that proves the same result cannot be charged twice. A wrong maths answer alone should allow another attempt.
 
+## Keep the ship and its cards connected
+
+The ship in a personal card battle takes its HP and AP from all five installed versions. The battle deck travels separately. Keep the named hull, the saved version of each part, and the collection distinct. [KIS 07 battle handoff](https://github.com/christopherfi-dev/galaxy_math_quest/blob/048902c80877b107cdb98a1eea1c03495ba662db/docs/kis-demo/index.html#L9968-L9973) and [the Shield regression tests](checks/kis01/connected/shield-award.test.js) demonstrate the difference.
+
+For ship equipment, reserve the result once before the reveal. Reuse the [release animation](checks/kis01/connected/draw.py) and [host](checks/kis01/connected/draw.js). Four card backs spin, one turns, and only gold gets the rainbow burst and large Lucky Draw message. Standard skips the orbit. Resume quietly after interruption. Install only on the player’s explicit choice. Keep the teaching example adjacent to the action. [Comparison evidence and test commands](checks/kis01/archive/2026-12-21-card-draw/README.md). The current KIS guest exercises one part. A five-part test fixture cannot establish multiplayer readiness.
+
 ## Check the code and then play
 
 ```sh

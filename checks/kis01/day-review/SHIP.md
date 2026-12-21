@@ -1,6 +1,6 @@
 # From cadet to pilot
 
-**21 December 2026 · [Coach Rae and the Shield Generator](../day-review/SHIP.md#coach-rae-and-the-shield-generator)** · [First Day](../archive/2026-12-21-shield/KIS-First-Day-Shield.html) · [Station](../archive/2026-12-21-shield/KIS-Shield.html) · [Draw practice](../archive/2026-12-21-shield/Coach-Rae.html) · [Rebuild and evidence](../archive/2026-12-21-shield/README.md). Three different jobs earn one Shield choice. Find Rae in Shield Bay. Her optional fraction and percentage challenge changes this draw only. The four other systems still need their own equipment handoffs. Next, observe an unprompted station visit. These are private prototypes.
+**21 December 2026 · [The Lucky Draw and card battles](../archive/2026-12-21-card-draw/README.md)** · [First Day](../archive/2026-12-21-card-draw/KIS-First-Day-Shield.html) · [Station](../archive/2026-12-21-card-draw/KIS-Shield.html) · [Practice](../archive/2026-12-21-card-draw/Coach-Rae.html) · [Shield progression](../day-review/SHIP.md#coach-rae-and-the-shield-generator). Marc says battles with classmates motivate children to keep trying. Preserve the four spinning cards, flip, burst and gold-only banner. Rae teaches 20% beside the answer. Improving one Shield draw to 40% still leaves six chances in ten of a different shield. Four other equipment handoffs remain open. Private guest only.
 
 **21 December · [Five walk-up displays](../day-review/DISPLAYS.md)** · [First Day](../archive/2026-12-21-display-guide/KIS-First-Day-Displays.html) · [Station](../archive/2026-12-21-display-guide/KIS-Displays.html). Marc’s 2023 Google Site supplied the part comparisons. KIS 07 supplied the updated stats. The guest adds 20 illustrations and an optional explanation. Preserve the physical tasks. This was the comparison before the Shield reward. No public rollout.
 
@@ -8,7 +8,11 @@
 
 ## Coach Rae and the Shield Generator
 
-**Private trial, 21 December 2026.** Marc wants three real jobs, a visit to a person, and a choice that matters. One part can teach probability by changing the actual draw. We used the Shield Generator because two fresh pilots had already repaired someone else's shuttle and then wondered what they had earned. Coach Rae is a working name. The character uses existing temporary cadet art.
+**Current revision.** Marc missed the first percentage above the pictures and told us the spinning cards are a favourite part of getting new equipment. [Current play and timing evidence](../archive/2026-12-21-card-draw/README.md). The earlier trial below establishes the three jobs and the equipment decision. Its pictured token bag and static result have been superseded by cards. Preserve the battle connection on every future part.
+
+The cadet sees [the worked fraction](../archive/2026-12-21-card-draw/evidence/practice/390-example.jpg) before changing anything. After the child turns two red cards gold, [Before and Gold now](../archive/2026-12-21-card-draw/evidence/practice/390-percent.jpg) sit together. A correct answer improves this Shield draw once. The [offer](../archive/2026-12-21-card-draw/evidence/practice/390-choose.jpg) says that six cards still do not give Nova. The [card reveal](../archive/2026-12-21-card-draw/evidence/reload/1024-reveal.jpg) uses the released motion and displays the actual battle stats of the saved shield. The five installed parts form the ship children will use against classmates. Adding a part leaves the battle deck intact.
+
+**Earlier private trial, 21 December 2026.** Marc wants three real jobs, a visit to a person, and a choice that matters. One part can teach probability by changing the actual draw. We used the Shield Generator because two fresh pilots had already repaired someone else's shuttle and then wondered what they had earned. Coach Rae is a working name. The character uses existing temporary cadet art.
 
 | What happens | What to look for |
 |---|---|

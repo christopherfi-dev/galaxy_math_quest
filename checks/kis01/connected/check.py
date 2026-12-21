@@ -318,13 +318,14 @@ def play(p,opts):
                 for i in range(4):hit('shield',i)
                 check('!S.kisShield.choice')
                 act('challenge');photo('fraction')
-                hit('key',2);hit('field','total');hit('key',1);hit('key',0);hit('action','check')
+                hit('key',2);hit('key',1);hit('key',0);hit('action','check')
                 assert '20%' in p.locator('#coach').inner_text()
                 assert p.locator('#coach [data-token="gold"]').count()==2
                 photo('example')
                 hit('action','turn');p.wait_for_timeout(720);photo('percent')
                 assert p.locator('#coach [data-token="gold"]').count()==4
                 assert '20%' in p.locator('#coach .chance-equation').inner_text()
+                assert 'Before' in p.locator('#coach .chance-equation').inner_text()
                 hit('key',4);hit('key',0);hit('action','check')
                 assert '40%' in p.locator('#coach-bonus').inner_text()
                 assert p.locator('#coach [data-token="3"]').count()==4 and not p.locator('#coach [data-token="0"]').count()

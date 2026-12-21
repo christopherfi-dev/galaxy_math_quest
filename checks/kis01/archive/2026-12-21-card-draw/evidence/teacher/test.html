@@ -66,6 +66,7 @@ body{margin:0}
  display:grid;grid-template-columns:auto auto auto;gap:.35em;align-items:center;
  font-size:1.38em;line-height:1.2;font-weight:800;
 }
+.chance-equation small{display:block;font-size:.8em;color:#cee7fc;line-height:1.02}
 .chance-equation strong{font-size:1.25em;color:#ffdb74}
 .chance-lesson[data-step=example] :is(.chance-pad,.chance-answer,[data-action=check],[data-action=hint]){display:none}
 .chance-lesson[data-step=example] .chance-question{
@@ -170,8 +171,8 @@ body{margin:0}
  min-width:0;border:2px solid #517599;box-shadow:inset 0 0 0 2px #081529,0 3px #07172d;
 }
 #coach [data-shield]>svg{width:80%;height:clamp(80px,14dvh,142px);filter:drop-shadow(0 3px 2px #050e22)}
-#coach .rae-coin{width:1.65em;position:absolute;top:.35em;left:.35em;z-index:1}
-#coach .rae-coin svg,#coach .rae-tokens svg{display:block;width:100%;height:auto}
+#coach .rae-badge{width:1.2em;position:absolute;top:.35em;left:.35em;z-index:1}
+#coach .rae-badge svg,#coach .rae-cards svg{display:block;width:100%;height:auto}
 #coach [data-shield] strong{font-size:.98em;line-height:1.1;display:grid;place-items:center;min-height:2.2em;text-wrap:balance}
 #coach .rae-stats{display:block;font-weight:750;font-size:.94em;font-variant-numeric:tabular-nums}
 #coach .rae-stats span{color:var(--tier)}
@@ -185,13 +186,7 @@ body{margin:0}
 #coach .rae-offer{display:grid;align-items:center;grid-template-columns:26% 1fr;gap:var(--pad);margin:var(--gap) auto;max-width:820px;text-align:left}
 #coach .rae-offer b{color:#94f7bb}
 #coach .rae-offer strong,#coach #coach-bonus b{color:#ffdd80}
-#coach .rae-bag{position:relative;aspect-ratio:240/152;max-width:225px;width:100%}
-#coach .rae-bag>svg{display:block;width:100%;height:100%;position:absolute}
-#coach .rae-bag b{
- position:absolute;top:3%;width:100%;text-align:center;
- color:#fff3d6;text-shadow:0 1px 3px #371208,0 1px 2px #371208;font-size:.88em;
-}
-#coach .rae-tokens{position:absolute;inset:31% 6% auto;display:grid;grid-template-columns:repeat(5,1fr);background:#40252a;padding:2%;border-radius:18%}
+#coach .rae-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:auto;width:min(100%,23dvh,186px)}
 #coach .rae-try,#coach #coach-bonus{
  background:#233958;border:1px solid #567192;border-radius:12px;padding:.38em .6em;
  font-size:.93em;text-wrap:balance;
@@ -224,11 +219,7 @@ body{margin:0}
  #coach [data-coach]:hover{filter:brightness(1.1)}
 }
 @media(prefers-reduced-motion:no-preference){
- #coach[data-stage=reveal] .rae-sky svg{animation:rae-land .62s ease-out}
- #coach[data-stage=reveal] .rae-sky::before{animation:rae-light .9s ease-out}
  #coach #coach-bonus{animation:rae-glow .9s ease-out}
- @keyframes rae-land{0%{transform:scale(.28) rotate(-18deg);opacity:0}65%{transform:scale(1.11) rotate(4deg)}}
- @keyframes rae-light{0%{opacity:0;transform:scale(.5)}55%{opacity:1;transform:scale(1.15)}}
  @keyframes rae-glow{25%{box-shadow:0 0 12px #ffd25e;border-color:#ffd25e}}
 }
 @media(max-width:670px),(max-height:510px){
@@ -241,11 +232,10 @@ body{margin:0}
  #coach [data-shield]{padding:3px 1px 6px}
  #coach [data-shield]>svg{height:clamp(56px,9dvh,82px)}
  #coach [data-shield] strong{font-size:.9em;min-height:auto}
- #coach .rae-coin{width:1.38em}
+ #coach .rae-badge{width:1.38em}
  #coach .rae-key{margin:7px auto 4px}
  #coach .rae-read{font-size:.9em}
  #coach .rae-offer{font-size:.92em;grid-template-columns:36% 1fr}
- #coach .rae-bag b{top:1%;font-size:.8em}
  #coach .rae-try,#coach #coach-bonus{font-size:.9em;padding:5px;gap:5px}
  #coach [data-coach=challenge]{padding:.35em .5em}
 }
@@ -256,7 +246,6 @@ body{margin:0}
  #coach #coach-title{font-size:1em}
  #coach [data-shield] strong{font-size:.86em}
  #coach .rae-offer{grid-template-columns:35% 1fr;font-size:.87em}
- #coach .rae-bag b{top:1%}
  #coach .rae-try{font-size:.85em}
  #coach [data-coach=safe],#coach [data-coach=draw]{font-size:.92em}
 }
@@ -271,7 +260,6 @@ body{margin:0}
 @media(max-width:370px) and (max-height:620px),(max-height:510px){
  #coach{--gap:5px;line-height:1.2}
  #coach .rae-head{padding-block:4px}
- #coach .rae-bag b{top:1%;line-height:1}
  #coach [data-shield]>svg{height:47px}
  #coach [data-shield]{gap:1px;padding-block:2px 4px}
  #coach .rae-read{min-height:1.8em}
@@ -283,6 +271,45 @@ body{margin:0}
  #coach .rae-rack{grid-template-columns:repeat(4,minmax(0,1fr))}
  #coach .rae-sky{height:24dvh}
  #coach .rae-message,#coach .rae-count{margin:.6em auto}
+}
+
+/* Shared release animation above the saved part and explicit installation. */
+#coach[data-stage=reveal]{
+ width:min(1024px,98vw);height:min(880px,97dvh);padding:0;
+ overflow:hidden;isolation:isolate;background:#0b1225;
+}
+#coach .rae-show{position:absolute;inset:0}
+#coach #pvfx *{box-sizing:border-box}
+#coach #pvbig{line-height:1.12;font-weight:900}
+#coach #pvcard{
+ position:absolute;z-index:9;left:50%;transform:translateX(-50%);bottom:3%;
+ width:min(92%,490px);box-sizing:border-box;border:3px solid var(--tier);
+ border-radius:16px;background:#0b1830f5;padding:10px 12px 12px;
+ box-shadow:0 0 28px #010719;
+}
+#coach #pvcard[hidden]{display:none}
+#coach .rae-outcome{display:flex;gap:.6em;align-items:center;justify-content:center}
+#coach .rae-outcome>svg{width:3.3em;height:3.3em;flex:none}
+#coach #pvcard #coach-title{font-size:1.25em;color:var(--tier);text-wrap:balance}
+#coach .rae-battle{font-size:.92em}
+#coach .rae-destination{overflow-wrap:anywhere;margin:.35em 0 .55em}
+#coach .rae-place{display:grid;grid-template-columns:1fr 2.2fr;gap:.55em}
+#coach .rae-place [data-coach]{width:100%;min-height:48px;padding:.35em .15em}
+@media(max-height:660px){
+ #coach #pvcard{padding:8px 9px 10px;bottom:2%}
+ #coach .rae-outcome>svg{width:2.8em;height:2.8em}
+ #coach .rae-destination{margin:.2em auto}
+}
+@media(max-width:370px){
+ #coach .rae-battle{font-size:.82em}
+ #coach #pvcard #coach-title{font-size:1.1em}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #coach[data-stage=reveal]{display:grid;grid-template-columns:48% 52%;align-items:center}
+ #coach .rae-show{position:relative;height:100%}
+ #coach #pvcard{position:static;transform:none;width:96%;margin:auto}
+ #coach .rae-outcome>svg{display:none}
+ #coach #pvbig{font-size:clamp(20px,4vw,35px)!important}
 }
 </style>
 <dialog id="coach" data-stage="lesson">
@@ -374,6 +401,9 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    show();
  }
  function type(digit){
+   // The challenge is only available with red and gold in the ten cards.
+   // Gold is always a single digit. Either box can still be edited directly.
+   if(digit==='erase'&&active==='total'&&!values.total&&values.gold)active='gold';
    const previous=values[active];
    let value;
    if(digit==='erase')value=previous.slice(0,-1);
@@ -385,6 +415,10 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    }
    replace=false;
    values[active]=value;
+   if(active==='gold'&&value&&!values.total){
+     select('total','Gold '+value+'. Now enter the total.');
+     return;
+   }
    show();
    const other=active==='gold'?'total':'gold';
    const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
@@ -405,6 +439,9 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
  }
  function changeTray(){
    board.dataset.step='percent';
+   const before=root.ownerDocument.createElement('small');
+   before.textContent='Before ';
+   find('.chance-equation span').prepend(before);
    find('[data-action="turn"]').remove();
    const question='What’s the chance of gold now?';
    find('.chance-story').textContent=question;

@@ -1101,6 +1101,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  display:grid;grid-template-columns:auto auto auto;gap:.35em;align-items:center;
  font-size:1.38em;line-height:1.2;font-weight:800;
 }
+.chance-equation small{display:block;font-size:.8em;color:#cee7fc;line-height:1.02}
 .chance-equation strong{font-size:1.25em;color:#ffdb74}
 .chance-lesson[data-step=example] :is(.chance-pad,.chance-answer,[data-action=check],[data-action=hint]){display:none}
 .chance-lesson[data-step=example] .chance-question{
@@ -30300,6 +30301,9 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    show();
  }
  function type(digit){
+   // The challenge is only available with red and gold in the ten cards.
+   // Gold is always a single digit. Either box can still be edited directly.
+   if(digit==='erase'&&active==='total'&&!values.total&&values.gold)active='gold';
    const previous=values[active];
    let value;
    if(digit==='erase')value=previous.slice(0,-1);
@@ -30311,6 +30315,10 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    }
    replace=false;
    values[active]=value;
+   if(active==='gold'&&value&&!values.total){
+     select('total','Gold '+value+'. Now enter the total.');
+     return;
+   }
    show();
    const other=active==='gold'?'total':'gold';
    const prompt=active!=='percent'&&value&&!values[other]?' Tap '+labels[other]+' next.':'';
@@ -30331,6 +30339,9 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
  }
  function changeTray(){
    board.dataset.step='percent';
+   const before=root.ownerDocument.createElement('small');
+   before.textContent='Before ';
+   find('.chance-equation span').prepend(before);
    find('[data-action="turn"]').remove();
    const question='What’s the chance of gold now?';
    find('.chance-story').textContent=question;
