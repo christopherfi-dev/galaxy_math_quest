@@ -1,12 +1,12 @@
 # KIS Station · What is ready and what comes next
 
-[**Play the development guest**](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · 21 December 2026 · [Latest observations and builds](archive/2026-12-21-range/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Conductor](CONDUCTOR.md) · [Five stages](../../WORLD_DESIGN.md#repeat-these-five-stages)
+[**Play the development guest**](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · 21 December 2026 · [Latest observations and builds](archive/2026-12-21-rewrite/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Conductor](CONDUCTOR.md) · [Five stages](../../WORLD_DESIGN.md#repeat-these-five-stages)
 
 The guest has 15 activities. Two of five ship parts can be earned and installed in either order. The first six starter cards and two optional discovery awards work. A complete personal deck, flight to Voltara and a battle with a classmate are still ahead.
 
 ## What changed our priorities
 
-Marc’s first tap exposed a gap between solving a puzzle and understanding its purpose. [All-room language review](archive/2026-12-21-text-review/README.md) · [First corrections and replay](archive/2026-12-21-range/README.md). The paper offers a reason to look for a locker. The Launch Bay exercise now asks when to hold fire. Keep both orders of linked clues, the small screen, read-aloud behaviour and return after success in future reviews. Resolve misleading conditions before expanding the Weapons reward. Prioritise the exact water rule, whether the model is ready to fire after Ammo Count and what happens after choosing Later.
+Marc’s first tap exposed a gap between solving a puzzle and understanding its purpose. [All-room language review](archive/2026-12-21-text-review/README.md) · [First corrections and replay](archive/2026-12-21-range/README.md). The paper offers a reason to look for a locker. The Launch Bay exercise now asks when to hold fire. Keep both orders of linked clues, the small screen, read-aloud behaviour and return after success in future reviews. [The next writing pass](archive/2026-12-21-rewrite/README.md) connects the Star Map to Engine training at the dock. One flight earns no task by itself. The racks prepare shots in pairs. The target wall powers the model. Later defers the equipment choice. Once chosen, the part waits for the pilot to add it at the dock. Watch whether pupils predict those outcomes before expanding the Weapons reward.
 
 The [earlier guest](archive/2026-12-21-roadmap/README.md) showed three marks without job cards. A pilot could wonder whether that meant they could fly. The opening now shows what a child can contribute and why training matters. Skip and naming later still work. Each Shield or Engine task awards one starter card. Three marks earn one part. The installed part changes the named ship.
 
@@ -54,6 +54,9 @@ Three jobs per part is the present model. Fifteen is a trial list, with room to 
 - [ ] Compare [six older discovery awards with the current two](day-review/WHY_KIDS.md#what-makes-a-child-come-back). Do not tie required equipment to a secret.
 
 ### 2. Extend the two working courses to Weapons
+
+- [x] Check mixed targets and a group with no safe shot. Check both orders of the racks and the wall. Preserve the optional test and the opportunity to see a worked share.
+- [ ] Ask for the child's prediction before a shot and after pairing the racks. Decide whether viewing an example counts toward training or leads to a fresh independent attempt. Record that decision before wiring up credit.
 
 [An independent player](archive/2026-12-21-engine-core/visit/observations.md) earned and installed the Engine Core after a detour. [Two installed parts](archive/2026-12-21-engine-core/two-on-ship.jpg) show the combined count once. The save test used a fixture. Repeat with a child, especially the move from Engine Bay to Survey and back.
 
