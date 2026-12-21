@@ -11,7 +11,7 @@ assert.equal(M.restore({...old,done:true}),null);
 assert.equal(M.restore({...old,stage:2}),null);
 assert.equal(M.restore({...old,loose:[2,2,1]}),null);
 assert.equal(M.restore({v:1,trays:[]}),null);
-send(old,4);assert.match(M.note(old),/counted batteries/);
+send(old,4);assert.match(M.note(old),/two sizes/);
 act(old,'open');act(old,'open');act(old,'1');act(old,'3');act(old,'erase');act(old,'3');act(old,'send');
 assert.deepEqual(old.attempts[0],[{n:4,seen:false},{n:13,seen:true}]);
 act(old,'next');send(old,120);assert.match(M.note(old),/power/);

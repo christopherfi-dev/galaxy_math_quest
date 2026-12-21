@@ -2,7 +2,7 @@
 // A prediction belongs to one selection. A verified total remains useful
 // for comparing other selections, including a change of several crates.
 const CargoLift=(()=>{
- const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['Parts',4],['Wheels',2],['Cells',4],['Suits',2],['Charts',3],['Extra food',3]];
+ const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['Spare parts',4],['Wheels',2],['Power cells',4],['Suits',2],['Charts',3],['Extra food',3]];
  const required=[5,7],goal=30,capacity=7;
  const valid=a=>Array.isArray(a)&&a.length<=capacity&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&!!crates[i]);
  const full=a=>valid(a)&&a.length===capacity&&required.every(i=>a.includes(i));
@@ -41,7 +41,7 @@ const CargoLift=(()=>{
  function weigh(m){
    if(m.loaded)return;
    if(m.load.length!==capacity)return 'Fill all 7 places first.';
-   if(!full(m.load))return 'The lift needs both ★ crates.';
+   if(!full(m.load))return 'Put both starred crates on the lift.';
    if(!m.total)return 'Enter your total for this load.';
    const actual=tons(m.load);
    if(m.total!==String(actual)){

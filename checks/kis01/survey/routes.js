@@ -62,7 +62,7 @@ const GMQRoutes=(()=>{
    if(home){
      d.checks.push({water,helped});
      d.filled=water===sum(cost(d));
-     return d.filled?undefined:'Check the three amounts in the flight log.';
+     return d.filled?undefined:'Add the three flight totals. Count each flight once.';
    }
    const run=outcome(selected(d),water,available(d));
    d.tries.push({leg:d.leg,path:d.choice,water,helped,result:run.result});

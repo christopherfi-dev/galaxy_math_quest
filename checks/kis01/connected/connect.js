@@ -23,9 +23,10 @@ function refresh(){
  for(const [rid,el] of Object.entries(host.engine.roomEls)){
    if(plan.rooms[rid])drawFurniture(local(rid),el);
  }
- const rename={mine:s.mug?'my mug':'parcel',dock_tunnel:s.moved?'steps':'crate',poster:s.light?'switch':'poster'};
+ const rename={mine:s.mug?'my mug':'parcel',dock_tunnel:s.moved?'steps':'crate on the floor',curtain:s.curtain?'pilot’s seat':'curtain',poster:s.light?'switch':'poster'};
  for(const place of Object.values(plan.rooms))for(const p of place.spots){
    if(rename[p.id])p.name=rename[p.id];
+   if(p.id==='dock_tunnel')p.words=s.moved?['stairs']:['crate','loose crate'];
  }
  drawWords();
 }
@@ -81,9 +82,9 @@ function present(fn){
 }
 function grille(){
  const up=s.room==='store';
- if(s.passage)return say(up?'The ladder leads up to Survey.':'The ladder leads down to the Old Store.',[
+ if(s.passage)return say(up?'The ladder leads up to the Survey Room.':'The ladder leads down to the Old Store.',[
    [up?'Climb up':'Climb down',()=>goThere(s.room+'_grille')],leave]);
- if(!up)return say('A scrap of paper flaps in the breeze. The grille opens from the other side.');
+ if(!up)return say('The paper flutters in the breeze. You can’t reach the handle from this side.');
  say('A scrap of paper flaps beside a yellow handle.',[
    ['Lift the yellow handle',()=>{
      s.passage=true;save();
@@ -111,7 +112,7 @@ function useFromBag(k){
 function heldRows(){
  const rows=s.pocket.filter(k=>!s.tied || k!=='string').map(k=>({
    id:'kis:'+k,w:'kis',name:title(k),group:k==='mustard'&&s.heardLunch&&!s.shared?'quest':'other',
-   look:things[k]+(k==='keepsake'&&s.gift?' Jo’s moon card. It’s yours now.':''),use:()=>useFromBag(k)
+   look:k==='keepsake'&&s.gift?'Jo gave you her moon card to keep.':things[k],use:()=>useFromBag(k)
  }));
  return GMQWorld.bagOrder(rows,'kis');
 }

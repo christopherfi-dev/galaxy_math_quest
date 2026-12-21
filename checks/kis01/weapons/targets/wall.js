@@ -15,13 +15,13 @@ function mountTarget(root,store){
      btn.textContent=n||'';
      btn.disabled=!live||!n;
      btn.className='socket'+(n?' on':'')+(hit===i?' hit':'');
-     btn.setAttribute('aria-label',n?'Hit '+n:'Dark');
+     btn.setAttribute('aria-label',!n?'Dark':live?'Hit '+n:n+(hit===i?', last hit':''));
    });
  }
  function clock(){
    const timed=s.quick&&s.phase==='live';
    put('clock',timed?Math.ceil(s.left/1000)+' s':s.phase==='live'?'No timer':'Round over');
-   put('stock',s.phase!=='live'?'':s.classic?(s.bounce?'Bouncy ball':'Nine targets'):s.refreshes?'1 refresh left':'No refresh left');
+   put('stock',s.phase!=='live'?'':s.classic?(s.bounce?'Bouncy ball':'Nine targets'):!s.quick?'4 lights':s.refreshes?'1 wait left':'No waits left');
    $('time').style.transform='scaleX('+(timed?s.left/W.windowMs:1)+')';
    $('time').style.background=timed&&s.left<=2000?'#ff916e':'var(--ice)';
  }
@@ -29,22 +29,26 @@ function mountTarget(root,store){
    const total=W.total(s.hits),ok=s.reason==='stop'&&W.wins(total);
    const done=s.phase==='charged',share=s.phase==='share';
    const over=s.reason==='over',time=s.reason==='time';
-   put('result',done?'Both cannons are ready!':share?'Your total is '+total:time?'Time’s up':over?'Past 40':'You stopped');
-   put('why',done?total/2+' for each cannon.':share?'Give both cannons the same power.':
-      time?(s.hits.length?'Look at your last throw. What else could you hit?':'You used your refresh.'):over?'Try stopping sooner.':'The clock has stopped.');
+   const test=store.model?' Try the model ship.':'';
+   put('result',done?'Both cannons are ready!':share?'Your total is '+total:time?'Time’s up!':over?'Past 40!':'You stopped.');
+   put('why',done?(s.revealed?'Here’s how to share '+total+' points. Give each cannon '+total/2+'.':
+      'Each cannon gets '+total/2+' points.')+test:
+      share?'Both cannons need the same number of whole points.':
+      time?(s.hits.length?'Look at your hits. Was there a good time to stop?':'You waited twice. Try playing without a timer.'):
+      over?'How many more points could you fit before that last hit?':'Look back at your hits.');
    hide('math',done||!s.hits.length||s.phase==='finished');
    hide('power',!done);hide('reveal',!share);
-   put('question',share?'How much for each cannon?':'What is your total?');
+   put('question',share?'How many points for each cannon?':'What is your total?');
    $('answer').value=share?s.share:s.answer;
    put('feedback',s.phase==='finished'?(time||over?
-      'Your sum is right. Try another round.':total<32?'Your sum is right. Aim for 32 or more.':
-      'Your sum is right. Both cannons need equal shares. Try an even total.'):'');
+      'Your sum is right. Try another round.':total<32?'Your sum is right. Aim for an even total from 32 to 40.':
+      'Your sum is right. One point would be left over. Try an even total.'):'');
    if(!ok && (share||done))throw Error('Invalid stop');
  }
  function display(){
    const live=s.phase==='live';
    hide('intro',true);hide('play',!live);hide('record',!live&&!s.hits.length);hide('end',live);
-   hide('stop',paused);hide('resume',!paused);
+   hide('stop',paused||!s.hits.length);hide('resume',!paused);
    $('stop').disabled=!s.hits.length;
    put('history',s.hits.join(' + ')||'No hits yet');
    $('history').scrollTop=$('history').scrollHeight;
@@ -64,11 +68,13 @@ function mountTarget(root,store){
      setTimeout(()=>{if(current===token){btn.className='socket';btn.textContent='';btn.setAttribute('aria-label','Dark')}},320);
    }
    if(live){
-     put('notice',paused?'Your round is saved':waited?'Last refresh!':last?'Hit '+s.hits.at(-1)+'!':'Pick a light');
-     put('note',paused?'The same lights and time are waiting.':waited?'Shoot or stop before time runs out.':
-       !s.quick?'Take your time. The lights stay on.':s.refreshes?'You can wait for new lights once.':'Shoot or stop. No more refreshes.');
+     put('notice',paused?'Round paused':waited?'The lights changed!':last?'Hit '+s.hits.at(-1)+'!':'Pick a light');
+     const choice=s.hits.length?'Tap a light or stop.':'Tap a light.';
+     put('note',paused?(s.quick?'Your lights and time are just as you left them.':'Your lights are waiting.'):
+       !s.quick?'Take your time. The lights change only after a hit.':
+       choice+(s.refreshes?' You can wait once for new lights.':' If time runs out, the round ends.'));
      if(s.classic&&!paused){
-       put('note',s.bounce?'Count where the ball lands.':'Add each hit. Stop when you are ready.');
+       put('note',s.bounce?'Count where the ball lands.':s.hits.length?'Add each hit. Stop when you are ready.':'Choose any target to start.');
        if(last&&last.aimed!==last.slot)put('notice','Aimed at '+last.board[last.aimed]+'. Hit '+last.board[last.slot]+'!');
        if(previous>=0)sockets[previous].classList.add('hit');
      }
@@ -105,12 +111,17 @@ function mountTarget(root,store){
  $('bounce').onclick=()=>start(false,true,true);
  $('stop').onclick=()=>{sync();if(s.phase==='live'&&!paused){W.stop(s);display()}};
  $('answer').oninput=()=>{s[s.phase==='share'?'share':'answer']=$('answer').value;save()};
+ $('answer').oninvalid=e=>{
+   e.preventDefault();
+   put('feedback','Enter a whole number with one or two digits.');
+   $('answer').focus();
+ };
  $('math').onsubmit=e=>{
    e.preventDefault();
    const total=W.total(s.hits),share=s.phase==='share',guess=Number($('answer').value);
    (s.attempts??=[]).push({kind:share?'share':'total',guess});save();
    if(guess!==(share?total/2:total)){
-     put('feedback',share?'Try two equal groups.':'Add the hits again. Try making ten.');$('answer').select();return;
+     put('feedback',share?'Try two equal groups.':'Check your hits again. Can you group any to make 10?');$('answer').select();return;
    }
    s.phase=share?'charged':s.reason==='stop'&&W.wins(total)?'share':'finished';
    $('answer').blur();display();

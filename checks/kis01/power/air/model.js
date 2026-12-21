@@ -87,15 +87,15 @@ const GMQAir=(()=>{
    if(b.checked&&!b.help){
      if(t.step==='read'||tray){
        const cells=tray?t.tray:t.store;
-       if(n===size(cells))return 'You counted batteries. How much power is in each one?';
+       if(n===size(cells))return 'That’s how many batteries there are. How much power does each one give?';
        return 'That’s too '+(n<value(cells)?'low.':'high.')+' Check the numbers on the batteries.';
      }
      if(t.step==='break')return t.r?'10 is one ten. We need exactly 10 tens.':'100 is worth 100 ones. We need exactly 10 ones.';
      return (value(load(t,n))<t.need?'Too few. ':'Too many. ')+countOn;
    }
    if(!b.help)return '';
-   if(t.step==='read')return 'Start with the 100s. Then count the tens and ones.';
-   if(tray)return t.r?'Start at 10. Count the ones in Lamp Bot’s tray.':'Count the 100 first. Then count the other batteries.';
+   if(t.step==='read')return 'Start with the hundreds. Then count the tens and ones.';
+   if(tray)return t.r?'Start at 10. Count the ones in Lamp Bot’s tray.':'Start with 100. Add the numbers on the other batteries in the tray.';
    if(t.step==='break')return t.r?'Count by tens. Each row has five batteries.':'Count by ones. Each row has five batteries.';
    return countOn;
  }

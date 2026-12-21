@@ -7,15 +7,15 @@ const cast={
    ['Your first day?', '“Yes! I was on your shuttle. I held on to my seat the whole way here!”']]},
  engine:{name:'Pip',look:5,x:1100,question:'“My tin rolled away again. I could hear everything inside it rattling as it went!”',answers:[
    ['Have you ever lost anything?', '“My tin of bolts rolled away once. I found it by following the rattle!”'],
-   ['What about the light?',()=>plugs.lit?(GMQHeat.cool(scan)?'“It’s on! The plugs fit and the pipes are cool.”':'“It’s on! Every plug fits. Now I can check the pipes.”'):'“The sockets need plugs. I count one shape at a time.”'],
+   ['What lights up the engine panel?',()=>plugs.lit?(GMQHeat.cool(scan)?'“The test light is on! The plugs fit and the pipes are cool.”':'“The test light is on! Every plug fits. The pipes still need cooling.”'):'“The test light comes on when every socket has a plug that fits. I count one shape at a time.”'],
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
  weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
-   ['Why a model?', '“We can try things here without hurting a real ship.”'],
-   ['The cannons in Launch Bay?',()=>s.cannon?.tested?'“Two gold stars! You hit both targets. Thanks, Cadet!”':
-     s.cannon?.open?'“Your practice cannons are ready! Want to fire them together?”':
-     '“Pilots need to know when to hold their fire. In Launch Bay, try to hit just the odd numbers.”'],
-   ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
+   ['Why a model?', '“We can try things here without hurting a real ship. The counters on the racks are for practice. The target wall powers the model.”'],
+   ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
+     s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
+     '“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”'],
+   ['What should I watch?', ()=>s.cannonTrial?'“The wall gave both cannons power. Watch how the ship moves when you fire one, then both.”':'“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
 };

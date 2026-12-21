@@ -38,7 +38,7 @@ def run(b,w,h):
     assert 'Look for 3 across' in p.locator('.sigTip').inner_text()
     tap('undo');plot(3,0);shot('column')
     plot(3,3);shot('high');resume();shot('resume')
-    assert 'Move 1 down' in p.locator('.sigTip').inner_text()
+    assert 'bottom of the blue line' in p.locator('.sigTip').inner_text()
     plot(3,2);shot('found');resume()
     tap('next');shot('second')
     plot(8,3);shot('line')

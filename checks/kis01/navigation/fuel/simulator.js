@@ -6,6 +6,8 @@ function mountFuel(parent,d,ship,persist){
  const box=el(parent,'section','fuelDesk');
  let helping=false,notice='',leaving=false,speaking=false;
  const read=window.speechSynthesis;
+ const units=n=>n+(n===1?' unit':' units');
+ let reading='';
  const current=()=>d.flights[d.active];
  function stop(){
    if(speaking&&read)read.cancel();
@@ -14,7 +16,7 @@ function mountFuel(parent,d,ship,persist){
  function say(){
    if(!read)return;
    stop();
-   const words=box.querySelector('.fuelBody').innerText.replace(/\n+/g,'. ');
+   const words=[box.querySelector('.fuelName').textContent,M.count(d)+' of 5 tested',reading,box.querySelector('.fuelMessage')?.textContent].filter(Boolean).join('. ');
    const line=new SpeechSynthesisUtterance(words);
    line.lang='en';line.rate=.9;speaking=true;read.speak(line);
  }
@@ -31,7 +33,7 @@ function mountFuel(parent,d,ship,persist){
    if(action==='help')helping=!helping;
    notice=M.act(d,action,n)||'';
    const phase=M.stage(d);
-   if(prev!==phase)helping=false;
+   if(prev!==phase||notice)helping=false;
    persist();
    if(prev==='ask'&&phase==='left'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
      // A correct decision is durable before the short trip begins.
@@ -65,9 +67,10 @@ function mountFuel(parent,d,ship,persist){
  }
  function flightList(p,phase){
    const best=phase==='best',done=phase==='done';
-   title(p,done?'Flight plan ready':best?'Which route leaves the most fuel?':'Pick a route to Voltara.');
-   el(p,'p','fuelSub',done?`${M.names[d.winner]} leaves ${d.flights[d.winner].tank} units. That’s the most fuel left.`:
-    best?'Compare the fuel left when you land.':'Test all five routes. Each starts with 100 units.');
+   title(p,done?'Practice flight plan ready':best?'Which route leaves the most fuel?':'Pick a route to Voltara.');
+   const sub=el(p,'p','fuelSub',done?`${M.names[d.winner]} leaves ${units(d.flights[d.winner].tank)}. That’s the most fuel left.`:
+    best?'Tap one of the routes that got you to Voltara.':'Test all five routes. Each starts with 100 units of fuel.');
+   reading=p.querySelector('.fuelHeading').textContent+' '+sub.textContent;
    const list=el(p,'div','flightList');
    d.flights.forEach((f,i)=>{
      const tested=f.stage==='filed',safe=tested&&f.leg===3;
@@ -79,16 +82,19 @@ function mountFuel(parent,d,ship,persist){
      const text=el(b,'span','routeName');
      el(text,'strong','',M.names[i]);
      const active=f.attempts.length>0||f.helps.length>0;
-     el(text,'span','',tested?(safe?'Possible':'Warning'):active?'In progress':'To moon · '+d.routes[i].cost[0]+' units');
+     const status=tested?(safe?'Reached Voltara':f.leg===1?'Stopped at moon':'Stopped at pump'):active?'In progress':'To moon · '+units(d.routes[i].cost[0]);
+     el(text,'span','',status);
+     reading+=' '+M.names[i]+'. '+status.replace('·','')+'.';
      if(tested){
        const measure=el(b,'span','miniTrack');
+       measure.setAttribute('aria-hidden','true');
        if(safe){
          const bar=el(measure,'i','');
-         bar.style.width=(f.tank/Math.max(...d.flights.filter(x=>x.stage==='filed'&&x.leg===3).map(x=>x.tank),1))*100+'%';
-       }else{
-         el(measure,'span','',f.leg===1?'Stopped at moon':'Stopped at pump');
+         bar.style.width=f.tank+'%';
        }
-       el(b,'strong',safe?'arrived':'halted',safe?f.tank+' left':f.short+' short');
+       const balance=safe?units(f.tank)+' left':units(f.short)+' short';
+       el(b,'strong',safe?'arrived':'halted',balance);
+       reading+=' '+balance+'.';
      }else{
        const line=el(b,'span','tinyFlight');
        icon(line,'tinyPump',art.pump);
@@ -96,7 +102,7 @@ function mountFuel(parent,d,ship,persist){
      }
      el(b,'span','pointer',can?'›':done&&i===d.winner?'✓':'');
    });
-   if(!best&&!done)el(p,'p','fuelTip','Find the route that leaves the most fuel.');
+   if(!best&&!done)reading+=' '+el(p,'p','fuelTip','Find the route that leaves the most fuel.').textContent;
    if(notice)message(p,notice);
  }
  function scene(p,phase,i,r,f,stops){
@@ -117,7 +123,7 @@ function mountFuel(parent,d,ship,persist){
      line.style.left=12.5+25*j+'%';
      el(line,'span','jetCost',known?String(r.cost[j]):'···');
    });
-   el(map,'span','fuelLegend','Numbers show fuel used to fly.');
+   el(map,'span','fuelLegend','Fuel needed in units. Dots hide later costs.');
  }
  function message(p,text){
    const n=el(p,'div','fuelMessage',text);n.setAttribute('role','status');
@@ -125,28 +131,34 @@ function mountFuel(parent,d,ship,persist){
  function trip(p,phase){
    const i=d.active,r=d.routes[i],f=current();
    const stops=['KIS',M.names[i]+' Moon','Pump','Voltara'],place=stops[f.leg];
-   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank now?',short:'How much more fuel do you need?',mark:'How will you mark this route?'};
-   const help={ask:'Can the fuel in the tank cover the next flight?',left:'Start with the fuel you had. Count back by the amount you used.',
+   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank now?',short:'How much more fuel do you need?',mark:'Did this route get you to Voltara?'};
+   const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
-     mark:'A possible route takes you all the way to Voltara.'};
+     mark:'Find your ship on the map. Where did you land?'};
    const line=phase==='ask'?place+' → '+stops[f.leg+1]:
      phase==='left'?'You landed at '+place+'.':phase==='short'?'Your ship is still at '+place+'.':
      phase==='fill'?'The pump sent fuel to your ship.':
      f.leg===3?`Voltara · ${f.tank} ${f.tank===1?'unit':'units'} left`:
      `${place} · ${f.short} ${f.short===1?'unit':'units'} short`;
    title(p,prompts[phase]);
+   reading=phase==='ask'?'You’re at '+place+'. Your next stop is '+stops[f.leg+1]+'.':line.replace('·',',');
    const meta=el(p,'div','fuelLocation');
    el(meta,'span','',line);
    button(meta,'mapButton','All routes','map');
    scene(p,phase,i,r,f,stops);
    if(phase!=='mark'){
      const gauges=el(p,'div','fuelMeters');
-     gauge(gauges,phase==='left'?'Before flight':phase==='fill'?'Before refill':'In tank',f.tank,'#67edd5');
-     gauge(gauges,phase==='fill'?'From pump':phase==='left'?'Fuel used':'Fuel needed',M.need(r,f),phase==='fill'?'#78c9ff':'#ffca71');
+     const tank=phase==='left'?'Before flight':phase==='fill'?'Before refill':'In tank';
+     const cost=phase==='fill'?'From pump':phase==='left'?'Fuel used':'Fuel needed';
+     gauge(gauges,tank,f.tank,'#67edd5');
+     gauge(gauges,cost,M.need(r,f),phase==='fill'?'#78c9ff':'#ffca71');
+     reading+=' '+tank+', '+units(f.tank)+'. '+cost+', '+units(M.need(r,f))+'.';
    }
+   reading+=' '+prompts[phase];
    if(M.numeric(f)){
      const input=el(p,'div','fuelEntry');
-     const label=phase==='short'?'Fuel short':phase==='fill'?'New fuel level':'Fuel left';
+     const label=phase==='short'?'Extra fuel needed':phase==='fill'?'New fuel level':'Fuel left';
+     if(f.draft)reading+=' You entered '+units(Number(f.draft))+'.';
      el(input,'span','',label);
      const amount=el(input,'output','',f.draft||'?');
      amount.setAttribute('aria-label',label+' in units');
@@ -159,8 +171,8 @@ function mountFuel(parent,d,ship,persist){
    button(controls,'',helping?'Hide help':'Help','help');
    if(phase==='ask'||phase==='mark'){
      const mark=phase==='mark';
-     button(controls,'decision',mark?'Possible':'Yes','decide',true);
-     button(controls,'decision',mark?'Warning':'No','decide',false);
+     button(controls,'decision',mark?'Reached Voltara':'Yes','decide',true);
+     button(controls,'decision',mark?'Stopped early':'No','decide',false);
    }else button(controls,'fuelGold','Check','check');
    const helpText=notice||(helping?help[phase]:'');
    message(p,helpText);

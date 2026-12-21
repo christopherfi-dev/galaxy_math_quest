@@ -33,6 +33,8 @@ const BackupGrid=(()=>{
    if(m.step===2&&Number(m.digits)>4)m.digits='';
    m.replace=raw.replace===true&&m.step<2;
    if(m.step!==3&&typeof raw.notice==='string')m.notice=raw.notice;
+   if(m.notice==='One row has more. Undo a move and try again.'||
+      m.notice==='That counts the extra cell. Count the blue ones too.')m.notice=issue(m);
    return m;
  }
  const showMoves=m=>m.step>=2||m.method==='tap';
@@ -68,7 +70,7 @@ const BackupGrid=(()=>{
    if(m.step===1&&m.method==='choose')return 'Choose how to share the cells.';
    if(m.step===1&&m.method==='tap'){
      if(loose(m))return 'Move the gold cells from D first.';
-     if([0,1,2].some(i=>count(m,i)!==each))return 'One row has more. Undo a move and try again.';
+     if([0,1,2].some(i=>count(m,i)!==each))return 'The rows are uneven. Use Undo as many times as you need.';
      return '';
    }
    if(!m.digits)return m.step===2?'Choose a number on the dial.':'Choose a number first.';
@@ -84,7 +86,7 @@ const BackupGrid=(()=>{
        if(n===base)return 'That leaves D’s cells unused. Try again.';
        return n<each?'Some cells are left over.':'The ship needs more cells for that plan.';
      }
-     if(n===gain)return 'That counts the extra cell. Count the blue ones too.';
+     if(n===gain)return 'Include the blue cells and the extra cells. How many in one row?';
      if(n===total)return 'That is the whole shield. How many in one row?';
      if(n>total)return 'That is more than the whole shield has.';
      return n*active<total?'That uses '+n*active+' cells. Use all 12.':'That needs '+n*active+' cells. You have 12.';

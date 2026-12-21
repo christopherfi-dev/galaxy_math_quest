@@ -157,6 +157,7 @@
 #coach .rae-battle{font-size:.92em}
 #coach .rae-destination{overflow-wrap:anywhere;margin:.35em 0 .55em}
 #coach .rae-place{display:grid;grid-template-columns:1fr 2.2fr;gap:.55em}
+#coach .rae-place [data-coach=carry]{grid-column:1/-1}
 #coach .rae-place [data-coach]{width:100%;min-height:48px;padding:.35em .15em}
 @media(max-height:660px){
  #coach #pvcard{padding:8px 9px 10px;bottom:2%}

@@ -1,6 +1,7 @@
 // Five robots in one radio chain. The balance is derived from successful
 // exchanges so changing order, leaving and retrying cannot spend power twice.
 const GMQRadio=(()=>{
+ const swap=typeof module==='object'&&module.exports?require('./model.js'):GMQSwap;
  const crew=[
    {name:'Zip',unit:1,large:1},
    {name:'Lux',unit:10,large:1},
@@ -64,17 +65,19 @@ const GMQRadio=(()=>{
    if(b.split){
      const q=b.split,word=unit===1?'ones':'tens',n=Number(q.input);
      if(!q.checked)return q.opened?'The gold batteries are for the light.':'';
-     if(n===answer||n===power)return 'That’s all the power. Save some for the light.';
+     if(unit===10&&n===power)return n+' is the power in units. How many tens are left for the radio?';
+     if(n===answer)return 'That’s every battery. How many go to the light?';
      if(n===q.light)return 'That’s for the light. What is left?';
      return n+' + '+q.light+' = '+(n+q.light)+'. You have '+answer+' '+word+' in all.';
    }
    if(!b.checked)return b.opened?'Keep the same power.':'';
    const n=Number(b.input);
    if(n===power&&unit===10)return 'That’s the power. How many tens make it?';
-   if(n===large+loose)return 'You counted packs. What is each one worth?';
-   if(large>1&&n===answer-10)return 'Did you count every large pack?';
-   if(n===10*large&&loose)return 'Remember the small batteries too.';
-   return n*unit+' units is '+(n<answer?'too little':'too much')+' power. Try again.';
+   if(n===large+loose)return b.opened?'Count the batteries in each group.'+(loose?' Are there more beside them?':''):
+     'How many '+(unit===10?'tens':'ones')+' is each big battery worth?';
+   if(large>1&&n===answer-10)return 'Did you count every group of ten?';
+   if(n===10*large&&loose)return b.opened?'Did you count the batteries beside the groups too?':'Did you count the small batteries too?';
+   return swap.comparison(n,unit,answer);
  }
  // Replay actual inputs. Only completed totals from the earlier, single-step
  // build may skip a split. Their order was never stored.

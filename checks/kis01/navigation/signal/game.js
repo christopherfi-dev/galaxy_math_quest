@@ -9,7 +9,7 @@ function mountSignal(parent,d,persist){
  function stop(){if(speaking&&speech)speech.cancel();speaking=false}
  function read(){
    if(!speech)return;
-   const utterance=new SpeechSynthesisUtterance([...el.querySelectorAll('[data-read]')].map(n=>n.innerText).join('. '));
+   const utterance=new SpeechSynthesisUtterance([...el.querySelectorAll('[data-read]')].map(n=>n.dataset.read||n.innerText).join('. '));
    utterance.rate=.88;utterance.lang='en';speaking=true;speech.speak(utterance);
  }
  function button(p,key,text,cls=''){
@@ -40,7 +40,7 @@ function mountSignal(parent,d,persist){
  function frame(p,id,alt){
    const box=add(p,'div','sigArt sigFrame');
    const img=add(box,'img','sigScene');
-   img.alt=alt;img.src=scoutFrames[id];
+   img.alt=alt;img.dataset.read=alt;img.src=scoutFrames[id];
    return box;
  }
  function lastPhoto(p){
@@ -53,14 +53,14 @@ function mountSignal(parent,d,persist){
    head(col,'Scout’s last photo');
    const intro=add(col,'div','sigIntro');
    image(intro,art.drone(),'sigDrone');
-   words(intro,'sigLead','Every month, Scout sent a photo from space.');
+   words(intro,'sigLead','Every month, our drone Scout sent a photo from space.');
    words(col,'sigLead','This was the last one. An alien ship was coming closer. Now Scout is missing.');
    words(col,'sigQuote','Where did Scout see the ship? Each photo has two numbers. Use them to draw Scout’s path.');
-   button(col,'open',d.opened||d.stops.length?'Back to my map':'Open the star map','sigGold');
+   button(col,'open',d.opened||d.stops.length?'Back to Scout’s map':'Open Scout’s map','sigGold');
  }
  function log(p){
-   head(p,'Scout’s photos');
-   words(p,'sigLead','Each pair of numbers shows where Scout sent a photo.');
+   head(p,'Scout’s photo spots');
+   words(p,'sigLead','Each pair of numbers shows where Scout took a photo.');
    const rows=add(p,'div','sigRows');
    d.signals.forEach((xy,i)=>{
      const placed=i<d.stops.length,now=i===d.stops.length&&!d.waiting;
@@ -68,7 +68,7 @@ function mountSignal(parent,d,persist){
      add(row,'strong','','Photo '+(i+1));
      add(row,'span','',placed||now?xy[0]+' across, '+xy[1]+' up':'—');
      add(row,'span','',placed?M.pair(xy):now?'Now':'');
-     row.dataset.read='';
+     row.dataset.read='Photo '+(i+1)+(placed||now?'. '+xy[0]+' across and '+xy[1]+' up.':' is still to come.');
    });
    const bar=add(p,'div','sigBar');
    if(M.remaining(d))button(bar,'brief','Last photo');
@@ -76,6 +76,7 @@ function mountSignal(parent,d,persist){
  }
  function chart(p){
    const canvas=image(p,art.chart(d),'sigChart');
+   if(M.remaining(d)&&!d.waiting)canvas.dataset.read=canvas.querySelector('.sigGrid').getAttribute('aria-label');
    canvas.onclick=e=>{
      const point=e.target.closest('[data-point]');
      if(point)act('tap',point.dataset.point.split(',').map(Number));
@@ -88,33 +89,34 @@ function mountSignal(parent,d,persist){
      guide||d.miss?'Tap '+x+' on the bottom row.':'Tap the dot where the numbers meet.';
    head(col,prompt);
    const clue=add(col,'div','sigPair');
-   words(clue,'sigX'+(d.across?' sigUsed':''),'→ '+x+' across');
-   words(clue,'sigY'+(d.across?' sigChosen':''),'↑ '+y+' up');
+   words(clue,'sigX'+(d.across?' sigUsed':''),'→ '+x+' across').dataset.read=x+' across';
+   words(clue,'sigY'+(d.across?' sigChosen':''),'↑ '+y+' up').dataset.read=y+' up';
    const tip=M.feedback(d)||(M.assisted(d)?'Count the gold rings.':d.across?'Count the dots on the blue line.':
      guide?'Start at 0 in the bottom left.':'Start at 0 each time. Go across, then up.');
    const feedback=words(col,'sigTip'+(d.miss?' sigRetry':''),tip);
    feedback.setAttribute('role','status');
    const bar=add(col,'div','sigBar');
-   if(d.across||d.miss)button(bar,'undo','Undo');
+   if(d.across||d.miss)button(bar,'undo',d.miss?'Clear my tap':'Clear the blue line');
    button(bar,'help',M.assisted(d)?'Show again':'Show me');
  }
  function found(col){
-   const n=d.stops.length,xy=M.pair(d.stops.at(-1)),done=!M.remaining(d);
+   const n=d.stops.length,point=d.stops.at(-1),xy=M.pair(point),done=!M.remaining(d);
+   const place=point[0]+' across and '+point[1]+' up';
    if(done){
      // The final tap is the finish. Show the evidence with the answer
      // instead of linking back into the opening question.
      head(col,'You finished the map!').setAttribute('role','status');
-     words(col,'sigResult','Scout saw the ship near the star at '+xy+'.');
+     words(col,'sigResult','Scout saw the ship near the star at '+xy+'.').dataset.read='Scout saw the ship near the star at '+place+'.';
      const end=add(col,'div','sigEnding');
      lastPhoto(end);
      words(end,'sigLead','Scout is still missing. Bea in the Dining Hall will keep listening.');
      return;
    }
    head(col,'You found the spot!');
-   words(col,'sigResult','Scout took photo '+n+' at '+xy+'.');
-   const note=words(col,'sigTip',n===1?'The next dot will start a trail.':'Follow the trail to the last photo.');
+   words(col,'sigResult',n===1?'We write '+place+' as '+xy+'.':'Scout took photo '+n+' at '+xy+'.').dataset.read='Scout took this photo '+place+'.';
+   const note=words(col,'sigTip',n===1?'The next dot will start a trail.':'Start at 0 again to find the next spot.');
    note.setAttribute('role','status');
-   button(add(col,'div','sigBar'),'next','Next photo →','sigGold');
+   button(add(col,'div','sigBar'),'next','Next pair →','sigGold');
  }
  function render(){
    el.replaceChildren();
@@ -123,7 +125,8 @@ function mountSignal(parent,d,persist){
    const done=!M.remaining(d);
    el.classList.toggle('sigDone',done);
    const bar=add(el,'div','sigHead');
-   add(bar,'strong','',done?'✓ '+count+' of '+count+' photos':playing?'Photo '+(count+(active?1:0))+' of '+d.signals.length:'Navigation Bay');
+   const progress=add(bar,'strong','',done?'✓ '+count+' of '+count+' photos':playing?'Photo '+(count+(active?1:0))+' of '+d.signals.length:'Navigation Bay');
+   if(playing)progress.dataset.read=progress.textContent.replace('✓ ','');
    if(playing)button(bar,'log','My trail');
    if(speech)button(bar,'read','Read to me');
    if(!d.opened||brief)return story(el);

@@ -3,9 +3,9 @@
 let targetHost,targetView;
 function inspectTarget(){
  const phase=s.targetRound?.phase;
- say(phase==='live'?'Your round is waiting.':phase?'The wall kept your last throw.':
-    'The target wall powers the model ship. Both cannons need the same power.',[
-   [phase?'Open the wall':'Try it',openWall,true],leave]);
+ say(phase==='live'?'Your round is waiting at the target wall.':phase?'You can see your last round at the target wall.':
+    'Each hit earns power points for the model ship. Can you share whole points equally between its two cannons?',[
+   [phase?'See my round':'Try it',openWall,true],leave]);
 }
 function openWall(){
  say('Target practice');
@@ -14,7 +14,7 @@ function openWall(){
    const root=targetHost.attachShadow({mode:'open'});
    root.innerHTML=targetTemplate;
    targetView=mountTarget(root,{
-     read:()=>s.targetRound,
+     model:true,read:()=>s.targetRound,
      write(round){
        s.targetRound=round;
        if(round?.phase==='charged'&&WallRules.restore(round)){
@@ -40,7 +40,8 @@ function targetFace(){
 }
 function inspectModel(){
  const n=s.cannonTrial?.power;
- say(n?'The model is ready. Each cannon has '+n+' units of power.':'Only one cannon has power.',[
+ say(n?'The target wall gave each cannon '+n+' power points. What happens if you fire both?':
+    (racks.locked?'Your ammo is in pairs. ':'')+'Only one cannon has power. Try it! The target wall can power both.',[
    ['Fire one',()=>fireModel(false)],
    ...(n?[['Fire both',()=>fireModel(true),true]]:[]),leave]);
 }

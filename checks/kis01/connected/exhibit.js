@@ -126,9 +126,9 @@ function showExhibit(system){
  if(page.getElementById('exhibit'))return;
  const jobs={
    'Engine Core':'It starts your engine for takeoff.',
-   Navigation:'It shows you the way to Voltara.',
+   Navigation:'This guide helps you find a planet called Voltara.',
    Shield:'It blocks rocks in space.',
-   Weapons:'Your cannons fire in pairs.',
+   Weapons:'Why fire two cannons together? Try one on Nia’s model.',
    Power:'It powers your lights and radio.'
  };
  const parts=PVER[system],standard=parts[1];
@@ -145,8 +145,8 @@ function showExhibit(system){
    </div>
    <p id="exhibit-job">${jobs[system]}</p>
    <div class="ex-key">
-    <span><span>${heart} HP = health points</span>More helps you last longer.</span>
-    <span><span>${target} AP = attack points</span>More helps you hit harder.</span>
+    <span><span>${heart} HP = health points</span>Stay in a card battle longer.</span>
+    <span><span>${target} AP = attack points</span>Hit harder in a card battle.</span>
    </div>
    <div class="ex-case">
     ${parts.map(([name,hp,ap],i)=>`
@@ -158,33 +158,42 @@ function showExhibit(system){
       </button>`).join('')}
    </div>
    <div id="ex-comparison" class="ex-read" role="status" aria-atomic="true">Tap a picture to compare.</div>
-   <button type="button" class="ex-rule" aria-controls="ex-comparison" aria-expanded="false">Standard or Lucky Draw?</button>`;
+   <button type="button" class="ex-rule" aria-controls="ex-comparison" aria-expanded="false"></button>`;
  const cards=dialog.querySelectorAll('[data-variant]');
  const read=dialog.querySelector('.ex-read');
  // This sign only explains the rule. No draw, part choice or task starts here.
  const info=dialog.querySelector('.ex-rule');
+ const course=system==='Engine Core'?engineCourse:system==='Shield'?shieldCourse:null;
+ const report=system==='Engine Core'?engineReport:shieldReport;
+ const label=course?.state().choice?'About my part':course?.count()===3?'Where do I get mine?':course?'How can I earn one?':'Can I earn this today?';
  let comparison=read.innerHTML;
  function explain(open){
    info.setAttribute('aria-expanded',String(open));
-   info.textContent=open?'Back to comparison':'Standard or Lucky Draw?';
+   info.textContent=open?'Back to comparison':label;
    if(open){
-     const a=shieldCourse.state();
-     read.textContent=system==='Engine Core'?
-       (engineCourse.count()===3?engineReport():'Finish three Engine tasks. Pip offers Standard or one draw. Two jobs are here. Try the Star Map in the Survey Room.'):
-       system!=='Shield'?'You can compare them here. Today you can earn the Engine Core and Shield Generator.':
-       a.choice?shieldReport():a.boosted?'You changed this draw. Standard or stronger. '+a.bag[3]+' gold chances in ten.':
-       'Finish three Shield tasks. Coach Rae offers Standard or a draw. You could get a weaker shield, the same one or a stronger one.';
+     const a=course?.state();
+     if(!course)read.textContent='This is practice. Today you can earn the Engine Core and Shield Generator.';
+     else if(a.choice)read.textContent=report();
+     else if(a.boosted)read.textContent='Your new draw has '+a.bag[3]+' gold cards out of 10. See Coach Rae to choose Standard or draw once.';
+     else if(course.count()===3)read.textContent=report()+' You can take Standard or try one Lucky Draw.';
+     else read.textContent=(course===engineCourse?'Finish three Engine tasks. ':'Finish three Shield tasks. ')+
+       (course===engineCourse?engineClue():shieldClue());
    }
    else read.innerHTML=comparison;
  }
+ explain(false);
  info.onclick=()=>explain(info.getAttribute('aria-expanded')!=='true');
  cards.forEach((button,i)=>{
    button.onclick=()=>{
      cards.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
      const [,hp,ap]=parts[i];
      const compare=(a,b)=>a===b?'same':Math.abs(a-b)+(a>b?' more':' fewer');
-     comparison=i===1?`<b>${standard[0]}</b> Adds ${hp} HP and ${ap} AP to your ship.`:
+     comparison=i===1?`<b>${standard[0]}</b> adds ${hp} HP and ${ap} AP to your ship.`:
        `<b>Compared with Standard</b> ${compare(hp,standard[1])} HP · ${compare(ap,standard[2])} AP`;
+     if(system==='Navigation'){
+       if(i===0)comparison+=' An astrolabe helps you use the stars to find your way.';
+       if(i===2)comparison+=' A cartographer makes maps.';
+     }
      explain(false);
    };
  });

@@ -41,7 +41,7 @@ function mountHeat(parent,d,persist){
        dot.setAttribute('role','img');dot.setAttribute('aria-label','Hot spot');
        dot.style.gridColumn=String(j+1);dot.style.gridRow='1';
      }
-     else el(rail,'span','flow','›  ›  ›');
+     else el(rail,'span','flow','›  ›  ›').setAttribute('aria-hidden','true');
    });
  }
  function graph(where,step,first,second,done){
@@ -59,7 +59,8 @@ function mountHeat(parent,d,persist){
      const col=el(chart,'div','heatCol'+(reading&&!compare?' muted':''));
      col.style.setProperty('--pipe',inks[i]);
      col.setAttribute('role','group');
-     col.setAttribute('aria-label',name+', '+d.bars[i]*step+' drops');
+     const drops=d.bars[i]*step;
+     col.setAttribute('aria-label',name+', '+drops+(drops===1?' drop':' drops'));
      for(let k=8;k>=1;k--){
        const cls='level'+(k<=d.bars[i]?' filled':'')+(k===d.bars[i]?' top':'');
        if(d.stage==='bars'){
@@ -94,14 +95,14 @@ function mountHeat(parent,d,persist){
    const head=el(board,'div','heatHeading');
    const title=el(head,'div','');
    el(title,'span','stationLabel',step===2?'PIP’S EXTRA TEST':'ENGINE BAY');
-   el(title,'strong','',step===2?'Hotter pipes':'Heat scan');
+   el(title,'strong','',step===2?'What if it got hotter?':'Heat scan');
    const key=el(head,'div','heatKey');
    el(key,'i','spot');
    el(key,'span','','1 hot spot = '+step+(step===1?' drop':' drops'));
-   const question=el(board,'h2','heatQuestion',stage==='bars'?'Count the hot spots. Tap the graph to build each bar.':
+   const question=el(board,'h2','heatQuestion',stage==='bars'?'Count the hot spots on each pipe. Tap above its name to set the bar.':
      stage==='first'?'Which pipe needs the most water? Tap it first.':
      asking?'How many more drops for '+a+' than for '+b+'?':
-     step===1?'All four pipes are cool!':'Extra test complete. The pipes are cool!');
+     step===1?'All four pipes are cool!':'You tried both settings!');
    question.tabIndex=-1;
    const work=el(board,'div','heatWork');
    const side=el(work,'div','pipeSide');
@@ -122,13 +123,13 @@ function mountHeat(parent,d,persist){
    const foot=el(board,'div','heatFoot');
    if(!done)press(foot,'',hint?'Hide help':'Help','help');
    const help=stage==='bars'?'Tap above Pump to set its bar. Tap the top again to go down one.':
-     stage==='first'?'The tallest bar needs the most water.':
-     step===2?'Count up in twos from the dotted line.':'Count up from the dotted line to the top of the tallest bar.';
-   const text=stage==='bars'?'Go up one step for each hot spot.':
+     stage==='first'?'The tallest bar shows which pipe needs the most water.':
+     'Count up from the top of the '+b+' bar to the top of the '+a+' bar in '+(step===2?'twos.':'ones.');
+   const text=stage==='bars'?'Each step on the graph stands for one hot spot.':
      stage==='first'?'Tap a bar or the name below it.':
-     stage==='gap'?a+' goes first. Set the extra water.':
-     stage==='double'?'Same scan. Each step is now 2 drops.':
-     stage==='cool'?'Task complete! Want to try 2 drops per hot spot?':'You tried both settings.';
+     stage==='gap'?'The '+a+' pipe goes first. Set the extra drops for the pump.':
+     stage==='double'?'Your pipes are cool. On this copy of the scan, each step is 2 drops.':
+     stage==='cool'?'Task complete! Want to try 2 drops per hot spot?':'The spots stayed the same. What happened to the number of drops?';
    const info=el(foot,'div','heatNote'+(msg?' warning':''),msg||(hint?help:text));
    info.setAttribute('role','status');
    if(stage==='bars')press(foot,'primary','Check bars','check');

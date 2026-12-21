@@ -12,7 +12,8 @@ function mountSwap(parent,practice,persist,radio){
  function stop(){if(speaking)speech.cancel();speaking=false}
  function read(){
    stop();
-   const u=new SpeechSynthesisUtterance([...root.querySelectorAll('[data-say]')].map(a=>a.dataset.say||a.innerText).join('. '));
+   const words=[...root.querySelectorAll('[data-say]')].map(a=>a.dataset.say||a.innerText).filter(Boolean);
+   const u=new SpeechSynthesisUtterance(words.map(s=>/[.!?]$/.test(s)?s:s+'.').join(' '));
    u.rate=.88;u.lang='en';speech.speak(u);speaking=true;
  }
  function line(p,cls,text,voice=''){
@@ -37,6 +38,7 @@ function mountSwap(parent,practice,persist,radio){
  }
  function btn(p,key,text,cls=''){
    const b=add(p,'button',cls,text);b.type='button';b.dataset.swap=key;
+   if(!['read','erase'].includes(key)&&!/^\d$/.test(key))b.dataset.say=text.replace(' →','');
    b.onclick=()=>act(key);
    return b;
  }
@@ -47,10 +49,10 @@ function mountSwap(parent,practice,persist,radio){
    const p=add(root,'div','sxPaper');
    line(p,'sxQuestion','With real blocks');
    const c=current();
-   line(p,'','Use real blocks with a partner.');
+   line(p,'','One of you builds the robot’s batteries with blocks. The other swaps the blocks.');
    line(p,'sxExplain','Build '+[...Array(c.large).fill(c.size),...Array(c.loose).fill(c.unit)].join(' + ')+'.');
-   line(p,'','Can you show the same power using only the smaller blocks? Swap jobs and try another number.');
-   line(p,'','Show your teacher both ways. You can stop here.');
+   line(p,'','Can you make the same power with only '+(c.unit===1?'ones':'tens')+'? Swap jobs and try another number.');
+   line(p,'','Show someone both ways. You can stop here or go back to send power to the robot.');
    btn(p,'back','Back to the robot','sxGold');
  }
  function scene(p,c){
@@ -61,8 +63,8 @@ function mountSwap(parent,practice,persist,radio){
    const b=c.unit===1?'ones':'tens';
    const ask=c.large===2?'Both 100s are too big. I need tens!':'My '+c.size+' won’t fit. I need '+b+'!';
    const split=d.split&&!d.won?d.split:null;
-   if(split)line(talk,'sxVoice','I need '+split.light+' '+b+' for my light.');
-   else if(radio.started)line(talk,'sxVoice',d.won?'I can hear you!':'My radio takes '+b+'.');
+   if(split)line(talk,'sxVoice','My light shows I’m ready. It needs '+split.light+' '+b+'.');
+   else if(radio.started)line(talk,'sxVoice',d.won?'I can hear you!':(R.count(radio)>=3?'My light and radio both take ':'My radio takes ')+b+'.');
    else line(talk,'sxVoice',d.won?'Thanks! My '+c.part+' works!':ask,c.large===2&&!d.won?'Both hundreds are too big. I need tens!':'');
    const pack=add(p,'div','sxPack');
    line(pack,'sxLabel',split?c.answer+' '+b+' in all':radio.started?'Power needed':c.name+'’s batteries');
@@ -80,7 +82,7 @@ function mountSwap(parent,practice,persist,radio){
          if(i*5+k<light)cell.classList.add('sxReserved');
        }
      }
-     add(group,'strong',light?'sxKey sxLight':'sxKey',light?light+' for light':'10 '+b);
+     add(group,'strong',light?'sxKey sxLight':'sxKey',light?light+' of 10 for the light':'10 '+b);
      spoken.push('10 '+b+(light?', including '+light+' for the light':''));
    }
    row.dataset.say=[...spoken,...Array(c.loose).fill(c.unit)].join(' plus ');
@@ -97,10 +99,11 @@ function mountSwap(parent,practice,persist,radio){
    const head=add(p,'div','sxAsk');
    const field=d.split||d;
    if(d.split)line(head,'sxQuestion','How many '+b+' are left for the radio?');
-   else line(head,'sxQuestion','How many '+b+' in all?','How many '+b+' give the same power?');
+   else line(head,'sxQuestion','How many '+b+' give the same power?');
    const out=add(head,'output','sxAmount',field.input||'?');
-   out.setAttribute('aria-label','Number of batteries');
-   if(field.input)out.dataset.say='You chose '+field.input;
+   const share=d.split?' for the radio':' in all';
+   out.setAttribute('aria-label',(c.unit===1?'Ones':'Tens')+share);
+   if(field.input)out.dataset.say='You chose '+(field.input==='1'?'one battery worth '+c.unit:field.input+' '+b)+share+'.';
    const note=line(p,'sxNote'+(field.checked?' sxMiss':''),radio.started?R.note(radio):M.note(d));
    note.setAttribute('role','status');
    const keys=add(p,'div','sxPad');
@@ -118,11 +121,11 @@ function mountSwap(parent,practice,persist,radio){
    line(sum,'sxProof',c.answer+' '+word+' = '+c.power+' units');
    const parts=Array(c.large).fill(c.unit===1?'10 ones':'10 tens');
    if(c.loose)parts.push(c.loose+' more');
-   line(sum,'sxExplain',d.split?d.split.light+' for the light + '+(c.answer-d.split.light)+' for the radio':parts.join(' + '));
+   line(sum,'sxExplain',d.split?d.split.light+' '+word+' for the light + '+(c.answer-d.split.light)+' '+word+' for the radio = '+c.answer+' '+word:parts.join(' + '));
    if(radio.started)line(p,'sxFinish',d.split?'✓ Light and radio ready':'✓ Radio ready');
    else if(d.done){
-     line(p,'sxFinish','Practice complete!');
-     btn(p,'mission','Start the mission →','sxGold');
+     line(p,'sxFinish','Five more robots can help you call Earth.');
+     btn(p,'mission','Meet the radio crew →','sxGold');
    }
    else btn(p,'next','Meet '+M.robots[d.stage+1].name+' →','sxGold');
  }
@@ -137,6 +140,7 @@ function mountSwap(parent,practice,persist,radio){
      const tile=btn(sky,'bot'+i,'','sxNode'+(ready?' on':''));
      tile.style.left=spots[i][0]+'%';tile.style.top=spots[i][1]+'%';
      tile.setAttribute('aria-label',name+(ready?' powered, review':' needs power'));
+     tile.dataset.say=name+(ready?' is on.':' needs power.');
      // Each svg uses its own gradients even on a screen with five robots.
      add(tile,'span','sxPortrait').innerHTML=art.robot(i+3,ready,!!radio.bots[i].split).replaceAll('sxShell','sxShell'+i).replaceAll('sxScreen','sxScreen'+i).replaceAll('sxGlow','sxGlow'+i);
      add(tile,'span','sxTag',(ready?'✓ ':'')+name);
@@ -151,10 +155,11 @@ function mountSwap(parent,practice,persist,radio){
      add(meter,'span','').style.width=(100*R.left(radio)/R.total(radio))+'%';
      line(supply,'',R.left(radio)+' units left');
      line(col,'sxPick',(justLit?justLit+' is on! ':'')+(n===4?'Choose the last robot.':n?'Choose another robot.':'Choose a robot to power.'));
+     if(n===1)line(col,'sxReview','Tap the robot with a tick to see how it uses power.');
    }else if(!radio.reply){
-     line(col,'sxMission','Your voice can reach Earth. What will you send?');
+     line(col,'sxMission','Your radio can reach Earth. What will you send?');
      btn(col,'voice','“Can you hear me?”','sxGold');
-     btn(col,'taps','Tap twice');
+     btn(col,'taps','Send two taps');
    }else{
      const taps=radio.reply==='taps';
      line(col,'sxMission',taps?'You tap twice. Two taps come back from Earth.':'You ask, “Can you hear me?”');
@@ -172,7 +177,7 @@ function mountSwap(parent,practice,persist,radio){
    root.classList.toggle('sxExpanded',!!(d?.split||d)?.opened&&!d.won&&!manual);
    root.classList.toggle('sxSplit',!!d?.split&&!d.won);
    const bar=add(root,'div','sxHead');
-   add(bar,'strong','',radio.started?R.count(radio)+' of 5 on':'Practice '+(d.stage+1)+' of 3');
+   add(bar,'strong','',radio.started?R.count(radio)+' of 5 on':'Practice '+(d.stage+1)+' of 3').dataset.say='';
    if(radio.started&&!map)btn(bar,'crew','All robots');
    if(!manual&&!radio.started&&!d.won)btn(bar,'manual','Real blocks');
    if(speech)btn(bar,'read','Read to me');

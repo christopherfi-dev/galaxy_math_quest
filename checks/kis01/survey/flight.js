@@ -14,12 +14,17 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  }
  function hydration(n){return n+(n===1?' drop':' drops')}
  function pathName(i){return 'Path '+(i?'B':'A')}
+ const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function readings(run,start){
+   const route=R.selected(d);
+   return run.used.map((left,i)=>(i?run.used[i-1]:start)+' − '+route[i]+' = '+left).join(' · ');
+ }
  function cue(){
    if(d.phase==='home')return 'Add the first two trips. Then add the trip home.';
    if(d.choice===null)return 'Tap a path to try it. You can change paths.';
    if(d.leg===0)return `Start at ${d.maps[0][0][1]}. Count on ${d.maps[0][0][0]} more.`;
-   if(d.leg===2)return 'Make a group of 10 first. Can you fly with 40 drops or less?';
-   return 'Add two stars. Then add the last one.';
+   if(d.leg===2)return 'Can you spot a 10 or make one? Will 40 drops be enough?';
+   return 'Add the drops for two stars. Then add the drops for the last star.';
  }
  function explain(run){
    if(run.result==='over'){
@@ -28,8 +33,8 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
        entered+' is right! You only have 40 drops. Try the other path.':
        'You only have 40 drops. Check your sum or change paths.';
    }
-   if(run.result==='short')return `${hydration(run.left)} left. The ${art.names[run.need].toLowerCase()} needs ${run.need}.`;
-   if(run.result==='spare')return `${hydration(run.left)} left over. Use just enough water.`;
+   if(run.result==='short')return `${hydration(run.left)} left. Your engine needs ${hydration(run.need)} to pass the ${art.names[run.need].toLowerCase()}.`;
+   if(run.result==='spare')return `You landed with ${hydration(run.left)} to spare. Try again with just enough water.`;
    return '';
  }
  let panel,cockpit,tank;
@@ -42,14 +47,15 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    el(title,'span','tag',home?'KIS STATION':'STAR MAP   /   FLIGHT '+(d.leg+1)+' OF 3');
    el(title,'h1','',home?'Flight log':'To '+(d.leg===0?'the satellite':d.leg===1?'the telescope':'KIS Station'));
    if(!home)button(top,'guideKey',guide?'Close guide':'Star guide','guide');
-   else if(d.filled)el(top,'span','full','Tank full');
-   const q=el(box,'p','pilotTask',home?(d.filled?'Three practice flights complete!':'How many drops did you use in all?'):
+   const q=el(box,'p','pilotTask',home?(d.filled?'You replaced the water from all three flights!':'All three flights are complete! Want to replace the water you used?'):
      land?(d.leg===2?(engineProgress?'Home safe! Star Map complete. Engine Core · '+engineProgress()+' of 3 tasks.':'Home safe! The engine stayed cool.'): 'You made it! The engine stayed cool.'):
-     d.leg===0?`Cool the engine. You need ${route[0]} drops, then ${route[1]} more.`:
-     d.leg===1?'Choose a path. Add the drops on your path.':'You have 40 drops. Which path can you fly?');
+     d.leg===0?`Stars heat your engine. Pack just enough water to land with none left. You need ${hydration(route[0])}, then ${route[1]} more.`:
+     d.leg===1?'Choose a path. How many drops will cool your engine with none left over?':
+     'You have 40 drops. Which path can you fly? Pack just enough water to land with none left.');
    q.tabIndex=-1;
    if(guide&&!home){
      const legend=el(box,'div','starGuide');
+     el(legend,'div','','On these practice flights, hotter stars heat your engine more. The drops of water keep it cool.');
      for(const v of R.stars){
        const card=el(legend,'div','guideRow');
        card.innerHTML=`<svg viewBox="-40 -40 80 80" aria-hidden="true">${art.star(v)}</svg>`;
@@ -99,7 +105,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
      const out=el(eq,'output','amount',R.answer(d)||'?');
      out.setAttribute('aria-label','Water in drops');
      el(eq,'span','unit','drops');
-   }else el(eq,'strong','',d.leg===2?'Find a path that needs 40 or less.':'Tap a path to see its sum.');
+   }else el(eq,'strong','',d.leg===2?'Find a path that needs 40 drops or fewer.':'Tap a path to see which numbers to add.');
    if(!home&&!land&&d.leg===0)el(row,'div','tankLabel','Water for the engine');
    if(!land&&!d.filled&&(picked||home)){
      const digits=el(box,'div','skyKeys');
@@ -109,14 +115,14 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    const foot=el(box,'div','flightFooter');
    if(!land&&!d.filled)button(foot,'',help?'Hide help':'Help','help');
    tank=el(foot,'div','pilotInfo'+(note?' notice':''),note||(help?cue():
-     home?(d.filled?'You replaced every drop.':'Refill the tank if you want to.') :
+     home?(d.filled?'Welcome home, pilot!':'How many drops did you use in all?') :
      land?'You used exactly '+hydration(Number(R.answer(d)))+'.':
      !picked?'Only the stars on your path count.':'How many drops do you need?'));
    tank.setAttribute('role','status');
    if(land){
-     button(foot,'','Replay','replay');
+     button(foot,'',reduced()?'Water used':'Watch again','replay');
      button(foot,'flyNow',d.leg===2?'Flight log':'Next flight','next');
-   }else if(!d.filled&&(picked||home))button(foot,'flyNow',home?'Refill':'Fly','fly');
+   }else if(!d.filled&&(picked||home))button(foot,'flyNow',home?'Replace water':'Fly','fly');
  }
  function act(task,n){
    if(playing)return;
@@ -128,16 +134,15 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    if(task!=='replay')persist();
    if(run&&typeof run==='object'){
      if(run.result==='over')render(explain(run));
-     else fly(run,entry);
+     else fly(run,entry,task==='replay');
      return;
    }
    render(run);
    if(task==='next')box.querySelector('.pilotTask')?.focus({preventScroll:true});
    else box.querySelector(`[data-flight="${task+(n??'')}"]`)?.focus({preventScroll:true});
  }
- function fly(run,start){
+ function fly(run,start,replay){
    const points=cockpit.points[d.choice],route=R.selected(d),version=++stamp;
-   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    const terms=[...box.querySelectorAll('.addend')];
    const legs=run.used.length+1;
    let step=0,paused=false,elapsed=0,last=0;
@@ -150,13 +155,18 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    tank.setAttribute('role','status');
    const stop=el(foot,'button','','Pause');stop.type='button';
    stop.onclick=()=>{paused=!paused;stop.textContent=paused?'Resume':'Pause'};
-   const skip=el(foot,'button','','Finish');skip.type='button';skip.onclick=finish;
+   const skip=el(foot,'button','','Show result');skip.type='button';skip.onclick=finish;
    function finish(){
      if(version!==stamp)return;
      stamp++;playing=false;delete box.dataset.flying;
      render(explain(run));
    }
-   if(reduced){finish();return}
+   if(reduced()){
+     finish();
+     const steps=readings(run,start);
+     if(steps&&(replay||run.result!=='land'))el(tank,'div','waterSteps',steps);
+     return;
+   }
    function tick(t){
      if(version!==stamp||!box.isConnected)return;
      if(last&&!paused)elapsed+=Math.min(80,t-last);

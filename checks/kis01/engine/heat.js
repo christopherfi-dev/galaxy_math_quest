@@ -31,7 +31,8 @@ const GMQHeat=(()=>{
    if(task==='check'&&stage==='bars'){
      if(d.bars.includes(0))return 'Make a bar for each pipe first.';
      record([...d.bars]);
-     if(matches(d)!==4)return matches(d)+' of 4 bars match. Count the spots again.';
+     const count=matches(d);
+     if(count!==4)return count+' of the 4 bars '+(count===1?'matches':'match')+'. Count the spots again.';
      d.stage='first';
    }
    if(task==='first'&&stage==='first'&&Number.isInteger(n)&&names[n]){
@@ -49,7 +50,9 @@ const GMQHeat=(()=>{
        if(!d.draft)return 'Enter the extra drops first.';
        const value=Number(d.draft);
        record(value);
-       if(value!==gap(d))return value>gap(d)?'Too much water. Check the gap.':'Too little water. Check the gap.';
+       if(value!==gap(d))return value>gap(d)?
+         'Too much water. How many drops are between the tops of the two bars?':
+         'Too little water. How many drops does each step stand for?';
        d.stage=stage==='gap'?'cool':'tested';
      }
    }

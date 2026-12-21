@@ -23,7 +23,7 @@ def run(b,w,h):
         assert p.evaluate('drill')==saved
     shot('start')
     hit('7');hit('send');shot('count')
-    assert 'counted batteries' in p.locator('.apMiss').inner_text()
+    assert 'how many batteries' in p.locator('.apMiss').inner_text()
     hit('2');hit('1');hit('erase');hit('3');reload();hit('2');hit('send');shot('choose')
     assert 'exactly 10 ones' in p.locator('.apTitle').inner_text()
     hit('break100');shot('wrong')

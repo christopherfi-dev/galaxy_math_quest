@@ -68,15 +68,25 @@ function inspectShield(id){
  const j=drills[id],rocks=id==='battle';
  const done=j.step===(rocks?formations.length:3);
  if(!rocks&&done&&!j.job){
-   return say('The first shield held. A cargo ship needs help too.',[
-     ['Next ship',()=>{BackupGrid.next(j);save();openBackup()},true],
-     ['Look back',openBackup],leave]);
+   return say('You finished the Energy Grid task! Want more practice? A cargo ship needs help too.',[
+     ['Cargo ship practice',()=>{BackupGrid.next(j);save();openBackup()},true],
+     ['See my first plan',openBackup],leave]);
  }
  if(!rocks&&j.job===1){
-   return say(done?'“All 24 cells are working. We can take off!”':'The cargo ship is waiting for your backup plan.',[
+   return say(done?'“All 24 cells are working. We can take off!”':
+     j.step===2?'The cargo crew has your plan. Ready to set the dial?':
+     j.step===0?'The cargo crew needs a count of all the shield cells.':'The cargo ship is waiting for your backup plan.',[
      [done?'Look back':'Keep practising',openBackup,true],leave]);
  }
- const text=rocks?'Rocks are heading for a little ship on the screen.':'A mechanic calls from the test ship. “I need to fix section D. Can you keep the shield on?”';
- say(done?(rocks?'The ship made it through all four waves.':'“The backup worked! I can fix D now.”'):text,[
+ const text=rocks?
+   done?'The ship made it through all four waves.':
+   j.review?'Your shield stopped wave '+j.step+'! Ready to see what’s coming next?':
+   j.step||j.digits?'You’re on wave '+(j.step+1)+'. Can you keep the little ship safe?':
+   'Rocks are heading for a little ship on the screen.':
+   j.step===2?'“Your plan is ready. Can you set the dial to start the backup?”':
+   j.step===1?'“D is off. Can you share its cells across the three rows that still work?”':
+   j.digits?'“You started counting our shield cells. Shall we check how many we have?”':
+   'A mechanic calls from the test ship. “I need to fix section D. Can you keep the shield on?”';
+ say(text,[
    [done?'Look back':j.step||j.digits?'Keep practising':'Try it',rocks?openField:openBackup,true],leave]);
 }

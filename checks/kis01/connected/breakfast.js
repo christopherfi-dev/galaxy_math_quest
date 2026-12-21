@@ -56,9 +56,9 @@ function breakfastPlan(){
  return spec;
 }
 function breakfastVisit(){
- if(selected){clearPick();return tSay('There’s a plate on the table.')}
+ if(selected){selected=null;clearPick();return tSay('That didn’t work on the plate. You still have it.')}
  tSay('Someone took one bite of toast and left the rest on the plate.',[
-   ['Look under the table',()=>tSay(s.boot==='found'?'This time you see two boot prints in the crumbs under the table.':'You spot a boot print in the crumbs. Right beside it is a tiny sock print!')],
+   ['Look under the table',()=>tSay(s.boot==='found'?'Two boot prints sit side by side in the crumbs under the table.':'You spot a boot print in the crumbs. Right beside it is a tiny sock print!')],
    ['Leave',()=>{}]]);
 }
 // Provisional furniture. Every foreground object is separate from the painting.

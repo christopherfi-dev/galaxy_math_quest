@@ -33,14 +33,14 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
  board.dataset.step='fraction';
  board.innerHTML=`
   <div class="chance-board">
-    <div class="chance-story">Each card has the same chance in your Shield draw.</div>
+    <div class="chance-story">In a Lucky Draw, each of these ten cards has the same chance.</div>
     <div class="chance-tray" role="group" aria-label="Mark cards as you count">
       ${colours.map(colour=>`
         <button type="button" data-token="${colour}" aria-label="${colour} ${shapes[colour]}" aria-pressed="false">
          ${chanceTokenIcon(colour)}
         </button>`).join('')}
     </div>
-    <div class="chance-question">What fraction of the cards are gold?</div>
+    <div class="chance-question">What fraction of these cards are gold?</div>
     <div class="chance-answer">
       <button type="button" data-field="gold"><strong></strong> Gold</button>
       <span>out of</span>
@@ -56,7 +56,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
       ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-key="${n}">${n}</button>`).join('')}
     </div>
     <div class="chance-tools">
-      <button type="button" data-action="leave">Go back</button>
+      <button type="button" data-action="leave">Back to shields</button>
       <button type="button" data-action="hint">Hint</button>
       <button type="button" data-action="check">Check</button>
     </div>
@@ -92,13 +92,13 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    else if(replace||previous==='0')value=digit;
    else value=previous+digit;
    if(value.length>(active==='percent'?3:2)){
-     feedback.textContent='Tap the box to start again.';
+     feedback.textContent='Tap a number to change it. Then type a new one.';
      return;
    }
    replace=false;
    values[active]=value;
    if(active==='gold'&&value&&!values.total){
-     select('total','Gold '+value+'. Now enter the total.');
+     select('total',value+' gold. How many cards in all?');
      return;
    }
    show();
@@ -112,7 +112,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
      'Yes! '+values.gold+' out of '+values.total+' is the same chance. Here are our cards.':
      'Yes! Here’s your chance of gold.';
    find('.chance-question').innerHTML=`<div class="chance-equation"><span>${gold} out of ${total}</span> = <strong>${gold*10}%</strong></div>`;
-   feedback.textContent='Each card has a 10% chance.';
+   feedback.textContent='10 cards make 100%. Each card is worth 10%.';
    const turn=root.ownerDocument.createElement('button');
    turn.type='button';
    turn.dataset.action='turn';
@@ -127,7 +127,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    before.textContent='Before ';
    find('.chance-equation span').prepend(before);
    find('[data-action="turn"]').remove();
-   const question='What’s the chance of gold now?';
+   const question='What percent of the cards are gold now?';
    find('.chance-story').textContent=question;
    let remaining=swap;
    for(const token of board.querySelectorAll('[data-token]')){
@@ -144,7 +144,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    const percent=answer.querySelector('[data-field="total"]');
    percent.dataset.field='percent';
    percent.innerHTML='<strong></strong>%';
-   select('percent','Count the gold stars again.');
+   select('percent','Get it right to keep the new chances.');
    // Announce the changed tray, including the old chance, without giving the new one.
    percent.setAttribute('aria-description',`Before, ${gold} out of ${total} was ${gold*10} percent. ${question}`);
    percent.focus();
@@ -155,7 +155,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
      if(values.percent===String(newGold))
        return select('percent','Yes, that’s how many stars. What percent is that?');
      if(values.percent!==String(newGold*10))
-       return select('percent','Try again. Count all the stars, even the new ones.');
+       return select('percent','Count all the gold cards. Each one is worth 10%.');
      done=true;
      onSuccess();
      return;
@@ -167,7 +167,7 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
    if(values.total!==String(total)){
      // Make a fresh entry visible, preserving the child's star marks and numerator.
      values.total='';
-     return select('total','Try Total again. Count both rows. Type the whole number.');
+     return select('total','Try Total again. Count all the cards in both rows.');
    }
    example();
  }
@@ -195,5 +195,5 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
      onLeave();
    }
  };
- select('gold','Tap a card to mark it as you count.');
+ select('gold','You can tap each card as you count.');
 }

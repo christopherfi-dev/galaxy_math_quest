@@ -13,7 +13,8 @@ function mountAir(parent,d,save,again){
  function act(key){
    stop();
    if(key==='read'){
-     const u=new SpeechSynthesisUtterance([...root.querySelectorAll('[data-air-say]')].map(e=>e.dataset.airSay).join('. '));
+     const words=[...root.querySelectorAll('[data-air-say]')].map(e=>e.dataset.airSay).filter(Boolean);
+     const u=new SpeechSynthesisUtterance(words.map(s=>/[.!?]$/.test(s)?s:s+'.').join(' '));
      u.rate=.88;u.lang='en';speech.speak(u);speaking=true;return;
    }
    if(key==='again'&&again&&d.stage===6)Object.assign(d,M.fresh((d.run+1)%M.runs.length));
@@ -36,9 +37,10 @@ function mountAir(parent,d,save,again){
      if(!items[i])continue;
      const group=add(row,'div','apLot');
      if(items[i]>4)group.classList.add('apRows');
-     for(let k=0;k<items[i];k++){cell(group,n);spoken.push(n)}
+     for(let k=0;k<items[i];k++)cell(group,n);
+     spoken.push(items[i]===1?'One battery worth '+n:items[i]+' batteries worth '+n+' each');
    }
-   row.dataset.airSay=spoken.join(', ');
+   row.dataset.airSay=spoken.join('. ');
  }
  function paint(key){
    const focus=doc.activeElement?.dataset.air,t=M.prompt(d),f=t.field;
@@ -71,29 +73,31 @@ function mountAir(parent,d,save,again){
      for(let i=0;i<10;i++)cell(group,t.unit);
    }else if(load){
      const aim=add(visual,'div','apTargets');
-     for(const [label,value] of [['Lamp Bot has',t.packed],[t.r?'Air pumps need':'Life support needs',t.need]]){
+     for(const [label,value] of [['In Lamp Bot’s tray',t.packed],[t.r?'Air pumps need':'Life support needs',t.need]]){
        const block=add(aim,'div','apTarget');
        put(block,'apLabel',label);
        put(block,'apValue',value+' units');
      }
      const chosen=add(visual,'div','apAdd');
+     put(chosen,'apLabel','Batteries to add');
      const cells=add(chosen,'div','apTen');
-     if(!f.input)put(cells,'apBlank','Choose a number below.');
+     if(!f.input)put(cells,'apBlank','Choose how many.');
      for(let i=0;i<Number(f.input);i++)cell(cells,t.unit);
    }else if(tray)rack(visual,t.tray,'Lamp Bot’s tray');
-   else rack(visual,t.store,d.stage<3?'Spare batteries':'Batteries left');
-   if(read&&!tray){
-     put(side,'apText',t.r?'Life support is on! Now start the air pumps.':'Test your ship’s spare batteries. Can you get the air moving?');
-   }
+   else rack(visual,t.store,d.stage<3?'Each battery shows its power in units.':'Batteries left');
+   if(tray)put(side,'apText','Lamp Bot started the tray. Save the new '+t.word+' to finish it.');
+   else if(read)put(side,'apText',t.r?'Life support is on! Lamp Bot sent '+M.value(d.sent[0].load)+' units from the rack.':
+     'Life support gives us air to breathe. Can the spare batteries run it and the air pumps?');
    const q=add(side,'div','apAsk');
    const prompt=tray?'How many units are in Lamp Bot’s tray?':
-     read?(t.r?'How many units are left?':'How many units in all?'):
+     read?(t.r?'How many units are left for the air pumps?':'How many units of power are in the rack?'):
      load?'How many '+t.word+' will you add?':'Which battery is worth exactly 10 '+t.word+'?';
    const question=put(q,'apTitle',prompt);
    question.setAttribute('role','status');
    if(read||load){
      const amount=add(q,'output','apAmount',f.input||'?');
-     if(f.input)amount.dataset.airSay='You chose '+f.input+(load?' '+t.word:'');
+     amount.setAttribute('aria-label',load?(t.r?'Tens':'Ones')+' to add':'Units of power');
+     if(f.input)amount.dataset.airSay='You chose '+(f.input==='1'?(load?'one battery worth '+t.unit:'one unit'):f.input+' '+(load?t.word:'units'))+'.';
    }
    const note=put(side,'apNote'+(f.checked&&!f.help?' apMiss':''),M.clue(d));
    note.setAttribute('role','status');
@@ -101,19 +105,23 @@ function mountAir(parent,d,save,again){
      const buttons=add(side,'div','apChoice');
      for(const n of (d.run%2?[10,100]:[100,10])){
        const b=button(buttons,'break'+n,'Break apart');cell(b,n);
-       b.dataset.airSay='Break apart a '+n;
+       b.dataset.airSay='Break apart a battery worth '+n;
      }
    }else{
      const pad=add(side,'div','apPad');
      for(let i=1;i<=10;i++){
        const k=String(i%10===0&&!load?0:i),b=button(pad,k,k);
        if(load)b.setAttribute('aria-pressed',String(f.input===k));
+       if(load&&i===10){
+         b.setAttribute('aria-keyshortcuts','0');
+         b.title='Press 0 to choose 10';
+       }
      }
      const bar=add(side,'div','apBar');
      if(read)button(bar,'erase','⌫').setAttribute('aria-label','Erase a digit');
      const count=Number(f.input);
-     const label=count===1?(t.r?'ten':'one'):t.word;
-     const send=button(bar,'send',tray?'Check tray':read?'Check power':count?'Add '+count+' '+label:'Add batteries','apGold');
+     const label=count===1?'Add a battery worth '+t.unit:count?'Add '+count+' '+t.word:'Add batteries';
+     const send=button(bar,'send',tray?'Check tray':read?'Check power':label,'apGold');
      send.disabled=!f.input||f.checked;
    }
    if(focus)root.querySelector('[data-air="'+focus+'"]')?.focus({preventScroll:true});

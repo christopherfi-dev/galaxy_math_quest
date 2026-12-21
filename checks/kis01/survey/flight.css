@@ -43,6 +43,7 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
  border-color:#ffebaf;font-size:19px;min-width:100px}
 .starPilot .pilotInfo{flex:1;text-align:center;font-size:17px;color:#dceafa;text-wrap:balance}
 .starPilot .pilotInfo.notice{color:#ffdc8a}
+.starPilot .waterSteps{font-size:15px;color:#9cf4df;text-wrap:balance}
 .starPilot[data-flying] .pilotInfo{font-size:21px;color:#97f8e3}
 .starPilot[data-flying] .skyKeys{opacity:.42}
 .starPilot .tripRows,.starPilot .starGuide{display:grid;gap:8px}

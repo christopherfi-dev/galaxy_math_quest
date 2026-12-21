@@ -34,12 +34,12 @@ const decor={
  dock:['#247e98','docking','Jo checks the shuttle. Earth needs pilots. Try the ship or explore.'],
  mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
  survey:['#157f75','observatory','Kit is on a lunch break. Sal left a jar here and is calling from Navigation Bay.'],
- launch:['#385ab9','control','The practice cannons are next to the flight desk.'],
+ launch:['#385ab9','control','Nia wants to know when you’ll hold your fire. Try the practice cannons by the desk.'],
  nav:['#48479b','map','Pilots plan routes here. The lift carries supplies to Power.'],
- shield:['#1f759c','power','The crew tests shields here. Look closely at the equipment.'],
+ shield:['#1f759c','power','The crew needs to switch off part of a shield. Can you keep the ship safe?'],
  engine:['#b45032','engine','Pip checks the plugs and hot pipes. Talk to Pip or look for Pip under Actions.'],
- weapons:['#a93959','hangar','Count the supplies or practise aiming.'],
- power:['#37775a','power','The crew keeps the lights and air on.'],
+ weapons:['#a93959','hangar','What happens if you fire just one cannon on Nia’s model ship?'],
+ power:['#37775a','power','The air pumps need power. Can you get them running?'],
  club:['#8c582b','living','Look at the old photos. Who has been here before?'],
  tunnel:['#345362','entry','Small boots have been here.'],
  store:['#76475a','living','Someone kept more than spare parts here.']
@@ -51,7 +51,7 @@ const doors={
  east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
 };
 const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
-const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'map',fuel:'gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'flight map',fuel:'gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map',racks:'supply racks',alloc:'robot battery bench',blocks:'spare batteries',cups:'silver cup',frame:'crew photo',shore:'shore photo'};
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){
@@ -83,7 +83,7 @@ function floorPlan(){
    if(id==='dock'){
      dockBlocks(r);
      const [,y,w,h]=layout.dock.loose;
-     r.spots.push({id:'pushed',name:'crate',text:'The crate is beside the steps.',
+     r.spots.push({id:'pushed',name:'crate on the floor',words:['crate'],text:'The crate is beside the steps.',
        when:()=>!!s.moved,box:[crateLeft,y,crateLeft+w,y+h],stand:[470,617],face:'front'});
      // Both older layouts had empty floor under the landing gear and Jo.
      // An original save may also have feet where the pushed crate now rests.
@@ -104,6 +104,9 @@ function floorPlan(){
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
+     const originalLabel=original.spots.find(p=>p.id===key)?.name.toLowerCase();
+     if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
+     if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
      if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
@@ -115,8 +118,9 @@ function floorPlan(){
      const {dx,dy,to}=edge.exit;
      const [box,stand,,face]=sill(id,dir);
      const [,enter,walkIn]=sill(to,{north:'south',south:'north',west:'east',east:'west'}[dir]);
-     const name=({loose:'crate',door:'blue door',trail:'footprints'})[gates[edge.id]]||names[to].toLowerCase();
+     const name=({loose:'crate on the floor',door:'blue door',trail:'footprints'})[gates[edge.id]]||names[to].toLowerCase();
      const spot={id:edge.id,inspectable:!!gates[edge.id],box,stand,face,name,text:'The way is closed.',exit:{to:destination(to),dx,dy,enter,walkIn}};
+     if(edge.id==='dock_tunnel')spot.words=['crate','loose crate'];
      if(dir==='north'){
        r.doors={rear:{box:[855,124,1145,450],seam:[[1000,124],[1000,450]],arriveAt:stand}};
        spot.door='rear';
@@ -132,15 +136,16 @@ function floorPlan(){
  };
  for(const [from,{to,box,stand,face,dy,inside}] of Object.entries(ladder)){
    rooms[destination(from)].spots.push({id:from+'_grille',name:'grille',words:['vent','panel'],
-     text:'A metal grille.',inspectable:true,box,stand,face,
+     text:'A metal cover with narrow gaps.',inspectable:true,box,stand,face,
      exit:{shortcut:true,to:destination(to),dx:0,dy,enter:ladder[to].stand,walkIn:inside}});
  }
  return {id:'kis-connected-01',layout:3,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
    get mission(){return missionText()},
    get control(){
-     if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'To talk to Sal, tap the jar. '+engineClue();
+     if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'Sal left a jar here. Tap it if you want to ask about the island.';
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
+     if(['nav','power','weapons','launch'].includes(s.room))return 'You can practise here. '+missionText();
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return 'For an engine, meet Pip in Engine Bay. For a shield, help Shuttle 3 at the dock.';
    },hint:'Look around.'};

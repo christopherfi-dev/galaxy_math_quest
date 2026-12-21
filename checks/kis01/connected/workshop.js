@@ -9,8 +9,8 @@ function withWorkshop(spec){
  return spec;
 }
 Object.assign(things,{
- wrench:'A wrench. The open end fits around a bolt.',
- ventchip:'A little star chip from the vent in the Dock.'
+ wrench:'The open end of this wrench fits around a bolt.',
+ ventchip:'A little star to remember the vent you opened at the dock.'
 });
 const wrenchIcon=roomArt.sizes?stamp('C5_3'):path('M58 18Q67 7 82 11L68 26L72 37L83 41L95 27Q99 53 73 55L42 86Q28 100 15 87Q3 74 18 61L51 34Q51 23 58 18Z','#bbe0eb',ink,4)+
  path('M26 72L56 45','none','#487493',7)+circle(23,78,6,ink);
@@ -57,7 +57,7 @@ function talkRobot(){
  say('The robot beeps. “Hello! My arm won’t lift.”',[
    ['Look at the arm',()=>say('The arm hangs down. A bolt sticks out at the top.',[
      ['Can you move?',()=>say('“I can roll. I can’t wave.”')],leave])],
-   ['Talk to the robot',()=>say('“I waved at every ship today. Then my arm went clunk!”')],leave]);
+   ['What happened to your arm?',()=>say('“I waved at every ship today. Then my arm went clunk!”')],leave]);
 }
 function workshopAction(id){
  const action={wing:wingDoor,dockvent:inspectVent,robot:talkRobot}[id];

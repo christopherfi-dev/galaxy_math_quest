@@ -63,7 +63,7 @@ function fuelChart(random=Math.random) {
    const id=task(f),correct=expected(r,f),ok=value===correct;
    f.attempts.push({task:id,value,ok,helped:f.helps.includes(id)});
    if(!ok){
-     if(f.stage==='ask')return f.tank===need(r,f)?'You can land with an empty tank.':'Compare the two gauges.';
+     if(f.stage==='ask')return f.tank===need(r,f)?'You can land with an empty tank.':'Compare “In tank” with “Fuel needed”. Is there enough?';
      if(f.stage==='mark')return 'Where did your ship stop? Check the map.';
      if(f.stage==='short')return 'Count up from your fuel to the amount you need.';
      if(f.stage==='fill')return 'The pump puts fuel into your tank. Check the two amounts.';

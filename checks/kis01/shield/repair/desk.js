@@ -32,11 +32,28 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const keys=['1','2','3','4','5','6','7','8','9','clear','0','back'];
  function read(){
    stop();
-   const levels=state.phase==='find'||state.phase==='balance'?state.levels.join(', ')+'. ':'';
-   const stock=state.phase==='share'&&state.method==='tap'?R.remaining(state)+' left. New units, '+state.groups.join(', ')+'. ':'';
-   const options=state.phase==='share'&&state.method==='choose'&&!help?' Tap to share, or enter a number. ':'';
-   const words='Now '+R.sum(state.levels)+'. Full 95. '+levels+$('.sr-info').innerText+' '+stock+options+msg.innerText;
-   const u=new SpeechSynthesisUtterance(words);u.lang='en';u.rate=.88;audio.speak(u);
+   const {phase,method,digits,from}=state;
+   const words=[$('.sr-context').textContent,'Shuttle 3 has '+R.sum(state.levels)+' units out of '+R.full+'.'];
+   if(phase==='find'||phase==='balance'||phase==='share'&&method==='tap'){
+     if(phase==='share'){
+       const left=R.remaining(state);
+       words.push('You have '+left+(left===1?' repair unit':' repair units')+' left to share.');
+     }
+     for(const section of root.querySelectorAll('.sr-sector')){
+       words.push(section.getAttribute('aria-label')+'.');
+       if(+section.dataset.sector===from)words.push('You chose this section.');
+     }
+   }
+   words.push($('h3').textContent);
+   if(!help&&phase==='share'&&method==='choose')words.push('Tap to share, or enter a number.');
+   if(!help&&R.entry(state)&&digits)words.push('You entered '+digits+(+digits===1?' unit':' units')+
+     (phase==='order'?' for the whole shield.':' to add to each section.'));
+   const equations=root.querySelectorAll('.sr-result span,.sr-changes span');
+   if(equations.length){
+     for(const line of equations)words.push(line.textContent.replace('×','times').replace('−','minus').replace('+','plus').replace('=','equals')+'.');
+   }
+   if(!msg.querySelector('.sr-changes'))words.push(msg.textContent);
+   const u=new SpeechSynthesisUtterance(words.join(' '));u.lang='en';u.rate=.88;audio.speak(u);
  }
  voice.hidden=!audio||!window.SpeechSynthesisUtterance;
  voice.onclick=read;
@@ -44,7 +61,8 @@ function mountRepair(root,state,{write,leave,replay,check}){
  back.onclick=()=>{stop();leave?.()};
  hint.onclick=()=>{stop();help=true;check?.('help');draw()};
  function note(){
-   msg.textContent=state.notice;
+   const other=state.phase==='share'&&(state.method==='tap'?state.digits:state.method==='number'&&R.sum(state.groups));
+   msg.textContent=state.notice||(other?'Your other plan is saved. Tap Send energy to use this one.':'');
    if(!state.notice&&state.phase==='balance'&&state.from===null&&state.moves.length){
      const [giver,receiver]=state.moves[state.moves.length-1].map(i=>state.levels[i]);
      const change=window.document.createElement('span');
@@ -59,7 +77,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    if(out)out.textContent=state.digits||'?';
  }
  function type(k){
-   R.key(state,k);write(state);note();
+   stop();R.key(state,k);write(state);note();
  }
  function switchTo(which){
    stop();R.method(state,which);write(state);draw();root.focus({preventScroll:true});

@@ -85,6 +85,7 @@ dialog#closeLook:has(.ap){width:min(1010px,98vw);max-height:99dvh;padding:13px 1
 @media(max-height:700px) and (max-width:875px){
  #closeLook .ap{--gap:5px;--u:min(8vw,31px);--pad:5px}
  .apArt{max-width:310px;justify-self:center;width:100%;border-radius:13px}
+ .apread .apArt{max-width:230px}
  .apStatus,.apLabel{font-size:14px}
  .apRack{gap:6px}
  .apText,.apNeed{font-size:16px}
@@ -113,7 +114,7 @@ dialog#closeLook:has(.ap){width:min(1010px,98vw);max-height:99dvh;padding:13px 1
 .apTarget+.apTarget .apValue{color:#ffe18c}
 .apAdd{border-radius:13px;background:#081b32;border:1px dashed #619ab7;padding:9px 5px}
 .apBlank{font-size:17px;color:#b6d5ed}
-.apAdd .apTen{min-height:var(--u)}
+.apAdd .apTen{min-height:var(--u);margin-top:5px}
 .aptray .apAmount,.apload .apAmount{flex-shrink:0}
 .aptray .apTitle,.apload .apTitle{font-size:clamp(20px,2.4vw,26px)}
 @media(max-width:600px){

@@ -13,7 +13,7 @@ const kisTab=(()=>{
    const dialog=document.createElement('dialog');
    dialog.id='kisPaused';
    dialog.setAttribute('aria-label','A newer save');
-   dialog.innerHTML='<h2>Game paused</h2><p>You played in another tab. Open your latest save here to keep playing.</p><button>Open latest save</button>';
+   dialog.innerHTML='<h2>Game paused</h2><p>Your game changed in another window or tab. Open your latest save to keep playing.</p><button>Open latest save</button>';
    dialog.oncancel=e=>e.preventDefault();
    dialog.querySelector('button').onclick=()=>location.reload();
    document.body.append(dialog);

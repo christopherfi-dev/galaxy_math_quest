@@ -2,11 +2,12 @@
 // actions can replace a group, change the prediction or finish the check.
 const GMQMat=(()=>{
  const total=35, sample=[10,10,9,3,3];
- const tools=['My group','Add 1','Take 1 back'];
+ const tools=['Set group size','Add 1','Take 1 back'];
  const fresh=()=>({total,seen:false,groups:[0,0,0,0,0],digits:'',tool:tools[0],done:false});
  const left=m=>total-m.groups.reduce((sum,n)=>sum+n,0);
  function feedback(m){
-   if(left(m)===total)return 'Tap a section to place your group. Or try Add 1.';
+   if(left(m)===total)return m.tool===tools[0]&&+m.digits?
+     'Tap a section to set its size. Or try Add 1.':'Choose Add 1 and tap a section, or set a group size.';
    if(left(m))return 'There are still tokens in the pile. Can you use them all?';
    if(!m.groups.every(n=>n===m.groups[0]))return 'Some sections have more. How could you move a token?';
    if(!m.digits)return 'Count one section. How many are in it?';
@@ -14,6 +15,8 @@ const GMQMat=(()=>{
    return '';
  }
  function restore(d){
+   // Earlier mats stored the old button label with the child's groups.
+   if(d?.tool==='My group')d={...d,tool:tools[0]};
    if(!d || d.total!==total || d.seen!==true || !tools.includes(d.tool) ||
       typeof d.digits!=='string' || !/^\d{0,2}$/.test(d.digits) ||
       !Array.isArray(d.groups) || d.groups.length!==5 ||
@@ -24,7 +27,7 @@ const GMQMat=(()=>{
    if(m.done || !m.seen || !Number.isInteger(i) || i<0 || i>=5)return;
    const n=m.groups[i], pile=left(m);
    if(m.tool===tools[0]){
-     if(!+m.digits)return 'Choose your group size first. Or try Add 1.';
+     if(!+m.digits)return 'Choose a number above 0. To remove a token, use Take 1 back.';
      if(+m.digits===n)return 'That section already has your group.';
      if(+m.digits>pile+n)return 'There are too few tokens left for that group.';
      m.groups[i]=+m.digits;

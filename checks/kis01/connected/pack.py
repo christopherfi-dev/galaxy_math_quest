@@ -10,6 +10,9 @@ from draw import draw_script
 
 def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,painted=False):
     html=source(client).replace('trail-demo-gmq-', 'gmq-rehearsal-kis-connected-01-')
+    if painted:
+        from card_language import adapt
+        html=adapt(html)
     def once(old,new):
         nonlocal html
         assert html.count(old)==1,old
@@ -92,7 +95,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
          "if (READ.open || widget || FLY || MENU.open || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }")
     once("why: c.why, whyHead: 'How you got it'", """why: n>1 ? [...new Set(owned().filter(k=>k.id===c.id).map(k=>k.why).filter(Boolean))].join(' ') : c.why, whyHead: 'How you got it'""")
     once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
-         'Finish an Engine or Shield task to earn a battle card. You can find cards in secret places too.')
+         'Finish an Engine or Shield task to earn a battle card. Explore KIS for hidden cards too. You can collect cards here and read what they do.')
     if painted:
         once('placeholder="like: push crate"','placeholder="Try typing map"')
         once("'like: push crate'", "'Try typing map'")
@@ -126,7 +129,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     source_js=source_js[:a]+(here/'cargo.js').read_text()+source_js[b:]
     adapter+='\n'+'\n'.join((lift/f).read_text() for f in ('model.js','crates.js','desk.js'))
     for old,new in [
-      ('...photos,leave]',"...photos,['Scout’s photo',askBeaAboutSignal],leave]"),
+      ('...photos,leave]',"...photos,['What about Scout?',askBeaAboutSignal],leave]"),
       ('localStorage.setItem(key,JSON.stringify(s))', 'kisTab.store(key,JSON.stringify(s))'),
       ('spec=definition()', 'spec=withWorkshop(definition())'),
       ("key='kis-between-flights-v1'", "key='kis-connected-story-01'"),

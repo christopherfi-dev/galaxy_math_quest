@@ -16,7 +16,9 @@ function signalFace(){
 }
 function inspectSignal(){
  const d=signalLog,done=!GMQSignal.remaining(d);
- say(!d.opened?'Scout is missing. Its last photo is on the flight map.':done?'The star marks Scout’s last message. We still haven’t heard from Scout.':'Your star map is still open.',[
+ say(!d.opened?'Our little drone Scout is missing. Its last photo is here on the flight map.':
+   done?'The star marks where Scout took the last photo. We haven’t heard from Scout since.':
+   (d.stops.length?'Your marks are still on Scout’s map. ':'Scout’s map is ready. ')+'Where did Scout take the last photo?',[
    [!d.opened?'Look closer':done?'Look back':'Keep tracing',()=>{
      say('Scout’s last photo');
      signalView=mountSignal(panel(),d,()=>{
@@ -27,7 +29,7 @@ function inspectSignal(){
 function askBeaAboutSignal(){
  const d=signalLog;
  const line=GMQSignal.remaining(d)?
-   '“Scout sent us a photo every month. I keep hoping another one will come.”':
+   '“Our little drone Scout sent us a photo every month. You can see the last one on the flight map in Navigation Bay. I keep hoping another one will come.”':
    '“Thanks for marking that star. I’ll keep listening for Scout.”';
  say(line,[['Back',bea],leave]);
 }

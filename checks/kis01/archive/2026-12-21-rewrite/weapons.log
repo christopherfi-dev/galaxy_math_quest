@@ -1,0 +1,28 @@
+Final panel checks
+PASS 390 racks first, revealed share
+PASS 390 wall first, supplied share
+PASS 1024 racks first, revealed share
+PASS 1024 wall first, supplied share
+PASS 768 racks first, revealed share
+PASS 768 wall first, supplied share
+Heat component checks after phone changes
+1024 target {'x': 513.1875, 'y': 180.484375, 'width': 111.953125, 'height': 44.921875}
+PASS 1024 768 return, errors, optional guide, 6 vs 12, new scan
+768 target {'x': 385.453125, 'y': 269.578125, 'width': 85.875, 'height': 54}
+PASS 768 1024 return, errors, optional guide, 6 vs 12, new scan
+390 target {'x': 47.703125, 'y': 321.109375, 'width': 80.140625, 'height': 33.75}
+PASS 390 844 return, errors, optional guide, 6 vs 12, new scan
+Initial wording candidate, stand-alone wall
+390 live [390, 844]
+390 finished 4 + 9 + 8 + 4 + 7 = 32
+768 live [768, 1024]
+768 finished 4 + 9 + 8 + 4 + 7 = 32
+1024 live [1024, 768]
+1024 finished 4 + 9 + 4 + 9 + 8 = 34
+Real clock: refreshed once, hit once, then ended
+PASS
+Initial wording candidate, walking guest in Chromium 1024 x 768
+PASS heat
+PASS plugs
+PASS racks
+PASS target-other

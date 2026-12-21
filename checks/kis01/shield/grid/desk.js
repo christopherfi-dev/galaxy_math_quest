@@ -21,7 +21,13 @@ function mountGrid(root,m,{write,leave,replay,check}){
  voice.onclick=()=>{
    stop();
    const labels=Array.from(rack.children,b=>b.getAttribute('aria-label')).join('. ');
-   const words=[intro.textContent,prompt.textContent,labels,notice.textContent].join(' ');
+   const choosing=m.step===1&&m.method==='choose';
+   const entry=m.step===2?'The dial is set to '+m.digits+'.':
+     'You entered '+m.digits+(+m.digits===1?' cell':' cells')+(m.step===1?' in each working row.':' in all.');
+   const words=[intro.textContent,labels+'.',prompt.textContent,
+     !help&&choosing?'Move cells or enter a number.':'',
+     !help&&m.digits&&(m.step!==1||m.method==='number')?entry:'',
+     notice.textContent].filter(Boolean).join(' ');
    const say=new SpeechSynthesisUtterance(words);
    say.lang='en';say.rate=.88;audio.speak(say);
  };
@@ -34,7 +40,8 @@ function mountGrid(root,m,{write,leave,replay,check}){
    stop();G.method(m,kind);write(m);render();
  }
  function updateEntry(){
-   notice.textContent=m.notice;
+   const other=m.step===1&&(m.method==='tap'?m.digits:m.method==='number'&&m.moves.length);
+   notice.textContent=m.notice||(other?'Your other plan is saved. Tap Check plan to try this one.':'');
    const out=$('output');
    if(out)out.textContent=m.digits||'?';
    if(m.step===2&&!help){
@@ -73,13 +80,14 @@ function mountGrid(root,m,{write,leave,replay,check}){
      const row=window.document.createElement(action?'button':'div');
      const n=blue+gold;
      row.className='eg-row '+style;
-     const label=name==='D off'?'D is off. '+gold+' gold cells left to move':
+     const label=name==='D off'?'D is off. '+gold+(gold===1?' gold cell':' gold cells')+' left to move':
        name+', '+n+' cells'+(gold&&(m.step!==2||help)?', including '+gold+' gold':'')+(action?'. Add a cell':'');
      row.setAttribute('aria-label',label);
      const cells=Array.from({length:n},(_,i)=>'<i class="eg-cell'+(i>=blue?' eg-new':'')+'"></i>').join('');
      row.innerHTML='<strong>'+name+'</strong><span class="eg-cells">'+cells+'</span>'+
        (action?'<span class="eg-add">+</span>':name==='D off'&&!n?'<span class="eg-none">Empty</span>':'');
      if(action){row.type='button';row.onclick=action}
+     else row.setAttribute('role','img');
      rack.append(row);
    }
    if(m.step===2){
@@ -106,7 +114,8 @@ function mountGrid(root,m,{write,leave,replay,check}){
    else line('D off',0,0,'eg-off');
  }
  function numberPad(){
-   work.innerHTML='<div class="sr-equation"><span>'+(m.step?'Each row':'In all')+'</span><output aria-label="Cells">?</output></div><div class="sr-grid"></div>';
+   work.innerHTML='<div class="sr-equation"><span>'+(m.step?'Each row':'In all')+'</span><output>?</output></div><div class="sr-grid"></div>';
+   $('output').setAttribute('aria-label',m.step?'Cells in each working row':'Cells in all');
    if(m.step)button($('.sr-equation'),'Move cells',()=>choose('tap'));
    for(const k of ['1','2','3','4','5','6','7','8','9','clear','0','back']){
      const b=button($('.sr-grid'),k==='back'?'⌫':k==='clear'?'Clear':k,()=>type(k));
@@ -156,12 +165,14 @@ function mountGrid(root,m,{write,leave,replay,check}){
      mode==='number'?['Share all 12 cells equally across A, B and C.','How many cells in each row?']:
      ['D is off. Its 3 cells still work.','Share all 12 cells equally across A, B and C.'],
      ['Each row will have 4 cells. Look at row A.','How many extra cells for A? Set the dial.'],
-     ['Each row has 1 more cell. All 12 are working.','Backup on! The shield held.']
+     ['Each row has 1 more cell. All 12 are working.','“The shield held! I can fix D now.”']
    ];
    const hints=[
      ['Each blue block is one cell.','Count one row at a time. Include D.'],
-     cargo?['The blue cells stay in place.','Give each row one gold cell. Repeat until D is empty.']:
-       ['Each blue cell stays in its row.','Move the gold ones so each row has the same number of cells.'],
+     mode==='tap'&&m.moves.length?
+       ['Compare rows A, B and C.',G.loose(m)?'Which row needs a cell? You can go back and use Undo.':
+         'Do the rows match? Go back to check your plan or use Undo.']:
+       ['The blue cells stay in place.','Share D’s cells equally. How many cells will each row have?'],
      ['Look at row A.','Match the blue cells. Which cells are new?']
    ];
    const [why,what]=help?hints[s]:text[s];
@@ -170,7 +181,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
    drawRows();work.replaceChildren();
    hint.hidden=help||s===3;
    send.hidden=!help&&(mode==='choose'||(s===3&&cargo&&!replay));
-   send.textContent=help?'Back to grid':['Check total','Check plan','Start backup',cargo?'Try again':'Next ship'][s];
+   send.textContent=help?'Back to grid':['Check total','Check plan','Start backup',cargo?'Try again':'Cargo ship practice'][s];
    if(help)notice.textContent='';
    else{
      if(s===0||mode==='number')numberPad();

@@ -17,8 +17,8 @@ function coolingFace(){
 }
 function inspectHeat(){
  const ready=GMQHeat.cool(scan);
- const label=scan.stage==='double'?'Keep testing':ready?'Look back':scan.started?'Keep scanning':'Scan pipes';
- say(ready?coolReport:'The engine is hot. Water cools the pipes.',[
+ const label=scan.stage==='double'?'Continue optional test':ready?'Look back':scan.started?'Keep scanning':'Scan pipes';
+ say(ready?coolReport:'The engine is hot. Can you work out how much water each pipe needs to cool down?',[
    [label,()=>{
      scan.started=true;save();say('Heat scan');
      mountHeat($('actions'),scan,changed=>{

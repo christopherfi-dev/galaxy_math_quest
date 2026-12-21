@@ -33,6 +33,8 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
  make('div','die',pcb);
  const cables=make('div','cables',pcb);
  const format=n=>n.toLocaleString('en-US');
+ pcb.setAttribute('role','group');
+ pcb.setAttribute('aria-label','Wire the number '+format(b.n)+'.');
  function connect(end){
    const error=W.tap(b,end);hint=false;paint(error);saveBoard();
  }
@@ -51,7 +53,7 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
  const test=make('button','gold checkPower',bar,'Switch on');
  help.type=test.type='button';
  let hint=false,ignore=false,drag=null;
- const start='Tap a digit, then its value. Tap a wire end to unplug it.';
+ const start='Tap a digit in the middle. Then tap its value on the edge.';
  function pathFor(i,v){
    const [x,y]=spots.get(-1-i),[u,w,side]=spots.get(v);
    if(side==='bottom')return 'M'+x+' '+y+'C'+x+' '+(353+i*13)+' '+u+' '+(360+i*10)+' '+u+' '+w;
@@ -78,7 +80,9 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
      k.style.setProperty('--lead',colors[i]||'#fff');
      k.disabled=b.powered;
      k.setAttribute('aria-pressed',String(i>=0||id===b.pending));
-     k.setAttribute('aria-description',i>=0?'Digit '+ds[i]+' wired to '+format(b.links[i]):id===b.pending?'Selected':'Free');
+     const state=id===b.pending?'Selected':'Free';
+     k.setAttribute('aria-description',i>=0?'Digit '+ds[i]+' wired to '+format(b.links[i]):
+       b.parked.includes(id)?'Earlier choice. '+state:state);
    }
    draw();
    root.classList.toggle('powered',b.powered);
@@ -88,9 +92,12 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
    else if(hint){
      const [a,c,d]=[2,3,4,5,6,7,8,9,1].filter(n=>!ds.includes(n));
      status.textContent='In '+a+c+d+', the '+c+' means '+c+'0. In '+a+d+c+', it means '+c+'.';
-   }else status.textContent=msg||(b.pending!==null?(b.pending<0?'Now tap its value.':'Now tap the digit.') :
-     b.parked.length?'Dots show your saved wires. Choose where they go.':
-     b.links.every(Boolean)?'Ready to test? Tap Switch on.':b.links.some(Boolean)?start:caption||start);
+   }else if(msg)status.textContent=msg;
+   else if(b.pending!==null)status.textContent=b.pending<0?'You picked the digit '+ds[-b.pending-1]+'. Tap its value.':
+     'You picked '+format(b.pending)+'. Tap the digit worth that much.';
+   else if(b.links.every(Boolean))status.textContent='Ready to test? Tap Switch on.';
+   else if(b.parked.length)status.textContent='Dots show values you picked before. You can change them.';
+   else status.textContent=b.links.some(Boolean)?'Tap a digit, then its value. Tap a wire end to unplug it.':caption||start;
  }
  help.onclick=()=>{hint=!hint;if(hint)b.helped=true;paint();saveBoard()};
  test.onclick=()=>{hint=false;const msg=W.test(b);paint(msg);saveBoard();if(b.powered)powered()};

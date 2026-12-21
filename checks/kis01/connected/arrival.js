@@ -12,14 +12,14 @@ function inspectBoxes(){
  picture(art('stack',s));
 }
 function meetJo(){
- const ship=['Your first ship?',()=>say('“The Flying Pan! We made it out of two chairs.”',[
+ const ship=['What was your first ship?',()=>say('“The Flying Pan! We made it out of two chairs.”',[
    ['Did it fly?',()=>say('“We pretended it could fly. My helmet was a pot!”',[['Back',meetJo],leave])],
    ['Who flew with you?',()=>say('“Pip and Nia. They got the two real helmets!”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
- const lesson=['How do I fly mine?',()=>say('“You need five parts to fly. Finish three tasks to earn each part. You choose where to start.”',[
+ const lesson=['How can I fly my ship?',()=>say('“You’ll need five parts to fly. Today you can earn an Engine Core and a Shield Generator. Each takes three tasks.”',[
    ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
    ['How do I earn an engine?',()=>say(engineClue(),[['Back',meetJo],leave])],
-   ['How can I help?',()=>say(shieldClue(),[['Back',meetJo],leave])],
+   ['What about my shield?',()=>say(shieldClue(),[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const knock=['Why two taps?',()=>{
    s.knowsKnock=true;save();
@@ -40,25 +40,28 @@ function meetJo(){
      [['Back',meetJo],leave]);
    }]);
  }
- if(choices.length)choices.push(['More questions',()=>say('“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
- else choices.push(ship,knock,lesson);
  signalJo();
  // Remember the highest milestone even if the cadet has learnt the knock.
  // Keep both the souvenir and the radio conversation available.
- const b=engineCourse.state();
- const progress=b.added&&S.pv?.Shield?'“Two parts on your ship! Can you start the engine and test the shield?”':
+ const a=shieldCourse.state(),b=engineCourse.state();
+ const progress=b.added&&a.added?'“Two parts on your ship! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
-   b.added?'“Your Engine Core is in place! You’ll need a shield to fly past rocks.”':
+   b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
+   b.added&&shieldCourse.count()===3?'“Your Engine Core is in place! Coach Rae has your shield in Shield Bay.”':
+   b.added?'“Your Engine Core is in place! You can test it here on the pad.”':
    engineCourse.count()===3?'“You earned your Engine Core! Go see Pip in Engine Bay.”':
-   S.pv?.Shield?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':
-   S.kisShield?.choice?'“Let’s see that new shield! Take it over to your ship.”':
+   a.added?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':
+   a.choice?'“Let’s see that new shield! Tap your ship to add it.”':
    shieldCourse.count()===3?'“You earned your Shield Generator! See Coach Rae in Shield Bay.”':
    S.done.calib&&S.done.grid?'“You fixed Shuttle 3 and started the backup! Can you stop a whole shower of rocks?”':
    S.done.calib?'“Thanks for fixing Shuttle 3! Do you know how to keep a shield on during a repair?”':
    S.done.grid?'“The backup is running! Can you help Shuttle 3? A rock hit its shield.”':
    S.done.battle?'“You stopped those rocks! Can you fix the damage on Shuttle 3?”':'';
- const greeting=card?card.line+(progress?' '+progress:''):
-   progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
+ // When Jo greets the cadet about the card, keep the ship news on a
+ // separate turn. Even with every topic found, each page has five choices.
+ if(choices.length)choices.push(['More questions',()=>say(card&&progress?progress:'“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
+ else choices.push(ship,knock,lesson);
+ const greeting=card?.line||progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
  say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 function inspectPad(){
@@ -70,10 +73,12 @@ function inspectPad(){
 }
 function inspectSharing(){
  const action=mat.done?'Look back':mat.seen?'Keep practising':'Try it';
- say('Practise sharing energy across five sections of a shield.',[
+ say(S.done.calib?'You’ve already helped Shuttle 3. You can practise sharing tokens on the mat for fun.':
+   'You can practise sharing tokens on the mat. Repairing Shuttle 3 counts as one Shield task.',[
    [action,openMat,true],
-   ['Show an example',()=>say('You have 35 tokens. Share them equally across the five parts. How many tokens go on each part?',[
-     ['Back',inspectSharing],leave])],leave]);
+   ['See a practice question',()=>say('Your shield has five sections. If you share 35 tokens equally, how many tokens go on each section?',[
+     ['Back',inspectSharing],leave])],
+   [S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],leave]);
 }
 function inspectShip(){
  const choices=[[S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],['Look under the wing',wingDoor]];
@@ -88,9 +93,9 @@ function inspectShip(){
    if(a.choice)parts.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true),true]);
    const status=!b.added?'Pip saved the '+name+' for '+b.ship+'. Add it here?':
      a.choice&&!a.added?'You have your shield. Add it to '+b.ship+'?':
-     b.ship+' · '+b.count+' of 5 parts added. Try a test on the pad.';
+     (S.ship||'Your ship')+' · '+b.count+' of 5 parts added. Want to try a test on the pad?';
    if(parts.length+choices.length>4){
-     return say(status,[...parts,['More',()=>say('What else would you like to try?',[...choices,leave])],leave]);
+     return say(status,[...parts,['Shuttle 3 and more',()=>say('What else would you like to try?',[...choices,leave])],leave]);
    }
    return say(status,[...parts,...choices,leave]);
  }
@@ -139,7 +144,7 @@ function dockEngine(add){
  if(!a.added)return inspectShip();
  const i=a.choice.i,name=PVER['Engine Core'][i][0];
  drawStatus();
- const status=add?'You added the '+name+' to '+a.ship+'!':'The engine starts! '+a.ship+' stays on the pad.';
+ const status=add?'You added the '+name+' to '+a.ship+'!':'The engine starts! '+(S.ship||'Your ship')+' stays on the pad.';
  lines=[...lines.slice(-3),{text:status}];drawLog();
  say(status,[[add?'Test my engine':'Test again',()=>dockEngine(false),true],leave]);
  const scene=document.createElement('div');

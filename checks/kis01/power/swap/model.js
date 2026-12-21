@@ -39,17 +39,22 @@ const GMQSwap=(()=>{
    d.attempts[d.stage].push({n,seen:d.viewed[d.stage]});
    d.checked=true;d.won=n===answer;d.done=d.won&&d.stage===2;
  }
+ function comparison(n,unit,answer){
+   const worth=n===1?'One battery gives '+unit+' unit'+(unit===1?'':'s'):
+     n+(unit===1?' ones':' tens')+' give '+(n*unit)+' units';
+   return worth+'. That’s '+(n<answer?'too little':'too much')+' power.';
+ }
  function note(d){
    const {unit,large,loose,size,power,answer}=current(d),n=Number(d.input);
    if(d.won)return n+' × '+unit+' = '+power+' units of power.';
    const word=unit===1?'ones':'tens';
    if(!d.checked)return d.opened?'Each '+size+' gives you 10 '+word+'.':d.stage===0?'Swap the 10. Keep the other ones.':'Include the tens the robot already has.';
    if(unit>1&&n===power)return 'That’s the power. How many tens make it?';
-   if(n===large+loose)return d.opened?'Each pack gives 10 '+word+'.':'You counted batteries. Try “Break apart”.';
-   if(n===loose)return 'You counted the small ones. Add the '+size+(large===2?'s.':'.');
+   if(n===large+loose)return d.opened?'Each pack gives 10 '+word+'.':'The batteries come in two sizes. Try “Break apart”.';
+   if(n===loose)return 'How many more '+word+' can you get from '+(large===2?'both 100s':'the '+size)+'?';
    if(large===2&&n===10+loose)return 'There are two 100s. Did you use both?';
    if(n===10*large)return 'Now add the '+word+' beside the pack'+(large===2?'s.':'.');
-   return n+' × '+unit+' = '+(n*unit)+'. That’s '+(n<answer?'too little':'too much')+' power.';
+   return comparison(n,unit,answer);
  }
  function restore(s){
    if(!s||s.v!==1||!Array.isArray(s.loose)||s.loose.length!==3||new Set(s.loose).size!==3||
@@ -75,6 +80,6 @@ const GMQSwap=(()=>{
    if(!s.checked&&!d.won){act(d,'clear');for(const digit of s.input)act(d,digit)}
    return Object.keys(d).every(k=>JSON.stringify(d[k])===JSON.stringify(s[k]))?d:null;
  }
- return {robots,current,example,fresh,act,note,restore};
+ return {robots,current,example,fresh,act,note,comparison,restore};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQSwap;

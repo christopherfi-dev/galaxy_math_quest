@@ -12,17 +12,29 @@ function powerBenchFace(){
     (radioCrew.started?many(5,i=>rect(8+i*17,76,14,10,radioCrew.bots[i].won?'#91ffd6':'#455e7d',4)):
      many(3,i=>rect(12+i*27,76,21,10,i<n?'#91ffd6':'#455e7d',4)));
 }
+function allocationStatus(){
+ const n=GMQRadio.count(radioCrew);
+ if(radioCrew.reply)return 'You tested the radio. Earth heard you.';
+ if(GMQRadio.live(radioCrew))return 'All five radios are ready. What will you send to Earth?';
+ if(radioCrew.started&&!n)return 'All five radios are off. Can you power them so we can call Earth?';
+ if(radioCrew.started)return n+' of 5 radios '+(n===1?'is':'are')+' on. Can you help the crew send a message to Earth?';
+ if(powerPlan.done)return 'You got Dot’s radio working! Can you help the radio crew call Earth?';
+ return 'The big batteries won’t fit these robots. Can you swap them for smaller ones with the same power?';
+}
 function inspectAllocation(){
  const d=powerPlan;
  const started=d.stage||d.input||d.viewed[0]||d.attempts[0].length;
- say(radioCrew.reply?'You tested the radio. Earth heard you.':
-   radioCrew.started?'The five robots carry your voice to Earth.':
-   d.done?'The practice robots are ready. Now test the radio to Earth.':
-   'The big batteries won’t fit these robots. Can you swap them for smaller ones with the same power?',[
-   [radioCrew.reply?'Look back':d.done?'Radio crew':started?'Keep helping':'Help the robots',()=>{
+ const before=allocationStatus();
+ say(before,[
+   [radioCrew.reply?'Look back':radioCrew.started?'Radio crew':d.done?'Back to Dot':started?'Keep helping':'Help the robots',()=>{
      say('Battery swap');
-     powerBenchView=mountSwap(panel(),d,()=>{
+     const view=mountSwap(panel(),d,()=>{
        save();drawFurniture('power',host.engine.roomEls.ks_power);
      },radioCrew);
+     powerBenchView={stop(){
+       view.stop();powerBenchView=null;
+       const now=allocationStatus();
+       if(now!==before)tSay(now);
+     }};
    },true],leave]);
 }

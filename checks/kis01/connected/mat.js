@@ -28,7 +28,7 @@ function matRing(example){
    path('M128 171l17 2 -8 10 16 8M119 205l11 -6 14 12','none',red,4);
  const ship='<image href="'+roomArt.dockShip+'" x="115" y="151" width="150" height="75"/>';
  return '<svg class="matRing" viewBox="0 0 380 380" role="group" aria-label="'+
-   (example?'Damaged test shuttle':'My ship')+' with five shield sections">'+
+   (example?'Damaged test shuttle with five shield sections':'My practice shield with five sections')+'">'+
    '<defs><radialGradient id="coinLight" cx=".34" cy=".23" r=".87"><stop stop-color="#fffac7"/><stop offset=".5" stop-color="#ffd05c"/><stop offset="1" stop-color="#f59521"/></radialGradient></defs>'+
    circle(190,190,187,'#071b2d','#6cb4cf',3)+counts.map((n,i)=>wedge(i,n)).join('')+
    circle(190,190,76,'#0b1b30','#567998',2)+(example?shuttle:ship)+'</svg>';
@@ -36,7 +36,7 @@ function matRing(example){
 function openMat(){
  const example=!mat.seen;
  say(example?'Rocks hit this test shuttle. Where did they get through?':
-   mat.done?'Every side has the same protection.':'Share all 35 tokens equally across the five sections.');
+   mat.done?'Every side has the same protection.':'Share all 35 tokens equally across 5 sections. Enter how many go in each.');
  const make=(parent,tag,cls,text='')=>{
    const node=document.createElement(tag);
    node.className=cls;node.textContent=text;parent.append(node);return node;
@@ -56,6 +56,7 @@ function openMat(){
    for(const slice of sky.querySelectorAll('[role=button]')){
      const i=+slice.dataset.index;
      slice.onclick=()=>{
+       if(sky.inert)return;
        if(example){
          sky.querySelector('.chosen')?.classList.remove('chosen');
          slice.classList.add('chosen');
@@ -64,7 +65,7 @@ function openMat(){
          side.replaceChildren();
          make(side,'h3','','You found a weak side.');
          make(side,'p','','The rocks got through where there were fewer tokens.');
-         press(side,'Try my shield',()=>present(openMat),'gold');
+         press(side,'Practise on my ship',()=>present(openMat),'gold');
          sky.querySelectorAll('.slice').forEach(el=>{el.onclick=null;el.removeAttribute('tabindex');el.setAttribute('role','img')});
          tell('');return;
        }
@@ -87,7 +88,7 @@ function openMat(){
  if(mat.done){
    make(side,'h3','','Balanced!');
    make(side,'p','','You put '+mat.groups[0]+' tokens on each of the five sides. All 35 are in place.');
-   make(side,'p','','The five lights on your pad have turned green.');
+   make(side,'p','','All five sections of your practice shield are green!');
    return;
  }
  const pile=make(board,'div','supply');
@@ -106,20 +107,22 @@ function openMat(){
    if(value==='⌫')mat.digits=mat.digits.slice(0,-1);
    else if(mat.digits.length<2)mat.digits+=value;
    else return tell('Erase a digit to change your number.');
-   save();digits.textContent=mat.digits||'–';tell(mat.tool===GMQMat.tools[0]&&mat.digits?'Tap a section to put your group there.':'');
+   save();digits.textContent=mat.digits||'–';tell(mat.tool===GMQMat.tools[0]?groupGuide():'');
  }
  for(const d of '123456789⌫0'){
    const b=press(keys,d,()=>type(d));
    if(d==='⌫')b.setAttribute('aria-label','Erase one digit');
  }
- press(keys,'Clear',()=>{mat.digits='';save();digits.textContent='–';tell('')});
+ press(keys,'Clear',()=>{mat.digits='';save();digits.textContent='–';guide()});
  const modes=make(controls,'div','matTools');
  const highlight=()=>[...modes.children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===mat.tool)));
- const guides=['Choose a number. Tap a section to give it that many tokens.','Tap a section to add one token.','Tap a section to take one token back.'];
- GMQMat.tools.forEach((name,i)=>press(modes,name,()=>{
-   mat.tool=name;save();highlight();tell(guides[i]);
+ const groupGuide=()=>+mat.digits?'Tap a section to set its total to '+Number(mat.digits)+'.':
+   mat.digits?'Choose a number above 0.':'Choose a number. Tap a section to set its total.';
+ const guide=()=>tell([groupGuide(),'Tap a section to add one token.','Tap a section to take one token back.'][GMQMat.tools.indexOf(mat.tool)]);
+ GMQMat.tools.forEach(name=>press(modes,name,()=>{
+   mat.tool=name;save();highlight();guide();
  }));
- highlight();tell(guides[GMQMat.tools.indexOf(mat.tool)]);
+ highlight();guide();
  const row=make(controls,'div','matCheck');
  press(row,'Check',()=>{
    const msg=GMQMat.feedback(mat);
@@ -127,16 +130,18 @@ function openMat(){
    mat.done=true;save();present(openMat);
  },'gold');
  function panel(help){
-   controls.hidden=true;aside.hidden=false;aside.replaceChildren();tell('');
+   sky.inert=true;controls.hidden=true;aside.hidden=false;aside.replaceChildren();tell('');
    if(help){
      make(aside,'h3','','Try a smaller set');
      make(aside,'p','','Share 6 tokens between 3 ships. Give each ship one token at a time.');
      const view=make(aside,'div','miniShare');
+     view.setAttribute('aria-live','polite');view.setAttribute('aria-atomic','true');
      let dealt=0;
      const deal=press(aside,'Give one to each',()=>{dealt++;draw()});
      function draw(){
-       view.innerHTML='<div>'+('● '.repeat(6-dealt*3)||'All shared')+'</div>'+
-        many(3,()=>'<div><img alt="Ship" src="'+roomArt.dockShip+'">'+('● '.repeat(dealt))+'</div>');
+       const left=6-dealt*3;
+       view.innerHTML='<div role="img" aria-label="'+left+' tokens left to share">'+('● '.repeat(left)||'All shared')+'</div>'+
+        many(3,i=>'<div role="img" aria-label="Ship '+(i+1)+' has '+dealt+(dealt===1?' token':' tokens')+'"><img alt="" src="'+roomArt.dockShip+'">'+('● '.repeat(dealt))+'</div>');
        deal.hidden=dealt===2;
        if(dealt===2)tell('How many does each ship have? Can you try that with five sections?');
      }
@@ -149,7 +154,7 @@ function openMat(){
      });
    }
    press(aside,help?'Back to my shield':'Keep my work',()=>{
-     aside.hidden=true;controls.hidden=false;tell(guides[GMQMat.tools.indexOf(mat.tool)]);
+     aside.hidden=true;controls.hidden=false;sky.inert=false;guide();
      board.focus({preventScroll:true});
    },'gold');
    aside.querySelector('button').focus({preventScroll:true});

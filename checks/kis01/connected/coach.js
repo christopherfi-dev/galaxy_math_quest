@@ -10,7 +10,7 @@ function showCoach(api){
  panel.setAttribute('aria-labelledby','coach-title');
  const find=q=>panel.querySelector(q);
  const action=(name,fn)=>{find('[data-coach="'+name+'"]').onclick=fn};
- const key='<span class="rae-key">HP = health points · AP = attack points</span>';
+ const key='<span class="rae-key">In battle, HP helps you last longer. AP helps you hit harder.</span>';
  const stats=i=>`<span class="rae-stats">${parts[i][1]} HP <span>·</span> ${parts[i][2]} AP</span>`;
  const button=(name,label)=>`<button type="button" data-coach="${name}">${label}</button>`;
  function screen(stage,title,html){
@@ -47,12 +47,12 @@ function showCoach(api){
  function choose({bag,boosted,canBoost,changed=2,originalBag}){
    const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red card':'2 red cards';
    const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
-     'No red left! You can draw <b>Standard</b> or a stronger shield.':
-     engine?'Take <b>Standard</b> for sure. Or draw once. You might gain health but lose attack, or the other way round.':
-     'Take <b>Standard</b> for sure. Or draw one card. Your shield could be '+chances(bag)+'.';
-   const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of Nova.</b> One draw. ${10-bag[3]} cards aren’t gold.</div>`:
-     canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Turn ${swap} gold for this draw only.</span></div>`:'';
-   screen('choose',engine?'Choose your Engine Core':api.atBay?'You kept the ships safe!':'You earned a shield!',`
+     'Take <b>Standard</b> or draw once for Standard or a stronger shield.':
+     engine?'Take <b>Standard</b> or draw once. A core might trade health for attack. You could also draw Standard.':
+     'Take <b>Standard</b> or draw once. Your shield could be '+chances(bag)+'.';
+   const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of gold.</b> ${10-bag[3]} cards aren’t gold.</div>`:
+     canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Finish to turn ${swap} gold for this draw only.</span></div>`:'';
+   screen('choose',engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
     <div class="rae-rack">${parts.map(([name,hp,ap],i)=>`
      <button type="button" data-shield="${i}" style="--tier:${PTIER[i][1]}" aria-pressed="false"
       aria-label="Inspect ${name}, ${colours[i]}${bag[i]?'':', out of this draw'}, ${hp} health points, ${ap} attack points">
@@ -61,9 +61,9 @@ function showCoach(api){
       <strong>${name}</strong>${stats(i)}
      </button>`).join('')}</div>
     ${key}
-    <div class="rae-read" role="status">${engine?'Tap a core to compare. It starts your engine.':(api.atBay?'You earned a Shield Generator. ':'')+'Tap a shield to compare.'}</div>
+    <div class="rae-read" role="status">Tap a ${engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
-     <div>${offer}${bag[3]?' <strong>Gold wins '+(engine?'Stellar':'Nova')+'.</strong>':''}</div>
+     <div>${offer}${bag[3]?' <strong>Gold wins the '+parts[3][0]+'.</strong>':''}</div>
     </div>
     ${bonus}
     <div class="rae-choices">${button('safe','Take Standard')}${button('draw','Lucky Draw')}</div>`);
@@ -75,8 +75,8 @@ function showCoach(api){
        const [,hp,ap,info]=parts[i];
        const detail=i===3&&!engine?'The strongest shield.':info;
        const [,h,a]=parts[1];
-       const compare=i===1?'Guaranteed if you take Standard.':`${delta(hp,h)} HP, ${delta(ap,a)} AP vs Standard.`;
-       find('.rae-read').textContent=(bag[i]?detail:'Out of this draw.')+' '+compare;
+       const compare=i===1?'Take Standard to get this one for sure.':`Compared with Standard, ${delta(hp,h)} HP and ${delta(ap,a)} AP.`;
+       find('.rae-read').textContent=(bag[i]?detail:'This one is out of the draw.')+' '+compare;
      };
    });
    if(canBoost&&!boosted)action('challenge',()=>{
@@ -95,11 +95,11 @@ function showCoach(api){
      <div id="pvcard" style="--tier:${PTIER[i][1]}" hidden>
        <div class="rae-outcome">${exhibitIcon(part,i)}
          <div><h2 id="coach-title" aria-live="polite" tabindex="-1"></h2>
-           <div class="rae-battle">Card battles · ${hp} HP · ${ap} AP</div>
+           <div class="rae-battle">In a card battle · ${hp} HP · ${ap} AP</div>
          </div>
        </div>
-       <div class="rae-destination">For <b class="rae-ship"></b>${api.atBay?'<br>Walk to the Arrival Dock. Tap your ship to add it.':''}</div>
-       <div class="rae-place">${button('later','Later')}${api.atBay?button('carry','Take my '+noun):button('add','Add to my ship')}</div>
+       <div class="rae-destination">Saved for <b class="rae-ship"></b>.${api.atBay?'<br>Tap your ship at the Arrival Dock to add this part.':''}</div>
+       <div class="rae-place">${api.atBay?button('carry','Back to the bay'):button('later','Later')+button('add','Add to my ship')}</div>
      </div>`;
    panel.setAttribute('aria-label',how==='safe'?'Your '+noun:'Lucky Draw');
    panel.removeAttribute('aria-labelledby');
@@ -107,15 +107,18 @@ function showCoach(api){
    const stage=find('.rae-show');
    const result=find('#pvcard');
    find('.rae-ship').textContent=ship;
-   action('later',()=>panel.close());
    if(api.atBay)action('carry',()=>panel.close());
-   else action('add',()=>{if(api.add())resume()});
+   else{
+     action('later',()=>panel.close());
+     action('add',()=>{if(api.add())resume()});
+   }
    const ready=()=>{
      if(!result.hidden)return;
      result.hidden=false;
      panel.removeAttribute('aria-label');
      panel.setAttribute('aria-labelledby','coach-title');
      find('#coach-title').textContent=name;
+     if(choice.how==='draw'&&i===3&&!returning)find('#coach-title').setAttribute('aria-label','Gold! You got the '+name+'!');
      find('#coach-title').focus({preventScroll:true});
    };
    // Measure only when the dialog is visible. A resumed choice has no second spin.

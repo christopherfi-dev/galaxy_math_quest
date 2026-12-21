@@ -16,6 +16,8 @@ const ShuttleRepair=(()=>{
  // Both methods plan the same delivery. The shield stays at 60 until Send.
  const remaining=m=>m.reserve-sum(m.groups);
  const ready=m=>m.phase==='share'&&remaining(m)===0&&m.groups.every(n=>n===m.groups[0]);
+ const fewest=n=>'That section has '+n+' units. Which has the fewest?';
+ const compare='Do the amounts you added match? Check the five plus signs.';
  function method(m,which){
    if(m.phase!=='share'||!['tap','number'].includes(which))return;
    m.method=which;m.take=false;m.notice='';
@@ -55,6 +57,8 @@ const ShuttleRepair=(()=>{
      m.take=m.method==='tap'&&m.take===true&&sum(m.groups)>0;
    }else{m.method='choose';m.groups=fresh().groups;m.take=false}
    if(typeof m.notice!=='string')m.notice='';
+   if(m.phase==='find')m.notice=m.notice.replace(/^That section has (\d+)\. Find a smaller number\.$/,(_,n)=>fewest(n));
+   if(m.notice==='Check the gold numbers. They need to match.')m.notice=compare;
    return m;
  }
  function fail(m,line){m.notice=line}
@@ -63,7 +67,7 @@ const ShuttleRepair=(()=>{
    if(m.phase==='share')return place(m,i);
    const a=m.levels;
    if(m.phase==='find'){
-     if(a[i]!==Math.min(...a))return fail(m,'That section has '+a[i]+'. Find a smaller number.');
+     if(a[i]!==Math.min(...a))return fail(m,fewest(a[i]));
      m.phase='balance';m.notice='';return;
    }
    if(m.phase!=='balance')return;
@@ -105,7 +109,7 @@ const ShuttleRepair=(()=>{
  function submit(m){
    if(m.phase==='share'&&m.method==='tap'){
      if(remaining(m)>0)return fail(m,'You have '+remaining(m)+' left to share.');
-     if(!ready(m))return fail(m,'Check the gold numbers. They need to match.');
+     if(!ready(m))return fail(m,compare);
      return deliver(m,m.groups[0]);
    }
    if(!entry(m))return;

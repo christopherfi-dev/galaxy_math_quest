@@ -75,11 +75,11 @@ function art(type,s){
  case 'sample':return rect(9,16,82,80,'#8eddde',14)+rect(14,5,72,20,blue)+many(13,i=>circle(21+41*i%60,41+29*i%45,4,'#49954e'));
  case 'sky':return sky;
  case 'radio':return path('M29 35L12 0','none',white,4)+rect(2,25,96,72,red)+circle(31,61,19,ink)+rect(60,40,28,13,ice)+circle(75,73,9,paper);
- case 'console':return rect(3,2,94,96,blue)+rect(11,10,78,55,ink)+many(s.scanned?3:0,i=>label(23+25*(i%3),32+22*Math.floor(i/3),'★',18,sun))+rect(15,76,51,9,ink)+circle(80,81,8,s.scanned?ice:red);
+ case 'console':return rect(3,2,94,96,blue)+rect(11,10,78,55,ink)+label(41,52,'★',40,sun)+rect(15,76,51,9,ink)+circle(80,81,8,s.scanned?ice:red);
  case 'lock':return path(s.cannon?.open?'M28 50V25A22 20 0 0 1 72 25':'M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+(s.cannon?.open?label(50,84,'V',44):many(9,i=>circle(29+i%3*21,50+18*Math.floor(i/3),5,ink)));
  case 'drawer':return rect(1,1,98,98,blue)+rect(8,11,84,77,s.drawer?ink:'#b57646')+(s.drawer?(t.chart?'':at(23,13,.62,sky)):rect(24,41,52,13,ink));
  case 'gauge':return rect(8,1,84,98,blue)+circle(50,39,30,white)+path('M50 40L68 18','none',red,5)+circle(50,40,5,ink)+rect(21,78,58,10,ice);
- case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+label(33+40*(i%2),32+32*Math.floor(i/2),i>1?'★':'×')));
+ case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
  case 'rocks':return rect(1,1,98,98,ink,6,blue,4)+many(12,i=>circle(15+23*(i%4),20+29*Math.floor(i/4),9,'#d58450',paper,1));
  case 'grid':return rect(0,0,100,100,blue)+many(6,i=>bolt(19+i%3*31,27+45*Math.floor(i/3)));
  case 'grate':return rect(0,0,100,100,ink,9,blue,4)+(!s.up?at(37,27,.58,card):'')+

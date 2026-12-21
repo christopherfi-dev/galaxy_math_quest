@@ -70,6 +70,7 @@
 #closeLook .sr .sr-gauge[hidden]{display:none}
 #closeLook .sr[data-method=tap] .sr-level,#closeLook .sr-plus{font:800 28px system-ui,sans-serif;pointer-events:none}
 #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 20px);display:flex;align-items:center}
+#closeLook .sr[data-method=tap] .sr-feedback{min-height:2.56em}
 #closeLook .sr[data-method=choose]:not(.sr-hinting) .sr-work,
 #closeLook .sr[data-method=tap]:not(.sr-hinting) .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #closeLook .sr[data-method=choose] .sr-work button{flex-direction:column;gap:8px;padding:17px 4px;border:2px solid #82b8d2}

@@ -152,7 +152,8 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
 .sxMany .sxCell.sxMini{width:23px;height:26px;font-size:15px}
 .sxTriple .sxCell.sxMini{width:22px}
 .sxCell.sxReserved{background:linear-gradient(#fff4a1,#ffba39);border-color:#ffe48a;box-shadow:0 0 5px #ffc43860}
-.sxLight{color:#ffde76}
+.sxLight{color:#ffde76;text-align:center;inline-size:0;min-inline-size:100%}
+.sxReview{font-size:16px;color:#c8e6f8}
 .sxSplit .sxLabel{font-size:21px;color:#a1ffe1;font-weight:800}
 .sxSplit .sxAsk .sxQuestion{font-size:clamp(21px,2.5vw,28px)}
 .sxSplit .sxAmount{flex-shrink:0}
@@ -170,7 +171,14 @@ dialog#closeLook:has(.sx){max-width:98vw;width:min(994px,97vw);max-height:98dvh;
 }
 @media(max-height:690px) and (max-width:865px){
  .sxSplit.sxExpanded .sxLabel{display:block;font-size:16px}
- #closeLook .sxSplit{--pane:88px}
+ #closeLook .sxSplit{--pane:86px}
+ .sxSplit .sxSpeech{padding:4px 6px;line-height:1.09}
+ .sxSplit .sxLight{font-size:13px;line-height:1.05}
+ .sxSplit .sxGroup{gap:2px}
+ .sxSplit .sxName{margin-bottom:2px}
+ #closeLook:has(.sx) .return{margin-top:4px;min-height:44px;padding:5px 10px}
+ #closeLook .sx{--gap:3px}
+ #closeLook .sxSplit.sxExpanded{--gap:2px}
  .sxSplit .sxNote{min-height:1.5em;font-size:14px}
  .sxSplit .sxQuestion{line-height:1.05}
 }

@@ -11,7 +11,7 @@ act('open');tap(8,3);
 assert.equal(M.feedback(d),'You tapped 8 across. Look for 3 across.');
 act('undo');tap(3,0);tap(3,3);
 assert.ok(d.across);
-assert.equal(M.feedback(d),'You went 3 up. Move 1 down.');
+assert.equal(M.feedback(d),'You went 3 up. Count up from the bottom of the blue line.');
 act('undo');assert.ok(d.across);
 act('undo');assert.ok(!d.across);
 tap(3,0);tap(2,2);assert.match(M.feedback(d),/blue line/);

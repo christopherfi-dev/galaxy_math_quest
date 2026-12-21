@@ -42,7 +42,7 @@ const views={
   club:[['cups','Trophies','cups',18,51,183,173],['frame','Old photo','frame',231,33,171,153],['shore','Trip photo','shore',431,26,134,125],['lost','On the floor','lost',454,181,99,99]],
   power:[['board','Wire board','grid',27,63,187,165],['alloc','Partner bench','blocks',242,99,154,145],['blocks','Spare cells','cells',437,56,151,184]]
 };
-const labels={magnet:'Magnet',mustard:'Mustard',string:'String',card:'Key card',chart:'Star chart',badge:'Badge',copy:'Photo copy',key:'Steel key',keepsake:'Moon card'};
+const labels={magnet:'Magnet',mustard:'Mustard',string:'String',card:'Key card',chart:'Star chart',badge:'Badge',copy:'Crew photo copy',key:'Steel key',keepsake:'Moon card'};
 function definition(){
  const rooms={};
  const items={locker:'magnet',fridge:'mustard',parcel:'string',grate:'card',drawer:'chart',well:'key',lost:'keepsake',chest:'badge',print:'copy'};

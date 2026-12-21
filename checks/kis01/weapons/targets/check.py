@@ -60,7 +60,7 @@ def inspect(browser,size):
         p.wait_for_selector('#start');tap('#start')
         first=view()
         p.wait_for_timeout(6200);snap('refresh')
-        assert first!=view() and p.locator('#stock').inner_text()=='No refresh left'
+        assert first!=view() and p.locator('#stock').inner_text()=='No waits left'
         shoot(view().index(max(view())))
         p.wait_for_timeout(6200);snap('timeout')
         assert 'Time' in p.locator('#result').inner_text()

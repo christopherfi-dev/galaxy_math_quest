@@ -21,8 +21,8 @@ function mountCargo(root,m,{write,leave,replay}){
  function render(message=''){
    const a=C.diff(m),done=m.loaded,full=m.load.length===C.capacity;
    root.dataset.done=String(done);
-   intro.textContent=done?'The lift is clear.':'Voltara needs the two ★ crates.';
-   prompt.textContent=done?'30 tons aboard! Power Bay is open.':'Pack 7 crates. Get 30 tons.';
+   intro.textContent=done?'The lift is clear.':'Voltara needs both starred crates. Send the lift to reach Power Bay.';
+   prompt.textContent=done?'30 tons aboard! Power Bay is open.':'The lift needs 7 crates weighing exactly 30 tons.';
    for(const b of root.querySelectorAll('[data-crate]')){
      const i=Number(b.dataset.crate),aboard=m.load.includes(i);
      b.disabled=done;b.setAttribute('aria-pressed',String(aboard));
@@ -32,6 +32,7 @@ function mountCargo(root,m,{write,leave,replay}){
    $('.cl-count').innerHTML='<span>'+(done?'Sent':'On lift')+'</span><b>'+m.load.length+' / 7</b>';
    swap.classList.toggle('cl-change',!!a);
    if(done)swap.textContent='The seven marked crates are on your ship.';
+   else if(full&&!C.full(m.load))swap.textContent='Swap in the missing starred crates.';
    else if(a){
      // Only a previously checked load can anchor the comparison.
      const terms=(a.off?' − '+a.off:'')+(a.on?' + '+a.on:'');
@@ -57,7 +58,7 @@ function mountCargo(root,m,{write,leave,replay}){
      stop();const msg=C.toggle(m,i);render(msg);write(m);
    });
    b.dataset.crate=i;
-   b.innerHTML=cargoCrate(i)+'<span>'+name+'</span><b>'+(C.required.includes(i)?'★ ':'')+weight+' t</b><i aria-hidden="true">✓</i>';
+   b.innerHTML=cargoCrate(i)+'<span>'+name+'</span><b>'+(C.required.includes(i)?'<em>★</em> ':'')+weight+' tons</b><i aria-hidden="true">✓</i>';
  });
  const count=window.document.createElement('div');
  count.className='cl-count';$('.cl-rack').append(count);
@@ -70,13 +71,18 @@ function mountCargo(root,m,{write,leave,replay}){
  hint.onclick=()=>{
    stop();
    const a=C.diff(m);
-   notice.textContent=a&&(a.off||a.on)?'Subtract what came off. Add what went on.':
-    a?'Try a swap. You may need more than one.':!C.full(m.load)?'Choose both stars and five other crates.':'Add the checked weights. Look for pairs that make 10.';
+   notice.textContent=!C.full(m.load)?'Choose both starred crates and five others.':
+    a&&(a.off||a.on)?'Subtract what came off. Add what went on.':
+    a?'Try a swap. You may need more than one.':'Add the checked weights. Look for pairs that make 10.';
  };
  voice.hidden=!audio||!window.SpeechSynthesisUtterance;
  voice.onclick=()=>{
    stop();
-   const words=[intro.textContent.replace('★','starred'),prompt.textContent,swap.textContent.replace('−','minus').replace('+','plus'),notice.textContent].join(' ');
+   const a=C.diff(m),n=m.load.length;
+   const count=m.loaded?'':`You have ${n} ${n===1?'crate':'crates'} on the lift.`;
+   const change=a&&(a.off||a.on)&&!m.loaded&&(n<C.capacity||C.full(m.load))?
+     a.before+' tons'+(a.off?' minus '+a.off:'')+(a.on?' plus '+a.on:'')+'. How many tons now?':swap.textContent;
+   const words=[intro.textContent,prompt.textContent,count,change,notice.textContent].join(' ');
    const line=new SpeechSynthesisUtterance(words);
    line.lang='en';line.rate=.88;audio.speak(line);
  };

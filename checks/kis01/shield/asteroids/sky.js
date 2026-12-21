@@ -9,7 +9,9 @@ function asteroidSky(m,clue=false){
  const left=223-(cols-1)*pitch/2,top=151-(rows-1)*pitch/2;
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
  const plan=fit?m:covered?f:null;
- const label=f.rows+' rows of '+f.width+' rocks.'+(fit?' Shield plan, '+m.rows+' rows of '+m.width+' cells.':covered?' Every rock has one shield cell.':'');
+ const label=f.rows+' rows of '+f.width+' rocks.'+(fit?
+   ' Your shield plan has '+m.rows+(m.rows===1?' row':' rows')+' of '+m.width+(m.width===1?' cell.':' cells.'):
+   covered?' Every rock has one shield cell.':'');
  const defs=`<defs>
  <radialGradient id="af-sky" cx=".13" cy=".03" r="1.07"><stop stop-color="#1f5380"/><stop offset=".68" stop-color="#0f2246"/><stop offset="1" stop-color="#070f2c"/></radialGradient>
  <linearGradient id="af-world" x2=".2" y2="1"><stop stop-color="#78edff"/><stop offset=".13" stop-color="#4374c7"/><stop offset=".36" stop-color="#213576"/><stop offset="1" stop-color="#151644"/></linearGradient>

@@ -50,15 +50,15 @@ const AsteroidField=(()=>{
        m.replace=true;
        if(n===f.width)return 'That covers one row. What about the other rows?';
        if(n===f.rows)return 'That counts the rows. How many rocks are in each?';
-       if(n===f.width+f.rows)return 'That’s the sum. Each row needs a full set of cells.';
-       return n<cells(f)?'Some rocks have no shield. Try more cells.':'Some cells are empty. Try fewer cells.';
+       if(n===f.width+f.rows)return 'Every rock needs a cell. Did you include every row?';
+       return n<cells(f)?'Some rocks would get through. Try more cells.':'You’d have cells left over. Try fewer cells.';
      }
    }else{
      if(m.rows!==f.rows||m.width!==f.width){
        if(cells(m)===cells(f))return 'Right number of cells. Some rocks are outside the shield.';
-       if(m.rows===f.rows)return m.width<f.width?'The rows fit. Make each row longer.':'The rows fit. Make each row shorter.';
-       if(m.width===f.width)return m.rows<f.rows?'Each row fits. Add more rows.':'Each row fits. Some rows are empty.';
-       return cells(m)<cells(f)?'Some rocks still need a cell.':'That needs more power than we have.';
+       if(m.rows===f.rows)return 'You have the right number of rows. Each row is too '+(m.width<f.width?'short.':'long.');
+       if(m.width===f.width)return 'The row length is right. '+(m.rows<f.rows?'Some rocks still need a row.':'You have empty rows.');
+       return cells(m)<cells(f)?'Some rocks still need a cell.':'That plan needs more than 30 cells.';
      }
      delete m.rows;delete m.width;
    }

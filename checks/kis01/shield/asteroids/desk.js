@@ -14,15 +14,18 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
    work=$('.sr-work'),intro=$('.sr-info p'),prompt=$('h3'),notice=$('.sr-feedback');
  const fact=f=>f.rows+' × '+f.width+' = '+A.cells(f);
  const countText=f=>f.rows+' rows of '+f.width+'.';
+ const unit=n=>n===1?' cell':' cells';
  back.hidden=!leave;
  back.onclick=()=>{stop();leave?.()};
  voice.hidden=!audio||!window.SpeechSynthesisUtterance;
  voice.onclick=()=>{
    stop();
    const state=A.mode(m);
-   const plan=state==='fit'?'Shield plan. '+countText(m)+' That needs '+A.cells(m)+' cells.':
-     state==='count'&&m.digits?'Your answer is '+m.digits+'.':'';
-   const saying=new SpeechSynthesisUtterance([intro.textContent,prompt.textContent,plan,notice.textContent].join(' '));
+   const layout=state==='count'||state==='fit'?$('.af-window').getAttribute('aria-label'):'';
+   const plan=state==='fit'?'Your plan uses '+A.cells(m)+unit(A.cells(m))+'.':
+     state==='count'&&m.digits?'You entered '+m.digits+unit(+m.digits)+'.':
+     state==='safe'?'You changed '+A.previous.rows+' rows of '+A.previous.width+' into '+countText(A.field(m)):'';
+   const saying=new SpeechSynthesisUtterance([intro.textContent,layout,plan,prompt.textContent,notice.textContent].filter(Boolean).join(' '));
    saying.lang='en';saying.rate=.87;audio.speak(saying);
  };
  function draw(){
@@ -33,7 +36,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
      $('[data-minus="'+k+'"]').disabled=m[k]===1;
      $('[data-plus="'+k+'"]').disabled=m[k]===A.limit[k];
    }
-   $('.af-total').textContent='Plan · '+fact(m)+' cells';
+   $('.af-total').textContent='Plan · '+fact(m)+unit(A.cells(m));
    $('.af-total').classList.toggle('af-over',A.cells(m)>A.cells(A.previous));
  }
  function help(){

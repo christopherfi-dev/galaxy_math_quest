@@ -66,7 +66,7 @@ def play(b,opts,width,height):
     assert count()==12 and step()==3
     p.wait_for_timeout(600);snap('end')
     if width in (390,1024):p.reload();assert step()==3
-    hit('Next ship');snap('cargo')
+    hit('Cargo ship practice');snap('cargo')
     assert count()==24 and step()==0
     assert p.locator('.eg').get_attribute('data-job')=='1'
     keys(12);hit('Check total');assert step()==0

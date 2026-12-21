@@ -14,21 +14,21 @@ function wireBoardFace(){
    });
 }
 const landingStatus=[
- 'The landing lights are off. Two boards control them.',
+ 'Pilots need these lights to see where to land. Each board lights one row when you wire its number. Can you light both rows?',
  'One row of landing lights is on. The other is still dark.',
  'Both rows of landing lights are on.'
 ];
 function inspectCircuit(){
  const n=circuit?.solved||0;
  say(landingStatus[n],[
-   [n===2?'Look back':circuit?'Keep practising':'Try it',()=>{
+   [n===2?'Look back':circuit?'Keep wiring':'Wire the lights',()=>{
      if(!circuit){s.powerWires=circuit=GMQBridge.create(GMQCircuit.fresh());save()}
      circuitDesk();
    },true],leave]);
 }
 function circuitDesk(extra=false){
  const solved=circuit.solved,b=extra?circuit.extra:circuit.boards[solved];
- say(solved===2?'Both rows are lit. A pilot can see where to land.':'Connect one wire for each digit. Tap again to disconnect.');
+ say(landingStatus[solved]);
  const box=document.createElement('section');
  box.id='circuitDesk';$('actions').append(box);
  const add=(parent,tag,cls,text='')=>{
@@ -40,7 +40,7 @@ function circuitDesk(extra=false){
  const top=add(box,'div','circuitTop');
  const goal=add(top,'div','targetNumber');
  add(goal,'span','',extra?'Extra board':solved===2?'Both rows are lit':'Board '+(solved+1)+' of 2');
- add(goal,'strong','',extra?'Four digits':solved===2?'Lights on':'Landing lights');
+ add(goal,'strong','',extra?'Four digits':solved===2?'Pilots can see where to land!':'Landing lights');
  const runway=add(top,'div','runway');
  runway.innerHTML='<svg viewBox="0 0 320 102" role="img" aria-label="'+solved+' of 2 rows lit">'+
    rect(1,1,318,100,'#061629',12,'#38546f')+
@@ -54,17 +54,20 @@ function circuitDesk(extra=false){
  if(solved===2&&!extra){
    circuit.boards.forEach(board=>{
      const row=add(box,'div','wireReport');
-     add(row,'strong','',String(board.n));
+     add(row,'strong','',board.n+' =');
      add(row,'span','',board.links.join(' + '));
    });
    key(box,'gold',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
    return;
  }
+ const first=circuit.boards[0].n;
+ const swapped=solved===1&&[...String(first)].sort().join('')===[...String(b.n)].sort().join('')&&
+   [...String(first)].filter((digit,i)=>digit!==String(b.n)[i]).length===2;
  mountSchematic(box,b,save,()=>{
    if(extra)return;
    circuit.solved++;save();
    lines=[...lines.slice(-3),{text:landingStatus[circuit.solved]}];
    drawLog();present(circuitDesk);
- },solved===1?'One row is lit. The digits have moved. Wire the new number.':'');
+ },solved===1?'You wired '+first+'. '+(swapped?'Two digits swapped places. ':'')+'What is each digit worth now?':'');
  if(extra)key(box,'','Back to the lights',()=>present(circuitDesk));
 }

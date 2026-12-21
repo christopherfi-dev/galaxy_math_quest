@@ -30,7 +30,7 @@ function repairPicture(m,action=''){
      const [cx,cy]=coord(row?194:183,angle).split(' ');
      return '<circle class="sr-dot" cx="'+cx+'" cy="'+cy+'" r="5.4" fill="#ffda68" stroke="#573818" stroke-width="1.3"/>';
    }).join(''):'';
-   const label=names[i]+' section, '+value+' units'+(tapping?', plus '+added:'');
+   const label=names[i]+' section, '+value+(value===1?' unit':' units')+(tapping?', plus '+added:'');
    const role=interactive?'role="button" tabindex="0"'+(move?' aria-pressed="'+chosen+'"':''):'role="img"';
    return `<g class="sr-sector${chosen?' chosen':''}" data-sector="${i}" ${role} aria-label="${label}">
      <path class="sr-plate" d="${base}" fill="url(#sr-${paint})" stroke="${tint}" stroke-width="2"/>

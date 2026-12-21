@@ -25,7 +25,7 @@ def play(b,w,h):
     snap('first')
     assert p.locator('.sxName').inner_text() == 'Lamp Bot'
     send(4);snap('counted')
-    assert 'counted batteries' in p.locator('.sxMiss').inner_text()
+    assert 'two sizes' in p.locator('.sxMiss').inner_text()
     assert p.locator('[data-swap=open]').inner_text()=='Break apart'
     hit('open');snap('inside')
     assert p.locator('.sxMini').count()==10
@@ -39,7 +39,7 @@ def play(b,w,h):
     hit('open');snap('both');assert p.locator('.sxGroup').count()==2
     assert p.locator('.sxMini').count()==20
     send(21);snap('done');reload()
-    assert 'Practice complete!' in p.locator('.sxFinish').inner_text()
+    assert 'Five more robots can help you call Earth.' in p.locator('.sxFinish').inner_text()
     assert p.locator('[data-swap=next]').count()==0
     hit('mission');snap('map')
     assert p.evaluate('GMQRadio.left(radio)===406')

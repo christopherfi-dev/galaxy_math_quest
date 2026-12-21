@@ -127,7 +127,7 @@ def check(page, args):
         labels = menu(name)
         assert ('The old photo' in labels) == evaluate('!!rehearsal.story.seenPhoto')
         assert ('Tell me about it' in labels) == (who == 'jo')
-        assert ('Voltara' in labels) == (who == 'gift')
+        assert ('What should I look for?' in labels) == (who == 'gift')
         if args.baseline and who != 'found':
             assert 'Earth answered!' not in labels and 'More questions' not in labels
             return
@@ -141,8 +141,8 @@ def check(page, args):
 
     # First visit, before the cadet sees the picture or hears from Earth.
     touch('jo')
-    assert menu('first') == ['Your first ship?', 'Why two taps?', 'How do I fly mine?', 'Leave']
-    tap('Your first ship?')
+    assert menu('first') == ['What was your first ship?', 'Why two taps?', 'How can I fly my ship?', 'Leave']
+    tap('What was your first ship?')
     tap('Who flew with you?')
     assert ('Bea' in page.locator('#cardtext').inner_text()) == args.baseline
     tap('Leave')
@@ -189,7 +189,7 @@ def check(page, args):
                 page.locator('#cardok').tap()
                 page.wait_for_timeout(250)
             touch('jo')
-            tap('Voltara')
+            tap('What should I look for?')
             assert 'river' in page.locator('#msg').text_content()
         print('PASS radio',when,'handover, single card, unchanged rewards')
 
@@ -199,9 +199,9 @@ def check(page, args):
     touch('jo')
     tap('More questions')
     ordinary = menu('ordinary')
-    assert {'Your first ship?', 'How do I fly mine?', 'Why two taps?', 'Back'} <= set(ordinary)
-    tap('How do I fly mine?')
-    tap('How can I help?')
+    assert {'What was your first ship?', 'How can I fly my ship?', 'Why two taps?', 'Back'} <= set(ordinary)
+    tap('How can I fly my ship?')
+    tap('What about my shield?')
     assert 'Shuttle 3' in page.locator('#cardtext').inner_text()
     tap('Back')
     tap('More questions')
@@ -217,7 +217,7 @@ def check(page, args):
     touch('bea')
     tap('The old photo')
     tap('Can I take your picture?')
-    assert 'where will you be?' in page.locator('#cardtext').inner_text()
+    assert 'you’ll be missing' in page.locator('#cardtext').inner_text()
     invitation = menu('invitation')
     # The earlier guest treated "Take a photo" as a portable find.
     action = 'Set the timer' if 'Set the timer' in invitation else 'Take a photo'

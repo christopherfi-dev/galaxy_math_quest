@@ -15,10 +15,11 @@ const GMQWires=(()=>{
  const key=(b,end)=>Number.isInteger(end)&&(end<0?-end<=b.links.length:b.labels.includes(end));
  const used=(b,end)=>end<0?b.links[-end-1]!==null:b.links.includes(end);
  const index=(b,end)=>end<0?-end-1:b.links.indexOf(end);
+ const occupied=b=>'That end has a wire. Tap '+(b.pending<0?'digit '+digits(b)[-b.pending-1]:'value '+b.pending.toLocaleString('en-US'))+' again to cancel.';
  function tap(b,end){
    if(b.powered||!key(b,end))return;
    if(used(b,end)){
-     if(b.pending!==null)return 'That end is busy. Tap your first choice to cancel.';
+     if(b.pending!==null)return occupied(b);
      b.links[index(b,end)]=null;return;
    }
    if(b.pending===end){b.pending=null;return}
@@ -28,7 +29,7 @@ const GMQWires=(()=>{
  }
  function join(b,a,z){
    if(b.powered||!key(b,a)||!key(b,z)||Math.sign(a)===Math.sign(z))return;
-   if(used(b,a)||used(b,z))return 'Tap a connected end to unplug it first.';
+   if(used(b,a)||used(b,z))return b.pending!==null?occupied(b):'Tap a connected end to unplug it first.';
    b.pending=a;return tap(b,z);
  }
  function test(b){
@@ -36,7 +37,7 @@ const GMQWires=(()=>{
    if(b.links.includes(null))return 'Connect every digit first.';
    b.attempts.push({links:b.links.slice(),helped:b.helped});
    b.powered=complete(b);
-   if(!b.powered)return match(b)+' of '+b.links.length+' correct. Check where each wire ends.';
+   if(!b.powered)return match(b)+' of '+b.links.length+' correct. What is each digit worth in its place?';
  }
  function valid(b){
    if(!b||!Number.isInteger(b.n)||!(/^[1-9]{3}$/.test(String(b.n))||b.n===1432))return false;

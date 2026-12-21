@@ -4,6 +4,7 @@
 #closeLook .cl-rack svg{height:clamp(32px,5.6dvh,49px);width:auto}
 #closeLook .cl-rack i{display:none}
 #closeLook .cl-rack b{font-size:1.1em;color:#ffe090}
+#closeLook .cl-rack em{font-style:normal}
 #closeLook .cl .cl-rack [aria-pressed=true]{background:#07565c;color:white;border-color:#7af7d2}
 #closeLook .cl .cl-rack [aria-pressed=true] i{display:block;position:absolute;top:3px;right:3px;color:#a0ffdc;font:900 18px/1 system-ui}
 #closeLook .cl-count{background:#0d2c48;color:#b5e8f6;border-radius:11px}
@@ -23,6 +24,7 @@
  #closeLook .cl-swap{margin-top:5px}
 }
 @media(max-width:460px){
+ #closeLook .cl-rack em{position:absolute;left:1px;top:2px}
  #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:70px;padding:3px 0}
  #closeLook .cl .sr-info h3{font-size:clamp(17px,4.9vw,21px)}
  #closeLook .cl .sr-grid button[data-unit=clear]{font-size:14px}
@@ -49,7 +51,11 @@
  #closeLook .cl .sr-info p{margin-bottom:2px}
 }
 @media(max-height:600px) and (max-width:460px){
- #closeLook .cl .cl-rack button,#closeLook .cl-count{padding:0;min-height:53px;gap:0}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{padding:0;min-height:48px;gap:0}
+ #closeLook .cl .cl-rack svg{height:15px}
+ #closeLook .cl .cl-rack b{font-size:14px}
+ #closeLook .cl .sr-info p{font-size:14px}
+ #closeLook .cl .sr-info h3{font-size:16px;padding:3px 5px}
  #closeLook .cl .cl-rack{gap:3px}
  #closeLook .cl .cl-swap{margin-top:2px}
  #closeLook .cl .sr-equation{margin-bottom:2px}

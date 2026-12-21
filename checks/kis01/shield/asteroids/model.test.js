@@ -16,7 +16,7 @@ test('retain the four flight school formations and the two different thirties',(
 test('a row, row count and sum each receive a different clue, preserving the answer',()=>{
  for(const [step,f] of A.waves.slice(0,3).entries()){
    const m=A.restore({step});
-   for(const [n,clue] of [[f.width,/one row/],[f.rows,/the rows/],[f.rows+f.width,/sum/]]){
+   for(const [n,clue] of [[f.width,/one row/],[f.rows,/the rows/],[f.rows+f.width,/every row/]]){
      type(m,n);assert.match(A.test(m),clue);
      assert.equal(m.digits,String(n));assert.equal(m.step,step);
      assert.deepEqual(A.restore(m),m);

@@ -57,12 +57,23 @@
 .miniShare div{min-height:38px;display:flex;gap:18px;align-items:center}
 .miniShare img{width:65px}
 @media(max-width:680px){
- #closeLook .matBoard{display:flex;flex-direction:column;gap:6px}
- .matSky{width:min(72vw,300px)}
+ #closeLook:has(.matBoard){max-height:98dvh;padding:9px}
+ #closeLook:has(.matBoard) #msg{margin-bottom:6px}
+ #closeLook:has(.matBoard) .return{margin-top:5px}
+ #closeLook .matBoard{display:flex;flex-direction:column;gap:4px}
+ #closeLook .matBoard button{min-height:44px;padding:4px}
+ .matBoard .matSky{width:min(72vw,clamp(186px,100dvh - 595px,300px))}
  .matSide,.matNote{width:100%}
- .supply{order:-1}
+ .supply{order:-1;padding-block:2px}
  .matKeys{grid-template-columns:repeat(4,1fr)}
  .matKeys label{grid-column:1/4}
+ .matTools,.matCheck{margin-top:6px}
+}
+@media(min-width:350px) and (max-width:680px) and (max-height:760px){
+ .matKeys{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .matKeys label{grid-column:1/5}
+ .matKeys output{grid-column:5/7;padding-block:0}
+ #closeLook .matKeys button{font-size:16px;padding-inline:1px}
 }
 #closeLook:has(#circuitDesk){width:min(880px,97vw);padding:14px}
 #closeLook:has(#circuitDesk) #msg{display:none}

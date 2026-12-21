@@ -22,8 +22,8 @@ for(let run=0;run<A.runs.length;run++){
      A.act(q,'send');assert.equal(q.stage===d.stage+1,v===remaining);
    }
    read(d,store.reduce((a,b)=>a+b));
-   assert.match(A.clue(d),/counted batteries/);
-   hit(d,'help');assert.match(A.clue(d),/100s/);hit(d,'help','erase');
+   assert.match(A.clue(d),/how many batteries/);
+   hit(d,'help');assert.match(A.clue(d),/hundreds/);hit(d,'help','erase');
    for(let i=0;i<3;i++)hit(d,'erase');
    read(d,remaining);
    assert.equal(A.task(d).step,'break');
@@ -38,7 +38,7 @@ for(let run=0;run<A.runs.length;run++){
      assert.equal(A.prompt(q).step==='load',v===independentValue(t.tray));
      assert.deepEqual(q.sent,d.sent);
    }
-   read(d,t.tray.reduce((a,b)=>a+b));assert.match(A.clue(d),/counted batteries/);
+   read(d,t.tray.reduce((a,b)=>a+b));assert.match(A.clue(d),/how many batteries/);
    hit(d,'help','9','erase');
    read(d,independentValue(t.tray));
    assert.equal(A.prompt(d).step,'load');

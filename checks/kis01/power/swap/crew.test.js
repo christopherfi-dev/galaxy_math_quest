@@ -32,7 +32,7 @@ for(const order of orders([0,1,2,3,4])){
     }
     hit(d,'bot'+i);
     send(d,t.unit===10?t.power:t.large+t.loose);
-    assert.match(R.note(d),t.unit===10?/power/:/counted/);
+    assert.match(R.note(d),t.unit===10?/power/:/big battery/);
     assert.equal(R.left(d),balance);
     hit(d,'send','open','erase','erase','erase',String(t.answer)[0],'crew');
     save(d);

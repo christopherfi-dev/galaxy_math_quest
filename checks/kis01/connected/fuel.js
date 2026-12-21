@@ -13,8 +13,9 @@ function gaugeFace(){
 }
 function inspectFuel(){
  const d=fuelPlan,w=d.winner,started=d.active!==null||d.flights.some(f=>f.attempts.length);
- const msg=w!==null?GMQFuel.names[w]+' route selected. You landed with '+d.flights[w].tank+' units of fuel.':
-   started?'Your flight plan is saved.':'Which route leaves the most fuel at Voltara? Test the routes here.';
+ const msg=w!==null?'You picked the '+GMQFuel.names[w]+' route. You had '+d.flights[w].tank+' units of fuel left on your practice flight.':
+   started?'Your practice flights are saved. Which route leaves the most fuel at Voltara?':
+   'Let’s practise flying to Voltara. You might need to fly a little farther. Which route leaves the most fuel when you land?';
  say(msg,[[w!==null?'Look back':started?'Keep testing':'Test routes',()=>{
    say('Fuel Calculation');
    fuelView=mountFuel(panel(),d,roomArt.dockShip,()=>{

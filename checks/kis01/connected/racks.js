@@ -19,13 +19,13 @@ function rackFace(){
 }
 const rackDone='All five racks are locked. Every counter has a partner.';
 function inspectRacks(){
- say(racks.locked?rackDone:'The cannons fire in pairs. A single shot pushes the ship sideways.',[
+ say(racks.locked?rackDone:'One cannon makes a ship turn. Can you pack the ammo in pairs? Each counter is one shot.',[
    [racks.locked?'Look back':racks.started?'Keep practising':'Try it',()=>{
      racks.started=true;save();rackDesk();
    },true],leave]);
 }
 function rackDesk(){
- say(racks.locked?rackDone:'Make pairs in every rack. Tap to add a spare. Tap again to take it back.');
+ say(racks.locked?rackDone:'Make pairs in every rack. Tap a rack to add one spare. Tap it again to take the spare back.');
  const box=document.createElement('section');
  box.id='rackDesk';$('actions').append(box);
  const add=(parent,tag,cls,text='')=>{
@@ -41,7 +41,7 @@ function rackDesk(){
      el.setAttribute('role','img');
      el.setAttribute('aria-label',name+' rack, '+n+' counters'+(spare?' and a spare':''));
    }else{
-     el.setAttribute('aria-label',name+' rack, '+n+' counters, spare');
+     el.setAttribute('aria-label',name+' rack, '+n+' counters to start. '+(spare?'Remove the spare.':'Add one spare.'));
      el.setAttribute('aria-pressed',String(!!spare));
    }
  }
@@ -61,7 +61,8 @@ function rackDesk(){
  }
  if(racks.locked){
    bank.classList.add('latched');
-   controls.textContent='Both cannons can fire together.';
+   controls.textContent='Each pair has one shot for each cannon. '+(s.cannonTrial?
+     'The target wall has already powered both cannons on the model.':'The target wall can power both cannons on the model.');
    return;
  }
  const tip=add(reply,'div','pairTip');

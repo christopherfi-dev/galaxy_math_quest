@@ -75,7 +75,7 @@ function signalPictures(){
    });
    const miss=mark&&mark[1]?'<g transform="'+at(mark)+'"><circle r="15" fill="#441f3f" stroke="#ffc486" stroke-width="4"/><path d="M-5 -5L5 5M-5 5L5 -5" stroke="#ffe4bf" stroke-linecap="round" stroke-width="3"/></g>':'';
    const taps=active?times(121,i=>'<rect data-point="'+i%11+','+Math.floor(i/11)+'" x="'+(X(i%11)-22)+'" y="'+(Y(Math.floor(i/11))-22)+'" width="44" height="44" fill="transparent"/>'):'';
-   return '<svg viewBox="0 0 530 510" class="sigGrid" role="img" aria-label="Star map. Zero is at the bottom left. Blue numbers go across. Gold numbers go up.">'+defs+backdrop+grid+dots+route+trace+trail+guide+row+
+   return '<svg viewBox="0 0 530 510" class="sigGrid" role="img" aria-label="Scout’s map. Zero is at the bottom left. Blue numbers go across. Gold numbers go up.">'+defs+backdrop+grid+dots+route+trace+trail+guide+row+
     '<g text-anchor="middle" font-size="25" font-weight="800">'+labels+'</g>'+steps+miss+taps+'</svg>';
  }
  return {drone,chart};

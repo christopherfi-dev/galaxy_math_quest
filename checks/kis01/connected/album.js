@@ -4,7 +4,7 @@ const albumDescriptions={
  A7:'From above, a bent green island with a dark patch on the hill.',
  B2:'From the shore, three trees above the waves.',
  C4:'A girl in a pot helmet steers with a plate. A star marks her mug.',
- B3:'Three children in a pot and two helmets. The mugs show a star, a stripe, a moon and three dots.',
+ B3:'One child wears a cooking pot as a hat. The other two wear helmets. The mugs show a star, a stripe, a moon and three dots.',
  C3:'You sit beside Bea, who holds the plate. Jo, Pip and Nia stand behind you. The mugs show a star, a stripe, a moon and three dots.'
 };
 function albumStill(key,overlay=''){

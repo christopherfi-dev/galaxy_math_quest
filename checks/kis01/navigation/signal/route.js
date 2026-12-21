@@ -52,7 +52,7 @@ const GMQSignal=(()=>{
    if(a!==x&&d.across)return 'Stay on the blue line above '+x+'.';
    if(a!==x&&a===y&&b===x)return 'You found '+a+' across and '+b+' up. Start with '+x+' across.';
    if(a!==x)return 'You tapped '+a+' across. Look for '+x+' across.';
-   return 'You went '+b+' up. Move '+Math.abs(y-b)+(b>y?' down.':' up.');
+   return 'You went '+b+' up. Count up from the bottom of the blue line.';
  }
  function migrate(old){
    if(!point(old.home)||!Array.isArray(old.days)||![4,5].includes(old.days.length)||

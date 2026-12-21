@@ -53,9 +53,9 @@ function engineDesk(){
    sockets.push({b,i,k});
  }
  const tools=make(box,'div','countTools');
- const tip=make(tools,'span','','Tap a socket to mark it. Tap again to undo.');
+ const tip=make(tools,'span','');
  const cover=key(tools,'','',()=>{
-   d.covered=!d.covered;save();paintSockets();
+   d.covered=!d.covered;save();paintSockets();message();
  });
  const orders=make(box,'div','plugOrders');
  const controls=plugKinds.map(([name],k)=>{
@@ -68,6 +68,7 @@ function engineDesk(){
    return {b,qty,extra};
  });
  const digits=make(box,'div','plugDigits');
+ digits.setAttribute('role','group');
  function number(n){
    GMQPlugs.enter(d,n);save();paint();
  }
@@ -96,8 +97,9 @@ function engineDesk(){
  function paintSockets(){
    cover.textContent=d.covered?'Show marks':'Hide marks';
    cover.hidden=!d.marks.length;
-   tip.textContent=d.lit?'All four kinds fit.':d.covered?'Your marks are hidden.':d.tested?
-     'Solid shapes are plugs. Outlines are empty.':'Tap a socket to mark it. Tap again to undo.';
+   tip.textContent=d.lit?'All four kinds fit.':(d.covered?'Your marks are hidden. ':'')+
+     (d.tested?'Filled shapes are plugs. Outlines are empty sockets.':
+      d.covered?'':'Want to mark a socket you’ve counted? Tap it. Tap again to undo.');
    const {filled}=GMQPlugs.result(d);
    for(const {b,i,k} of sockets){
      const marked=!d.covered&&d.marks.includes(i);
@@ -109,11 +111,11 @@ function engineDesk(){
  function paintOrder(){
    const {spares}=GMQPlugs.result(d);
    controls.forEach(({b,qty,extra},k)=>{
-     const n=d.order[k];
+     const n=d.order[k],left=spares[k],spare=left+' spare'+(left===1?'':'s');
      b.setAttribute('aria-pressed',String(!d.lit&&d.active===k));
-     b.setAttribute('aria-label',plugKinds[k][0]+' plugs, '+(n??'blank')+(spares[k]?', spares left':''));
+     b.setAttribute('aria-label',plugKinds[k][0]+' plugs, '+(n??'blank')+(left?', '+spare:''));
      b.disabled=d.lit;qty.textContent=n??'–';
-     extra.innerHTML=spares[k]?'Spare '+many(spares[k],()=>svg(plugIcon(k,true),40,40)):'';
+     extra.innerHTML=left?spare+' '+many(left,()=>svg(plugIcon(k,true),40,40)):'';
    });
    digits.setAttribute('aria-label','Number of '+plugKinds[d.active][0].toLowerCase()+' plugs');
  }
@@ -122,9 +124,9 @@ function engineDesk(){
    help.setAttribute('aria-expanded',String(showingHelp));
    const {filled,spares}=GMQPlugs.result(d);
    const short=d.slots.some((k,i)=>k!==null&&!filled[i]);
-   note.textContent=showingHelp?'Pick one shape. Count across each row. Mark each one as you go.':
-      d.lit?'Engine Plugs complete. One Engine task.':
-      !d.tested?'Choose a shape, then tap a number.':
+   note.textContent=showingHelp?(d.covered?'Count one shape at a time. Tap Show marks to see your marks.':'Count one shape across each row. You can mark each one as you go.'):
+      d.lit?'You finished Engine Plugs! It’s one of three tasks for your Engine Core.':
+      !d.tested?'Choose a plug below the sockets. Tap how many you need.':
       short&&spares.some(Boolean)?'Some sockets are empty. Some plugs are left over.':
       short?'Which sockets still need a plug?':'Which plugs are left over?';
  }

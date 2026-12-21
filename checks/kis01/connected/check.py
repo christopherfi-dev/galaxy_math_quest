@@ -185,8 +185,8 @@ def play(p,opts):
                     assert 'Tap a picture' not in case.locator('.ex-read').inner_text()
                     if i==3:photo(rid+'-gold')
                 last=case.locator('.ex-read').inner_text()
-                btn('Standard or Lucky Draw?')
-                assert ('three Shield tasks' if rid=='shield' else 'three Engine tasks' if rid=='engine' else 'compare them here') in case.locator('.ex-read').inner_text()
+                case.locator('.ex-rule').tap()
+                assert ('three Shield tasks' if rid=='shield' else 'three Engine tasks' if rid=='engine' else 'This is practice') in case.locator('.ex-read').inner_text()
                 if rid=='shield':photo('rule')
                 btn('Back to comparison')
                 assert case.locator('.ex-read').inner_text()==last
@@ -378,7 +378,7 @@ def play(p,opts):
             p.reload(timeout=80000);reset();room('engine')
             assert choice==e('S.kisEngine.choice') and ship==e('S.ship')
             pip('See my engine')
-            btn('Take my engine');wait()
+            btn('Back to the bay');wait()
             go('shield');go('dock')
             edge(1388,880);check("!S.pv?.['Engine Core']")
             btn('Add Engine Core');p.wait_for_timeout(850);photo('installed')
@@ -518,7 +518,8 @@ def play(p,opts):
                 else:
                     assert choice['how']=='draw' and choice['i']>0
                 check('!S.pv?.Shield')
-                act('later');wait()
+                assert not p.locator('#coach [data-coach=later]').count()
+                act('carry');wait()
                 ship=e('S.ship')
                 p.reload(timeout=120000);reset();room('shield')
                 assert e('S.ship')==ship and e('S.kisShield.choice')==choice
@@ -625,7 +626,7 @@ def play(p,opts):
             btn('Test shield');stage('tested');btn('Back to dock');reward()
             check('S.cards.length===1&&S.cards[0].task==="calib"&&S.log.length===1')
             before[3]=e('S.cards')
-            touch('jo');btn('How do I fly mine?');btn('How can I help?')
+            touch('jo');btn('How can I fly my ship?');btn('What about my shield?')
             assert 'Shield Bay' in p.locator('#msg').inner_text()
             photo('jo-reply');btn('Leave')
             p.reload(timeout=120000);reset();photo('green')
@@ -633,7 +634,7 @@ def play(p,opts):
             pad();btn('Check shield');assert state()['phase']=='tested'
             btn('Back to dock')
             assert before==e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
-            pad();btn('Practise sharing');btn('Show an example')
+            pad();btn('Practise sharing');btn('See a practice question')
             assert '35 tokens' in p.locator('#msg').inner_text()
             print('PASS transfer, revisit, partial digits, reserve, test, Jo, separate mat and Shield Bay, cadet, ship, parts and cards')
         elif opts.journey=='cannons':
@@ -704,7 +705,7 @@ def play(p,opts):
                 person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
                 x,y=point(person['x'],person['y']-person['h']/2)
                 p.touchscreen.tap(x,y);wait();photo('nia')
-                btn('The cannons in Launch Bay?');photo('thanks')
+                btn('What else needs testing?');photo('thanks')
                 assert 'Two gold stars' in p.locator('#cardtext').inner_text()
         elif opts.journey=='day':
             # An assisted test route. No injected positions, answers based on the cargo list here.
@@ -717,7 +718,7 @@ def play(p,opts):
             touch('calib')
             assert named in p.locator('#cardtext').inner_text()
             photo('named');btn('Look under the wing');btn('Open the small door');btn('Leave it here')
-            touch('dock_tunnel');btn('Push');btn('Go down');wait();photo('dark')
+            touch('dock_tunnel');btn('Push the crate');btn('Go down');wait();photo('dark')
             go('mess');touch('fridge');btn('Yes, take it')
             go('survey');touch('kit');btn('What’s for lunch?');btn('Leave')
             use('mustard','kit');btn('Share');btn('Take')
@@ -937,12 +938,12 @@ def play(p,opts):
                 else:reward()
                 p.reload(timeout=120000);reset()
                 if first_only:reward()
-                station('grid','Look back')
+                station('grid','See my first plan')
                 assert saved()['step']==3 and saved()['job']==0
                 backup('old-success' if first_only else 'first-ship')
                 if first_only:
-                    btn('Back to Shield Bay');station('grid','Next ship')
-                else:btn('Next ship')
+                    btn('Back to Shield Bay');station('grid','Cargo ship practice')
+                else:btn('Cargo ship practice')
                 assert saved()['job']==1 and saved()['step']==0
                 backup('cargo');number(12);btn('Check total')
                 assert saved()['step']==0
@@ -1032,7 +1033,7 @@ def play(p,opts):
             slice_tap(0);feedback('No dents')
             check('!rehearsal.story.shipMat.seen')
             slice_tap(3 if opts.journey=='mat' else 4);photo('weak')
-            key('Try my shield');photo('empty')
+            key('Practise on my ship');photo('empty')
             if opts.journey=='mat':
                 key('6');key('Add 1');slice_tap(0)
                 snapshot([1,0,0,0,0],'6','Add 1');photo('before')
@@ -1043,25 +1044,25 @@ def play(p,opts):
                 key('Help');key('Give one to each');photo('help');key('Give one to each')
                 feedback('How many does each ship have?')
                 key('Back to my shield');snapshot([1,0,0,0,0],'6','Add 1')
-                key('My group')
+                key('Set group size')
                 for i in range(5):slice_tap(i)
                 key('Check');feedback('pile');photo('six')
                 key('Clear');key('7');slice_tap(0);slice_tap(2)
                 key('Take 1 back');photo('before-jo');btn('Back to the room')
-                touch('jo');btn('How do I fly mine?');btn('How can I help?');btn('Leave')
+                touch('jo');btn('How can I fly my ship?');btn('What about my shield?');btn('Leave')
                 go('shield');go('dock');p.reload(timeout=45000);reset()
                 mat_open('Keep practising');snapshot([7,6,7,6,6],'7','Take 1 back');photo('after-jo')
-                key('My group')
+                key('Set group size')
                 for i in (1,3,4):slice_tap(i)
                 key('Check')
             else:
                 key('7');key('Check');feedback('Tap a section')
                 slice_tap(1);key('Start over');key('Keep my work')
-                snapshot([0,7,0,0,0],'7','My group')
+                snapshot([0,7,0,0,0],'7','Set group size')
                 key('Start over');key('Yes, start over')
-                snapshot([0]*5,'','My group')
+                snapshot([0]*5,'','Set group size')
                 key('Take 1 back');slice_tap(2);feedback('empty')
-                key('3');key('5');key('My group');slice_tap(0);photo('crowded')
+                key('3');key('5');key('Set group size');slice_tap(0);photo('crowded')
                 slice_tap(1);feedback('too few')
                 key('Start over');key('Yes, start over')
                 key('Add 1')
@@ -1100,7 +1101,7 @@ def play(p,opts):
             edge(1388,880)
             shuttle_button()
             photo('pad')
-            btn('Practise sharing');btn('Show an example');photo('example')
+            btn('Practise sharing');btn('See a practice question');photo('example')
             check('document.body.innerText.includes("35 tokens")')
             btn('Leave')
             peer=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
@@ -1168,7 +1169,7 @@ def play(p,opts):
             check('rehearsal.story.stackRows===3 && rehearsal.story.stackAcross===3')
             check('TS().layout===(roomArt.sizes?4:3) && TS().x===470 && TS().y===617')
         elif opts.journey=='jo':
-            touch('jo');photo('hello');btn('Your first ship?');btn('Did it fly?')
+            touch('jo');photo('hello');btn('What was your first ship?');btn('Did it fly?')
             btn('Back');btn('Why two taps?');photo('knocks');btn('Leave')
             touch('calib');btn('Knock twice')
             check('rehearsal.story.knocked')
@@ -1182,8 +1183,8 @@ def play(p,opts):
                 go(target);go('dock')
             check('!rehearsal.story.knowsKnock && !rehearsal.story.open')
             touch('calib');check('!document.body.innerText.includes("Knock twice")')
-            btn('Leave');touch('jo');btn('How do I fly mine?');btn('Leave')
-            touch('dock_tunnel');btn('Push');photo('push');btn('Leave')
+            btn('Leave');touch('jo');btn('How can I fly my ship?');btn('Leave')
+            touch('dock_tunnel');btn('Push the crate');photo('push');btn('Leave')
             check('!rehearsal.engine.walkable(rehearsal.engine.ROOMS.ks_dock,470,765)')
             p.reload(timeout=45000);reset()
             check('rehearsal.story.moved && !rehearsal.story.light')
@@ -1228,7 +1229,7 @@ def play(p,opts):
                 inspect(label)
                 assert state()==saved
             def ask(label,words):
-                touch('bea');btn('Scout’s photo')
+                touch('bea');btn('What about Scout?')
                 # Tally embeds Back and Leave in the reading card for this conversation.
                 p.get_by_role('button',name='Leave',exact=True).wait_for(timeout=15000)
                 photo(label)
@@ -1248,7 +1249,7 @@ def play(p,opts):
                     if y==1:assert 'first dot' in p.locator('.sigTitle').inner_text()
                     tap_point(x,y+1);photo('high')
                     assert 'Find '+str(y)+' up' in p.locator('.sigTitle').inner_text()
-                    assert 'Move 1 down' in p.locator('.sigTip').inner_text()
+                    assert 'bottom of the blue line' in p.locator('.sigTip').inner_text()
                     btn('Back to the room');go('dock');go('nav')
                     again('Keep tracing');photo('resume')
                     assert state()['across'] and state()['miss']==[x,y+1]
@@ -1426,12 +1427,12 @@ def play(p,opts):
             hit('choose'+str(ok));put(sum(shown()));photo('ready')
             fly();photo('land')
             assert len(state()['log'])==3 and state()['phase']=='land'
-            back();photo('room-after');reward();open_map('Look back')
+            back();photo('room-after');reward();open_map('See my landing')
             if not direct:
                 hit('next');photo('log')
                 total=sum(shown());put(total);fly();photo('full')
                 assert state()['filled']
-                same('Look back')
+                same('See my flight log')
             else:
                 assert len(state()['tries'])==3 and not state()['filled']
             print('Trip',state())
@@ -1458,7 +1459,7 @@ def play(p,opts):
             def same():
                 before=data()
                 p.reload(timeout=45000);reset();room('engine')
-                desk('Keep testing' if before['stage']=='double' else 'Keep scanning')
+                desk('Continue optional test' if before['stage']=='double' else 'Keep scanning')
                 assert before==data()
             def back():btn('Back to the room')
             desk('Scan pipes');photo('scan')
@@ -1623,7 +1624,7 @@ def play(p,opts):
             def fits():
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
                 check('document.querySelector("#closeLook").scrollWidth<=document.querySelector("#closeLook").clientWidth+1')
-            def open_wall(action='Open the wall'):
+            def open_wall(action='See my round'):
                 touch('target');btn(action);fits()
             def enter(n):
                 board.locator('#answer').fill(str(n))
@@ -1631,7 +1632,7 @@ def play(p,opts):
             open_wall('Try it');photo('intro')
             if opts.journey=='target':
                 choose('start');photo('quick');fits()
-                board.get_by_text('No refresh left',exact=True).wait_for(timeout=8500)
+                board.get_by_text('No waits left',exact=True).wait_for(timeout=8500)
                 photo('last')
                 n=max(digits());throw(n)
                 p.wait_for_timeout(1180);photo('part')
@@ -1884,7 +1885,7 @@ def play(p,opts):
             send(21);photo('practice')
             final=state()
             assert final['done'] and final['attempts'][0]==[{'n':4,'seen':False},{'n':13,'seen':True}]
-            assert 'Practice complete!' in p.locator('.sxFinish').inner_text()
+            assert 'Five more robots can help you call Earth' in p.locator('.sxFinish').inner_text()
             def radio():return e('rehearsal.story.radioCrew')
             hit('mission');photo('map')
             hit('bot1');send(110);hit('open');hit('1');photo('hundred')
@@ -1931,7 +1932,7 @@ def play(p,opts):
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
-            def board(action='Keep practising'):
+            def board(action='Keep wiring'):
                 touch('board');btn(action)
                 check('document.querySelector("#closeLook").open')
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
@@ -1946,7 +1947,7 @@ def play(p,opts):
                 return [int(t)*10**(2-i) for i,t in enumerate(p.locator('.contact.core').all_inner_texts())]
             def current():
                 return e('rehearsal.story.powerWires')
-            board('Try it');photo('first')
+            board('Wire the lights');photo('first')
             first=match();assert len(first)==3
             for i,n in enumerate([first[1],first[0],first[2]]):
                 connect(-i-1);connect(n)
@@ -2024,7 +2025,7 @@ def play(p,opts):
             check('!rehearsal.story.passage')
             go('launch');go('nav');go('dock')
         elif opts.journey in ('passage','photos'):
-            touch('dock_tunnel');btn('Push');btn('Go down');wait();room('dock')
+            touch('dock_tunnel');btn('Push the crate');btn('Go down');wait();room('dock')
             go('shield');touch('poster');btn('Look behind it');btn('Press')
             check('rehearsal.story.light')
             go('dock');touch('dock_tunnel');btn('Go down');wait();room('tunnel')
@@ -2035,7 +2036,7 @@ def play(p,opts):
             p.reload(timeout=120000);reset()
             check('rehearsal.story.passage&&!rehearsal.story.loaded&&!rehearsal.story.unlocked')
             touch('survey_grille');btn('Climb down');wait();room('store')
-            touch('curtain');btn('Pull it back')
+            touch('curtain');btn('Pull the curtain back')
             touch('print');photo('picture')
             if opts.journey=='photos':
                 btn('Leave');check('rehearsal.story.seenPhoto&&!rehearsal.story.taken.copy')
