@@ -1,8 +1,10 @@
 # From cadet to pilot
 
-**Current private build · 21 December 2026** · [First visit](../archive/2026-12-21-flight/KIS-Cadet.html) · [Review, builds and tests](../archive/2026-12-21-flight/README.md) · [Opening and cast](../connected/FIRST_DAY.md) · [Roadmap](../ROADMAP.md)
+**Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../archive/2026-12-21-engine-core/README.md) · [Opening and cast](../connected/FIRST_DAY.md) · [Roadmap](../ROADMAP.md)
 
-Start with the cadet. The station remembers a question about Sal’s island. Only the Shield path currently awards a part. Three real jobs each earn a starter battle card, and the owner takes the chosen generator from Rae to the named ship. [One visitor](../archive/2026-12-21-flight/visit/observations.md) followed Scout and practised flying. [Another](../archive/2026-12-21-flight/second/observations.md) earned Triple-Ten Wall and found Sal. The next comparison is Engine across two rooms. Keep the two separate card rewards for discovery and the missing Scout story. Earlier trials follow below.
+Start with the cadet. The station remembers a question about Sal’s island. Earn the Shield Generator with Coach Rae and the Engine Core with Pip in either order. Three tasks earn a part. Each job gives one starter battle card. Keep the two separate discovery rewards. [An independent player](../archive/2026-12-21-engine-core/visit/observations.md) left after one flight, returned, earned the core and tested it on the named ship. Try Weapons next, including the job in Launch Bay. Keep the Dining Hall art trial separate while Gemini objects are in progress.
+
+Marc requested a playable development guest on GitHub Pages. The public route is `/kis-dev/` and saves in the current browser. The two older demos, accounts and classroom deployment stay separate. This update supersedes older private-only instructions for this guest. Check the current release and [publication procedure](../archive/2026-12-21-engine-core/README.md#reproduce-and-publish) before updating Pages.
 
 **21 December 2026 · [A ship a child can recognise](../day-review/FLEET.md)** · [Gemini pilot](../discoveries/gemini/ships/README.md). Explore choosing a shape and paint, carrying a saved part to the dock and seeing it change the ship. Start with the existing hull and one Shield. Forty concepts are available for comparison. This is a design proposal. The guest still uses one orange hull and adds the Shield at Rae.
 

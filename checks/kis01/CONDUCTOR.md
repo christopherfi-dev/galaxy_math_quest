@@ -1,8 +1,10 @@
 # Resume Galaxy Math Quest at KIS
 
-**Current private build · 21 December 2026** · [First visit](archive/2026-12-21-flight/KIS-Cadet.html) · [Review, builds and tests](archive/2026-12-21-flight/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Roadmap](ROADMAP.md)
+**Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](archive/2026-12-21-engine-core/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Roadmap](ROADMAP.md)
 
-Start with the cadet. The station remembers a question about Sal’s island. Only the Shield path currently awards a part. Three real jobs each earn a starter battle card, and the owner takes the chosen generator from Rae to the named ship. [One visitor](archive/2026-12-21-flight/visit/observations.md) followed Scout and practised flying. [Another](archive/2026-12-21-flight/second/observations.md) earned Triple-Ten Wall and found Sal. The next comparison is Engine across two rooms. Keep the two separate card rewards for discovery and the missing Scout story. Earlier trials follow below.
+Start with the cadet. The station remembers a question about Sal’s island. Earn the Shield Generator with Coach Rae and the Engine Core with Pip in either order. Three tasks earn a part. Each job gives one starter battle card. Keep the two separate discovery rewards. [An independent player](archive/2026-12-21-engine-core/visit/observations.md) left after one flight, returned, earned the core and tested it on the named ship. Try Weapons next, including the job in Launch Bay. Keep the Dining Hall art trial separate while Gemini objects are in progress.
+
+Marc requested a playable development guest on GitHub Pages. The public route is `/kis-dev/` and saves in the current browser. The two older demos, accounts and classroom deployment stay separate. This update supersedes older private-only instructions for this guest. Check the current release and [publication procedure](archive/2026-12-21-engine-core/README.md#reproduce-and-publish) before updating Pages.
 
 **Current Gemini trial · 21 December 2026.** [One conversation, three linked messages](archive/2026-12-21-gemini-batches/README.md) · [Mac kit](archive/2026-12-21-gemini-batches/KIS-Gemini-Batches.zip) · [Painted breakfast](archive/2026-12-21-painted-breakfast/README.md). Marc wants multiple objects per sheet and multiple sheets per message. Reattach earlier designs wherever needed. A, B and C replace the one-object instructions. D and E are an optional Manta trial. Prompts prepared, returns pending. Check Lou’s sock, the old and new crew photos, object states and unaided tablet taps before adopting the art.
 
@@ -19,7 +21,7 @@ Start with the cadet. The station remembers a question about Sal’s island. Onl
 
 **21 December 2026 · Conductor handoff · development branch `codex/tally-build-07`**
 
-> Resume as Conductor. Read the [roadmap](ROADMAP.md), [cast](connected/FIRST_DAY.md) and [latest evidence](archive/2026-12-21-flight/README.md). Check the named ship and card book before extending the pattern to Engine. Protect the first day’s optional conversations.
+> Resume as Conductor. Read the [roadmap](ROADMAP.md), [cast](connected/FIRST_DAY.md) and [latest evidence](archive/2026-12-21-engine-core/README.md). Check the named ship and card book before extending the pattern to Weapons. Protect the first day’s optional conversations.
 
 That is enough to restart with repository access. A new conversation has no automatic memory of a previous one. Marc owns creative choices and acceptance. The Conductor keeps the decisions, assigns focused work, compares what comes back and records the evidence. Marc asked the Conductor to stop doing all of the specialist work. Use a small number of people or agents for the questions actually in play. One person changing roles is still self-review.
 
@@ -28,7 +30,7 @@ That is enough to restart with repository access. A new conversation has no auto
 ## What can I play?
 
 - [Tally on Pages](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) is the reference for play. [KIS 07 on Pages](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/) is the older comparison. Those public demos are separate from the trial below.
-- Use the [guest manifest](archive/2026-12-21-flight/files.tsv). The new owner slot is `/cadet/`. Keep `/arrival/` and `/station/` for their earlier saves. The separate `/shield-draw/` is an older odds practice with three tasks supplied.
+- [Play the development guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/). The Cloud route `/cadet/` can serve the same file with its own save. Keep [older routes](archive/2026-12-21-flight/files.tsv) for earlier studies.
 - [Compare nine and eleven public rooms](day-review/index.html) at /day-review/ and [try the headset](day-review/headset/index.html) at /day-review/headset/. Both sit outside the game. The [day review](day-review/README.md) separates the unbriefed journey, synthetic tests and proposals.
 - The [older editable KIS 07 bundle is still missing](archive/README.md#recover-the-files-without-this-conversation). The old KIS branch stopped at KIS 02. Neither the guest nor a successful demonstration certifies the original release, classroom accounts, shared play or graduation. Preserve the playable guest and its editable modules.
 
@@ -58,14 +60,14 @@ That is enough to restart with repository access. A new conversation has no auto
 | 1. Give rooms a life | Day script, [map alternatives](maps/README.md), 9 public and 3 hidden trial places, [object list](discoveries/field-guide/inventory.csv) | Compare a curious day with a hurried one. Check what a later conversation or new route displaces. Layout and cast remain open. |
 | 2. Make maths do a job | 15 guest interactions and a [12-skill comparison](FOUNDATIONS.md). Some tasks were redesigned after Marc's or pupils' confusion. | Choose which skills still need evidence and which tasks repeat the same decision. Consider moves and replacements before committing to paintings. |
 | 3. Watch a fresh player | [Two independent opening visits](archive/2026-12-21-flight/README.md) followed different interests. Both reached Sal without a route. | Watch a pupil return to a job after a detour. Ask what they earned and what will let them fly. |
-| 4. Prepare one art test | [One empty Dining Hall brief](STORY_AND_ART.md) is ready. No Gemini result ordered or approved here. | Test placement before a batch. Resolve Pip the mechanic versus Pip the robot and who lost the boot. Keep interactive clues out of the background. |
+| 4. Prepare one art test | [Painted breakfast](archive/2026-12-21-painted-breakfast/README.md) is separate. [Gemini batches](archive/2026-12-21-gemini-batches/README.md) are with Marc. | Check object states, the photo clues, Lou’s sock, foot positions and touch targets before including the room. |
 | 5. Integrate and compare | Shared starter, temporary connected walk, older release and classroom systems are different builds. | Recheck the actual paintings, cross-room progress, choices, past saves, rewards and voluntary launch. KIS-01, KIS-02 and KIS-03 stay open. |
 
 ## What to coordinate next
 
 **Now.** [Review the actual visits and the two-tab counterexample](archive/2026-12-21-flight/README.md). Keep the [older reserved Nova](archive/2026-12-21-roadmap/probe.log) outside this guest. Resolve it before production migration.
 
-1. **Engine next.** Ask Quest and Maths to track the three practice flights as one possible Star Map job and decide how Pip responds back in Engine Bay. Systems should check the same three marks, starter eligibility, choice, carry and installation with a second part. Play and Audit should try interruptions and mistakes separately. Do not move the one-off odds lesson from Shield. A new player should still be free to follow Kit or leave a task.
+1. **Weapons next.** Check Ammo Count, Target Practice and Weapons Coding in Launch Bay. Ask Maths which decisions show mastery, and Quest how Nia explains the off-site work. Reuse the two existing courses, saved choice, starter rewards and dock. Check that opening the stand, passing the challenge, choosing a weapon and leaving KIS are distinct. Keep the one-off odds lesson with Rae. Preserve detours.
 2. **Later**, World and Maths can compare the headset on a bench in an existing room with a temporary west loop. The [two extra crossings](day-review/WORLD.md) need a purpose. Keep direct Shield to Weapons access. Check the robot, other cadets, both lunch orders, the hidden ladder and key. Compare the [other lesson proposals](day-review/MATHS.md) against an unaided task with different numbers. Nine rooms and 15 jobs remain open. No new credit or art batch.
 3. Assign one writer for overlapping changes. **Audit** gets the candidate without the proposed verdict. A fresh player gets only the normal opening and controls. Do not give that player this spoiler page, code, teacher map or solution. Compare the first unexpected action against Tally. Record failures and valid alternatives. Send unresolved creative tradeoffs to Marc.
 4. Update this page in place, append evidence to the [register](../tally07/REVIEW_LOG.md) under the existing IDs, refresh [role state](../tally07/roles/STATE.md), [handoff](TAKEOVER.md) and [archive](archive/README.md). Commit, push, verify remote revision and give Marc the links. Keep old results by revision. Publication and classroom rollout require their own decisions.

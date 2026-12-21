@@ -1,8 +1,8 @@
 # A cadet’s first day at KIS
 
-21 December 2026 · [Playable files and observations](../archive/2026-12-21-flight/README.md) · [Roadmap](../ROADMAP.md) · [Original day draft](../DAY_AT_KIS.md) · [Why Earth asked children](../day-review/WHY_KIDS.md)
+21 December 2026 · [Playable files and observations](../archive/2026-12-21-engine-core/README.md) · [Roadmap](../ROADMAP.md) · [Original day draft](../DAY_AT_KIS.md) · [Why Earth asked children](../day-review/WHY_KIDS.md)
 
-Use this page for the current private game. The earlier day is a source of possible scenes. Keep its history, including the ideas that changed. The code and the two visits establish what a child can actually do here.
+Use this page for the current development guest. The earlier day is a source of possible scenes. Keep its history, including the ideas that changed. The playtest records distinguish AI visits and scripted checks from pupil observations.
 
 ## How the opening leads into play
 
@@ -10,7 +10,7 @@ Use this page for the current private game. The earlier day is a source of possi
 2. The very next decision belongs to the child. Look at explorer Sal’s island. Ask about the hill, ask about the water, or wait. There is no correct answer. Sal invites an interested child to find the jar. Skipping the story also leaves both pictures and the sample available.
 3. A cadet is learning to fly. The ship is an old one the crew has set aside for the child to rebuild. There are five parts to earn. Help may be far away in the five galaxies. The cadet will have to protect the ship, fix it and report to Earth.
 4. Jo flies this shuttle. The child will be the next pilot. On arrival the child chooses a name, asks for three more or leaves the decision for later. Put the chosen name on the hull. Jo welcomes children on both paths. Never make the child talk to Jo to start.
-5. The dock explains the training, three tasks per part. This guest lets a child earn one part today, the Shield Generator. It also contains practice for four more systems. Keep the rest of the day open. A child can wander off with one mark and still find their work and card on return.
+5. The dock explains the training, three tasks per part. The Shield Generator and Engine Core can be earned in either order. Three other systems are available for practice. Keep the rest of the day open. A child can wander off with one mark and still find their work and card on return.
 
 [Opening text and save points](opening.js) · [Dock conversations](arrival.js) · [Room and crew positions](layout.js) · [Physical ship](cradle.js)
 
@@ -24,7 +24,7 @@ Use this page for the current private game. The earlier day is a source of possi
 | Kit, cadet | Eats a cheese sandwich and sketches ships in Survey. Kit wrote “Trees?” on the Dining Hall picture. | A question about the lunch bag can change a drawing. A child who finds mustard can offer it. The knot is another way to get string. There is no compulsory trade. |
 | Lou, cadet | Missing a boot at breakfast in the Dining Hall. The Launch radio mentions a red lace. | Tell Lou, leave it for another day or walk away. After being told, Lou finds the boot between room visits. Reloading in Dining alone does not do the errand. The one-sock pose is still to be painted. |
 | Bea, cook and photographer | In the Dining Hall with the mugs. She took the old picture. She is also listening for Scout. | Notice who is missing. A timer gives Bea and the child a place in a new picture. Keep the old one. Finding Scout’s last signal leaves Scout missing. |
-| Pip, mechanic | In Engine Bay, with the elusive tin of bolts. Pip and Nia had the two real helmets. Jo wore a pot. | The crew can remember different details of the same picture. Pip can explain the engine’s heat and plugs. **Lamp Bot** is the separate machine in both Power activities. |
+| Pip, mechanic | In Engine Bay, with the elusive tin of bolts. Pip and Nia had the two real helmets. Jo wore a pot. | The crew can remember different details of the same picture. Pip explains the engine’s heat and plugs, points to Survey and offers a reactor after three jobs. Actions also reaches Pip. **Lamp Bot** is the separate machine in both Power activities. |
 | Nia, instructor | Uses a model in Weapons Bay. The practice cannons are at Launch. | She remembers whether the cadet opened the lock or tried the cannons, and has her own memory of Jo’s helmet. Testing a cannon cannot launch the ship. |
 | Coach Rae | In Shield Bay. Before three marks, a child can ask for a clue or about the four pictures. | A saved part appears again after Later or a reload. After installation she directs the cadet to test the shield. Only the child can choose to add it at the dock. |
 
@@ -32,11 +32,11 @@ Use this page for the current private game. The earlier day is a source of possi
 
 ## Keep the counts separate
 
-- Three flights light three lamps on the **practice** screen in Survey. These flights form one possible future Engine task. They award no part in this guest.
+- Three flights light three lamps on the Star Map in Survey. Returning to KIS on flight three completes **one Engine task**. The first correct plug test and the first successful pipe cooling each complete another. Each task awards a starter card. Refilling the tank and doubling the drops are optional. Compare four cores with Pip, then choose Standard, draw once or come back later.
 - Five sections belong to **Shuttle 3**, a different ship. The child can fix it remotely. Full power counts before the optional test. The whole repair is **one** Shield task.
 - That repair, four asteroid waves as a set and the first backup grid each give **one task mark and one starter battle card**. My cards explains why. The second grid is extra practice. An optional secret can give a separate card.
-- Three marks earn **one Shield Generator**. Compare four versions, choose Standard or draw once. A successful optional lesson changes two chances in ten to four in ten for this draw. Six chances still give a different result. Keep the orbit and reveal. A draw can produce Standard too.
-- The chosen generator is reserved until its owner walks back to the ship. Add it, see the badge, colour and name together, then test it if desired. **One of five installed** leaves four to go. Flight clearance and classmate battles are outside this guest.
+- Three marks earn **one Shield Generator**. Compare four versions, choose Standard or draw once. Rae’s optional lesson turns up to two red chances gold for this Shield draw. The opening example goes from two in ten to four in ten. Six other outcomes remain in that example. Read the actual odds after earlier draws. Keep the orbit and reveal. A draw can produce Standard too.
+- Both choices can wait until their owner walks back to the ship. Add it, see the badge, colour and name together, then test it if desired. **Two of five installed** leaves three to go. Flight clearance and classmate battles are outside this guest.
 
 ## Before ordering character art
 
