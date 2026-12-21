@@ -28,7 +28,7 @@ function startShift(id){
  let ticks=0;
  const step=()=>{
    const look=crew.look===myCadet()?1:crew.look;
-   const stopped=READ.open||modal.open||widget||engine.busy||paceHeld||deckDialog?.open;
+   const stopped=READ.open||modal.open||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    const t=reduced?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);

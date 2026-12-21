@@ -1,6 +1,8 @@
 // Story owns the discoveries. The guest movement host owns the current room,
 // facing and feet. No paper-story navigation buttons are mounted on the deck.
 const plan=floorPlan(),modal=window.document.createElement('dialog');
+installDisplayWalls(plan);
+const exhibitOpen=()=>!!window.document.querySelector('#exhibit[open]');
 modal.id='closeLook';
 modal.setAttribute('aria-label','Look closer');
 window.document.body.append(modal);
@@ -143,7 +145,7 @@ const connection={
    bag=()=>invOpen();
  },
  hidden(id){return !!gates[id]&&!s.seen.includes(id.split('_')[1])},
- paused(){return modal.open},
+ paused(){return modal.open||exhibitOpen()},
  arrive(rid){
    permit=null;selected=null;
    s.room=local(rid);
@@ -172,11 +174,25 @@ const connection={
    }
    const m=text.match(/^(take|look at|look in|open|inspect|look) (?:the )?(.+)$/);
    if(!m)return false;
+   if(displaySystems[mouth()] && ['display','wall display','parts display','pictures'].includes(m[2])){
+     select(host.world.here('display_'+mouth()));return true;
+   }
    const spot=room().spots.find(p=>(!p.exit||p.inspectable)&&p.name===m[2]&&(!p.when||p.when()));
    if(!spot)return false;
    select(spot);return true;
  },
  interact(p){
+   // Inspection uses the usual room approach. Choosing equipment comes later.
+   if(p.id==='display_'+mouth() && displaySystems[mouth()]){
+     if(selected){
+       const tool=selected;
+       clearPick();
+       present(()=>use(tool,p.id));
+     }else if(!exhibitOpen()){
+       showExhibit(displaySystems[mouth()]);
+     }
+     return true;
+   }
    if(!selected && p.id==='hop'){present(inspectSignal);return true}
    if(!selected && p.id==='fuel'){present(inspectFuel);return true}
    if(!selected && p.id==='starmap'){present(inspectStars);return true}

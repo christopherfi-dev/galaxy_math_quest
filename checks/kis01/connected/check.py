@@ -8,9 +8,9 @@ def play(p,opts):
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('shuttle','share','waves','cargo','photos','sandwich') else
+    p.set_default_timeout(60000 if opts.journey in ('exhibits','shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('day','cannons','shuttle','share','waves','cargo','photos','sandwich') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('exhibits','day','cannons','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -136,7 +136,60 @@ def play(p,opts):
     try:
         room('dock')
         check('rehearsal.world.deck().length===9')
-        if opts.journey=='cargo':
+        if opts.journey=='exhibits':
+            # Use ordinary doors and touches. Never grant equipment or inject progress.
+            def display(rid,system):
+                assert e("TS().room")=='ks_'+rid
+                state='JSON.stringify([S.parts,S.pv,S.kisDraws,S.cards,S.done,rehearsal.story])'
+                before=e(state)
+                touch('display_'+rid)
+                case=p.locator('#exhibit[open]')
+                case.wait_for(timeout=8000)
+                rows=e('sys=>PVER[sys]',system)
+                assert case.locator('[data-variant]').count()==len(rows)==4
+                assert all(name in case.inner_text() for name,*_ in rows)
+                check('!READ.open && !document.querySelector("#closeLook[open]")')
+                photo(rid+'-wall')
+                check('document.querySelector("#exhibit").scrollWidth<=document.querySelector("#exhibit").clientWidth+1')
+                # Every picture must respond without leaving the wall.
+                for i in (0,2,3,1):
+                    item=case.locator(f'[data-variant="{i}"]')
+                    item.tap()
+                    p.wait_for_timeout(100)
+                    assert case.is_visible() and item.get_attribute('aria-pressed')=='true'
+                    assert case.locator('[data-variant][aria-pressed=true]').count()==1
+                    name,hp,ap,_=rows[i]
+                    assert name in item.inner_text()
+                    assert f'{hp} HP' in item.inner_text() and f'{ap} AP' in item.inner_text()
+                    assert 'Tap a picture' not in case.locator('.ex-read').inner_text()
+                    if i==3:photo(rid+'-gold')
+                if rid=='engine':
+                    p.keyboard.press('Escape')
+                else:
+                    case.get_by_role('button',name='Back to bay',exact=True).tap()
+                case.wait_for(state='hidden')
+                p.wait_for_timeout(300)
+                assert before==e(state),'A comparison changed progress or possessions'
+                print('PASS',system,'walked, inspected 4, left, same saved decisions')
+            go('shield')
+            display('shield','Shield')
+            go('engine')
+            display('engine','Engine Core')
+            go('shield');go('weapons')
+            display('weapons','Weapons')
+            go('shield');go('dock');go('nav')
+            display('nav','Navigation')
+            touch('nav_power')
+            check('!rehearsal.story.loaded')
+            touch('cargo')
+            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            cargo_total(30)
+            check('rehearsal.story.loaded')
+            go('power')
+            display('power','Power')
+            go('nav');go('dock')
+            print('PASS Cargo gate and return to dock')
+        elif opts.journey=='cargo':
             def pick(*ids):
                 for i in ids:p.locator('#load button,.cl [data-crate]').nth(i).tap()
             def total(n):
@@ -1759,7 +1812,7 @@ def play(p,opts):
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('html',type=Path)
-    args.add_argument('journey',choices=['photos','sandwich','cargo','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
+    args.add_argument('journey',choices=['exhibits','photos','sandwich','cargo','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--prior',action='store_true',help='Use the earlier wrench or cargo controls for comparison')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')
     args.add_argument('--out',type=Path)

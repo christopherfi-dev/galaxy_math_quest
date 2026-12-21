@@ -50,6 +50,7 @@ function roomDrawing(id,r) {
   }
   out+='</g>';
  }
+ out+=displayWall(id);
  const south=!!r.edgeExit;
  out+=wallPath('M0 965H'+(south?'807V1125H0ZM1193 965H2000':'2000')+'V1125H'+(south?'1193':'0')+'Z','#183149');
  for(const x of [0,1193])out+=rect(x,954,807,46,'url(#metal)',1,ink,7);

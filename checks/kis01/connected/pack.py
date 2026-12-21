@@ -25,6 +25,7 @@ def build(client=None,images=IMAGES,arrival=False):
     sys.path.insert(0,str(signal))
     from scout_art import scout_art
     drawing=(power/'air'/'bay.css').read_text()+(power/'swap'/'swap.css').read_text()+(signal/'game.css').read_text()+(fuel/'simulator.css').read_text()+(survey/'flight.css').read_text()+(here.parent/'engine/heat.css').read_text()+(power/'schematic.css').read_text().replace('.schematic','#closeLook .schematic')
+    drawing+=(here/'exhibit.css').read_text()
     repair=here.parent/'shield/repair'
     drawing+=(repair/'repair.css').read_text()
     grid=here.parent/'shield/grid'
@@ -122,7 +123,7 @@ def build(client=None,images=IMAGES,arrival=False):
     adapter+='\n'.join((practice_lock/f).read_text() for f in ('range.js','stand.js'))
     adapter+='\n'+'\n'.join((repair/f).read_text() for f in ('model.js','shuttle.js','desk.js'))
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
-    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','connect.js'))
+    scene='\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','connect.js'))
     once('netWhenIn(caseInit);',controls+'\n'+(here/'opening.js').read_text()+'\n'+adapter+source_js+'\n'+scene+'\n})(card);kisBegin();')
     if arrival:
         html=html.replace('gmq-rehearsal-kis-connected-01-', 'gmq-rehearsal-kis-arrival-01-')
