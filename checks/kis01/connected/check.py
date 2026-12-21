@@ -163,6 +163,12 @@ def play(p,opts):
                     assert f'{hp} HP' in item.inner_text() and f'{ap} AP' in item.inner_text()
                     assert 'Tap a picture' not in case.locator('.ex-read').inner_text()
                     if i==3:photo(rid+'-gold')
+                last=case.locator('.ex-read').inner_text()
+                btn('Standard or Lucky Draw?')
+                assert '3 jobs' in case.locator('.ex-read').inner_text()
+                if rid=='shield':photo('rule')
+                btn('Back to comparison')
+                assert case.locator('.ex-read').inner_text()==last
                 if rid=='engine':
                     p.keyboard.press('Escape')
                 else:

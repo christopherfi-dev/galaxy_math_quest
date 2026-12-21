@@ -1,0 +1,18 @@
+room dock
+room shield
+PASS Shield walked, inspected 4, left, same saved decisions
+room engine
+PASS Engine Core walked, inspected 4, left, same saved decisions
+room shield
+room weapons
+PASS Weapons walked, inspected 4, left, same saved decisions
+room shield
+room dock
+room nav
+PASS Navigation walked, inspected 4, left, same saved decisions
+room power
+PASS Power walked, inspected 4, left, same saved decisions
+room nav
+room dock
+PASS Cargo gate and return to dock
+PASS exhibits

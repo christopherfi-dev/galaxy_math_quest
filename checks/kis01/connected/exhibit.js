@@ -157,17 +157,28 @@ function showExhibit(system){
        <span class="ex-stats"><span>${heart} ${hp} HP</span><span>${target} ${ap} AP</span></span>
       </button>`).join('')}
    </div>
-   <div class="ex-read" role="status" aria-atomic="true">Tap a picture to compare.</div>
-   <p class="ex-rule"><b>Standard</b> is the sure choice. <b>Lucky Draw</b> is a surprise.</p>`;
+   <div id="ex-comparison" class="ex-read" role="status" aria-atomic="true">Tap a picture to compare.</div>
+   <button type="button" class="ex-rule" aria-controls="ex-comparison" aria-expanded="false">Standard or Lucky Draw?</button>`;
  const cards=dialog.querySelectorAll('[data-variant]');
  const read=dialog.querySelector('.ex-read');
+ // This sign only explains the rule. No draw, part choice or task starts here.
+ const info=dialog.querySelector('.ex-rule');
+ let comparison=read.innerHTML;
+ function explain(open){
+   info.setAttribute('aria-expanded',String(open));
+   info.textContent=open?'Back to comparison':'Standard or Lucky Draw?';
+   if(open)read.textContent='After 3 jobs, pilots take Standard or try a draw. They may get a better or worse part.';
+   else read.innerHTML=comparison;
+ }
+ info.onclick=()=>explain(info.getAttribute('aria-expanded')!=='true');
  cards.forEach((button,i)=>{
    button.onclick=()=>{
      cards.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
      const [,hp,ap]=parts[i];
      const compare=(a,b)=>a===b?'same':Math.abs(a-b)+(a>b?' more':' fewer');
-     read.innerHTML=i===1?`<b>${standard[0]}</b> Adds ${hp} HP and ${ap} AP to your ship.`:
+     comparison=i===1?`<b>${standard[0]}</b> Adds ${hp} HP and ${ap} AP to your ship.`:
        `<b>Compared with Standard</b> ${compare(hp,standard[1])} HP · ${compare(ap,standard[2])} AP`;
+     explain(false);
    };
  });
  dialog.querySelector('.ex-back').onclick=()=>dialog.close();
