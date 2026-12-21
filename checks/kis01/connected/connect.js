@@ -122,6 +122,7 @@ const symbols={wrench:wrenchIcon,ventchip:chipIcon,magnet,mustard:jar,string:rec
  copy:family(false,s),keepsake:art('lost',{taken:{}}),chart:art('sky',s)};
 window.stationIcons=Object.fromEntries(Object.entries(symbols).map(([key,mark])=>['kis:'+key,
  'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+mark+'</svg>')]));
+if(roomArt.sizes)for(const [id,key] of Object.entries({magnet:'A2_1',string:'A1_4',key:'A2_3',card:'A2_2',mustard:'Jar',keepsake:'A2_5',wrench:'C5_3'}))window.stationIcons['kis:'+id]=roomArt[key];
 window.stationRooms=Object.fromEntries(Object.entries(plan.rooms).map(([rid,r])=>[local(rid),roomDrawing(local(rid),r)]));
 plan.rooms.ks_store.spots.find(p=>p.id==='print').when=()=>!!s.curtain;
 plan.rooms.ks_club.spots.find(p=>p.id==='lost').when=()=>!s.taken.keepsake;

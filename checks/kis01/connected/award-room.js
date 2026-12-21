@@ -16,7 +16,7 @@ function creditShield(){
    grid:drills.grid.step===3||drills.grid.job===1
  },{calib:repair,battle:drills.battle,grid:drills.grid});
 }
-function coachPortrait(){return roomArt['cadet_'+(myCadet()===6?1:6)+'_front']}
+function coachPortrait(){return roomArt.B6_5||roomArt['cadet_'+(myCadet()===6?1:6)+'_front']}
 function coachOpen(){return !!window.document.querySelector('#coach[open]')}
 function shieldReport(){
  const n=shieldCourse.count(),a=shieldCourse.state();
@@ -88,7 +88,7 @@ function offerPart(course,portrait,report){
 function visitPip(answers){
  const a=engineCourse.state();
  if(engineCourse.count()===3&&!a.added){
-    const choose=()=>offerPart(engineCourse,roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
+    const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
     return tSay(a.choice?'Pip says, “I saved your engine for you.”':
       'Pip says, “You earned your Engine Core! It gives your ship the power to start its engine.”',[
       [a.choice?'See my engine':'Choose my engine',choose,true],

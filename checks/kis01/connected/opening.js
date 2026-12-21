@@ -12,6 +12,7 @@ const KIS_PAGES = [
 // A crop of the same bent island Kit keeps on the table. Save the shore
 // view and the sample for Survey. Neither choice buys progress or a prize.
 function kisIsland(){
+  if(roomArt.A7)return '<img src="'+roomArt.A7+'" alt="Sal’s photo of a bent green island in blue water." style="border:5px solid #fff4dd;width:auto;height:auto;max-width:90%;max-height:87%;inset:0;margin:auto;transform:rotate(-3deg);box-shadow:0 7px 14px #001029">';
   return `<svg class="kis-island" viewBox="0 0 100 78" role="img" aria-label="Sal’s photo of a green island shaped like a bent finger, surrounded by blue water">
     <defs>
       <linearGradient id="sea" x2=".22" y2="1"><stop stop-color="#184886"/><stop offset="1" stop-color="#299dc6"/></linearGradient>

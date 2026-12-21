@@ -12,7 +12,7 @@ Object.assign(things,{
  wrench:'A wrench. The open end fits around a bolt.',
  ventchip:'A little star chip from the vent in the Dock.'
 });
-const wrenchIcon=path('M58 18Q67 7 82 11L68 26L72 37L83 41L95 27Q99 53 73 55L42 86Q28 100 15 87Q3 74 18 61L51 34Q51 23 58 18Z','#bbe0eb',ink,4)+
+const wrenchIcon=roomArt.sizes?stamp('C5_3'):path('M58 18Q67 7 82 11L68 26L72 37L83 41L95 27Q99 53 73 55L42 86Q28 100 15 87Q3 74 18 61L51 34Q51 23 58 18Z','#bbe0eb',ink,4)+
  path('M26 72L56 45','none','#487493',7)+circle(23,78,6,ink);
 const chipIcon=circle(50,50,44,'#16425e',sun,6)+path('M50 14L60 37L87 40L67 58L72 82L50 69L27 82L32 58L14 40L40 37Z',sun,'#ffeb9c',2);
 const nut=path('M26 7H74L99 50L74 93H26L1 50Z','#fcb64d',ink,6)+circle(50,50,19,'#673a23',ink,3);

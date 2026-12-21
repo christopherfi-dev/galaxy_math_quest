@@ -1,0 +1,32 @@
+// The station stage still owns feet, scale, depth sorting, names and input.
+// A standing pose may turn or react. Only Lou has painted strides so far.
+cast.nav={name:'Sal',look:7,x:933,question:'“I brought a little of the island home.”',answers:[
+ ['Where is it?', '“I left a sealed jar on the table in the Survey Room. You can tilt it to see inside.”'],
+ ['Why are your boots muddy?', '“I walked up the hill to get a better look. I even got mud on a photo!”']
+]};
+const crewPoses={
+ dock:['A4_3','B4_4','B4_6'],
+ shield:['B6_5','B6_8','B6_5'],
+ engine:['A5_2','B5_2','A5_2'],
+ weapons:['A5_3','B5_3','A5_3'],
+ nav:['B6_1','B6_3','B6_1']
+};
+function onDuty(id,t,face,walking,spoken=false){
+ if(id==='mess'){
+   const found=s.boot==='found';
+   if(!walking)return 'B1_'+((found?5:1)+(face==='back'?1:0));
+   const i=Math.floor((t-(face==='back'?77:20))/2)%4;
+   // The sock sheet's rear contacts are in the opposite phase from
+   // the laced sheet. Alternate left and right over the supporting foot.
+   const n=face==='front'?i+1:(found?i+5:[7,6,5,8][i]);
+   return (found?'C2_':'C1_')+n;
+ }
+ return crewPoses[id][spoken?2:t>=48&&t<76?1:0];
+}
+function dressWorker(sprite,key){
+ if(!sprite||sprite.dataset.pose===key)return;
+ const [w,h]=roomArt.sizes[key];
+ sprite.parentElement._ratio=w/h;
+ sprite.src=roomArt[key];
+ sprite.dataset.pose=key;
+}

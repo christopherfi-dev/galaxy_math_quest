@@ -8,7 +8,7 @@ sys.path.insert(0,str(shared))
 from preview import source, IMAGES
 from draw import draw_script
 
-def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False):
+def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,painted=False):
     html=source(client).replace('trail-demo-gmq-', 'gmq-rehearsal-kis-connected-01-')
     def once(old,new):
         nonlocal html
@@ -26,7 +26,13 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False):
     assert all(f'cadet_{n}_front' in pictures for n in range(1,9))
     pictures['robot']='data:image/webp;base64,'+base64.b64encode((images/'robot.webp').read_bytes()).decode()
     pictures['dockShip']='data:image/webp;base64,'+base64.b64encode((here.parent/'story/ship.webp').read_bytes()).decode()
-    if breakfast:
+    if painted:
+        assert fresh and not breakfast, 'Use --fresh --painted for the full first day'
+        tiles=here/'paint/tiles'
+        pictures['sizes']=json.loads((tiles/'sizes.json').read_text())
+        for name in pictures['sizes']:
+            pictures[name]='data:image/webp;base64,'+base64.b64encode((tiles/(name+'.webp')).read_bytes()).decode()
+    if breakfast or painted:
         plate=here.parent/'archive/2026-12-21-art-review/dining-2.jpeg'
         pictures['breakfast']='data:image/jpeg;base64,'+base64.b64encode(plate.read_bytes()).decode()
     power=here.parent/'power'
@@ -102,6 +108,8 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False):
     const document={getElementById:id=>cache[id]||cache.box.querySelector('#'+id),
       querySelector:q=>root.querySelector(q),createElement:t=>window.document.createElement(t)};
     """
+    if painted:
+        adapter+='\n'.join((here/name).read_text() for name in ('album.js','paint/props.js','paint/dining.js'))+'\n'
     source_js='\n'.join((story/f).read_text() for f in ('rooms.js','art.js','lock.js','story.js'))
     # Replace the paper trolley with the shared playable scale. Leave the
     # original picture study intact for comparisons.
@@ -146,18 +154,26 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False):
     adapter+='\n'+'\n'.join((repair/f).read_text() for f in ('model.js','shuttle.js','desk.js'))
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
     scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','connect.js'))
+    if painted:
+        hook='let paceTimer,paceHeld=false;'
+        assert scene.count(hook)==1
+        scene=scene.replace(hook,(here/'paint/people.js').read_text()+'\n'+hook)
     once('netWhenIn(caseInit);',controls+'\n'+(here/'opening.js').read_text()+'\n'+adapter+source_js+'\n'+scene+'\n})(card,save);kisBegin();')
     if breakfast:
         # The art study has a separate pilot and story slot. No existing
         # cadet is relocated and the normal arrival sequence is unchanged.
         once("const kisReturning=", "if(!S.kisOpening){S.cadet=1;S.kisOpening='done'}\nconst kisReturning=")
-        once("const plan=floorPlan(),modal=", (here/'breakfast.js').read_text()+"\nconst plan=breakfastPlan(),modal=")
+    if breakfast or painted:
+        dining=(here/'breakfast.js').read_text()
+        if painted:
+            dining=dining.split('// Provisional furniture.')[0]
+        once("const plan=floorPlan(),modal=", dining+"\nconst plan=breakfastPlan(),modal=")
         once("function roomDrawing(id,r) {", "function roomDrawing(id,r) {if(id==='mess')return roomArt.breakfast;")
         once(" drawWorkshop(id,place);"," if(id==='mess')return breakfastArt(place);\n drawWorkshop(id,place);")
         once(" interact(p){", " interact(p){if(p.id==='breakfast'){breakfastVisit();return true}")
         # Keep Lou's name and walking path clear of the serving counter.
         once("const start=id==='shield'?640:", "const start=id==='mess'?726:id==='shield'?640:")
-        once("const stride=id==='shield'?2:", "const stride=id==='mess'?5:id==='shield'?2:")
+        once("const stride=id==='engine'?3:id==='shield'?2:", "const stride=id==='mess'?5:id==='engine'?3:id==='shield'?2:")
         # Use the same painted outline for direct touch, a selected action
         # and the companion. The shared movement and exit calls stay intact.
         once("if (inBox(x, y, sp.box)) { tapSpot(sp); return; }",
@@ -177,6 +193,7 @@ if __name__=='__main__':
     slot.add_argument('--fresh',action='store_true',help='Use the separate, persistent first-day review slot')
     slot.add_argument('--arrival',action='store_true',help='Separate owner save for a new cadet')
     slot.add_argument('--breakfast',action='store_true',help='Separate private Dining Hall art study')
+    opt.add_argument('--painted',action='store_true',help='Include Gemini art and the working Dining Hall in the cadet guest')
     opt.add_argument('out',type=Path)
     args=opt.parse_args()
-    args.out.write_text(build(args.client,args.images,args.arrival,args.fresh,args.breakfast))
+    args.out.write_text(build(args.client,args.images,args.arrival,args.fresh,args.breakfast,args.painted))

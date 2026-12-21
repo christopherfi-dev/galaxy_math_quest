@@ -8,8 +8,25 @@ function breakfastPlan(){
   photo:[1350,200,148,173,1422,559]
  };
  cast.mess.x=1192;
+ if(roomArt.sizes)Object.assign(layout.survey,{
+   kit:[415,220,205,246,614,552],parcel:[707,230,145,127,777,553],sample:[998,222,100,136,1050,548]
+ });
  const spec=floorPlan(), r=spec.rooms.ks_mess;
- spec.start='ks_mess';
+ if(roomArt.sizes){
+   // The study started at breakfast. The complete game starts at the dock.
+   // A previous save can have a player standing under the booth or inside
+   // one of the angled walls. Only the displaced parts of this room move.
+   spec.layout=4;
+   for(const spot of spec.rooms.ks_survey.spots){
+     if(spot.id==='parcel')spot.box=[626,228,906,456];
+     if(spot.id==='sample')spot.box=[907,220,1200,456];
+   }
+   r.formerFloor=[1,2,3].flatMap(from=>[
+     [0,0,2000,482],[0,0,540,720],[1460,0,2000,720],
+     [0,720,365,1125],[1635,720,2000,1125],[1304,766,2000,1125],
+     [0,910,855,1125],[1145,910,2000,1125]
+   ].map(box=>({from,box,feet:[1000,840],drop:[960,810]})));
+ }else spec.start='ks_mess';
  r.start={x:1000,y:840,face:'back'};
  r.floor=[[512,473],[1488,473],[1782,914],[1156,914],[1156,999],[844,999],[844,914],[218,914]];
  // A single booth against the near wall. No thin strip behind the seat.

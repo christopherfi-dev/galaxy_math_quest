@@ -69,6 +69,11 @@ function drawFurniture(id,host) {
    host.append(node);
  }
  drawWorkshop(id,place);
+ if(roomArt.sizes && id==='survey'){
+   place('survey-counter',623,342,580,114,445,
+     '<ellipse cx="50" cy="98" rx="49" ry="4" fill="#10233d" opacity=".34"/>'+
+     '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
+ }
  for(const [key,,type] of views[id]){
    const [x,y,w,h]=layout[id][key];
    let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);
@@ -84,8 +89,15 @@ function drawFurniture(id,host) {
    if(key==='target')symbol=targetFace();
    if(key==='model')symbol=modelFace();
    if(key==='racks')symbol=rackFace();
+   if(roomArt.sizes && id==='survey' && ['parcel','sample','kit'].includes(key)){
+     const person=key==='kit';
+     place(key,x,y,w,h,person?y+h:449,
+       '<ellipse cx="50" cy="98" rx="'+(person?31:46)+'" ry="4" fill="#10233d" opacity=".38"/>'+symbol);
+     continue;
+   }
    if(id==='dock'){
      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
+     if(key==='jo'&&roomArt.sizes){place('jo',x,y,w,h,y+h,'<ellipse cx="50" cy="99" rx="42" ry="4" fill="#061629" opacity=".55"/>'+stamp('A5_1',0,0,100,100,w/h));continue}
      if(key==='jo'){drawPilot(place,x,y,w,h);continue}
      const moon=path('M77 6A13 13 0 1 0 94 23A16 16 0 0 1 77 6Z',sun,ink,2);
      if(key==='locker'&&!s.open)symbol+=moon;
@@ -99,7 +111,7 @@ function drawFurniture(id,host) {
          rect(4,17,86,79,'#af612e',2)+rect(10,23,74,67,'#804427',2,'#ffc476',5)+
          path('M14 27L80 86M14 86L80 27','none','#ffdd99',8);
        const shade='<ellipse cx="50" cy="94" rx="51" ry="7" fill="#081522" opacity=".7"/>';
-       place('crate',s.moved?left:x,y,w,h,y+h,shade+crate);
+       place('crate',s.moved?left:x,y,w,h,y+h,roomArt.sizes?'<ellipse cx="50" cy="99" rx="48" ry="5" fill="#081522" opacity=".76"/>'+stamp('C5_4',0,0,100,100,w/h):shade+crate);
        if(s.moved)place('steps',x,y,w,h,2,rect(0,18,99,70,ink)+many(4,i=>rect(9+i*4,23+i*14,80-i*8,9,s.light?blue:'#203043',1)));
        continue;
      }

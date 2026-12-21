@@ -26,6 +26,10 @@ const card=rect(18,19,66,73,ice)+circle(51,18,12,'none',white,6)+rect(26,49,50,1
 const magnet=path('M20 18V56A30 30 0 0 0 80 56V18','none',red,22)+path('M20 12V31M80 12V31','none',white,21)+circle(50,98,6,'none',white,4);
 const sky=rect(1,3,98,92,blue)+rect(7,9,86,74,ink)+many(18,i=>circle(13+41*i%75,16+19*i%64,1+i%3,[sun,white,red,ice][i%4],'none'))+path('M13 16L54 35L20 54L61 73','none',white,1)+circle(48,89,3,ice);
 function art(type,s){
+ if(typeof storyProp==='function'){
+   const asset=storyProp(type,s);
+   if(asset!==undefined)return asset;
+ }
  const {taken:t}=s;
  const shelf=(body)=>rect(2,3,96,96,blue,8)+rect(10,9,80,81,ink)+body+path('M12 52H88M12 85H88','none',white,2);
  const bolt=(x,y)=>circle(x,y,10,'#29465e',white)+path('M'+(x-4)+' '+y+'h8','none',sun,3);
@@ -96,6 +100,7 @@ function mug(shape,full=false){
  (full?'<ellipse cx="39" cy="15" rx="34" ry="9" fill="#45d6ec" stroke="#065470" stroke-width="3"/>':'');
 }
 function family(now,s){
+ if(typeof albumPrint==="function")return albumPrint(now);
  const count=now?5:3;
  const faces=now?['#de885b','#bf835c','#95553e','#c58352','#99533d']:['#de885b','#bf835c','#c58352'];
  return rect(0,0,100,100,paper)+rect(5,5,90,86,'#345373')+

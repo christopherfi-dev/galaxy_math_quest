@@ -16,7 +16,7 @@ const cast={
      s.cannon?.open?'“You opened the lock! Want to test the cannons?”':
      '“I need to test them. Can you open the lock on the practice cannons?”'],
    ['What should I watch?', '“Watch which way the ship turns when one cannon fires.”']],
-   memory:()=>s.newPhoto?'“Did you hear us laugh? Jo’s pot slipped over her eyes just as the timer rang.”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
+   memory:()=>s.newPhoto?'“Jo had her eyes shut! Good thing Bea was flying.”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
 };
 function meetLou(){
@@ -57,11 +57,13 @@ function startShift(id){
    // must clear the wall and she must leave the rack approach open.
    const start=id==='shield'?640:nose?840:id==='dock'?759:id==='weapons'?734:640;
    const stride=id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
-   const y=start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
-   const face=t>=77&&t<105?'back':'front';
+   const still=roomArt.sizes&&id!=='mess';
+   const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
+   const face=!still&&t>=77&&t<105?'back':'front';
    engine.setMates([{id:'worker',look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
-   if(sprite){
+   if(roomArt.sizes)dressWorker(sprite,onDuty(id,t,face,walking));
+   else if(sprite){
      const key='cadet_'+look+'_'+(walking?'walk_'+(face==='front'?'F':'B')+'_'+(1+Math.floor(t/2)%4):face);
      if(roomArt[key]&&sprite.dataset.pose!==key){sprite.src=roomArt[key];sprite.dataset.pose=key}
    }
@@ -80,6 +82,7 @@ function greet(){
  engine.walkTo(x,nose?918:person.y,()=>{
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
+   if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
    if(mouth()==='shield'){visitRae();return}
    if(mouth()==='mess')return meetLou();
    const answers=crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);

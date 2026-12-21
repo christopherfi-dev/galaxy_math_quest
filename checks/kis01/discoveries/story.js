@@ -67,6 +67,8 @@ function offer(id,what){
  const item=world.here(id).item;
  if(s.taken[item])return say('There’s nothing else here.');
  say(what,[['Take',()=>{if(world.take(id)){show();say(labels[item]+' is in your bag.')}},true],leave]);
+ const tile={magnet:'A2_1',card:'A2_2',key:'A2_3',string:'A1_4'}[item];
+ if(tile&&typeof stamp==='function')picture(stamp(tile));
 }
 const title=k=>s.tied&&k==='magnet'?'Magnet on string':labels[k];
 const things={badge:'A dusty badge from the chest.',copy:'A copy of the photo marked “Our first crew”.',magnet:'A small magnet. There’s a loop at the bottom.',string:'A long piece of blue string.',card:'The magnet held the steel clip. The card is plastic.',
@@ -160,8 +162,11 @@ function reach(success){
  diagram.style.cssText='width:100%;max-width:360px;margin:auto';
  diagram.innerHTML=svg(rect(0,0,300,138,ink)+path('M0 11H126M176 11H300M0 132H300','none',blue,8)+
  (success?path('M146 0V74','none',ice,3):'')+
- '<g transform="translate(161 '+(success?106:43)+') rotate(180) scale(.30)">'+magnet+'</g>'+
- circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5),300,138);
+ (typeof stamp==='function'?
+    '<g transform="translate(162 '+(success?104:45)+') rotate(180) scale(.32)">'+stamp('A2_1')+'</g>'+
+      stamp('A2_3',145,success?96:101,32,32):
+    '<g transform="translate(161 '+(success?106:43)+') rotate(180) scale(.30)">'+magnet+'</g>'+
+    circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5)),300,138);
  $('actions').prepend(diagram);
 }
 function touch(id){
@@ -233,9 +238,9 @@ function touch(id){
  case 'tools':return say('A wrench and an oil can. There’s a rusty wheel mark on the lid.');
  case 'model':return say('You fire one practice cannon. The little ship spins sideways.');
  case 'cups':return say('One silver cup says “First flight”. Someone used it to hold pencils.');
- case 'shore':return say('A photo of a green shore. The corner is muddy.',[['Turn it over',()=>say('“My first landing. I packed two hats and no dry socks. — Sal”')],leave]);
- case 'frame':return say('Two chairs. A girl wearing a pot. A star on her mug.',[['Turn it over',()=>say('“The Flying Pan. To the Moon and back before lunch.”')],leave]);
- case 'lost':return say('A moon card lies on the floor.',[['Turn it over',()=>offer(id,'Someone drew two chairs and a cooking pot on the back.')],['Take',()=>{if(world.take(id)){show();say('You put the moon card in your bag.')}}],leave]);
+ case 'shore':say('A photo of a green shore. The corner is muddy.',[['Turn it over',()=>say('“My first landing. I packed two hats and no dry socks. — Sal”')],leave]);return picture(art('shore',s));
+ case 'frame':say('Two chairs. A girl wearing a pot. A star on her mug.',[['Turn it over',()=>say('“The Flying Pan. To the Moon and back before lunch.”')],leave]);return picture(art('frame',s));
+ case 'lost':say('A moon card lies on the floor.',[['Turn it over',()=>{offer(id,'Someone drew two chairs and a cooking pot on the back.');if(typeof stamp==='function')picture(stamp('C5_1'))}],['Take',()=>{if(world.take(id)){show();say('You put the moon card in your bag.')}}],leave]);return picture(art('lost',s));
  case 'jo':{
    const topic=s.seenPhoto?[['The old photo',joPhoto]]:[];
    const card=joCard();
@@ -282,6 +287,7 @@ $('reset').onclick=()=>say('Clear this story on this device?',[['Start fresh',()
 show();idle();
 
 function picture(markup){
+ if(typeof albumPicture==="function"&&albumPicture(markup))return;
  const panel=document.createElement('div');
  panel.style.cssText='width:100%;display:flex;justify-content:center';
  panel.innerHTML='<div style="width:min(43vw,165px)">'+svg(markup)+'</div>';
@@ -314,7 +320,9 @@ function bea(){
 function oldPhoto(){
  s.seenPhoto=true;save();
  const choices=[];
- if(!s.taken.copy)choices.push(['Take a copy',()=>{world.take('print');show();say('The old photo stays here. You have a copy.')}]);
+ if(!s.taken.copy && world.here('print'))choices.push(['Take a copy',()=>{
+   if(world.take('print')){show();say('The old photo stays here. You have a copy.')}
+ }]);
  if(s.newPhoto)choices.push(['New photo',newPhoto]);
  say('Someone wrote “Our first crew” on the back.',[...choices,leave]);
  picture(family(false,s));
@@ -326,10 +334,12 @@ function joPhoto(){
 function camera(){
  if(s.newPhoto)return newPhoto();
  say('“We built that ship from two chairs. I was holding the camera.”',[
-   ['Can I take your picture?',()=>say('“I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.”',[
+   ['Can I take your picture?',()=>{say('“I still have the pot! But if you take the picture, where will you be? Let’s use the timer so you can sit by me.”',[
      ['Set the timer',()=>{
        s.newPhoto=true;save();newPhoto(true);
-     }],['Maybe later',idle]])],leave]);
+     }],['Maybe later',idle]]);
+     if(typeof stamp==='function')picture(stamp('A1_6'));
+   }],leave]);
 }
 function newPhoto(first=false){
  say(first===true?'At the old chairs, Bea sets a timer. You sit beside her. Click!':'This time you’re both in the picture.',[['Old photo',oldPhoto],leave]);
@@ -338,6 +348,7 @@ function newPhoto(first=false){
 
 function seeShore(){
  say(s.aerial?'It’s the same bent island! Look up the hill from the waves.':'One island. Two views. What do you see above the waves?',[['Back',fieldReport],leave]);
+ if(typeof albumIsland==="function")return albumIsland();
  const tree=path('M0 0V12','none','#643e31',3)+circle(0,0,6,'#89c75d');
  const hill=art('shore',s)+at(27,36,1,tree)+at(39,23,1.2,tree)+at(51,34,1,tree);
  picture(at(0,0,.73,hill)+at(53,53,.47,art('photo',s)));
