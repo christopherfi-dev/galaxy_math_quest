@@ -14,6 +14,22 @@ A [new visitor](archive/2026-12-21-roadmap/README.md#first-visit) fixed Shuttle 
 
 **First wording to try with a pupil.** “Shuttle 3 is safe!” **Shield Generator · 1 of 3 tasks complete.** “Two more to earn this part.” Offer “What’s that for?” If asked, “It protects your ship from rocks. It’s one of five parts you need to fly.” Use the actual count. Make the next clue available through a person or Call Control. See the [story review, draft and pupil checks](day-review/WHY_KIDS.md).
 
+## Story work while Gemini runs
+
+**21 December 2026 · Conductor review.** The [two pictures](archive/2026-12-21-gemini/README.md) are needed to judge silhouettes, edges, lighting and walking against the painting. Keep the first Shield job and card as the next playable check. The current guest already supports a story review. These are proposals, pending playtesting.
+
+**First, give the pilot a reason to come back.** Jo flies the shuttle in. The cadet fixes Shuttle 3, earns one task mark for their own Shield Generator, and should receive the matching battle card. Test a return to the dock after a detour. After the third task, Rae can remember what the child did. “Remember that rock that hit Shuttle 3? Now you know how to fix your own shield.” Test the [walk back with a chosen part](day-review/FLEET.md) on the existing hull. At departure, keep [Jo’s question](DAY_AT_KIS.md#11--your-turn) about who is flying. Let a child who learnt [what the two taps mean](connected/arrival.js#L22-L25) tap back before leaving. They can still stay or fly without knowing the custom.
+
+**Before character art, try these resolutions** to the [conflicting cast details](day-review/WORLD.md#L41).
+
+| Open thread | Draft for the next story pass |
+|---|---|
+| [Pip the mechanic](connected/crew.js#L8) and [Pip the robot](power/swap/model.js#L4) | Keep the mechanic in Jo’s childhood photo. Use “Lamp Bot” as a working name for the robot in both Power jobs. Keep their saved progress intact. |
+| [Kit in the original day](DAY_AT_KIS.md#L17) and [Lou in the guest](connected/crew.js#L18) | Give Lou the boot and Kit the sandwich and sketches. A player who heard the Launch radio can tell Lou. Try a later visit with both boots on. Let a child miss the whole exchange. |
+| [Sal is home](DAY_AT_KIS.md#L18) and [Sal is calling from the shore](connected/layout.js#L36) | Sal brought the sample back and is now checking the map in Navigation. Call Sal from Survey. “I only tried one spot. Where should I look next?” The jar and the call now belong to the same trip. Keep the option to revise the note. |
+
+**Before expanding the story, try two visits.** One fresh player gets only the normal opening. See if a detail such as four mugs and three children in an old photo leads to a question about Bea. Another can go straight to training. Neither needs the [sandwich, Trophy Room, photo or shortcut](discoveries/STORY_THREADS.md) to fly. Record unprompted observations separately from scripted routes. Scout stays missing.
+
 ## Where we are in the plan
 
 | Stage | What we have | What still needs evidence |
