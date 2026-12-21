@@ -3063,3 +3063,9 @@ Marc wants each world to feel like Tally, with reusable code that a new AI can f
 ## 19 December 2026 | Mechanics before production
 
 Marc wants the mechanics checked before building the worlds and characters. Exercise the shared controls, doors, floor depth, interruptions and recovery with the existing two-room example. Keep the released games intact. [Screen comparisons and outstanding checks](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/README.md).
+
+## 21 December 2026 | What KIS Station is for
+
+Marc, to the new Conductor: "Part of the KI space station is to have the student demonstrate foundational mass skills that they should have by grade 3, and get them there have them pass the tasks in order to gain their initial deck of cards and to get their ship so they fly out into space. I'm not saying that how it is done correct right now. I'm just saying like that is the goal of the station but it still should be engaging. It still should feel like something fun to be doing not just math tasks to be doing for no reason."
+
+He asked for an honest fresh assessment before any more building. [Assessment and three questions for him](checks/kis01/archive/2026-12-21-fresh-review/README.md). No game change was approved.

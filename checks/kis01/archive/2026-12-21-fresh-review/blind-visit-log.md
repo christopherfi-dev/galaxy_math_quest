@@ -1,0 +1,87 @@
+# Visit log. Screen 1180x820 simulated touch. Inputs: taps/drags/typing via driver. No outside help.
+- 002: Cadet picker, 8 kids. Friendly art. No story yet. "Cadet Sam" in page text but I don't see it. One boy has blue gloves: drawn to him. Expect: tap = go straight in, or name entry.
+- 003: Intro 1 of 7: Earth from space, 'Earth needs your help!' Clear short text. Tapped the Earth itself (004): nothing. Expect a story then a ship.
+- 005-010: intro panels. 006 'What would you ask Sal about this photo?' - who is Sal? never introduced. What photo? Not said it's another planet. I chained taps in Next's place and hit 'The water' without meaning to (buttons move under the Next position). 007 then says 'I brought back some water. Look for my jar in the Survey Room' = a personal goal! nice.
+- 008: ship is MINE to rebuild. Needs FIVE PARTS. This is the clear goal. But the ship looks finished, nothing missing.
+- 009: five galaxies, names look mathsy. 010 Jo the pilot: 'Next time you leave the station, you'll be the pilot' - exciting promise.
+- 011/012: docking animation, then "This ship is yours!" + goal: Today Engine Core and Shield Generator, 3 tasks each. Now I KNOW what I'm here for. Naming the ship is exciting. Expect 'show me three more' = different names.
+- 013-014 more names work (endless). Chose Nimble Hawk. No way to type my own name.
+- 015: A real room! My ship is there with its NAME on it - loved that. Orange boxes, locker, note, a girl next to me, Jo at the back. 'Get ready...' button that makes me wait to finish reading: a little annoying. Am I 'Cadet Sam'? The label is over/between me and the girl. I never chose that name. Moon stickers on locker and note?? Two arrows left/right on the floor.
+- 017: free now. Panel bottom right tells where parts come from. Jo asked "Want to hear about my first ship?" but there's no yes button. Expect tap on Jo = she talks. Curious about: girl, moving box, my ship.
+- 018: tapped Jo: my cadet WALKED over to her. So the girl is Sam (she stayed), I'm the space suit with no name. 3 questions, curious ones.
+- 021: "The Flying Pan! We made it out of two chairs." Funny! Enjoyed. Buttons are greyed "Get ready" then blue.
+- 026-030: 'two taps means come back safe' - warm. Jo repeats the five parts; third time I've read it.
+- 033: Sam's face changes (laughing), she's a kid like me. Text missing 'says' ('Cadet Sam “I still...').
+- 038: 'My tummy is still on the shuttle!' funny. But a question ends the talk; must tap Sam again for other question. Now the orange box: it seems to have just slid in (lines). Expect to open it.
+- 042-044: FIRST SURPRISE (good): pushed crate and there are SECRET STEPS going down through the floor! Expected to open the box and get something. Of course I go down.
+- 046: too dark, lamp down there is off. How do I turn it on? No clue. Curiosity up: need light/power.
+- 049: note: surprise in locker, code = number of boxes stacked by the wall. Moon sticker matches locker! So that's what moons mean. I count 3 across, 4 high = 12. Is there anything behind (depth)? Tap stack to check.
+- 052/056: closeup of boxes; 'Describe the rows' says '4 rows. 3 boxes in each row.' Doesn't say 12. Good clue. Next: locker, and I'll first include the box I pushed (13) as a wrong guess.
+- 066: wrong code 13: 'The door stays shut. A yellow moon shines above the lock.' Points at the moon, not at my count. OK if I hadn't found the note; not helpful if I had.
+- 072: 12 works. Click! A magnet with a small loop. A tool to use later!
+- 079-081: vent above locker: 'Something shines behind the bars.' Bolt too tight for fingers. Magnet has a loop... need string? need a wrench/spanner? Mysteries piling up: stairs + vent. Try magnet via Bag.
+- 084: Bag looks like a different game (dark, empty).
+- 088-090: Bag>Magnet>Use>tap thing: clear once in the room. Vent: 'That didn't work. You still have it.' flat reply. Next: my ship. Panel said 'try your ship' for shield.
+- 093: ship: 'Shuttle 3 is calling for help' + look under wing + knock twice. 'This pad' = what pad? Buttons still grey 'Get ready…' after ~4 s: I've read it, I'm waiting.
+- 097-107: wrench under my own wing -> opens the vent -> star chip. BEST so far: I worked it out myself. Wrench description 'fits around a bolt' a bit of a giveaway but fine.
+- 109: 'dock star chip' -> maybe one per room? What is it FOR? Not told. Now help Shuttle 3.
+- 113: BIG SURPRISE: a CARD! 'Thirteen Zaps' +13 attack, 1 of 95. Battles?? Nobody said battles. Exciting to collect (95!) but it's a ray gun out of nowhere, art style different from painted rooms. 'Why you got it' is clear.
+- 119: knocked twice on ship: 'Tap, tap. Jo smiles and taps twice, too.' LOVELY - links to what Jo told me.
+- 124: 'Practise sharing' - sharing what? Odd next to 'Repair shield'.
+- 127: Shield repair. Five numbers round ship, 8 is red. 'Tap the weakest section' - no thinking, the red one. Now 60 Full 95. I'll tap a wrong one (14) first to see.
+- 130: gentle wrong reply ('That section has 14 units. Which has the fewest?'). Now 'Close the gap. Share the 60 equally' then 'Tap a section that can give 1 unit'. 'Close the gap' - what gap? 'units' of what? Try a 12 (maybe wrong).
+- 133: it let me move from 12 to 14 (wrong way): shows 12-1=11, 14+1=15. I can see I made it worse. Undo exists. Good.
+- 144: all 12: glow, 'No gaps!'. Satisfying. Moving 1 at a time = you don't need to divide 60/5; just level until same. Then 60 + ? = 95. Will try 45 (plausible mistake).
+- 148: 'That makes 105. That is too much.' Very clear reply. 150 Help: count up 60->90->95 with blanks. Useful, doesn't give the answer. ('How far' words for energy, a bit odd.)
+- 157: share 35 across 5; I get to pick: tap or number. Nice choice.
+- 162-196: tap to share: 35 taps, little yellow dots pile up. Nice at first, long by the end; I can see a child switching to number. 'All 5 match!' Expect: shield fixed, a reward.
+- 199: rocks fly in and bounce off MY shield. Great payoff. 198 also shows 5x7=35 after. Was the result known before test finished ('held' text already up)? Yes, text says 'held' while rocks still flying.
+- 204: '1 of 3 tasks' plain message, nobody (Jo/Sam/Shuttle 3 crew) says thank you. Panel now says what next: Shield Bay, screen with rocks and grid of lights.
+- 206: card 2 'Comet Jab' +6 attack, SAME gun picture. Long maths = +6, opening a vent = +13. Feels backwards. And I repaired a shield, got a gun. Bit disappointing.
+- 210: Map clear. 9 rooms, Power Bay locked (is that how the lamp under the stairs gets on?). I must walk, can't tap rooms. Go left to Shield Bay.
+- 214: Shield Bay. Same shape room but lots of things: ROBOT, a KEY down a hole (magnet!!), a box behind bars in the floor, shields on wall, orange dots, light bars, Coach Rae. Where is 'the screen with rocks'? orange dots = rocks or lights? not clear. Try robot first, then magnet on key.
+- 217-226: robot: 'I waved at every ship today. Then my arm went clunk!' charming. Bolt sticks out -> my wrench! no button offers wrench; must go to Bag.
+- 234: Fixed robot's arm with my wrench: 'Thanks! I'll come with you.' A ROBOT FRIEND follows me! ENJOYED MOST.
+- 236: card 3, a dodge card; hard to understand ('Rare and epic attack cards can still hit you').
+- 241: robot follows, looks like it holds my hand. Key: 'long way down. There's a tiny cup on the key' - a cup? strange. Magnet now (loop needs a string?).
+- 249: 'The magnet stops here. The key is still below it.' good clue: need string. Poster has a folded corner: peel it.
+- 252: picture of magnet too short: very clear, no words needed.
+- 257: switch behind poster labelled 'Arrival Dock' -> lamp for the secret stairs! Excellent 'aha'. Go back and down.
+- 259: text tells me 'Could it be for the steps?' - I already knew; game took the last bit of my discovery.
+- 264: steps lit in the picture. Sam moved across the room (alive).
+- 266: 'Crawl Tunnel' DISAPPOINTING picture: same big bright room with windows and doors, not a tunnel, not dark. Two objects, footprints. The round thing = rope/cable for the magnet?
+- 268-274: hose just flavour (and hose != rope; I wanted to take it). Lamp with tiny ship drawn. Boot prints go 'around the corner' (picture has no corner).
+- 276: Old Store: treasure chest! Curtain (someone behind?), coil, wall vent with paper. Same room box again; I'm drawn standing in front of the door hiding the robot.
+- 288: TWO CHAIRS behind the curtain = Jo's 'Flying Pan' ship made of two chairs!!! Wow, I found it myself. There's a plate/pan and a photo. (picture shows the photo whole, text says 'corner sticks out').
+- 291: THE BEST MOMENT: photo of three children, one with a POT on head = little Jo! Four mugs with star, stripe, MOON, dots; but only 3 children - who's the 4th? moon = moon locker. 'tiny cup on the key'? So there's a mystery with four symbols. I want to show Jo.
+- 296: sat in the pilot's seat holding plate like a wheel. Delightful.
+- 299: cable: can't take it. I NEED a rope for the magnet and this looks right. Frustrating: no 'too thick' reason. Now wall grille with paper.
+- 306: SECRET PASSAGE to the Survey Room! There's the water jar Sal promised in the intro! And a bag tied with blue string (for my magnet?). Is orange-suit person Sal?
+- 313-315: Kit (not Sal) is hungry, wants MUSTARD -> dining hall errand -> his bag has blue string? 'A seat for your lunch!' funny, only one answer though.
+- 326: Kit draws my idea into the picture. Sweet. Now the jar.
+- 329: SAL REMEMBERED I asked about the water at the very start! Wow.
+- 332: green dots: is it alive?!
+- 341: 'I tested only one spot by the shore' real explorer thinking. Now big star screen: probably an engine task.
+- 344: "Pip needs to know exactly how much water" - who is Pip? "All 3 flights together count as 1 Engine task" rule words.
+- 346: Star map flight 1: 5+10=? already written as a sum. Too easy; wrapper on a sum, but the map is pretty. Why land with none left? Extra water sounds safer. Try 20 to see the ship.
+- 350-351: my wrong answer really FLIES: '15-10=5 drops left', lands with 5 to spare. Excellent, wrong answer has meaning. Try too little: 9.
+- 356: too little: ship stops, 'Your engine needs 10 drops to pass the white star.' 364: my own ship flies. Good.
+- 365: choose path A or B. Real choice? No reason to pick either (A just easier). I pick B, the blue star.
+- 367: the game writes the sum for me again (25+1+5=?). Buttons jump up/down between screens.
+- 377: Flight 3: 40 drops max: A=46, B=36. NOW it's a real decision, best maths of the star map. Pick A, pack 40, to see.
+- 384: '46 is right! You only have 40 drops. Try the other path.' Kind and precise: my sum is praised, my choice corrected.
+- 396: panel now ONLY talks about engine; my shield 1 of 3 has vanished from the panel. Where do I see both? 
+- 399: card 4 Dozen Deflector (block 12). Now my OWN goal: string for magnet. Bag on counter.
+- 405: BLUE STRING on Kit's lunch bag. I guessed right! ask about it.
+- 411: he just gave it to me. Got string. Now can I tie it to the magnet in the Bag?
+- 415: star chip is only a souvenir ('to remember the vent'). 417: String has Look/Use, no 'tie to magnet'.
+- 420: Use -> 'Join with...' good, exactly my idea (hidden two steps in).
+- 428: after joining: only 'Use' or 'Bag', no OK/close. Slight trap; I'm in the wrong room for using it. Try Use then walk through door.
+- 431: Dining Hall is BEAUTIFUL. Painted, warm, Earth in window. Makes the other rooms look like cardboard. The FOUR MUGS from the photo! And a wrapped mug present. The island photo from the intro. The photo had this same room = Jo played here.
+- 433: cook Bea saved a present for me. 'What about Scout?' who's Scout? my robot?
+- 436: 'I was holding the camera' = BEA is the 4th mug!!! Mystery solved, so satisfying. And 'then you'll be missing from the photo! set the timer'. Heartwarming.
+- 441: PHOTO WITH ME IN IT, the old crew grown up with the same helmets. Best moment of the whole visit. (Robot not in it - sad.) Nothing to do with maths or parts.
+- 445: I choose my own mug picture: fish.
+- 449: my fish mug on the shelf with the old crew's. I belong here now.
+- 452: mustard for Kit!
+- 456: Lou lost a boot (one blue sock in the picture!). Many little errands now: mustard, boot, key. Nowhere lists them.

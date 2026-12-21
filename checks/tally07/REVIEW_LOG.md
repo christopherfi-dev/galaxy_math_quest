@@ -1252,3 +1252,31 @@ The guest observed was the d8fd798 source and 4312f81 Pages revision. [Transfer 
 ### KIS-04 | Keep My Ship navigation reachable after rotation
 
 **Open · 21 December 2026 · Conductor, scripted Chromium observation.** [Screens, steps and script](../kis01/archive/2026-12-21-conductor/README.md#a-new-counterexample-on-the-shipped-guest) · [measurements](../kis01/archive/2026-12-21-conductor/first-return.log). In a fresh disposable guest, reload after the Mission visit above, open More → My Ship at 390 × 844 and resize to 844 × 390. The menu retained two scroll offsets. The tab row was partly obscured and the centre of My Ship failed the hit test. A wheel scroll up restored it. This is distinct from the corrected name-choice screen. Play and Systems should compare Tally, opening wide first, both rotations and other menu tabs. Check touch recovery on an iPad or phone before recommending a shared change. No hardware, pupil or classroom test was performed.
+
+## 21 December 2026 · Fresh assessment of KIS
+
+[Assessment](../kis01/archive/2026-12-21-fresh-review/README.md) · [blind visit](../kis01/archive/2026-12-21-fresh-review/blind-visit-report.md) · [how to repeat the checks](../kis01/archive/2026-12-21-fresh-review/tools/README.md). AI players and code reading, kis-dev at Pages 4312f81. No pupil took part. All entries below are **open**, and no fix is approved. KIS-01 to KIS-04 stay open. For KIS-02, two Power jobs kept their place and their feedback after a reload; the other jobs were not retested.
+
+### KIS-05 | A reward goes silent after the Mission panel is opened
+
+**Confirmed.** Tap the mission words, then the room, then finish a job. The card, the message and the new total never appear, and the panel sends the child back to the finished job. Changing rooms does not help. Reload does, and nothing is lost. Seen on three games out of three with those steps, and not on the one without. The panel closes but `MENU.open` stays `"mission"`, and both reward checks wait for it. The 20 job tests pass and do not cover this. [Picture](../kis01/archive/2026-12-21-fresh-review/screens/01-silent-reward.jpg)
+
+### KIS-06 | Every child gets the same Shield numbers
+
+**Confirmed in the code.** Shuttle 3 (95, 35 missing), Asteroid Field (4×3, 3×2, 6×5, 3×10) and the first Energy Grid (12) never change. Cargo is also fixed. "Practise sharing" uses the repair's own numbers, 35 into 5.
+
+### KIS-07 | Half of each Dining Hall doorway does not work
+
+**Confirmed.** Taps on the outer part of both painted doorways walk the cadet beside the door. This follows the earlier doorway review, now measured in the published game. [Picture](../kis01/archive/2026-12-21-fresh-review/screens/07-dining-hall-doors.jpg)
+
+### KIS-08 | Credit does not show what a child can do
+
+**Confirmed and observed.** Guessing 0, 4, 1 on the Energy Grid earned full credit. Several jobs show or write out the maths before the first try. Misses are saved, but this version has no Teacher button. What should earn credit is **Marc's decision**.
+
+### KIS-09 | One part's progress hides the other's
+
+**Confirmed.** The panel names only the part worked on last. The blind player lost sight of the Shield's 1 of 3.
+
+### KIS-10 | The maths and the mystery do not touch
+
+**Observation.** The blind player's best moments had almost no maths, and the jobs had thin reasons and no endings. In Tally the answer is the next clue. Proposal: finish the Shield as one rescue story, then use it as the pattern.

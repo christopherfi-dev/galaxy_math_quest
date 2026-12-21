@@ -1,5 +1,7 @@
 # A fresh look at Galaxy Math Quest
 
+**This assessment is done.** [Read the result](archive/2026-12-21-fresh-review/README.md). The brief below is kept as the record of what was asked.
+
 Copy the brief below into a new thread with GitHub access. This file deliberately gives no answers to the puzzles. The [detailed transfer](NEXT_CONDUCTOR.md) is for the Conductor after the first impressions are recorded.
 
 ---

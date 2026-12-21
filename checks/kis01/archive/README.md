@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 21 December 2026 · Is KIS the game we meant to make?
+
+[Fresh assessment](2026-12-21-fresh-review/README.md) with a [blind visit](2026-12-21-fresh-review/blind-visit-report.md), screenshots and [repeatable checks](2026-12-21-fresh-review/tools/README.md). Assessment only. No game change.
+
 ## 19 December 2026 · From KIS 07 to the connected walk
 
 | Revision | What prompted the change | What to recover |
