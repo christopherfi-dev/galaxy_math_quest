@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIS · Gemini art desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d38;color:#f6f7ff;font:16px/1.45 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(15px,4vw,36px)}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{background:#ffce70;color:#182a4c;font-weight:1000;letter-spacing:-1px;padding:8px 10px;border-radius:14px;transform:rotate(-5deg);font-size:21px}
+small,.eyebrow{color:#b8d6ff;font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:1.5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,4vw,28px);letter-spacing:-.5px;line-height:1.15}
+h2{font-size:clamp(22px,4vw,30px);line-height:1.12;letter-spacing:-.7px;margin:6px 0 9px}
+nav,.tools{display:flex;gap:7px}button,.save,select{background:#24395e;color:#e8f3ff;border:1px solid #526c97;border-radius:13px;font:inherit;font-weight:720;line-height:1.2;cursor:pointer;min-height:46px;padding:10px 12px;text-align:center}
+nav button{flex:1;padding:9px 3px}button[aria-pressed=true]{background:#e3eeff;color:#18325b}
+:is(button,a,select,textarea):focus-visible{outline:3px solid #ffcc64;outline-offset:3px}
+article{background:#192c4b;border:1px solid #324c72;border-radius:20px;margin-top:13px;padding:clamp(14px,3vw,24px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+article>div{min-width:0}p,li,summary{color:#d7e5fa}
+figure{margin:0 0 10px}img{display:block;width:100%;height:auto;border-radius:13px}figure img.ship{padding:6% 11%;background:radial-gradient(ellipse at center,#4a6793,#0f1c35)}
+.save,.copy{display:grid;place-items:center;text-decoration:none;width:100%;margin-top:9px}.copy{background:#ffd375;color:#172440;border-color:#ffde99}
+.eye{color:#8fe1de;font-size:14px;margin:0 0 10px}details{margin-top:12px}summary{font-weight:700;cursor:pointer;padding:6px 0}
+textarea{display:block;width:100%;height:265px;color:#1b3157;background:#f0f6ff;border:0;border-radius:10px;padding:12px;font:16px/1.5 system-ui}
+#status{color:#9ef0d2;font-weight:650;margin-top:4px;font-size:14px}#status:empty{display:none}
+h3{font-size:17px;margin:13px 0 5px}ul{margin:7px 0 0;padding-left:21px}li+li{margin-top:6px}
+#next{font-size:15px;color:#baceeb;margin:14px 2px 4px}select{width:100%;margin-top:8px}
+#compare{border-top:1px solid #405472;margin-top:20px;padding-top:5px}
+.swatches{display:flex;height:20px;margin:12px 0 6px;border-radius:6px;overflow:hidden}.swatches i{flex:1}
+#compare p,footer{font-size:14px;margin:8px 0 12px}
+footer{color:#b3c8e7}footer a{color:#cce5ff} [hidden]{display:none!important}
+@media(max-width:680px){article{grid-template-columns:1fr;gap:12px}figure img.ship{max-height:164px;object-fit:contain;padding:6px 12px}header{margin-bottom:13px}nav{font-size:15px}#next{font-size:14px}h2{margin-top:2px}}
+</style>
+<main>
+<header><span class="logo">KIS</span><div><small>Galaxy Math Quest</small><h1>Gemini art desk</h1></div></header>
+<nav aria-label="Picture requests"><button>1 · Ships</button><button>2 · Room</button><button>Later</button></nav>
+<article>
+<div>
+  <figure id="ref"><img id="pic" alt=""><a class="save" id="save">Save reference</a></figure>
+  <div id="choose" hidden><span class="eyebrow">After the first test</span><h2>Keep one favourite</h2>
+  <p>Choose the ship on the returned sheet. Check the position against the picture.</p>
+  <select aria-label="Choose a design"><option>Manta · top left</option><option>Tug · top middle</option><option>Halo · top right</option><option>Twin · bottom left</option><option>Sailfin · bottom middle</option><option>Map icon · approved ship</option></select>
+  </div>
+  <div id="compare" hidden><div class="swatches"><i style="background:#fffdf6"></i><i style="background:#b6c4df"></i><i style="background:#2853cb"></i><i style="background:#ffbd59"></i><i style="background:#8092b5"></i></div><p>Pearl · Silver · Cobalt · Honey · Slate</p>
+  <details><summary>Compare with Tally Station</summary><img src="@@Tally.webp@@" alt="Tally Dock with exposed pipes, turquoise lights and grey metal"><p>Keep Tally’s camera and walking feel. This picture is for comparison only. Leave it out of the Gemini request.</p></details></div>
+</div>
+<div>
+  <span id="step" class="eyebrow"></span><h2 id="heading"></h2>
+  <p id="brief"></p>
+  <button type="button" class="copy">Copy prompt</button>
+  <div id="status" role="status"></div>
+  <details id="read"><summary>Read or select the prompt</summary><textarea aria-label="Gemini prompt" readonly></textarea></details>
+  <h3>Check the result</h3><ul id="criteria"></ul>
+</div>
+</article>
+<p id="next"></p>
+<footer>Save Gemini’s original files at full size. On a phone, you can also press and hold the reference picture to save it. <a href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a></footer>
+</main>
+<script>
+const prompts=@@prompts@@;
+const refs=['@@Skipper.webp@@','@@Dining-plan.png@@'];
+const sections=[
+  ['One comparison sheet','Five different ships','Attach Skipper.webp in Gemini. Paste the prompt to compare five new shapes in the same paint.',['Three ships above, two below. All five have different outlines.','Solid magenta fills every gap. No cropped tips or pink reflections.'],'Next, start a fresh Gemini chat for the Dining Hall.'],
+  ['Layout and colour guide','A brighter Dining Hall','Start a fresh chat. Attach only Dining-plan.png. Ask for one painted room using the prompt below.',['Two open side passages and a clear gap at the bottom.','Enough room for the fridge and two passing cadets. No objects painted in.'],'Stop after these two pictures. Check the shapes and the walking routes before making more.'],
+  ['One approved design','Full-size ship','Attach the original comparison sheet. Ask Gemini for one clean cutout.',['Compare wing tips, cockpit and gaps with the original.','Choose Map icon only after the ship is approved.'],'One dock view can also serve the naming screen and My ship.'],
+  ['Only when needed','Map icon','Attach the approved single ship. Ask for a small, simple view from above.',['The nose points right. The game rotates the icon.','Can you still recognise your ship when it is tiny?'],'Keep the map icon as a separate file.']
+];
+const e=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')];
+
+function show(i){
+
+ const j=i===2&&e('select').selectedIndex===5?3:i;
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+ const [tag,title,body,checks,next]=sections[j];
+ e('#step').textContent=tag;e('#heading').textContent=title;e('#brief').textContent=body;e('#next').textContent=next;
+ e('#criteria').replaceChildren(...checks.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ e('#read').open=false;e('#status').textContent='';
+ e('#ref').hidden=i===2;e('#choose').hidden=i!==2;e('#compare').hidden=i!==1;
+ if(i<2){
+  const file=['Skipper.webp','Dining-plan.png'][i];e('#pic').src=refs[i];e('#pic').alt=i?'KIS room plan with three openings and a view of Earth':'Orange and cream KIS ship, the paint reference';
+  e('#pic').className=i?'':'ship'; e('#save').href=refs[i]; e('#save').download=file; e('#save').textContent='Save '+file;
+ }
+ const [name,pos]=e('select').value.split(' · ');
+ e('textarea').value=prompts[j].replace('POSITION',pos).replace('NAME',name);
+}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));e('select').onchange=()=>show(2);
+e('.copy').onclick=async()=>{
+ const field=e('textarea'),t=field.value;
+ try{await navigator.clipboard.writeText(t);if(field.value===t)e('#status').textContent='Copied. Paste it in Gemini with the reference.'}
+ catch{e('#read').open=true;field.focus();field.select();field.setSelectionRange(0,t.length);e('#status').textContent='Prompt selected. Choose Copy.'}
+};
+show(location.hash==='#room'?1:location.hash==='#later'?2:0);
+</script></html>

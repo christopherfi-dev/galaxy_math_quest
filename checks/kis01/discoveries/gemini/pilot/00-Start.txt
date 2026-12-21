@@ -1,0 +1,17 @@
+KIS    /    Two first tests for Google Gemini
+
+1. Ships. Attach Skipper.webp in Gemini. Paste 01-Five-ships.txt. Save the full original sheet as Five-ships. Keep the original even if the background is imperfect. This sheet is for comparing outlines.
+
+2. Room. Start a fresh chat to avoid magenta spill. Attach only Dining-plan.png. Paste 02-Dining-Hall.txt. Save the full original as Dining-Hall. Tally supplies the gameplay standard. The new guide supplies the look of KIS.
+
+Stop there. Check both pictures at game size before making more. Keep the original downloaded files. Screenshots and chat thumbnails lose detail.
+
+Later, after picking a favourite, attach the original sheet. In 03-Selected-ship.txt replace POSITION and NAME with one pair below. Request one ship cutout. If a map icon is needed, attach that approved single cutout to 04-Map-test.txt.
+
+top left     Manta
+top middle   Tug
+top right    Halo
+bottom left  Twin
+bottom middle Sailfin
+
+If the first sheet gets the positions wrong, refer to the actual location of your chosen design. The game supplies equipment and glow colours. No need for a picture per paint colour, upgrade or compass direction.

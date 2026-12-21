@@ -1,5 +1,7 @@
 # What can we paint at KIS?
 
+**Current Gemini trial · 21 December 2026.** [Five new ships on magenta and one bright Dining Hall](archive/2026-12-21-gemini/README.md) · [ZIP](archive/2026-12-21-gemini/KIS-Gemini-First-Test.zip). Use the two requests here first. These replace the earlier four-ship comparison and room references for this test. Await original results. No gameplay change.
+
 20 December 2026 · [World design process](../../WORLD_DESIGN.md) · [Shared mechanics](../../WORLD_MECHANICS.md) · [Current handoff](TAKEOVER.md) · [Room brief](discoveries/gemini/dining/01-Dining-Hall.txt) · [Gemini ZIP](archive/2026-12-20-dining-art/KIS-Dining-Hall-Gemini.zip)
 
 **Recommendation for Marc.** Try one empty Dining Hall. Use it to find out whether the Tally walk still feels right in a painting designed for KIS. No art has been sent to Gemini, selected or placed in the build. Character production and the rest of the backgrounds stay on hold. This recommendation gives no permission to publish.

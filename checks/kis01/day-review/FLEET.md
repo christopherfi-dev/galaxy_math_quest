@@ -1,5 +1,7 @@
 # A ship a child can recognise
 
+**Current Gemini trial · 21 December 2026.** [Five new ships on magenta and one bright Dining Hall](../archive/2026-12-21-gemini/README.md) · [ZIP](../archive/2026-12-21-gemini/KIS-Gemini-First-Test.zip). Use the two requests here first. These replace the earlier four-ship comparison and room references for this test. Await original results. No gameplay change.
+
 **21 December 2026 · Proposal for KIS** · [40 outlines](../discoveries/gemini/ships/SHAPES.md) · [Gemini pilot and references](../discoveries/gemini/ships/README.md) · [Training decisions](SHIP.md#why-cadets-earn-their-parts)
 
 Marc wants children to choose the way their ship looks, see it change when they add a part and recognise one another in space. The idea here is entirely digital. The number of designs is a target to explore. No new ship art, gameplay, save change, classroom rollout or release is approved by this note.
