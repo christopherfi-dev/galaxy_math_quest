@@ -33,6 +33,8 @@ function engineAward(...args){
 }
 function navigationAward(...args){
  return equipmentAward('Navigation','kisNavigation',{
+   cargo:{what:'Cargo Load',room:'Navigation Bay',skill:'Add seven weights and compare the total with 30 tons',
+     why:'For loading 30 tons, including the spare parts and power cells for Voltara’s tower.'},
    hop:{what:'Coordinate Plotting',room:'Navigation Bay',skill:'Plot coordinate pairs from zero',
      why:'For tracing Scout’s photos to a star in Galaxy Patternox.',
      evidence:d=>{
@@ -125,6 +127,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
    // Snapshot only the outcome. The optional test and second grid must
    // never overwrite the first completion. Old marks may lack a model.
    if(work){
+     if(id==='cargo')row.crates=work.load.slice();
      if(id==='calib')row.sections=work.levels.slice();
      if(id==='battle')row.waves=work.step;
      if(id==='grid'&&work.job===0)row.steps=work.step;

@@ -71,7 +71,8 @@ function meetJo(showCheck=true){
  // Keep both the souvenir and the radio conversation available.
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
- const progress=w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
+ const nav=navigationCourse.state();
+ const progress=nav.choice&&!nav.added?'“Sal sent your Navigator! Tap your ship to fit it.”':w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
    b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
    b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
@@ -124,6 +125,19 @@ function inspectShip(){
  }]);
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
+ const nav=navigationCourse.state();
+ if(nav.choice){
+   const other=[];
+   if(w.choice)other.push(w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true)]);
+   if(b.choice)other.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true)]);
+   if(a.choice)other.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true)]);
+   const controls=[nav.added?['Check my route',()=>dockNavigator(false)]:['Add Navigator',()=>dockNavigator(true),true]];
+   if(other.length)controls.push(['Other ship parts',()=>say('Which part would you like to see?',[...other,leave])]);
+   controls.push(['More options',()=>say('What else would you like to try?',[...choices,leave])],leave);
+   const status=nav.added?nav.count+' of 5 parts added. Your Navigator can show the way to Voltara.':
+     'Sal sent the '+PVER.Navigation[nav.choice.i][0]+'. Add it to your ship?';
+   return say(identity+status,controls);
+ }
  if(w.choice){
    const parts=[w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true),true]];
    if(b.choice)parts.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true),true]);
@@ -240,5 +254,39 @@ function dockWeapons(add){
    </div>
    <strong>${a.count} of 5 parts added</strong>
    <span>${add?'Fire both cannons together so your ship stays straight.':'In card battles, your Weapons give you '+ap+' attack points.'}</span>`;
+ panel().prepend(scene);
+}
+
+// The route is a preview at the dock. No fuel or flight progress is spent.
+function dockNavigator(add){
+ if(s.room!=='dock')return idle();
+ if(add&&!navigationCourse.add())return inspectShip();
+ const a=navigationCourse.state();
+ if(!a.added)return inspectShip();
+ drawStatus();
+ const name=PVER.Navigation[a.choice.i][0];
+ const line=add?'You added the '+name+' to '+a.ship+'!':'Your route to Voltara';
+ lines=[...lines.slice(-3),{text:line}];drawLog();
+ say(line,[...(add?[['Check my route',()=>dockNavigator(false),true]]:[]),leave]);
+ const scene=document.createElement('div');
+ scene.className='kis-test';
+ const route=fuelPlan.winner!==null?fuelReport():'Sal saved your route to Voltara.';
+ scene.innerHTML=`
+   <div class="kis-test-stage" aria-hidden="true">
+     <svg viewBox="0 0 160 80">
+       <g transform="translate(4 21) scale(.77)">
+         <image href="${roomArt.dockShip}" width="100" height="48.34"/>
+         <g transform="scale(1 .68)">${shipDecals()}</g>
+       </g>
+       <path d="M74 37L89 17L111 53L140 29" fill="none" stroke="#74fce0" stroke-width="1.6" stroke-dasharray="3 2"/>
+       <circle cx="89" cy="17" r="6" fill="#f9c577"/>
+       <rect x="106" y="48" width="10" height="10" rx="2" fill="#98f6db"/>
+       <circle cx="140" cy="29" r="13" fill="#3b9acf" stroke="#a8fff3"/>
+       <path d="M128 25l8 -7 6 5 -8 3 4 7 -6 3ZM145 30l7 -3 -2 8 -6 5 -2 -6Z" fill="#9ee86f"/>
+       <text x="138" y="53" text-anchor="middle" fill="#fff" font-size="9">Voltara</text>
+     </svg>
+   </div>
+   <strong>${a.count} of 5 parts added</strong>
+   <span>${add?'Your Navigator guides you past the moon and fuel pump to Voltara.':route+' The spare parts and power cells are aboard.'}</span>`;
  panel().prepend(scene);
 }

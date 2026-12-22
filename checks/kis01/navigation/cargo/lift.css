@@ -61,3 +61,22 @@
  #closeLook .cl .sr-equation{margin-bottom:2px}
  #closeLook .cl header button{min-height:44px}
 }
+
+/* Stars stay visible when the check appears on the opposite side. */
+#closeLook .cl .cl-rack .cl-required[aria-pressed=false]{border-color:#ffcf63;background:#403624}
+#closeLook .cl .cl-rack em{position:absolute;left:3px;top:3px;color:#ffdc73;line-height:1;font-size:1.17em}
+#closeLook .cl .sr-info h3{font-size:clamp(18px,2.2vw,24px)}
+#closeLook .cl[data-done=true] .cl-swap{color:#9effe5;font-weight:800}
+@media(max-width:740px){
+ #closeLook .cl .sr-info h3{font-size:17px}
+ #closeLook .cl .cl-rack em{left:1px;font-size:15px}
+}
+@media(max-height:690px) and (max-width:740px){
+ #closeLook .cl .sr-info p,#closeLook .cl .cl-swap{font-size:14px;line-height:1.14}
+ #closeLook .cl .sr-info h3{font-size:16px;padding:4px 6px;line-height:1.12}
+ #closeLook .cl .sr-display{padding:3px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{gap:0;min-height:50px;padding:2px 0}
+ #closeLook .cl .cl-rack svg{height:17px}
+ #closeLook .cl .sr-equation{margin-bottom:3px}
+ #closeLook .cl .sr-equation output{padding:2px 4px}
+}

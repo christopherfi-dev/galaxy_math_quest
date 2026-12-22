@@ -49,7 +49,8 @@ function startShift(id){
    const stopped=READ.open||modal.open||coachOpen()||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    // Pip waits at the workbench once the cadet has earned the core.
-   const waiting=(id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added)||
+   const waiting=(id==='nav'&&navigationCourse.count()===3&&!navigationCourse.state().added)||
+     (id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added)||
      (id==='weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added);
    const t=reduced||waiting?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);

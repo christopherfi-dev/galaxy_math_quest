@@ -2,8 +2,8 @@
 function showCoach(api){
  const page=window.document;
  if(page.getElementById('coach'))return;
- const part=api.part||'Shield',engine=part==='Engine Core',weapons=part==='Weapons';
- const noun=weapons?'Weapons':engine?'engine':'shield';
+ const part=api.part||'Shield',engine=part==='Engine Core',weapons=part==='Weapons',nav=part==='Navigation';
+ const noun=nav?'Navigator':weapons?'Weapons':engine?'engine':'shield';
  const parts=PVER[part], colours=['red','green','blue','gold'];
  const panel=page.createElement('dialog');
  let fitDraw;
@@ -19,7 +19,7 @@ function showCoach(api){
    panel.innerHTML=`
     <div class="rae-head">
      <img alt="">
-     <div><span>${weapons?'Nia':engine?'Pip':'Coach Rae'}${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
+     <div><span>${nav?'Sal':weapons?'Nia':engine?'Pip':'Coach Rae'}${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
       <h2 id="coach-title" tabindex="-1" autofocus>${title}</h2></div>
      ${stage==='added'?'':button('later','Later')}
     </div>${html}`;
@@ -49,12 +49,13 @@ function showCoach(api){
    const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red card':'2 red cards';
    const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
      'Take <b>Standard</b> or draw once for Standard or a stronger shield.':
+     nav?'Take <b>Standard</b> or draw once. You might gain or lose HP or AP.':
      weapons?'Take <b>Standard</b> or draw once. Your weapon could be '+chances(bag)+'.':
      engine?'Take <b>Standard</b> or draw one card. You might gain HP but lose AP, or gain AP but lose HP.':
      'Take <b>Standard</b> or draw once. Your shield could be '+chances(bag)+'.';
    const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of gold.</b> ${10-bag[3]} cards aren’t gold.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Finish to turn ${swap} gold for this draw only.</span></div>`:'';
-   screen('choose',weapons?'Choose your Weapons':engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
+   screen('choose',nav?'Choose your Navigator':weapons?'Choose your Weapons':engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
     <div class="rae-rack">${parts.map(([name,hp,ap],i)=>`
      <button type="button" data-shield="${i}" style="--tier:${PTIER[i][1]}" aria-pressed="false"
       aria-label="Inspect ${name}, ${colours[i]}${bag[i]?'':', out of this draw'}, ${hp} health points, ${ap} attack points">
@@ -63,7 +64,7 @@ function showCoach(api){
       <strong>${name}</strong>${stats(i)}
      </button>`).join('')}</div>
     ${key}
-    <div class="rae-read" role="status">Tap a ${weapons?'weapon':engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
+    <div class="rae-read" role="status">Tap a ${nav?'Navigator':weapons?'weapon':engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
      <div>${offer}${bag[3]?' <strong>Gold wins the '+parts[3][0]+'.</strong>':''}</div>
     </div>
@@ -144,11 +145,11 @@ function showCoach(api){
  }
  function installed({choice:{i},ship,count}){
    const [name]=parts[i];
-   screen('added',weapons?'Weapons added!':engine?'Engine added!':'Shield added!',`
+   screen('added',nav?'Navigator added!':weapons?'Weapons added!':engine?'Engine added!':'Shield added!',`
     <div class="rae-result" style="--tier:${PTIER[i][1]}">
      <div class="rae-sky">${exhibitIcon(part,i)}</div>
      <strong>${name}</strong>${stats(i)}${key}
-     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! ${weapons?'Your cannons fire together.':engine?'It powers your engine.':'It blocks rocks in space.'} All five parts help your ship in card battles.</div>
+     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! ${nav?'It guides your ship to Voltara.':weapons?'Your cannons fire together.':engine?'It powers your engine.':'It blocks rocks in space.'} All five parts help your ship in card battles.</div>
      <div class="rae-count">${count} of 5 parts added</div>${button('done','Back to bay')}
     </div>`);
    find('.rae-ship').textContent=ship;

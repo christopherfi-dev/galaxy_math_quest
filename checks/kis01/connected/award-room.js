@@ -8,21 +8,40 @@ const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
 function creditNavigation(){
- // Both plans are validated by replaying their own event histories on load.
+ // An open passage alone is not a shipment. Check the actual saved crates.
+ const cargo=!!s.loaded&&manifest.ready(s.load);
  const fuel=fuelPlan.winner!==null,hop=!GMQSignal.remaining(signalLog);
- if(hop&&!S.done.hop)S.kisNavigation.latest='hop';
+ if(cargo&&!S.done.cargo)S.kisNavigation.latest='cargo';
+ else if(hop&&!S.done.hop)S.kisNavigation.latest='hop';
  else if(fuel&&!S.done.fuel)S.kisNavigation.latest='fuel';
- navigationCourse.credit({fuel,hop},{fuel:fuelPlan,hop:signalLog});
+ navigationCourse.credit({fuel,hop,cargo},{fuel:fuelPlan,hop:signalLog,cargo:s});
 }
 function navigationReport(){
- return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:''].filter(Boolean).join(' ');
+ const a=navigationCourse.state();
+ if(a.added)return PVER.Navigation[a.choice.i][0]+' guides your ship to Voltara.';
+ if(a.choice)return 'Tap your orange ship at the Arrival Dock to add your Navigator.';
+ if(navigationCourse.count()===3)return 'Talk to Sal in Navigation Bay to choose your Navigator.';
+ return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:'',S.done.cargo?'30 tons aboard. Power Bay is open.':''].filter(Boolean).join(' ');
 }
 function navigationClue(){
- if(S.done.hop)return S.done.fuel?'Tap the star on the left to see Scout’s trail again.':'Try the fuel gauge by the back door.';
+ const a=navigationCourse.state();
+ if(a.added)return 'Your Navigator is fitted. Go down from Navigation Bay to Power Bay.';
+ if(navigationCourse.count()===3)return navigationReport();
+ if(!S.done.cargo&&(S.done.fuel&&S.done.hop||s.load?.length))
+   return 'Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.';
+ if(S.done.hop)return 'Try the fuel gauge by the back door.';
  if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
  if(fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))
-   return 'Scout is missing. Tap the flight map on the left to help. The fuel gauge is just right of the back door.';
+   return 'Scout’s map is on the left. The fuel gauge and cargo trolley are on the right.';
  return fuelClue();
+}
+function navigationNews(n){
+ const task=S.kisNavigation.latest;
+ const award=S.cards.some(c=>c.task===task&&c.unseen)?'You earned a battle card! ':'';
+ if(n===3)return 'Congratulations! '+award+navigationReport();
+ if(task==='cargo')return 'Cargo Load passed! '+award+'The lift is clear. Power Bay is open.';
+ if(task==='hop')return scoutMappedOnArrival?scoutMessage:award||scoutReport;
+ return 'Fuel Calculation passed! '+award+fuelReport();
 }
 function creditWeapons(){
  // In the previous guest, open meant the cadet had already identified
@@ -97,7 +116,7 @@ function missionText(){
  const weapons=weaponsCourse.count(),nav=navigationCourse.count();
  if(!shield&&!engine&&!weapons&&!nav)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · Navigation '+nav+' of 3':'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · '+progress('Navigation',navigationCourse,nav):'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
@@ -107,12 +126,13 @@ function nextStep(){
       fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))return weaponsReport();
    return navigationClue();
  }
+ if(s.room==='dock'&&navigationCourse.count()===3&&(!navigationCourse.state().added||S.kisLastPart==='Navigation'))return navigationClue();
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
  if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
- if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?navigationReport():S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
+ if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?'Visit Sal in Navigation Bay.':S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
@@ -166,18 +186,19 @@ function announceAward(){
  const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const scout=nav&&S.kisNavigation.latest==='hop';
- const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
- const scoutNews=scoutMappedOnArrival?scoutMessage:S.cards.some(c=>c.task==='hop'&&c.unseen)?
-   'You earned a battle card for tracing Scout’s path!':scoutReport;
- const news=scout?scoutNews:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
  const speak=nav?salSays:tSay;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
- if(scout&&READ.open)showScoutResult();
+ if(nav&&READ.open){
+   const latest=S.kisNavigation.latest;
+   if(n===3||latest==='cargo'){
+     lines=[...lines.slice(-3),{text:n===3?'See Sal for your Navigator.':'30 tons aboard! Power Bay is open.'}];drawLog();
+   }else if(latest==='hop')showScoutResult();
+ }
  if(pending())setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
@@ -227,7 +248,7 @@ function courseEntry(box){
    const heading=window.document.createElement('strong');
    heading.textContent=title+' · '+(a.added?'On your ship':n+' of 3 tasks complete');
    copy.append(heading,window.document.createElement('br'));
-   copy.append(a.choice||course===weaponsCourse?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
+   copy.append(a.choice||course===weaponsCourse||course===navigationCourse?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
    row.append(copy);list.append(row);
  }
  box.append(list);

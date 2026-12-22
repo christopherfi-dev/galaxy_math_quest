@@ -34,9 +34,21 @@ function visitSal(crew,answers){
  const back=[['Ask Sal again',ask],leave];
  const reply=text=>()=>salSays('“'+text+'”',back);
  function ask(){
+   const a=navigationCourse.state();
+   if(navigationCourse.count()!==3)return questions();
+   const offer=replay=>offerPart(navigationCourse,roomArt.B6_1||roomArt.cadet_7_front,navigationReport,replay);
+   const actions=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
+     [[a.choice?'See my Navigator':'Choose my Navigator',()=>offer(false)]];
+   const line=a.choice?navigationReport():'Congratulations! You planned a route, mapped Scout’s trail and packed the tower supplies. Choose a Navigator to guide your ship to Voltara.';
+   salSays('Sal says, “'+line+'”',[...actions,['Other questions',questions],leave]);
+ }
+ function questions(){
    const w=fuelPlan.winner;
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
-   salSays(line,[
+   const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
+   salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the trolley on the right.”':line,[
+     ['Why the stars?',reply(cargoLine)],
+     ['Why 30 tons?',reply(liftBalance)],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],

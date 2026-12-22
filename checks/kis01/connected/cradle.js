@@ -47,7 +47,12 @@ function shipDecals(){
    <path d="M3 0H9" stroke="white" stroke-width="2"/>
    <rect x="21" y="-4" width="4" height="8" rx="1" fill="#67fce5"/>
  </g>`).join(''):'';
- return title+generator+engine+pair;
+ const nav=S.pv?.Navigation;
+ const guide=nav?`<g class="mounted-navigator" transform="translate(53 14) scale(.17 .24)">
+   <circle cx="50" cy="50" r="48" fill="#081e37" stroke="${PTIER[nav.i][1]}" stroke-width="6"/>
+   ${exhibitIcon('Navigation',nav.i).replace('<svg ','<svg width="100" height="100" ')}
+ </g>`:'';
+ return title+generator+engine+pair+guide;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.

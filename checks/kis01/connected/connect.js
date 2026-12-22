@@ -73,7 +73,7 @@ function present(fn){
  const children=[...panel().children];
  if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
    if(modal.open)modal.close();
-   const speak=fn===inspectFuel?salSays:tSay;
+   const speak=fn===inspectFuel||fn===cargo?salSays:tSay;
    speak(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
@@ -233,6 +233,7 @@ const connection={
      }
      return true;
    }
+   if(!selected && p.id==='cargo'){present(cargo);return true}
    if(!selected && p.id==='hop'){present(inspectSignal);return true}
    if(!selected && p.id==='fuel'){present(inspectFuel);return true}
    if(!selected && p.id==='starmap'){present(inspectStars);return true}
@@ -256,7 +257,7 @@ const connection={
      if(p.id==='locker'&&typeof moonLocker==='function'){present(moonLocker);return true}
      if(action){present(action);return true}
    }
-   if(p.id==='nav_power'){tSay('The lift needs cargo. The trolley is by the back wall.');return true}
+   if(p.id==='nav_power'){tSay('Load the trolley on the right to clear the lift. Both starred crates must go to Voltara.');return true}
    if(p.exit?.shortcut){present(grille);return true}
    const id=gates[p.id]||p.id;
    if(!world.here(id))return false;

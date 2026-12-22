@@ -1,0 +1,465 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Navigation Bay · Cargo lift</title><style>
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 20% 25%,#164261,#041323 72%);color:white}
+#closeLook:has(.sr){
+  box-sizing:border-box;max-width:none;width:min(97vw,1050px);max-height:97dvh;
+  background:radial-gradient(ellipse at 92% 8%,#1a4764,transparent 65%),#0c223b;
+  border:2px solid #4e839e;border-radius:24px;color:#f2fbff;padding:clamp(11px,2.25vmin,22px);
+  font:600 clamp(17px,2.1vw,22px)/1.28 system-ui,sans-serif;overflow:auto;
+}
+#closeLook:has(.sr) #msg,#closeLook:has(.sr) .return,#closeLook .sr [hidden]{display:none}
+#closeLook .sr{
+ display:grid;width:100%;align-items:center;gap:12px clamp(16px,2.4vw,30px);min-width:0;
+ grid-template-areas:"display head" "display info" "display work" "display notice" "display actions";
+ grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+}
+#closeLook .sr:focus{outline:none}
+#closeLook .sr *{box-sizing:border-box}
+#closeLook .sr header{display:flex;align-items:center;gap:8px;grid-area:head;padding:0;margin:0;background:transparent}
+#closeLook .sr h2{font:800 clamp(21px,2.75vw,31px)/1.1 system-ui,sans-serif;letter-spacing:-.035em;color:#90efdf;margin:0 auto 0 0}
+#closeLook .sr button{
+ display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;
+ border-radius:13px;padding:9px 12px;border:1.5px solid #6993b0;cursor:pointer;touch-action:manipulation;
+ font:700 clamp(16px,1.9vw,21px)/1.15 system-ui,sans-serif;
+ background:linear-gradient(#21506f,#163752);color:#f3faff;
+}
+#closeLook .sr button.sr-voice{padding:0}
+#closeLook .sr button:focus-visible{outline:3px solid #94ffeb;outline-offset:2px}
+#closeLook .sr button:active{transform:translateY(1px)}
+#closeLook .sr .sr-display{
+ grid-area:display;width:100%;background:
+ radial-gradient(ellipse at 68% 88%,#37316caa,transparent 56%),
+ radial-gradient(ellipse at 0% 24%,#194869,transparent 60%),
+ radial-gradient(1px 1px at 22% 5%,#f9eeb2 85%,transparent 99%) 0 0/93px 77px,
+ radial-gradient(.9px .9px at 76% 52%,#98b3ea 85%,transparent 99%) 0 0/47px 59px,#081730;
+ border-radius:19px;overflow:hidden;border:1px solid #4f7197;
+}
+#closeLook .sr .sr-gauge{display:flex;align-items:center;gap:12px;background:#0b2038;padding:12px 15px;color:#c7def0;font-size:clamp(16px,1.85vw,21px)}
+#closeLook .sr-gauge b,#closeLook .sr-gauge strong{font-weight:850;font-size:1.22em;vertical-align:baseline;color:#fff}
+#closeLook .sr-gauge div{flex:1;height:15px;padding:2px;border:1px solid #64869e;background:#06152b;border-radius:12px;overflow:hidden}
+#closeLook .sr-gauge i{display:block;height:100%;border-radius:10px;background:linear-gradient(#aaf0ff,#409fe9)}
+#closeLook .sr-healthy .sr-gauge i{background:#70f5bf}
+#closeLook .sr-scene{width:100%;margin:auto}
+#closeLook .sr-dial{display:block;width:100%;max-height:70dvh;user-select:none}
+#closeLook .sr-level{font:800 35px system-ui,sans-serif;letter-spacing:-1px;pointer-events:none}
+#closeLook .sr-sector[role=button]{cursor:pointer;touch-action:manipulation}
+#closeLook .sr-sector:focus{outline:none}
+#closeLook .sr-sector:focus-visible .sr-plate{stroke:white;stroke-width:5}
+#closeLook .sr-info{grid-area:info}
+#closeLook .sr-info p{margin:0 0 .48em;color:#d5eaf9;font:inherit}
+#closeLook .sr h3{margin:0;font:800 clamp(22px,2.5vw,29px)/1.18 system-ui,sans-serif;color:#102842;letter-spacing:-.018em;background:#fff2c7;border-left:7px solid #ffc14c;padding:10px 13px;border-radius:3px 11px 11px 3px}
+#closeLook .sr-work{grid-area:work}
+#closeLook .sr-work:empty{display:none}
+#closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#closeLook .sr output{display:inline-block;min-width:3.15em;text-align:center;color:#abffed;background:#081a31;border:2px solid #71e9d7;border-radius:12px;padding:3px 9px;font-weight:800}
+#closeLook .sr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#closeLook .sr-grid button{font-size:clamp(20px,2.2vw,25px);min-height:clamp(46px,6.55vh,59px);padding:5px}
+#closeLook .sr-grid [data-unit=clear]{font-size:17px}
+#closeLook .sr .sr-feedback{grid-area:notice;margin:0;color:#ffcf8e;min-height:2.5em;display:flex;align-items:center;font-size:clamp(16px,1.85vw,20px)}
+#closeLook .sr-changes{display:flex;justify-content:space-evenly;width:100%;color:#94efdc;font-size:1.1em}
+#closeLook .sr-changes span:first-child{color:#ffe1a1}
+#closeLook .sr-healthy .sr-feedback{color:#8df1dc}
+#closeLook .sr .sr-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:nowrap}
+#closeLook .sr .sr-actions button{flex:auto;padding:9px 7px;min-height:52px}
+#closeLook .sr button.sr-main{background:linear-gradient(#8ae3d4,#63c7bd);box-shadow:inset 0 -3px #175e7655;border-color:#bafbf4;color:#10253d}
+#closeLook .sr button:disabled{opacity:.48;cursor:default}
+#closeLook .sr[data-step=balance] .sr-main{background:#183750;color:white;border-color:#6795b3;box-shadow:none}
+#closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
+#closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
+#closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
+#closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
+#closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
+#closeLook .sr .sr-gauge[hidden]{display:none}
+#closeLook .sr[data-method=tap] .sr-level,#closeLook .sr-plus{font:800 28px system-ui,sans-serif;pointer-events:none}
+#closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 20px);display:flex;align-items:center}
+#closeLook .sr[data-method=tap] .sr-feedback{min-height:2.56em}
+#closeLook .sr[data-method=choose]:not(.sr-hinting) .sr-work,
+#closeLook .sr[data-method=tap]:not(.sr-hinting) .sr-work{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#closeLook .sr[data-method=choose] .sr-work button{flex-direction:column;gap:8px;padding:17px 4px;border:2px solid #82b8d2}
+#closeLook .sr[data-method=choose] .sr-feedback{display:none}
+#closeLook .sr[data-method=tap] .sr-work button{padding:6px 4px}
+#closeLook .sr .sr-equation button{margin-left:auto;font-size:clamp(16px,1.8vw,20px)}
+#closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .sr-gauge i{transition:width .6s ease}
+ #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
+ @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook:has(.sr){width:min(97vw,604px);padding:clamp(9px,2.4vw,16px)}
+ #closeLook .sr{grid-template-areas:"head" "info" "display" "work" "notice" "actions";grid-template-columns:100%;gap:clamp(7px,1.2dvh,12px)}
+ #closeLook .sr .sr-gauge{padding:6px 11px;font-size:clamp(16px,3.5vw,20px)}
+ #closeLook .sr .sr-dial{max-height:42dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 16px)}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:39dvh}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:20px;gap:6px}
+ #closeLook .sr[data-method=number] .sr-equation button{padding:4px 8px}
+ #closeLook .sr[data-method=number] output{min-width:2.5em;padding:4px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:10px 3px;font-size:16px}
+ #closeLook .sr .sr-stock{padding:6px 11px}
+ #closeLook .sr.sr-input .sr-dial{max-height:30dvh}
+ #closeLook .sr .sr-info{font-size:clamp(17px,4.65vw,22px)}
+ #closeLook .sr h3{font-size:clamp(20px,5.4vw,26px);padding:8px 10px}
+ #closeLook .sr-info p{margin-bottom:5px}
+ #closeLook .sr-grid{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #closeLook .sr-grid [data-unit=clear]{font-size:15px;padding:0}
+ #closeLook .sr-grid button{min-height:clamp(46px,6.1dvh,56px);padding:2px}
+ #closeLook .sr .sr-equation{margin-bottom:7px}
+ #closeLook .sr .sr-actions button{min-height:48px}
+ #closeLook .sr .sr-feedback{font-size:clamp(16px,3.5vw,20px)}
+}
+@media(max-width:460px) and (max-height:760px){
+ #closeLook .sr{gap:6px}
+ #closeLook .sr.sr-input .sr-dial{max-height:25dvh}
+ #closeLook .sr .sr-dial{max-height:38dvh}
+ #closeLook .sr .sr-actions button,#closeLook .sr-grid button{min-height:44px}
+ #closeLook .sr-grid{gap:4px}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:4px}
+ #closeLook .sr h3{font-size:18px;padding:6px 8px}
+ #closeLook .sr[data-method=tap] .sr-dial{max-height:34dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 12px)}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:6px 2px;gap:4px}
+ #closeLook .sr[data-method=choose] .sr-work svg{height:32px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr[data-method=number] .sr-equation{font-size:18px}
+ #closeLook .sr .sr-equation{margin:0 0 5px;font-size:20px}
+}
+@media(max-width:350px){
+ #closeLook:has(.sr){width:99vw;max-height:99dvh;padding:6px}
+ #closeLook .sr{gap:4px}
+ #closeLook .sr.sr-input .sr-dial{max-height:21dvh}
+ #closeLook .sr .sr-dial{max-height:36dvh}
+ #closeLook .sr .sr-gauge{padding:4px 8px}
+ #closeLook .sr h2{font-size:19px}
+ #closeLook .sr .sr-info p{font-size:15px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr .sr-feedback{font-size:15px}
+ #closeLook .sr-grid [data-unit=clear]{font-size:14px}
+}
+@media(min-width:741px) and (max-height:600px){
+ #closeLook:has(.sr){padding:7px;width:99vw;max-height:99dvh}
+ #closeLook .sr{gap:5px 14px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}
+ #closeLook .sr-info p{font-size:16px;margin-bottom:3px}
+ #closeLook .sr .sr-dial{max-height:78dvh}
+ #closeLook .sr[data-method=tap] .sr-info h3{min-height:calc(2.36em + 10px)}
+ #closeLook .sr .sr-stock{padding:4px 9px}
+ #closeLook .sr[data-method=choose] .sr-work button{padding:5px}
+ #closeLook .sr[data-method=number] .sr-equation button{min-height:44px}
+ #closeLook .sr h3{font-size:17px;padding:5px 7px}
+ #closeLook .sr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #closeLook .sr-grid button,#closeLook .sr .sr-actions button{min-height:44px;padding:3px}
+ #closeLook .sr .sr-equation{margin:0 0 4px;font-size:19px}
+ #closeLook .sr .sr-gauge{padding:5px 8px}
+}
+
+@media(max-width:740px),(max-aspect-ratio:9/10),(min-width:741px) and (max-height:600px){
+ #closeLook .sr-grid [data-unit=back]{grid-column:6;grid-row:1}
+ #closeLook .sr-grid [data-unit=clear]{grid-column:6;grid-row:2}
+}
+#closeLook .sr .sr-radio:not([hidden]){display:flex;gap:8px;align-items:center;font-weight:800;color:#8bf0de;margin-bottom:6px}
+#closeLook .sr:is([data-step=report],[data-step=radio]) .sr-feedback{display:none}
+#closeLook .sr:is([data-step=find],[data-step=balance],[data-step=report]) .sr-gauge>span:first-child{display:flex;width:100%;gap:8px;justify-content:center;align-items:center}
+#closeLook .sr .sr-gauge>span:first-child b{color:#8df3e3}
+#closeLook .sr button.sr-reading:disabled{position:relative;overflow:hidden;opacity:.85}
+#closeLook .sr .sr-reading:after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffca62;transform-origin:left;animation:srRead var(--reading-time) linear}
+@keyframes srRead{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#closeLook .sr[data-method=choose] small{font-size:.88em;font-weight:500;color:#d5eaf9}
+#closeLook .sr[data-method=choose] .sr-dial{max-height:34dvh}
+@media(min-width:741px) and (min-aspect-ratio:9/10){
+ #closeLook .sr[data-method=choose] .sr-dial{max-height:70dvh}
+}
+#closeLook .cl .sr-display{padding:10px;background:#071b32}
+#closeLook .cl-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#closeLook .cl .cl-rack button,#closeLook .cl-count{position:relative;display:grid;align-content:center;justify-items:center;gap:1px;min-height:86px;text-align:center;padding:5px 2px;border:2px solid #456d90;font-size:clamp(15px,1.68vw,19px);line-height:1.1}
+#closeLook .cl-rack svg{height:clamp(32px,5.6dvh,49px);width:auto}
+#closeLook .cl-rack i{display:none}
+#closeLook .cl-rack b{font-size:1.1em;color:#ffe090}
+#closeLook .cl-rack em{font-style:normal}
+#closeLook .cl .cl-rack [aria-pressed=true]{background:#07565c;color:white;border-color:#7af7d2}
+#closeLook .cl .cl-rack [aria-pressed=true] i{display:block;position:absolute;top:3px;right:3px;color:#a0ffdc;font:900 18px/1 system-ui}
+#closeLook .cl-count{background:#0d2c48;color:#b5e8f6;border-radius:11px}
+#closeLook .cl-count b{font-size:1.32em}
+#closeLook .cl-swap{margin-top:10px;text-align:center;font-size:clamp(15px,1.75vw,21px);color:#d9ebfc}
+#closeLook .cl-change{color:#96ffe5;font-weight:800}
+#closeLook .cl .sr-feedback:empty{display:none}
+#closeLook .cl[data-done=true] button:disabled{opacity:1}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ #closeLook .cl-rack{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:74px;font-size:clamp(13px,3.5vw,17px)}
+ #closeLook .cl-rack svg{height:clamp(27px,4.2dvh,39px)}
+ #closeLook .cl .sr-display{padding:6px}
+ #closeLook .cl .sr-feedback{min-height:0}
+ #closeLook .cl .cl-rack [aria-pressed=true] i{font-size:14px;right:1px}
+ #closeLook .cl .sr-grid{gap:4px}
+ #closeLook .cl-swap{margin-top:5px}
+}
+@media(max-width:460px){
+ #closeLook .cl-rack em{position:absolute;left:1px;top:2px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:70px;padding:3px 0}
+ #closeLook .cl .sr-info h3{font-size:clamp(17px,4.9vw,21px)}
+ #closeLook .cl .sr-grid button[data-unit=clear]{font-size:14px}
+ #closeLook .cl .cl-rack b{font-size:16px}
+}
+@media(max-width:740px) and (max-height:689px){
+ #closeLook .cl{gap:4px}
+ #closeLook .cl .sr-info p{margin-bottom:2px}
+ #closeLook .cl .sr-info h3{padding:5px 6px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:57px;padding:3px 0;font-size:13px}
+ #closeLook .cl .cl-rack button span{font-size:12px;letter-spacing:-.02em}
+ #closeLook .cl-rack svg{height:21px}
+ #closeLook .cl .sr-actions button,#closeLook .cl .sr-grid button{min-height:44px}
+ #closeLook .cl .sr-feedback{font-size:15px;line-height:1.14}
+ #closeLook .cl .sr-display{padding:4px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #closeLook:has(.cl){max-height:99dvh}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:60px;font-size:14px;padding:2px 0}
+ #closeLook .cl .cl-rack svg{height:23px}
+ #closeLook .cl .sr-display{padding:5px}
+ #closeLook .cl .sr-feedback{min-height:0}
+ #closeLook .cl .cl-swap{margin-top:3px}
+ #closeLook .cl .sr-info p{margin-bottom:2px}
+}
+@media(max-height:600px) and (max-width:460px){
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{padding:0;min-height:48px;gap:0}
+ #closeLook .cl .cl-rack svg{height:15px}
+ #closeLook .cl .cl-rack b{font-size:14px}
+ #closeLook .cl .sr-info p{font-size:14px}
+ #closeLook .cl .sr-info h3{font-size:16px;padding:3px 5px}
+ #closeLook .cl .cl-rack{gap:3px}
+ #closeLook .cl .cl-swap{margin-top:2px}
+ #closeLook .cl .sr-equation{margin-bottom:2px}
+ #closeLook .cl header button{min-height:44px}
+}
+
+/* Stars stay visible when the check appears on the opposite side. */
+#closeLook .cl .cl-rack .cl-required[aria-pressed=false]{border-color:#ffcf63;background:#403624}
+#closeLook .cl .cl-rack em{position:absolute;left:3px;top:3px;color:#ffdc73;line-height:1;font-size:1.17em}
+#closeLook .cl .sr-info h3{font-size:clamp(18px,2.2vw,24px)}
+#closeLook .cl[data-done=true] .cl-swap{color:#9effe5;font-weight:800}
+@media(max-width:740px){
+ #closeLook .cl .sr-info h3{font-size:17px}
+ #closeLook .cl .cl-rack em{left:1px;font-size:15px}
+}
+@media(max-height:690px) and (max-width:740px){
+ #closeLook .cl .sr-info p,#closeLook .cl .cl-swap{font-size:14px;line-height:1.14}
+ #closeLook .cl .sr-info h3{font-size:16px;padding:4px 6px;line-height:1.12}
+ #closeLook .cl .sr-display{padding:3px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{gap:0;min-height:50px;padding:2px 0}
+ #closeLook .cl .cl-rack svg{height:17px}
+ #closeLook .cl .sr-equation{margin-bottom:3px}
+ #closeLook .cl .sr-equation output{padding:2px 4px}
+}
+
+</style></head><body><main id="closeLook"><div id="cargoPanel"></div></main><script>
+// Cargo IDs and load ordering are shared with existing station saves.
+// A prediction belongs to one selection. A verified total remains useful
+// for comparing other selections, including a change of several crates.
+// Rotate the same weights among the nine optional crates. Keep both
+// required crates, all eleven valid loads (permuted), and the lift limit.
+function cargoManifest(offset=0){
+ const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['Spare parts',4],['Wheels',2],['Power cells',4],['Suits',2],['Charts',3],['Extra food',3]];
+ const required=[5,7],goal=30,capacity=7;
+ const optional=crates.map((_,i)=>i).filter(i=>!required.includes(i));
+ const weights=optional.map(i=>crates[i][1]);
+ if(Number.isInteger(offset)&&offset>0&&offset<optional.length){
+   optional.forEach((id,i)=>{crates[id][1]=weights[(i+offset)%optional.length]});
+ }
+ const valid=a=>Array.isArray(a)&&a.length<=capacity&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&!!crates[i]);
+ const full=a=>valid(a)&&a.length===capacity&&required.every(i=>a.includes(i));
+ const tons=a=>a.reduce((n,i)=>n+crates[i][1],0);
+ const ready=a=>full(a)&&tons(a)===goal;
+ const example=[5,7,0,2,3,6,9];
+ function restore(raw={}){
+   const load=valid(raw?.load)?raw.load.slice():[];
+   const total=typeof raw?.total==='string'&&/^\d{0,2}$/.test(raw.total)?raw.total:'';
+   const measured=full(raw?.measured)?raw.measured.slice():null;
+   return {load,total,measured,replace:raw?.replace===true,loaded:raw?.loaded===true&&ready(load)&&total===String(goal)};
+ }
+ function diff(m){
+   const old=m.measured;
+   if(!old)return null;
+   return {before:tons(old),off:tons(old.filter(i=>!m.load.includes(i))),on:tons(m.load.filter(i=>!old.includes(i)))};
+ }
+ function toggle(m,i){
+   if(m.loaded||!Number.isInteger(i)||!crates[i])return;
+   const k=m.load.indexOf(i);
+   if(k!==-1)m.load.splice(k,1);
+   else if(m.load.length<capacity)m.load.push(i);
+   else return 'Take a crate off the lift first.';
+   m.total='';m.replace=false;
+ }
+ function key(m,k){
+   if(m.loaded)return;
+   if(k==='back')m.total=m.total.slice(0,-1);
+   else if(k==='clear')m.total='';
+   else if(/^\d$/.test(k)){
+     if(m.replace||m.total.length===2||m.total==='0')m.total='';
+     m.total+=k;
+   }
+   m.replace=false;
+ }
+ function weigh(m){
+   if(m.loaded)return;
+   if(m.load.length!==capacity)return 'Fill all 7 places first.';
+   if(!full(m.load))return 'Put both starred crates on the lift.';
+   if(!m.total)return 'Enter your total for this load.';
+   const actual=tons(m.load);
+   if(m.total!==String(actual)){
+     m.replace=true;
+     return 'Check the weights of the crates on the lift.';
+   }
+   m.measured=m.load.slice();m.replace=true;
+   if(actual===goal){m.loaded=true;return}
+   return 'Yes, '+actual+' tons! Try a '+(actual<goal?'heavier':'lighter')+' load.';
+ }
+ return {crates,required,capacity,goal,example,full,tons,ready,restore,toggle,key,weigh,diff};
+}
+const CargoLift=cargoManifest();
+if(typeof module==='object'&&module.exports)module.exports={...CargoLift,cargoManifest};
+
+// Keep the drawings from the Navigation Bay scale study.
+function cargoCrate(i){
+const icons=[
+'M21 14h18l-2 17H23z M26 11h8',
+'M20 14h20v17H20z M25 17v11m5-11v11m5-11v11',
+'M25 12h10m-8 0v7l-7 11h20l-7-11v-7m-8 12h10',
+'M30 11Q15 28 30 32Q45 28 30 11Z',
+'M22 30V19h16v11z M24 18l12-8M26 24h2m6 0h.1',
+'M20 29l11-11q-2-7 6-7l-4 4 3 3 4-4q-1 8-7 7L23 32z',
+'M30 12a10 10 0 1 1-.1 0M30 19a3 3 0 1 1-.1 0',
+'M32 10L22 23h7l-1 10 11-14h-8z',
+'M20 27v-6a10 10 0 0 1 20 0v6l-5 4H25z M24 18h12v7H24z',
+'M19 14l7-3 8 3 7-3v18l-7 3-8-3-7 3zM26 11v18m8-15v18',
+'M29 17q-12-6-8 8 4 10 9 5 6 5 9-5 4-14-10-8m1 0q0-6 6-6'
+];
+ const color=CargoLift.required.includes(i)?'#ffbc56':['#63dfd7','#88baff','#d6a8fc'][i%3];
+ return `<svg viewBox="0 0 60 44" aria-hidden="true"><rect x="3" y="5" width="54" height="34" rx="5" fill="${color}" stroke="#071e34" stroke-width="2"/><path d="M7 8h46" stroke="#fff" opacity=".5" stroke-width="3"/><path d="M6 35h48M13 6v30M47 6v30" stroke="#102837" stroke-width="4" opacity=".35"/><path d="${icons[i]}" stroke="#14334a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"/></svg>`;
+}
+
+function mountCargo(root,m,{write,leave,replay,check,course,manifest: C=CargoLift}){
+ const $=q=>root.querySelector(q);
+ const audio=window.speechSynthesis,stop=()=>audio?.cancel();
+ const make=(parent,text,action)=>{
+   const b=window.document.createElement('button');
+   b.type='button';b.textContent=text;b.onclick=action;parent.append(b);return b;
+ };
+ root.tabIndex=-1;root.className='sr cl';
+ root.innerHTML=`<header><h2>Cargo lift</h2>
+ <button type="button" class="sr-voice" aria-label="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+ <button type="button" class="cl-help">Help</button></header>
+ <div class="sr-info"><p></p><h3></h3></div>
+ <div class="sr-display"><div class="cl-rack"></div><div class="cl-swap"></div></div>
+ <div class="sr-work"><div class="sr-equation"><label for="cl-total">My total</label><output id="cl-total"></output> tons</div><div class="sr-grid"></div></div>
+ <p role="status" class="sr-feedback"></p>
+ <div class="sr-actions"><button type="button" class="sr-exit">Leave</button><button type="button" class="sr-main">Weigh</button></div>`;
+ const notice=$('.sr-feedback'),swap=$('.cl-swap'),intro=$('.sr-info p'),prompt=$('h3');
+ const hint=$('.cl-help'),voice=$('.sr-voice'),send=$('.sr-main');
+ $('.sr-exit').hidden=!leave;
+ $('.sr-exit').onclick=()=>{stop();leave?.()};
+ function render(message=''){
+   const a=C.diff(m),done=m.loaded,full=m.load.length===C.capacity;
+   root.dataset.done=String(done);
+   const missing=C.required.filter(i=>!m.load.includes(i));
+   intro.textContent=done?'The spare parts and power cells are on your ship. Voltara can repair its power tower when you arrive.':
+     'Spare parts fix Voltara’s power tower. Power cells start it again.';
+   prompt.textContent=done?'Cargo Load passed! Power Bay is open.':'You must load both ★ crates. 7 crates in all, exactly 30 tons.';
+   for(const b of root.querySelectorAll('[data-crate]')){
+     const i=Number(b.dataset.crate),aboard=m.load.includes(i);
+     b.disabled=done;b.setAttribute('aria-pressed',String(aboard));
+     const [name,weight]=C.crates[i];
+     b.setAttribute('aria-label',(done?'':aboard?'Take off ':'Load ')+(C.required.includes(i)?'starred ':'')+name+', '+weight+' tons');
+   }
+   $('.cl-count').innerHTML='<span>'+(done?'Sent':'On lift')+'</span><b>'+m.load.length+' / 7</b>';
+   swap.classList.toggle('cl-change',!!a);
+   if(done)swap.textContent='7 crates · 30 tons'+(course?' · Navigation '+course.count()+' of 3 tasks complete':'');
+   else if(missing.length){
+     const need=missing.length===2?'both starred crates':C.crates[missing[0]][0].toLowerCase();
+     swap.textContent=(full?'Swap in ':'Still needed · ')+need+'.';
+   }
+   else if(a){
+     // Only a previously checked load can anchor the comparison.
+     const terms=(a.off?' − '+a.off:'')+(a.on?' + '+a.on:'');
+     swap.textContent=terms?'New load · '+a.before+terms+' = ?':'Last load · '+a.before+' tons';
+   }else swap.textContent=full?'Add the weights on the lift.':'Both stars aboard! Add '+(C.capacity-m.load.length)+' more.';
+   notice.textContent=message;
+   $('#cl-total').textContent=m.total||'?';
+   hint.hidden=done;
+   $('.sr-exit').hidden=!leave||done;
+   send.textContent=!done?'Weigh':replay?'Try again':course.pending()?'Collect my battle card':'Back to the room';
+   $('.sr-work').hidden=done;
+ }
+ function type(k){
+   if(m.loaded)return;
+   stop();C.key(m,k);render();write(m);
+ }
+ function submit(){
+   stop();
+   if(m.loaded){(replay||leave)?.();return}
+   const result=C.weigh(m);
+   if(C.full(m.load)&&m.total)check?.(m.measured&&C.tons(m.load)===Number(m.total)?'correct':'wrong');
+   write(m);render(result);
+   if(m.loaded)send.focus({preventScroll:true});
+ }
+ C.crates.forEach(([name,weight],i)=>{
+   const b=make($('.cl-rack'),'',()=>{
+     stop();const msg=C.toggle(m,i);render(msg);write(m);
+   });
+   b.dataset.crate=i;
+   if(C.required.includes(i))b.classList.add('cl-required');
+   b.innerHTML=cargoCrate(i)+'<span>'+name+'</span><b>'+(C.required.includes(i)?'<em>★</em> ':'')+weight+' tons</b><i aria-hidden="true">✓</i>';
+ });
+ const count=window.document.createElement('div');
+ count.className='cl-count';$('.cl-rack').append(count);
+ for(const k of ['1','2','3','4','5','6','7','8','9','back','0','clear']){
+   const b=make($('.sr-grid'),k==='back'?'⌫':k==='clear'?'Clear':k,()=>type(k));
+   b.dataset.unit=k;
+   if(k==='back')b.setAttribute('aria-label','Erase one digit');
+ }
+ send.onclick=submit;
+ hint.onclick=()=>{
+   stop();
+   check?.('help');
+   const a=C.diff(m);
+   notice.textContent=!C.full(m.load)?'Tap both stars and five others. Tap again to take a crate off.':
+    a&&(a.off||a.on)?'Subtract what came off. Add what went on.':
+    a?'Try a swap. You may need more than one.':'Add the checked weights. Look for pairs that make 10.';
+ };
+ voice.hidden=!audio||!window.SpeechSynthesisUtterance;
+ voice.onclick=()=>{
+   stop();
+   const a=C.diff(m),n=m.load.length;
+   const count=m.loaded?'':`You have ${n} ${n===1?'crate':'crates'} on the lift.`;
+   const change=a&&(a.off||a.on)&&!m.loaded&&(n<C.capacity||C.full(m.load))?
+     a.before+' tons'+(a.off?' minus '+a.off:'')+(a.on?' plus '+a.on:'')+'. How many tons now?':swap.textContent;
+   const words=[intro.textContent,prompt.textContent.replace('★','starred'),count,change,notice.textContent].join(' ');
+   const line=new SpeechSynthesisUtterance(words);
+   line.lang='en';line.rate=.88;audio.speak(line);
+ };
+ root.onkeydown=e=>{
+   if(e.altKey||e.metaKey||e.ctrlKey||m.loaded)return;
+   if(e.key==='Enter'&&e.target===root){e.preventDefault();e.stopPropagation();submit();return}
+   if(/^\d$/.test(e.key)||e.key==='Backspace'){
+     e.preventDefault();e.stopPropagation();type(e.key==='Backspace'?'back':e.key);
+   }
+ };
+ render();
+ requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
+ return stop;
+}
+
+const example=location.hash==='#swap';
+const key='kis-cargo-lift-01'+(example?'-swap':'');
+function write(m){try{localStorage.setItem(key,JSON.stringify(m))}catch{}}
+function play(raw){
+ const m=CargoLift.restore(raw||(example?{load:CargoLift.example}:{}));
+ write(m);
+ mountCargo(document.getElementById('cargoPanel'),m,{write,replay:()=>play()});
+}
+let previous;
+try{previous=JSON.parse(localStorage.getItem(key))}catch{}
+play(previous);
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>
