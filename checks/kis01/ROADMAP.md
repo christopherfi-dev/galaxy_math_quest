@@ -87,6 +87,16 @@ All 15 approved on 22 December. The harder cargo ship in Energy Grid remains opt
 
 ## Secret people and side quests
 
+### Conductor decision for discussion
+
+Keep several small mysteries that can cross in any order. A child can finish one, miss another and still have a story to tell. [Marc’s reasons and both chats](direction/README.md#how-the-stories-connect) · [Existing stories](discoveries/STORY_THREADS.md) · [Current cast](connected/FIRST_DAY.md)
+
+- Keep Bea’s mystery intact. Three children in the photo, four mugs. The child can find out who took the picture and invite Bea into a new one even if they never meet Tess.
+- Keep Lou’s boot and Jo’s moon card independent. Lou can find the boot after the child tells him about it. A paper ship could turn up under the lace later. A glint or ripple in the drains should reward a closer look without showing the objects in advance.
+- For a four to six exchange conversation, give the child a choice that changes the next question and something on a later visit. Let the child leave and return. In the proposal below, a private countdown stays private. Only Tess waves. If Tess invites the crew, others can remember the sounds. Both endings count equally.
+
+The Flying Pan is already part of Jo’s childhood. Adding Tess, Bo, their pretend flight and any reward still needs Marc’s review. No change to training, saves or ship progress.
+
 **The Flying Pan · Proposal for Marc to change before building**
 
 When Jo, Bea, Pip and Nia were children, they made a ship from two chairs and a cooking pot. Their photo is still at KIS. A new cadet wants to play too, but she’s afraid everyone will hear her first radio call. Can you help her find a place on the crew?

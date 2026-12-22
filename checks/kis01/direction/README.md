@@ -270,3 +270,11 @@ Marc approved Circuit Connection and Power Allocation, the robot battery swaps. 
 “Ok. It works”
 
 Marc tried the revised Emergency Power screen after the story and question were made equally prominent and the remaining batteries were labelled. This is the fifteenth task approval. Keep all five sets in place. His earlier direction now applies. Give him [one connected proposal](../ROADMAP.md#secret-people-and-side-quests) to change before building optional stories. The cargo ship decision in Energy Grid remains open.
+
+## How the stories connect
+
+“They gave some ideas. But you’re the conductor. You must now make decisions”
+
+In [Chat total](../../tally07/CONVERSATION.md), Marc wanted “multiple ways of talking to somebody” and for people to remember the conversation. In [Chat total 3](CONVERSATION.md), he described a mystery “you might solve might not” and the choice to bring a favourite card back to its owner.
+
+[Conductor decision](../ROADMAP.md#conductor-decision-for-discussion) · Let the stories overlap while each has its own ending. That way a child can follow a question they care about, leave and see later that someone remembers. Marc wants to shape the design before any build. The proposed new characters and reward remain open.

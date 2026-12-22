@@ -1,6 +1,6 @@
 # The Tally conversation, December 2026
 
-Marc's conversation with Codex that turned Tally Station into the standard for the whole game. It came before [the KIS conversation](../kis01/direction/CONVERSATION.md). Marc asked for it to be saved here on 22 December.
+Public copy of **Chat total**. Marc's conversation with Codex that turned Tally Station into the standard for the whole game. It came before [the KIS conversation](../kis01/direction/CONVERSATION.md). Marc asked for it to be saved here on 22 December.
 
 - Marc's messages are marked **Marc:**. The original copy had no names on it, so a label could be wrong in a few places.
 - Codex's claims are its own at the time. Newer decisions replace older ones.
@@ -3529,4 +3529,4 @@ I’ll check the updated Drive folder against the 14 requested images and the cu
 
 *(Codex worked)*
 
-You've reached the maximum length for this conversation, but you can keep talking by starting 
+You've reached the maximum length for this conversation, but you can keep talking by starting a new chat.

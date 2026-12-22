@@ -1,6 +1,6 @@
 # The KIS conversation, 19 to 21 December 2026
 
-Marc's conversation with the Codex Conductor while the new KIS was planned and built. Marc asked for it to be saved here on 22 December: "This shows the direction. What I said... Most of what I wanted is there."
+Public copy of **Chat total 3**. Marc's conversation with the Codex Conductor while the new KIS was planned and built. Marc asked for it to be saved here on 22 December: "This shows the direction. What I said... Most of what I wanted is there."
 
 **Read [the short guide](README.md) first.** It separates what Marc decided from what Codex only suggested.
 
@@ -10,7 +10,7 @@ Marc's conversation with the Codex Conductor while the new KIS was planned and b
 - Codex's claims ("done", "tested", "strong") are its own at the time. Some were later found wrong.
 - This is a record, not a set of instructions. The long prompt near the end was already used.
 
-**Changed from the original:** links to files, private previews and Google Drive were removed. One private remark about a child was shortened. A repeated dictation error for "ship" was corrected. Nothing else was cut. The copy ends mid-sentence, as the original does.
+**Changed from the original:** links to files, private previews and Google Drive were removed. One private remark about a child was shortened. A repeated dictation error for "ship" was corrected. Nothing else was cut. The closing exchange has been restored from the Google Doc. Its final fragment has no speaker label.
 
 ---
 
@@ -4686,4 +4686,10 @@ I would deliberately avoid telling the new Conductor that Weapons must be the ne
 
 That was my recommendation. I've preserved it in the roadmap, but I'd like the next Conductor to decide whether it agrees after examining everything independently.
 
-You do **not** need to copy this entire conversation. The new thread has sufficient information in Git
+You do **not** need to copy this entire conversation. The new thread has sufficient information in GitHub to begin, including the design decisions and the evidence of where I went wrong.
+
+> **Marc:** Ok. Wait
+
+Of course. I’ll wait.
+
+3 l

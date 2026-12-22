@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## Chat total and Chat total 3
+
+At [c3d71414](https://github.com/christopherfi-dev/galaxy_math_quest/commit/c3d714148e1858f46e6f6a88dcb1a0653f9e8ce7) both Google Docs already had public copies. Compared the text, added the original titles and restored the cut-off ending in [Chat total](../../tally07/CONVERSATION.md) and the closing exchange in [Chat total 3](../direction/CONVERSATION.md). Kept the privacy edits and left the originals in Drive. [Marc’s direction](../direction/README.md#how-the-stories-connect) · [Conductor decision](../ROADMAP.md#conductor-decision-for-discussion). Discussion only. No game changes or play tests.
+
 ## 22 December 2026 · All 15 tasks approved
 
 Starting from [2763f8ca](https://github.com/christopherfi-dev/galaxy_math_quest/commit/2763f8cae113f42b4daa34aba235f273ff167c80), Marc [approved Emergency Power](../direction/README.md#emergency-power-approval--22-december-2026). [Try list](../ROADMAP.md#marcs-try-list) · [Review](../../tally07/REVIEW_LOG.md#all-15-kis-tasks-approved) · [Updated thread message](../NEW_THREAD.md) · [Previous message](https://github.com/christopherfi-dev/galaxy_math_quest/blob/2763f8cae113f42b4daa34aba235f273ff167c80/checks/kis01/NEW_THREAD.md). [The Flying Pan](../ROADMAP.md#secret-people-and-side-quests) links the boot, drains and photos. It is a proposal for Marc to edit before building. The optional reward and the Energy Grid cargo ship decision remain open. No game or Pages changes.
