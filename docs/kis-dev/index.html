@@ -2263,6 +2263,49 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  @keyframes dockPulse{from{stroke-dashoffset:42}to{stroke-dashoffset:-42}}
  @keyframes dockHit{from{opacity:0}to{opacity:1}}
 }
+
+/* Keep both ends of each wire usable beside the runway and reading controls. */
+#circuitDesk .wireProgress{color:#99f6df}
+#circuitDesk .pilotReply{font-size:1.12em}
+#circuitDesk .wireReport{justify-content:center;gap:.5em;font-size:1.12em}
+#circuitDesk .wireReport strong{font-size:inherit}
+#closeLook #circuitDesk .pcb .contact{padding:0;min-height:44px}
+#closeLook #circuitDesk .wireBar button{min-height:46px}
+#closeLook #circuitDesk .collectCircuit{min-height:52px;font-size:1.1em}
+@keyframes kisLand{from{transform:translateX(-165px)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #circuitDesk .landing image{animation:kisLand 1.6s ease-out both}
+}
+@media(max-width:650px){
+ #closeLook:has(#circuitDesk){padding:9px;width:99vw;max-height:99dvh}
+ #closeLook #circuitDesk .pcb{height:clamp(306px,100dvh - 265px,450px)}
+ #closeLook #circuitDesk .pcb .core{min-width:44px}
+ #closeLook #circuitDesk .wireBar button{padding:4px}
+ #circuitDesk .wireBar{line-height:1.18}
+ #circuitDesk .targetNumber{font-size:15px}
+ #circuitDesk .runway{width:38%}
+ #circuitDesk .signal{min-height:2.4em}
+}
+@media(max-width:520px){
+ #closeLook:has(#circuitDesk){max-width:99vw}
+ #closeLook #circuitDesk .pcb .contact{min-width:44px}
+ #closeLook #circuitDesk .pcb .die{left:24%;width:52%}
+ #closeLook #circuitDesk .pcb.four .die{left:18%;width:64%}
+ #closeLook #circuitDesk .pcb.four .contact:not(.core){font-size:14px}
+ #closeLook #circuitDesk .pcb .stamp{letter-spacing:-1px}
+ #closeLook #circuitDesk .pcb .left .stamp{margin-right:8px}
+ #closeLook #circuitDesk .pcb .right .stamp{margin-left:8px}
+ #closeLook:has(#circuitDesk .four) .return{display:none}
+}
+@media(max-width:650px) and (max-height:620px){
+ #closeLook:has(#circuitDesk){padding:5px}
+ #circuitDesk{gap:4px}
+ #circuitDesk .runway{max-width:130px}
+ #circuitDesk .targetNumber{font-size:14px;gap:0}
+ #closeLook #circuitDesk .wireBar{padding-top:5px;gap:3px;font-size:15px}
+ #closeLook:has(#circuitDesk) .return{margin-top:3px}
+ #closeLook:has(#circuitDesk .four) .return{display:none}
+}
 #kisArrival{
   background:radial-gradient(ellipse at 46% 16%,#194269 0%,#0a1d37 50%,#061225 95%);
   color:#f5faff;border:0;box-sizing:border-box;max-height:none;max-width:none;
@@ -9884,7 +9927,7 @@ const CARDS_HOST = { stage: () => document.querySelector('.stage'), toy: h => to
 function cardWhy() { for (let i = S.log.length - 1; i >= 0; i--) { const l = S.log[i]; if (!l || !l.what) continue; if (l.what === 'Practice battle' || l.what === 'Practice credits turned in') continue; return `For ${l.what}.`; } return 'For your work.'; }      /* [v105] a battle or a credit turn-in earns no card, so it is never named as a card's reason */
 function cardsSoon() { if (window.GMQ_NO_CARDPOP) return; let n = 0; const tm = setInterval(() => {
     if (++n > 900) return clearInterval(tm); if (GMQCards.isOpen()) return; const c = GMQCards.unseen(S.cards)[0]; if (!c) return clearInterval(tm);
-    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
+    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice || S.kisPower?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
     GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); else rehearsal.afterCard(c); });
   }, 400); }
 const BAY = { Shield: 'Shield Bay', 'Engine Core': 'Engine Bay', Weapons: 'Weapons Bay', Navigation: 'Navigation Bay', Power: 'Power Bay' };
@@ -25408,6 +25451,20 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
    k.onclick=e=>{if(!e.detail||!ignore)connect(id)};
    keys.set(id,k);
  }
+ // Keep the cable paths and their digit buttons on the same centres.
+ // The dialog opens after paint, and can rotate while a wire is selected.
+ const fit=new ResizeObserver(()=>{
+   if(!pcb.isConnected){fit.disconnect();return}
+   if(!pcb.clientWidth)return;
+   const step=Math.max(four?102:121,47000/pcb.clientWidth);
+   ds.forEach((_,i)=>{
+     const id=-i-1,x=500+(i-(ds.length-1)/2)*step;
+     spots.get(id)[0]=x;
+     keys.get(id).style.left=x/10+'%';
+   });
+   draw();
+ });
+ fit.observe(pcb);
  const bar=make('div','wireBar',root);
  const help=make('button','jackHelp',bar,'Help');
  const status=make('div','signal',bar);status.setAttribute('role','status');
@@ -29873,7 +29930,7 @@ const decor={
  shield:['#1f759c','power','The crew needs to switch off part of a shield. Can you keep the ship safe?'],
  engine:['#b45032','engine','Pip checks the plugs and hot pipes. Talk to Pip or look for Pip under Actions.'],
  weapons:['#a93959','hangar','What happens if you fire just one cannon on Nia’s model ship?'],
- power:['#37775a','power','The air pumps need power. Can you get them running?'],
+ power:['#37775a','power','The wire board on the left controls the runway lights.'],
  club:['#8c582b','living','Look at the old photos. Who has been here before?'],
  tunnel:['#345362','entry','Small boots have been here.'],
  store:['#76475a','living','Someone kept more than spare parts here.']
@@ -31325,8 +31382,7 @@ const GMQBridge=(()=>{
 })();
 if(typeof module==='object'&&module.exports)module.exports.bridge=GMQBridge;
 
-// Optional guest activity. Leave the Navigation cargo check and the three
-// original Power jobs separate. No class marks, parts or cards here.
+// Two powered rows earn Circuit Connection. The extra board is practice.
 // Older guests stored an unordered selection. Keep its order, history
 // and results. Never guess the child's intended end on an unfinished board.
 let circuit=s.powerWires=GMQBridge.restore(s.powerWires,s.circuit);
@@ -31341,17 +31397,19 @@ function wireBoardFace(){
    });
 }
 const landingStatus=[
- 'Pilots need these lights to see where to land. Each board lights one row when you wire its number. Can you light both rows?',
- 'One row of landing lights is on. The other is still dark.',
- 'Both rows of landing lights are on.'
+ 'A pilot calls, “I can’t see the runway!” Each row of lights needs just the right amount of power. Light both sides so the pilot can land.',
+ 'One row of landing lights is on. The pilot needs the other side too.',
+ 'Both rows of landing lights are on. The pilot landed safely.'
 ];
 function inspectCircuit(){
  const n=circuit?.solved||0;
- say(landingStatus[n],[
-   [n===2?'Look back':circuit?'Keep wiring':'Wire the lights',()=>{
-     if(!circuit){s.powerWires=circuit=GMQBridge.create(GMQCircuit.fresh());save()}
-     circuitDesk();
-   },true],leave]);
+ const start=[n===2?'Look back':circuit?'Keep wiring':'Wire the lights',()=>{
+   if(!circuit){s.powerWires=circuit=GMQBridge.create(GMQCircuit.fresh());save()}
+   circuitDesk();
+ },true];
+ say(landingStatus[n],n===2?[start,leave]:[start,['How do I wire it?',()=>{
+   say('The middle number tells you how many power units the row needs. Tap each digit, then its value on the edge. Connect all three and tap Switch on.',[start,leave]);
+ }],leave]);
 }
 function circuitDesk(extra=false){
  const solved=circuit.solved,b=extra?circuit.extra:circuit.boards[solved];
@@ -31366,8 +31424,8 @@ function circuitDesk(extra=false){
  };
  const top=add(box,'div','circuitTop');
  const goal=add(top,'div','targetNumber');
- add(goal,'span','',extra?'Extra board':solved===2?'Both rows are lit':'Board '+(solved+1)+' of 2');
- add(goal,'strong','',extra?'Four digits':solved===2?'Pilots can see where to land!':'Landing lights');
+ add(goal,'span','',extra?'Optional practice':solved===2?'Circuit Connection passed!':'Landing lights · Row '+(solved+1)+' of 2');
+ add(goal,'strong','',extra?'Four digits':solved===2?'Both rows are lit!':b.n+' power units');
  const runway=add(top,'div','runway');
  runway.innerHTML='<svg viewBox="0 0 320 102" role="img" aria-label="'+solved+' of 2 rows lit">'+
    rect(1,1,318,100,'#061629',12,'#38546f')+
@@ -31379,12 +31437,21 @@ function circuitDesk(extra=false){
        circle(x,y,6,'#203b52','#7b95aa',1.5);
    }))+'<image href="'+roomArt.dockShip+'" x="'+(solved===2?111:12)+'" y="26" width="106" height="52"/></svg>';
  if(solved===2&&!extra){
+   const pending=S.cards.some(c=>c.task==='board'&&c.unseen);
+   if(pending)runway.classList.add('landing');
+   add(box,'div','pilotReply','The pilot calls, “I saw both sides of the runway and landed safely. Thank you!”');
    circuit.boards.forEach(board=>{
      const row=add(box,'div','wireReport');
      add(row,'strong','',board.n+' =');
      add(row,'span','',board.links.join(' + '));
    });
-   key(box,'gold',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
+   add(box,'strong','wireProgress','Power · '+powerCourse.count()+' of 3 tasks complete');
+   if(pending)key(box,'gold collectCircuit','Collect my battle card',()=>{
+     // The child has already seen the landing and the count. Keep the
+     // reading notice for interrupted or recovered completions only.
+     powerCourse.acknowledge();closeLook();
+   });
+   else key(box,'',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
    return;
  }
  const first=circuit.boards[0].n;
@@ -31393,9 +31460,11 @@ function circuitDesk(extra=false){
  mountSchematic(box,b,save,()=>{
    if(extra)return;
    circuit.solved++;save();
+   if(circuit.solved===2)creditPower();
+   drawStatus();
    lines=[...lines.slice(-3),{text:landingStatus[circuit.solved]}];
    drawLog();present(circuitDesk);
- },solved===1?'You wired '+first+'. '+(swapped?'Two digits swapped places. ':'')+'What is each digit worth now?':'');
+ },solved===1?'One row lit! '+(swapped?'Two digits swapped places. ':'')+'What is each worth now?':'');
  if(extra)key(box,'','Back to the lights',()=>present(circuitDesk));
 }
 
@@ -32818,6 +32887,18 @@ function engineEvidence(id,d){
 function engineAward(...args){
  return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
 }
+function powerAward(...args){
+ return equipmentAward('Power','kisPower',{
+   board:{what:'Circuit Connection',room:'Power Bay',skill:'Connect each digit to its place value',
+     why:'For lighting both sides of the runway so the pilot could land safely.',
+     evidence:d=>{
+       // The optional four-digit practice is separate from the two landing circuits.
+       const attempts=d.boards.flatMap(b=>b.attempts);
+       return {rows:d.boards.map(b=>b.n),tries:attempts.length,misses:attempts.length-2,
+         help:d.boards.some(b=>b.helped)};
+     }}
+ },...args);
+}
 function navigationAward(...args){
  return equipmentAward('Navigation','kisNavigation',{
    cargo:{what:'Cargo Load',room:'Navigation Bay',skill:'Add seven weights and compare the total with 30 tons',
@@ -33007,7 +33088,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  }
  return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward,navigationAward});
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward,navigationAward,powerAward});
 
 // Every surface reads the same three jobs and the same equipment reservation.
 // A starter belongs to the pilot even if the desk closes before its reveal.
@@ -33018,6 +33099,14 @@ const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
+const powerCourse=powerAward(S,pvBag,storeShip,Math.random,trainingPack);
+function creditPower(){
+ // GMQBridge validates both saved boards before recovery. A visit alone counts for nothing.
+ powerCourse.credit({board:circuit?.solved===2},{board:circuit});
+}
+function powerReport(){
+ return S.done.board?'Both rows are lit. The pilot landed safely.':landingStatus[circuit?.solved||0];
+}
 function creditNavigation(){
  // An open passage alone is not a shipment. Check the actual saved crates.
  const cargo=!!s.loaded&&manifest.ready(s.load);
@@ -33125,12 +33214,17 @@ function engineClue(){
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
  const weapons=weaponsCourse.count(),nav=navigationCourse.count();
- if(!shield&&!engine&&!weapons&&!nav)return nextStep();
+ const power=powerCourse.count();
+ if(!shield&&!engine&&!weapons&&!nav&&!power)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · '+progress('Navigation',navigationCourse,nav):'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · '+progress('Navigation',navigationCourse,nav):'')+(power?' · '+progress('Power',powerCourse,power):'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
+ if(s.room==='power'){
+   if(S.done.board)return powerReport()+' Tap the wire board on the left to look back.';
+   return (circuit?.solved?'One row is lit.':'A pilot can’t see the runway.')+' Tap the wire board on the left to '+(circuit?.solved?'light the other side.':'light both sides.');
+ }
  if(s.room==='nav'){
    // A pilot walking back from Launch Bay still needs directions to Nia.
    if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
@@ -33183,7 +33277,7 @@ function weaponsNews(n){
  return 'You earned a battle card for packing the ammo!';
 }
 function announceAward(){
- const pending=()=>S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice||S.kisNavigation?.notice;
+ const pending=()=>S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice||S.kisNavigation?.notice||S.kisPower?.notice;
  if(!pending())return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
    clearTimeout(announceAward.timer);
@@ -33192,19 +33286,20 @@ function announceAward(){
  const engine=!!S.kisEngine?.notice;
  const shield=!engine&&!!S.kisShield?.notice;
  const weapons=!engine&&!shield&&!!S.kisWeapons?.notice;
- const nav=!engine&&!shield&&!weapons;
- const n=(nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
+ const nav=!engine&&!shield&&!weapons&&!!S.kisNavigation?.notice;
+ const power=!engine&&!shield&&!weapons&&!nav;
+ const n=(power?powerCourse:nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
+ const part=power?'Power':nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=power?'Circuit Connection passed! '+powerReport()+(S.cards.some(c=>c.task==='board'&&c.unseen)?' You earned a battle card!':''):nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
- const speak=nav?salSays:tSay;
+ const speak=nav||power?salSays:tSay;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
  if(nav&&READ.open){
    const latest=S.kisNavigation.latest;
@@ -33252,7 +33347,8 @@ function courseEntry(box){
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
    ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[]),
-   ...(navigationCourse.count()?[[navigationCourse,'Navigation',navigationReport,navigationReport]]:[])
+   ...(navigationCourse.count()?[[navigationCourse,'Navigation',navigationReport,navigationReport]]:[]),
+   ...(powerCourse.count()?[[powerCourse,'Power',powerReport,powerReport]]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -33272,6 +33368,7 @@ creditShield();
 creditEngine();
 creditWeapons();
 creditNavigation();
+creditPower();
 
 // Pip remembers an idea the cadet wanted to try. A guess never affects credit.
 function pipLine(text,options){
@@ -33511,10 +33608,11 @@ function present(fn){
  const children=[...panel().children];
  if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
    if(modal.open)modal.close();
-   const speak=fn===inspectFuel||fn===cargo?salSays:tSay;
+   const speak=fn===inspectFuel||fn===cargo||fn===inspectCircuit?salSays:tSay;
    speak(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
+   if(panel().querySelector('.collectCircuit'))closeButton.hidden=true;
    if(!modal.open)modal.showModal();
    modal.scrollTop=0;
  }
