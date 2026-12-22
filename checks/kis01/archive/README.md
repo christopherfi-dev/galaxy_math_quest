@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Tess dialogue readings
+
+[Three independent dialogue readings](2026-12-22-tess-voices/README.md) of the guest at 3c554e0d. Marc asked to discuss the findings before any revision. No change to the game.
+
 ## 22 December 2026 · Tess
 
 [First playable conversation trial](2026-12-22-tess/README.md) from [2ae1f704](https://github.com/christopherfi-dev/galaxy_math_quest/commit/2ae1f7040f914e666f6e3ce0b2ab27455d99d535). Marc wanted more than a single path. [Source and guest](https://github.com/christopherfi-dev/galaxy_math_quest/commit/22d1fc921e54e8da1040c1d9ab3c0c0acd40bb32) · [Separate phone page](https://github.com/christopherfi-dev/galaxy_math_quest/commit/0bb7cefee491baa48d2c9fe3e3c3d0adee62b42f) · [Review](../../tally07/REVIEW_LOG.md#tess-in-the-old-store). Wait for Marc.

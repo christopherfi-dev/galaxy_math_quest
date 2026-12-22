@@ -1,0 +1,327 @@
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What went CLUNK?
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+
+“You’re back! I saved you a seat.”
+You — About the secret knocks…
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+
+“Did Lou hear our message?”
+You — Lou sent an answer!
+“A little heart on the pipe? I’m drawing one on this end too.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What went CLUNK?
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — A hungry monster.
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What went CLUNK?
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Is it just an echo?
+“An echo copies you. What could we try to find out?”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What went CLUNK?
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Let’s knock again.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+“You’re back! I saved you a seat.”
+You — About the secret knocks…
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+You — I’ll tell Lou.
+“Tell Lou to tap an answer on the pipe. I’ll keep my ear right here.”
+
+“You’re back! I saved you a seat.”
+You — About the secret knocks…
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+You — Let’s keep it between us.
+“All right. Three knocks are just for us.” Tess taps three times.
+
+“You’re back! I saved you a seat.”
+You — About the secret knocks…
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“Did Lou hear our message?”
+You — Lou sent an answer!
+“A little heart on the pipe? I’m drawing one on this end too.”
+You — Can we make another sound?
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+
+“Did Lou hear our message?”
+You — Lou sent an answer!
+“A little heart on the pipe? I’m drawing one on this end too.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — A hungry monster.
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Offer it a crumb.
+“It sent the crumb back. Very polite for a monster.”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — A hungry monster.
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Call it Pip.
+“We already have a Pip! Imagine calling them both for lunch.”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — A hungry monster.
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Ask if it can hear us.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Is it just an echo?
+“An echo copies you. What could we try to find out?”
+You — Do one slow knock.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Is it just an echo?
+“An echo copies you. What could we try to find out?”
+You — Whisper something.
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Is it just an echo?
+“An echo copies you. What could we try to find out?”
+You — Make a silly noise.
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Let’s knock again.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+You — Save me some toast.
+“Three knocks mean ‘Save me some toast.’ now. Will you tell Lou in the Dining Hall?”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Let’s knock again.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+You — A monster is coming!
+“Three knocks mean ‘A monster is coming!’ now. Will you tell Lou in the Dining Hall?”
+
+“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”
+You — Let’s knock again.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+You — I miss you.
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+You — I’ll tell Lou.
+“Tell Lou to tap an answer on the pipe. I’ll keep my ear right here.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+You — Let’s keep it between us.
+“All right. Three knocks are just for us.” Tess taps three times.
+You — Can I tell Lou after all?
+“Tell Lou to tap an answer on the pipe. I’ll keep my ear right here.”
+
+“Three knocks mean ‘I miss you.’ now. Will you tell Lou in the Dining Hall?”
+You — Let’s keep it between us.
+“All right. Three knocks are just for us.” Tess taps three times.
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“A little heart on the pipe? I’m drawing one on this end too.”
+You — Can we make another sound?
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+You — Who’s there?
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+
+“A little heart on the pipe? I’m drawing one on this end too.”
+You — Can we make another sound?
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+You — Tap on the pipe.
+Three knocks come back. “I miss you. Remember?”
+
+“A little heart on the pipe? I’m drawing one on this end too.”
+You — Can we make another sound?
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Offer it a crumb.
+“It sent the crumb back. Very polite for a monster.”
+You — Maybe it wants to talk.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Offer it a crumb.
+“It sent the crumb back. Very polite for a monster.”
+You — Could it be a person?
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Offer it a crumb.
+“It sent the crumb back. Very polite for a monster.”
+You — Talk about something else
+“Shh. I think the wall just sneezed.”
+
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Call it Pip.
+“We already have a Pip! Imagine calling them both for lunch.”
+You — Which one eats bolts?
+“Neither, I hope! Pip had one in his soup once. Now I always stir mine first.”
+
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Call it Pip.
+“We already have a Pip! Imagine calling them both for lunch.”
+You — Let’s listen again.
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+
+“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.
+You — Call it Pip.
+“We already have a Pip! Imagine calling them both for lunch.”
+You — Talk about something else
+“Shh. I think the wall just sneezed.”
+
+“An echo copies you. What could we try to find out?”
+You — Whisper something.
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — The Dining Hall.
+“Yes! Lou eats there. We need a way to say hello through the pipe.”
+
+“An echo copies you. What could we try to find out?”
+You — Whisper something.
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — In a very hungry wall.
+“Quick! Hide the chairs before it eats them.” The pipe goes clunk again.
+
+“An echo copies you. What could we try to find out?”
+You — Whisper something.
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — Let’s send a message.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+You — Save me some toast.
+“Three knocks mean ‘Save me some toast.’ now. Will you tell Lou in the Dining Hall?”
+You — Talk about something else
+“Shh. I think the wall just sneezed.”
+
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+You — Tap on the pipe.
+Three knocks come back. “I miss you. Remember?”
+You — Let’s make silly sounds.
+“My turn! Guess what this is. PSSSHHHH… plop!”
+
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+You — Tap on the pipe.
+Three knocks come back. “I miss you. Remember?”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“We already have a Pip! Imagine calling them both for lunch.”
+You — Which one eats bolts?
+“Neither, I hope! Pip had one in his soup once. Now I always stir mine first.”
+You — Listen to the pipe.
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+
+“We already have a Pip! Imagine calling them both for lunch.”
+You — Which one eats bolts?
+“Neither, I hope! Pip had one in his soup once. Now I always stir mine first.”
+You — Talk about something else
+“Shh. I think the wall just sneezed.”
+
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — The Dining Hall.
+“Yes! Lou eats there. We need a way to say hello through the pipe.”
+You — I know a way.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — The Dining Hall.
+“Yes! Lou eats there. We need a way to say hello through the pipe.”
+You — Talk about something else
+“Shh. I think the wall just sneezed.”
+
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — In a very hungry wall.
+“Quick! Hide the chairs before it eats them.” The pipe goes clunk again.
+You — Make a code.
+You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”
+
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — In a very hungry wall.
+“Quick! Hide the chairs before it eats them.” The pipe goes clunk again.
+You — Listen for plates.
+“Yes! Lou eats there. We need a way to say hello through the pipe.”
+
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+You — In a very hungry wall.
+“Quick! Hide the chairs before it eats them.” The pipe goes clunk again.
+You — Talk about something else
+“Shh. I think the wall just sneezed.”
+
+Three knocks come back. “I miss you. Remember?”
+You — Let’s make silly sounds.
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — A broken pipe?
+“That’s what Pip thought too. He came running with a bucket. I was opening a bottle of juice!”
+
+Three knocks come back. “I miss you. Remember?”
+You — Let’s make silly sounds.
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — A space duck?
+“It was my juice bottle. But now I can see a duck in a tiny space suit diving into it.”
+
+Three knocks come back. “I miss you. Remember?”
+You — Let’s make silly sounds.
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — Is that a sneeze?
+“No, but once I sneezed into the pipe and someone said bless you from two rooms away!”
+
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — A broken pipe?
+“That’s what Pip thought too. He came running with a bucket. I was opening a bottle of juice!”
+You — Make another sound.
+Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”
+
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — A broken pipe?
+“That’s what Pip thought too. He came running with a bucket. I was opening a bottle of juice!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — A space duck?
+“It was my juice bottle. But now I can see a duck in a tiny space suit diving into it.”
+You — Show me the duck.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — A space duck?
+“It was my juice bottle. But now I can see a duck in a tiny space suit diving into it.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — Is that a sneeze?
+“No, but once I sneezed into the pipe and someone said bless you from two rooms away!”
+You — Was it Lou?
+“I hear plates. And someone asking for more toast. Where would you hear that?”
+
+“My turn! Guess what this is. PSSSHHHH… plop!”
+You — Is that a sneeze?
+“No, but once I sneezed into the pipe and someone said bless you from two rooms away!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+Later, in the Dining Hall
+Lou waves. “What’s up?”
+You — Tess and I made a code.
+You explain the three knocks. Lou taps back.
+For toast — “Crunch! Sorry, that was the last piece.”
+For the monster — “ROAR! Was that scary enough?”
+For I miss you — “I drew a heart on my end of the pipe.”
+You — Remember the knocks?
+Lou — “Three knocks! I remember. I miss you.”

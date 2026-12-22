@@ -1,0 +1,155 @@
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Give it a beak.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — My homework.
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — Show her the duck.
+“The captain gets the big chair. What shall we call our ship?”
+You — I have an idea.
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — What happens there?
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+You — I’ll go and look.
+“I’ll stay here and catch anything that blows back.”
+You — Talk about something else
+“Did the wings on The Crumb stay up?”
+You — About The Crumb…
+“Where should we try The Crumb?”
+You — Can we look inside?
+“Look under the wing. I drew two little boots. One for each of us.”
+You — Why boots?
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — You can fly with me.
+“Two chairs and a box for a radio. You steer. Can I say ‘Lift off!’?”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Where did it come from?
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Who gets them?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — Do you miss him?
+“At bedtime I still look under my door. What could I send him from here?”
+You — A drawing of Earth.
+“There. A blue circle. And that dot is our house.”
+You — Let’s name the ship.
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep it safe for me.
+“I’ll tuck it behind my ear. Remind me before I wash my hair!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+You — Can I see our ship?
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — What happens there?
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+You — I’ll go and look.
+“I’ll stay here and catch anything that blows back.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Show me how to fold it.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Fold both wings shorter.
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — Can I meet your brother?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — What did he send back?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+You — He can steer.
+“The captain gets the big chair. What shall we call our ship?”
+You — I have an idea.
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — Talk about something else
+“Did the wings on The Crumb stay up?”
+You — About The Crumb…
+“Where should we try The Crumb?”
+You — Right at you!
+“Ow! A perfect landing. Right on my nose.” Tess balances the ship there until she sneezes.
+You — Let me see inside.
+“Look under the wing. I drew two little boots. One for each of us.”
+You — Teach me another fold.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Use the torn bit for a tail.
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A tail light.
+“One yellow dot. Now it looks like a firefly.”
+You — It needs a name.
+“Our ship already has a name. Remember The Crumb?”
+You — Let’s fly it.
+“Where should we try The Crumb?”
+You — By the yellow handle.
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Give it a beak.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — What if it eats stars?
+“Then its tummy would glow in the dark! Could it help us find our way home?”
+You — Put it on the nose.
+“I drew a bubble round its head. Now the duck looks like a fish!”
+You — What shall we call the ship?
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — What happens there?
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+You — I’ll go and look.
+“I’ll stay here and catch anything that blows back.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Where did it come from?
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Yes, please.
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — A boot? Really?
+“It was dark! I found toast in there too. Who puts toast in a boot?”
+You — Maybe it was a duck.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — My homework.
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — I’ll write you a note.
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Yes, please.
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — What would you write now?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+You — I’ll make a seat.
+“There. A little seat by the window. Best view on the ship!”
+You — Now it needs a name.
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — Talk about something else
+“Did the wings on The Crumb stay up?”
+
+“Did the wings on Little Comet stay up?”
+You — About Little Comet…
+“Where should we try Little Comet?”
+You — By the yellow handle.
+“It’s the air from the ladder! It carries the ship up. Catch it!”
+You — I’ll go and look.
+“I’ll stay here and catch anything that blows back.”

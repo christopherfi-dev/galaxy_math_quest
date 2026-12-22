@@ -1,0 +1,135 @@
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — Why stop at two?
+“At one, I have to say ‘Lift off!’ Last time my voice squeaked. Everyone laughed.”
+You — Who laughed?
+“I did, at first. Then I wanted to finish. Nobody could hear me.”
+You — Make it a mouse ship!
+Tess squeaks. “Captain Mouse reporting for duty! That helped. Shall we fly?”
+You — Yes, Captain Mouse!
+“Two chairs and a box for a radio. You steer. Can I say ‘Lift off!’?”
+You — It’s your turn.
+“I want you here. Maybe Lou could make the engine noise over the radio. What do you think?”
+You — Just us.
+“Just us. The radio stays off. How will I know it’s time?”
+You — I’ll wave.
+“You’ll wave. Nobody else will hear us. Ready?”
+You — Let’s count down.
+You count down. “Three, two, one…” Tess looks at you.
+You — Give Tess a moment.
+“Thanks for waiting. I’ll take one big breath.”
+You — Let’s count down.
+You count down. “Three, two, one…” Tess looks at you.
+You — Give Tess a moment.
+“Thanks for waiting. I’ll take one big breath.”
+You — Let’s count down.
+You count down. “Three, two, one…” Tess looks at you.
+You — Wave.
+Tess calls “Lift off!” Paper stars fly past the chairs. Tess smiles. “Our secret flight.”
+You — Where are we going?
+“Captain Mouse here! You steer. Where shall we land?”
+You — On a moon of cheese.
+“We’ve landed in a hole! Quick, eat us a tunnel.”
+You — Call the space duck.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — Why stop at two?
+“At one, I have to say ‘Lift off!’ Last time my voice squeaked. Everyone laughed.”
+You — That happened to me too.
+“Really? What did you do?”
+You — I hid.
+“That’s why I come here. Even my knees can stop shaking here.”
+You — Can I sit beside you?
+“Two chairs and a box for a radio. You steer. Can I say ‘Lift off!’?”
+You — Say it with me.
+“If my voice squeaks, we’ll be a choir of mice.”
+You — Let’s practise first.
+“Lift… off.” Tess smiles. “I heard it that time.”
+You — Ready to fly?
+“I want you here. Maybe Lou could make the engine noise over the radio. What do you think?”
+You — Would you like Lou to listen?
+“Yes! I’ll call Lou when we’re ready. How will I know it’s time?”
+You — I’ll wave.
+“You’ll wave. I’ll call Lou on my real radio. Ready?”
+You — Let’s count down.
+Lou answers the radio. “Standing by!” You count down. “Three, two, one…” Tess looks at you.
+You — Wave.
+Tess calls “Lift off!” Paper stars fly past the chairs. Lou stomps over the radio. “BRRRRM!”
+You — Where are we going?
+“You steer. Where shall we land?”
+You — Under the ocean.
+“A whale just waved at us. Oh! That was its tail. Wave back anyway.”
+You — Wave to the whale.
+“It followed us home. Where are we going to keep a whale?”
+You — In the bath.
+“Fine. But you have to get it out when I need a wash.”
+You — Talk about something else
+Tess taps out Lou’s stomping song. “You’re back! I saved you a seat.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — Why stop at two?
+“At one, I have to say ‘Lift off!’ Last time my voice squeaked. Everyone laughed.”
+You — Who laughed?
+“I did, at first. Then I wanted to finish. Nobody could hear me.”
+You — Shall we say it together?
+“If my voice squeaks, we’ll be a choir of mice.”
+You — Who should listen?
+“I want you here. Maybe Lou could make the engine noise over the radio. What do you think?”
+You — Just us.
+“Just us. The radio stays off. How will I know it’s time?”
+You — I’ll wave.
+“You’ll wave. Nobody else will hear us. Ready?”
+You — Wait. Who’s listening?
+“I want you here. Maybe Lou could make the engine noise over the radio. What do you think?”
+You — Would you like Lou to listen?
+“Yes! I’ll call Lou when we’re ready. How will I know it’s time?”
+You — I’ll wave.
+“You’ll wave. I’ll call Lou on my real radio. Ready?”
+You — Let’s count down.
+Lou answers the radio. “Standing by!” You count down. “Three, two, one…” Tess looks at you.
+You — Give Tess a moment.
+“Thanks for waiting. I’ll take one big breath.”
+You — Let’s count down.
+Lou answers the radio. “Standing by!” You count down. “Three, two, one…” Tess looks at you.
+You — Wave and say “Lift off!”
+Together you call “Lift off!” Paper stars fly past the chairs. Lou stomps over the radio. “BRRRRM!”
+You — Where are we going?
+“You steer. Where shall we land?”
+You — Back home.
+“There’s my house! I can see a paper ship in the window.”
+You — Who made it?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — Why stop at two?
+“At one, I have to say ‘Lift off!’ Last time my voice squeaked. Everyone laughed.”
+You — That happened to me too.
+“Really? What did you do?”
+You — I tried again.
+“Were you still scared? My knees are shaking and I’m sitting down.”
+You — We can try it sitting down.
+“Two chairs and a box for a radio. You steer. Can I say ‘Lift off!’?”
+You — Let’s practise quietly.
+“Lift… off.” Tess smiles. “I heard it that time.”
+You — I can join in too.
+“If my voice squeaks, we’ll be a choir of mice.”
+You — Let’s practise first.
+“Lift… off.” Tess smiles. “I heard it that time.”
+You — I can join in too.
+“If my voice squeaks, we’ll be a choir of mice.”
+You — Who should listen?
+“I want you here. Maybe Lou could make the engine noise over the radio. What do you think?”
+You — Would you like Lou to listen?
+“Yes! I’ll call Lou when we’re ready. How will I know it’s time?”
+You — I’ll wave.
+“You’ll wave. I’ll call Lou on my real radio. Ready?”
+You — Let’s count down.
+Lou answers the radio. “Standing by!” You count down. “Three, two, one…” Tess looks at you.
+You — Wave and say “Lift off!”
+Together you call “Lift off!” Paper stars fly past the chairs. Lou stomps over the radio. “BRRRRM!”
+You — Where are we going?
+“You steer. Where shall we land?”
+You — On a moon of cheese.
+“We’ve landed in a hole! Quick, eat us a tunnel.”
+You — Try another landing.
+“I remember the cheese moon. Where to now?”

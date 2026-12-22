@@ -1,0 +1,565 @@
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+
+“Did the wings on Little Comet stay up?”
+You — About Little Comet…
+“Where should we try Little Comet?”
+
+“You’re back! I saved you a seat.”
+You — Can I see our ship?
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+
+Tess taps twice and grins. “Did the wings on Star Duck stay up?”
+You — About Star Duck…
+“Where should we try Star Duck?”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Give it a beak.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Show me how to fold it.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+
+Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.
+You — What are you making?
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Where did it come from?
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+
+“Did the wings on Little Comet stay up?”
+You — About Little Comet…
+“Where should we try Little Comet?”
+You — By the yellow handle.
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+
+“Did the wings on Little Comet stay up?”
+You — About Little Comet…
+“Where should we try Little Comet?”
+You — Right at you!
+“Ow! A perfect landing. Right on my nose.” Tess balances the ship there until she sneezes.
+
+“Did the wings on Little Comet stay up?”
+You — About Little Comet…
+“Where should we try Little Comet?”
+You — Can we look inside?
+“Look under the wing. I drew two little boots. One for each of us.”
+
+“You’re back! I saved you a seat.”
+You — Can I see our ship?
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put Little Comet in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+
+“You’re back! I saved you a seat.”
+You — Can I see our ship?
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Keep it safe for me.
+“I’ll tuck it behind my ear. Remind me before I wash my hair!”
+
+“You’re back! I saved you a seat.”
+You — Can I see our ship?
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Give it a beak.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — Crumbs from the moon.
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Give it a beak.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — My homework.
+“My duck ate my homework. Do you think my teacher will believe that?”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Give it a beak.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — What if it eats stars?
+“Then its tummy would glow in the dark! Could it help us find our way home?”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Show me how to fold it.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Fold both wings shorter.
+“It spins! My brother would say that’s a crash. What do you call it?”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Show me how to fold it.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Use the torn bit for a tail.
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Show me how to fold it.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Who taught you?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Where did it come from?
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Yes, please.
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Where did it come from?
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Who gets them?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+
+“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”
+You — Where did it come from?
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Is that why you fold them?
+“At bedtime I still look under my door. What could I send him from here?”
+
+“Where should we try Little Comet?”
+You — By the yellow handle.
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+You — I’ll go and look.
+“I’ll stay here and catch anything that blows back.”
+
+“Where should we try Little Comet?”
+You — By the yellow handle.
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+You — Talk about something else
+“Did the wings on Little Comet stay up?”
+
+“Where should we try Little Comet?”
+You — Right at you!
+“Ow! A perfect landing. Right on my nose.” Tess balances the ship there until she sneezes.
+You — Try the yellow handle.
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+
+“Where should we try Little Comet?”
+You — Right at you!
+“Ow! A perfect landing. Right on my nose.” Tess balances the ship there until she sneezes.
+You — Let me see inside.
+“Look under the wing. I drew two little boots. One for each of us.”
+
+“Where should we try Little Comet?”
+You — Right at you!
+“Ow! A perfect landing. Right on my nose.” Tess balances the ship there until she sneezes.
+You — Talk about something else
+“Did the wings on Little Comet stay up?”
+
+“Where should we try Little Comet?”
+You — Can we look inside?
+“Look under the wing. I drew two little boots. One for each of us.”
+You — Why boots?
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+
+“Where should we try Little Comet?”
+You — Can we look inside?
+“Look under the wing. I drew two little boots. One for each of us.”
+You — Teach me another fold.
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+
+“Where should we try Little Comet?”
+You — Can we look inside?
+“Look under the wing. I drew two little boots. One for each of us.”
+You — Talk about something else
+“Did the wings on Little Comet stay up?”
+
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put Little Comet in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — What happens there?
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put Little Comet in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — Talk about something else
+“Did the wings on Little Comet stay up?”
+
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Keep it safe for me.
+“I’ll tuck it behind my ear. Remind me before I wash my hair!”
+You — Keep the paper ship
+You put Little Comet in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+You — Keep it safe for me.
+“I’ll tuck it behind my ear. Remind me before I wash my hair!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — Crumbs from the moon.
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Inside the ship.
+“There. A little seat by the window. Best view on the ship!”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — Crumbs from the moon.
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Give it a space helmet.
+“I drew a bubble round its head. Now the duck looks like a fish!”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — Crumbs from the moon.
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Let it drive!
+“The captain gets the big chair. What shall we call our ship?”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — My homework.
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — Show her the duck.
+“The captain gets the big chair. What shall we call our ship?”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — My homework.
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — Only if it can spell.
+“Q… U… A… C… K. That’s all it knows. We’d better teach it its name.”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — My homework.
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — I’ll write you a note.
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — What if it eats stars?
+“Then its tummy would glow in the dark! Could it help us find our way home?”
+You — Put it on the nose.
+“I drew a bubble round its head. Now the duck looks like a fish!”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — What if it eats stars?
+“Then its tummy would glow in the dark! Could it help us find our way home?”
+You — Make it the pilot.
+“The captain gets the big chair. What shall we call our ship?”
+
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+You — What if it eats stars?
+“Then its tummy would glow in the dark! Could it help us find our way home?”
+You — Give it a window.
+“There. A little seat by the window. Best view on the ship!”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Fold both wings shorter.
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — A trick!
+“I’m calling that the Tess Twist. You get to name the ship.”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Fold both wings shorter.
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — A very small turn.
+“One trip around my thumb. Shortest flight ever! We need a very grand name.”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Fold both wings shorter.
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — Can I meet your brother?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Use the torn bit for a tail.
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A flag.
+“A flag with a little flag on it. How many flags can we fit?”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Use the torn bit for a tail.
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A tail light.
+“One yellow dot. Now it looks like a firefly.”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Use the torn bit for a tail.
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A tiny pilot.
+“There. A little seat by the window. Best view on the ship!”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Who taught you?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — What did you write?
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Who taught you?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — Do you miss him?
+“At bedtime I still look under my door. What could I send him from here?”
+
+“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”
+You — Who taught you?
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — What did he send back?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Yes, please.
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — A boot? Really?
+“It was dark! I found toast in there too. Who puts toast in a boot?”
+
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Yes, please.
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — You can fly with me.
+“Two chairs and a box for a radio. You steer. Can I say ‘Lift off!’?”
+
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Yes, please.
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — What would you write now?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Is that why you fold them?
+“At bedtime I still look under my door. What could I send him from here?”
+You — A drawing of Earth.
+“There. A blue circle. And that dot is our house.”
+
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Is that why you fold them?
+“At bedtime I still look under my door. What could I send him from here?”
+You — A joke.
+“Why did the moon stay home? It was full! He’ll groan. That means he likes it.”
+
+“I made it from a lunch bag. I write notes inside my ships. Want to see one?”
+You — Is that why you fold them?
+“At bedtime I still look under my door. What could I send him from here?”
+You — A little ship like his.
+“I’ve got a pencil. What should I write on the side?”
+
+“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”
+You — I’ll go and look.
+“I’ll stay here and catch anything that blows back.”
+You — Talk about something else
+“Did the wings on Little Comet stay up?”
+
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Inside the ship.
+“There. A little seat by the window. Best view on the ship!”
+You — Now it needs a name.
+“I’ve got a pencil. What should I write on the side?”
+
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Inside the ship.
+“There. A little seat by the window. Best view on the ship!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Give it a space helmet.
+“I drew a bubble round its head. Now the duck looks like a fish!”
+You — What shall we call the ship?
+“I’ve got a pencil. What should I write on the side?”
+
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Give it a space helmet.
+“I drew a bubble round its head. Now the duck looks like a fish!”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Let it drive!
+“The captain gets the big chair. What shall we call our ship?”
+You — I have an idea.
+“I’ve got a pencil. What should I write on the side?”
+
+“That explains the holes in the moon! Quick, where shall we hide the duck?”
+You — Let it drive!
+“The captain gets the big chair. What shall we call our ship?”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — Only if it can spell.
+“Q… U… A… C… K. That’s all it knows. We’d better teach it its name.”
+You — Let’s name the ship too.
+“I’ve got a pencil. What should I write on the side?”
+
+“My duck ate my homework. Do you think my teacher will believe that?”
+You — Only if it can spell.
+“Q… U… A… C… K. That’s all it knows. We’d better teach it its name.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — A trick!
+“I’m calling that the Tess Twist. You get to name the ship.”
+You — Let me think.
+“I’ve got a pencil. What should I write on the side?”
+
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — A trick!
+“I’m calling that the Tess Twist. You get to name the ship.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — A very small turn.
+“One trip around my thumb. Shortest flight ever! We need a very grand name.”
+You — I have one.
+“I’ve got a pencil. What should I write on the side?”
+
+“It spins! My brother would say that’s a crash. What do you call it?”
+You — A very small turn.
+“One trip around my thumb. Shortest flight ever! We need a very grand name.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A flag.
+“A flag with a little flag on it. How many flags can we fit?”
+You — Save room for a name.
+“I’ve got a pencil. What should I write on the side?”
+
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A flag.
+“A flag with a little flag on it. How many flags can we fit?”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A tail light.
+“One yellow dot. Now it looks like a firefly.”
+You — It needs a name.
+“I’ve got a pencil. What should I write on the side?”
+
+“It flies straight now. Look at that little bit sticking up. What does it need?”
+You — A tail light.
+“One yellow dot. Now it looks like a firefly.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — What did he send back?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+You — I’ll make a seat.
+“There. A little seat by the window. Best view on the ship!”
+
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — What did he send back?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+You — He can steer.
+“The captain gets the big chair. What shall we call our ship?”
+
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+You — What did he send back?
+“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”
+You — Let’s draw him a window.
+“There. A blue circle. And that dot is our house.”
+
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — A boot? Really?
+“It was dark! I found toast in there too. Who puts toast in a boot?”
+You — Can we make another ship?
+“I’ve got a pencil. What should I write on the side?”
+
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — A boot? Really?
+“It was dark! I found toast in there too. Who puts toast in a boot?”
+You — Maybe it was a duck.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+
+“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — A boot? Really?
+“It was dark! I found toast in there too. Who puts toast in a boot?”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A drawing of Earth.
+“There. A blue circle. And that dot is our house.”
+You — Let’s name the ship.
+“I’ve got a pencil. What should I write on the side?”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A drawing of Earth.
+“There. A blue circle. And that dot is our house.”
+You — Tell me about your brother.
+“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A drawing of Earth.
+“There. A blue circle. And that dot is our house.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A joke.
+“Why did the moon stay home? It was full! He’ll groan. That means he likes it.”
+You — Write it on the wing.
+“I’ve got a pencil. What should I write on the side?”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A joke.
+“Why did the moon stay home? It was full! He’ll groan. That means he likes it.”
+You — Let’s try a duck joke.
+“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A joke.
+“Why did the moon stay home? It was full! He’ll groan. That means he likes it.”
+You — Talk about something else
+“You’re back! I saved you a seat.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A little ship like his.
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A little ship like his.
+“I’ve got a pencil. What should I write on the side?”
+You — Star Duck
+“Star Duck is ready. Would you like to keep it? I can look after it too.”
+
+“At bedtime I still look under my door. What could I send him from here?”
+You — A little ship like his.
+“I’ve got a pencil. What should I write on the side?”
+You — Little Comet
+“Little Comet is ready. Would you like to keep it? I can look after it too.”
+
+“I’ve got a pencil. What should I write on the side?”
+You — The Crumb
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+
+“I’ve got a pencil. What should I write on the side?”
+You — Star Duck
+“Star Duck is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put Star Duck in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+
+“The Crumb is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put The Crumb in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — Talk about something else
+“Did the wings on The Crumb stay up?”
+
+“Star Duck is ready. Would you like to keep it? I can look after it too.”
+You — Keep the paper ship
+You put Star Duck in your Bag. Tess grins. “Try it in the air by the little yellow handle.”
+You — Talk about something else
+“Did the wings on Star Duck stay up?”
+
+Tess — “This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”
+You — A boot? Really?
+Tess — “It was dark! I found toast in there too. Who puts toast in a boot?”
+Later, in the Dining Hall
+Lou waves. “What’s up?”
+You — About the paper note…
+Lou — “That was my boot! I thought someone had wrapped my toast.”
+You — About your boot…
+Lou looks down at one blue sock. “Have you seen my other boot? I had two when I left home.”
