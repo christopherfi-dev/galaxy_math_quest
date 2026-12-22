@@ -1419,17 +1419,16 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  #closeLook .eg .sr-feedback{font-size:15px;min-height:2.3em}
 }
 
-/* Keep the first six cells in the same columns during the comparison.
-   Overfilled rows can still hold all twelve while a child experiments. */
-#closeLook .eg[data-job="1"] .eg-cells{gap:4px;min-width:0}
-#closeLook .eg[data-job="1"] .eg-cell{width:min(calc((100% + 4px) / var(--eg-columns) - 4px),33px,3.7dvh);min-width:0;flex-shrink:1}
-#closeLook .eg[data-job="1"] .eg-row strong{width:20%}
-#closeLook .eg[data-job="1"] .eg-rack .eg-before strong,
-#closeLook .eg[data-job="1"] .eg-rack .eg-plan strong{width:30%}
-#closeLook .eg[data-job="1"] .eg-row.eg-loose strong{min-width:2.8em}
+/* Align the two rows during the comparison, even for the largest grid. */
+#closeLook .eg .eg-wide .eg-cells{gap:4px;min-width:0}
+#closeLook .eg .eg-wide .eg-cell{width:min(calc((100% + 4px) / var(--eg-columns) - 4px),33px,3.7dvh);min-width:0;box-sizing:border-box;flex-shrink:1}
+#closeLook .eg .eg-wide .eg-row strong{width:20%}
+#closeLook .eg .eg-wide .eg-before strong,
+#closeLook .eg .eg-wide .eg-plan strong{width:30%}
+#closeLook .eg .eg-wide .eg-row.eg-loose strong{min-width:2.8em}
 @media(max-width:460px){
- #closeLook .eg[data-job="1"] .eg-cell{border-width:1.5px}
- #closeLook .eg[data-job="1"] .eg-cells{gap:3px}
+ #closeLook .eg .eg-wide .eg-cell{border-width:1.5px}
+ #closeLook .eg .eg-wide .eg-cells{gap:3px}
  #closeLook .eg .sr-actions button{padding-inline:5px}
 }
 #closeLook .cl .sr-display{padding:10px;background:#071b32}
@@ -22725,7 +22724,7 @@ function touchDock(){
  dock.innerHTML='<button id="packBtn">Bag</button><button id="calls">Call Control</button><button id="clueBtn">Hint</button><button id="acts">Actions ▾</button><button id="moreBtn" aria-label="More options">☰</button>';
  side.insertBefore(dock,$('say'));
  const type=document.createElement('button');type.id='writeBtn';type.textContent='Type an action';side.insertBefore(type,$('say'));
- const fold=()=>{left.replaceChildren();body.removeAttribute('data-tray');body.classList.remove('writing');$('cmd').blur();kbHide();type.textContent='Type an action';$('acts').textContent='Actions ▾'};
+ const fold=()=>{if(MENU.open)menuOpen(null);left.replaceChildren();body.removeAttribute('data-tray');body.classList.remove('writing');$('cmd').blur();kbHide();type.textContent='Type an action';$('acts').textContent='Actions ▾'};
  const left=document.createElement('div');side.insertBefore(left,type);
  left.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
  function tray(x){const open=body.dataset.tray===x;clearPick();fold();if(!open){body.dataset.tray=x;if(x==='actions'){$('acts').textContent='Close ▴';wordsSet(true);
@@ -24147,9 +24146,16 @@ function moonLocker(){
 // Cargo IDs and load ordering are shared with existing station saves.
 // A prediction belongs to one selection. A verified total remains useful
 // for comparing other selections, including a change of several crates.
-const CargoLift=(()=>{
+// Rotate the same weights among the nine optional crates. Keep both
+// required crates, all eleven valid loads (permuted), and the lift limit.
+function cargoManifest(offset=0){
  const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['Spare parts',4],['Wheels',2],['Power cells',4],['Suits',2],['Charts',3],['Extra food',3]];
  const required=[5,7],goal=30,capacity=7;
+ const optional=crates.map((_,i)=>i).filter(i=>!required.includes(i));
+ const weights=optional.map(i=>crates[i][1]);
+ if(Number.isInteger(offset)&&offset>0&&offset<optional.length){
+   optional.forEach((id,i)=>{crates[id][1]=weights[(i+offset)%optional.length]});
+ }
  const valid=a=>Array.isArray(a)&&a.length<=capacity&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&!!crates[i]);
  const full=a=>valid(a)&&a.length===capacity&&required.every(i=>a.includes(i));
  const tons=a=>a.reduce((n,i)=>n+crates[i][1],0);
@@ -24199,8 +24205,9 @@ const CargoLift=(()=>{
    return 'Yes, '+actual+' tons! Try a '+(actual<goal?'heavier':'lighter')+' load.';
  }
  return {crates,required,capacity,goal,example,full,tons,ready,restore,toggle,key,weigh,diff};
-})();
-if(typeof module==='object'&&module.exports)module.exports=CargoLift;
+}
+const CargoLift=cargoManifest();
+if(typeof module==='object'&&module.exports)module.exports={...CargoLift,cargoManifest};
 
 // Keep the drawings from the Navigation Bay scale study.
 function cargoCrate(i){
@@ -24221,8 +24228,8 @@ const icons=[
  return `<svg viewBox="0 0 60 44" aria-hidden="true"><rect x="3" y="5" width="54" height="34" rx="5" fill="${color}" stroke="#071e34" stroke-width="2"/><path d="M7 8h46" stroke="#fff" opacity=".5" stroke-width="3"/><path d="M6 35h48M13 6v30M47 6v30" stroke="#102837" stroke-width="4" opacity=".35"/><path d="${icons[i]}" stroke="#14334a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"/></svg>`;
 }
 
-function mountCargo(root,m,{write,leave,replay}){
- const C=CargoLift,$=q=>root.querySelector(q);
+function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
+ const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis,stop=()=>audio?.cancel();
  const make=(parent,text,action)=>{
    const b=window.document.createElement('button');
@@ -24324,14 +24331,24 @@ function mountCargo(root,m,{write,leave,replay}){
 // A wave is cleared when the shield is tested. The child decides when to
 // leave that result. The final projector inherits the previous shape.
 const AsteroidField=(()=>{
- const waves=[{rows:4,width:3},{rows:3,width:2},{rows:6,width:5},{rows:3,width:10}];
+ // Keep each sequence stable for saved drafts. The last two waves use
+ // the same cells in different shapes. Sequence zero predates variants.
+ const sets=[
+   [[4,3],[3,2],[6,5],[3,10]],
+   [[5,3],[4,2],[6,4],[3,8]],
+   [[4,5],[2,5],[7,4],[4,7]],
+   [[5,2],[3,4],[4,5],[2,10]]
+ ].map(set=>set.map(([rows,width])=>({rows,width})));
+ const waves=sets[0];
+ const sequence=m=>Number.isInteger(m?.variant)&&sets[m.variant]||waves;
+ const draw=(random=Math.random)=>restore({variant:Math.floor(random()*sets.length)});
  const last=waves.length-1, previous=waves[last-1], limit={rows:7,width:12};
  const cells=f=>f.rows*f.width;
  const mode=m=>m.step===waves.length?'safe':m.review?'held':m.step===last?'fit':'count';
- const field=m=>waves[mode(m)==='held'||mode(m)==='safe'?m.step-1:m.step];
+ const field=m=>sequence(m)[mode(m)==='held'||mode(m)==='safe'?m.step-1:m.step];
  function restore(raw){
    const step=Number.isInteger(raw?.step)&&raw.step>=0&&raw.step<=waves.length?raw.step:0;
-   const m={step,review:!!(step&&step<=last&&raw?.review===true),digits:'',replace:false};
+   const m={step,variant:sets.indexOf(sequence(raw)),review:!!(step&&step<=last&&raw?.review===true),digits:'',replace:false};
    // An earlier guest saved a TOTAL for wave four. Keep that prediction
    // distinct from either dimension of the shield.
    if(!m.review&&step<waves.length&&typeof raw?.digits==='string'&&/^\d{0,3}$/.test(raw.digits)){
@@ -24339,7 +24356,7 @@ const AsteroidField=(()=>{
    }
    if(mode(m)==='fit'){
      for(const k of ['rows','width']){
-       m[k]=Number.isInteger(raw[k])&&raw[k]>0&&raw[k]<=limit[k]?raw[k]:previous[k];
+       m[k]=Number.isInteger(raw[k])&&raw[k]>0&&raw[k]<=limit[k]?raw[k]:sequence(m)[last-1][k];
      }
    }
    return m;
@@ -24363,7 +24380,7 @@ const AsteroidField=(()=>{
    if(action==='safe')return;
    if(action==='held'){
      m.review=false;
-     if(m.step===last)Object.assign(m,previous);
+     if(m.step===last)Object.assign(m,sequence(m)[last-1]);
      return;
    }
    if(action==='count'){
@@ -24381,13 +24398,13 @@ const AsteroidField=(()=>{
        if(cells(m)===cells(f))return 'Right number of cells. Some rocks are outside the shield.';
        if(m.rows===f.rows)return 'You have the right number of rows. Each row is too '+(m.width<f.width?'short.':'long.');
        if(m.width===f.width)return 'The row length is right. '+(m.rows<f.rows?'Some rocks still need a row.':'You have empty rows.');
-       return cells(m)<cells(f)?'Some rocks still need a cell.':'That plan needs more than 30 cells.';
+       return cells(m)<cells(f)?'Some rocks still need a cell.':'That plan needs more than '+cells(f)+' cells.';
      }
      delete m.rows;delete m.width;
    }
    m.step++;m.review=m.step<=last;m.digits='';m.replace=false;
  }
- return {waves,last,previous,limit,field,cells,mode,restore,key,adjust,test};
+ return {draw,sequence,waves,last,previous,limit,field,cells,mode,restore,key,adjust,test};
 })();
 if(typeof module==='object'&&module.exports)module.exports=AsteroidField;
 
@@ -24452,6 +24469,7 @@ function asteroidSky(m,clue=false){
 
 function mountAsteroids(root,m,{write,leave,replay,check}){
  const A=AsteroidField,$=q=>root.querySelector(q);
+ const waves=A.sequence(m),previous=waves[A.last-1],budget=A.cells(previous);
  const audio=window.speechSynthesis,stop=()=>audio?.cancel();
  let clue=false;
  root.className='sr af';root.tabIndex=-1;
@@ -24476,7 +24494,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
    const layout=state==='count'||state==='fit'?$('.af-window').getAttribute('aria-label'):'';
    const plan=state==='fit'?'Your plan uses '+A.cells(m)+unit(A.cells(m))+'.':
      state==='count'&&m.digits?'You entered '+m.digits+unit(+m.digits)+'.':
-     state==='safe'?'You changed '+A.previous.rows+' rows of '+A.previous.width+' into '+countText(A.field(m)):'';
+     state==='safe'?'You changed '+previous.rows+' rows of '+previous.width+' into '+countText(A.field(m)):'';
    const saying=new SpeechSynthesisUtterance([intro.textContent,layout,plan,prompt.textContent,notice.textContent].filter(Boolean).join(' '));
    saying.lang='en';saying.rate=.87;audio.speak(saying);
  };
@@ -24489,7 +24507,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
      $('[data-plus="'+k+'"]').disabled=m[k]===A.limit[k];
    }
    $('.af-total').textContent='Plan · '+fact(m)+unit(A.cells(m));
-   $('.af-total').classList.toggle('af-over',A.cells(m)>A.cells(A.previous));
+   $('.af-total').classList.toggle('af-over',A.cells(m)>budget);
  }
  function help(){
    stop();clue=!clue;
@@ -24542,20 +24560,20 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
  function summary(){
    const mini=f=>'<div><div class="af-mini" style="--wide:'+f.width+'">'+
      '<i></i>'.repeat(A.cells(f))+'</div>'+fact(f)+'</div>';
-   work.innerHTML='<div class="af-history">'+A.waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
-     '</div><div class="af-compare">'+A.waves.slice(2).map(mini).join('')+'</div>';
+   work.innerHTML='<div class="af-history">'+waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
+     '</div><div class="af-compare">'+waves.slice(2).map(mini).join('')+'</div>';
  }
  function render(){
    const f=A.field(m),state=A.mode(m),safe=state==='safe',held=state==='held',fit=state==='fit';
    root.dataset.wave=state;
    hint.hidden=held||safe;hint.setAttribute('aria-pressed','false');
-   $('.af-line strong').textContent='Wave '+(A.waves.indexOf(f)+1)+' of '+A.waves.length;
-   $('.af-line span').textContent=safe?'Ship safe':held?'Shield held!':fit?'30 cells ready':'Shield off';
+   $('.af-line strong').textContent='Wave '+(waves.indexOf(f)+1)+' of '+waves.length;
+   $('.af-line span').textContent=safe?'Ship safe':held?'Shield held!':fit?budget+' cells ready':'Shield off';
    notice.textContent='';work.replaceChildren();
    send.hidden=safe&&!replay;
    if(safe){
      intro.textContent='You stopped all four waves!';
-     prompt.textContent='Two shapes. The same 30 cells.';
+     prompt.textContent='Two shapes. The same '+budget+' cells.';
      summary();send.textContent='Try again';
    }else if(held){
      intro.textContent=countText(f)+' One cell for each rock.';
@@ -24564,7 +24582,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
      send.textContent='Next wave';
    }else if(fit){
      intro.textContent='The last wave has longer rows.';
-     prompt.textContent='Use all 30 cells. Cover every rock.';
+     prompt.textContent='Use all '+budget+' cells. Cover every rock.';
      controls();send.textContent='Test shield';
      if(m.digits)notice.textContent='Your earlier total was '+Number(m.digits)+'. Now make the rows fit.';
    }else{
@@ -27411,21 +27429,26 @@ function mountRange(root,saved,{write,leave},resume=false){
 }
 
 // A single five-section shield. Its battery and the repair supply are
-// separate. Only an even charge of exactly 95 can restore the shuttle.
+// separate. Every repair needs four transfers and a two-digit energy order.
 const ShuttleRepair=(()=>{
- const start=[14,12,8,14,12], sections=start.length, full=95;
+ // The first pair also describes version 1 saves without explicit totals.
+ const plans=[[60,95],[55,85],[65,85],[50,85],[65,95],[55,75]];
+ const damage=[2,0,-4,2,0], sections=damage.length;
  const sum=values=>values.reduce((a,b)=>a+b,0);
- const left=sum(start), limit=full/sections, missing=full-left;
- const fresh=(offset=0)=>({
-   version:1,phase:'find',levels:start.map((_,i)=>start[(i+offset)%sections]),
+ const fresh=(offset=0,[left,full]=plans[0])=>({
+   version:1,left,full,phase:'find',
+   levels:damage.map((_,i)=>left/sections+damage[(i+offset)%sections]),
    from:null,moves:[],digits:'',reserve:0,notice:'',
-   method:'choose',groups:start.map(()=>0),take:false
+   method:'choose',groups:Array(sections).fill(0),take:false
  });
+ function newGuest(random=Math.random){
+   return fresh(Math.floor(random()*sections),plans[Math.floor(random()*plans.length)]);
+ }
  const index=i=>Number.isInteger(i)&&i>=0&&i<sections;
  const complete=m=>['fixed','tested'].includes(m.phase);
- const balanced=m=>m.levels.every(n=>n===left/sections);
+ const balanced=m=>m.levels.every(n=>n===m.left/sections);
  const entry=m=>m.phase==='order'||(m.phase==='share'&&m.method==='number');
- // Both methods plan the same delivery. The shield stays at 60 until Send.
+ // Both methods plan the same delivery. The shield keeps its charge until Send.
  const remaining=m=>m.reserve-sum(m.groups);
  const ready=m=>m.phase==='share'&&remaining(m)===0&&m.groups.every(n=>n===m.groups[0]);
  const fewest=n=>'That section has '+n+' units. Which has the fewest?';
@@ -27451,6 +27474,10 @@ const ShuttleRepair=(()=>{
  function restore(data){
    if(!data||data.version!==1||!['find','balance','order','share','fixed','tested'].includes(data.phase))return fresh();
    const m={...fresh(),...data};
+   const {left,full}=m;
+   if(!plans.some(([a,b])=>a===left&&b===full))return fresh();
+   const limit=full/sections, missing=full-left;
+   const start=fresh(0,[left,full]).levels;
    if(!Array.isArray(m.levels)||m.levels.length!==sections||
        !m.levels.every(n=>Number.isInteger(n)&&n>=0&&n<=limit)||
        sum(m.levels)!==(complete(m)?full:left)||
@@ -27490,7 +27517,7 @@ const ShuttleRepair=(()=>{
    }
    const j=m.from;
    if(j===i){m.from=null;return}
-   if(a[i]>=limit)return fail(m,'This section is full. Pick a different one.');
+   if(a[i]>=m.full/sections)return fail(m,'This section is full. Pick a different one.');
    a[j]--;a[i]++;m.from=null;
    m.moves.push([j,i]);
    if(m.moves.length>60)m.moves.shift();
@@ -27505,7 +27532,7 @@ const ShuttleRepair=(()=>{
    const move=m.moves.pop();
    if(!move)return;
    const [a,b]=move;
-   if(m.levels[a]<limit&&m.levels[b]>0){m.levels[a]++;m.levels[b]--}
+   if(m.levels[a]<m.full/sections&&m.levels[b]>0){m.levels[a]++;m.levels[b]--}
  }
  function key(m,k){
    if(m.phase==='share'&&m.method==='choose'&&/^\d$/.test(k))method(m,'number');
@@ -27526,7 +27553,7 @@ const ShuttleRepair=(()=>{
    }
    if(!entry(m))return;
    if(m.digits==='')return fail(m,'Choose a number first.');
-   const n=Number(m.digits);
+   const n=Number(m.digits), {left,full}=m, limit=full/sections;
    if(m.phase==='order'){
      const total=left+n;
      if(total!==full)return fail(m,'That makes '+total+'. '+(total<full?'You need more.':'That is too much.'));
@@ -27534,7 +27561,7 @@ const ShuttleRepair=(()=>{
    }else{
      const cost=n*sections;
      if(cost!==m.reserve){
-       if(n===limit)return fail(m,'19 is full. You have 12. How much do you add?');
+       if(n===limit)return fail(m,limit+' is full. You have '+left/sections+'. How much do you add?');
        return fail(m,cost<m.reserve?'That uses '+cost+'. You still have '+(m.reserve-cost)+'.':
          'That takes '+cost+'. You only have '+m.reserve+'.');
      }
@@ -27548,7 +27575,7 @@ const ShuttleRepair=(()=>{
    m.groups=fresh().groups;m.take=false;m.method='choose';
  }
  function test(m){if(complete(m))m.phase='tested'}
- return {fresh,restore,complete,entry,touch,undo,key,submit,test,sum,left,full,limit,sections,missing,
+ return {fresh,restore,complete,entry,touch,undo,key,submit,test,sum,newGuest,sections,
          remaining,ready,method,taking};
 })();
 if(typeof module==='object'&&module.exports)module.exports=ShuttleRepair;
@@ -27556,7 +27583,7 @@ if(typeof module==='object'&&module.exports)module.exports=ShuttleRepair;
 // One view throughout the repair. Energy is read from the same model that
 // moves the units. The pilot's orange ship stays parked in Arrival Dock.
 function repairPicture(m,action=''){
- const {complete,limit}=ShuttleRepair;
+ const {complete,sections}=ShuttleRepair,limit=m.full/sections;
  const tapping=m.phase==='share'&&m.method==='tap';
  const fixed=complete(m),move=m.phase==='balance',locate=move||m.phase==='find';
  const interactive=locate||tapping;
@@ -27644,28 +27671,30 @@ function repairPicture(m,action=''){
 
 function mountRepair(root,state,{write,leave,replay,check}){
  const R=ShuttleRepair;
+ const {left,full}=state, missing=full-left, jump=full-5;
+ const each=left/R.sections, extra=missing/R.sections, limit=full/R.sections;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
  let help=false;
  const stop=()=>audio?.cancel();
  const wording={
    find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
-   balance:['Close the gap. Share the 60 units equally.','Tap a section that can give 1 unit.'],
-   order:['No gaps! Each section has 12 units.','How many more units fill the shield?'],
-   share:['The repair energy is here!','Share 35 units equally across 5 sections.'],
-   fixed:['The shield is full!','Each section had 12. You added 7 to each.'],
-   tested:['The shield held! Shuttle 3 is safe.','All 5 sections have 19 units each.']
+   balance:[`Close the gap. Share the ${left} units equally.`,'Tap a section that can give 1 unit.'],
+   order:[`No gaps! Each section has ${each} units.`,'How many more units fill the shield?'],
+   share:['The repair energy is here!',`Share ${missing} units equally across 5 sections.`],
+   fixed:['You fixed the shield!','You can test it or go back to the dock.'],
+   tested:['The shield held! Shuttle 3 is safe.',`All 5 sections have ${limit} units each.`]
  };
  const hints={
    find:['Compare the numbers on the shield.','A smaller number means less protection. Where is the smallest number?'],
-   balance:['Move 1 unit at a time.','Try moving energy from a bigger number to a smaller one. You still have 60 units in all.'],
-   order:['Count up from 60 to 95.','How far is it from 60 to 90? How much farther is it from 90 to 95? Add both jumps.'],
-   share:['Make 5 equal groups.','You can count by fives. Each time you count 5, every section gets 1 more. Stop at 35.']
+   balance:['Move 1 unit at a time.',`Try moving energy from a bigger number to a smaller one. You still have ${left} units in all.`],
+   order:[`Count up from ${left} to ${full}.`,`How far is it from ${left} to ${jump}? How much farther is it from ${jump} to ${full}? Add both jumps.`],
+   share:['Make 5 equal groups.',`You can count by fives. Each time you count 5, every section gets 1 more. Stop at ${missing}.`]
  };
  root.className='sr';
  root.tabIndex=-1;
  root.innerHTML=`<header><h2>Shield repair</h2><button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button type="button" class="sr-help">Help</button></header>
- <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>95</strong></span></div>
+ <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>${full}</strong></span></div>
  <div class="sr-stock" hidden><span>Repair units</span><strong role="status"></strong></div>
  <div class="sr-scene"></div></div>
  <div class="sr-info"><p class="sr-context"></p><h3></h3></div>
@@ -27677,7 +27706,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  function read(){
    stop();
    const {phase,method,digits,from}=state;
-   const words=[$('.sr-context').textContent,'Shuttle 3 has '+R.sum(state.levels)+' units out of '+R.full+'.'];
+   const words=[$('.sr-context').textContent,'Shuttle 3 has '+R.sum(state.levels)+' units out of '+full+'.'];
    if(phase==='find'||phase==='balance'||phase==='share'&&method==='tap'){
      if(phase==='share'){
        const left=R.remaining(state);
@@ -27776,7 +27805,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    root.classList.toggle('sr-healthy',R.complete(state));
    const now=R.sum(state.levels);
    $('.sr-gauge b').textContent=now;
-   $('.sr-gauge i').style.width=100*now/R.full+'%';
+   $('.sr-gauge i').style.width=100*now/full+'%';
    $('.sr-gauge').hidden=tapping;
    $('.sr-stock').hidden=!tapping;
    if(tapping)$('.sr-stock strong').textContent=R.remaining(state)+' left';
@@ -27791,11 +27820,11 @@ function mountRepair(root,state,{write,leave,replay,check}){
    });
    let [intro,task]=help?hints[phase]:wording[phase];
    if(byNumber){
-     intro='Share 35 units equally.';
+     intro=`Share ${missing} units equally.`;
      task='How many will you add to each of the 5 sections?';
    }
    if(tapping){
-     intro='Share the 35 units equally.';
+     intro=`Share the ${missing} units equally.`;
      task=state.take?'Tap a section to take 1 back.':
        R.ready(state)?'All 5 match! Send the energy.':
        R.remaining(state)===0?'The groups don’t match. Take 1 back.':'Tap a section to add 1 unit.';
@@ -27814,7 +27843,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    if(!help&&phase==='balance'&&state.from===null&&!state.moves.length)main.disabled=true;
    if(help){
      msg.textContent='';
-     if(phase==='order')work.innerHTML='<div class="sr-jumps"><span>60</span><b>+ ?</b><span>90</span><b>+ ?</b><span>95</span></div>';
+     if(phase==='order')work.innerHTML=`<div class="sr-jumps"><span>${left}</span><b>+ ?</b><span>${jump}</span><b>+ ?</b><span>${full}</span></div>`;
      if(phase==='share')work.innerHTML='<div class="sr-fives">'+Array.from({length:5},()=>'<span>+1</span>').join('')+'</div>';
    }else if(picking){
      const tap='<circle cx="24" cy="14" r="12" fill="#ffd16c"/><path d="M19 14h10m-5-5v10" stroke="#183451" stroke-width="3" stroke-linecap="round"/><path d="M21 31V20a3 3 0 0 1 6 0v7q14 0 12 9l-3 9H20L10 33q0-5 5-3l6 4Z" fill="#edfbff" stroke="#122942" stroke-width="2"/>';
@@ -27831,7 +27860,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      tool(work,'Enter a number',()=>switchTo('number'));
      note();
    }else if(R.entry(state)){
-     const equation=phase==='order'?'60 + <output aria-label="Extra units">?</output> = 95':'+ <output aria-label="Units to add">?</output> each';
+     const equation=phase==='order'?`${left} + <output aria-label="Extra units">?</output> = ${full}`:'+ <output aria-label="Units to add">?</output> each';
      work.innerHTML='<div class="sr-equation">'+equation+'</div><div class="sr-grid"></div>';
      if(byNumber)tool($('.sr-equation'),'Tap to share',()=>switchTo('tap'));
      for(const k of keys){
@@ -27845,7 +27874,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      note();
    }else{
      if(R.complete(state))work.innerHTML='<div class="sr-result"><span>'+
-       (phase==='fixed'?'5 × 7 = 35</span><span>12 + 7 = 19':'12 + 7 = 19</span><span>5 × 19 = 95')+'</span></div>';
+       (phase==='fixed'?`5 × ${extra} = ${missing}</span><span>${each} + ${extra} = ${limit}`:`${each} + ${extra} = ${limit}</span><span>5 × ${limit} = ${full}`)+'</span></div>';
      note();
    }
    if(action==='test')msg.textContent='All five sections stopped the rocks.';
@@ -27866,22 +27895,25 @@ function mountRepair(root,state,{write,leave,replay,check}){
 // The loose cells belong to D. A plan can move them, never create more.
 const BackupGrid=(()=>{
  const active=3;
- const jobs=[3,6].map(base=>{
+ // The four rows must share evenly among three. Start with either
+ // three or six per row, then ask for the next harder plan.
+ const jobs=[3,6,9].map(base=>{
    const total=(active+1)*base,each=total/active;
    return {base,total,each,gain:each-base};
  });
- const spec=m=>jobs[m.job===1?1:0];
- const fresh=(job=0)=>({job:job===1?1:0,step:0,digits:'',moves:[],method:'choose',notice:'',replace:false});
+ const spec=m=>jobs[(m.job===1?1:0)+(m.variant===1?1:0)];
+ const draw=(random=Math.random)=>fresh(0,random()<.5?0:1);
+ const fresh=(job=0,variant=0)=>({variant:variant===1?1:0,job:job===1?1:0,step:0,digits:'',moves:[],method:'choose',notice:'',replace:false});
  // Only a completed test leads to the independent cargo job. Keep the
  // same state object in the guest save and the open control panel.
  function next(m){
    if(m.job!==0||m.step!==3)return false;
-   Object.assign(m,fresh(1));return true;
+   Object.assign(m,fresh(1,m.variant));return true;
  }
  const distribution=m=>Array.from({length:spec(m).base},(_,i)=>i%active);
  const valid=i=>Number.isInteger(i)&&i>=0&&i<active;
  function restore(raw){
-   const m=fresh();
+   const m=fresh(0,raw?.variant);
    if(!raw||!Number.isInteger(raw.step)||raw.step<0||raw.step>3)return m;
    // Older saves contain just the original ship, including its completed state.
    m.job=raw.job===1?1:0;
@@ -27954,13 +27986,13 @@ const BackupGrid=(()=>{
      if(n===gain)return 'Include the blue cells and the extra cells. How many in one row?';
      if(n===total)return 'That is the whole shield. How many in one row?';
      if(n>total)return 'That is more than the whole shield has.';
-     return n*active<total?'That uses '+n*active+' cells. Use all 12.':'That needs '+n*active+' cells. You have 12.';
+     return n*active<total?'That uses '+n*active+' cells. Use all '+total+'.':'That needs '+n*active+' cells. You have '+total+'.';
    }
    if(m.step===2&&n!==gain){
      if(m.job===1)return n<gain?'That adds too few cells. Compare the rows.':'That adds too many. Compare the rows.';
-     if(n===each)return '4 is the new total for A. Count only the extra cells.';
-     if(n===base)return '3 is what A had before. What did A gain?';
-     return n===0?'Look for a cell that was added.':'That adds too many. Match the blue cells.';
+     if(n===each)return each+' is the new total for A. Count only the extra cells.';
+     if(n===base)return base+' is what A had before. What did A gain?';
+     return n<gain?'Look for the cells that were added.':'That adds too many. Match the blue cells.';
    }
    return '';
  }
@@ -27977,7 +28009,7 @@ const BackupGrid=(()=>{
    if(m.step===1&&m.method==='number')m.moves=distribution(m);
    m.step++;m.digits='';m.method='choose';
  }
- return {fresh,restore,method,move,undo,key,submit,count,loose,spec,next,active};
+ return {draw,fresh,restore,method,move,undo,key,submit,count,loose,spec,next,active};
 })();
 if(typeof module==='object'&&module.exports)module.exports=BackupGrid;
 
@@ -28119,6 +28151,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
    // Keep all three rows at the same scale, even with an uneven draft.
    const columns=Math.max(each,...[0,1,2].map(i=>G.count(m,i)));
    rack.style.setProperty('--eg-columns',columns);
+   rack.classList.toggle('eg-wide',base>=6);
    rack.replaceChildren();
    function line(name,blue,gold,style='',action=null){
      const row=window.document.createElement(action?'button':'div');
@@ -28198,18 +28231,18 @@ function mountGrid(root,m,{write,leave,replay,check}){
    root.classList.toggle('sr-healthy',s===3);
    const text=cargo?[
      ['“We need to fix D before we can take off.”','How many power cells in all?'],
-     mode==='tap'?['D is off. Keep all 24 cells.','']:
+     mode==='tap'?['D is off. Keep all '+total+' cells.','']:
      mode==='number'?['D is off. Share all the cells equally.','How many in each working row?']:
      ['D is off. Its cells still work.','Share the cells equally across A, B and C.'],
      ['Compare row A before and after.','How many extra cells for A? Set the dial.'],
-     ['Each row has 2 more cells. All 24 are working.','The cargo ship can fly!']
+     ['Each row has '+gain+' more cells. All '+total+' are working.','The cargo ship can fly!']
    ]:[
      ['D needs repairs. Can we keep the shield on?','How many power cells in all?'],
      mode==='tap'?['Share the gold cells equally.','']:
-     mode==='number'?['Share all 12 cells equally across A, B and C.','How many cells in each row?']:
-     ['D is off. Its 3 cells still work.','Share all 12 cells equally across A, B and C.'],
-     ['Each row will have 4 cells. Look at row A.','How many extra cells for A? Set the dial.'],
-     ['Each row has 1 more cell. All 12 are working.','“The shield held! I can fix D now.”']
+     mode==='number'?['Share all '+total+' cells equally across A, B and C.','How many cells in each row?']:
+     ['D is off. Its '+base+' cells still work.','Share all '+total+' cells equally across A, B and C.'],
+     ['Each row will have '+each+' cells. Look at row A.','How many extra cells for A? Set the dial.'],
+     ['Each row has '+gain+' more '+(gain===1?'cell':'cells')+'. All '+total+' are working.','“The shield held! I can fix D now.”']
    ];
    const hints=[
      ['Each blue block is one cell.','Count one row at a time. Include D.'],
@@ -28778,14 +28811,18 @@ function drawing(){
 }
 // The lift unlocks the existing route to Power. New totals and snapshots
 // stay with the guest who selected the crates, including older KIS saves.
+// Never reweigh an existing guest's crates, including partially loaded lifts.
+if(s.cargoOffset==null)s.cargoOffset=old?0:Math.floor(Math.random()*9);
+const manifest=cargoManifest(s.cargoOffset);
 let stopCargo;
 function cargo(){
  if(s.loaded)return say('The lift is clear. You can walk to Power Bay.');
- const draft=CargoLift.restore({load:s.load,total:s.total,measured:s.scaleLoad,replace:s.scaleReplace});
+ const draft=manifest.restore({load:s.load,total:s.total,measured:s.scaleLoad,replace:s.scaleReplace});
  say('Cargo lift');
  const desk=document.createElement('section');
  panel().append(desk);
  stopCargo=mountCargo(desk,draft,{
+   manifest,
    write(m){
      s.load=m.load.slice();s.total=m.total;
      s.scaleLoad=m.measured?.slice()??null;s.scaleReplace=m.replace;
@@ -29561,7 +29598,7 @@ function inspectSharing(){
  say(S.done.calib?'You’ve already helped Shuttle 3. You can practise sharing tokens on the mat for fun.':
    'You can practise sharing tokens on the mat. Repairing Shuttle 3 counts as one Shield task.',[
    [action,openMat,true],
-   ['See a practice question',()=>say('Your shield has five sections. If you share 35 tokens equally, how many tokens go on each section?',[
+   ['See a practice question',()=>say('Your shield has five sections. If you share '+mat.total+' tokens equally, how many tokens go on each section?',[
      ['Back',inspectSharing],leave])],
    [S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],leave]);
 }
@@ -29767,11 +29804,11 @@ function paintArm(){
 }
 
 // Local equipment practice. Neither device requires the other or a companion.
-// The four arrays stay in the same order as the flight-school study.
+// Deal once per guest. Saved drills without a variant keep the original numbers.
 const drills=s.shieldPractice??={
- battle:{step:0,digits:''},grid:{step:0,digits:'',moves:[]}
+ battle:AsteroidField.draw(),grid:BackupGrid.draw()
 };
-const formations=AsteroidField.waves;
+const formations=AsteroidField.sequence(drills.battle);
 drills.battle=AsteroidField.restore(drills.battle);
 let stopField;
 function openField(){
@@ -29807,7 +29844,7 @@ function openBackup(){
      drawFurniture('shield',host.engine.roomEls.ks_shield);
      if(m.step===3){
        creditShield();
-       lines=[...lines.slice(-3),{text:m.job===1?'Cargo ship ready. All 24 cells are working.':'Backup on. All 12 shield cells are working.'}];
+       lines=[...lines.slice(-3),{text:(m.job===1?'Cargo ship ready.':'Backup on.')+' All '+BackupGrid.spec(m).total+' cells are working.'}];
        drawLog();
      }
    }
@@ -29828,7 +29865,7 @@ function shieldFace(id){
    if(i===3&&j.step===3)return path('M36 83L46 91L63 73','none','#8cffcf',5);
    if(i===3&&j.step)return path('M12 82H37L42 76L49 91L56 79L62 84H88','none',red,3);
    const base=BackupGrid.spec(j).base,n=BackupGrid.count(j,i);
-   const pitch=j.job===1?Math.min(10,80/n):13;
+   const pitch=Math.min(j.job===1?10:13,80/n);
    return rect(7,y,86,18,'#335572',3,blue,1)+many(n,k=>rect(11+k*pitch,y+3,pitch-2,12,k<base?ice:sun,2,ink,1));
  });
 }
@@ -29841,7 +29878,7 @@ function inspectShield(id){
      ['See my first plan',openBackup],leave]);
  }
  if(!rocks&&j.job===1){
-   return say(done?'“All 24 cells are working. We can take off!”':
+   return say(done?'“All '+BackupGrid.spec(j).total+' cells are working. We can take off!”':
      j.step===2?'The cargo crew has your plan. Ready to set the dial?':
      j.step===0?'The cargo crew needs a count of all the shield cells.':'The cargo ship is waiting for your backup plan.',[
      [done?'Look back':'Keep practising',openBackup,true],leave]);
@@ -29859,15 +29896,15 @@ function inspectShield(id){
    [done?'Look back':j.step||j.digits?'Keep practising':'Try it',rocks?openField:openBackup,true],leave]);
 }
 
-// One practice set, identical to Arrival's example. Only the child's deliberate
-// actions can replace a group, change the prediction or finish the check.
+// New practice uses a smaller supply than the original example. Keep
+// a legacy mat's supply so every token already placed stays in the draft.
 const GMQMat=(()=>{
- const total=35, sample=[10,10,9,3,3];
+ const sample=m=>m.total===35?[10,10,9,3,3]:[7,7,7,2,2];
  const tools=['Set group size','Add 1','Take 1 back'];
- const fresh=()=>({total,seen:false,groups:[0,0,0,0,0],digits:'',tool:tools[0],done:false});
- const left=m=>total-m.groups.reduce((sum,n)=>sum+n,0);
+ const fresh=(total=25)=>({total,seen:false,groups:[0,0,0,0,0],digits:'',tool:tools[0],done:false});
+ const left=m=>m.total-m.groups.reduce((sum,n)=>sum+n,0);
  function feedback(m){
-   if(left(m)===total)return m.tool===tools[0]&&+m.digits?
+   if(left(m)===m.total)return m.tool===tools[0]&&+m.digits?
      'Tap a section to set its size. Or try Add 1.':'Choose Add 1 and tap a section, or set a group size.';
    if(left(m))return 'There are still tokens in the pile. Can you use them all?';
    if(!m.groups.every(n=>n===m.groups[0]))return 'Some sections have more. How could you move a token?';
@@ -29878,11 +29915,11 @@ const GMQMat=(()=>{
  function restore(d){
    // Earlier mats stored the old button label with the child's groups.
    if(d?.tool==='My group')d={...d,tool:tools[0]};
-   if(!d || d.total!==total || d.seen!==true || !tools.includes(d.tool) ||
+   if(!d || ![25,35].includes(d.total) || d.seen!==true || !tools.includes(d.tool) ||
       typeof d.digits!=='string' || !/^\d{0,2}$/.test(d.digits) ||
       !Array.isArray(d.groups) || d.groups.length!==5 ||
       !d.groups.every(n=>Number.isInteger(n)&&n>=0) || left(d)<0)return fresh();
-   return {...fresh(),seen:true,groups:d.groups.slice(),digits:d.digits,tool:d.tool,done:d.done===true&&!feedback(d)};
+   return {...fresh(d.total),seen:true,groups:d.groups.slice(),digits:d.digits,tool:d.tool,done:d.done===true&&!feedback(d)};
  }
  function place(m,i){
    if(m.done || !m.seen || !Number.isInteger(i) || i<0 || i>=5)return;
@@ -29901,15 +29938,15 @@ const GMQMat=(()=>{
    }
    return '';
  }
- return {total,sample,tools,fresh,restore,left,feedback,place};
+ return {sample,tools,fresh,restore,left,feedback,place};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQMat;
 
-// The test shuttle and personal ship share a supply, never a distribution.
+// Practice has its own supply and does not count towards the repair.
 const mat=s.shipMat=GMQMat.restore(s.shipMat);
 const matNames=['top right','right','bottom','left','top left'];
 function matRing(example){
- const counts=example?GMQMat.sample:mat.groups;
+ const counts=example?GMQMat.sample(mat):mat.groups;
  const wedge=(i,n)=>{
    const pt=(r,a)=>[190+r*Math.cos(a),190+r*Math.sin(a)].map(x=>x.toFixed(2));
    const mid=(i+.5)*2*Math.PI/5-Math.PI/2,span=Math.PI/5-.014;
@@ -29943,7 +29980,7 @@ function matRing(example){
 function openMat(){
  const example=!mat.seen;
  say(example?'Rocks hit this test shuttle. Where did they get through?':
-   mat.done?'Every side has the same protection.':'Share all 35 tokens equally across 5 sections. Enter how many go in each.');
+   mat.done?'Every side has the same protection.':'Share all '+mat.total+' tokens equally across 5 sections. Enter how many go in each.');
  const make=(parent,tag,cls,text='')=>{
    const node=document.createElement(tag);
    node.className=cls;node.textContent=text;parent.append(node);return node;
@@ -29967,7 +30004,7 @@ function openMat(){
        if(example){
          sky.querySelector('.chosen')?.classList.remove('chosen');
          slice.classList.add('chosen');
-         if(GMQMat.sample[i]*5>=mat.total)return tell('No dents here. Look for a section with fewer tokens.');
+         if(GMQMat.sample(mat)[i]*5>=mat.total)return tell('No dents here. Look for a section with fewer tokens.');
          mat.seen=true;save();
          side.replaceChildren();
          make(side,'h3','','You found a weak side.');
@@ -29988,13 +30025,13 @@ function openMat(){
  };
  update();
  if(example){
-   make(side,'h3','','35 tokens · 5 sections');
+   make(side,'h3','',mat.total+' tokens · 5 sections');
    make(side,'p','','Two sections have too few tokens. Tap either one.');
    return;
  }
  if(mat.done){
    make(side,'h3','','Balanced!');
-   make(side,'p','','You put '+mat.groups[0]+' tokens on each of the five sides. All 35 are in place.');
+   make(side,'p','','You put '+mat.groups[0]+' tokens on each of the five sides. All '+mat.total+' are in place.');
    make(side,'p','','All five sections of your practice shield are green!');
    return;
  }
@@ -30057,7 +30094,7 @@ function openMat(){
      make(aside,'h3','','Start over?');
      make(aside,'p','','This puts all the tokens back and clears your number.');
      press(aside,'Yes, start over',()=>{
-       Object.assign(mat,GMQMat.fresh(),{seen:true});save();present(openMat);
+       Object.assign(mat,GMQMat.fresh(mat.total),{seen:true});save();present(openMat);
      });
    }
    press(aside,help?'Back to my shield':'Keep my work',()=>{
@@ -30079,7 +30116,7 @@ function openMat(){
 
 // A remote job on a visiting shuttle. Neither the cadet's hull nor the
 // optional sharing mat is replaced or reset by completing this call.
-const repair=s.shuttleRepair=ShuttleRepair.restore(s.shuttleRepair);
+const repair=s.shuttleRepair=s.shuttleRepair?ShuttleRepair.restore(s.shuttleRepair):ShuttleRepair.newGuest();
 let stopRepair;
 function repairShuttle(){
  say('Shield repair');
@@ -31742,18 +31779,25 @@ function engineClue(){
  return 'Can you keep the engine cool in flight? Try the Star Map in the Survey Room.';
 }
 function missionText(){
+ const shield=shieldCourse.count(),engine=engineCourse.count();
+ if(!shield&&!engine)return nextStep();
+ const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine);
+ return totals+'. '+nextStep();
+}
+function nextStep(){
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added)return 'You added both of today’s parts! That’s 2 of 5. Try them at the dock or explore the other bays.';
  if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
  if(a.choice&&!a.added)return shieldReport();
- if(n===3&&!b.added)return engineReport();
- if(shieldCourse.count()===3&&!a.added)return shieldReport();
+ if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
+ if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
  if(b.added&&!shieldCourse.count())return '1 of 5 parts added. For a shield, tap your ship at the dock and choose “Help Shuttle 3”.';
- if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineReport()+' '+engineClue();
- if(shieldCourse.count())return shieldReport()+' '+shieldClue();
- return 'Each part takes 3 tasks. For an engine, try Engine Bay and the Survey Room. For a shield, try your ship and Shield Bay.';
+ if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
+ if(shieldCourse.count())return shieldClue();
+ return 'Each part takes 3 tasks. Tap your ship to help Shuttle 3, or visit Shield Bay. For an engine, try Engine Bay and the Survey Room.';
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
@@ -31775,6 +31819,9 @@ function announceAward(){
  const part=engine?'Engine Core':'Shield Generator';
  const news=n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
+ // A recovered notice may already be in the reading history. Show the
+ // acknowledged milestone before the new card even on that return path.
+ if(READ.on)READFORCE=true;
  tSay(part+' · '+n+' of 3 tasks complete. '+news);
  if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
 }
@@ -31890,12 +31937,12 @@ function breakfastPlan(){
  }
  r.spots.push({id:'breakfast',name:'table',words:['toast','tray','bench','breakfast'],
    box:[1370,686,1630,912],stand:[1290,821],face:'right',text:'A breakfast tray.'});
- // Trace the clear passage inside the silver frame. An axis-aligned box
- // would include both the solid jamb and a triangle of ordinary floor.
- const hole=[[148,409],[325,278],[344,299],[365,563],[211,813],[183,775]];
+ // Include the painted arch and both jambs. Keep the triangles of
+ // walkable floor below the diagonal sills and the adjacent walls free.
+ const hole=[[48,371],[68,309],[330,168],[395,195],[412,560],[196,891],[50,833]];
  for (const east of [false,true]){
    const door=r.spots.find(p=>p.id===(east?'mess_survey':'mess_engine'));
-   door.box=east?[1635,278,1852,813]:[148,278,365,813];
+   door.box=east?[1588,168,1952,891]:[48,168,412,891];
    door.hit=(x,y)=>{
      if(east)x=2000-x;
      return hole.every(([a,b],i)=>{
