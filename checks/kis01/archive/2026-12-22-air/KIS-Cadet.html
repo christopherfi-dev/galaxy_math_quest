@@ -9633,7 +9633,7 @@ function playIn(v, after) {
   later(end, 1300);
   return end;
 }
-function readWait(b, words, label) { var c = cur, ms = RULE.wait(words), f = b.querySelector('.gmqc-fill'), lab = b.querySelector('b'); b.disabled = true; lab.textContent = c.kind === 'show' ? 'Get ready…' : 'Get ready…';
+function readWait(b, words, label) { var c = cur, ms = RULE.wait(words), f = b.querySelector('.gmqc-fill'), lab = b.querySelector('b'); b.disabled = true; lab.textContent = label === 'Add to my cards' ? label : 'Get ready…';
   if (c.calm && c.host.fast) ms = 0;
   f.style.transitionDuration = '0ms'; f.style.width = '0'; void f.offsetWidth; f.style.transitionDuration = ms + 'ms'; f.style.width = '100%';
   later(function () { b.disabled = false; lab.textContent = label; f.style.transitionDuration = '0ms'; f.style.width = '0'; }, ms); }
@@ -9650,7 +9650,7 @@ function show(host, card, why, done) {
   var o = { eye: n > 1 ? 'Another copy!' : 'A new card!', why: why || card.why || '', count: card.id && BY[card.id] && BY[card.id].group === 'battle' ? foundLine(host.cards ? host.cards() : [card]) : '' };
   if (n > 1) o.dup = ['You now have ' + n + ' copies.', DUPW[k] || ''];
   var v = bigView(card, o); v.card = card; L.appendChild(v.big); cur.fit = v.fit; v.fit();
-  var d = desk('<div class="field"><button class="btn" type="button" id="gmqc-add" disabled><span class="gmqc-fill"></span><b>Get ready…</b></button><button class="btn quiet" type="button" id="gmqc-read">Read to me</button></div>');
+  var d = desk('<div class="field"><button class="btn" type="button" id="gmqc-add" disabled><span class="gmqc-fill"></span><b>Add to my cards</b></button><button class="btn quiet" type="button" id="gmqc-read">Read to me</button></div>');
   var add = btn('gmqc-add'), skip = playIn(v, function () { readWait(add, v.text.split(' ').length, 'Add to my cards'); });
   L.addEventListener('click', function () { skip(); });
   btn('gmqc-read').onclick = function () { readCard(v); };
@@ -32211,7 +32211,12 @@ function leaveSpare(){
  spareView.stop();spareView=null;
  // Tally keeps the last spoken line in the room. Update it once if a system
  // came on while the cadet was working. Keep the ordinary reading guard.
- if(spare.stage!==6&&spareAtEntry!==spare.sent.length)tSay(spareStatus());
+ if(spareAtEntry===spare.sent.length)return;
+ if(spare.stage!==6)return tSay(spareStatus());
+ // The cadet just read the result. Keep it under the card without
+ // interrupting collection with another reading window.
+ lines=[...lines.slice(-3),{text:'Emergency Power passed! '+spareStatus()}];
+ drawLog();
 }
 const spare=s.emergencyPower=GMQAir.restore(s.emergencyPower)||GMQAir.fresh();
 function spareFace(){

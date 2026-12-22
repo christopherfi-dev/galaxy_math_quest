@@ -129,6 +129,12 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
         ]:
             assert html.count(old)==n,old
             html=html.replace(old,new)
+        # Show the destination during the card animation and reading pause.
+        # The original fill and disabled interval still control when to tap.
+        once("lab.textContent = c.kind === 'show' ? 'Get ready…' : 'Get ready…';",
+             "lab.textContent = label === 'Add to my cards' ? label : 'Get ready…';")
+        once('var d = desk(\'<div class="field"><button class="btn" type="button" id="gmqc-add" disabled><span class="gmqc-fill"></span><b>Get ready…</b>',
+             'var d = desk(\'<div class="field"><button class="btn" type="button" id="gmqc-add" disabled><span class="gmqc-fill"></span><b>Add to my cards</b>')
         once('Go where? Tap a word below. Or tap the picture.', 'Which way? Tap a door or a direction.')
         once("b.textContent+' · Tap a target  ×'", "b.textContent+(b.dataset.v==='go'?' · Tap a door or direction  ×':' · Tap a person or object  ×')")
         once("The game did not start. Its code did not finish loading, or this browser is too old to read it. Reload the page. If it keeps happening on an iPad, check that iOS is 13 or newer.",

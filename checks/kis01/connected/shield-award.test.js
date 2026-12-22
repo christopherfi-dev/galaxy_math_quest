@@ -547,3 +547,37 @@ test('The landing lights earn card 13 once. Optional wiring never counts twice o
  open().credit({board:true},{board:work});
  assert.deepEqual(copy(pilot),saved);
 });
+
+test('All six Power orders preserve prior parts, count three cards, install once and cannot boost or reroll',()=>{
+ const ids=['board','alloc','blocks'];
+ for(const first of ids)for(const last of ids)if(first!==last)for(const how of ['safe','draw']){
+   const pilot=empty();
+   for(const [build,jobs] of [[award,all],[award.engineAward,motor],[award.weaponsAward,{racks:true,target:true,drones:true}],[award.navigationAward,{fuel:true,hop:true,cargo:true}]]){
+     const c=build(pilot,bag,noop,()=>.1,lessons);
+     c.credit(jobs);c.acknowledge();c.choose('safe');c.add();
+   }
+   const before=copy(pilot),done={},order=[first,ids.find(x=>x!==first&&x!==last),last];
+   let rolls=0;
+   const open=()=>award.powerAward(pilot,bag,noop,()=>{rolls++;return .72},lessons);
+   order.forEach((id,i)=>{
+     const course=open();
+     done[id]=true;
+     assert.equal(course.credit(done),i+1);
+     assert.equal(open().acknowledge(),i+1);
+     assert.equal(course.boost(),false);
+     assert.equal(course.choose(how),i===2);
+     assert.equal(open().choose('draw'),false);
+     assert.equal(open().add(),i===2);
+     assert.equal(open().add(),false);
+   });
+   assert.deepEqual(copy(pilot.cards.slice(0,12)),before.cards);
+   assert.deepEqual(pilot.cards.slice(12).map(c=>c.task),order);
+   assert.equal(rolls,how==='draw'?1:0);
+   assert.equal(pilot.pv.Power.n,5);
+   assert.equal(pilot.parts.length,5);
+   for(const k in before.pv)assert.deepEqual(pilot.pv[k],before.pv[k]);
+   const saved=copy(pilot);
+   open().credit(done);
+   assert.deepEqual(copy(pilot),saved);
+ }
+});

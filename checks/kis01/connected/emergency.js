@@ -11,7 +11,12 @@ function leaveSpare(){
  spareView.stop();spareView=null;
  // Tally keeps the last spoken line in the room. Update it once if a system
  // came on while the cadet was working. Keep the ordinary reading guard.
- if(spare.stage!==6&&spareAtEntry!==spare.sent.length)tSay(spareStatus());
+ if(spareAtEntry===spare.sent.length)return;
+ if(spare.stage!==6)return tSay(spareStatus());
+ // The cadet just read the result. Keep it under the card without
+ // interrupting collection with another reading window.
+ lines=[...lines.slice(-3),{text:'Emergency Power passed! '+spareStatus()}];
+ drawLog();
 }
 const spare=s.emergencyPower=GMQAir.restore(s.emergencyPower)||GMQAir.fresh();
 function spareFace(){
