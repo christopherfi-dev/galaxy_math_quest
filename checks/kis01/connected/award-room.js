@@ -132,6 +132,8 @@ function nextStep(){
  const w=weaponsCourse.state();
  if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
+ if(w.added&&a.added&&b.added&&navigationCourse.state().added)
+   return '4 of 5 parts added. '+(s.room==='power'?'You made it to Power Bay.':'The way to Power Bay is open from Navigation Bay.');
  if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?'Visit Sal in Navigation Bay.':S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';

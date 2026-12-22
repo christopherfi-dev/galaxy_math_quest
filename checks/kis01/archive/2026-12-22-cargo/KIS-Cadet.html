@@ -31875,7 +31875,7 @@ function visitSal(crew,answers){
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
    const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
    salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the trolley on the right.”':line,[
-     ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['Why 30 tons?',reply(liftBalance)],...back])],
+     ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['How much can it carry?',reply(liftBalance)],...back])],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
@@ -33143,6 +33143,8 @@ function nextStep(){
  const w=weaponsCourse.state();
  if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
+ if(w.added&&a.added&&b.added&&navigationCourse.state().added)
+   return '4 of 5 parts added. '+(s.room==='power'?'You made it to Power Bay.':'The way to Power Bay is open from Navigation Bay.');
  if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?'Visit Sal in Navigation Bay.':S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';

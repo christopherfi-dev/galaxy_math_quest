@@ -272,7 +272,12 @@ def play(p,opts):
             else:
                 go('nav');touch('cargo')
                 if not opts.previous:
-                    btn('Why 30 tons?');photo('balance');btn('Load the lift')
+                    btn('Why 30 tons?');photo('balance');btn('Leave')
+                    person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+                    p.touchscreen.tap(*point(person['x'],person['y']-person['h']/2));wait()
+                    btn('Cargo lift');btn('How much can it carry?');photo('ask-sal')
+                    assert '30 tons' in p.locator('#cardtext').inner_text()
+                    btn('Leave');start_cargo()
                 earlier=e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
                 def snapshot(label):
                     check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
