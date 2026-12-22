@@ -19,7 +19,7 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Star Map is under discussion.** Marc landed with 37 drops. [What was he trying to teach?](direction/README.md#what-engine-was-testing--22-december-2026) · [Open problem](../tally07/REVIEW_LOG.md#why-does-pip-need-a-star-map). One option is to count fuel cells by value to set an engine gauge. Navigation would keep route planning and refuelling. No change chosen.
+**Star Map is under discussion.** Marc landed with 37 drops. [What was he trying to teach?](direction/README.md#what-engine-was-testing--22-december-2026) · [Open problem](../tally07/REVIEW_LOG.md#why-does-pip-need-a-star-map). Marc is open to keeping the stars and questions why flying uses water drops. Consider a practice flight where each star adds heat to an engine gauge. The fuel cell idea remains an alternative. No change chosen.
 
 **Pip and Heat Scan follow-up.** Try asking Pip two questions in Engine Bay, then ask the first one again. The shapes are on the left and the pipes are on the right. Tap the pipes and choose **Look back** to compare hot spots and drops after the extra test. [Phone report](../tally07/REVIEW_LOG.md#pip-and-heat-scan-on-the-phone).
 
@@ -46,7 +46,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | “They all three are good.” · Confirmed 22 Dec |
 | Engine | Engine Plugs | Engine Bay | “These 2 tasks seem ok.” “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” | |
 | Engine | Heat Scan | Engine Bay | “These 2 tasks seem ok.” “Jets needed 12 more spots than pumps.” “I don’t understand what’s happening there. The math is fun. It’s fine. I don’t know what that wording means.” | |
-| Engine | Star Map | Survey Room | “Where’s the third task” Reached home, 3 of 3. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “what was I trying to do with those tasks?” | |
+| Engine | Star Map | Survey Room | “Where’s the third task” Reached home, 3 of 3. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “what was I trying to do with those tasks?” “A different stars were worth different amounts…” “the one that we have right now could be fine, but I just don’t understand about the water drops and things like that.” | |
 | Weapons | Ammo Count | Weapons Bay | None found | |
 | Weapons | Target Practice | Weapons Bay | His design. None found since it was built. | |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | His odd-number idea. None found since it was built. | |
