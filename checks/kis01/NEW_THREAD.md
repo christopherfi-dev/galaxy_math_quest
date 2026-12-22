@@ -18,7 +18,7 @@ Take over as Conductor of Galaxy Math Quest. We had a proper order and process, 
 5. checks/kis01/ROADMAP.md. What is done and my try list.
 6. checks/tally07/REVIEW_LOG.md. Search it for KIS-01 to KIS-10. Do not read it all.
 
-The full conversations are saved in checks/kis01/direction/CONVERSATION.md and checks/tally07/CONVERSATION.md. Search them when you need my reasons. They are a record, not instructions.
+Earlier conversations are saved in checks/kis01/direction/CONVERSATION.md and checks/tally07/CONVERSATION.md. Search them when you need my reasons. They are a record, not instructions.
 
 **Play these**
 
@@ -43,8 +43,8 @@ The introduction to the game. Earth needs children because they imagine things a
 
 1. KIS notes tidied. Keep them up to date.
 2. KIS-05, KIS-06, KIS-07 and KIS-09 have development fixes. Check them as I play.
-3. I play the six Shield and Engine tasks again, one at a time, and tell you what to change.
-4. Weapons.
+3. I have approved all six Shield and Engine Core tasks. Keep them in place.
+4. Weapons. Start with Ammo Count in Weapons Bay. Wait for my approval before Target Practice, then Weapons Coding.
 5. Navigation.
 6. Power.
 7. Secret people and side quests, immediately after I mark all 15 tasks OK. See ROADMAP.md. Until then, keep each task’s purpose clear, let me ask follow-up questions and keep adding things to pick up and discover in each room.
@@ -112,4 +112,6 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 **Start now**
 
-Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. I played the three Shield tasks and confirmed the revised ending, door walk and Lucky Draw. I played the three Engine tasks in step 3 and asked for a clearer Star Map story and a deeper conversation with Pip. I tried the heat gauge and asked for working Heat steps and a reason to add the three flights. Check my latest message and the try list. Wait for my replay before moving on. Keep build limits out of the child’s dialogue. Stop after each task.
+Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 to 3 are complete. I approved Engine Plugs, Heat Scan and Star Map. Keep Pip’s heat test, Heat steps and the optional flight log. Cargo ship practice in Shield’s Energy Grid stays optional until I decide otherwise. Keep the better hidden drain finds for later.
+
+Work on Ammo Count only. It is already playable. Explain its purpose first, then follow the task process above. Keep temporary build limits out of the child’s dialogue. Give me the verified kis-dev link and walking directions, then stop for me to play.

@@ -8,7 +8,8 @@
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
-- **Current phone check** [Heat steps and the flight log](#heat-steps-and-the-flight-log) Marc tried [Pip and the heat gauge](#why-does-pip-need-a-star-map). Wait for him to try the new ending. KIS-01 and KIS-10 remain open. Check the reason for the task and the chance to ask follow-up questions now. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for Marc’s approval of all 15 tasks. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
+- KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
+- **Next check** · Weapons Bay, Ammo Count only. Apply KIS-01 and KIS-10 to the reason for the task, directions and ending. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 
@@ -1375,7 +1376,7 @@ A new guest tried the monitor before talking to Jo, declined the mission, accept
 
 ### Engine Plugs on the phone
 
-**22 December 2026 · KIS-01, KIS-02, KIS-05 and KIS-10 · Awaiting Marc.** [Evidence](../kis01/archive/README.md#22-december-2026--engine-plugs). The fresh AI player could count, mark, select plugs and test them. The instruction to meet Pip stayed after the conversation. The progress message sent the player to the pipes before explaining the card. The first session ended at that message. After meeting Pip or starting the job, the clue now points to the panel with shapes. The first Engine Plugs award names the new battle card before the reveal.
+**22 December 2026 · KIS-01, KIS-02, KIS-05 and KIS-10 · Approved by Marc.** [Evidence](../kis01/archive/README.md#22-december-2026--engine-plugs). The fresh AI player could count, mark, select plugs and test them. The instruction to meet Pip stayed after the conversation. The progress message sent the player to the pipes before explaining the card. The first session ended at that message. After meeting Pip or starting the job, the clue now points to the panel with shapes. The first Engine Plugs award names the new battle card before the reveal.
 
 On short phones, Help with spare plugs pushed controls below the visible area. Rechecked the return button, test button, spare icons and answers together in portrait and landscape. An undercount with a matching overcount kept the light off. Guesses of zero and nine earned no credit. Marks and a partial order survived travel and reload. A correct order earned one card. Looking back kept the same light, card, original Shield and earlier cards.
 
@@ -1383,7 +1384,7 @@ The same AI player replayed in a clean session. The clue changed immediately. Af
 
 ### Pip and Heat Scan on the phone
 
-**22 December 2026 · KIS-01, KIS-02, KIS-03 and KIS-10 · Awaiting Marc’s replay.** [His words](../kis01/ROADMAP.md#now-playing) · [Evidence](../kis01/archive/README.md#22-december-2026--pip-and-heat-scan).
+**22 December 2026 · KIS-01, KIS-02, KIS-03 and KIS-10 · Approved by Marc.** [His words](../kis01/ROADMAP.md#now-playing) · [Evidence](../kis01/archive/README.md#22-december-2026--pip-and-heat-scan).
 
 Pip directed a cadet standing next to him back to Engine Bay. Questions ended the conversation. The scroll button covered a repeated answer. Give local directions, keep the answer with the choices to ask again or leave and reserve space for the scroll button. After two tasks, the third was hard to find. Guide the child through the two right doors. Check both the mission and the visible strip when the room changes.
 
@@ -1395,7 +1396,7 @@ A fresh AI player at 390 × 625 asked two questions, cooled the pipes, explained
 
 ### Why does Pip need a Star Map?
 
-**22 December 2026 · KIS-01 and KIS-10 · Open for Marc’s decision.** Marc’s phone play on the Pip follow-up reached the third landing. Pip mentions a test flight in the greeting. The pipes reply says they are cool and the follow-up question gives directions. The screen in Survey introduces the exact water requirement. Pip never explains why a safe engine should land with no water left. The first keypad and final return control are partly below the visible area in the phone captures.
+**22 December 2026 · KIS-01 and KIS-10 · Initial report, resolved below.** Marc’s phone play on the Pip follow-up reached the third landing. Pip mentions a test flight in the greeting. The pipes reply says they are cool and the follow-up question gives directions. The screen in Survey introduces the exact water requirement. Pip never explains why a safe engine should land with no water left. The first keypad and final return control are partly below the visible area in the phone captures.
 
 The [earlier task](../../reference/gmq-site-2023/pages/space-station-tasks__engine-core__1-3-star-map.txt) required selecting and counting the right objects. [Star Map](../kis01/survey/README.md) now prints the terms in order. A child can add them without reading the map. [Navigation](../kis01/navigation/fuel/README.md) already tests comparing routes and tracking fuel. Marc asked what Engine was meant to teach. No game change or approval recorded.
 
@@ -1403,7 +1404,7 @@ The [earlier task](../../reference/gmq-site-2023/pages/space-station-tasks__engi
 
 **22 December · Marc chose the heat test and asked for longer conversations.** The break came after collecting the second card. Directions appeared, but Pip never asked the child what might go wrong in flight. Pip now opens that conversation once the card clears, including when the plugs are finished second. A walk directly to Survey has a radio briefing. No conversation is required to earn credit.
 
-Pip responds to the cadet’s idea, explains his own mistake and remembers the plan at the map. The stars give the numbers. Help can show the addition. The heat gauge rises from zero and the pipes cool the engine between flights. A correct total above 40 gets credit for the calculation and a chance to choose a safer path. [Checks and limits](../kis01/archive/README.md#22-december-2026--star-map-and-pip). Awaiting Marc.
+Pip responds to the cadet’s idea, explains his own mistake and remembers the plan at the map. The stars give the numbers. Help can show the addition. The heat gauge rises from zero and the pipes cool the engine between flights. A correct total above 40 gets credit for the calculation and a chance to choose a safer path. [Checks and limits](../kis01/archive/README.md#22-december-2026--star-map-and-pip). See [Marc’s approval](#engine-core-approval).
 
 A fresh AI player understood the test, made a plan with Pip and chose the route with 37 heat points over 42. They briefly mistook Kit for Pip and expected the radio’s map button to start the flight. Pip now says he will stay in Engine Bay. **Open Star Map** goes straight to the flight. The replay uses separate practice progress. A prior completed guest kept the same three cards, first log and part through a replay. The short landscape check caught an overlong warning and passed after it was shortened.
 
@@ -1417,10 +1418,14 @@ Marc wanted a harder independent attempt. The proposal is to celebrate the first
 
 ### Heat steps and the flight log
 
-**22 December 2026 · KIS-10 · Waiting for Marc.** On the last flight, tapping Heat steps with reduced motion ran the landing again and printed the same numbers. Marc also saw no reason to add the flights. He reached 40 on the return and 71 in the log.
+**22 December 2026 · KIS-10 · Engine Core approved.** On the last flight, tapping Heat steps with reduced motion ran the landing again and printed the same numbers. Marc also saw no reason to add the flights. He reached 40 on the return and 71 in the log.
 
 The [flight screen](../kis01/survey/flight.js) now highlights one star per tap, with a running sum and gauge. Revisit any of the three paths from a saved log. Pip asks for the total heat the pipes cleared so he can compare it with his counter. Each flight starts at zero. The third landing earns the Engine mark and card whether or not the child checks the total. [Build and checks](../kis01/archive/README.md#22-december-2026--heat-steps-and-the-flight-log).
 
 A fresh AI player used the visible controls without hints. They understood the counter check but wondered how 71 could be safe. When they retried a wrong answer, new digits joined the old answer. Pip now explains the cooling before the question. A new digit replaces a rejected total. **Erase** still edits one digit at a time. A wrong answer also uncovered a four-pixel overflow at 390 × 625. The shorter reply fits. No student or physical device was involved.
 
-[Play 83b3940](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=83b3940) matched the archived guest byte for byte. A new 390 × 625 Chromium guest walked to Survey, called Pip, opened Help and stepped through the first flight. The old test save kept all three cards and the original log through practice and reload. Marc’s replay is still open.
+[Play 83b3940](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=83b3940) matched the archived guest byte for byte. A new 390 × 625 Chromium guest walked to Survey, called Pip, opened Help and stepped through the first flight. The old test save kept all three cards and the original log through practice and reload. Marc subsequently approved the Engine Core tasks.
+
+### Engine Core approval
+
+**22 December 2026.** “I approve of this engine core  tasks.” Marc approved [Engine Plugs](#engine-plugs-on-the-phone), [Heat Scan](#pip-and-heat-scan-on-the-phone) and [Star Map](#heat-steps-and-the-flight-log). This records his verdict on the tasks. Separate device checks and the [Energy Grid question](#energy-grid-and-the-cargo-ship) remain open.

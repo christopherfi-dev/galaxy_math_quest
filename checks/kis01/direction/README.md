@@ -165,4 +165,10 @@ For now, each person should explain what’s wrong and why their task matters. L
 
 “That’s better. Heat steps button does nothing.” “We have somewhere like we need to figure out how much we’ve used up or some reason to add them all up.”
 
-Marc flew home with 40 and reached a total of 71. He needs a reason to add the three flights. In this try, Pip asks the child to check his counter against the heat the pipes carried away. The engine starts each flight at zero. The child can check a single star at a time, even after closing the flight. Marc has yet to try this change.
+Marc flew home with 40 and reached a total of 71. He needs a reason to add the three flights. In this try, Pip asks the child to check his counter against the heat the pipes carried away. The engine starts each flight at zero. The child can check a single star at a time, even after closing the flight. Marc later approved all three Engine tasks.
+
+## Engine Core approval · 22 December 2026
+
+“I approve of this engine core  tasks.”
+
+This covers Engine Plugs, Heat Scan and Star Map. Keep the cooling test and the optional flight log. Follow Marc’s order with [Ammo Count in Weapons Bay](../ROADMAP.md#now-playing) next. His separate question about the second ship in Energy Grid is still open.

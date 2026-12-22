@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Engine Core approval
+
+Marc approved all three Engine Core tasks. [Try list](../ROADMAP.md#now-playing) · [Decision](../direction/README.md#engine-core-approval--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#engine-core-approval) · [Updated message for the next thread](../NEW_THREAD.md). The [previous message](https://github.com/christopherfi-dev/galaxy_math_quest/blob/5bdb424d29e94941b16523a6408c8f4450b0beff/checks/kis01/NEW_THREAD.md) is preserved at the prior revision. No game change. Ammo Count comes next.
+
 ## 22 December 2026 · Heat steps and the flight log
 
 [Previous guest](2026-12-22-star-heat/KIS-Cadet.html) · [Revised guest](2026-12-22-heat-steps/KIS-Cadet.html) · [Marc’s feedback](../direction/README.md#heat-steps-and-the-flight-log--22-december-2026) · [Fresh AI player and fixes](../../tally07/REVIEW_LOG.md#heat-steps-and-the-flight-log)
