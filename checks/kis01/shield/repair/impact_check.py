@@ -50,7 +50,7 @@ with sync_playwright() as w:
             if i==1:capture('rebound')
         step(5400)
         assert p.locator('.sr-pass').count()==5 and p.locator('.sr-main').is_enabled()
-        assert 'Shuttle 3 is safe' in p.locator('.sr-context').inner_text()
+        assert 'The Firefly is safe' in p.locator('.sr-context').inner_text()
         assert p.locator('.sr-level').all_text_contents()==['17']*5
         capture('held')
         p.reload()

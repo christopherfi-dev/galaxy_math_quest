@@ -35,7 +35,8 @@ function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  // The visible reason belongs to the room where the work was done.
  const course={
    calib:{what:'Shield Calibration',room:'Arrival Dock',skill:'Balance and share energy equally',
-     why:'For repairing Shuttle 3’s shield at the Arrival Dock.'},
+     previousWhy:'For repairing Shuttle 3’s shield at the Arrival Dock.',
+     why:'For repairing the Firefly’s shield at the Arrival Dock.'},
    battle:{what:'Asteroid Field',room:'Shield Bay',skill:'Count cells and match rows and columns',
      why:'For stopping all four waves in the Asteroid Field in Shield Bay.'},
    grid:{what:'Energy Grid',room:'Shield Bay',skill:'Share cells equally and compare the change',
@@ -90,7 +91,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
    const {what,why}=course[id];
    const owned=pilot.cards??=[];
    const oldWhy='For the '+(course[id].oldTitle||what)+' task, in the '+(shield?'Shield':'Engine')+' Bay.';
-   if(owned.some(c=>c?.st&&(c.task===id||c.why===oldWhy||c.why===why)))return;
+   if(owned.some(c=>c?.st&&(c.task===id||c.why===oldWhy||c.why===why||(course[id].previousWhy&&c.why===course[id].previousWhy))))return;
    const {cards,rnd}=training;
    // Count starter slots, not finds. During recovery all three marks may
    // already exist despite none of their cards having been dealt.

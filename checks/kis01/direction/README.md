@@ -106,3 +106,11 @@ Marc asked, “How do we know what shuttke 3 is?” and “Part of your training
 “Anytime we click on our own ship, they should say this is your ship, NAME..” Keep the cadet’s chosen name on the orange ship at the dock.
 
 On a monitor glowing and the locations of the Shield tasks, “Don’t make any changes about this thing. I’m just asking questions off the top of my head right now.” These are questions for discussion.
+
+## The Firefly and the five parts · 22 December 2026
+
+Marc returned to the screen idea. “Can you make the glowing monitor and have Joe reference it? So I can see if it’s obvious so we walk somewhere to the monitors behind her…” Jo gives the rescue. The cadet should notice the glowing screen and walk over to it to help a pilot in space. The orange ship is the cadet’s own ship.
+
+“Where is shuttle three? Is there a better way of naming it?” “Use the Firefly now.” It is a small spaceship in a field of rocks. Keep 03 on its hull. This is the same rescue and the same card.
+
+“Like you can get two parts today?” “We don’t need the directives to be honest right now.” “We are building this as if we’ll be. The whole thing will be playable.” A temporary build limit could sound like a rule and remain by accident. Keep development status here and on the roadmap. Children hear the lasting rule. Five parts to fly, three tasks for each part. No daily limit.

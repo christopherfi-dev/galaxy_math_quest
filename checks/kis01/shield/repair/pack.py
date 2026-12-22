@@ -8,7 +8,7 @@ def build():
     return """<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Shuttle 3 · Shield repair</title>
+<title>The Firefly · Shield repair</title>
 <style>
 body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 20% 25%,#164261,#041323 72%);color:white}
 """+(here/'repair.css').read_text()+"""

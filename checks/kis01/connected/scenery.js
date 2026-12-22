@@ -98,11 +98,8 @@ function drawFurniture(id,host) {
    if(id==='dock'){
      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
      if(key==='jo'){
-       place('jo-computer',1294,395,84,120,535,
-         '<path d="M41 45H59V88H87V99H14V88H41Z" fill="#6a879d" stroke="#142b42" stroke-width="6"/>'+
-         '<rect x="1" y="1" width="98" height="60" rx="6" fill="#0b3048" stroke="#92b8ce" stroke-width="6"/>'+
-         '<path class="pilot-screen" d="M11 34H27L38 15L52 47L64 27L72 34H89" stroke="#6ee0e4" fill="none" stroke-width="7"/>');
-       place('jo-name',1167,173,188,103,548,
+       place('rescue_monitor',1336,254,264,194,448,rescueMonitor());
+       place('jo-name',1160,173,165,103,548,
          '<rect width="100" height="100" rx="23" fill="#07152c" opacity=".94"/><text x="50" y="74" text-anchor="middle" fill="#fff" font-family="system-ui" font-weight="700" font-size="77" transform="translate(22 0) scale(.56 1)">Jo</text>');
      }
      if(key==='jo'&&roomArt.sizes){place('jo',x,y,w,h,y+h,'<ellipse cx="50" cy="99" rx="42" ry="4" fill="#061629" opacity=".55"/>'+stamp('A5_1',0,0,100,100,w/h));continue}
@@ -145,4 +142,32 @@ function drawFurniture(id,host) {
    place('grille',x,y,u-x,v-y,latch?500:1,hatch);
  }
  if(id==='nav'&&!s.loaded)place('lift',815,923,370,69,959,rect(0,0,100,100,'#1b2c3b',7)+many(8,i=>path('M'+(i*12)+' 95l7 -90','none',sun,5)));
+}
+
+// The dark monitor becomes a radio link only after Jo gives the cadet the job.
+// A steady check replaces the pulsing light when the shield is at full power.
+function rescueMonitor(){
+ const done=ShuttleRepair.complete(repair),on=rescueStarted();
+ const edge=done?'#79ffca':on?'#ffe675':'#7895ac';
+ return `<svg viewBox="0 0 264 211" width="100" height="100" preserveAspectRatio="none" style="overflow:visible" aria-hidden="true">
+   <defs>
+     <radialGradient id="rescue-glow"><stop offset=".63" stop-color="#ffdc49" stop-opacity=".94"/><stop offset="1" stop-color="#ffae22" stop-opacity="0"/></radialGradient>
+     <linearGradient id="rescue-blue" x2="0" y2="1"><stop stop-color="#07538c"/><stop offset="1" stop-color="#0bb4c4"/></linearGradient>
+   </defs>
+   ${on&&!done?'<g class="rescue-pulse"><ellipse cx="132" cy="102" rx="196" ry="158" fill="url(#rescue-glow)"/><rect x="-4" y="-3" width="272" height="216" rx="34" fill="none" stroke="#ffc431" stroke-width="12"/></g>':''}
+   <rect x="4" y="8" width="256" height="200" rx="26" fill="#0b1e32" stroke="#061328" stroke-width="10"/>
+   <rect x="8" y="6" width="248" height="196" rx="23" fill="#203e57" stroke="${edge}" stroke-width="${on?13:8}"/>
+   <rect x="24" y="22" width="216" height="150" rx="12" fill="${on?'url(#rescue-blue)':'#102337'}" stroke="#07152b" stroke-width="6"/>
+   <path d="M43 186h65m12 0h16" stroke="#9faebe" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="214" cy="186" r="7" fill="${edge}"/>
+   ${!on?'<path d="M132 63v35m-24-20a35 35 0 1 0 48 0" stroke="#55718a" fill="none" stroke-width="10" stroke-linecap="round"/>':
+     done?'<path d="M75 94l40 37 72-76" fill="none" stroke="#adffe1" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>':
+     `<g transform="translate(132 97)" stroke-linejoin="round">
+       <path d="M-59-38q-32 38 0 76M59-38q32 38 0 76M-77-50q-44 50 0 100M77-50q44 50 0 100" stroke="#bfffff" stroke-width="7" stroke-linecap="round" fill="none"/>
+       <path d="M-20-6L-47 22V45L0 34 47 45V22L20-6" stroke="#093454" stroke-width="7" fill="#ffaa3a"/>
+       <path d="M0-64Q-34-38-21 43H21Q34-38 0-64" fill="#fff9df" stroke="#093454" stroke-width="7"/>
+       <ellipse cy="-14" rx="13" ry="16" fill="#125988"/>
+       <path d="M-12 48L0 70 12 48" fill="#ffdb5f"/>
+     </g>`}
+ </svg>`;
 }

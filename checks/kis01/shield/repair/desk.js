@@ -8,14 +8,14 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const radioPhase=()=>state.phase==='report'||state.phase==='radio';
  const stop=()=>audio?.cancel();
  const wording={
-   find:['Jo’s computer shows the shield on Shuttle 3.','Tap the weakest section.'],
+   find:['Jo’s monitor shows the Firefly’s shield.','Tap the weakest section.'],
    balance:[`The shield has ${left} units in all. Share them equally among the 5 sections.`,'Tap a section that can give 1 unit.'],
    report:[`All 5 sections now have ${each} units each. The gap is closed!`,'Tell the pilot you fixed the shield.'],
    radio:['“Good news! The shield is fixed. We need full power to fly past the rocks.”',`“We have ${left} units. Can you get us up to ${full}?”`],
-   order:[`Shuttle 3 needs ${full} units for full power. It has ${left}.`,'How many more units do you need?'],
+   order:[`The Firefly needs ${full} units for full power. It has ${left}.`,'How many more units do you need?'],
    share:[`The extra ${missing} units you asked for are here!`,'Share them equally so all 5 sections can stop the rocks.'],
-   fixed:['Shuttle 3’s shield is at full power!','You can test it or go back to the dock.'],
-   tested:['The shield held! Shuttle 3 is safe.',`All 5 sections have ${limit} units each.`]
+   fixed:['The Firefly’s shield is at full power!','You can test it or go back to the dock.'],
+   tested:['The shield held! The Firefly is safe.',`All 5 sections have ${limit} units each.`]
  };
  const hints={
    find:['Compare the numbers on the shield.','A smaller number means less protection. Where is the smallest number?'],
@@ -131,7 +131,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      // The repair has already earned the card. Keep the test optional,
      // and only report the result once all five rocks have been stopped.
      main.disabled=true;main.textContent='Testing…';
-     $('.sr-context').textContent=prev==='tested'?'Watch Shuttle 3 fly past the rocks again.':'Shuttle 3 is flying through the rocks!';
+     $('.sr-context').textContent=prev==='tested'?'Watch the shield stop the rocks again.':'Rocks are heading for the Firefly!';
      $('h3').textContent='Watch each section of the shield.';
      msg.textContent='';
      $('.sr-scene').innerHTML=repairPicture(state,'test');
@@ -168,7 +168,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    const first=['find','balance','report'].includes(phase);
    $('h2').textContent=first?'Shield repair':'Shield power';
    $('.sr-radio').hidden=!radioPhase();
-   $('.sr-radio span').textContent=phase==='report'?'Radio · Shuttle 3':'Shuttle 3 pilot';
+   $('.sr-radio span').textContent=phase==='report'?'Radio · Firefly':'Firefly pilot';
    $('.sr-label').textContent=first?'Total energy':'Now';
    $('.sr-gauge strong').parentElement.hidden=first;
    $('.sr-gauge div').hidden=first;

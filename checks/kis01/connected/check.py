@@ -60,14 +60,15 @@ def play(p,opts):
             edge(1388,880)
             btn('Look at the pad' if p.get_by_role('button',name='Look at the pad',exact=True).is_visible() else 'Help Shuttle 3')
             return
-        touch('jo')
-        if e('!!S.done.calib'):btn('Check Shuttle 3')
-        elif e("!rehearsal.story.joRescue && rehearsal.story.shuttleRepair.phase==='find'"):
+        if e("!S.done.calib && !rehearsal.story.joRescue && rehearsal.story.shuttleRepair.phase==='find'"):
+            touch('jo')
             assert 'out in space' in p.locator('#cardtext').inner_text()
             btn('How can I help?')
             assert 'computer' in p.locator('#cardtext').inner_text()
-            btn('Help Shuttle 3')
+            btn('Help the Firefly');btn('Got it')
             check('rehearsal.story.joRescue && !S.done.calib')
+        touch('rescue_monitor')
+        check('TS().x===1464 && TS().y===589')
     def crate(i):
         offset=e('rehearsal.story.cargoOffset||0')
         ids=[0,1,2,3,4,6,8,9,10]
@@ -212,7 +213,7 @@ def play(p,opts):
                     if i==3:photo(rid+'-gold')
                 last=case.locator('.ex-read').inner_text()
                 case.locator('.ex-rule').tap()
-                assert ('three Shield tasks' if rid=='shield' else 'three Engine tasks' if rid=='engine' else 'This is practice') in case.locator('.ex-read').inner_text()
+                assert ('three Shield tasks' if rid=='shield' else 'three Engine tasks' if rid=='engine' else 'After three tasks') in case.locator('.ex-read').inner_text()
                 if rid=='shield':photo('rule')
                 btn('Back to comparison')
                 assert case.locator('.ex-read').inner_text()==last
@@ -465,7 +466,7 @@ def play(p,opts):
                     p.locator('#cardbook').tap()
                     p.locator(f'.gmqc-tile[data-o="{count-1}"]').first.tap()
                     p.get_by_text('How you got it',exact=True).wait_for()
-                    assert 'For repairing Shuttle 3’s shield at the Arrival Dock.' in p.locator('body').inner_text()
+                    assert 'For repairing the Firefly’s shield at the Arrival Dock.' in p.locator('body').inner_text()
                     photo('book')
                     p.locator('#gmqc-back').tap()
                     p.locator('#gmqc-close').tap()
@@ -517,7 +518,7 @@ def play(p,opts):
             photo('four-waves');progress(jobs.index('battle')+1)
             if not opts.grid_first:grid_task()
             room('shield')
-            print('PASS Shuttle 3 repair, four waves and first grid', 'without notices on prior guest' if opts.prior else 'with all three notices')
+            print('PASS Firefly repair, four waves and first grid', 'without notices on prior guest' if opts.prior else 'with all three notices')
             if not opts.prior:
                 def coach():
                     person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
@@ -633,7 +634,7 @@ def play(p,opts):
             if not opts.previous:
                 touch('calib')
                 assert 'This is your ship' in p.locator('#cardtext').inner_text()
-                assert not p.get_by_role('button',name='Help Shuttle 3',exact=True).count()
+                assert not p.get_by_role('button',name='Help the Firefly',exact=True).count()
                 btn('Leave')
             pad();photo('call');btn('Repair shield');stage('find')
             levels=state()['levels']
@@ -693,7 +694,7 @@ def play(p,opts):
             assert p.locator('.sr-pass').count()==5
             btn('Test again')
             assert p.locator('.sr-main').is_disabled()
-            assert 'Shuttle 3 is safe' not in p.locator('.sr').inner_text()
+            assert 'The Firefly is safe' not in p.locator('.sr').inner_text()
             btn('Back to dock');reward()
             assert e('S.cards.map(c=>c.id)')==cards
             print('PASS five sections, exit during replay, same award')
@@ -1188,7 +1189,7 @@ def play(p,opts):
             check('document.querySelector(".deck-zoom:not(#deckMap)").ariaPressed==="true"')
             photo('zoom')
             edge(1248,389);photo('zoom-jo');btn('Leave')
-            edge(1444,221);photo('zoom-note');finish_text()
+            edge(1474,205);photo('zoom-note');finish_text()
             edge(1581,750);photo('zoom-nose')
             check('TS().x===1040 && TS().y===819')
             btn('Leave')
@@ -2200,7 +2201,7 @@ if __name__=='__main__':
     args.add_argument('html',type=Path)
     args.add_argument('journey',choices=['engine','exhibits','photos','sandwich','cargo','qualify','shuttle','cannons','day','air','alloc','signal','fuel','stars','stars-direct','heat','heat-direct','plugs','plug-direct','target','target-other','target-time','racks','circuit','flight','passage','people','keys','jo','past','boxes','arrays','cradle','oldfloor','repair','vent','solo','pair','waves','share','mat','deal'])
     args.add_argument('--leave-before-test',action='store_true',help='In qualify, leave as soon as the shield is full and check credit after reloading')
-    args.add_argument('--grid-first',action='store_true',help='In qualify, restore the grid before visiting Shuttle 3')
+    args.add_argument('--grid-first',action='store_true',help='In qualify, restore the grid before helping the Firefly')
     args.add_argument('--standard',action='store_true',help='In qualify, take Standard without the optional lesson')
     args.add_argument('--prior',action='store_true',help='Compare earlier controls or the guest before Shield notices')
     args.add_argument('--previous',type=Path,help='Start the cannons, shuttle, waves or grid route in this archived station guest')

@@ -63,7 +63,7 @@ function repairPicture(m,action=''){
      </g>`;
    }).join('');
  }
- return `<svg class="sr-dial ${action==='send'?'sr-charge':''}" viewBox="0 0 420 400" role="group" aria-label="Shuttle 3 and its five shield sections">
+ return `<svg class="sr-dial ${action==='send'?'sr-charge':''}" viewBox="0 0 420 400" role="group" aria-label="The Firefly and its five shield sections">
  <defs>
   ${[['blue','#205b86','#11395d'],['weak','#9c3f44','#512339'],['held','#ffe795','#ffb84e'],['full','#127969','#113d50'],['stone','#c09471','#594462'],['fin','#5fd7e6','#20618e']].map(([id,a,b])=>`<linearGradient id="sr-${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
   <linearGradient id="sr-metal"><stop stop-color="#6188ac"/><stop offset=".27" stop-color="#f2f8ff"/><stop offset=".5" stop-color="#fff6df"/><stop offset="1" stop-color="#668fae"/></linearGradient>

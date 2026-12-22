@@ -50,7 +50,7 @@ function missionText(){
 function nextStep(){
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const lastEngine=S.kisLastPart==='Engine Core';
- if(a.added&&b.added)return 'You added both of today’s parts! That’s 2 of 5. Try them at the dock or explore the other bays.';
+ if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
  if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
  if(a.choice&&!a.added)return shieldReport();
  if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
@@ -133,7 +133,7 @@ function courseEntry(box){
  const list=window.document.createElement('section');
  list.className='kis-course';
  const total=window.document.createElement('strong');
- total.textContent=engineCourse.state().count+' of 5 parts added · Today’s two parts';
+ total.textContent=engineCourse.state().count+' of 5 parts added';
  list.append(total);
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],

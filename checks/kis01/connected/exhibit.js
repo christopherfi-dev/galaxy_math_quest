@@ -165,14 +165,14 @@ function showExhibit(system){
  const info=dialog.querySelector('.ex-rule');
  const course=system==='Engine Core'?engineCourse:system==='Shield'?shieldCourse:null;
  const report=system==='Engine Core'?engineReport:shieldReport;
- const label=course?.state().choice?'About my part':course?.count()===3?'Where do I get mine?':course?'How can I earn one?':'Can I earn this today?';
+ const label=course?.state().choice?'About my part':course?.count()===3?'Where do I get mine?':course?'How can I earn one?':'How do I choose?';
  let comparison=read.innerHTML;
  function explain(open){
    info.setAttribute('aria-expanded',String(open));
    info.textContent=open?'Back to comparison':label;
    if(open){
      const a=course?.state();
-     if(!course)read.textContent='This is practice. Today you can earn the Engine Core and Shield Generator.';
+     if(!course)read.textContent='After three tasks, you can take the Standard part or try the Lucky Draw.';
      else if(a.choice)read.textContent=report();
      else if(a.boosted)read.textContent='Your new draw has '+a.bag[3]+' gold cards out of 10. See Coach Rae to choose Standard or draw once.';
      else if(course.count()===3)read.textContent=report()+' You can take Standard or try one Lucky Draw.';

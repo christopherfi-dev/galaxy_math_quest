@@ -1,0 +1,7 @@
+Lesson 390 660 [['Why train here?', True], ['How do I earn an engine?', True], ['What about my shield?', True], ['Back', True], ['Leave', True]]
+Lesson 320 568 [['Why train here?', True], ['How do I earn an engine?', True], ['What about my shield?', True], ['Back', True], ['Leave', True]]
+Lesson 375 620 [['Why train here?', True], ['How do I earn an engine?', True], ['What about my shield?', True], ['Back', True], ['Leave', True]]
+Lesson 844 390 [['Why train here?', True], ['How do I earn an engine?', True], ['What about my shield?', True], ['Back', True], ['Leave', True]]
+Lesson 390 844 [['Why train here?', True], ['How do I earn an engine?', True], ['What about my shield?', True], ['Back', True], ['Leave', True]]
+monitor before and after Got it {'x': 251.78399658203125, 'y': 155.92599487304688, 'width': 44.615997314453125, 'height': 32.7860107421875} {'x': 251.78399658203125, 'y': 155.92599487304688, 'width': 44.615997314453125, 'height': 32.7860107421875}
+PASS small screen with reduced motion, monitor and pilot

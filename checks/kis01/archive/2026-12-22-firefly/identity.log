@@ -1,0 +1,9 @@
+mine This is your ship, Kind Moon. It needs five parts to fly. Talk to Jo by the back door for your Shield training.
+wing This is your ship, Kind Moon. A small door is under the wing.
+PASS paper above the monitor
+jo Jo says, “A rock hit the shield on a little spaceship called the Firefly. It’s still out in space. The pilot needs our help!”
+training “You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.”
+directions Jo says, “See the monitor behind me? Tap the glowing screen with the little spaceship to talk to the pilot.”
+radio The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+return The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+PASS named hull and wing, positions, help, reload, no early credit

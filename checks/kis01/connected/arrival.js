@@ -17,28 +17,32 @@ function rescueStarted(){
  return !!(s.joRescue||S.done.calib||repair.phase!=='find');
 }
 function rescueClue(){
- return rescueStarted()?'Tap Jo at the Arrival Dock to use her computer and help Shuttle 3.':
+ return rescueStarted()?'Tap the glowing monitor behind Jo at the Arrival Dock to help the Firefly.':
    'Tap Jo by the back door at the Arrival Dock. A pilot has called for help!';
 }
 function talkToJo(){
  if(S.done.calib)return meetJo();
- if(rescueStarted())return inspectPad();
- say('Jo says, “A small spaceship called Shuttle 3 is out in space. A rock hit its shield! The pilot needs our help.”',[
+ if(rescueStarted())return pointToMonitor();
+ say('Jo says, “A rock hit the shield on a little spaceship called the Firefly. It’s still out in space. The pilot needs our help!”',[
    ['How can I help?',offerRescue,true],['Other questions',meetJo],leave]);
 }
 function offerRescue(){
- say('“You can fix the shield from here using my computer. This is part of your pilot training. One day you’ll need to fix your own shield.”',[
-   ['Help Shuttle 3',()=>{
+ say('“You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.”',[
+   ['Help the Firefly',()=>{
       s.joRescue=true;save();drawStatus();
-      inspectPad();
+      pointToMonitor();
    },true],['Maybe later',idle]]);
+}
+function pointToMonitor(){
+ say('Jo says, “See the monitor behind me? Tap the glowing screen with the little spaceship to talk to the pilot.”',[
+   ['Got it',idle,true],['Other questions',meetJo]]);
 }
 function meetJo(showCheck=true){
  const ship=['What was your first ship?',()=>say('“The Flying Pan! We made it out of two chairs.”',[
    ['Did it fly?',()=>say('“We pretended it could fly. My helmet was a pot!”',[['Back',meetJo],leave])],
    ['Who flew with you?',()=>say('“Pip and Nia. They got the two real helmets!”',[['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
- const lesson=['How can I fly my ship?',()=>say('“You’ll need five parts to fly. Today you can earn an Engine Core and a Shield Generator. Each takes three tasks.”',[
+ const lesson=['How can I fly my ship?',()=>say('“You need five parts to fly. Finish three tasks to earn each part.”',[
    ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
    ['How do I earn an engine?',()=>say(engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in Survey. Those are your three tasks.”',[['Back',meetJo],leave])],
    ['What about my shield?',()=>say(shieldClue(),[['Back',meetJo],leave])],
@@ -66,37 +70,37 @@ function meetJo(showCheck=true){
  // Remember the highest milestone even if the cadet has learnt the knock.
  // Keep both the souvenir and the radio conversation available.
  const a=shieldCourse.state(),b=engineCourse.state();
- const progress=b.added&&a.added?'“Two parts on your ship! Can you start the engine and test the shield?”':
+ const progress=b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
    b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
    b.added&&shieldCourse.count()===3?'“Your Engine Core is in place! Coach Rae has your shield in Shield Bay.”':
    b.added?'“Your Engine Core is in place! You can test it here on the pad.”':
    engineCourse.count()===3?'“You earned your Engine Core! Go see Pip in Engine Bay.”':
-   a.added?'“I saw your shield light up! It’ll stop rocks like the one that hit Shuttle 3.”':
+   a.added?'“I saw your shield light up! It’ll stop rocks like the one that hit the Firefly.”':
    a.choice?'“Let’s see that new shield! Tap your ship to add it.”':
    shieldCourse.count()===3?'“You earned your Shield Generator! See Coach Rae in Shield Bay.”':
-   S.done.calib&&S.done.grid?'“You fixed Shuttle 3 and started the backup! Can you stop a whole shower of rocks?”':
-   S.done.calib?'“Thanks for fixing Shuttle 3! Do you know how to keep a shield on during a repair?”':
-   S.done.grid?'“The backup is running! Can you help Shuttle 3? A rock hit its shield.”':
-   S.done.battle?'“You stopped those rocks! Can you fix the damage on Shuttle 3?”':'';
+   S.done.calib&&S.done.grid?'“You fixed the Firefly and started the backup! Can you stop a whole shower of rocks?”':
+   S.done.calib?'“Thanks for fixing the Firefly! Do you know how to keep a shield on during a repair?”':
+   S.done.grid?'“The backup is running! Can you help the Firefly? A rock hit its shield.”':
+   S.done.battle?'“You stopped those rocks! Can you fix the damage on the Firefly?”':'';
  // When Jo greets the cadet about the card, keep the ship news on a
  // separate turn. Even with every topic found, each page has five choices.
  if(choices.length)choices.push(['More questions',()=>say(card&&progress?progress:'“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
  else choices.push(ship,knock,lesson);
  if(showCheck&&S.done.calib){
    if(choices.length===4)choices.splice(0,4,['Other questions',()=>meetJo(false)]);
-   choices.unshift(['Check Shuttle 3',inspectPad]);
+   choices.unshift(['Check the Firefly',()=>say('Jo says, “Tap the monitor behind me. The green tick means the Firefly is safe.”',[['Got it',idle]])]);
  }
  const greeting=card?.line||progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
  say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 function inspectPad(){
- if(!rescueStarted())return talkToJo();
+ if(!rescueStarted())return say('The monitor is off. Talk to Jo beside it to find out who called for help.',[leave]);
  const full=ShuttleRepair.complete(repair);
  const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';
- const message=full?'Shuttle 3 is safe. All five sections of its shield are full.':
-   'Shuttle 3 calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”';
- say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],['Other questions',meetJo],leave]);
+ const message=full?'The Firefly is safe. All five sections of its shield are full.':
+   'The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”';
+ say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],leave]);
 }
 function inspectSharing(){
  const action=mat.done?'Look back':mat.seen?'Keep practising':'Try it';

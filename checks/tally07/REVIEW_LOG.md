@@ -4,10 +4,10 @@
 
 22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-- KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with Shuttle 3.
-- [KIS-01 · Meeting Shuttle 3](#meeting-shuttle-3), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
+- KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with the Firefly.
+- [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- [KIS-03 and KIS-10 · Shuttle 3 shield test](#shuttle-3-shield-test) awaits Marc’s replay.
+- [KIS-03 and KIS-10 · Shield test](#shuttle-3-shield-test) and [five-part wording](#the-firefly-monitor) await Marc’s replay.
 
 ## Earlier Tally record
 
@@ -1347,3 +1347,11 @@ No tasks moved. The Arrival Dock contains the cadet’s ship and Jo’s computer
 The player moved two units from each 15 to the 9, requested 20, sent four per section, saw the shield stop five rocks and saw 1 of 3 back at the dock. They noticed the reading pause, with no failed taps during repair. The pause is intentional. Awaiting Marc’s play.
 
 [Source 6dc19c0](https://github.com/christopherfi-dev/galaxy_math_quest/commit/6dc19c0deea2a9475244c063abd1d84b247caa45) · [Pages c165127](https://github.com/christopherfi-dev/galaxy_math_quest/commit/c165127c6d9c769d922248ce5ea7ec8cc60aba02) · [Live guest](../kis01/archive/2026-12-22-jo/live.log). Both public routes matched the archived guest. Only docs/kis-dev/index.html changed on Pages. A 390 × 844 browser reached the pilot through Jo after visiting the unnamed ship first. It went from 55 to 75 and saw all five marks on Test shield and Test again. [Other conversations](../kis01/archive/2026-12-22-jo/stories.log) remained available with the photo, souvenir and radio reply in different orders.
+
+### The Firefly monitor
+
+**22 December 2026 · KIS-01, KIS-02 and KIS-10 · Open.** [Evidence and replay steps](../kis01/archive/README.md#22-december-2026--the-firefly-monitor). Marc chose the Firefly as the name of the ship in space and asked to see the cadet walk to a glowing monitor. The previous guest opened the pilot call while talking to Jo. The wall monitor now has its own tap area and standing position. Before acceptance it sends the child to Jo. When the child accepts, a ship appears on blue with a gold glow. A steady light works with reduced motion. A green tick means the shield is full. The optional paper moved up slightly to make room. The room order, card ID, task and saved repair are unchanged.
+
+**Fresh AI visitor, 390 × 844.** After reloading past a local startup error (an invalid target name, corrected before publication), the player used only screenshots and taps. They noticed Jo’s label, found the lit monitor obvious, knew a rock had hit the Firefly, shared 35 with the keypad, saw five hits and recognised 1 of 3 on returning to the dock. They hesitated at the reading delay and saw the room move when the dialogue closed. Kept Marc’s reading pause. Reserved the caption space to stop the movement and checked the monitor position before and after Got it. These were AI and browser checks, with no pupil or physical phone test.
+
+**Five parts.** The earlier wording sounded like a daily limit. Removed that wording in the opening, Jo’s explanation, My Ship, mission and part displays. The five-part rule is independent of the current two award paths. No new award paths were added. On a short portrait screen the five choices could run outside the visible card. Checked all five buttons at 320 × 568, 375 × 620, 390 × 660, 390 × 844 and 844 × 390 after giving longer lists more space.

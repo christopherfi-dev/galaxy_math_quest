@@ -133,7 +133,7 @@ function kisNames(first=false){
   kisPage(`<div class="kis-kicker">KIS Station · Arrival Dock</div>
     <div class="kis-ship"><img alt="Your orange ship" src="${roomArt.dockShip}"></div>
     <section><h2>${first?'Jo says, “This ship is yours!”':S.ship?'The '+esc(S.ship):'Your ship'}</h2>
-      <p>${first?'Your ship needs five parts to fly. Today you can earn the Engine Core and Shield Generator. Each takes three tasks.</p><p>What will you name your ship?':S.ship?'Which name do you want to paint on the side?':'What will you call it?'}</p></section>
+      <p>${first?'Your ship needs five parts to fly. Complete three tasks to earn each part.</p><p>What will you name your ship?':S.ship?'Which name do you want to paint on the side?':'What will you call it?'}</p></section>
     <div class="kis-row names" aria-live="polite">${offers.map((n,i)=>`<button data-ship="${i}">${esc(n)}</button>`).join('')}</div>
     <div class="kis-row"><button id="shipmore">Show me three more</button>
       <button id="leave">${S.ship?'Keep my name':'Later'}</button></div>`);

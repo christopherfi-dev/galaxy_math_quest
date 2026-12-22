@@ -61,3 +61,19 @@
 #stationMap .dm-where small{display:block;color:#c0e5ff;text-align:center;font-size:.93em;margin-top:3px}
 #stationMap .dm-where{text-align:center}
 #partsbox .kis-course{display:grid} #partsbox .kis-course>div{display:flex;align-items:center;gap:10px} #partsbox .kis-course>div+div{padding-top:10px;border-top:1px solid #476477}
+
+@media (prefers-reduced-motion:no-preference){
+  .fixture .rescue-pulse{animation:kis-monitor-glow 1.55s ease-in-out infinite alternate}
+  @keyframes kis-monitor-glow{from{opacity:.38}to{opacity:1}}
+}
+
+/* Keep the dock still while the reading card borrows the words from the log.
+   A short portrait phone needs room for all five conversation choices. */
+@media (orientation:portrait) and (max-width:600px){
+  body:not(.desk) .console:has(#tallyview[data-arrival-dock]) > .log{
+    box-sizing:border-box;height:min(8.4em,26dvh);
+  }
+  body #roomReading #card:has([data-tb="3"]){
+    bottom:clamp(0px,calc(100dvh - 475px),34dvh);
+  }
+}

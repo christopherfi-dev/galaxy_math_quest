@@ -47,7 +47,7 @@ test('A submitted repair survives a return before Test or the reveal. Help and c
  assert.match(entry.result,/1 correction · help opened/);
  const [card]=snapshot.cards;
  assert.equal(card.task,'calib');
- assert.match(card.why,/Shuttle 3.*Arrival Dock/);
+ assert.match(card.why,/Firefly.*Arrival Dock/);
  assert.equal(card.st,1);
  assert.equal(cards.unseen(snapshot.cards)[0],card);
  assert.ok(cards.starterPack(snapshot.packSeed).includes(card.id));
@@ -322,4 +322,17 @@ test('Old Engine task names do not create a duplicate card or log when recovered
  e.credit(motor);
  assert.equal(s.cards.length,3);
  assert.equal(s.log.length,3);
+});
+
+test('A Shuttle 3 card without a task tag still counts after the Firefly rename',()=>{
+ const pilot=empty();
+ practice(pilot).course.credit({calib:true},{calib:{levels:[17,17,17,17,17]}});
+ const [card]=pilot.cards;
+ delete card.task;
+ card.why='For repairing Shuttle 3’s shield at the Arrival Dock.';
+ const previous=copy(pilot.cards);
+ const {course,reveals}=practice(pilot);
+ course.credit({calib:true});
+ assert.deepEqual(copy(pilot.cards),previous);
+ assert.deepEqual(reveals,[]);
 });

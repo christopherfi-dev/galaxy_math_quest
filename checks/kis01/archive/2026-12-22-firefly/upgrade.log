@@ -1,0 +1,21 @@
+MATCH http://localhost:8964/flight/ 17461152 0d35df01d1636cc78292bd5d1f1c1b3a33a683e7da649804c55712d462642295
+PASS 390 x 844, Repair shield Shield repair
+Help
+Total energy
+65
+9
+15
+13
+15
+13
+03
+
+Shuttle 3 came through the asteroid belt. A rock hit its shield!
+
+Tap the weakest section.
+
+Back to dock
+PASS correct total and pilot reply 65 Shuttle 3 needs 85 units for full power. It has 65.
+PASS walked to monitor The Firefly is safe. All five sections of its shield are full.
+PASS previous guest to monitor and Check shield, same card
+PASS Test again five marks, safe result [17, 17, 17, 17, 17]

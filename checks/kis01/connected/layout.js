@@ -3,7 +3,7 @@
 const layout={
  dock:{wing:[1331,759,120,91,1040,819],dockvent:[389,90,160,122,525,532],
    locker:[386,218,155,214,585,550],stack:[560,175,264,264,680,550],
-   note:[1405,160,157,132,1470,520],loose:[574,670,182,158,840,795],
+   note:[1406,146,135,102,1470,520],loose:[574,670,182,158,840,795],
    calib:[1160,597,456,308,1040,819],jo:[1195,291,131,232,1108,535]},
  mess:{fridge:[396,114,195,331,585,555],bea:[624,152,192,279,702,552],
    mine:[867,273,154,155,1080,554],mugs:[1049,196,323,235,1230,540],
@@ -82,6 +82,9 @@ function floorPlan(){
    };
    if(id==='dock'){
      dockBlocks(r);
+     // The wall screen has its own approach, between Jo and the side door.
+     r.spots.push({id:'rescue_monitor',name:'monitor',words:['screen','computer'],
+       box:[1328,250,1616,507],stand:[1464,589],face:'back',text:'Jo’s monitor'});
      const [,y,w,h]=layout.dock.loose;
      r.spots.push({id:'pushed',name:'crate on the floor',words:['crate'],text:'The crate is beside the steps.',
        when:()=>!!s.moved,box:[crateLeft,y,crateLeft+w,y+h],stand:[470,617],face:'front'});
@@ -107,7 +110,7 @@ function floorPlan(){
      const originalLabel=original.spots.find(p=>p.id===key)?.name.toLowerCase();
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
      // The name tag is also a target. Leave the rear door and note clear.
-     if(key==='jo'){p.box=[1158,168,1371,529];p.words=['pilot','computer']}
+     if(key==='jo'){p.box=[1158,168,1326,529];p.words=['pilot']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
      if(key==='stack')p.words=['boxes','stack','crates'];
@@ -147,7 +150,7 @@ function floorPlan(){
      if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'Sal left a jar here. Tap it if you want to ask about the island.';
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
-     if(['nav','power','weapons','launch'].includes(s.room))return 'You can practise here. '+missionText();
+     if(['nav','power','weapons','launch'].includes(s.room))return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};
