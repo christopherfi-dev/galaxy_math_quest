@@ -116,7 +116,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
    $('.exit').classList.toggle('gold',!!pending);
    advance.classList.toggle('gold',!pending);
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
-   if(waiting){say('Tap the ODD codes. Let our ships pass.');return}
+   if(waiting){say('Tap the ODD codes. Use the gold button to finish each group.');return}
    if(grid.open){
      space.innerHTML=rangePicture(grid,false,shot);
      say(won&&award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:
@@ -149,7 +149,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
          space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
-       notice='Hit! '+grid.nums[id]+' is odd.';
+       notice='Hit! '+grid.nums[id]+' is odd. Only ships left? Tap “Let the rest pass”.';
        if(deadline)grid.remaining=Math.max(0,deadline-performance.now());
        write(grid);update();
        if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
@@ -168,7 +168,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
    space.classList.toggle('retry',!!grid.mistake);
    advance.textContent=grid.mistake?'Try this group again':hits?'Let the rest pass':'Let them pass';
    showTime();
-   say(grid.mistake||notice||'If every code is even, let the whole group pass.',!!grid.mistake);
+   say(grid.mistake||notice||'All EVEN codes? Tap “Let them pass”.',!!grid.mistake);
  }
  function begin(on){
    ready=false;grid.timed=timed=on;write(grid);render();

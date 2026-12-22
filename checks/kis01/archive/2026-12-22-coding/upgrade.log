@@ -1,0 +1,190 @@
+second Nia
+Zoom +
+Map
+Weapons Bay
+Weapons · 2 of 3 tasks complete. You passed Target Practice and earned a battle card!
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Target Practice passed! Tap the model beside Nia and fire both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+before-test Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Target Practice passed! Tap the model beside Nia and fire both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “You passed Target Practice! Each cannon has 16 points. Try both on the model. Your ammo is ready too.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+Why 32 to 40 points?
+What should I watch?
+Leave
+passed ★
+Zoom +
+Map
+Launch Bay
+Both practice cannons hit their targets.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Nia’s safety test
+Passed
+
+You kept our ships safe! Both practice cannons are ready.
+
+Both shots hit their targets. You got two gold stars!
+
+Practise again
+Read to me
+Back to Launch Bay
+Fire again
+congratulations ★
+Zoom +
+Map
+Launch Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 3 of 3. Congratulations! See Nia in Weapons Bay to choose your Weapons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Weapons · 3 of 3 tasks complete. You earned the Weapons Coding battle card! Congratulations! See Nia in Weapons Bay to choose your Weapons.
+
+Get ready…
+nia Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 3 of 3. Congratulations! See Nia in Weapons Bay to choose your Weapons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.”
+
+Choose my Weapons
+Why did I earn them?
+Other questions
+Leave
+why-earned Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 3 of 3. Congratulations! See Nia in Weapons Bay to choose your Weapons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“If one cannon runs out, your ship turns. You kept both firing together. And you knew when to stop so our ships could get home.”
+
+Back to Nia
+Leave
+compare 390 625 [0, 0, 0]
+compare 768 1024 [0, 0, 0]
+compare 820 1180 [0, 0, 0]
+compare 1024 704 [0, 0, 0]
+compare 1180 820 [0, 0, 0]
+draw ns Bay
+Nia says, “You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.”
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 3 of 3. Congratulations! See Nia in Weapons Bay to choose your Weapons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+?
+?
+?
+?
+LUCKY DRAW!
+Standard Arsenal
+In a card battle · 10 HP · 10 AP
+Saved for your ship.
+Tap your ship at the Arrival Dock to add this part.
+Back to the bay
+choice 390 625 [0, 0, 0]
+choice 768 1024 [0, 0, 0]
+choice 820 1180 [0, 0, 0]
+choice 1024 704 [0, 0, 0]
+choice 1180 820 [0, 0, 0]
+ship Cadet Sam
+Jo
+Zoom +
+Map
+Arrival Dock
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 3 of 3. Tap your orange ship at the Arrival Dock to add your Weapons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+This is your ship. You can name it in My Ship. Nia sent the Standard Arsenal. Fit both cannons to your ship?
+
+Add Weapons
+More options
+Leave
+fit 390 625 [0, 0, 0]
+fit 768 1024 [0, 0, 0]
+fit 820 1180 [0, 0, 0]
+fit 1024 704 [0, 0, 0]
+fit 1180 820 [0, 0, 0]
+test Cadet Sam
+Jo
+Zoom +
+Map
+Arrival Dock
+Both practice lights are on! Your ship stayed straight.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons fitted. Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Both practice lights are on! Your ship stayed straight.
+
+1 of 5 parts added
+In card battles, your Weapons give you 10 attack points.
+Test again
+Leave
+fitted Jo
+Cadet Sam
+Zoom +
+Map
+Arrival Dock
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons fitted. Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+PASS {'i': 1, 'how': 'safe'}

@@ -1,0 +1,7 @@
+# Weapons Coding · independent AI visit · 22 December 2026
+
+A fresh AI player used [28c2fa62](https://github.com/christopherfi-dev/galaxy_math_quest/commit/28c2fa62c95409fee31dd9ff25f14aa35238d805) at 1024 × 768 in Chromium with a synthetic guest. The player received the game name, task and room, a request to revisit, and instructions for sending taps and looking at screenshots. No directions, hints, solutions or game code were supplied. The interface ran in the shared workspace with instructions to use only the screenshots. [Actions](taps.tsv) · [Start](000.jpg) · [Launch Bay](007.jpg) · [First choice](008.jpg) · [Result](018.jpg) · [Return](021.jpg)
+
+The first tap chose the second cadet. In Launch Bay the player tapped the bullseyes, wondering whether the padlock meant the activity was closed. The player chose no timer, paused motion, chose 29 first and used the last digit to decide. The player understood the reason for distinguishing ships from targets and reported no guesses. There was a moment of uncertainty about automatic group changes. The player spotted the pass button, let the whole last group go by, tested both cannons and received two stars, one Weapons mark and Ten-Tile Wall. Returning showed Passed, both stars and the next job in Weapons Bay.
+
+We named the padlock in the room prompt and explained the button that finishes each group. The subsequent touch test includes the timed route. Separate scripted checks cover timeout, card recovery, Nia and fitting the part. No student took part.

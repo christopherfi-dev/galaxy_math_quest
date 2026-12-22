@@ -60,9 +60,11 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state,reward):
     btn('Pause motion');x=positions();p.wait_for_timeout(320)
     assert positions()==x
     btn('Move targets')
+    btn('Use timer')
     counts=[]
     for i in range(6):
         assert state()['round']==i
+        assert state()['timed'] and p.locator('.seconds').inner_text() in ('15 s left','14 s left','13 s left')
         total=sum(n%2 for n,b in group())
         counts.append(total)
         if not total:inspect('no-shot')
@@ -82,4 +84,4 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state,reward):
     assert p.evaluate('S.cards.length===1&&S.done.drones')
     btn('Fire again');btn('Back to Launch Bay');stand()
     assert p.evaluate('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
-    print('Passed groups',counts,'and replay. Both stars, one card, no launch or part credit.')
+    print('Passed timed groups',counts,'and replay. Both stars, one card, no launch or part credit.')

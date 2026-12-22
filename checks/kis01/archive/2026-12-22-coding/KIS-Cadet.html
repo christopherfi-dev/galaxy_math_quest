@@ -27784,7 +27784,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
    $('.exit').classList.toggle('gold',!!pending);
    advance.classList.toggle('gold',!pending);
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
-   if(waiting){say('Tap the ODD codes. Let our ships pass.');return}
+   if(waiting){say('Tap the ODD codes. Use the gold button to finish each group.');return}
    if(grid.open){
      space.innerHTML=rangePicture(grid,false,shot);
      say(won&&award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:
@@ -27817,7 +27817,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
          space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
-       notice='Hit! '+grid.nums[id]+' is odd.';
+       notice='Hit! '+grid.nums[id]+' is odd. Only ships left? Tap “Let the rest pass”.';
        if(deadline)grid.remaining=Math.max(0,deadline-performance.now());
        write(grid);update();
        if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
@@ -27836,7 +27836,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
    space.classList.toggle('retry',!!grid.mistake);
    advance.textContent=grid.mistake?'Try this group again':hits?'Let the rest pass':'Let them pass';
    showTime();
-   say(grid.mistake||notice||'If every code is even, let the whole group pass.',!!grid.mistake);
+   say(grid.mistake||notice||'All EVEN codes? Tap “Let them pass”.',!!grid.mistake);
  }
  function begin(on){
    ready=false;grid.timed=timed=on;write(grid);render();
@@ -32737,7 +32737,9 @@ function nextStep(){
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
- if(s.room==='launch'&&!S.done.drones)return 'Tap the practice cannons on the right for Nia’s safety test.';
+ if(s.room==='launch'&&!S.done.drones)return s.cannon?.open?
+   'Tap the green V on the right to test both cannons.':
+   'Tap the padlock on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
  if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. Tap your ship at the Arrival Dock to test them.';
  const lastEngine=S.kisLastPart==='Engine Core';
@@ -32769,6 +32771,13 @@ function shieldClue(){
  if(!S.done.battle)return 'Can you stop the rocks? Look for the rock screen in Shield Bay.';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
 }
+function weaponsNews(n){
+ const unseen=task=>S.cards.some(c=>c.task===task&&c.unseen);
+ if(n===3)return (unseen('drones')?'You earned the Weapons Coding battle card! ':'You earned a battle card! ')+weaponsReport();
+ if(unseen('drones'))return 'You passed Weapons Coding and earned a battle card! '+weaponsReport();
+ if(unseen('target'))return 'You passed Target Practice and earned a battle card!';
+ return 'You earned a battle card for packing the ammo!';
+}
 function announceAward(){
  if(!S.kisShield?.notice&&!S.kisEngine?.notice&&!S.kisWeapons?.notice)return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
@@ -32783,9 +32792,7 @@ function announceAward(){
  const part=weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const targetCard=S.cards.some(c=>c.task==='target'&&c.unseen);
- const codingCard=S.cards.some(c=>c.task==='drones'&&c.unseen);
- const news=weapons?(n===3?(codingCard?'You earned the Weapons Coding battle card! ':'You earned a battle card! ')+weaponsReport():codingCard?'You passed Weapons Coding and earned a battle card! '+weaponsReport():targetCard?'You passed Target Practice and earned a battle card!':'You earned a battle card for packing the ammo!'):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
