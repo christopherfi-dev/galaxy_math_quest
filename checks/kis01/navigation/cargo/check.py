@@ -62,7 +62,7 @@ if __name__=='__main__':
     fits=[]
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
-        for w,h in [(390,844),(1024,768),(320,568),(844,390),(375,667),(768,1024)]:
+        for w,h in [(390,844),(1024,768),(320,533),(320,568),(844,390),(375,667),(768,1024)]:
             play(browser,opts,w,h)
         browser.close()
     assert not fits,fits

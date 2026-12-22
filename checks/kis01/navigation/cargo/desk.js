@@ -36,13 +36,13 @@ function mountCargo(root,m,{write,leave,replay,check,course,manifest: C=CargoLif
    if(done)swap.textContent='7 crates · 30 tons'+(course?' · Navigation '+course.count()+' of 3 tasks complete':'');
    else if(missing.length){
      const need=missing.length===2?'both starred crates':C.crates[missing[0]][0].toLowerCase();
-     swap.textContent=(full?'Swap in ':'Still needed · ')+need+'.';
+     swap.textContent=(full?'Swap in ':'Add ')+need+'.';
    }
    else if(a){
      // Only a previously checked load can anchor the comparison.
      const terms=(a.off?' − '+a.off:'')+(a.on?' + '+a.on:'');
      swap.textContent=terms?'New load · '+a.before+terms+' = ?':'Last load · '+a.before+' tons';
-   }else swap.textContent=full?'Add the weights on the lift.':'Both stars aboard! Add '+(C.capacity-m.load.length)+' more.';
+   }else swap.textContent=full?'Add the weights on the lift.':'Both starred crates loaded! Add '+(C.capacity-m.load.length)+' more.';
    notice.textContent=message;
    $('#cl-total').textContent=m.total||'?';
    hint.hidden=done;

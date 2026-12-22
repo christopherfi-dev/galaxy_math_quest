@@ -47,8 +47,7 @@ function visitSal(crew,answers){
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
    const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
    salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the trolley on the right.”':line,[
-     ['Why the stars?',reply(cargoLine)],
-     ['Why 30 tons?',reply(liftBalance)],
+     ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['Why 30 tons?',reply(liftBalance)],...back])],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],

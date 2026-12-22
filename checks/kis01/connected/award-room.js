@@ -25,7 +25,7 @@ function navigationReport(){
 }
 function navigationClue(){
  const a=navigationCourse.state();
- if(a.added)return 'Your Navigator is fitted. Go down from Navigation Bay to Power Bay.';
+ if(a.added)return 'Your Navigator is fitted. '+(s.room==='dock'?'Go right to Navigation Bay, then down to Power Bay.':'Go down to Power Bay.');
  if(navigationCourse.count()===3)return navigationReport();
  if(!S.done.cargo&&(S.done.fuel&&S.done.hop||s.load?.length))
    return 'Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.';

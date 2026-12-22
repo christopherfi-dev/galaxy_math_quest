@@ -1,0 +1,359 @@
+nav ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+sal  +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go. Tap the trolley on the right.”
+
+Cargo lift
+What about Scout?
+Where do I start?
+Why test five routes?
+What if I run out?
+About the island
+Leave
+stars ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go.”
+
+Why 30 tons?
+Ask Sal again
+Leave
+brief Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go. Load 7 crates weighing exactly 30 tons.”
+
+Load the lift
+Why 30 tons?
+Leave
+lift 320 533 [0, 0, 0]
+lift 390 625 [0, 0, 0]
+lift 768 1024 [0, 0, 0]
+lift 820 1180 [0, 0, 0]
+lift 1024 704 [0, 0, 0]
+lift 1180 820 [0, 0, 0]
+weights [3, 3, 7, 5, 6, 4, 4, 4, 2, 2, 3]
+help 320 533 [0, 29, 0]
+help 390 625 [0, 0, 0]
+help 768 1024 [0, 0, 0]
+help 820 1180 [0, 0, 0]
+help 1024 704 [0, 0, 0]
+help 1180 820 [0, 0, 0]
+missing0 
+☰
+Cargo lift
+Help
+
+Spare parts fix Voltara’s power tower. Power cells start it again.
+
+You must load both ★ crates. 7 crates in all, exactly 30 tons.
+Food
+3 tons
+✓
+Air filters
+3 tons
+✓
+Science kit
+7 tons
+✓
+Water
+5 tons
+✓
+Radio
+6 tons
+✓
+Spare parts
+★
+4 tons
+Wheels
+4 tons
+✓
+Power cells
+★
+4 tons
+Suits
+2 tons
+✓
+Charts
+2 tons
+Extra food
+3 tons
+On lift
+7 / 7
+Swap in both starred crates.
+My total
+30
+tons
+1
+2
+3
+4
+5
+6
+7
+8
+9
+⌫
+0
+Clear
+
+Put both starred crates on the lift.
+
+Leave
+Weigh
+missing5 ctions ▾
+☰
+Cargo lift
+Help
+
+Spare parts fix Voltara’s power tower. Power cells start it again.
+
+You must load both ★ crates. 7 crates in all, exactly 30 tons.
+Food
+3 tons
+✓
+Air filters
+3 tons
+✓
+Science kit
+7 tons
+✓
+Water
+5 tons
+✓
+Radio
+6 tons
+✓
+Spare parts
+★
+4 tons
+✓
+Wheels
+4 tons
+Power cells
+★
+4 tons
+Suits
+2 tons
+✓
+Charts
+2 tons
+Extra food
+3 tons
+On lift
+7 / 7
+Swap in power cells.
+My total
+30
+tons
+1
+2
+3
+4
+5
+6
+7
+8
+9
+⌫
+0
+Clear
+
+Put both starred crates on the lift.
+
+Leave
+Weigh
+missing7 ctions ▾
+☰
+Cargo lift
+Help
+
+Spare parts fix Voltara’s power tower. Power cells start it again.
+
+You must load both ★ crates. 7 crates in all, exactly 30 tons.
+Food
+3 tons
+✓
+Air filters
+3 tons
+✓
+Science kit
+7 tons
+✓
+Water
+5 tons
+✓
+Radio
+6 tons
+✓
+Spare parts
+★
+4 tons
+Wheels
+4 tons
+Power cells
+★
+4 tons
+✓
+Suits
+2 tons
+✓
+Charts
+2 tons
+Extra food
+3 tons
+On lift
+7 / 7
+Swap in spare parts.
+My total
+30
+tons
+1
+2
+3
+4
+5
+6
+7
+8
+9
+⌫
+0
+Clear
+
+Put both starred crates on the lift.
+
+Leave
+Weigh
+wrong 320 533 [0, 29, 0]
+wrong 390 625 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+loaded 320 533 [0, 0, 0]
+loaded 390 625 [0, 0, 0]
+loaded 768 1024 [0, 0, 0]
+loaded 820 1180 [0, 0, 0]
+loaded 1024 704 [0, 0, 0]
+loaded 1180 820 [0, 0, 0]
+card Sal
+30 t
+Zoom +
+Map
+Navigation Bay
+See Sal for your Navigator.
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 3 of 3. Talk to Sal in Navigation Bay to choose your Navigator.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+offer Sal
+30 t
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 3 of 3. Talk to Sal in Navigation Bay to choose your Navigator.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Congratulations! You planned a route, mapped Scout’s trail and packed the tower supplies. Choose a Navigator to guide your ship to Voltara.”
+
+Choose my Navigator
+Other questions
+Leave
+choice our Navigator.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Sal · 3 of 3 tasks complete
+Choose your Navigator
+Later
+Astrolabe Navigator
+5 HP · 5 AP
+Standard Navigator
+15 HP · 5 AP
+Celestial Cartographer
+25 HP · 0 AP
+Cosmic Navigator
+20 HP · 10 AP
+In battle, HP helps you last longer. AP helps you hit harder.
+Tap a Navigator to compare. Choose once using the buttons below.
+Take Standard or draw once. You might gain or lose HP or AP. Gold wins the Cosmic Navigator.
+Take Standard
+Lucky Draw
+spin ngratulations! You planned a route, mapped Scout’s trail and packed the tower supplies. Choose a Navigator to guide your ship to Voltara.”
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 3 of 3. Talk to Sal in Navigation Bay to choose your Navigator.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+?
+?
+?
+?
+LUCKY DRAW!
+Celestial Cartographer
+In a card battle · 25 HP · 0 AP
+Saved for Comet.
+Tap your ship at the Arrival Dock to add this part.
+Watch again
+Back to the bay
+Traceback (most recent call last):
+  File "/workspace/galaxy_math_quest/checks/kis01/archive/2026-12-22-cargo/test.py", line 112, in <module>
+    for i in range(4):
+            ^^^^^^^^^^^
+AssertionError

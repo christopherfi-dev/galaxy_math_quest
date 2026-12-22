@@ -79,7 +79,9 @@ function art(type,s){
  case 'lock':return path(s.cannon?.open?'M28 50V25A22 20 0 0 1 72 25':'M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+(s.cannon?.open?label(50,84,'V',44):many(9,i=>circle(29+i%3*21,50+18*Math.floor(i/3),5,ink)));
  case 'drawer':return rect(1,1,98,98,blue)+rect(8,11,84,77,s.drawer?ink:'#b57646')+(s.drawer?(t.chart?'':at(23,13,.62,sky)):rect(24,41,52,13,ink));
  case 'gauge':return rect(8,1,84,98,blue)+circle(50,39,30,white)+path('M50 40L68 18','none',red,5)+circle(50,40,5,ink)+rect(21,78,58,10,ice);
- case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
+ case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?
+   rect(17,13,76,53,ink,7,ice,3)+path('M43 27l9 9 13-16','none',ice,5)+label(55,56,'30 t',19,ice):
+   many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
  case 'rocks':return rect(1,1,98,98,ink,6,blue,4)+many(12,i=>circle(15+23*(i%4),20+29*Math.floor(i/4),9,'#d58450',paper,1));
  case 'grid':return rect(0,0,100,100,blue)+many(6,i=>bolt(19+i%3*31,27+45*Math.floor(i/3)));
  case 'grate':return rect(0,0,100,100,ink,9,blue,4)+(!s.up?at(37,27,.58,card):'')+

@@ -74,6 +74,12 @@ def play(p,opts):
         ids=[0,1,2,3,4,6,8,9,10]
         if i in ids:i=ids[(ids.index(i)-offset)%len(ids)]
         p.locator('#load button,.cl [data-crate]').nth(i).tap()
+    def start_cargo():
+        touch('cargo')
+        if p.get_by_text('Load the lift',exact=True).is_visible():btn('Load the lift')
+    def finish_cargo():
+        check('rehearsal.story.loaded')
+        if p.locator('.cl .sr-main').is_visible():btn('Collect my battle card');reward()
     def cargo_total(value):
         if p.locator('.cl').count():
             for digit in str(value):p.locator(f'.cl [data-unit="{digit}"]').tap()
@@ -235,10 +241,10 @@ def play(p,opts):
             display('nav','Navigation')
             touch('nav_power')
             check('!rehearsal.story.loaded')
-            touch('cargo')
+            start_cargo()
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
-            check('rehearsal.story.loaded')
+            finish_cargo()
             go('power')
             display('power','Power')
             go('nav');go('dock')
@@ -265,6 +271,8 @@ def play(p,opts):
                 print('PASS reproduced reusing the same 30 across two exchanges')
             else:
                 go('nav');touch('cargo')
+                if not opts.previous:
+                    btn('Why 30 tons?');photo('balance');btn('Load the lift')
                 earlier=e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
                 def snapshot(label):
                     check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
@@ -294,7 +302,9 @@ def play(p,opts):
                 pick(0,4);snapshot('ready')
                 assert '29 − 3 + 4' in p.locator('.cl-swap').inner_text()
                 total(30);check('rehearsal.story.loaded');photo('loaded')
-                assert earlier==e('[S.cadet,S.ship,S.cards,S.parts,S.launched,rehearsal.story.shieldPractice]')
+                btn('Collect my battle card');reward();photo('return')
+                check('S.cards.length===1&&S.done.cargo')
+                assert earlier==e('[S.cadet,S.ship,S.cards.slice(0,-1),S.parts,S.launched,rehearsal.story.shieldPractice]')
                 print('PASS measured load, changes, resume, two swaps and separate progress')
             go('power')
         elif opts.journey=='engine':
@@ -807,12 +817,12 @@ def play(p,opts):
             remembered=save_one(p)
             photo('partly-lit');btn('Back to Launch Bay')
             go('nav');touch('nav_power');photo('locked')
-            touch('cargo')
+            start_cargo()
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(29);photo('mistake')
             check('!rehearsal.story.loaded')
             cargo_total(30);photo('loaded')
-            check('rehearsal.story.loaded')
+            finish_cargo()
             go('power');identity()
             from time import monotonic
             started=monotonic()
@@ -1914,10 +1924,10 @@ def play(p,opts):
             go('nav')
             touch('nav_power');room('nav')
             check('!rehearsal.story.loaded')
-            touch('cargo')
+            start_cargo()
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
-            check('rehearsal.story.loaded')
+            finish_cargo()
             go('power');photo('dark')
             prior=e('[rehearsal.story.powerSwap,rehearsal.story.radioCrew,rehearsal.story.powerWires]')
             def state():return e('rehearsal.story.emergencyPower')
@@ -1979,10 +1989,10 @@ def play(p,opts):
             go('nav')
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
-            touch('cargo')
+            start_cargo()
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
-            check('rehearsal.story.loaded')
+            finish_cargo()
             go('power');photo('dark')
             def fits():
                 for side in ('Height','Width'):
@@ -2069,10 +2079,10 @@ def play(p,opts):
             go('nav')
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
-            touch('cargo')
+            start_cargo()
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
-            check('rehearsal.story.loaded')
+            finish_cargo()
             go('power');photo('dark')
             def board(action='Keep wiring'):
                 touch('board');btn(action)
@@ -2154,12 +2164,12 @@ def play(p,opts):
             remembered=save_one(p)
             btn('Back to Launch Bay')
             go('nav')
-            touch('cargo')
+            start_cargo()
             photo('cargo')
             # Food, filters, science, radio, parts, cells and charts.
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
-            check('rehearsal.story.loaded')
+            finish_cargo()
             go('power');go('nav');go('launch')
             touch('drones');check(f'rehearsal.story.cannon.lit[0]==={remembered}')
             btn('Back to Launch Bay')

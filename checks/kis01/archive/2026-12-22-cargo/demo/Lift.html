@@ -252,6 +252,15 @@ body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh
  #closeLook .cl .sr-equation{margin-bottom:3px}
  #closeLook .cl .sr-equation output{padding:2px 4px}
 }
+/* Leave room for two lines of feedback under the keypad on short phones. */
+@media(max-width:460px) and (max-height:565px){
+ #closeLook:has(.cl){padding:5px;width:99vw}
+ #closeLook .sr.cl{gap:2px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:44px;padding:0;font-size:13px}
+ #closeLook .cl .cl-rack svg{height:11px}
+ #closeLook .cl .sr-feedback{line-height:1.1;font-size:14px}
+ #closeLook .cl .sr-display{padding:2px}
+}
 
 </style></head><body><main id="closeLook"><div id="cargoPanel"></div></main><script>
 // Cargo IDs and load ordering are shared with existing station saves.
@@ -377,13 +386,13 @@ function mountCargo(root,m,{write,leave,replay,check,course,manifest: C=CargoLif
    if(done)swap.textContent='7 crates · 30 tons'+(course?' · Navigation '+course.count()+' of 3 tasks complete':'');
    else if(missing.length){
      const need=missing.length===2?'both starred crates':C.crates[missing[0]][0].toLowerCase();
-     swap.textContent=(full?'Swap in ':'Still needed · ')+need+'.';
+     swap.textContent=(full?'Swap in ':'Add ')+need+'.';
    }
    else if(a){
      // Only a previously checked load can anchor the comparison.
      const terms=(a.off?' − '+a.off:'')+(a.on?' + '+a.on:'');
      swap.textContent=terms?'New load · '+a.before+terms+' = ?':'Last load · '+a.before+' tons';
-   }else swap.textContent=full?'Add the weights on the lift.':'Both stars aboard! Add '+(C.capacity-m.load.length)+' more.';
+   }else swap.textContent=full?'Add the weights on the lift.':'Both starred crates loaded! Add '+(C.capacity-m.load.length)+' more.';
    notice.textContent=message;
    $('#cl-total').textContent=m.total||'?';
    hint.hidden=done;

@@ -4,13 +4,13 @@
 if(s.cargoOffset==null)s.cargoOffset=old?0:Math.floor(Math.random()*9);
 const manifest=cargoManifest(s.cargoOffset);
 let stopCargo;
-const towerBrief='Voltara’s power tower broke. The crew needs spare parts to fix it and power cells to start it again. Both starred crates must go.';
+const towerBrief='Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go.';
 const liftBalance='The lift has 7 places. To balance the weight on the other side, your 7 crates must weigh exactly 30 tons together.';
 function cargo(){
  if(s.loaded)return say('All 7 crates are on your ship, including the spare parts and power cells. The way to Power Bay is clear.',[leave]);
  if(s.load?.length||s.total||s.scaleLoad)return loadCargo();
  const start=['Load the lift',loadCargo,true];
- say('Sal says, “'+towerBrief+'”',[start,['Why 30 tons?',()=>say(liftBalance,[start,leave])],leave]);
+ say('Sal says, “'+towerBrief+' Load 7 crates weighing exactly 30 tons.”',[start,['Why 30 tons?',()=>say(liftBalance,[start,leave])],leave]);
 }
 function loadCargo(){
  const draft=manifest.restore({load:s.load,total:s.total,measured:s.scaleLoad,replace:s.scaleReplace});

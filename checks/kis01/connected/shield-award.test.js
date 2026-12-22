@@ -483,3 +483,39 @@ test('Scout and Fuel credit either order once, preserve map evidence and never u
    assert.deepEqual(copy(pilot),before);
  }
 });
+
+test('all six Navigation orders give three cards, one Navigator and no odds boost',()=>{
+ const ids=['cargo','fuel','hop'];
+ const load=[0,1,2,4,5,7,9];
+ for(const first of ids)for(const last of ids)if(first!==last)for(const how of ['safe','draw']){
+   const pilot=empty();
+   for(const [build,jobs] of [[award,all],[award.engineAward,motor],[award.weaponsAward,{racks:true,target:true,drones:true}]]){
+     const course=build(pilot,bag,noop,()=>.1,lessons);
+     course.credit(jobs);course.acknowledge();course.choose('draw');course.add();
+   }
+   const before=copy(pilot),done={};
+   const order=[first,ids.find(id=>id!==first&&id!==last),last];
+   let rolls=0;
+   const open=()=>award.navigationAward(pilot,bag,noop,()=>{rolls++;return .05},lessons);
+   order.forEach((id,i)=>{
+     const nav=open();
+     done[id]=true;
+     assert.equal(nav.credit(done,{cargo:{load}}),i+1);
+     assert.equal(nav.acknowledge(),i+1);
+     assert.equal(nav.boost(),false);
+     assert.equal(nav.choose(how),i===2);
+     assert.equal(open().choose('draw'),false);
+     assert.equal(open().add(),i===2);
+     assert.equal(open().add(),false);
+   });
+   assert.deepEqual(copy(pilot.cards.slice(0,9)),before.cards);
+   assert.deepEqual(pilot.cards.slice(9).map(c=>c.task),order);
+   assert.deepEqual(pilot.log.find(l=>l.task==='cargo').crates,load);
+   assert.equal(rolls,how==='draw'?1:0);
+   assert.equal(pilot.pv.Navigation.n,4);
+   for(const part in before.pv)assert.deepEqual(pilot.pv[part],before.pv[part]);
+   const saved=copy(pilot);
+   open().credit(done,{cargo:{load}});
+   assert.deepEqual(copy(pilot),saved);
+ }
+});

@@ -1742,6 +1742,15 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  #closeLook .cl .sr-equation{margin-bottom:3px}
  #closeLook .cl .sr-equation output{padding:2px 4px}
 }
+/* Leave room for two lines of feedback under the keypad on short phones. */
+@media(max-width:460px) and (max-height:565px){
+ #closeLook:has(.cl){padding:5px;width:99vw}
+ #closeLook .sr.cl{gap:2px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:44px;padding:0;font-size:13px}
+ #closeLook .cl .cl-rack svg{height:11px}
+ #closeLook .cl .sr-feedback{line-height:1.1;font-size:14px}
+ #closeLook .cl .sr-display{padding:2px}
+}
 #closeLook .af .af-window{display:block;width:100%;height:auto;margin:auto}
 #closeLook .af-line{display:flex;align-items:center;justify-content:space-between;background:#102c4a;font-size:clamp(16px,1.75vw,20px);padding:10px 14px;color:#d3e6ff}
 #closeLook .af-line span{color:#8df5da}
@@ -24675,13 +24684,13 @@ function mountCargo(root,m,{write,leave,replay,check,course,manifest: C=CargoLif
    if(done)swap.textContent='7 crates · 30 tons'+(course?' · Navigation '+course.count()+' of 3 tasks complete':'');
    else if(missing.length){
      const need=missing.length===2?'both starred crates':C.crates[missing[0]][0].toLowerCase();
-     swap.textContent=(full?'Swap in ':'Still needed · ')+need+'.';
+     swap.textContent=(full?'Swap in ':'Add ')+need+'.';
    }
    else if(a){
      // Only a previously checked load can anchor the comparison.
      const terms=(a.off?' − '+a.off:'')+(a.on?' + '+a.on:'');
      swap.textContent=terms?'New load · '+a.before+terms+' = ?':'Last load · '+a.before+' tons';
-   }else swap.textContent=full?'Add the weights on the lift.':'Both stars aboard! Add '+(C.capacity-m.load.length)+' more.';
+   }else swap.textContent=full?'Add the weights on the lift.':'Both starred crates loaded! Add '+(C.capacity-m.load.length)+' more.';
    notice.textContent=message;
    $('#cl-total').textContent=m.total||'?';
    hint.hidden=done;
@@ -29265,7 +29274,9 @@ function art(type,s){
  case 'lock':return path(s.cannon?.open?'M28 50V25A22 20 0 0 1 72 25':'M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+(s.cannon?.open?label(50,84,'V',44):many(9,i=>circle(29+i%3*21,50+18*Math.floor(i/3),5,ink)));
  case 'drawer':return rect(1,1,98,98,blue)+rect(8,11,84,77,s.drawer?ink:'#b57646')+(s.drawer?(t.chart?'':at(23,13,.62,sky)):rect(24,41,52,13,ink));
  case 'gauge':return rect(8,1,84,98,blue)+circle(50,39,30,white)+path('M50 40L68 18','none',red,5)+circle(50,40,5,ink)+rect(21,78,58,10,ice);
- case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
+ case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?
+   rect(17,13,76,53,ink,7,ice,3)+path('M43 27l9 9 13-16','none',ice,5)+label(55,56,'30 t',19,ice):
+   many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
  case 'rocks':return rect(1,1,98,98,ink,6,blue,4)+many(12,i=>circle(15+23*(i%4),20+29*Math.floor(i/4),9,'#d58450',paper,1));
  case 'grid':return rect(0,0,100,100,blue)+many(6,i=>bolt(19+i%3*31,27+45*Math.floor(i/3)));
  case 'grate':return rect(0,0,100,100,ink,9,blue,4)+(!s.up?at(37,27,.58,card):'')+
@@ -29636,13 +29647,13 @@ function drawing(){
 if(s.cargoOffset==null)s.cargoOffset=old?0:Math.floor(Math.random()*9);
 const manifest=cargoManifest(s.cargoOffset);
 let stopCargo;
-const towerBrief='Voltara’s power tower broke. The crew needs spare parts to fix it and power cells to start it again. Both starred crates must go.';
+const towerBrief='Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go.';
 const liftBalance='The lift has 7 places. To balance the weight on the other side, your 7 crates must weigh exactly 30 tons together.';
 function cargo(){
  if(s.loaded)return say('All 7 crates are on your ship, including the spare parts and power cells. The way to Power Bay is clear.',[leave]);
  if(s.load?.length||s.total||s.scaleLoad)return loadCargo();
  const start=['Load the lift',loadCargo,true];
- say('Sal says, “'+towerBrief+'”',[start,['Why 30 tons?',()=>say(liftBalance,[start,leave])],leave]);
+ say('Sal says, “'+towerBrief+' Load 7 crates weighing exactly 30 tons.”',[start,['Why 30 tons?',()=>say(liftBalance,[start,leave])],leave]);
 }
 function loadCargo(){
  const draft=manifest.restore({load:s.load,total:s.total,measured:s.scaleLoad,replace:s.scaleReplace});
@@ -31864,8 +31875,7 @@ function visitSal(crew,answers){
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
    const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
    salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the trolley on the right.”':line,[
-     ['Why the stars?',reply(cargoLine)],
-     ['Why 30 tons?',reply(liftBalance)],
+     ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['Why 30 tons?',reply(liftBalance)],...back])],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
@@ -33026,7 +33036,7 @@ function navigationReport(){
 }
 function navigationClue(){
  const a=navigationCourse.state();
- if(a.added)return 'Your Navigator is fitted. Go down from Navigation Bay to Power Bay.';
+ if(a.added)return 'Your Navigator is fitted. '+(s.room==='dock'?'Go right to Navigation Bay, then down to Power Bay.':'Go down to Power Bay.');
  if(navigationCourse.count()===3)return navigationReport();
  if(!S.done.cargo&&(S.done.fuel&&S.done.hop||s.load?.length))
    return 'Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.';
