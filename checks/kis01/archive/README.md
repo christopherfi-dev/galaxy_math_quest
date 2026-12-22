@@ -10,7 +10,7 @@ Started at d51d67b. In the [previous guest](2026-12-22-shield-test/KIS-Cadet.htm
 
 In the [new guest](2026-12-22-jo/KIS-Cadet.html), the [ship](2026-12-22-jo/844-mine.jpg) and [wing](2026-12-22-jo/844-wing.jpg) give the cadet’s chosen name. [Jo](2026-12-22-jo/390-dock.jpg) explains [which ship is in space](2026-12-22-jo/offline-request.jpg) and [why the cadet can help](2026-12-22-jo/offline-training.jpg). The [radio call](2026-12-22-jo/offline-pilot.jpg) leads to [the shield on her computer](2026-12-22-jo/offline-shuttle.jpg). The [card](2026-12-22-jo/390-card-1.jpg) still belongs to the same repair.
 
-[Names, help and reload](2026-12-22-jo/identity.log) · [Decline and accept](2026-12-22-jo/offline.log) · [Model](2026-12-22-jo/model.log) · [Return and reward](2026-12-22-jo/walk.log) · [Older guest](2026-12-22-jo/upgrade.log)
+[Names, help and reload](2026-12-22-jo/identity.log) · [Decline and accept](2026-12-22-jo/offline.log) · [Model](2026-12-22-jo/model.log) · [Return and reward](2026-12-22-jo/walk.log) · [Older guest](2026-12-22-jo/upgrade.log) · [Other conversations](2026-12-22-jo/stories.log) · [Public phone route](2026-12-22-jo/live.log)
 
 Run from checks/kis01 in a disposable checkout with Chromium and Python Playwright.
 
@@ -21,6 +21,7 @@ python3 -B "$a/build.py"
 python3 -B "$a/identity.py"
 python3 -B "$a/live.py"
 python3 -B "$a/live.py" --upgrade
+python3 -B "$a/live.py" c165127
 python3 -B connected/check.py "$a/KIS-Cadet.html" shuttle --width 390
 python3 -B connected/conversations_test.py "$a/KIS-Cadet.html" --width 390
 node --test shield/repair/model.test.js connected/shield-award.test.js

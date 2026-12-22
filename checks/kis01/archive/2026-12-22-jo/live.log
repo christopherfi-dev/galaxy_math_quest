@@ -1,0 +1,21 @@
+MATCH https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=c165127 17463001 ea47724627c91939e2cf383219613a0e9a6c58218faa6d7401f97a0cd10dd13d
+PASS separate ship, Jo, computer and radio
+PASS 390 x 844, Repair shield Shield repair
+Help
+Total energy
+55
+13
+11
+13
+11
+7
+03
+
+Jo’s computer shows the shield on Shuttle 3.
+
+Tap the weakest section.
+
+Back to dock
+PASS correct total and pilot reply 55 Shuttle 3 needs 75 units for full power. It has 55.
+PASS Test shield five marks, safe result [15, 15, 15, 15, 15]
+PASS Test again five marks, safe result [15, 15, 15, 15, 15]
