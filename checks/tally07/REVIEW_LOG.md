@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next check** · Weapons Bay, Ammo Count only. Apply KIS-01 and KIS-10 to the reason for the task, directions and ending. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
+- **Next check** · [Ammo Count in Weapons Bay](#ammo-count-in-weapons-bay) awaits Marc’s play. KIS-01 and KIS-10 cover the reason for the task, directions and ending. Prioritise iPad play. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 
@@ -1429,3 +1429,21 @@ A fresh AI player used the visible controls without hints. They understood the c
 ### Engine Core approval
 
 **22 December 2026.** “I approve of this engine core  tasks.” Marc approved [Engine Plugs](#engine-plugs-on-the-phone), [Heat Scan](#pip-and-heat-scan-on-the-phone) and [Star Map](#heat-steps-and-the-flight-log). This records his verdict on the tasks. Separate device checks and the [Energy Grid question](#energy-grid-and-the-cargo-ship) remain open.
+
+### Ammo Count in Weapons Bay
+
+**22 December 2026 · KIS-01, KIS-02, KIS-03, KIS-05, KIS-09 and KIS-10 · Awaiting Marc.** [Try list](../kis01/ROADMAP.md#now-playing) · [Evidence](../kis01/archive/README.md#22-december-2026--ammo-count)
+
+At 671f581, Weapons Bay still sent a new player to Jo. Nia talked about a model. The racks asked for pairs without explaining how a row feeds the two cannons. Help moved the racks on a small screen. Locking them left no Weapons mark or battle card.
+
+Nia now explains what happened when one cannon ran out. The racks give the reason even if visited first. Each row needs one shot per cannon. The player can add or remove a spare in any rack. Only locking five correctly paired racks earns the mark. The lit bar and the pairs remain on the wall. The target wall supplies power separately. Reopening the racks reviews the same rows.
+
+An independent AI player saw only screenshots of 82f872e1 at 390 × 625. They found the route on the map, asked Nia where the ammo was and tapped the gaps beside red, blue and gold. First lock succeeded without help. They saw Weapons 1 of 3, collected Station Guard and used Look back. They understood the task but saw its name only at the end. Both openings now name Ammo Count. After meeting Nia, the room directs the cadet to the racks. Check with a pupil why a single shot matters and whether they can tell the difference between ammunition and power.
+
+The same visitor reported needing two taps at the dock and seeing the Shield display on the way down. The frames show the first walk still in progress and a second tap on the left as the room changed. Keep the observation under KIS-07. Leave the approved door behaviour in place.
+
+Automated checks covered guesses, Help, both error messages, undo, departure, reload, the original card reveal, returning after the lock and a guest with older locked racks. The equipment check preserved six earlier starter cards, a find and two fitted parts. Real iPad and pupil play remain open. No Weapons part or other task was connected.
+
+**KIS-07 retest.** At 390 × 625 one tap at (60,149) reached [Shield Bay](../kis01/archive/2026-12-22-ammo/mobile/arrived-shield.jpg). After arrival, one tap at (195,246) reached [Weapons Bay](../kis01/archive/2026-12-22-ammo/mobile/arrived-weapons.jpg). The Shield display stayed closed. This replay used a fresh guest and waited for each crossing.
+
+**KIS-01 and KIS-10 retest at 808ddb4.** At fdd076e the direct rack introduction spanned two reading cards. It now fits on one with the choice visible. The final visit followed Nia’s five questions, left and reopened the racks, tried a spare everywhere, opened Help, rotated, corrected the choices and locked. The [iPad layout check](../kis01/archive/2026-12-22-ammo/ipad.log) kept the controls and feedback in view at seven sizes from 768 × 1024 to 1180 × 820 including 1024 × 704. The [phone check](../kis01/archive/2026-12-22-ammo/mobile.log) reloaded before the reveal. Both guests returned to Nia with one card. Chromium touch simulation only.

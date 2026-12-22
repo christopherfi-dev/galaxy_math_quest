@@ -2,7 +2,9 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
+**22 December 2026 · [Ammo Count](../../kis01/ROADMAP.md#now-playing)** · Six of fifteen approved. Marc is next to play. Check the reason for loading pairs, the lock and one Weapons card. Give iPad layout priority. Keep the cargo ship question open and leave Target Practice until approval. [Evidence](../REVIEW_LOG.md#ammo-count-in-weapons-bay).
+
+**Earlier guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 
 **Grade 3 rewrite · KIS-01 and KIS-03 remain open.** Read the [original all-room decisions](../../kis01/archive/2026-12-21-text-review/README.md), the [moon locker and moving targets](../../kis01/archive/2026-12-21-range/README.md), then the [six writing assignments and combined release](../../kis01/archive/2026-12-21-rewrite/README.md). The game still gives one starter card per course task. Three tasks earn one part. Only Engine and Shield currently lead to an installation. Save the chosen part once and walk back to the ship at the dock. Keep the original card spin and the optional Shield lesson.
 

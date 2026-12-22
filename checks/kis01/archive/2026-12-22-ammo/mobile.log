@@ -1,0 +1,365 @@
+before-shield Cadet Sam
+Jo
+Zoom +
+Map
+Arrival Dock
+Jo says, “You can name your ship later. Tap me by the back door. I just got a call for help!”
+▼ more
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+arrived-shield Coach Rae
+Zoom +
+Map
+Shield Bay
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+before-weapons Coach Rae
+Zoom +
+Map
+Shield Bay
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+arrived-weapons Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Talk to Nia by the model ship. She needs help packing ammo.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+nia Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+What should I watch?
+Leave
+reply0 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”
+
+Ask Nia again
+Leave
+reply1 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”
+
+Ask Nia again
+Leave
+reply2 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Watch which way the ship turns when one cannon fires.”
+
+Ask Nia again
+Leave
+reply3 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”
+
+Ask Nia again
+Leave
+reply4 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”
+
+Ask Nia again
+Leave
+after-nia Nia
+Zoom +
+Map
+Weapons Bay
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.”
+▼ more
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+first Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “One cannon alone makes the ship turn. For Ammo Count, pack a pair in every row so both can fire. Each dot is a practice shot.”
+
+Try it
+Leave
+open Nia
+Zoom +
+Map
+Weapons Bay
+Nia says, “One cannon alone makes the ship turn. For Ammo Count, pack a pair in every row so both can fire. Each dot is a practice shot.”
+▼ more
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Help
+Lock the racks
+Back to the room
+guess nt, pack a pair in every row so both can fire. Each dot is a practice shot.”
+▼ more
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+320 568 [0, 0]
+help320x568 nt, pack a pair in every row so both can fire. Each dot is a practice shot.”
+▼ more
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+390 625 [0, 0]
+help390x625 nt, pack a pair in every row so both can fire. Each dot is a practice shot.”
+▼ more
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+success Nia
+Zoom +
+Map
+Weapons Bay
+All five racks are locked. Each row has a shot for each cannon!
+▼ more
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+All five racks are locked. Each row has a shot for each cannon!
+
+Red
+Blue
+Green
+Gold
+White
+Ammo Count complete! The ammo is ready. Use the target wall on the right to power both cannons on the model ship.
+Back to the room
+interrupted Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. The target wall on the right can power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Weapons · 1 of 3 tasks complete. You earned a battle card for packing the ammo!
+
+Get ready…
+card ARD!
+
+Bubble Patch
+
+Common card
+
+WHAT IT DOES
+
+Add 8 HP to your main shield, even if it broke.
+
+In battle, a defence card can block damage or help your shield recover. HP means health points.
+
+WHY YOU GOT IT
+
+For packing one shot for each cannon in every row.
+
+Different cards saved · 1 of 95
+
+Nia
+Zoom +
+Map
+Weapons Bay
+Add to my cards
+Read to me
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. The target wall on the right can power both cannons.
+returned Nia
+Zoom +
+Map
+Weapons Bay
+Weapons · 1 of 3 tasks complete. You earned a battle card for packing the ammo!
+▼ more
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. The target wall on the right can power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+thanks Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. The target wall on the right can power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Thanks! Every row has a shot for each cannon. Now the model needs power from the target wall.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+What should I watch?
+Leave

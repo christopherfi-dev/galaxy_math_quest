@@ -6,7 +6,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 2. Follow [the current order and Marc’s try list](ROADMAP.md).
 3. Check [open KIS problems](../tally07/REVIEW_LOG.md#open-kis-problems). Keep the same IDs when recording evidence.
 
-**Next · Ammo Count in Weapons Bay only.** Marc approved all three Shield and all three Engine Core tasks. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
+**Wait for Marc to play Ammo Count in Weapons Bay.** Record his words before moving on. Target Practice waits for explicit approval of Ammo Count. Give iPad layout priority in both orientations and keep the phone link. Marc approved all three Shield and all three Engine Core tasks. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
 
 Start with Marc’s changes. Explain why the child is there, what they see, what they decide and what changes. Build, check the words and try mistakes, guesses, help, leaving and returning. Watch a fresh AI player with no answers or code. Fix what they found. Send Marc the phone link and walking directions. Stop for his reply.
 

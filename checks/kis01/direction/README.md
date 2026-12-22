@@ -172,3 +172,11 @@ Marc flew home with 40 and reached a total of 71. He needs a reason to add the t
 “I approve of this engine core  tasks.”
 
 This covers Engine Plugs, Heat Scan and Star Map. Keep the cooling test and the optional flight log. Follow Marc’s order with [Ammo Count in Weapons Bay](../ROADMAP.md#now-playing) next. His separate question about the second ship in Energy Grid is still open.
+
+## Ammo Count and iPad play · 22 December 2026
+
+“I have approved all three Shield Generator tasks and all three Engine Core tasks. Six of fifteen tasks are approved.”
+
+“Every mathematical activity needs a believable reason. Check the narrative leading into the task, the task itself and what happens afterwards. Children should understand why they are doing it.” For Ammo Count, keep the pairing decision with the child. Check what they think will happen if one cannon runs out and what the completed racks change. [Current try](../ROADMAP.md#now-playing).
+
+“Our main concern is the  iPad layout as that’s how most students will be playing. But if you can fix the phone  layout, that’s fine as well.” Give iPad play priority in both orientations. Keep the phone link for Marc. No verdict on Ammo Count yet.
