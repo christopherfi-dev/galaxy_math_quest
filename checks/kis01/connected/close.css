@@ -259,3 +259,7 @@
   content:"Get ready…";
   visibility:hidden;
 }
+@media(max-width:700px){
+ #closeLook:has(#wallHost){padding:8px;max-height:98dvh}
+ #closeLook:has(#wallHost) .return{margin-top:6px}
+}

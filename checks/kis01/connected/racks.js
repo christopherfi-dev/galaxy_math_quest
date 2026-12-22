@@ -62,7 +62,7 @@ function rackDesk(){
  if(racks.locked){
    bank.classList.add('latched');
    controls.textContent='Ammo Count complete! '+(s.cannonTrial?
-     'Both cannons have power. Try firing them together on the model ship.':'The ammo is ready. Use the target wall on the right to power both cannons on the model ship.');
+     'Both cannons have power. Try firing them together on the model ship.':'Power the model ship next. Hit the lights on the right and stop on an even total from 32 to 40.');
    return;
  }
  const tip=add(reply,'div','pairTip');
@@ -81,7 +81,7 @@ function rackDesk(){
  add(controls,'button','gold','Lock the racks').onclick=()=>{
    const message=GMQRacks.lock(racks);save();
    if(!racks.locked){note.textContent=message;return}
-   creditAmmo();
+   creditWeapons();
    lines=[...lines.slice(-3),{text:rackDone}];drawLog();
    present(rackDesk);
  };

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Target practice · KIS Station</title>
+<title>Target Practice · KIS Station</title>
 <style>
 :root{color-scheme:dark;font:600 18px/1.35 system-ui,sans-serif;--ink:#071626;--text:#eff9ff;--gold:#ffd477;--ice:#87f5d8;--muted:#b3cce2}
 *{box-sizing:border-box}
@@ -92,12 +92,41 @@ summary{cursor:pointer;padding:9px 0;font-weight:700}
 #options p{color:var(--text);font-size:.94em;margin:4px 0 8px}
 #options button{width:100%;margin-bottom:7px}
 #options .muted{font-size:.88em;color:var(--muted)}
+/* The goal stays in the same place from the first hit to the pass. */
+.goal{display:grid;justify-items:center;align-content:center;grid-template-columns:auto auto auto;gap:0 .25em;
+ padding:7px 18px;border:1px solid #6593ae;border-radius:16px;background:#081b30;font-size:18px}
+.goal strong{grid-column:1/-1;font-size:clamp(28px,4.6vw,36px);color:var(--gold);line-height:1.12;font-weight:850}
+#stop{font-size:1.12em}
+#record{gap:5px}
+#play{gap:10px}
+#end:has(#finish:not([hidden])) #result{color:var(--ice)}
+#again:not(:first-child){font-size:.95em}
+@media(max-width:700px){
+ .brand{display:none}
+ .goal{display:flex;justify-content:center;align-items:center;gap:0 .28em;margin:0;padding:6px 3px;font-size:clamp(14px,4vw,17px)}
+ .goal strong{font-size:clamp(21px,6vw,26px);margin-right:.2em;white-space:nowrap}
+ #history{font-size:1.04em}
+ #wall{gap:5px}
+ main:has(#intro:not([hidden])) #wall{display:none}
+ #note{font-size:15px}
+ #play{gap:6px}
+ #stop{font-size:1.05em;min-height:46px}
+ #grid{min-width:0;width:min(100%,34dvh);padding:2%;gap:4%}
+ main:has(#end:not([hidden])) #wall{display:none}
+ #end{gap:9px}
+}
+@media(min-width:701px){
+ #intro,#end{gap:10px}
+ aside{gap:14px;padding:18px}
+ #wall{align-self:center}
+ .goal{min-width:245px}
+}
 </style>
 <main>
 <header>
  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#7df1d5" stroke-width="4"><circle cx="32" cy="32" r="24"/><path d="M32 1V17M32 47V63M1 32H17M47 32H63"/><circle cx="32" cy="32" r="10" fill="#ffd477" stroke="none"/></svg>
- <div><div class="tag">KIS Station · Weapons Bay</div><h1>Target practice</h1></div></div>
- <p class="goal">Stop on an <b>even</b> total from <b>32</b> to&nbsp;<b>40</b>.</p>
+ <div><div class="tag">KIS Station · Weapons Bay</div><h1>Target Practice</h1></div></div>
+ <p class="goal"><strong>32 to 40</strong> Stop on an <b>even total</b>.</p>
 </header>
 <section>
 <div id="wall">
@@ -108,8 +137,8 @@ summary{cursor:pointer;padding:9px 0;font-weight:700}
 <aside>
  <div id="intro" class="stack">
   <h2>Power both cannons</h2>
-  <p>Start a round. Tap any lit number, odd or even. Add each hit to your total.</p>
-  <p class="muted">In a quick round you have <b>6 seconds</b> per shot. You can stop after a hit. If time runs out, the lights change. If it runs out again, the round ends.</p>
+  <p>Tap any lit number. Add your hits as you go. Each cannon needs 16 to 20 points. Both need the same amount.</p>
+  <p class="muted">You have <b>6 seconds</b> to hit or stop. You can let the lights change once. If time runs out again, the round ends.</p>
   <button class="primary" id="start">Start quick round</button>
   <button id="slow">Practise without a timer</button>
   <details id="options"><summary>Other ways to practise</summary>
@@ -126,7 +155,7 @@ summary{cursor:pointer;padding:9px 0;font-weight:700}
  </div>
  <div id="play" class="stack" hidden>
   <h2 id="notice" role="status"></h2><p id="note"></p>
-  <button class="primary" id="stop">Stop &amp; add</button>
+  <button class="primary" id="stop">Stop and check my total</button>
   <button id="resume" class="primary" hidden>Continue</button>
  </div>
  <div id="end" class="stack" hidden>
@@ -138,6 +167,7 @@ summary{cursor:pointer;padding:9px 0;font-weight:700}
   <div id="power" hidden></div>
   <p id="feedback" role="status"></p>
   <button id="reveal" hidden>Show me the share</button>
+  <button id="finish" class="primary" hidden></button>
   <button id="again">Start over</button>
  </div>
 </aside>

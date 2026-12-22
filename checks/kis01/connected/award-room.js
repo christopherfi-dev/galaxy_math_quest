@@ -6,12 +6,19 @@ const trainingPack={
 const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
-function creditAmmo(){
- return weaponsCourse.credit({racks:racks.locked},{racks});
+function creditWeapons(){
+ // Older guests may have restarted the wall after powering the model.
+ const round=WallRules.restore(s.targetRound);
+ const charged=round?.phase==='charged';
+ const trial=s.cannonTrial;
+ const powered=trial&&Number.isInteger(trial.power)&&trial.power>=16&&trial.power<=20&&typeof trial.shown==='boolean';
+ return weaponsCourse.credit({racks:racks.locked,target:charged||powered},
+   {racks,target:charged?round:null});
 }
 function ammoClue(){
+ if(S.done.target)return racks.locked?'Both cannons have power. Tap the model ship beside Nia and fire both.':'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
  if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack one shot for each cannon in every row.':'Talk to Nia by the model ship. She needs help packing ammo.';
- return s.cannonTrial?'The ammo is packed. Test both cannons on the model ship.':'The ammo is packed. The target wall on the right can power both cannons.';
+ return 'The ammo is packed. Tap the target wall on the right to power both cannons.';
 }
 function creditEngine(){
  return engineCourse.credit({core:plugs.lit,species:GMQHeat.cool(scan),starmap:trip.log.length===3},
@@ -100,14 +107,15 @@ function announceAward(){
    announceAward.timer=setTimeout(announceAward,300);return;
  }
  const engine=!!S.kisEngine?.notice;
- const ammo=!engine&&!S.kisShield?.notice;
- const n=(ammo?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
+ const weapons=!engine&&!S.kisShield?.notice;
+ const n=(weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const part=ammo?'Weapons':engine?'Engine Core':'Shield Generator';
+ const part=weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=ammo?'You earned a battle card for packing the ammo!':heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const targetCard=S.cards.some(c=>c.task==='target'&&c.unseen);
+ const news=weapons?(targetCard?'You passed Target Practice and earned a battle card!':'You earned a battle card for packing the ammo!'):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
@@ -152,7 +160,7 @@ function courseEntry(box){
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
-   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',null,()=> 'Ammo Count complete in Weapons Bay.']]:[])
+   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',null,()=>[S.done.racks&&'Ammo Count',S.done.target&&'Target Practice'].filter(Boolean).join(' and ')+' complete in Weapons Bay.']]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -170,4 +178,4 @@ function courseEntry(box){
 }
 creditShield();
 creditEngine();
-creditAmmo();
+creditWeapons();

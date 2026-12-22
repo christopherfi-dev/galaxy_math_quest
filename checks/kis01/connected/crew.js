@@ -17,6 +17,7 @@ const cast={
    ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
      s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
      '“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”'],
+   ['Why 32 to 40 points?', '“Each cannon needs at least 16 points and can hold 20. They need equal power, so stop on an even total.”'],
    ['What should I watch?', ()=>s.cannonTrial?'“The wall gave both cannons power. Watch how the ship moves when you fire one, then both.”':'“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
@@ -96,7 +97,8 @@ function greet(){
        const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
-       const news=racks.locked?'Thanks! Every row has a shot for each cannon. '+(s.cannonTrial?'Try firing both on the model.':'Now the model needs power from the target wall.'):
+       const news=s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
+         racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 so both cannons get equal power.':
          'Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.';
        tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
      };

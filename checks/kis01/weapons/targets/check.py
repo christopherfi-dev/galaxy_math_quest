@@ -50,7 +50,7 @@ def inspect(browser,size):
     assert 'again' in p.locator('#feedback').inner_text()
     answer(score);snap('share')
     answer(score//2);snap('end')
-    assert 'ready' in p.locator('#result').inner_text()
+    assert 'passed' in p.locator('#result').inner_text()
     print(width,'finished',p.locator('#history').inner_text(),'=',score)
     tap('#again');p.wait_for_selector('#slow');tap('#slow')
     prior=view();p.wait_for_timeout(200)

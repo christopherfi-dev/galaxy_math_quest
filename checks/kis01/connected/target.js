@@ -3,9 +3,14 @@
 let targetHost,targetView;
 function inspectTarget(){
  const phase=s.targetRound?.phase;
- say(phase==='live'?'Your round is waiting at the target wall.':phase?'You can see your last round at the target wall.':
-    'Each hit earns power points for the model ship. Can you share whole points equally between its two cannons?',[
-   [phase?'See my round':'Try it',openWall,true],leave]);
+ const passed=!!S.done.target;
+ const msg=phase==='live'?'Your round is paused. Stop on an even total from 32 to 40.':
+    phase==='share'?'Your total is right. Share the power equally between the two cannons.':
+    phase==='over'||phase==='finished'?'Look back at your hits on the target wall.':
+    passed?'You passed Target Practice! Both cannons have power. Try the model ship beside Nia.':
+    'Nia says, “My model turns if one cannon pushes harder. Can you hit the lights and share 32 to 40 power points equally?”';
+ say(msg,[
+   [phase?'See my round':passed?'Play again':'Try it',openWall,true],leave]);
 }
 function openWall(){
  say('Target practice');
@@ -14,13 +19,18 @@ function openWall(){
    const root=targetHost.attachShadow({mode:'open'});
    root.innerHTML=targetTemplate;
    targetView=mountTarget(root,{
-     model:true,read:()=>s.targetRound,
+     model:true,read:()=>s.targetRound,close:closeLook,
+     progress:()=>({count:weaponsCourse.count(),pending:S.cards.some(c=>c.task==='target'&&c.unseen)}),
      write(round){
        s.targetRound=round;
        if(round?.phase==='charged'&&WallRules.restore(round)){
          s.cannonTrial={power:WallRules.total(round.hits)/2,shown:!!round.revealed};
+         save();
+         creditWeapons();
+         drawStatus();
          drawFurniture('weapons',host.engine.roomEls.ks_weapons);
-         lines=[...lines.slice(-3),{text:'Both cannons are ready. You can test the model ship.'}];drawLog();
+         lines=[...lines.slice(-3),{text:'Target Practice passed! Try both cannons on the model ship beside Nia.'}];drawLog();
+         return;
        }
        save();
      }

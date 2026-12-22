@@ -36,7 +36,15 @@ function weaponsAward(...args){
    racks:{what:'Ammo Count',room:'Weapons Bay',skill:'Find odd numbers and make pairs',
      why:'For packing one shot for each cannon in every row.',
      evidence:d=>({counts:d.counts.slice(),spares:d.add.slice(),tries:d.attempts.length,
-       misses:d.attempts.length-1,help:d.helped})}
+       misses:d.attempts.length-1,help:d.helped})},
+   target:{what:'Target Practice',room:'Weapons Bay',skill:'Add hits and share an even total equally',
+     why:'For powering both cannons on the model ship.',
+     evidence:d=>{
+       const attempts=d.attempts||[];
+       return {hits:d.hits.slice(),total:Number(d.answer),shown:!!d.revealed,help:!!d.revealed,
+         share:d.revealed?null:Number(d.share),tries:attempts.length,
+         misses:attempts.filter(t=>t.guess!==Number(d.answer)/(t.kind==='share'?2:1)).length};
+     }}
  },...args);
 }
 function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){

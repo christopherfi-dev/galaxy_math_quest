@@ -1745,14 +1745,16 @@ def play(p,opts):
                 enter(score//2);photo('charged')
                 assert e('rehearsal.story.cannonTrial')=={'power':score//2,'shown':False}
                 print('Answers',draft()['attempts'])
-                btn('Back to the room');photo('ready')
+                choose('finish');photo('ready')
+                assert 'Target Practice' in p.locator('#cardtext').inner_text()
+                reward();cards+=1
                 touch('model');photo('choice')
                 btn('Fire one');photo('one')
                 touch('model');btn('Fire both');photo('both')
                 finish_text()
                 check('document.querySelector("#log").innerText.includes("straight")')
                 p.reload(timeout=45000);reset();room('weapons');open_wall()
-                assert 'ready' in shadow('result') and draft()['phase']=='charged'
+                assert 'passed' in shadow('result') and draft()['phase']=='charged'
             elif opts.journey=='target-other':
                 choose('slow');p.wait_for_timeout(6250)
                 assert len(digits())==4 and shadow('clock')=='No timer'
@@ -1763,6 +1765,8 @@ def play(p,opts):
                     throw(n);score+=n
                 choose('stop');enter(score);choose('reveal')
                 assert e('rehearsal.story.cannonTrial.shown')
+                assert e('S.log.find(l=>l.task==="target").help')
+                cards+=1
                 choose('again')
                 board.locator('summary').tap();photo('ways');fits()
                 choose('classic')
@@ -1781,7 +1785,9 @@ def play(p,opts):
                 assert draft()['reason']=='time' and len(draft()['hits'])==1
                 assert not e('rehearsal.story.cannonTrial')
             assert e('S.cards.length')==cards
-            btn('Back to the room');go('shield');go('dock')
+            btn('Back to the room')
+            if opts.journey=='target-other':reward()
+            go('shield');go('dock')
         elif opts.journey=='racks':
             cards=e('S.cards.length')
             go('shield');go('weapons');photo('start')
