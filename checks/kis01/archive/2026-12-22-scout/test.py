@@ -4,7 +4,7 @@ import shutil,sys
 from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 old='--old' in sys.argv
-out=here/('saved' if old else 'final' if '--final' in sys.argv else 'release')
+out=here/('checked' if '--retest' in sys.argv else 'saved' if old else 'final' if '--final' in sys.argv else 'release')
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -78,6 +78,7 @@ with sync_playwright() as pw:
    tap('Back to the room');walk('hop');tap('Keep tracing')
    assert e('rehearsal.story.signalLog.across')
   assert not e('S.done.hop')
+  if i==2:view('third')
   point(x,y)
   if i<len(plan)-1:hit('next')
  view('star');capture('end')

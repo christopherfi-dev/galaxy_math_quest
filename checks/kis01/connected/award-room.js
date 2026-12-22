@@ -20,6 +20,8 @@ function navigationReport(){
 function navigationClue(){
  if(S.done.hop)return S.done.fuel?'Tap the star on the left to see Scout’s trail again.':'Try the fuel gauge by the back door.';
  if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
+ if(fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))
+   return 'Scout is missing. Tap the flight map on the left to help. The fuel gauge is just right of the back door.';
  return fuelClue();
 }
 function creditWeapons(){

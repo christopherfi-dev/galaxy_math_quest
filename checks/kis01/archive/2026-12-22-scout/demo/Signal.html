@@ -127,6 +127,15 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
  .signalDesk.sigDone .sigChart{width:min(96%,max(175px,calc(100dvh - 382px)))}
  .signalDesk.sigDone .sigCredit{font-size:15px}
 }
+@media(max-width:700px) and (max-height:585px){
+ .signalDesk .sigFeature>.sigFrame{width:62%;align-self:center}
+ .signalDesk .sigFeature,.signalDesk .sigText{gap:5px}
+ .signalDesk .sigText .sigLead,.signalDesk .sigQuote{font-size:16px}
+ .signalDesk .sigChart{width:min(100%,max(228px,calc(100dvh - 292px)))}
+ .signalDesk.sigDone .sigChart{width:min(100%,max(164px,calc(100dvh - 385px)))}
+ .signalDesk.sigDone .sigEnding{padding:5px;gap:5px}
+ .signalDesk.sigDone .sigEnding .sigFrame{width:21%}
+}
 </style>
 <main id="signalDemo"><div id="closeLook"></div>
 <footer><span>Coordinate Plotting · Practice</span><button id="again">New map</button></footer></main>
@@ -308,7 +317,7 @@ function signalPictures(){
  return {drone,chart};
 }
 
-const scoutMessage='Sal says, “That star is in Galaxy Patternox! Scout is still missing. When your ship is strong enough, we’ll send you to bring Scout home.”';
+const scoutMessage='Sal says, “Scout is still missing. Now we know where to look in Galaxy Patternox! When your ship is strong enough, we’ll send you to bring Scout home.”';
 function mountSignal(parent,d,persist,course){
  const M=GMQSignal,art=signalPictures(),doc=window.document;
  function add(p,tag,cls,text=''){
@@ -367,7 +376,7 @@ function mountSignal(parent,d,persist,course){
    image(intro,art.drone(),'sigDrone');
    words(intro,'sigLead','Every month, our drone Scout sent a photo from space.');
    words(col,'sigLead','This was the last one. An alien ship was coming closer. Now Scout is missing.');
-   words(col,'sigQuote','Use the two numbers on each photo to trace Scout’s path. The last spot tells us where to start looking.');
+   words(col,'sigQuote','The map gives two numbers for each photo. Trace the path to see where to look for Scout.');
    button(col,'open',d.opened||d.stops.length?'Back to Scout’s map':'Open Scout’s map','sigGold');
  }
  function log(p){
@@ -398,13 +407,13 @@ function mountSignal(parent,d,persist,course){
    const [x,y]=M.goal(d),guide=M.guided(d);
    const up=y===1?'Tap the first dot above '+x+'.':'Go up '+y+' dots. Tap that spot.';
    const prompt=d.across?(d.miss?'Find '+y+' up on the blue line.':up):
-     guide||d.miss?'Tap '+x+' on the bottom row.':'Tap the dot where the numbers meet.';
+     guide||d.miss?'Tap '+x+' on the bottom row.':'Go across, then up. Tap the dot.';
    head(col,prompt);
    const clue=add(col,'div','sigPair');
    words(clue,'sigX'+(d.across?' sigUsed':''),'→ '+x+' across').dataset.read=x+' across';
    words(clue,'sigY'+(d.across?' sigChosen':''),'↑ '+y+' up').dataset.read=y+' up';
    const tip=M.feedback(d)||(M.assisted(d)?'Count the gold rings.':d.across?'Count the dots on the blue line.':
-     guide?'Start at 0 in the bottom left.':'Start at 0 each time. Go across, then up.');
+     guide?'Start at 0 in the bottom left.':'Start at 0. You can still tap the bottom number first.');
    const feedback=words(col,'sigTip'+(d.miss?' sigRetry':''),tip);
    feedback.setAttribute('role','status');
    const bar=add(col,'div','sigBar');
@@ -418,7 +427,7 @@ function mountSignal(parent,d,persist,course){
      // The final tap is the finish. Show the evidence with the answer
      // instead of linking back into the opening question.
      head(col,'You finished the map!').setAttribute('role','status');
-     words(col,'sigResult','Scout saw the ship near the star at '+xy+'.').dataset.read='Scout saw the ship near the star at '+place+'.';
+     words(col,'sigResult','Scout saw the ship at '+xy.replace(' ',' ')+'.').dataset.read='Scout saw the ship at '+place+'.';
      const end=add(col,'div','sigEnding');
      lastPhoto(end);
      words(end,'sigLead',scoutMessage);

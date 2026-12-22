@@ -27651,7 +27651,7 @@ function mountSignal(parent,d,persist,course){
    image(intro,art.drone(),'sigDrone');
    words(intro,'sigLead','Every month, our drone Scout sent a photo from space.');
    words(col,'sigLead','This was the last one. An alien ship was coming closer. Now Scout is missing.');
-   words(col,'sigQuote','Trace Scout’s path using each photo’s two numbers. Where should we start looking?');
+   words(col,'sigQuote','The map gives two numbers for each photo. Trace the path to see where to look for Scout.');
    button(col,'open',d.opened||d.stops.length?'Back to Scout’s map':'Open Scout’s map','sigGold');
  }
  function log(p){
@@ -27682,13 +27682,13 @@ function mountSignal(parent,d,persist,course){
    const [x,y]=M.goal(d),guide=M.guided(d);
    const up=y===1?'Tap the first dot above '+x+'.':'Go up '+y+' dots. Tap that spot.';
    const prompt=d.across?(d.miss?'Find '+y+' up on the blue line.':up):
-     guide||d.miss?'Tap '+x+' on the bottom row.':'Tap the dot where the numbers meet.';
+     guide||d.miss?'Tap '+x+' on the bottom row.':'Go across, then up. Tap the dot.';
    head(col,prompt);
    const clue=add(col,'div','sigPair');
    words(clue,'sigX'+(d.across?' sigUsed':''),'→ '+x+' across').dataset.read=x+' across';
    words(clue,'sigY'+(d.across?' sigChosen':''),'↑ '+y+' up').dataset.read=y+' up';
    const tip=M.feedback(d)||(M.assisted(d)?'Count the gold rings.':d.across?'Count the dots on the blue line.':
-     guide?'Start at 0 in the bottom left.':'Start at 0 each time. Go across, then up.');
+     guide?'Start at 0 in the bottom left.':'Start at 0. You can still tap the bottom number first.');
    const feedback=words(col,'sigTip'+(d.miss?' sigRetry':''),tip);
    feedback.setAttribute('role','status');
    const bar=add(col,'div','sigBar');
@@ -32912,6 +32912,8 @@ function navigationReport(){
 function navigationClue(){
  if(S.done.hop)return S.done.fuel?'Tap the star on the left to see Scout’s trail again.':'Try the fuel gauge by the back door.';
  if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
+ if(fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))
+   return 'Scout is missing. Tap the flight map on the left to help. The fuel gauge is just right of the back door.';
  return fuelClue();
 }
 function creditWeapons(){
