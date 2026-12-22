@@ -553,22 +553,22 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
 #closeLook .starPilot button:disabled{cursor:default}
 .starPilot .pilotTask{font:650 clamp(18px,2.15vw,22px)/1.28 system-ui,sans-serif;color:#ffde89;margin:9px 0 14px}
 #closeLook .starPilot .pilotTask:focus{outline:none}
-.starPilot .orbital{position:relative;isolation:isolate;overflow:hidden;height:clamp(258px,40dvh,346px);
+.starPilot .orbital{position:relative;isolation:isolate;overflow:hidden;height:clamp(215px,37dvh,346px);
  background:#0a1643;border-radius:21px;border:2px solid #4a729b;box-shadow:0 7px 15px #09112736}
 .starPilot .orbital>svg{display:block;width:100%;height:100%;font-family:system-ui,sans-serif}
 .starPilot .pilot{position:absolute;width:12%;height:auto;pointer-events:none;filter:drop-shadow(-6px 1px 6px #5de3ff79)}
 #closeLook .starPilot .laneHit{display:block;position:absolute;inset:0 0 50%;height:50%;width:100%;
  outline-offset:-5px;background:none;box-shadow:none;border:none}
 #closeLook .starPilot .laneHit.low{inset:50% 0 0}
-.starPilot .pilotMath{padding:11px 0;min-height:74px}
+.starPilot .pilotMath{padding:7px 0;min-height:62px}
 .starPilot .picks,.starPilot .starSum{display:flex;align-items:center;gap:8px}
 .starPilot .picks{order:-1}
+.starPilot .starSum:only-child{margin-inline:auto}
 #closeLook .starPilot .picks button[aria-pressed=true]{background:#ffdb84;color:#14223d;border-color:#fff0b8}
 .starPilot .starSum{font-size:clamp(23px,3vw,32px);font-weight:800;gap:clamp(5px,.85vw,12px)}
 .starPilot .starSum strong{font-size:18px}
-.starPilot .addend{border-bottom:3px solid transparent}
-.starPilot .addend.passed{border-color:#7decd8}
-.starPilot .operator,.starPilot .unit,.starPilot .tankLabel{color:#afc9e2;font-weight:600}
+.starPilot .addend.passed{fill:#8bffcb;filter:drop-shadow(0 0 5px #8bffcb)}
+.starPilot .operator,.starPilot .unit{color:#afc9e2;font-weight:600}
 .starPilot .unit{font-size:19px}
 .starPilot .amount{display:block;text-align:center;border-radius:12px;min-width:2.8em;color:#89f2ce;
  background:#061831;border:1px solid #6a99ad;padding:2px 6px}
@@ -580,9 +580,20 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
  border-color:#ffebaf;font-size:19px;min-width:100px}
 .starPilot .pilotInfo{flex:1;text-align:center;font-size:17px;color:#dceafa;text-wrap:balance}
 .starPilot .pilotInfo.notice{color:#ffdc8a}
-.starPilot .waterSteps{font-size:15px;color:#9cf4df;text-wrap:balance}
+.starPilot .starSum strong.result{font-size:inherit;color:#94f3d6}
+.starPilot .heatBand{display:flex;gap:10px;align-items:center;padding:7px 11px;background:#061831;border-radius:11px;font-size:16px;margin-top:6px}
+.starPilot .heatBand b{min-width:2ch;font-size:20px;color:#ffda85}
+.starPilot progress{flex:1;min-width:0;width:0;height:15px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#354960}
+.starPilot progress::-webkit-progress-bar{background:#354960}
+.starPilot progress::-webkit-progress-value{background:linear-gradient(90deg,#62e6ca,#ffd560,#ff954d)}
+.starPilot progress::-moz-progress-bar{background:#ffce64}
+.starPilot[data-flying] progress::-webkit-progress-value{transition:width .3s ease}
+.starPilot[data-flying] .skyKeys,.starPilot[data-flying] .pilotMath{display:none}
+.starPilot[data-flying] .orbital{pointer-events:none}
+.starPilot[data-flying] .flightFooter{margin-top:10px}
+.starPilot .guideKey{flex:none}
 .starPilot[data-flying] .pilotInfo{font-size:21px;color:#97f8e3}
-.starPilot[data-flying] .skyKeys{opacity:.42}
+
 .starPilot .tripRows,.starPilot .starGuide{display:grid;gap:8px}
 .starPilot .tripRow,.starPilot .guideRow{padding:12px 20px;background:#0d2141;border:1px solid #385b80;border-radius:14px;min-height:78px}
 .starPilot .tripRow div,.starPilot .guideRow div{flex:1}
@@ -595,30 +606,84 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
  #closeLook .starPilot .picks button{padding:6px}
 }
 @media(max-width:690px){
- dialog#closeLook:has(.starPilot){padding:10px}
+ dialog#closeLook:has(.starPilot){padding:7px;width:98vw;max-width:none;max-height:98dvh}
+ #closeLook:has(.starPilot) .return{width:100%;margin-top:5px;padding:4px;min-height:44px}
  #closeLook .starPilot{font-size:16px}
- .starPilot .tag{letter-spacing:1px;font-size:12px}
- .starPilot .pilotTask{font-size:17px;margin:9px 0 11px;min-height:2.5em}
- #closeLook .starPilot button,#tripDemo footer button{font-size:15px;padding:7px 10px;min-height:45px}
- .starPilot .orbital{height:clamp(182px,47vw,245px);border-radius:14px}
+ .starPilot .tag{font-size:12px;letter-spacing:1px}
+ .starPilot h1{font-size:clamp(19px,5.4vw,25px)}
+ .starPilot .pilotTask{font-size:16px;margin:6px 0 8px}
+ #closeLook .starPilot button,#tripDemo footer button{font-size:15px;padding:6px 9px;min-height:44px}
+ .starPilot .orbital{height:clamp(124px,calc(98dvh - 463px),min(52vw,252px));border-radius:14px}
  .starPilot .orbital text{font-size:39px}
- .starPilot .pilotMath{flex-direction:column;gap:8px;padding:10px 0;min-height:0}
- .starPilot .tankLabel{display:none}
- .starPilot .starSum{gap:clamp(3px,1vw,8px);font-size:clamp(18px,5.25vw,25px);min-height:42px}
+ .starPilot .heatBand{padding:5px 9px;gap:5px;font-size:14px}
+ .starPilot .pilotMath{gap:6px;padding:6px 0;min-height:0}
+ .starPilot .starSum{gap:clamp(3px,1vw,8px);font-size:clamp(18px,5.25vw,25px);min-height:40px}
  .starPilot .unit,.starPilot .starSum strong{font-size:15px}
- .starPilot .picks{width:100%}
+ .starPilot .picks{flex:1;gap:5px}
  .starPilot .picks button{flex:1}
- .starPilot .skyKeys{grid-template-columns:repeat(6,1fr);gap:6px}
+ .starPilot .skyKeys{grid-template-columns:repeat(6,1fr);gap:5px}
  #closeLook .starPilot button.backKey{grid-column:span 2;font-size:16px}
- .starPilot .flightFooter{margin-top:10px;padding-top:9px;flex-wrap:wrap;gap:8px}
- .starPilot .pilotInfo{order:-1;flex:1 0 100%;font-size:16px;min-height:2.45em}
+ .starPilot .flightFooter{margin-top:6px;padding-top:5px;flex-wrap:wrap;gap:5px}
+ .starPilot .pilotInfo{order:-1;flex:1 0 100%;font-size:15px}
  .starPilot .flightFooter button{flex:1}
- .starPilot .tripRow,.starPilot .guideRow{padding:10px 8px;gap:8px}
+ .starPilot .tripRow,.starPilot .guideRow{padding:6px 8px;gap:8px;min-height:58px}
  .starPilot .tripRow span,.starPilot .guideRow span{font-size:14px}
- .starPilot .tripRow b{font-size:16px}
- .starPilot .tripRow svg,.starPilot .guideRow svg{width:40px;height:46px}
+ .starPilot .tripRow b{font-size:18px}
+ .starPilot .tripRow svg,.starPilot .guideRow svg{width:39px;height:43px}
+}
+@media(max-height:680px) and (min-width:691px) and (orientation:landscape){
+ .starPilot .orbital{height:clamp(188px,calc(96dvh - 401px),255px)}
+ .starPilot h1{font-size:23px}
+ .starPilot .pilotTask{font-size:17px;margin:6px 0}
+}
+@media(orientation:landscape) and (max-height:580px){
+ dialog#closeLook:has(.starPilot){padding:6px 9px;width:98vw;max-width:none;max-height:98dvh}
+ #closeLook .starPilot{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,43%);grid-template-rows:auto auto auto auto auto;column-gap:12px;align-items:center;font-size:15px}
+ .starPilot .pilotHead{grid-area:1 / 1}
+ .starPilot .tag{letter-spacing:.5px;font-size:11px}
+ .starPilot h1{font-size:19px}
+ .starPilot .pilotTask{grid-area:1 / 2;font-size:15px;margin:0;line-height:1.16}
+ .starPilot .orbital,.starPilot .tripRows{grid-area:2 / 1 / 5 / 2;height:clamp(146px,calc(96dvh - 180px),244px)}
+ .starPilot .tripRows{gap:4px}
+ .starPilot .tripRow,.starPilot .guideRow{min-height:0;padding:4px;gap:4px}
+ .starPilot .tripRow svg,.starPilot .guideRow svg{width:36px;height:35px}
+ .starPilot .tripRow span,.starPilot .guideRow span{font-size:13px}
+ .starPilot .heatBand{grid-area:5 / 1;background:none;margin:0;padding:4px;gap:6px;font-size:14px}
+ .starPilot .pilotMath{grid-area:2 / 2;padding:4px 0;gap:4px;min-height:0}
+ .starPilot .starSum{font-size:19px;gap:4px}
+ .starPilot .starSum strong,.starPilot .unit{font-size:15px}
+ .starPilot .skyKeys{grid-area:3 / 2;grid-template-columns:repeat(6,1fr);gap:4px}
+ .starPilot .picks{flex:1;gap:4px}
+ .starPilot .picks button{flex:1}
+ #closeLook .starPilot button{font-size:15px;min-height:44px;padding:3px 6px}
+ #closeLook .starPilot .skyKeys button{font-size:20px;padding:1px}
+ #closeLook .starPilot button.backKey{grid-column:span 2;font-size:15px}
+ .starPilot .flightFooter{grid-area:4 / 2 / 6 / 3;flex-wrap:wrap;gap:3px;min-height:0;margin:0;padding:4px 0 0;border:none}
+ .starPilot .pilotInfo{order:-1;flex:1 0 100%;font-size:14px}
+ .starPilot .flightFooter button{flex:1}
+ .starPilot .starGuide{grid-area:2 / 1 / 6 / 3;grid-template-columns:repeat(2,1fr);margin-top:6px}
+ #closeLook:has(.starPilot) .return{width:42%;min-height:44px;padding:4px;margin-top:3px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.starPilot .pilot{filter:none}}
+
+@media(max-width:370px) and (orientation:portrait){
+ .starPilot .pilotTask{font-size:15px;margin:3px 0}
+ .starPilot .pilotMath{padding:3px 0}
+ .starPilot .heatBand{padding:2px 8px;margin-top:3px}
+ .starPilot .flightFooter{margin-top:3px;padding-top:2px}
+ .starPilot .tripRow{min-height:49px;padding:3px 5px}
+ .starPilot .pilotInfo{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:355px){
+ dialog#closeLook:has(.starPilot){padding:3px 8px}
+ .starPilot .tag{letter-spacing:0;font-size:10px}
+ .starPilot .pilotHead h1{font-size:16px}
+ .starPilot .pilotTask{font-size:14px}
+ .starPilot .orbital,.starPilot .tripRows{height:132px}
+ .starPilot .heatBand{padding:1px}
+ #closeLook .starPilot .guideKey{font-size:14px;padding:3px}
+ .starPilot .flightFooter{gap:2px;padding-top:2px}
+}
 dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97dvh}
 #closeLook:has(.heatDesk) #msg{display:none}
 #closeLook:has(.heatDesk) .return{margin-top:6px}
@@ -9656,7 +9721,7 @@ function cardWhy() { for (let i = S.log.length - 1; i >= 0; i--) { const l = S.l
 function cardsSoon() { if (window.GMQ_NO_CARDPOP) return; let n = 0; const tm = setInterval(() => {
     if (++n > 900) return clearInterval(tm); if (GMQCards.isOpen()) return; const c = GMQCards.unseen(S.cards)[0]; if (!c) return clearInterval(tm);
     if (READ.open || widget || FLY || MENU.open || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
-    GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); });
+    GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); else rehearsal.afterCard(c); });
   }, 400); }
 const BAY = { Shield: 'Shield Bay', 'Engine Core': 'Engine Bay', Weapons: 'Weapons Bay', Navigation: 'Navigation Bay', Power: 'Power Bay' };
 function stationCard(id) { const t = TASKS.find(x => x[0] === id); if (!t) { card(); return true; } const why = `For the ${t[2]} task, in the ${BAY[t[1]]}.`;
@@ -25498,7 +25563,8 @@ function mountHeat(parent,d,persist){
  });
  render();
 }
-// Survey Room simulator. Heat and water use the same units as Heat Scan.
+// The stored field names and outcome IDs predate the heat gauge. Keep them
+// so that saved drafts, landings and optional totals replay unchanged.
 // Commit each prediction before the flight so closing the window cannot
 // change a result. Replaying a flight never counts as a new attempt.
 const GMQRoutes=(()=>{
@@ -25525,6 +25591,10 @@ const GMQRoutes=(()=>{
      tries:[],log:[],refill:'',checks:[],filled:false};
  }
  const example=()=>start([[[5,10]],[[10,1,5],[5,25,1]],[[25,1,5,10,1],[10,5,10,5,10]]]);
+ function heatTrail(route){
+   let total=0;
+   return route.map(value=>total+=value);
+ }
  const available=d=>d.leg===2?limit:Infinity;
  const selected=d=>d.maps[d.leg]?.[d.choice]||null;
  const cost=d=>d.log.map((index,i)=>sum(d.maps[i][index]));
@@ -25557,7 +25627,7 @@ const GMQRoutes=(()=>{
      save((entry==='0'?'':entry)+n);
    }
    if(action!=='fly')return;
-   if(!entry)return 'Enter the number of drops first.';
+   if(!entry)return 'Enter the heat total first.';
    const water=Number(entry),helped=d.help.includes(d.leg);
    if(home){
      d.checks.push({water,helped});
@@ -25612,7 +25682,7 @@ const GMQRoutes=(()=>{
    if(s.choice!==d.choice||d.answers.some((a,i)=>i>d.leg&&a.some(Boolean)))return null;
    return d;
  }
- return {limit,stars,ports,fresh,example,restore,act,answer,available,selected,cost,outcome};
+ return {heatTrail,limit,stars,ports,fresh,example,restore,act,answer,available,selected,cost,outcome};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQRoutes;
 
@@ -25671,13 +25741,13 @@ function routeSky(){
      r.forEach((v,i)=>{
        const [x,y]=track[i+1];
        art+=at(x,y,scale,star(v)+`<rect x="-34" y="31" width="68" height="47" rx="14" fill="#081834" stroke="${colors[v]}" stroke-width="2"/>
-        <text y="65" text-anchor="middle" fill="${colors[v]}" font-size="36" font-weight="800">${v}</text>`);
+        <text y="65" class="${on?'addend':''}" text-anchor="middle" fill="${colors[v]}" font-size="36" font-weight="800">${v}</text>`);
      });
      if(!one)art+=at(58,j?277:52,1,`<circle r="26" fill="${on?c:'#111e40'}" stroke="${c}" stroke-width="3"/>
        <text y="11" text-anchor="middle" fill="${on?'#11263d':c}" font-size="32" font-weight="850">${j?'B':'A'}</text>`);
    });
    art+=at(830,166,1.08,port(d.leg));
-   where.innerHTML=`<svg viewBox="0 0 900 340" preserveAspectRatio="none" role="img" aria-label="Star Map to ${GMQRoutes.ports[d.leg]}">${art}</svg>`;
+   where.innerHTML=`<svg viewBox="0 0 900 340" preserveAspectRatio="none" role="img" aria-label="Star Map to ${GMQRoutes.ports[d.leg]}. ${d.maps[d.leg].map((r,i)=>(i?'B':'A')+': '+r.join(', ')).join('. ')}">${art}</svg>`;
    const pilot=window.document.createElement('img');
    pilot.src=ship;pilot.alt='Your ship';pilot.className='pilot';
    where.append(pilot);
@@ -25705,34 +25775,44 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    k.dataset.flight=task+(n??'');k.onclick=()=>act(task,n);
    return k;
  }
- function hydration(n){return n+(n===1?' drop':' drops')}
+ function points(n){return n+(n===1?' point':' points')}
  function pathName(i){return 'Path '+(i?'B':'A')}
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function readings(run,start){
-   const route=R.selected(d);
-   return run.used.map((left,i)=>(i?run.used[i-1]:start)+' − '+route[i]+' = '+left).join(' · ');
- }
  function cue(){
-   if(d.phase==='home')return 'Add the first two trips. Then add the trip home.';
-   if(d.choice===null)return 'Tap a path to try it. You can change paths.';
-   if(d.leg===0)return `Start at ${d.maps[0][0][1]}. Count on ${d.maps[0][0][0]} more.`;
-   if(d.leg===2)return 'Can you spot a 10 or make one? Will 40 drops be enough?';
-   return 'Add the drops for two stars. Then add the drops for the last star.';
+   if(d.phase==='home')return 'Add the three numbers on the right.';
+   const route=R.selected(d);
+   if(!route)return 'Follow one dotted line. Which stars will you pass?';
+   return route.join(' + ')+' = ? '+(d.leg===2?'Limit 40.':'Count each star once.');
  }
  function explain(run){
-   if(run.result==='over'){
-     const entered=Number(R.answer(d));
-     return entered===R.selected(d).reduce((a,b)=>a+b,0)?
-       entered+' is right! You only have 40 drops. Try the other path.':
-       'You only have 40 drops. Check your sum or change paths.';
-   }
-   if(run.result==='short')return `${hydration(run.left)} left. Your engine needs ${hydration(run.need)} to pass the ${art.names[run.need].toLowerCase()}.`;
-   if(run.result==='spare')return `You landed with ${hydration(run.left)} to spare. Try again with just enough water.`;
-   return '';
+   const entered=Number(R.answer(d)),route=R.selected(d);
+   const total=route.reduce((a,b)=>a+b,0);
+   if(entered===total&&total>R.limit)return entered+' is right! Try a cooler path.';
+   if(run.result==='land')return '';
+   return (entered<total?'Too low. ':'Too high. ')+(d.leg===2?'Check all five stars.':'Count each star once.');
  }
- let panel,cockpit,tank;
+ let panel,cockpit,info,meter,reading;
+ function heat(n){
+   meter.value=n;
+   reading.textContent=n;
+ }
+ function prompt(home,land){
+   if(home)return d.filled?'All three flights are in your log. Great work, pilot!':'Flight test complete! Can you add all three heat totals?';
+   if(land){
+     if(d.leg===0)return 'Pip says, “You got it! The pipes cool the engine back to zero before the next flight.”';
+     if(d.leg===1)return 'Pip says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
+     const count=engineProgress?.();
+     return 'Pip says, “You made it home on '+pathName(d.choice)+' with '+points(Number(R.answer(d)))+'!” Star Map complete.'+
+       (count?' Engine Core · '+count+' of 3 tasks.':'');
+   }
+   if(d.leg===0)return 'Each star heats your engine. Add the heat points on your path.';
+   if(d.leg===1)return 'Choose a path. How much heat will its stars add?';
+   return 'Above 40 is too hot. Which path gets you home safely?';
+ }
  function render(note=''){
    box.replaceChildren();
+   const dialog=box.closest("dialog");
+   if(dialog)dialog.scrollTop=0;
    const home=d.phase==='home',land=d.phase==='land';
    const route=R.selected(d),picked=!!route;
    const top=el(box,'header','pilotHead');
@@ -25740,20 +25820,16 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    el(title,'span','tag',home?'KIS STATION':'STAR MAP   /   FLIGHT '+(d.leg+1)+' OF 3');
    el(title,'h1','',home?'Flight log':'To '+(d.leg===0?'the satellite':d.leg===1?'the telescope':'KIS Station'));
    if(!home)button(top,'guideKey',guide?'Close guide':'Star guide','guide');
-   const q=el(box,'p','pilotTask',home?(d.filled?'You replaced the water from all three flights!':'All three flights are complete! Want to replace the water you used?'):
-     land?(d.leg===2?(engineProgress?'Home safe! Star Map complete. Engine Core · '+engineProgress()+' of 3 tasks.':'Home safe! The engine stayed cool.'): 'You made it! The engine stayed cool.'):
-     d.leg===0?`Stars heat your engine. Pack just enough water to land with none left. You need ${hydration(route[0])}, then ${route[1]} more.`:
-     d.leg===1?'Choose a path. How many drops will cool your engine with none left over?':
-     'You have 40 drops. Which path can you fly? Pack just enough water to land with none left.');
+   box.dataset.view=guide?'guide':home?'log':land?'land':'plan';
+   const q=el(box,'p','pilotTask',guide?'Hotter stars add more heat on this practice flight.':prompt(home,land));
    q.tabIndex=-1;
    if(guide&&!home){
      const legend=el(box,'div','starGuide');
-     el(legend,'div','','On these practice flights, hotter stars heat your engine more. The drops of water keep it cool.');
      for(const v of R.stars){
        const card=el(legend,'div','guideRow');
        card.innerHTML=`<svg viewBox="-40 -40 80 80" aria-hidden="true">${art.star(v)}</svg>`;
        const detail=el(card,'div','');
-       el(detail,'strong','',art.names[v]+' · '+hydration(v));
+       el(detail,'strong','',art.names[v]+' · '+points(v));
        el(detail,'span','',art.facts[v]);
      }
      return;
@@ -25766,7 +25842,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
        const detail=el(row,'div','');
        el(detail,'strong','',R.ports[i]+(i?' · '+pathName(path):''));
        el(detail,'span','',d.maps[i][path].join(' + '));
-       el(row,'b','',hydration(R.cost(d)[i]));
+       el(row,'b','addend',String(R.cost(d)[i]));
      });
    }else{
      panel=el(box,'div','orbital');
@@ -25777,8 +25853,17 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
        hit.setAttribute('aria-pressed',String(d.choice===i));
      });
    }
+   if(!home){
+     const readout=el(box,'div','heatBand');
+     el(readout,'span','','Engine heat');
+     reading=el(readout,'b','');
+     meter=el(readout,'progress','');
+     meter.max=R.limit;
+     meter.setAttribute('aria-label','Engine heat');
+     el(readout,'span','','Limit 40');
+     heat(land?Number(R.answer(d)):0);
+   }
    const row=el(box,'div','pilotMath');
-   const eq=el(row,'div','starSum');
    if(!home&&d.leg>0&&!land){
      const options=el(row,'div','picks');
      for(let i=0;i<2;i++){
@@ -25786,20 +25871,19 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
        key.setAttribute('aria-pressed',String(d.choice===i));
      }
    }
-   if(picked||home){
-     if(d.leg>0&&!home&&!land)eq.classList.add('withPaths');
-     const values=home?R.cost(d):route;
-     values.forEach((v,i)=>{
+   const eq=el(row,'div','starSum');
+   if(land){
+     route.forEach((v,i)=>{
        if(i)el(eq,'span','operator','+');
-       const cell=el(eq,'span','addend',String(v));
-       if(!home)cell.style.color=art.colors[v];
+       el(eq,'span','',String(v)).style.color=art.colors[v];
      });
      el(eq,'span','operator','=');
+     el(eq,'strong','result',R.answer(d));
+   }else if(picked||home){
+     el(eq,'span','unit',home?'Total heat':d.leg?'Heat':'My prediction');
      const out=el(eq,'output','amount',R.answer(d)||'?');
-     out.setAttribute('aria-label','Water in drops');
-     el(eq,'span','unit','drops');
-   }else el(eq,'strong','',d.leg===2?'Find a path that needs 40 drops or fewer.':'Tap a path to see which numbers to add.');
-   if(!home&&!land&&d.leg===0)el(row,'div','tankLabel','Water for the engine');
+     out.setAttribute('aria-label','Predicted heat points');
+   }else el(eq,'strong','','Tap a path.');
    if(!land&&!d.filled&&(picked||home)){
      const digits=el(box,'div','skyKeys');
      for(const n of [1,2,3,4,5,6,7,8,9,0])button(digits,'',String(n),'digit',n);
@@ -25807,15 +25891,15 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    }
    const foot=el(box,'div','flightFooter');
    if(!land&&!d.filled)button(foot,'',help?'Hide help':'Help','help');
-   tank=el(foot,'div','pilotInfo'+(note?' notice':''),note||(help?cue():
-     home?(d.filled?'Welcome home, pilot!':'How many drops did you use in all?') :
-     land?'You used exactly '+hydration(Number(R.answer(d)))+'.':
-     !picked?'Only the stars on your path count.':'How many drops do you need?'));
-   tank.setAttribute('role','status');
+   info=el(foot,'div','pilotInfo'+(note?' notice':''),note||(help?cue():
+     home?(d.filled?'You counted every flight!':'This part is optional.') :
+     land?d.leg===2?(!engineProgress?'Practice complete. Your flight is in the log.':'Tap Back to the room to get your card.'):'Ready for the next flight?':
+     !picked?'Start at the ship. Follow one dotted line.':'Enter the heat at the end of the path.'));
+   info.setAttribute('role','status');
    if(land){
-     button(foot,'',reduced()?'Water used':'Watch again','replay');
+     button(foot,'',reduced()?'Heat steps':'Watch again','replay');
      button(foot,'flyNow',d.leg===2?'Flight log':'Next flight','next');
-   }else if(!d.filled&&(picked||home))button(foot,'flyNow',home?'Replace water':'Fly','fly');
+   }else if(!d.filled&&(picked||home))button(foot,'flyNow',home?'Check total':'Fly','fly');
  }
  function act(task,n){
    if(playing)return;
@@ -25826,26 +25910,30 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    const run=task==='replay'?R.outcome(R.selected(d),entry):R.act(d,task,n);
    if(task!=='replay')persist();
    if(run&&typeof run==='object'){
-     if(run.result==='over')render(explain(run));
-     else fly(run,entry,task==='replay');
+     if(run.result!=='land')render(explain(run));
+     else fly(run);
      return;
    }
    render(run);
    if(task==='next')box.querySelector('.pilotTask')?.focus({preventScroll:true});
    else box.querySelector(`[data-flight="${task+(n??'')}"]`)?.focus({preventScroll:true});
  }
- function fly(run,start,replay){
+ function fly(run){
    const points=cockpit.points[d.choice],route=R.selected(d),version=++stamp;
-   const terms=[...box.querySelectorAll('.addend')];
-   const legs=run.used.length+1;
+   const terms=[...box.querySelectorAll('.orbital .addend')];
+   const trail=R.heatTrail(route);
+   const legs=route.length+1;
    let step=0,paused=false,elapsed=0,last=0;
    playing=true;
    box.dataset.flying='true';
    box.querySelectorAll('button').forEach(b=>b.disabled=true);
    const foot=box.querySelector('.flightFooter');
    foot.replaceChildren();
-   tank=el(foot,'div','pilotInfo',hydration(start)+' on board.');
-   tank.setAttribute('role','status');
+   heat(0);
+   cockpit.move(63,166);
+   box.querySelector('.pilotTask').textContent='Watch the heat rise as you pass each star.';
+   info=el(foot,'div','pilotInfo','Engine heat starts at 0.');
+   info.setAttribute('role','status');
    const stop=el(foot,'button','','Pause');stop.type='button';
    stop.onclick=()=>{paused=!paused;stop.textContent=paused?'Resume':'Pause'};
    const skip=el(foot,'button','','Show result');skip.type='button';skip.onclick=finish;
@@ -25856,8 +25944,9 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    }
    if(reduced()){
      finish();
-     const steps=readings(run,start);
-     if(steps&&(replay||run.result!=='land'))el(tank,'div','waterSteps',steps);
+     const steps='0 → '+trail.join(' → ');
+     if(d.leg===2)el(info,'div','',steps);
+     else info.textContent=steps;
      return;
    }
    function tick(t){
@@ -25872,9 +25961,8 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
      cockpit.move(x1+(x2-x1)*v,y1+(y2-y1)*v,angle*(1-u*.65));
      if(u===1&&!end&&!terms[step].classList.contains('passed')){
        terms[step].classList.add('passed');
-       const water=step?run.used[step-1]:start;
-       tank.textContent=step<run.used.length?
-         water+' − '+route[step]+' = '+hydration(run.used[step])+' left.':explain(run);
+       heat(trail[step]);
+       info.textContent=(trail[step-1]||0)+' + '+route[step]+' = '+trail[step];
      }
      if(elapsed>=(end?610:1170)){
        if(++step>=legs){finish();return}
@@ -31180,19 +31268,41 @@ function starFace(){
    '<image href="'+roomArt.dockShip+'" x="'+(lit===3?66:3)+'" y="'+(lit===3?16:44)+'" width="29" height="15"/>'+
    many(3,i=>rect(17+i*24,86,18,7,i<lit?ice:'#0d2039',3));
 }
+// A cadet who already earned this card can fly a separate practice trip.
+// Retain the first log, including any unfinished optional total.
+if(s.starPractice&&!GMQRoutes.restore(s.starPractice))delete s.starPractice;
 function inspectStars(){
- const done=trip.log.length===3;
- const started=trip.tries.length||trip.answers[0][0];
- say(done?'All three lights are on! Star Map counts as one Engine task. '+engineReport():
-   'Pip needs to know exactly how much water cools the engine. All 3 flights together count as 1 Engine task.',[
-   [done?(trip.phase==='home'?'See my flight log':'See my landing'):started?'Keep flying':'Try a flight',()=>{
-     say('Star Map');
-     starView=mountStarMap($('actions'),trip,roomArt.dockShip,()=>{
-       save();
-       if(trip.log.length===3&&!S.done.starmap)creditEngine();
-       drawFurniture('survey',host.engine.roomEls.ks_survey);
-     },()=>engineCourse.count());
-   },true],leave]);
+ const done=!!S.done.starmap;
+ const practice=s.starPractice;
+ const continuing=done&&practice&&practice.log.length<3;
+ const started=!done&&(trip.tries.length||trip.answers[0][0]);
+ const open=(d,extra)=>{
+   say('Star Map');
+   starView=mountStarMap($('actions'),d,roomArt.dockShip,()=>{
+     save();
+     if(!extra&&d.log.length===3&&!S.done.starmap)creditEngine();
+     drawFurniture('survey',host.engine.roomEls.ks_survey);
+   },extra||done?undefined:()=>engineCourse.count());
+ };
+ const launch=()=>{
+   if(!done)return open(trip,false);
+   if(!continuing){s.starPractice=GMQRoutes.fresh();save()}
+   open(s.starPractice,true);
+ };
+ const label=done?(continuing?'Continue practice':'Fly again'):(started?'Keep flying':'Try a flight');
+ const options=[[label,launch,true]];
+ if(done){
+   if(trip.log.length===3)options.push([trip.phase==='home'?'See my flight log':'See my landing',()=>open(trip,false)]);
+   if(practice?.log.length===3)options.push(['See practice results',()=>open(practice,true)]);
+ }
+ const idea=s.pipIdea==='sum'?'You do the sums. I’ll watch the gauge.':s.pipIdea==='gauge'?'You watch the gauge. Predict the heat first.':'Each star adds heat to the engine.';
+ const message=continuing?'Pip calls on the radio. “I saved your practice flight. Let’s pick up where we left off.”':
+   done?'Pip calls on the radio. “'+idea+' Want to fly again? The limit is 40 heat points.”':
+   'Pip calls on the radio. “'+idea+' Try three practice flights. Keep the engine at 40 heat points or less.”';
+ say(message,[...options,['Talk to Pip',()=>{
+   // Leave the paper-story button wrapper idle while Pip uses the reading card.
+   idle();pipFlight(()=>present(launch),true);
+ }],leave]);
 }
 
 // A practice plan cannot spend real fuel or launch the real ship.
@@ -32057,8 +32167,9 @@ const engineJobs={
    why:'For matching every plug to a socket in Engine Bay.'},
  species:{what:'Heat Scan',oldTitle:'Alien Species',room:'Engine Bay',skill:'Make a bar graph and compare two quantities',
    why:'For finding the hottest pipe and cooling the engine in Engine Bay.'},
- starmap:{what:'Star Map',room:'Survey Room',skill:'Add cooling costs and choose a route within a limit',
-   why:'For keeping the engine cool on all three Star Map flights in the Survey Room.'}
+ starmap:{what:'Star Map',room:'Survey Room',skill:'Predict engine heat and choose a safe route',
+   previousWhy:'For keeping the engine cool on all three Star Map flights in the Survey Room.',
+   why:'For predicting the heat near stars and flying home safely.'}
 };
 // Read only validated models. Extra tests and refill help must never
 // rewrite the child's first result, even when a card is recovered later.
@@ -32269,9 +32380,9 @@ function engineClue(){
    'Find the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.';
  if(!S.done.species)return here?'Check the pipes on the right. How much water will cool them?':
    'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
- if(here)return 'Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar.';
+ if(here)return 'Test the engine near stars. Go right through the Dining Hall to the Star Map in the Survey Room.';
  if(s.room==='mess')return 'Go right to the Survey Room. Tap the Star Map beside the jar.';
- if(s.room==='survey')return 'Tap the Star Map to the right of the jar. Try a flight to test the engine.';
+ if(s.room==='survey')return 'Pip is in Engine Bay. Tap the Star Map beside the jar to talk by radio.';
  return 'Try the Star Map in the Survey Room to test the engine in flight.';
 }
 function missionText(){
@@ -32291,7 +32402,11 @@ function nextStep(){
    if(!n&&!s.metPip&&!plugs.started&&!scan.started)return 'Talk to Pip about the Engine Core.';
    return engineClue();
  }
- if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
+ if(n===3&&!b.added){
+   if(s.room==='survey')return 'Go left through the Dining Hall to see Pip in Engine Bay.';
+   if(s.room==='mess')return 'Go left to Engine Bay. Talk to Pip about your Engine Core.';
+   return 'Choose your core with Pip in Engine Bay.';
+ }
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n&&(s.metPip||plugs.started))return engineClue();
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
@@ -32334,30 +32449,6 @@ function offerPart(course,portrait,report,replay=false){
    refresh();drawStatus();
    lines=[...lines.slice(-3),{text:report()}];drawLog();
  }});
-}
-function visitPip(answers){
- if(!s.metPip){s.metPip=true;save();drawStatus()}
- const a=engineCourse.state();
- if(engineCourse.count()===3&&!a.added){
-    const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
-    return tSay(a.choice?'Pip says, “I saved your Engine Core for you.”':
-      'Pip says, “You earned your Engine Core! It gives your engine the power to start.”',[
-      [a.choice?'See my engine':'Choose my engine',choose,true],
-      ['Talk to Pip',()=>talkToPip(answers)],['Later',()=>{}]]);
- }
- talkToPip(answers);
-}
-function talkToPip(answers){
- const added=engineCourse.state().added;
- const lead=added?'“Your engine can start! Try it at the dock.”':
-    engineCourse.count()===3?'“You finished all three tasks. Your Engine Core is yours whenever you’re ready.”':
-    S.done.core&&S.done.species?'“The engine is ready for a test flight! '+engineClue()+'”':
-    (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
- // Keep the reply in the reading card even if the child asks twice.
- const reply=text=>tSay(text,[['Ask another question',()=>talkToPip(answers)],['Leave',()=>{}]]);
- const questions=answers.map(([q,a])=>[q,()=>reply(typeof a==='function'?a():a)]);
- if(!added&&engineCourse.count()<3)questions.unshift(['What can I try?',()=>reply(engineClue())]);
- tSay('Pip says, '+lead,[...questions,['Leave',()=>{}]]);
 }
 function visitRae(){
  const a=shieldCourse.state();
@@ -32406,6 +32497,105 @@ function courseEntry(box){
 }
 creditShield();
 creditEngine();
+
+// Pip remembers an idea the cadet wanted to try. A guess never affects credit.
+function pipLine(text,options){
+ tSay('Pip says, “'+text+'”',[...options,['Leave',()=>{}]]);
+}
+function flightHome(){
+ const d=s.starPractice?.log.length===3?s.starPractice:trip;
+ if(d.log.length!==3)return 'You got home safely. You can spot a safe path through the stars!';
+ const heat=GMQRoutes.cost(d)[2];
+ const path=d.log[2]?'B':'A';
+ return 'Path '+path+' got you home with '+heat+' heat points. '+
+   (heat===40?'Right on the limit!':'You stayed below 40!');
+}
+function pipFlight(back,atMap=false){
+ const ready=S.done.core&&S.done.species;
+ const replay=S.done.starmap;
+ const current=replay?s.starPractice:trip;
+ const resumed=current&&current.log.length<3&&(current.tries.length||current.answers[0][0]);
+ const where=()=>pipLine('I’ll stay in Engine Bay. Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar to call me.',[
+   ['Is my ship going up?',practice],['What should I watch?',gauge],['Back',back]]);
+ const go=atMap?['Open Star Map',back]:['Where’s the Star Map?',where];
+ const practice=()=>pipLine('Your ship stays at the dock. The Star Map lets us try three flights on a screen. Even if we get too hot, we’re safe.',[
+   ['What makes it hot?',stars],['What if I get stuck?',mistake],go]);
+ const stars=()=>pipLine('Each star adds heat as you fly past. A blue giant adds 25 points. A little red star adds just 1.',[
+   ['So fewer stars are safer?',mistake],['Can I see the heat?',gauge],go]);
+ const mistake=()=>pipLine('I once took a shortcut past two blue giants. My alarm went off! What do you think I missed?',[
+   ['You only counted the stars.',()=>plan('Exactly! Two stars looked easy. I forgot how hot they were.')],
+   ['Your pipes broke?',()=>plan('I checked them twice! Each giant added 25. Even good pipes have a limit.')],go]);
+ const gauge=()=>pipLine('Watch the heat gauge. It starts at zero on each flight. At 40 we’re still safe. Above 40 the engine gets too hot.',[
+   ['How does it cool down?',cool],['How do I choose a path?',mistake],go]);
+ const cool=()=>pipLine('The pipes carry heat away while we’re stopped. That’s why we wait for zero before the next flight.',[
+   ['What happens near a star?',stars],['What did you try?',mistake],go]);
+ function plan(reply){
+   pipLine(reply+' How will you check your path?',[
+     ['I’ll add the heat.',()=>remember('sum')],['I’ll watch the gauge.',()=>remember('gauge')],go]);
+ }
+ function remember(idea){
+   s.pipIdea=idea;save();
+   pipLine((idea==='sum'?'You work out the heat. I’ll watch the gauge as we fly.':'You watch the gauge. First, predict how high it will go.')+' Let’s see if they match!',[
+     go,['What’s the limit?',gauge],...(atMap?[]:[['Talk about something else',back]])]);
+ }
+ if(resumed){
+   const next=current.log.length===2?'Now find a safe path home.':'Let’s try the flight to the telescope.';
+   return pipLine(current.log.length?'I saved your flight log. '+next:'Your practice flight is still on the Star Map. Want to try it together?',[
+     ['Remind me about the heat.',gauge],['Did you ever get stuck?',mistake],go,...(atMap?[]:[['Back',back]])]);
+ }
+ const opener=atMap?'Let’s try three flights on this screen. Near stars the engine heats up. Think the pipes can handle it?':replay?'Want to fly the Star Map again? Picture us flying close to a star. What happens to the engine?':
+   ready?'The pipes are cool here. Let’s try three practice flights on the Star Map. Can the pipes handle the heat near stars?':
+   'I’m testing an engine on the Star Map. Flying past stars heats it up. Think the pipes can handle it?';
+ pipLine(opener,[
+   ['The pipes will keep it cool.',()=>pipLine('That’s what I thought! Then I took a shortcut past two blue giants. My heat alarm went off.',[
+     ['Were the pipes broken?',()=>plan('No, they were working! Even good pipes can’t keep up above 40 heat points.')],
+     ['How hot was it?',()=>plan('Each giant added 25 points. That made 50. Our limit is 40!')],go])],
+   ['It might get too hot.',()=>pipLine('That’s what worries me. Help me test three flights on the Star Map. Which stars should we watch?',[
+     ['The big blue ones?',()=>plan('Good eye! One blue giant adds 25 points. Above 40 we’re in trouble.')],
+     ['Do they all add heat?',stars],go])],
+   go,...(atMap?[]:[['Ask about something else',back]])]);
+}
+function visitPip(answers){
+ if(!s.metPip){s.metPip=true;save();drawStatus()}
+ const a=engineCourse.state();
+ const chat=()=>talkToPip(answers);
+ if(engineCourse.count()===3&&!a.added){
+   const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
+   return tSay('Pip says, “'+(a.choice?'I saved your Engine Core for you.':
+     (S.kisLastPart==='Engine Core'&&trip.log.length===3?flightHome()+' ':'')+'You earned your Engine Core!')+'”',[
+     [a.choice?'See my engine':'Choose my engine',choose,true],
+     ['About the Star Map…',()=>pipFlight(chat)],['Talk to Pip',chat],['Leave',()=>{}]]);
+ }
+ if(S.done.core&&S.done.species&&!S.done.starmap)return pipFlight(chat);
+ chat();
+}
+function talkToPip(answers){
+ const back=()=>talkToPip(answers);
+ const stars=()=>pipFlight(back);
+ const flight=['About the Star Map…',stars];
+ const now=()=>{
+   if(S.done.core&&S.done.species&&!S.done.starmap)return stars();
+   const text=engineCourse.state().added?'Your engine is ready. Try it at the dock.':engineClue();
+   pipLine(text,[flight,['Ask another question',back]]);
+ };
+ const choices=answers.map(([q,a],i)=>[q,()=>{
+   const text=(typeof a==='function'?a():a).replace(/^“|”$/g,'');
+   const follow=i===0?['What did it sound like?',()=>pipLine('Clink, clink, clink. Then a SPLASH. Guess where my tin landed.',[
+       ['In a pipe?',()=>pipLine('In my soup! Jo still checks the bowls for bolts.',[flight,['Ask another question',back]])],
+       ['In the kitchen?',()=>pipLine('Right in my soup! Jo made me fish out every bolt.',[flight,['Ask another question',back]])]])]:
+     i===1?['What about the pipes?',choices[2][1]]:i===2?['Will it stay cool in space?',stars]:['What are you fixing now?',now];
+   pipLine(text,[follow,['Ask another question',back]]);
+ }]);
+ const done=S.done.starmap;
+ const lead=done?flightHome():S.done.core&&S.done.species?'Let’s test the engine on the Star Map. What else would you like to know?':
+   S.done.core?'The test light is on! But I can feel the heat from here. Can you cool those pipes?':
+   S.done.species?'The pipes are cool now. I still need a hand with the plugs before we test the engine.':
+   'The engine needs plugs to start and water to stay cool. Can you help me get it running?';
+ // Keep the main conversation short enough for a phone. The photo and
+ // the story of the bolts are still available away from the workbench talk.
+ const stories=()=>pipLine('You should have seen me on my first day here.',[choices[0],...choices.slice(3),['Back',back]]);
+ pipLine(lead,[['What can I try?',now],...(done?[flight]:[choices[1]]),choices[2],['Tell me a story.',stories]]);
+}
 
 // Story owns the discoveries. The guest movement host owns the current room,
 // facing and feet. No paper-story navigation buttons are mounted on the deck.
@@ -32740,7 +32930,12 @@ const connection={
 kisIdentity.progress=courseEntry;
 const rehearsal=startWorld(plan,connection);
 if(S.kisOpening==='done')setTimeout(announceAward,500);
-return {...rehearsal,story:s,repaint:refresh,askSal(topic){
+return {...rehearsal,story:s,repaint:refresh,afterCard(c){
+ if(c.unseen||!['core','species'].includes(c.task)||!S.done.core||!S.done.species||S.done.starmap)return;
+ if(s.room!=='engine'||READ.open||widget||modal.open||MENU.open)return;
+ s.metPip=true;save();
+ pipFlight(()=>talkToPip(cast.engine.answers));
+},askSal(topic){
  if(topic==='hill'||topic==='water'){s.kisQuestion=topic;save()}
 }};
 
