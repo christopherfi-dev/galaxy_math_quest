@@ -4,7 +4,7 @@ import shutil,sys
 from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 old='--old' in sys.argv
-out=here/('upgrade' if old else 'final')
+out=here/('saved' if old else 'release')
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -43,6 +43,8 @@ with sync_playwright() as pw:
   if e('READ.open'):p.tap('#cardok')
   p.locator('#gmqc-add').tap(timeout=30000)
   p.wait_for_timeout(1000)
+ if not old:
+  walk('nia');capture('nia');tap('Where’s the ammo?');capture('where');tap('Leave')
  walk('racks');tap('Try it')
  if not old:
   capture('even');assert 'EVEN' in p.locator('#msg').inner_text()
@@ -67,6 +69,8 @@ with sync_playwright() as pw:
    assert max(d)<=1,(label,w,h,d)
    if w in (390,768,1024):p.screenshot(path=out/f'{label}-{w}.jpg',quality=88)
    assert not errors,errors
+ if not old:
+  walk('nia');capture('packed');tap('Why 32 to 40 points?');capture('reason');tap('Leave')
  walk('target');capture('ask');tap('Try it');view('intro')
  if not old:
   btn('slow')
@@ -94,6 +98,7 @@ with sync_playwright() as pw:
  assert e('S.log.filter(l=>l.task==="target"&&l.share===16&&l.total===32&&l.misses===1).length===1')
  walk('target');tap('See my round');capture('review')
  assert '2 of 3' in wall.locator('#why').inner_text()
+ assert not wall.locator('#finish').is_visible()
  btn('again');wall.locator('summary').tap();btn('classic')
  for n in (9,9,8,8):tap('Hit '+str(n))
  btn('stop');submit(34);submit(17);capture('retry')

@@ -1753,7 +1753,11 @@ def play(p,opts):
                 touch('model');btn('Fire both');photo('both')
                 finish_text()
                 check('document.querySelector("#log").innerText.includes("straight")')
+                open_wall();photo('after-model')
+                assert 'straight' in shadow('why') and not board.locator('#finish').is_visible()
+                btn('Back to the room')
                 p.reload(timeout=45000);reset();room('weapons');open_wall()
+                assert 'straight' in shadow('why') and not board.locator('#finish').is_visible()
                 assert 'passed' in shadow('result') and draft()['phase']=='charged'
             elif opts.journey=='target-other':
                 choose('slow');p.wait_for_timeout(6250)

@@ -1,13 +1,16 @@
 // Keep one wall instance. Closing the panel freezes its countdown and hides
 // the deal, even if the next object replaces the contents of the dialog.
 let targetHost,targetView;
+function modelClue(){
+ return s.testedCannons?'Equal power kept the model flying straight.':'Tap the model beside Nia and fire both cannons.';
+}
 function inspectTarget(){
  const phase=s.targetRound?.phase;
  const passed=!!S.done.target;
  const msg=phase==='live'?'Your round is paused. Stop on an even total from 32 to 40.':
     phase==='share'?'Your total is right. Share the power equally between the two cannons.':
     phase==='over'||phase==='finished'?'Look back at your hits on the target wall.':
-    passed?'You passed Target Practice! Both cannons have power. Try the model ship beside Nia.':
+    passed?'You passed Target Practice! '+modelClue():
     'Nia says, “My model turns if one cannon pushes harder. Can you hit the lights and share 32 to 40 power points equally?”';
  say(msg,[
    [phase?'See my round':passed?'Play again':'Try it',openWall,true],leave]);
@@ -19,8 +22,8 @@ function openWall(){
    const root=targetHost.attachShadow({mode:'open'});
    root.innerHTML=targetTemplate;
    targetView=mountTarget(root,{
-     model:true,read:()=>s.targetRound,close:closeLook,
-     progress:()=>({count:weaponsCourse.count(),pending:S.cards.some(c=>c.task==='target'&&c.unseen)}),
+     read:()=>s.targetRound,close:closeLook,
+     progress:()=>({next:modelClue(),count:weaponsCourse.count(),pending:S.cards.some(c=>c.task==='target'&&c.unseen)}),
      write(round){
        s.targetRound=round;
        if(round?.phase==='charged'&&WallRules.restore(round)){
@@ -29,7 +32,7 @@ function openWall(){
          creditWeapons();
          drawStatus();
          drawFurniture('weapons',host.engine.roomEls.ks_weapons);
-         lines=[...lines.slice(-3),{text:'Target Practice passed! Try both cannons on the model ship beside Nia.'}];drawLog();
+         lines=[...lines.slice(-3),{text:'Target Practice passed! '+modelClue()}];drawLog();
          return;
        }
        save();
@@ -57,6 +60,7 @@ function inspectModel(){
    ...(n?[['Fire both',()=>fireModel(true),true]]:[]),leave]);
 }
 function fireModel(both){
+ if(both&&!s.testedCannons){s.testedCannons=true;save();drawStatus()}
  modelTest=both?'both':'one';
  say(both?'Both cannons fire together. The ship stays straight.':'One cannon fires. The ship turns.');
 }

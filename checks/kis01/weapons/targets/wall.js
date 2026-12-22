@@ -34,7 +34,7 @@ function mountTarget(root,store){
    put('result',done?'Target Practice passed!':share?total+' points!':time?'Time’s up!':over?'Past 40!':'Check your total');
    put('why',done?(progress?'Weapons · '+progress.count+' of 3 tasks complete. ':'')+
       (s.revealed?'Here’s the split. ':'')+total+' points give each cannon '+half+'.'+
-      (store.model?' Tap the model beside Nia and fire both.':''):
+      (progress?' '+progress.next:''):
       share?'Give both cannons the same power so the ship stays straight.':
       time?(s.hits.length?'Check your hits. Next time, stop before the clock runs out.':'You waited twice. Try a round without a timer.'):
       over?'Check your hits. Next time, stop at 40 or less.':'The timer is off. Add your hits to see how much power you have.');

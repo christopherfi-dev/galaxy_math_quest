@@ -97,7 +97,7 @@ function greet(){
        const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
-       const news=s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
+       const news=s.testedCannons?'Did you see it fly straight? Both cannons pushed just as hard! '+(racks.locked?'The ammo is packed too.':'Can you pack the ammo next?'):s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
          racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.':
          'Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.';
        tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);

@@ -16,8 +16,8 @@ function creditWeapons(){
    {racks,target:charged?round:null});
 }
 function ammoClue(){
- if(S.done.target)return racks.locked?'Both cannons have power. Tap the model ship beside Nia and fire both.':'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
- if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.':'Talk to Nia by the model ship. She needs help packing ammo.';
+ if(S.done.target)return racks.locked?'Target Practice passed! '+modelClue():'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
+ if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.':'Meet Nia for Ammo Count. Tap the lights on the right for Target Practice.';
  return 'The ammo is packed. Tap the target wall on the right to power both cannons.';
 }
 function creditEngine(){
