@@ -4,6 +4,15 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Star Map and Pip
+
+[Previous guest](2026-12-22-pip-heat/KIS-Cadet.html) · [New guest](2026-12-22-star-heat/KIS-Cadet.html) · [Task and saved progress](../survey/README.md) · [Marc’s try list](../ROADMAP.md#now-playing)
+
+- The first two jobs led to directions without a reason to fly. [Pip opens the conversation](2026-12-22-star-heat/story/pip.jpg) after the card. [Trust the pipes](2026-12-22-star-heat/story/shortcut.jpg) or [worry about the heat](2026-12-22-star-heat/story/different.jpg). [Radio](2026-12-22-star-heat/story/radio.jpg) · [Story check](2026-12-22-star-heat/story.log).
+- A fresh AI player on a 390 × 625 touch viewport had two Engine marks. They used only visible controls. They worried about overheating, asked about the big blue stars and offered to work out the heat while Pip watched the gauge. They said Pip remembering this felt like teamwork. They flew home at 37 instead of 42. They mistook Kit for Pip in Survey and expected the map button to open the flight directly. [Pip now explains where he stays](2026-12-22-star-heat/story/directions.jpg). **Open Star Map** starts the flight from the radio. The automated check covers these changes. No pupil or physical device was involved.
+- [Fresh guest](2026-12-22-star-heat/walk.log) · [Engine through installation](2026-12-22-star-heat/engine.log) · [Replay from an older completed guest](2026-12-22-star-heat/upgrade.log) · [Pause](2026-12-22-star-heat/upgrade/paused.jpg) · [Unsafe route](2026-12-22-star-heat/upgrade/unsafe.jpg) · [Safe return](2026-12-22-star-heat/upgrade/home.jpg).
+- [Models](2026-12-22-star-heat/models.log) cover 1,000 trips, plus rewards and equipment. [Screen checks](2026-12-22-star-heat/layout.log) cover 12 views at 11 sizes. [Practice check](2026-12-22-star-heat/bench.log) includes a safe landing exactly at 40. Use `python -B build.py` here, followed by `story.py`, `upgrade.py` and `sizes.py`. From checks/kis01, use `connected/check.py` with the archived guest and journeys `stars --width 390` and `engine --width 1024`.
+
 ## 22 December 2026 · Pip and Heat Scan
 
 [Previous guest](2026-12-22-engine-plugs/KIS-Cadet.html) · [Revised guest](2026-12-22-pip-heat/KIS-Cadet.html) · [Marc’s try list](../ROADMAP.md#now-playing). The deals, answers, saved progress, card rules and Star Map are unchanged.

@@ -1,0 +1,14 @@
+card return [True, {'core': True, 'species': True}, 2] []
+pip Pip says, “The pipes are cool here. Let’s try three practice flights on the Star Map. Can the pipes handle the heat near stars?”
+shortcut Pip says, “That’s what I thought! Then I took a shortcut past two blue giants. My heat alarm went off.”
+choice Pip says, “Each giant added 25 points. That made 50. Our limit is 40! How will you check your path?”
+idea Pip says, “You work out the heat. I’ll watch the gauge as we fly. Let’s see if they match!”
+directions Pip says, “I’ll stay in Engine Bay. Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar to call me.”
+practice Pip says, “Your ship stays at the dock. The Star Map lets us try three flights on a screen. Even if we get too hot, we’re safe.”
+different Pip says, “That’s what worries me. Help me test three flights on the Star Map. Which stars should we watch?”
+stars Pip says, “Each star adds heat as you fly past. A blue giant adds 25 points. A little red star adds just 1.”
+gauge Pip says, “Watch the heat gauge. It starts at zero on each flight. At 40 we’re still safe. Above 40 the engine gets too hot.”
+radio Pip calls on the radio. “You do the sums. I’ll watch the gauge. Try three practice flights. Keep the engine at 40 heat points or less.”
+at-map Pip says, “Let’s try three flights on this screen. Near stars the engine heats up. Think the pipes can handle it?”
+first-flight overflow [0, 0, -21, -3]
+PASS Pip after card, both responses, radio recalls plan, opens map

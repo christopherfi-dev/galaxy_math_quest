@@ -267,6 +267,11 @@ const connection={
 kisIdentity.progress=courseEntry;
 const rehearsal=startWorld(plan,connection);
 if(S.kisOpening==='done')setTimeout(announceAward,500);
-return {...rehearsal,story:s,repaint:refresh,askSal(topic){
+return {...rehearsal,story:s,repaint:refresh,afterCard(c){
+ if(c.unseen||!['core','species'].includes(c.task)||!S.done.core||!S.done.species||S.done.starmap)return;
+ if(s.room!=='engine'||READ.open||widget||modal.open||MENU.open)return;
+ s.metPip=true;save();
+ pipFlight(()=>talkToPip(cast.engine.answers));
+},askSal(topic){
  if(topic==='hill'||topic==='water'){s.kisQuestion=topic;save()}
 }};

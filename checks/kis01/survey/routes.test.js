@@ -5,7 +5,7 @@ const enter=(d,n)=>{while(R.answer(d))R.act(d,'erase');for(const c of String(n))
 const send=(d,n)=>{enter(d,n);return R.act(d,'fly')};
 const sum=values=>values.reduce((a,b)=>a+b,0);
 
-test('12 drops run out at the white star. Changing one digit reaches the satellite',()=>{
+test('An estimate of 12 is too low. Changing one digit reaches the satellite',()=>{
  const d=R.example();
  assert.deepEqual(send(d,12),{result:'short',used:[7],left:7,need:10});saved(d);
  R.act(d,'help');assert.equal(send(d,16).left,1);
@@ -14,7 +14,7 @@ test('12 drops run out at the white star. Changing one digit reaches the satelli
  R.act(d,'fly');R.act(d,'digit',8);assert.deepEqual(d,before);
  assert.deepEqual(d.tries.map(x=>x.helped),[false,true,true]);
 });
-test('two drafts, right sum but too little water, then a voluntary refill',()=>{
+test('two drafts, right sum but too hot, then an optional flight log total',()=>{
  const d=R.example();send(d,15);R.act(d,'next');saved(d);
  R.act(d,'choose',1);enter(d,31);R.act(d,'choose',0);enter(d,16);saved(d);
  assert.deepEqual(d.answers[1],['16','31']);
@@ -25,7 +25,7 @@ test('two drafts, right sum but too little water, then a voluntary refill',()=>{
  R.act(d,'next');send(d,70);assert.ok(!d.filled);saved(d);
  send(d,71);assert.ok(d.filled);saved(d);
 });
-test('1,000 trips, every water setting up to 125 on every path, both choices of second flight',()=>{
+test('1,000 trips, every heat prediction up to 125 on every path, both choices of second flight',()=>{
  let seed=12;
  const rnd=()=>((seed=seed*16807%2147483647)-1)/2147483646;
  const caps=new Set();
@@ -34,6 +34,11 @@ test('1,000 trips, every water setting up to 125 on every path, both choices of 
    base.maps.forEach((m,leg)=>m.forEach(path=>{
      assert.equal(path.length,[2,3,5][leg]);
      const total=sum(path),cap=leg===2?40:Infinity;
+     const trail=R.heatTrail(path);
+     assert.equal(trail.length,path.length);
+     trail.forEach((reading,index)=>assert.equal(reading,sum(path.slice(0,index+1))));
+     assert.equal(trail.at(-1),total);
+     if(leg<2)assert.ok(total<=R.limit);
      for(let water=0;water<=125;water++){
        const result=R.outcome(path,water,cap);
        assert.equal(result.result,water>cap?'over':water<total?'short':water>total?'spare':'land');
@@ -56,7 +61,7 @@ test('1,000 trips, every water setting up to 125 on every path, both choices of 
  }
  assert.equal(caps.size,2);
 });
-test('reject invalid completed trips and negative water',()=>{
+test('reject invalid completed trips and negative heat',()=>{
  const d=R.example();send(d,15);
  for(const bad of [{phase:'home'},{filled:true},{leg:1},{log:[1]},{tries:[]},{answers:[['-1'],['',''],['','']]}]){
    assert.equal(R.restore({...d,...bad}),null);

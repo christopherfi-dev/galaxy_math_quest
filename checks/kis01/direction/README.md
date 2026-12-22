@@ -142,3 +142,11 @@ Marc reached the Star Map landing. “Pip never tells us this? Abt the task.” 
 The [original station introduction](../../../reference/gmq-site-2023/pages/space-station-tasks.txt) names counting and number recognition for Engine, addition and subtraction for Navigation. The cadet proves they can command a ship by recovering its parts. The [Star Mapping task](../../../reference/gmq-site-2023/pages/space-station-tasks__engine-core__1-3-star-map.txt) asked the child to count each kind on a path and use the star values for a start code. Today the game supplies the entire addition. The purpose of the third task is open. Marc has not chosen a replacement.
 
 Marc clarified what mattered in drawing the map. “A different stars were worth different amounts…” “We’re flying through space? It just seems kind of silly.” He is open to keeping the flight. The water drops are what he questioned. Radiation was an example he was thinking through, and he noticed it could overlap with Shield. No design choice yet.
+
+## Give Pip a real conversation · 22 December 2026
+
+“Change it. Because I didn’t understand what I was doing.” “You must find where the narrative is broken.” “One answer. Another question. One answer. There’s no engagement.”
+
+Keep Star Map. Pip explains the risk near stars before the cadet walks to Survey. The pipes cool the engine between flights. During a flight each star adds heat. The child predicts the heat and chooses a path that stays at or below 40. The water in Heat Scan still cools the pipes.
+
+Marc wants a conversation to go several replies deep. Let the cadet offer an idea, hear what happened when Pip tried a shortcut and make a plan together. Remember it over the radio. Check for gaps like this as each task comes up. For this try, change Pip and Star Map only.

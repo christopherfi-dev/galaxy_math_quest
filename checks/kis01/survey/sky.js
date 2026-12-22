@@ -53,13 +53,13 @@ function routeSky(){
      r.forEach((v,i)=>{
        const [x,y]=track[i+1];
        art+=at(x,y,scale,star(v)+`<rect x="-34" y="31" width="68" height="47" rx="14" fill="#081834" stroke="${colors[v]}" stroke-width="2"/>
-        <text y="65" text-anchor="middle" fill="${colors[v]}" font-size="36" font-weight="800">${v}</text>`);
+        <text y="65" class="${on?'addend':''}" text-anchor="middle" fill="${colors[v]}" font-size="36" font-weight="800">${v}</text>`);
      });
      if(!one)art+=at(58,j?277:52,1,`<circle r="26" fill="${on?c:'#111e40'}" stroke="${c}" stroke-width="3"/>
        <text y="11" text-anchor="middle" fill="${on?'#11263d':c}" font-size="32" font-weight="850">${j?'B':'A'}</text>`);
    });
    art+=at(830,166,1.08,port(d.leg));
-   where.innerHTML=`<svg viewBox="0 0 900 340" preserveAspectRatio="none" role="img" aria-label="Star Map to ${GMQRoutes.ports[d.leg]}">${art}</svg>`;
+   where.innerHTML=`<svg viewBox="0 0 900 340" preserveAspectRatio="none" role="img" aria-label="Star Map to ${GMQRoutes.ports[d.leg]}. ${d.maps[d.leg].map((r,i)=>(i?'B':'A')+': '+r.join(', ')).join('. ')}">${art}</svg>`;
    const pilot=window.document.createElement('img');
    pilot.src=ship;pilot.alt='Your ship';pilot.className='pilot';
    where.append(pilot);

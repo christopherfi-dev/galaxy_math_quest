@@ -9,7 +9,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc played all three Engine tasks. Stay on Star Map while Marc decides what the third job should prove.
+2. Marc played all three Engine tasks. Marc asked for the heat gauge and deeper conversations with Pip. Wait for his Star Map replay.
 3. Weapons, then Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. Revisit optional stories and add more secrets with cards.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -19,11 +19,11 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Star Map is under discussion.** Marc landed with 37 drops. [What was he trying to teach?](direction/README.md#what-engine-was-testing--22-december-2026) · [Open problem](../tally07/REVIEW_LOG.md#why-does-pip-need-a-star-map). Marc is open to keeping the stars and questions why flying uses water drops. Consider a practice flight where each star adds heat to an engine gauge. The fuel cell idea remains an alternative. No change chosen.
+**Pip and Star Map.** [Marc’s decision](direction/README.md#give-pip-a-real-conversation--22-december-2026) · [Phone check](../tally07/REVIEW_LOG.md#why-does-pip-need-a-star-map). Marc reached home in the previous version. He has not tried the new conversation and heat gauge yet.
 
-**Pip and Heat Scan follow-up.** Try asking Pip two questions in Engine Bay, then ask the first one again. The shapes are on the left and the pipes are on the right. Tap the pipes and choose **Look back** to compare hot spots and drops after the extra test. [Phone report](../tally07/REVIEW_LOG.md#pip-and-heat-scan-on-the-phone).
+From Engine Bay talk to Pip. With a completed task, choose **About the Star Map…**. Follow an idea for several replies. Go right through the Dining Hall to the Survey Room. Tap the star screen on the back wall beside the jar. From Survey you can also choose **Talk to Pip** by radio. Try **Fly again** with an existing card or **Try a flight** on a first visit. Check whether Pip remembers the plan and the last path home.
 
-**Where is task three?** From Pip go right into the Dining Hall, then right into the Survey Room. Tap the screen with stars on the back wall to the right of the jar. Choose **Try a flight**. All three flights count as one Engine task. No changes to Star Map.
+Earlier [Pip and Heat Scan follow-up](../tally07/REVIEW_LOG.md#pip-and-heat-scan-on-the-phone). The plugs are on the left and the cooling pipes on the right. All three flights count as one Engine task.
 
 ### Shield follow-up · 22 December
 
@@ -46,7 +46,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | “They all three are good.” · Confirmed 22 Dec |
 | Engine | Engine Plugs | Engine Bay | “These 2 tasks seem ok.” “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” | |
 | Engine | Heat Scan | Engine Bay | “These 2 tasks seem ok.” “Jets needed 12 more spots than pumps.” “I don’t understand what’s happening there. The math is fun. It’s fine. I don’t know what that wording means.” | |
-| Engine | Star Map | Survey Room | “Where’s the third task” Reached home, 3 of 3. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “what was I trying to do with those tasks?” “A different stars were worth different amounts…” “the one that we have right now could be fine, but I just don’t understand about the water drops and things like that.” | |
+| Engine | Star Map | Survey Room | “Where’s the third task” Reached home, 3 of 3. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “what was I trying to do with those tasks?” “A different stars were worth different amounts…” “the one that we have right now could be fine, but I just don’t understand about the water drops and things like that.” “Change it. Because I didn’t understand what I was doing.” “You must find where the narrative is broken.” “One answer. Another question. One answer. There’s no engagement.” | |
 | Weapons | Ammo Count | Weapons Bay | None found | |
 | Weapons | Target Practice | Weapons Bay | His design. None found since it was built. | |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | His odd-number idea. None found since it was built. | |

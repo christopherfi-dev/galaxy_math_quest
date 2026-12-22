@@ -374,6 +374,11 @@ def play(p,opts):
                     before=e('S.cards[0].id');p.reload(timeout=80000);reset()
                     assert before==e('S.cards[0].id')
                 reward()
+                if not opts.standard and i==1:
+                    assert 'Star Map' in p.locator('#cardtext').inner_text()
+                    btn('Where’s the Star Map?')
+                    assert 'Dining Hall' in p.locator('#cardtext').inner_text()
+                    btn('Leave')
             if not opts.standard:go('mess');go('engine')
             check("S.parts.includes('Engine Core') && !S.pv?.['Engine Core']")
             if opts.out:
@@ -1452,7 +1457,7 @@ def play(p,opts):
             def put(n):
                 for x in str(n):hit('digit'+x)
             def shown():
-                return p.locator('.addend').evaluate_all("a=>a.map(x=>Number(x.innerText))")
+                return p.locator('.addend').evaluate_all("a=>a.map(x=>Number(x.textContent))")
             def fly():
                 hit('fly')
                 p.locator('[data-flying]').wait_for(state='detached',timeout=14000)
@@ -2172,7 +2177,9 @@ def play(p,opts):
               return [b.x+m.x*b.width/2000,b.y+(m.y-m.h/2)*b.height/1125].map(Math.round)}''',person)
             p.touchscreen.tap(*xy);wait()
             photo('crew')
+            if p.get_by_text('Tell me a story.',exact=True).count():btn('Tell me a story.')
             btn('Have you ever lost anything?' if p.get_by_text('Have you ever lost anything?',exact=True).count() else 'What was inside?')
+            if p.get_by_text('What did it sound like?',exact=True).count():btn('Leave')
             go('shield');go('weapons');go('shield')
             go('engine');go('mess');go('dock')
         elif opts.journey=='keys':

@@ -16,22 +16,22 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
 #closeLook .starPilot button:disabled{cursor:default}
 .starPilot .pilotTask{font:650 clamp(18px,2.15vw,22px)/1.28 system-ui,sans-serif;color:#ffde89;margin:9px 0 14px}
 #closeLook .starPilot .pilotTask:focus{outline:none}
-.starPilot .orbital{position:relative;isolation:isolate;overflow:hidden;height:clamp(258px,40dvh,346px);
+.starPilot .orbital{position:relative;isolation:isolate;overflow:hidden;height:clamp(215px,37dvh,346px);
  background:#0a1643;border-radius:21px;border:2px solid #4a729b;box-shadow:0 7px 15px #09112736}
 .starPilot .orbital>svg{display:block;width:100%;height:100%;font-family:system-ui,sans-serif}
 .starPilot .pilot{position:absolute;width:12%;height:auto;pointer-events:none;filter:drop-shadow(-6px 1px 6px #5de3ff79)}
 #closeLook .starPilot .laneHit{display:block;position:absolute;inset:0 0 50%;height:50%;width:100%;
  outline-offset:-5px;background:none;box-shadow:none;border:none}
 #closeLook .starPilot .laneHit.low{inset:50% 0 0}
-.starPilot .pilotMath{padding:11px 0;min-height:74px}
+.starPilot .pilotMath{padding:7px 0;min-height:62px}
 .starPilot .picks,.starPilot .starSum{display:flex;align-items:center;gap:8px}
 .starPilot .picks{order:-1}
+.starPilot .starSum:only-child{margin-inline:auto}
 #closeLook .starPilot .picks button[aria-pressed=true]{background:#ffdb84;color:#14223d;border-color:#fff0b8}
 .starPilot .starSum{font-size:clamp(23px,3vw,32px);font-weight:800;gap:clamp(5px,.85vw,12px)}
 .starPilot .starSum strong{font-size:18px}
-.starPilot .addend{border-bottom:3px solid transparent}
-.starPilot .addend.passed{border-color:#7decd8}
-.starPilot .operator,.starPilot .unit,.starPilot .tankLabel{color:#afc9e2;font-weight:600}
+.starPilot .addend.passed{fill:#8bffcb;filter:drop-shadow(0 0 5px #8bffcb)}
+.starPilot .operator,.starPilot .unit{color:#afc9e2;font-weight:600}
 .starPilot .unit{font-size:19px}
 .starPilot .amount{display:block;text-align:center;border-radius:12px;min-width:2.8em;color:#89f2ce;
  background:#061831;border:1px solid #6a99ad;padding:2px 6px}
@@ -43,9 +43,20 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
  border-color:#ffebaf;font-size:19px;min-width:100px}
 .starPilot .pilotInfo{flex:1;text-align:center;font-size:17px;color:#dceafa;text-wrap:balance}
 .starPilot .pilotInfo.notice{color:#ffdc8a}
-.starPilot .waterSteps{font-size:15px;color:#9cf4df;text-wrap:balance}
+.starPilot .starSum strong.result{font-size:inherit;color:#94f3d6}
+.starPilot .heatBand{display:flex;gap:10px;align-items:center;padding:7px 11px;background:#061831;border-radius:11px;font-size:16px;margin-top:6px}
+.starPilot .heatBand b{min-width:2ch;font-size:20px;color:#ffda85}
+.starPilot progress{flex:1;min-width:0;width:0;height:15px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#354960}
+.starPilot progress::-webkit-progress-bar{background:#354960}
+.starPilot progress::-webkit-progress-value{background:linear-gradient(90deg,#62e6ca,#ffd560,#ff954d)}
+.starPilot progress::-moz-progress-bar{background:#ffce64}
+.starPilot[data-flying] progress::-webkit-progress-value{transition:width .3s ease}
+.starPilot[data-flying] .skyKeys,.starPilot[data-flying] .pilotMath{display:none}
+.starPilot[data-flying] .orbital{pointer-events:none}
+.starPilot[data-flying] .flightFooter{margin-top:10px}
+.starPilot .guideKey{flex:none}
 .starPilot[data-flying] .pilotInfo{font-size:21px;color:#97f8e3}
-.starPilot[data-flying] .skyKeys{opacity:.42}
+
 .starPilot .tripRows,.starPilot .starGuide{display:grid;gap:8px}
 .starPilot .tripRow,.starPilot .guideRow{padding:12px 20px;background:#0d2141;border:1px solid #385b80;border-radius:14px;min-height:78px}
 .starPilot .tripRow div,.starPilot .guideRow div{flex:1}
@@ -58,27 +69,81 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
  #closeLook .starPilot .picks button{padding:6px}
 }
 @media(max-width:690px){
- dialog#closeLook:has(.starPilot){padding:10px}
+ dialog#closeLook:has(.starPilot){padding:7px;width:98vw;max-width:none;max-height:98dvh}
+ #closeLook:has(.starPilot) .return{width:100%;margin-top:5px;padding:4px;min-height:44px}
  #closeLook .starPilot{font-size:16px}
- .starPilot .tag{letter-spacing:1px;font-size:12px}
- .starPilot .pilotTask{font-size:17px;margin:9px 0 11px;min-height:2.5em}
- #closeLook .starPilot button,#tripDemo footer button{font-size:15px;padding:7px 10px;min-height:45px}
- .starPilot .orbital{height:clamp(182px,47vw,245px);border-radius:14px}
+ .starPilot .tag{font-size:12px;letter-spacing:1px}
+ .starPilot h1{font-size:clamp(19px,5.4vw,25px)}
+ .starPilot .pilotTask{font-size:16px;margin:6px 0 8px}
+ #closeLook .starPilot button,#tripDemo footer button{font-size:15px;padding:6px 9px;min-height:44px}
+ .starPilot .orbital{height:clamp(124px,calc(98dvh - 463px),min(52vw,252px));border-radius:14px}
  .starPilot .orbital text{font-size:39px}
- .starPilot .pilotMath{flex-direction:column;gap:8px;padding:10px 0;min-height:0}
- .starPilot .tankLabel{display:none}
- .starPilot .starSum{gap:clamp(3px,1vw,8px);font-size:clamp(18px,5.25vw,25px);min-height:42px}
+ .starPilot .heatBand{padding:5px 9px;gap:5px;font-size:14px}
+ .starPilot .pilotMath{gap:6px;padding:6px 0;min-height:0}
+ .starPilot .starSum{gap:clamp(3px,1vw,8px);font-size:clamp(18px,5.25vw,25px);min-height:40px}
  .starPilot .unit,.starPilot .starSum strong{font-size:15px}
- .starPilot .picks{width:100%}
+ .starPilot .picks{flex:1;gap:5px}
  .starPilot .picks button{flex:1}
- .starPilot .skyKeys{grid-template-columns:repeat(6,1fr);gap:6px}
+ .starPilot .skyKeys{grid-template-columns:repeat(6,1fr);gap:5px}
  #closeLook .starPilot button.backKey{grid-column:span 2;font-size:16px}
- .starPilot .flightFooter{margin-top:10px;padding-top:9px;flex-wrap:wrap;gap:8px}
- .starPilot .pilotInfo{order:-1;flex:1 0 100%;font-size:16px;min-height:2.45em}
+ .starPilot .flightFooter{margin-top:6px;padding-top:5px;flex-wrap:wrap;gap:5px}
+ .starPilot .pilotInfo{order:-1;flex:1 0 100%;font-size:15px}
  .starPilot .flightFooter button{flex:1}
- .starPilot .tripRow,.starPilot .guideRow{padding:10px 8px;gap:8px}
+ .starPilot .tripRow,.starPilot .guideRow{padding:6px 8px;gap:8px;min-height:58px}
  .starPilot .tripRow span,.starPilot .guideRow span{font-size:14px}
- .starPilot .tripRow b{font-size:16px}
- .starPilot .tripRow svg,.starPilot .guideRow svg{width:40px;height:46px}
+ .starPilot .tripRow b{font-size:18px}
+ .starPilot .tripRow svg,.starPilot .guideRow svg{width:39px;height:43px}
+}
+@media(max-height:680px) and (min-width:691px) and (orientation:landscape){
+ .starPilot .orbital{height:clamp(188px,calc(96dvh - 401px),255px)}
+ .starPilot h1{font-size:23px}
+ .starPilot .pilotTask{font-size:17px;margin:6px 0}
+}
+@media(orientation:landscape) and (max-height:580px){
+ dialog#closeLook:has(.starPilot){padding:6px 9px;width:98vw;max-width:none;max-height:98dvh}
+ #closeLook .starPilot{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,43%);grid-template-rows:auto auto auto auto auto;column-gap:12px;align-items:center;font-size:15px}
+ .starPilot .pilotHead{grid-area:1 / 1}
+ .starPilot .tag{letter-spacing:.5px;font-size:11px}
+ .starPilot h1{font-size:19px}
+ .starPilot .pilotTask{grid-area:1 / 2;font-size:15px;margin:0;line-height:1.16}
+ .starPilot .orbital,.starPilot .tripRows{grid-area:2 / 1 / 5 / 2;height:clamp(146px,calc(96dvh - 180px),244px)}
+ .starPilot .tripRows{gap:4px}
+ .starPilot .tripRow,.starPilot .guideRow{min-height:0;padding:4px;gap:4px}
+ .starPilot .tripRow svg,.starPilot .guideRow svg{width:36px;height:35px}
+ .starPilot .tripRow span,.starPilot .guideRow span{font-size:13px}
+ .starPilot .heatBand{grid-area:5 / 1;background:none;margin:0;padding:4px;gap:6px;font-size:14px}
+ .starPilot .pilotMath{grid-area:2 / 2;padding:4px 0;gap:4px;min-height:0}
+ .starPilot .starSum{font-size:19px;gap:4px}
+ .starPilot .starSum strong,.starPilot .unit{font-size:15px}
+ .starPilot .skyKeys{grid-area:3 / 2;grid-template-columns:repeat(6,1fr);gap:4px}
+ .starPilot .picks{flex:1;gap:4px}
+ .starPilot .picks button{flex:1}
+ #closeLook .starPilot button{font-size:15px;min-height:44px;padding:3px 6px}
+ #closeLook .starPilot .skyKeys button{font-size:20px;padding:1px}
+ #closeLook .starPilot button.backKey{grid-column:span 2;font-size:15px}
+ .starPilot .flightFooter{grid-area:4 / 2 / 6 / 3;flex-wrap:wrap;gap:3px;min-height:0;margin:0;padding:4px 0 0;border:none}
+ .starPilot .pilotInfo{order:-1;flex:1 0 100%;font-size:14px}
+ .starPilot .flightFooter button{flex:1}
+ .starPilot .starGuide{grid-area:2 / 1 / 6 / 3;grid-template-columns:repeat(2,1fr);margin-top:6px}
+ #closeLook:has(.starPilot) .return{width:42%;min-height:44px;padding:4px;margin-top:3px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.starPilot .pilot{filter:none}}
+
+@media(max-width:370px) and (orientation:portrait){
+ .starPilot .pilotTask{font-size:15px;margin:3px 0}
+ .starPilot .pilotMath{padding:3px 0}
+ .starPilot .heatBand{padding:2px 8px;margin-top:3px}
+ .starPilot .flightFooter{margin-top:3px;padding-top:2px}
+ .starPilot .tripRow{min-height:49px;padding:3px 5px}
+ .starPilot .pilotInfo{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:355px){
+ dialog#closeLook:has(.starPilot){padding:3px 8px}
+ .starPilot .tag{letter-spacing:0;font-size:10px}
+ .starPilot .pilotHead h1{font-size:16px}
+ .starPilot .pilotTask{font-size:14px}
+ .starPilot .orbital,.starPilot .tripRows{height:132px}
+ .starPilot .heatBand{padding:1px}
+ #closeLook .starPilot .guideKey{font-size:14px;padding:3px}
+ .starPilot .flightFooter{gap:2px;padding-top:2px}
+}

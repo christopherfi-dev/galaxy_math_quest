@@ -21,6 +21,9 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     # active panel with its tray, including outside taps and switching to Actions.
     once("const fold=()=>{left.replaceChildren();",
          "const fold=()=>{if(MENU.open)menuOpen(null);left.replaceChildren();")
+    # Let Pip speak after the second card has actually been collected.
+    after_card='drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); });'
+    once(after_card,after_card.replace('cardsSoon();','cardsSoon(); else rehearsal.afterCard(c);'))
     # Guard both save records in this private guest, including the Tally
     # reload helper which can answer another tab's request for a lost save.
     once('let S, widget = null;', (here/'guest-tab.js').read_text()+'\nlet S, widget = null;')
@@ -204,7 +207,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     adapter+='\n'.join((practice_lock/f).read_text() for f in ('range.js','patrol.js' if painted else 'stand.js'))
     adapter+='\n'+'\n'.join((repair/f).read_text() for f in ('model.js','shuttle.js','desk.js'))
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
-    scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','connect.js'))
+    scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','pip.js','connect.js'))
     if painted:
         hook='let paceTimer,paceHeld=false;'
         assert scene.count(hook)==1

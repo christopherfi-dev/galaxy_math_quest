@@ -1,4 +1,5 @@
-// Survey Room simulator. Heat and water use the same units as Heat Scan.
+// The stored field names and outcome IDs predate the heat gauge. Keep them
+// so that saved drafts, landings and optional totals replay unchanged.
 // Commit each prediction before the flight so closing the window cannot
 // change a result. Replaying a flight never counts as a new attempt.
 const GMQRoutes=(()=>{
@@ -25,6 +26,10 @@ const GMQRoutes=(()=>{
      tries:[],log:[],refill:'',checks:[],filled:false};
  }
  const example=()=>start([[[5,10]],[[10,1,5],[5,25,1]],[[25,1,5,10,1],[10,5,10,5,10]]]);
+ function heatTrail(route){
+   let total=0;
+   return route.map(value=>total+=value);
+ }
  const available=d=>d.leg===2?limit:Infinity;
  const selected=d=>d.maps[d.leg]?.[d.choice]||null;
  const cost=d=>d.log.map((index,i)=>sum(d.maps[i][index]));
@@ -57,7 +62,7 @@ const GMQRoutes=(()=>{
      save((entry==='0'?'':entry)+n);
    }
    if(action!=='fly')return;
-   if(!entry)return 'Enter the number of drops first.';
+   if(!entry)return 'Enter the heat total first.';
    const water=Number(entry),helped=d.help.includes(d.leg);
    if(home){
      d.checks.push({water,helped});
@@ -112,6 +117,6 @@ const GMQRoutes=(()=>{
    if(s.choice!==d.choice||d.answers.some((a,i)=>i>d.leg&&a.some(Boolean)))return null;
    return d;
  }
- return {limit,stars,ports,fresh,example,restore,act,answer,available,selected,cost,outcome};
+ return {heatTrail,limit,stars,ports,fresh,example,restore,act,answer,available,selected,cost,outcome};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQRoutes;

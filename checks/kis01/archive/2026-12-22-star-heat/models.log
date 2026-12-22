@@ -1,0 +1,33 @@
+✔ for all 360 legal deals, every one-digit edit conserves the plugs and sockets (151.81994ms)
+✔ marks, order, attempt history and help do not overwrite each other (1.562887ms)
+✔ reject impossible layouts, duplicate marks and unearned lights (0.598514ms)
+✔ A submitted repair survives a return before Test or the reveal. Help and corrections persist. (4.273748ms)
+✔ All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence (5.591343ms)
+✔ Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield (0.712702ms)
+✔ Three old marks without cards recover in a single save, with no extra starter on a full pack (0.706142ms)
+✔ Three different jobs, any order, one notice per job. No early choice or extra credit. (0.519296ms)
+✔ One equal chance per token, save before reveal, no second roll on return or second addition (1.873866ms)
+✔ Standard uses no random numbers and respects other installed parts and a spent lesson (0.240385ms)
+✔ Use the archived client rules for gold cap, red streak, last part and dynamic odds (30.642028ms)
+✔ A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award (69.080766ms)
+✔ Engine jobs can come in all six orders, including Survey first. No reward for revisiting. (1.732077ms)
+✔ A find, six starter slots and two pending choices survive either installation order (1.010532ms)
+✔ All ten Engine draw positions use the displayed odds, including an adjusted bag (0.439299ms)
+✔ Old Engine task names do not create a duplicate card or log when recovered (0.191914ms)
+✔ A Shuttle 3 card without a task tag still counts after the Firefly rename (0.272483ms)
+✔ all 840 readings and all 2,520 ordered comparisons, including one drop and crossing ten (97.766387ms)
+✔ one misread bar stays editable and a wrong draft survives reload and Help (1.637487ms)
+✔ no early water, changed readings, hidden credit or new test after success (0.65018ms)
+✔ guest reader accepts generated scans and interrupted edits (28.274359ms)
+✔ An estimate of 12 is too low. Changing one digit reaches the satellite (2.428174ms)
+✔ two drafts, right sum but too hot, then an optional flight log total (2.14792ms)
+✔ 1,000 trips, every heat prediction up to 125 on every path, both choices of second flight (216.818091ms)
+✔ reject invalid completed trips and negative heat (0.375154ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 472.796162

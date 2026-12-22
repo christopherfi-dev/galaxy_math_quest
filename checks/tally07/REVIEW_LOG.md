@@ -7,7 +7,7 @@
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Marc reached home. KIS-01 and KIS-10 remain open. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
+- **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Pip and the heat gauge await Marc’s replay. KIS-01 and KIS-10 remain open. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
 
 ## Earlier Tally record
 
@@ -1399,3 +1399,9 @@ A fresh AI player at 390 × 625 asked two questions, cooled the pipes, explained
 The [earlier task](../../reference/gmq-site-2023/pages/space-station-tasks__engine-core__1-3-star-map.txt) required selecting and counting the right objects. [Star Map](../kis01/survey/README.md) now prints the terms in order. A child can add them without reading the map. [Navigation](../kis01/navigation/fuel/README.md) already tests comparing routes and tracking fuel. Marc asked what Engine was meant to teach. No game change or approval recorded.
 
 **22 December follow-up.** Marc questioned the water drops and is open to keeping stars of different values. A possible fix is for Pip to ask the cadet to predict how hot the engine will get in a simulated flight. The child would read the stars along the route and watch the gauge rise as the ship passes each one. This remains a proposal.
+
+**22 December · Marc chose the heat test and asked for longer conversations.** The break came after collecting the second card. Directions appeared, but Pip never asked the child what might go wrong in flight. Pip now opens that conversation once the card clears, including when the plugs are finished second. A walk directly to Survey has a radio briefing. No conversation is required to earn credit.
+
+Pip responds to the cadet’s idea, explains his own mistake and remembers the plan at the map. The stars give the numbers. Help can show the addition. The heat gauge rises from zero and the pipes cool the engine between flights. A correct total above 40 gets credit for the calculation and a chance to choose a safer path. [Checks and limits](../kis01/archive/README.md#22-december-2026--star-map-and-pip). Awaiting Marc.
+
+A fresh AI player understood the test, made a plan with Pip and chose the route with 37 heat points over 42. They briefly mistook Kit for Pip and expected the radio’s map button to start the flight. Pip now says he will stay in Engine Bay. **Open Star Map** goes straight to the flight. The replay uses separate practice progress. A prior completed guest kept the same three cards, first log and part through a replay. The short landscape check caught an overlong warning and passed after it was shortened.

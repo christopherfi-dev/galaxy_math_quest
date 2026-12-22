@@ -5,8 +5,9 @@ const engineJobs={
    why:'For matching every plug to a socket in Engine Bay.'},
  species:{what:'Heat Scan',oldTitle:'Alien Species',room:'Engine Bay',skill:'Make a bar graph and compare two quantities',
    why:'For finding the hottest pipe and cooling the engine in Engine Bay.'},
- starmap:{what:'Star Map',room:'Survey Room',skill:'Add cooling costs and choose a route within a limit',
-   why:'For keeping the engine cool on all three Star Map flights in the Survey Room.'}
+ starmap:{what:'Star Map',room:'Survey Room',skill:'Predict engine heat and choose a safe route',
+   previousWhy:'For keeping the engine cool on all three Star Map flights in the Survey Room.',
+   why:'For predicting the heat near stars and flying home safely.'}
 };
 // Read only validated models. Extra tests and refill help must never
 // rewrite the child's first result, even when a card is recovered later.

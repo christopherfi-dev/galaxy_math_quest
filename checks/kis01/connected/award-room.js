@@ -40,9 +40,9 @@ function engineClue(){
    'Find the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.';
  if(!S.done.species)return here?'Check the pipes on the right. How much water will cool them?':
    'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
- if(here)return 'Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar.';
+ if(here)return 'Test the engine near stars. Go right through the Dining Hall to the Star Map in the Survey Room.';
  if(s.room==='mess')return 'Go right to the Survey Room. Tap the Star Map beside the jar.';
- if(s.room==='survey')return 'Tap the Star Map to the right of the jar. Try a flight to test the engine.';
+ if(s.room==='survey')return 'Pip is in Engine Bay. Tap the Star Map beside the jar to talk by radio.';
  return 'Try the Star Map in the Survey Room to test the engine in flight.';
 }
 function missionText(){
@@ -62,7 +62,11 @@ function nextStep(){
    if(!n&&!s.metPip&&!plugs.started&&!scan.started)return 'Talk to Pip about the Engine Core.';
    return engineClue();
  }
- if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
+ if(n===3&&!b.added){
+   if(s.room==='survey')return 'Go left through the Dining Hall to see Pip in Engine Bay.';
+   if(s.room==='mess')return 'Go left to Engine Bay. Talk to Pip about your Engine Core.';
+   return 'Choose your core with Pip in Engine Bay.';
+ }
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n&&(s.metPip||plugs.started))return engineClue();
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
@@ -105,30 +109,6 @@ function offerPart(course,portrait,report,replay=false){
    refresh();drawStatus();
    lines=[...lines.slice(-3),{text:report()}];drawLog();
  }});
-}
-function visitPip(answers){
- if(!s.metPip){s.metPip=true;save();drawStatus()}
- const a=engineCourse.state();
- if(engineCourse.count()===3&&!a.added){
-    const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
-    return tSay(a.choice?'Pip says, “I saved your Engine Core for you.”':
-      'Pip says, “You earned your Engine Core! It gives your engine the power to start.”',[
-      [a.choice?'See my engine':'Choose my engine',choose,true],
-      ['Talk to Pip',()=>talkToPip(answers)],['Later',()=>{}]]);
- }
- talkToPip(answers);
-}
-function talkToPip(answers){
- const added=engineCourse.state().added;
- const lead=added?'“Your engine can start! Try it at the dock.”':
-    engineCourse.count()===3?'“You finished all three tasks. Your Engine Core is yours whenever you’re ready.”':
-    S.done.core&&S.done.species?'“The engine is ready for a test flight! '+engineClue()+'”':
-    (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
- // Keep the reply in the reading card even if the child asks twice.
- const reply=text=>tSay(text,[['Ask another question',()=>talkToPip(answers)],['Leave',()=>{}]]);
- const questions=answers.map(([q,a])=>[q,()=>reply(typeof a==='function'?a():a)]);
- if(!added&&engineCourse.count()<3)questions.unshift(['What can I try?',()=>reply(engineClue())]);
- tSay('Pip says, '+lead,[...questions,['Leave',()=>{}]]);
 }
 function visitRae(){
  const a=shieldCourse.state();

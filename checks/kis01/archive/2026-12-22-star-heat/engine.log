@@ -1,0 +1,16 @@
+room dock
+room shield
+room engine
+Notice Engine Core · 1 of 3 tasks complete. You earned a battle card for turning on the test light!
+Notice Engine Core · 2 of 3 tasks complete. You earned a battle card!
+room mess
+room survey
+Notice Engine Core · 3 of 3 tasks complete. Congratulations! You earned your Engine Core. See Pip in Engine Bay.
+room mess
+room engine
+room engine
+room shield
+room dock
+room dock
+PASS ['core', 'species', 'starmap'] {'i': 3, 'how': 'draw'} [{'task': 'core', 'what': 'Engine Plugs', 'room': 'Engine Bay', 'skill': 'Count sockets by shape', 'result': 'Completed after 1 correction · help opened', 'plugs': [6, 7, 4, 2], 'tries': 2, 'misses': 1, 'help': True}, {'task': 'species', 'what': 'Heat Scan', 'room': 'Engine Bay', 'skill': 'Make a bar graph and compare two quantities', 'result': 'Completed', 'bars': [8, 6, 4, 2], 'comparedPipe': 1, 'difference': 2, 'tries': 3, 'misses': 0, 'help': False}, {'task': 'starmap', 'what': 'Star Map', 'room': 'Survey Room', 'skill': 'Predict engine heat and choose a safe route', 'result': 'Completed after 1 correction', 'flights': 3, 'paths': [0, 0, 1], 'overLimitWithCorrectSum': 1, 'tries': 4, 'misses': 1, 'help': False}]
+PASS engine
