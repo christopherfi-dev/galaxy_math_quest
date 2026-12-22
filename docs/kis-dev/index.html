@@ -23919,14 +23919,14 @@ function kisNames(first=false){
     shipTake(offers[+b.dataset.ship],b);
   });
 }
-const kisWelcome='“I’m Jo, the pilot by the back door. Want to hear about my first ship?”';
+const kisWelcome='“I’m Jo. Tap me by the back door. I just got a call for help!”';
 function kisReady(){
   kisSaveStep('done');
   kisArrival.close();
   drawStatus();
   rehearsal.repaint();
   // The dock is immediately playable. A name choice gets its own acknowledgement.
-  lines=[{text:S.ship?kisWelcome:'Jo says, “You can name your ship later in My Ship. What do you want to explore first?”'}];
+  lines=[{text:S.ship?kisWelcome:'Jo says, “You can name your ship later. Tap me by the back door. I just got a call for help!”'}];
   drawLog();
 }
 function kisBegin(){
@@ -27805,7 +27805,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const radioPhase=()=>state.phase==='report'||state.phase==='radio';
  const stop=()=>audio?.cancel();
  const wording={
-   find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
+   find:['Jo’s computer shows the shield on Shuttle 3.','Tap the weakest section.'],
    balance:[`The shield has ${left} units in all. Share them equally among the 5 sections.`,'Tap a section that can give 1 unit.'],
    report:[`All 5 sections now have ${each} units each. The gap is closed!`,'Tell the pilot you fixed the shield.'],
    radio:['“Good news! The shield is fixed. We need full power to fly past the rocks.”',`“We have ${left} units. Can you get us up to ${full}?”`],
@@ -27928,7 +27928,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      // The repair has already earned the card. Keep the test optional,
      // and only report the result once all five rocks have been stopped.
      main.disabled=true;main.textContent='Testing…';
-     $('.sr-context').textContent='Rocks are heading for Shuttle 3!';
+     $('.sr-context').textContent=prev==='tested'?'Watch Shuttle 3 fly past the rocks again.':'Shuttle 3 is flying through the rocks!';
      $('h3').textContent='Watch each section of the shield.';
      msg.textContent='';
      $('.sr-scene').innerHTML=repairPicture(state,'test');
@@ -29205,7 +29205,7 @@ const layout={
    shore:[1276,161,276,256,1407,555],lost:[1390,726,135,141,1270,811]}
 };
 const decor={
- dock:['#247e98','docking','Jo checks the shuttle. Earth needs pilots. Try the ship or explore.'],
+ dock:['#247e98','docking','Talk to Jo by the back door about pilot training.'],
  mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
  survey:['#157f75','observatory','Kit is on a lunch break. Sal left a jar here and is calling from Navigation Bay.'],
  launch:['#385ab9','control','Nia wants to know when you’ll hold your fire. Try the practice cannons by the desk.'],
@@ -29280,6 +29280,8 @@ function floorPlan(){
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
      const originalLabel=original.spots.find(p=>p.id===key)?.name.toLowerCase();
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
+     // The name tag is also a target. Leave the rear door and note clear.
+     if(key==='jo'){p.box=[1158,168,1371,529];p.words=['pilot','computer']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
      if(key==='stack')p.words=['boxes','stack','crates'];
@@ -29321,7 +29323,7 @@ function floorPlan(){
      if(s.room==='shield')return shieldClue();
      if(['nav','power','weapons','launch'].includes(s.room))return 'You can practise here. '+missionText();
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
-     return 'For an engine, meet Pip in Engine Bay. For a shield, help Shuttle 3 at the dock.';
+     return rescueClue();
    },hint:'Look around.'};
 }
 
@@ -29525,6 +29527,14 @@ function drawFurniture(id,host) {
    }
    if(id==='dock'){
      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
+     if(key==='jo'){
+       place('jo-computer',1294,395,84,120,535,
+         '<path d="M41 45H59V88H87V99H14V88H41Z" fill="#6a879d" stroke="#142b42" stroke-width="6"/>'+
+         '<rect x="1" y="1" width="98" height="60" rx="6" fill="#0b3048" stroke="#92b8ce" stroke-width="6"/>'+
+         '<path class="pilot-screen" d="M11 34H27L38 15L52 47L64 27L72 34H89" stroke="#6ee0e4" fill="none" stroke-width="7"/>');
+       place('jo-name',1167,173,188,103,548,
+         '<rect width="100" height="100" rx="23" fill="#07152c" opacity=".94"/><text x="50" y="74" text-anchor="middle" fill="#fff" font-family="system-ui" font-weight="700" font-size="77" transform="translate(22 0) scale(.56 1)">Jo</text>');
+     }
      if(key==='jo'&&roomArt.sizes){place('jo',x,y,w,h,y+h,'<ellipse cx="50" cy="99" rx="42" ry="4" fill="#061629" opacity=".55"/>'+stamp('A5_1',0,0,100,100,w/h));continue}
      if(key==='jo'){drawPilot(place,x,y,w,h);continue}
      const moon=path('M77 6A13 13 0 1 0 94 23A16 16 0 0 1 77 6Z',sun,ink,2);
@@ -29718,7 +29728,29 @@ function inspectBoxes(){
      ['Look again',inspectBoxes],leave])],leave]);
  picture(art('stack',s));
 }
-function meetJo(){
+// Offer the rescue only in person. Keep work from earlier guests, including
+// a saved transfer or pilot call, without asking the cadet to start again.
+function rescueStarted(){
+ return !!(s.joRescue||S.done.calib||repair.phase!=='find');
+}
+function rescueClue(){
+ return rescueStarted()?'Tap Jo at the Arrival Dock to use her computer and help Shuttle 3.':
+   'Tap Jo by the back door at the Arrival Dock. A pilot has called for help!';
+}
+function talkToJo(){
+ if(S.done.calib)return meetJo();
+ if(rescueStarted())return inspectPad();
+ say('Jo says, “A small spaceship called Shuttle 3 is out in space. A rock hit its shield! The pilot needs our help.”',[
+   ['How can I help?',offerRescue,true],['Other questions',meetJo],leave]);
+}
+function offerRescue(){
+ say('“You can fix the shield from here using my computer. This is part of your pilot training. One day you’ll need to fix your own shield.”',[
+   ['Help Shuttle 3',()=>{
+      s.joRescue=true;save();drawStatus();
+      inspectPad();
+   },true],['Maybe later',idle]]);
+}
+function meetJo(showCheck=true){
  const ship=['What was your first ship?',()=>say('“The Flying Pan! We made it out of two chairs.”',[
    ['Did it fly?',()=>say('“We pretended it could fly. My helmet was a pot!”',[['Back',meetJo],leave])],
    ['Who flew with you?',()=>say('“Pip and Nia. They got the two real helmets!”',[['Back',meetJo],leave])],
@@ -29768,27 +29800,35 @@ function meetJo(){
  // separate turn. Even with every topic found, each page has five choices.
  if(choices.length)choices.push(['More questions',()=>say(card&&progress?progress:'“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);
  else choices.push(ship,knock,lesson);
+ if(showCheck&&S.done.calib){
+   if(choices.length===4)choices.splice(0,4,['Other questions',()=>meetJo(false)]);
+   choices.unshift(['Check Shuttle 3',inspectPad]);
+ }
  const greeting=card?.line||progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
  say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 function inspectPad(){
+ if(!rescueStarted())return talkToJo();
  const full=ShuttleRepair.complete(repair);
  const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';
  const message=full?'Shuttle 3 is safe. All five sections of its shield are full.':
-   '“A rock hit another ship, Shuttle 3. Can you use this pad to fix its shield? One day you may need to fix yours.”';
- say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],leave]);
+   'Shuttle 3 calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”';
+ say(message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],['Other questions',meetJo],leave]);
 }
 function inspectSharing(){
  const action=mat.done?'Look back':mat.seen?'Keep practising':'Try it';
- say(S.done.calib?'You’ve already helped Shuttle 3. You can practise sharing tokens on the mat for fun.':
-   'You can practise sharing tokens on the mat. Repairing Shuttle 3 counts as one Shield task.',[
+ say('You can practise sharing tokens on the mat for fun. This is separate from your Shield tasks.',[
    [action,openMat,true],
    ['See a practice question',()=>say('Your shield has five sections. If you share '+mat.total+' tokens equally, how many tokens go on each section?',[
      ['Back',inspectSharing],leave])],
-   [S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],leave]);
+   leave]);
+}
+function shipIdentity(){
+ return S.ship?'This is your ship, '+S.ship+'. ':'This is your ship. You can name it in My Ship. ';
 }
 function inspectShip(){
- const choices=[[S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],['Look under the wing',wingDoor]];
+ const identity=shipIdentity();
+ const choices=[['Look under the wing',wingDoor],['Practise sharing',inspectSharing]];
  if(s.knowsKnock)choices.push(['Knock twice',()=>{
    s.knocked=true;save();signalJo();
    say('Tap, tap. Jo smiles and taps twice, too.');
@@ -29800,18 +29840,18 @@ function inspectShip(){
    if(a.choice)parts.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true),true]);
    const status=!b.added?'Pip saved the '+name+' for '+b.ship+'. Add it here?':
      a.choice&&!a.added?'You have your shield. Add it to '+b.ship+'?':
-     (S.ship||'Your ship')+' · '+b.count+' of 5 parts added. Want to try a test on the pad?';
+     b.count+' of 5 parts added. Want to try a test on the pad?';
    if(parts.length+choices.length>4){
-     return say(status,[...parts,['Shuttle 3 and more',()=>say('What else would you like to try?',[...choices,leave])],leave]);
+     return say(identity+status,[...parts,['More options',()=>say('What else would you like to try?',[...choices,leave])],leave]);
    }
-   return say(status,[...parts,...choices,leave]);
+   return say(identity+status,[...parts,...choices,leave]);
  }
  if(a.choice){
    choices.unshift(a.added?['Test my shield',()=>dockShield(false),true]:['Add to my ship',()=>dockShield(true),true]);
-   return say(a.added?shieldReport()+' '+a.count+' of 5 parts added.':
-      'You brought the '+PVER.Shield[a.choice.i][0]+' back to '+a.ship+'. Ready to add it?', [...choices,leave]);
+   return say(identity+(a.added?shieldReport()+' '+a.count+' of 5 parts added.':
+      'You brought the '+PVER.Shield[a.choice.i][0]+' back to '+a.ship+'. Ready to add it?'), [...choices,leave]);
  }
- say((S.ship||'Your ship')+' needs five parts to fly. '+(S.done.calib?shieldReport():'Shuttle 3 is calling for help. This pad can reach it.'),[...choices,leave]);
+ say(identity+(S.done.calib?shieldReport():'It needs five parts to fly. Talk to Jo by the back door for your Shield training.'),[...choices,leave]);
 }
 
 // Only a deliberate action at the hull can install the saved choice.
@@ -29911,12 +29951,12 @@ function findTool(id,line){
 }
 function wingDoor(){
  if(!s.wingOpen){
-   say('A small door is under the wing.',[
+   say(shipIdentity()+'A small door is under the wing.',[
      ['Open the small door',()=>{s.wingOpen=true;save();wingDoor()}],leave]);
    return;
  }
- if(s.taken.wrench)return say('The little space under the wing is empty.');
- findTool('wing','There’s a wrench inside. Do you want to take it?');
+ if(s.taken.wrench)return say(shipIdentity()+'The little space under the wing is empty.');
+ findTool('wing',shipIdentity()+'There’s a wrench inside. Do you want to take it?');
 }
 function inspectVent(){
  if(s.ventOpen){
@@ -31979,14 +32019,14 @@ function nextStep(){
  if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
- if(b.added&&!shieldCourse.count())return '1 of 5 parts added. For a shield, tap your ship at the dock and choose “Help Shuttle 3”.';
+ if(b.added&&!shieldCourse.count())return '1 of 5 parts added. '+rescueClue();
  if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
  if(shieldCourse.count())return shieldClue();
- return 'Each part takes 3 tasks. Tap your ship to help Shuttle 3, or visit Shield Bay. For an engine, try Engine Bay and the Survey Room.';
+ return rescueClue();
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
- if(!S.done.calib)return 'At the Arrival Dock, tap your ship. Choose “Help Shuttle 3” to fix another ship’s shield.';
+ if(!S.done.calib)return rescueClue();
  if(!S.done.battle&&!S.done.grid)return 'In Shield Bay, look for the screen with rocks and the grid of lights.';
  if(!S.done.battle)return 'Can you stop the rocks? Look for the rock screen in Shield Bay.';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
@@ -32395,7 +32435,7 @@ const connection={
    if(workshopAction(p.id))return true;
    if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
    if(!selected && mouth()==='dock'){
-     const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];
+     const action={jo:talkToJo,calib:inspectShip,stack:inspectBoxes}[p.id];
      if(p.id==='note'&&typeof readDockPaper==='function'){present(readDockPaper);return true}
      if(p.id==='locker'&&typeof moonLocker==='function'){present(moonLocker);return true}
      if(action){present(action);return true}
