@@ -8,6 +8,29 @@ Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`.
 
 Started from b764714. Marc’s order replaces the review request. Earlier [directions](2026-12-22-repairs/direction/README.md), [roadmap](2026-12-22-repairs/ROADMAP.md), [Conductor](2026-12-22-repairs/CONDUCTOR.md) and [review brief](2026-12-22-repairs/NEXT_CONDUCTOR.md) remain available.
 
+### Checks and playable export
+
+[Review entries](../../tally07/REVIEW_LOG.md#22-december-2026--kis-repairs) · [Exact guest](2026-12-22-repairs/KIS-Cadet.html) · [Build script](2026-12-22-repairs/build.py) · [Reward after Mission](2026-12-22-repairs/reward.log) · [Doors and totals](2026-12-22-repairs/doors.log) · [Model tests](2026-12-22-repairs/models.log)
+
+From checks/kis01 run the following with Chromium and Python Playwright. The phone journeys used the first combined guest before the final wording and repeated notice improvements. The original Mission fixture was replayed with the final export. Scripts use disposable local saves.
+
+```sh
+a=archive/2026-12-22-repairs
+python3 -B "$a/build.py"
+python3 -B "$a/reward.py"
+python3 -B "$a/regress.py"
+python3 -B shield/repair/check_variants.py
+python3 -B shield/grid/variant_layout.py
+node --test shield/{repair,grid,asteroids}/model.test.js connected/{mat-model,shield-award}.test.js navigation/cargo/model.test.js
+for job in shuttle qualify cargo mat
+do
+    python3 -B connected/check.py "$a/KIS-Cadet.html" "$job" --width 390
+done
+python3 -B connected/check.py "$a/KIS-Cadet.html" qualify --width 1024 --standard --leave-before-test
+```
+
+[Phone repair](2026-12-22-repairs/shuttle.log) · [Lucky Draw and installation](2026-12-22-repairs/qualify.log) · [Cargo swaps](2026-12-22-repairs/cargo.log) · [Practice](2026-12-22-repairs/mat.log) · [Standard and interrupted reward](2026-12-22-repairs/standard.log)
+
 ## 21 December 2026 · Is KIS the game we meant to make?
 
 [Fresh assessment](2026-12-21-fresh-review/README.md) with a [blind visit](2026-12-21-fresh-review/blind-visit-report.md), screenshots and [repeatable checks](2026-12-21-fresh-review/tools/README.md). Assessment only. No game change.
@@ -291,26 +314,3 @@ The [first integration](https://github.com/christopherfi-dev/galaxy_math_quest/c
 The [manifest](2026-12-19/files.tsv) maps the 27 initial download names to repository paths and SHA-256 checksums. Fifteen files were added from the working archive. Twelve already matched tracked files. Download raw HTML or open the saved file from a local web server. GitHub's file viewer does not run the game. Use `python3 checks/kis01/archive/verify.py` from a checkout of the archive revision. If a working file has changed, check it at the revision where its manifest was added. See `git log -- checks/kis01/archive`. The [historical scripts](2026-12-19/sources/) include early experiments and old workspace paths. Use the current build instructions for replay. The connected PDF generator lives in [maps.py](../connected/maps.py).
 
 **Known gap.** The released HTML at `048902c80877b107cdb98a1eea1c03495ba662db` is separate from the editable KIS 07 integration bundle. The original `560ec5597b81ed26c7b3dc8a9346bd2226341f0a` could not be found by GitHub commit lookup, in this workspace or by bundle name in connected Drive. The old KIS development branch points to KIS 02. See the [handoff](../TAKEOVER.md) for recovery instructions. Preserve the full source if recovered. No private chat transcript or identifiable pupil records belong in this archive.
-
-### Evidence for the 22 December repairs
-
-[Review entries](../../tally07/REVIEW_LOG.md#22-december-2026--kis-repairs) · [Exact guest](2026-12-22-repairs/KIS-Cadet.html) · [Build script](2026-12-22-repairs/build.py) · [Reward after Mission](2026-12-22-repairs/reward.log) · [Doors and totals](2026-12-22-repairs/doors.log) · [Model tests](2026-12-22-repairs/models.log)
-
-From checks/kis01 run the following with Chromium and Python Playwright. The phone journeys used the first combined guest before the final wording and repeated notice improvements. The original Mission fixture was replayed with the final export. Scripts use disposable local saves.
-
-```sh
-a=archive/2026-12-22-repairs
-python3 -B "$a/build.py"
-python3 -B "$a/reward.py"
-python3 -B "$a/regress.py"
-python3 -B shield/repair/check_variants.py
-python3 -B shield/grid/variant_layout.py
-node --test shield/{repair,grid,asteroids}/model.test.js connected/{mat-model,shield-award}.test.js navigation/cargo/model.test.js
-for job in shuttle qualify cargo mat
-do
-    python3 -B connected/check.py "$a/KIS-Cadet.html" "$job" --width 390
-done
-python3 -B connected/check.py "$a/KIS-Cadet.html" qualify --width 1024 --standard --leave-before-test
-```
-
-[Phone repair](2026-12-22-repairs/shuttle.log) · [Lucky Draw and installation](2026-12-22-repairs/qualify.log) · [Cargo swaps](2026-12-22-repairs/cargo.log) · [Practice](2026-12-22-repairs/mat.log)
