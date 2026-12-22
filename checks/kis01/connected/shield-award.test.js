@@ -432,3 +432,30 @@ test('Weapons Coding completes the course once, in any order. Existing cards, bo
    }
  }
 });
+
+test('Fuel earns card ten once and keeps the three installed parts and earlier awards',()=>{
+ const pilot=empty();
+ for(const [build,jobs] of [[award,all],[award.engineAward,motor],[award.weaponsAward,{racks:true,target:true,drones:true}]]){
+   const course=build(pilot,bag,noop,()=>.1,lessons);
+   course.credit(jobs);course.acknowledge();course.choose('draw');course.add();
+ }
+ const before=copy(pilot);
+ const nav=award.navigationAward(pilot,bag,noop,()=>assert.fail('Navigation draw'),lessons);
+ assert.equal(nav.credit({fuel:true}),1);
+ assert.equal(nav.acknowledge(),1);
+ assert.equal(nav.boost(),false);
+ assert.equal(nav.choose('draw'),false);
+ assert.equal(nav.add(),false);
+ assert.deepEqual(copy(pilot.cards.slice(0,9)),before.cards);
+ assert.deepEqual(pilot.parts,before.parts);
+ assert.deepEqual(pilot.pv,before.pv);
+ assert.equal(pilot.cards.length,10);
+ assert.equal(pilot.cards[9].task,'fuel');
+ const saved=copy(pilot);
+ nav.credit({fuel:true});
+ assert.deepEqual(copy(pilot),saved);
+ delete saved.cards[9].task;
+ saved.cards[9].why='For the Fuel Calculation task, in the Navigation Bay.';
+ award.navigationAward(saved,bag,noop,Math.random,lessons).credit({fuel:true});
+ assert.equal(saved.cards.length,10);
+});

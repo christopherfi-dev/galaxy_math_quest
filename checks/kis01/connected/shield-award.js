@@ -31,6 +31,18 @@ function engineEvidence(id,d){
 function engineAward(...args){
  return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
 }
+function navigationAward(...args){
+ return equipmentAward('Navigation','kisNavigation',{
+   fuel:{what:'Fuel Calculation',room:'Navigation Bay',skill:'Compare fuel amounts, subtract flight costs and add refills',
+     why:'For finding the route to Voltara with the most fuel left.',
+     evidence:d=>{
+       const attempts=d.flights.flatMap(f=>f.attempts);
+       return {routes:d.flights.length,route:d.winner,land:d.flights[d.winner].tank,
+         tries:attempts.length+d.choices.length,misses:attempts.filter(a=>!a.ok).length+d.choices.length-1,
+         help:d.flights.some(f=>f.helps.length>0)};
+     }}
+ },...args);
+}
 function weaponsAward(...args){
  return equipmentAward('Weapons','kisWeapons',{
    drones:{what:'Weapons Coding',room:'Launch Bay',skill:'Tell odd and even numbers apart',
@@ -192,4 +204,4 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  }
  return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward});
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward,navigationAward});

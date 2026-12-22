@@ -20,7 +20,7 @@ def play(p,opts):
     p.route('**/*',serve)
     # A slow archived-client tap may finish rendering just as the reading guard clears.
     p.set_default_timeout(60000 if opts.journey in ('engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
-                          20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
+                          20000 if opts.journey in ('alloc','air','day','cannons','fuel') else 7200)
     p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
     def photo(name):
@@ -1365,6 +1365,14 @@ def play(p,opts):
         elif opts.journey=='fuel':
             cards=e('S.cards.length')
             go('nav');photo('gauge')
+            def sal():
+                person=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
+                x,y=point(person['x'],person['y']-person['h']/2)
+                p.touchscreen.tap(x,y);wait()
+            if opts.width==1024:
+                sal();photo('sal')
+                btn('Why test five routes?');photo('why');btn('Ask Sal again')
+                btn('Where do I start?');photo('where');btn('Leave')
             def state():return e('rehearsal.story.fuelPlan')
             def fits():
                 check('document.querySelector("#closeLook").open')
@@ -1435,10 +1443,22 @@ def play(p,opts):
             assert state()['winner'] is None
             hit('route'+str(max(landings)[1]));photo('done')
             assert state()['winner']==max(landings)[1]
+            check('S.done.fuel && !S.parts.includes("Navigation") && !rehearsal.story.loaded')
+            assert cards+1==e('S.cards.length')
+            assert 'Navigation · 1 of 3' in p.locator('.fuelReward').inner_text()
+            btn('Collect my battle card');photo('earned');reward()
+            first=e('[S.cards,S.log,S.parts,rehearsal.story.fuelPlan]')
             reload_plan('Look back')
+            assert not p.locator('.fuelClaim').count()
             btn('Back to the room');photo('gauge-full')
-            check('!rehearsal.story.loaded')
-            assert cards==e('S.cards.length')
+            if opts.width==1024:
+                sal();photo('thanks');btn('Leave')
+            inspect('Try a new map');hit('route0');yes();hit('digit2')
+            btn('Back to the room');p.reload(timeout=90000);reset()
+            inspect('Resume practice')
+            assert p.locator('.fuelDesk output').inner_text()=='2'
+            assert first==e('[S.cards,S.log,S.parts,rehearsal.story.fuelPlan]')
+            btn('Back to the room')
             go('dock')
         elif opts.journey in ('stars','stars-direct'):
             direct=opts.journey=='stars-direct'

@@ -91,6 +91,7 @@ function greet(){
    const answers=crew.answers.slice();
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);
+   if(mouth()==='nav')return visitSal(crew,answers);
    if(mouth()==='weapons'){
      if(!s.metNia){s.metNia=true;save();drawStatus()}
      const ask=()=>{

@@ -109,9 +109,9 @@ def adapt(html: str) -> str:
          "<p>Different cards opened · ' + got + ' of ' + tot + '</p></div><p class=\"gmqc-none\">This book shows the full set. You can earn some of these cards at KIS.</p>")
     once('Still to find: ', 'Empty spaces · ')
     once('That card is not found yet. Tasks, secrets and quests give cards.',
-         'This space is empty. Engine and Shield tasks earn cards. You can find cards as you explore too.')
+         'This space is empty. Training tasks earn battle cards. You can find cards as you explore too.')
     once('No cards yet. Finish a task to earn your first card.',
-         'Finish an Engine or Shield task to earn your first card.')
+         'Finish a training task to earn your first card.')
     once("e2(nm + (n > 1 ? ', ' + n + ' of them' : ''))",
          "e2(nm + (n > 1 ? ', ' + n + ' copies' : '') + (isNew ? ', latest card' : ''))")
     once('class="gmqc-nw">New</b>', 'class="gmqc-nw">Latest</b>')

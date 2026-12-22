@@ -1,10 +1,10 @@
-function mountFuel(parent,d,ship,persist){
+function mountFuel(parent,d,ship,persist,options={}){
  const M=GMQFuel,art=fuelInstruments(),doc=window.document;
  function el(p,tag,cls,txt=''){
    const a=doc.createElement(tag);a.className=cls;a.textContent=txt;p.append(a);return a;
  }
  const box=el(parent,'section','fuelDesk');
- let helping=false,notice='',leaving=false,speaking=false;
+ let flightTimer,helping=false,notice='',leaving=false,speaking=false;
  const read=window.speechSynthesis;
  const units=n=>n+(n===1?' unit':' units');
  let reading='';
@@ -29,6 +29,7 @@ function mountFuel(parent,d,ship,persist){
  function act(action,n){
    if(leaving)return;
    stop();
+   if(action==='collect'||action==='exit'){options.leave();return}
    const prev=M.stage(d),from=current()?.leg;
    if(action==='help')helping=!helping;
    notice=M.act(d,action,n)||'';
@@ -41,7 +42,7 @@ function mountFuel(parent,d,ship,persist){
      box.querySelectorAll('button').forEach(b=>b.disabled=true);
      box.querySelector('.fuelHeading').textContent='Flying…';
      box.querySelector('.flightSprite').style.left=(12.5+(from+1)*25)+'%';
-     window.setTimeout(()=>{
+     flightTimer=window.setTimeout(()=>{
        if(!box.isConnected)return;
        leaving=false;render();focus();
      },610);
@@ -67,9 +68,13 @@ function mountFuel(parent,d,ship,persist){
  }
  function flightList(p,phase){
    const best=phase==='best',done=phase==='done';
-   title(p,done?'Practice flight plan ready':best?'Which route leaves the most fuel?':'Pick a route to Voltara.');
-   const sub=el(p,'p','fuelSub',done?`${M.names[d.winner]} leaves ${units(d.flights[d.winner].tank)}. That’s the most fuel left.`:
-    best?'Tap one of the routes that got you to Voltara.':'Test all five routes. Each starts with 100 units of fuel.');
+   const training=options.pending&&!options.practice;
+   title(p,done?(training?'Fuel Calculation passed!':'Practice plan ready!'):
+     best?'Which route leaves the most fuel?':'Test routes to Voltara');
+   const result=done?M.names[d.winner]+' leaves '+units(d.flights[d.winner].tank):'';
+   const sub=el(p,'p','fuelSub',done?(training?'Sal saved your plan. ':'')+result+' to fly while we wait for the landing pad.':
+     best?'Two routes reached Voltara. Tap the one that gives us more fuel to wait.':
+     'Try all five routes. Each starts with 100 units of fuel.');
    reading=p.querySelector('.fuelHeading').textContent+' '+sub.textContent;
    const list=el(p,'div','flightList');
    d.flights.forEach((f,i)=>{
@@ -102,7 +107,12 @@ function mountFuel(parent,d,ship,persist){
      }
      el(b,'span','pointer',can?'›':done&&i===d.winner?'✓':'');
    });
-   if(!best&&!done)reading+=' '+el(p,'p','fuelTip','Find the route that leaves the most fuel.').textContent;
+   if(!best&&!done)reading+=' '+el(p,'p','fuelTip','We may need to keep flying until the landing pad is free.').textContent;
+   if(done&&training){
+     const reward=el(p,'div','fuelReward');
+     reading+=' '+el(reward,'strong','','Navigation · 1 of 3 tasks complete').textContent;
+     if(options.pending())button(reward,'fuelGold fuelClaim','Collect my battle card','collect');
+   }
    if(notice)message(p,notice);
  }
  function scene(p,phase,i,r,f,stops){
@@ -131,13 +141,13 @@ function mountFuel(parent,d,ship,persist){
  function trip(p,phase){
    const i=d.active,r=d.routes[i],f=current();
    const stops=['KIS',M.names[i]+' Moon','Pump','Voltara'],place=stops[f.leg];
-   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank now?',short:'How much more fuel do you need?',mark:'Did this route get you to Voltara?'};
+   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'Did this route get you to Voltara?'};
    const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
      mark:'Find your ship on the map. Where did you land?'};
    const line=phase==='ask'?place+' → '+stops[f.leg+1]:
      phase==='left'?'You landed at '+place+'.':phase==='short'?'Your ship is still at '+place+'.':
-     phase==='fill'?'The pump sent fuel to your ship.':
+     phase==='fill'?'The pump added fuel.':
      f.leg===3?`Voltara · ${f.tank} ${f.tank===1?'unit':'units'} left`:
      `${place} · ${f.short} ${f.short===1?'unit':'units'} short`;
    title(p,prompts[phase]);
@@ -173,15 +183,19 @@ function mountFuel(parent,d,ship,persist){
      const mark=phase==='mark';
      button(controls,'decision',mark?'Reached Voltara':'Yes','decide',true);
      button(controls,'decision',mark?'Stopped early':'No','decide',false);
-   }else button(controls,'fuelGold','Check','check');
+   }else{
+     if(options.leave)button(controls,'fuelExit','Back to room','exit');
+     button(controls,'fuelGold','Check','check');
+   }
    const helpText=notice||(helping?help[phase]:'');
    message(p,helpText);
  }
  function render(){
    box.replaceChildren();
    const phase=M.stage(d),f=current();
+   box.dataset.phase=phase;
    const head=el(box,'header','fuelHead');
-   const where=f?M.names[d.active]+' route':'Navigation Bay';
+   const where=f?M.names[d.active]+' route':options.practice?'Practice':'Fuel Calculation';
    el(head,'strong','fuelName',where);
    el(head,'span','fuelTally',M.count(d)+' of 5 tested');
    if(read)button(head,'listen','Read to me','listen');
@@ -195,5 +209,5 @@ function mountFuel(parent,d,ship,persist){
    if(e.key==='Backspace'){e.preventDefault();act('erase')}
  });
  render();
- return {stop};
+ return {stop(){window.clearTimeout(flightTimer);stop()}};
 }

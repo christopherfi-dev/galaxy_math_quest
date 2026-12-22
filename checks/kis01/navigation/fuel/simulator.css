@@ -103,3 +103,57 @@ dialog#closeLook:has(.fuelDesk){width:min(96vw,950px);max-height:98dvh;padding:1
  .fuelDesk .back{grid-column:span 2}
  .fuelDesk .fuelMessage{font-size:15px}
 }
+
+/* Keep the two landing amounts and the reward together, including with
+   browser controls visible on a short portrait phone. */
+.fuelDesk .fuelReward{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#94f7e1;margin-top:10px}
+#closeLook .fuelDesk .fuelClaim{padding:8px 12px}
+#closeLook:has(.fuelClaim) .return{display:none}
+#closeLook .fuelDesk[data-phase=done] .fuelHeading{color:#94f7e1}
+#closeLook .fuelDesk .fuelPath:focus-visible{outline-offset:1px}
+@media(max-height:790px){
+ dialog#closeLook:has(.fuelDesk){padding:9px 14px}
+ #closeLook .fuelDesk .fuelPath{min-height:65px;padding-block:4px}
+ .fuelDesk .flightList{gap:6px}
+ .fuelDesk .miniMoon{height:52px}
+ .fuelDesk .fuelHeading{margin:6px 0;font-size:25px}
+ .fuelDesk .fuelSub{margin:5px 0 9px}
+ .fuelDesk .fuelSky{height:clamp(144px,23vh,178px)}
+ .fuelDesk .fuelMeters{margin-top:7px}
+ .fuelDesk .fuelRead{padding:6px 12px 10px}
+ .fuelDesk .fuelEntry{margin:7px 0}
+ .fuelDesk .fuelControls{margin-top:8px}
+}
+@media(max-width:700px){
+ dialog#closeLook:has(.fuelDesk){padding:9px}
+ .fuelDesk .fuelReward{flex-direction:column;justify-content:center;font-size:16px}
+ #closeLook .fuelDesk .fuelClaim{width:100%}
+ .fuelDesk .fuelName{letter-spacing:.5px}
+ .fuelDesk .fuelHeading{font-size:21px}
+ .fuelDesk .fuelHead .fuelTally{text-align:center}
+ .fuelDesk .fuelRead{padding:6px 7px 10px}
+ .fuelDesk .fuelLegend{bottom:2px}
+ .fuelDesk .fuelEntry{gap:6px}
+ .fuelDesk .portStop{font-size:12px}
+}
+.fuelDesk .fuelExit{display:none}
+@media(max-width:700px) and (max-height:715px){
+ #closeLook:has(.fuelExit) .return{display:none}
+ #closeLook .fuelDesk .fuelExit{display:block}
+ .fuelDesk .fuelControls:has(.fuelExit){gap:5px}
+ #closeLook .fuelDesk .fuelControls:has(.fuelExit) button{font-size:15px;min-width:0;padding:6px;flex:auto}
+ .fuelDesk .fuelMessage:empty{display:none}
+ .fuelDesk .fuelExit{order:-1}
+ .fuelDesk .fuelSky{height:133px}
+ .fuelDesk .portStop{top:27%;gap:1px;line-height:1.06;height:63%}
+ .fuelDesk .jetCost{bottom:25px}
+ .fuelDesk .fuelTube{height:10px}
+ .fuelDesk .fuelLocation{margin-bottom:4px}
+ .fuelDesk .fuelHeading{margin:4px 0}
+ .fuelDesk .flightList{gap:4px}
+ #closeLook .fuelDesk .fuelPath{min-height:58px;padding-block:3px}
+ .fuelDesk .routeName{gap:1px}
+ .fuelDesk .miniMoon{height:42px}
+ .fuelDesk .fuelReward{margin-top:5px}
+ .fuelDesk .fuelMessage{margin:4px 0 0}
+}

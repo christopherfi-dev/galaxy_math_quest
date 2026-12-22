@@ -51,7 +51,7 @@ const doors={
  east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
 };
 const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
-const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'flight map',fuel:'gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map',racks:'supply racks',alloc:'robot battery bench',blocks:'spare batteries',cups:'silver cup',frame:'crew photo',shore:'shore photo'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'flight map',fuel:'fuel gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map',racks:'supply racks',alloc:'robot battery bench',blocks:'spare batteries',cups:'silver cup',frame:'crew photo',shore:'shore photo'};
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){
@@ -112,6 +112,7 @@ function floorPlan(){
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1158,168,1326,529];p.words=['pilot']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
+     if(key==='fuel')p.words=['gauge','fuel','fuel calculation'];
      if(key==='drones')p.words=['cannon','cannons','lock','cannon lock','play button','weapons coding'];
      if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
@@ -172,8 +173,8 @@ function floorPlan(){
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
      if(s.room==='weapons')return ammoClue();
-     if(s.room==='launch'||(s.room==='nav'&&S.kisLastPart==='Weapons'))return nextStep();
-     if(['nav','power'].includes(s.room))return decor[s.room][2];
+     if(s.room==='launch'||s.room==='nav')return nextStep();
+     if(s.room==='power')return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};
