@@ -7,7 +7,7 @@
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- **Current phone check** [Engine Plugs](#engine-plugs-on-the-phone). Marc tried the [Shield follow-up](#shield-play-on-the-phone) and moved on.
+- **Current phone check** [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone). Marc played [Engine Plugs](#engine-plugs-on-the-phone) and Heat Scan. Star Map directions requested.
 
 ## Earlier Tally record
 
@@ -1379,3 +1379,13 @@ A new guest tried the monitor before talking to Jo, declined the mission, accept
 On short phones, Help with spare plugs pushed controls below the visible area. Rechecked the return button, test button, spare icons and answers together in portrait and landscape. An undercount with a matching overcount kept the light off. Guesses of zero and nine earned no credit. Marks and a partial order survived travel and reload. A correct order earned one card. Looking back kept the same light, card, original Shield and earlier cards.
 
 The same AI player replayed in a clean session. The clue changed immediately. After the 1 of 3 notice, the player saw Ten-Tile Wall, read the reason for earning it, added it to the collection and returned to the lit panel. No pupil or physical iPad check. Marc’s try is still open.
+
+### Pip and Heat Scan on the phone
+
+**22 December 2026 · KIS-01, KIS-02, KIS-03 and KIS-10 · Awaiting Marc’s replay.** [His words](../kis01/ROADMAP.md#now-playing) · [Evidence](../kis01/archive/README.md#22-december-2026--pip-and-heat-scan).
+
+Pip directed a cadet standing next to him back to Engine Bay. Questions ended the conversation. The scroll button covered a repeated answer. Give local directions, keep the answer with the choices to ask again or leave and reserve space for the scroll button. After two tasks, the third was hard to find. Guide the child through the two right doors. Check both the mission and the visible strip when the room changes.
+
+The extra test left “What happened to the number of drops?” on a finished task with no way to answer. On a short phone the top of the graph could scroll out of view. Show the hot spots, how many drops they need, the subtraction and what changed. In the reported example 8 and 2 hot spots need 16 and 4 drops. The jets need 12 more drops of water. Keep the original deal, credit and optional test.
+
+A fresh AI player at 390 × 625 asked two questions, cooled the pipes, explained both differences and identified the route to Survey. They selected 8 by tapping just above 7 and had to scroll for the end of the reward message. Clarified where to tap and shortened the message. The visible directions also stayed on Engine Bay after walking, even though the menu was correct. Updating both on arrival fixed that mismatch. The touch replay reached **Try a flight** and stopped there. Two cards survived the return. The tablet run covered wrong answers, help and resuming. Physical device retest remains with Marc.

@@ -1,0 +1,21 @@
+[{'core': True}, 1]
+What can I try? Check the pipes on the right. How much water will cool them?
+What are the pipes for? “The engine gets hot. Water in the pipes cools it.”
+What can I try? Check the pipes on the right. How much water will cool them?
+start overflow [0, 0, -16, -3]
+cooled overflow [0, 0, -21, -3]
+extra-help overflow [0, 0, -12, -3]
+tested overflow [0, 0, -36, -3]
+Jets
+8 hot spots
+→ 16 drops
+Pump
+2 hot spots
+→ 4 drops
+16 − 4 = 12
+It took 12 more drops of water to cool the jets than to cool the pump.
+revisit overflow [0, 0, -36, -3]
+mission Shield 0 of 3 · Engine 2 of 3. Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar.
+mission Shield 0 of 3 · Engine 2 of 3. Go right to the Survey Room. Tap the Star Map beside the jar.
+mission Shield 0 of 3 · Engine 2 of 3. Tap the Star Map to the right of the jar. Try a flight to test the engine.
+PASS two cards, repeat questions, return visit and route up to Try a flight

@@ -82,3 +82,8 @@
     bottom:clamp(0px,calc(100dvh - 475px),34dvh);
   }
 }
+
+/* Leave the scrolling control its own strip beside long captions. */
+.console .log:has(> #logmore:not([hidden])){justify-content:flex-start}
+.console .log:has(> #logmore:not([hidden])) #log{padding-right:96px;overflow-wrap:anywhere}
+.console .log #logmore{width:90px;min-width:0;padding:0 4px;box-shadow:none}

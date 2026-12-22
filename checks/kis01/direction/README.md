@@ -53,7 +53,7 @@ KIS is the introduction to the game. Earth needs help and asks children, because
 | Shuttle 3 shield | His design. "That one is okay." Wanted the next step easier to see, and tap or type. Both were added. |
 | Energy Grid | "The energy grid is good." Asked for a second go with harder numbers. Added. |
 | Asteroid Field | No comment found. |
-| Engine Plugs, Heat Scan | No comment found. |
+| Engine Plugs, Heat Scan | “These 2 tasks seem ok.” [Pip and Heat Scan follow-up](#pip-and-heat-scan--22-december-2026). |
 | Star Map | The old one confused pupils: "the math wasn't obvious". No comment found on the new one. |
 | Fuel | "The fuel activity looks much better." |
 | Scout (coordinates) | His story: a lost drone and an alien ship. Scout stays missing for a later quest. Rejected twice. Then "it looks good", with a clearer ending asked for and added. |
@@ -126,3 +126,11 @@ Marc returned to the screen idea. “Can you make the glowing monitor and have J
 ## From Shield to Engine · 22 December 2026
 
 “Good enough. Let’s continue.” When asked if he tried the doors, Lucky Draw and Asteroid Field ending, Marc confirmed, “Yeah. Let’s go to engine tasks.” He already played all three Shield tasks. Keep the accepted Shield work in place and move to Engine Plugs first. The other Engine tasks wait for their own turns.
+
+## Pip and Heat Scan · 22 December 2026
+
+“These 2 tasks seem ok.” Keep the maths in Engine Plugs and Heat Scan.
+
+- “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” Give directions from where the cadet stands. Let the child read an answer again or stay with Pip to ask something else.
+- “Jets needed 12 more spots than pumps.” “The math is fun. It’s fine. I don’t know what that wording means.” Show the hot spots and the drops of water together. The extra test changes how much water each spot needs. It does not add spots.
+- “Where’s the third task” Once the plugs fit and the pipes are cool, Pip should explain why the engine needs a test flight and point the cadet through the Dining Hall to the Star Map in the Survey Room.

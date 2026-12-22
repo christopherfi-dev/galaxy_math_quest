@@ -34,11 +34,16 @@ function engineReport(){
 }
 function engineClue(){
  if(engineCourse.state().added)return 'Your engine is ready. Tap your ship at the Arrival Dock to test it.';
- if(engineCourse.count()===3)return engineReport();
- if(!S.done.core&&!S.done.species&&S.done.starmap)return 'Find Pip in Engine Bay. Check the plugs and cool the pipes.';
- if(!S.done.core)return 'Find the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.';
- if(!S.done.species)return 'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
- return 'Can you keep the engine cool in flight? Try the Star Map in the Survey Room.';
+ const here=s.room==='engine';
+ if(engineCourse.count()===3)return here&&!engineCourse.state().choice?'Talk to Pip to choose your Engine Core.':engineReport();
+ if(!S.done.core)return here?'Find the panel with shapes on the left. Fit the plugs to turn on the test light.':
+   'Find the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.';
+ if(!S.done.species)return here?'Check the pipes on the right. How much water will cool them?':
+   'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
+ if(here)return 'Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar.';
+ if(s.room==='mess')return 'Go right to the Survey Room. Tap the Star Map beside the jar.';
+ if(s.room==='survey')return 'Tap the Star Map to the right of the jar. Try a flight to test the engine.';
+ return 'Try the Star Map in the Survey Room to test the engine in flight.';
 }
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
@@ -53,6 +58,10 @@ function nextStep(){
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
  if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
  if(a.choice&&!a.added)return shieldReport();
+ if(s.room==='engine'&&!b.added){
+   if(!n&&!s.metPip&&!plugs.started&&!scan.started)return 'Talk to Pip about the Engine Core.';
+   return engineClue();
+ }
  if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n&&(s.metPip||plugs.started))return engineClue();
@@ -81,7 +90,8 @@ function announceAward(){
  drawStatus();
  const part=engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
- const news=plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
+ const news=heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
@@ -112,9 +122,13 @@ function talkToPip(answers){
  const added=engineCourse.state().added;
  const lead=added?'“Your engine can start! Try it at the dock.”':
     engineCourse.count()===3?'“You finished all three tasks. Your Engine Core is yours whenever you’re ready.”':
+    S.done.core&&S.done.species?'“The engine is ready for a test flight! '+engineClue()+'”':
     (S.done.starmap?'“You kept the engine cool in flight!” ':'“The engine needs plugs to start and water to stay cool.” ')+engineReport();
- const options=added||engineCourse.count()===3?[]:[['What can I try?',()=>tSay(engineClue())]];
- tSay('Pip says, '+lead,[...options,...answers,['Leave',()=>{}]]);
+ // Keep the reply in the reading card even if the child asks twice.
+ const reply=text=>tSay(text,[['Ask another question',()=>talkToPip(answers)],['Leave',()=>{}]]);
+ const questions=answers.map(([q,a])=>[q,()=>reply(typeof a==='function'?a():a)]);
+ if(!added&&engineCourse.count()<3)questions.unshift(['What can I try?',()=>reply(engineClue())]);
+ tSay('Pip says, '+lead,[...questions,['Leave',()=>{}]]);
 }
 function visitRae(){
  const a=shieldCourse.state();

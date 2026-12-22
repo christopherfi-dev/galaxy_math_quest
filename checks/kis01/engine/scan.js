@@ -21,7 +21,11 @@ function mountHeat(parent,d,persist){
    render(msg);
    persist(before!==d.stage);
    if(before===d.stage)board.querySelector('[data-action="'+task+(n??'')+'"]')?.focus({preventScroll:true});
-   else board.querySelector('.heatQuestion').focus({preventScroll:true});
+   else {
+     const dialog=board.closest('dialog');
+     if(dialog)dialog.scrollTop=0;
+     board.querySelector('.heatQuestion').focus({preventScroll:true});
+   }
  }
  const slots=(n,f)=>Array.from({length:n},(_,i)=>f(i));
  function pipes(where,done){
@@ -90,19 +94,21 @@ function mountHeat(parent,d,persist){
    board.replaceChildren();
    const first=H.most(d),second=d.other,step=H.scale(d);
    const a=H.names[first],b=H.names[second],stage=d.stage;
+   const from='the '+a.toLowerCase(),other='the '+b.toLowerCase();
+   const verb=first===3?'do':'does';
    const asking=stage==='gap'||stage==='double',done=stage==='cool'||stage==='tested';
    board.dataset.stage=stage;
    const head=el(board,'div','heatHeading');
    const title=el(head,'div','');
    el(title,'span','stationLabel',step===2?'PIP’S EXTRA TEST':'ENGINE BAY');
-   el(title,'strong','',step===2?'What if it got hotter?':'Heat scan');
+   el(title,'strong','',step===2?'Extra test':'Heat scan');
    const key=el(head,'div','heatKey');
    el(key,'i','spot');
    el(key,'span','','1 hot spot = '+step+(step===1?' drop':' drops'));
    const question=el(board,'h2','heatQuestion',stage==='bars'?'Count the hot spots on each pipe. Tap above its name to set the bar.':
      stage==='first'?'Which pipe needs the most water? Tap it first.':
-     asking?'How many more drops for '+a+' than for '+b+'?':
-     step===1?'All four pipes are cool!':'You tried both settings!');
+     asking?'How many more drops of water '+verb+' '+from+' need than '+other+'?':
+     step===1?'All four pipes are cool!':'You finished Pip’s extra test!');
    question.tabIndex=-1;
    const work=el(board,'div','heatWork');
    const side=el(work,'div','pipeSide');
@@ -117,19 +123,26 @@ function mountHeat(parent,d,persist){
      for(const n of [1,2,3,4,5,6,7,8,9,0])press(pad,'',String(n),'digit',n);
    }else if(done){
      const answer=el(side,'div','heatResult');
+     for(const i of [first,second]){
+       const row=el(answer,'div','heatReading');
+       el(row,'b','',H.names[i]).style.color=inks[i];
+       el(row,'span','',d.spots[i]+' hot spots');
+       el(row,'span','','→ '+d.spots[i]*step+' drops');
+     }
      el(answer,'strong','',d.spots[first]*step+' − '+d.spots[second]*step+' = '+H.gap(d));
-     el(answer,'span','',a+' needed '+H.gap(d)+(H.gap(d)===1?' more drop':' more drops')+' than '+b+'.');
+     el(answer,'span','','It took '+H.gap(d)+(H.gap(d)===1?' more drop':' more drops')+
+       ' of water to cool '+from+' than to cool '+other+'.');
    }
    const foot=el(board,'div','heatFoot');
    if(!done)press(foot,'',hint?'Hide help':'Help','help');
-   const help=stage==='bars'?'Tap above Pump to set its bar. Tap the top again to go down one.':
+   const help=stage==='bars'?'Tap inside a step to fill it. Tap the top step again to go down one.':
      stage==='first'?'The tallest bar shows which pipe needs the most water.':
      'Count up from the top of the '+b+' bar to the top of the '+a+' bar in '+(step===2?'twos.':'ones.');
-   const text=stage==='bars'?'Each step on the graph stands for one hot spot.':
+   const text=stage==='bars'?'Tap just below the line you want.':
      stage==='first'?'Tap a bar or the name below it.':
-     stage==='gap'?'The '+a+' pipe goes first. Set the extra drops for the pump.':
-     stage==='double'?'Your pipes are cool. On this copy of the scan, each step is 2 drops.':
-     stage==='cool'?'Task complete! Want to try 2 drops per hot spot?':'The spots stayed the same. What happened to the number of drops?';
+     stage==='gap'?'Compare the two bright bars. Count the drops between their tops.':
+     stage==='double'?'The hot spots are the same. This time each spot needs 2 drops.':
+     stage==='cool'?'Task complete! Try 2 drops per hot spot?':'At 2 drops per spot, the difference doubled from '+H.gap(d)/2+' '+(H.gap(d)===2?'drop':'drops')+' to '+H.gap(d)+' drops.';
    const info=el(foot,'div','heatNote'+(msg?' warning':''),msg||(hint?help:text));
    info.setAttribute('role','status');
    if(stage==='bars')press(foot,'primary','Check bars','check');

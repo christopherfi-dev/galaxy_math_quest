@@ -85,9 +85,10 @@ function greet(){
    if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
    if(mouth()==='shield'){visitRae();return}
    if(mouth()==='mess')return meetLou();
-   const answers=crew.answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
-   if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',()=>tSay(crew.memory())]);
+   const answers=crew.answers.slice();
+   if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);
-   tSay(crew.name+' '+crew.question,[...answers,['Leave',()=>{}]]);
+   const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
+   tSay(crew.name+' '+crew.question,[...choices,['Leave',()=>{}]]);
  });
 }

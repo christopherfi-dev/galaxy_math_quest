@@ -4,6 +4,15 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Pip and Heat Scan
+
+[Previous guest](2026-12-22-engine-plugs/KIS-Cadet.html) · [Revised guest](2026-12-22-pip-heat/KIS-Cadet.html) · [Marc’s try list](../ROADMAP.md#now-playing). The deals, answers, saved progress, card rules and Star Map are unchanged.
+
+- A fresh AI player used only the visible controls on an isolated 390 × 625 guest with Engine Plugs already earned. They asked Pip about the pipes and bolts. They explained that six extra hot spots meant six extra drops, then twelve when each spot needed two. The pipes turned blue, they collected Foil Screen and knew to head right through the Dining Hall to the Star Map. No student or physical phone was involved.
+- The player tapped above 7 and got 8, then corrected it. The [new instruction](2026-12-22-pip-heat/phone/start.jpg) says to tap just below the desired line. The [old card message](2026-12-22-pip-heat/before/reward.jpg) needed a scroll. The [shorter one](2026-12-22-pip-heat/phone/reward.jpg) keeps the count and reward together.
+- [Pip’s repeated answer](2026-12-22-pip-heat/phone/reply-15.jpg) · [Long caption](2026-12-22-pip-heat/more.jpg) · [End of caption](2026-12-22-pip-heat/end.jpg) · [Extra test](2026-12-22-pip-heat/phone/tested.jpg). The first route check showed the menu updated while the [visible strip](2026-12-22-pip-heat/before/starmap.jpg) still sent a cadet already in Survey through the Dining Hall. Refresh both on arrival. [Check at the screen](2026-12-22-pip-heat/phone/starmap.jpg) stops before a flight.
+- From checks/kis01 run `python -B archive/2026-12-22-pip-heat/build.py`. In that archive, `try.py` uses a local guest with the reported counts. `reading.py` checks the scrolling control and `screens.py` checks the six stages at eleven sizes. [Touch journey](2026-12-22-pip-heat/phone.log) · [Layout](2026-12-22-pip-heat/layout.log) · [Scroll](2026-12-22-pip-heat/reading.log) · [Tablet mistakes, help and return](2026-12-22-pip-heat/tablet.log) · [Model tests](2026-12-22-pip-heat/models.log).
+
 ## 22 December 2026 · Engine Plugs
 
 Marc accepted the Shield follow-up and asked to move to Engine. Started from the [Shield guest](2026-12-22-shield-play/KIS-Cadet.html) at 4a521e3. [Engine Plugs guest](2026-12-22-engine-plugs/KIS-Cadet.html) · [Marc’s try list](../ROADMAP.md#now-playing). Engine Plugs only. The original deals, counting, test, part rules and card selection are unchanged.

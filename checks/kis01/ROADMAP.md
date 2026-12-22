@@ -9,7 +9,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc checked the Shield follow-up. Engine Plugs is next, then Heat Scan and Star Map one at a time. Stop after each.
+2. Marc played Engine Plugs and Heat Scan. Check his follow-up on Pip and the water comparison. Star Map is the third Engine task. Stop for Marc before changing it.
 3. Weapons, then Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. Revisit optional stories and add more secrets with cards.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -19,7 +19,9 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Engine Plugs only.** From the Arrival Dock go left to Shield Bay and through the back door to Engine Bay. Talk to Pip. Look for the panel with shapes on the back wall to the left of the red toolbox. Choose **Look inside**. Check the test light and the card after **1 of 3**. [Marc’s turn is pending](../tally07/REVIEW_LOG.md#engine-plugs-on-the-phone).
+**Pip and Heat Scan follow-up.** Try asking Pip two questions in Engine Bay, then ask the first one again. The shapes are on the left and the pipes are on the right. Tap the pipes and choose **Look back** to compare hot spots and drops after the extra test. [Phone report](../tally07/REVIEW_LOG.md#pip-and-heat-scan-on-the-phone).
+
+**Where is task three?** From Pip go right into the Dining Hall, then right into the Survey Room. Tap the screen with stars on the back wall to the right of the jar. Choose **Try a flight**. All three flights count as one Engine task. No changes to Star Map.
 
 ### Shield follow-up · 22 December
 
@@ -40,9 +42,9 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Shield | The Firefly (Shuttle 3) | Arrival Dock | "That one is okay." Asked for clearer steps, and tap or type. On the 35-unit step, “was it unexplained?” and “Are you putting that delay on each message students cannot just tap tap tap?” “Change it now with the radio call.” Make the starting total clear and explain why the shield still needs power. “Ok. That was good. Except when we tested shield, there should be some sort animation show the different rocks in different parts of the shield.” “How do we know what shuttke 3 is?” “Change it now with Jo.” “Anytime we click on our own ship, they should say this is your ship, NAME..” “Can you make the glowing monitor and have Joe reference it?” “Use the Firefly now.” “We don’t need the directives to be honest right now.” [KIS-01](../tally07/REVIEW_LOG.md#the-firefly-monitor) · [KIS-03](../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) | “They all three are good.” · Confirmed 22 Dec |
 | Shield | Asteroid Field | Shield Bay | “Like this is good choice that like 7×4 is 28 and 4×7 is 28 what are those two equations above?” Revised ending tried. | “They all three are good.” · Confirmed 22 Dec |
 | Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | “They all three are good.” · Confirmed 22 Dec |
-| Engine | Engine Plugs | Engine Bay | “Yeah. Let’s go to engine tasks.” Awaiting Marc’s first Engine try. | |
-| Engine | Heat Scan | Engine Bay | None found | |
-| Engine | Star Map | Survey Room | None found on the new version | |
+| Engine | Engine Plugs | Engine Bay | “These 2 tasks seem ok.” “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” | |
+| Engine | Heat Scan | Engine Bay | “These 2 tasks seem ok.” “Jets needed 12 more spots than pumps.” “I don’t understand what’s happening there. The math is fun. It’s fine. I don’t know what that wording means.” | |
+| Engine | Star Map | Survey Room | “Where’s the third task” Directions given. No play report yet. | |
 | Weapons | Ammo Count | Weapons Bay | None found | |
 | Weapons | Target Practice | Weapons Bay | His design. None found since it was built. | |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | His odd-number idea. None found since it was built. | |

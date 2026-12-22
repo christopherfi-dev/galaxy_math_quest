@@ -1,0 +1,29 @@
+✔ for all 360 legal deals, every one-digit edit conserves the plugs and sockets (154.5173ms)
+✔ marks, order, attempt history and help do not overwrite each other (1.289363ms)
+✔ reject impossible layouts, duplicate marks and unearned lights (0.692872ms)
+✔ A submitted repair survives a return before Test or the reveal. Help and corrections persist. (3.510211ms)
+✔ All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence (7.673637ms)
+✔ Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield (1.009911ms)
+✔ Three old marks without cards recover in a single save, with no extra starter on a full pack (0.79968ms)
+✔ Three different jobs, any order, one notice per job. No early choice or extra credit. (0.648707ms)
+✔ One equal chance per token, save before reveal, no second roll on return or second addition (1.796711ms)
+✔ Standard uses no random numbers and respects other installed parts and a spent lesson (0.193005ms)
+✔ Use the archived client rules for gold cap, red streak, last part and dynamic odds (116.581753ms)
+✔ A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award (65.310695ms)
+✔ Engine jobs can come in all six orders, including Survey first. No reward for revisiting. (3.532113ms)
+✔ A find, six starter slots and two pending choices survive either installation order (1.85612ms)
+✔ All ten Engine draw positions use the displayed odds, including an adjusted bag (0.788754ms)
+✔ Old Engine task names do not create a duplicate card or log when recovered (0.323958ms)
+✔ A Shuttle 3 card without a task tag still counts after the Firefly rename (0.401723ms)
+✔ all 840 readings and all 2,520 ordered comparisons, including one drop and crossing ten (157.336184ms)
+✔ one misread bar stays editable and a wrong draft survives reload and Help (0.649259ms)
+✔ no early water, changed readings, hidden credit or new test after success (0.241276ms)
+✔ guest reader accepts generated scans and interrupted edits (22.438398ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 518.931628

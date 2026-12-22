@@ -93,3 +93,70 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  .heatDesk .heatResult strong{font-size:21px;margin:0}
  .heatDesk .tick{font-size:14px}
 }
+/* Keep the scan and the units in view alongside the subtraction. */
+.heatDesk .heatReading{display:grid;grid-template-columns:1fr 1.7fr 1.4fr;align-items:center;text-align:left;gap:4px}
+.heatDesk .heatReading span:last-child{text-align:right}
+.heatDesk .heatResult strong{margin:6px 0}
+@media(max-width:690px){
+ dialog#closeLook:has(.heatDesk){width:98vw;max-width:none;max-height:98dvh;padding:6px}
+ #closeLook:has(.heatDesk) .return{margin-top:4px;width:100%}
+ .heatDesk{font-size:14px;--cell:clamp(20px,calc((100dvh - 430px)/8),40px)}
+ .heatDesk:is([data-stage=gap],[data-stage=double]){--cell:clamp(16px,calc((100dvh - 475px)/8),40px)}
+ .heatDesk .stationLabel{display:none}
+ .heatDesk .heatKey{padding:5px 8px}
+ .heatDesk .heatHeading strong{font-size:18px}
+ .heatDesk .heatWork{gap:5px}
+ .heatDesk .heatQuestion{font-size:16px;margin:4px 0}
+ .heatDesk .heatChart{margin-bottom:32px}
+ .heatDesk .heatPlot{padding:6px 7px 3px 29px}
+ .heatDesk .axisTitle{padding-bottom:7px;font-size:13px}
+ #closeLook .heatDesk .pipeName{top:100%;min-height:30px}
+ .heatDesk[data-stage=first] .heatChart{margin-bottom:46px}
+ #closeLook .heatDesk[data-stage=first] .pipeName{min-height:44px}
+ .heatDesk .hotRack{gap:3px;padding:4px 10px}
+ .heatDesk .copper{min-height:21px}
+ .heatDesk .rail{height:21px}
+ .heatDesk .heatResult{padding:6px 10px}
+ .heatDesk .heatResult strong{margin:3px 0}
+ .heatDesk .heatFoot{margin-top:4px;gap:4px;min-height:0}
+ .heatDesk .heatMeter output{padding:2px}
+ .heatDesk .heatPad{gap:4px}
+ #closeLook .heatDesk button{min-height:44px}
+}
+@media(orientation:portrait) and (max-height:600px){
+ .heatDesk .axisTitle{display:none}
+ .heatDesk .heatPlot{padding-top:12px}
+ .heatDesk .heatQuestion{font-size:15px}
+ .heatDesk .heatNote{text-wrap:wrap}
+ #closeLook:has(.heatDesk) .return{padding:4px;min-height:44px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ dialog#closeLook:has(.heatDesk){padding:5px 8px;width:98vw;max-width:none;max-height:98dvh}
+ .heatDesk{--cell:clamp(17px,calc((100dvh - 205px)/8),42px);font-size:14px}
+ .heatDesk .heatHeading strong{font-size:17px}
+ .heatDesk .heatKey{font-size:14px;padding:3px 8px}
+ .heatDesk .stationLabel,.heatDesk .rackTitle{display:none}
+ .heatDesk .heatQuestion{font-size:15px;margin:3px 0}
+ .heatDesk .heatWork{display:grid;grid-template-columns:44% 1fr;gap:10px}
+ .heatDesk:not([data-stage=bars]) .pipeSide{order:0}
+ .heatDesk .pipeSide{gap:4px;justify-content:center}
+ .heatDesk:is([data-stage=gap],[data-stage=double],[data-stage=cool],[data-stage=tested]) .hotRack{display:none}
+ .heatDesk .hotRack{padding:4px 10px;gap:4px}
+ .heatDesk .heatPlot{padding:3px 5px 2px 29px}
+ .heatDesk .heatChart{margin-bottom:31px}
+ .heatDesk .tick{font-size:14px}
+ #closeLook .heatDesk .pipeName{top:100%;font-size:15px;min-height:30px}
+ .heatDesk .axisTitle{font-size:13px;padding-bottom:7px}
+ .heatDesk[data-stage=first] .heatChart{margin-bottom:45px}
+ .heatDesk .heatFoot{margin:5px 165px 0 0;min-height:44px;gap:5px;flex-wrap:nowrap}
+ .heatDesk .heatNote{order:0;flex:1}
+ .heatDesk .heatResult{padding:7px}
+ .heatDesk .heatResult strong{font-size:21px}
+ #closeLook .heatDesk button{font-size:15px;padding:4px;min-height:44px}
+ #closeLook:has(.heatDesk) .return{position:absolute;bottom:5px;right:8px;width:158px;font-size:15px;padding:4px;min-height:44px}
+}
+@media(orientation:landscape) and (max-height:355px){
+ .heatDesk .axisTitle{display:none}
+ .heatDesk .heatPlot{padding-top:10px}
+ .heatDesk{--cell:16px}
+}

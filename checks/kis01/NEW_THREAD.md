@@ -112,4 +112,4 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 **Start now**
 
-Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. I played the three Shield tasks and confirmed the revised ending, door walk and Lucky Draw. We are on Engine Plugs in step 3. Check my latest reply and the try list. If I have not reported on Engine Plugs, ask if I played it before moving on. Keep build limits out of the child’s dialogue. Stop after each task.
+Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. I played the three Shield tasks and confirmed the revised ending, door walk and Lucky Draw. I played Engine Plugs and Heat Scan in step 3. Check my latest reply and the try list for the changes to Pip and the water comparison. I asked where to find Star Map. That is the third Engine task. Wait for my play report before moving on. Keep build limits out of the child’s dialogue. Stop after each task.

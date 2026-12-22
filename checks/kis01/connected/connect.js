@@ -174,7 +174,7 @@ const connection={
    if(roomArt.sizes && !READ.open && !SAYQ.length){lines.length=0;drawLog()}
    s.room=local(rid);
    if(!s.seen.includes(s.room))s.seen.push(s.room);
-   save();refresh();startShift(s.room);
+   save();refresh();startShift(s.room);drawStatus();
  },
  shut(id){
    if(id===permit){permit=null;return false}
