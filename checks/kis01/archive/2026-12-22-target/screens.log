@@ -1,0 +1,107 @@
+ask Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “My model turns if one cannon pushes harder. Can you hit the lights and share 32 to 40 power points equally?”
+
+Try it
+Leave
+intro 390 625 [0, 0, 0]
+intro 393 650 [0, 0, 0]
+intro 768 1024 [0, 0, 0]
+intro 820 1180 [0, 0, 0]
+intro 1024 704 [0, 0, 0]
+intro 1180 820 [0, 0, 0]
+live 390 625 [0, 0, 0]
+live 393 650 [0, 0, 0]
+live 768 1024 [0, 0, 0]
+live 820 1180 [0, 0, 0]
+live 1024 704 [0, 0, 0]
+live 1180 820 [0, 0, 0]
+wrong 390 625 [0, 0, 0]
+wrong 393 650 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+stop 390 625 [0, 0, 0]
+stop 393 650 [0, 0, 0]
+stop 768 1024 [0, 0, 0]
+stop 820 1180 [0, 0, 0]
+stop 1024 704 [0, 0, 0]
+stop 1180 820 [0, 0, 0]
+split 390 625 [0, 0, 0]
+split 393 650 [0, 0, 0]
+split 768 1024 [0, 0, 0]
+split 820 1180 [0, 0, 0]
+split 1024 704 [0, 0, 0]
+split 1180 820 [0, 0, 0]
+pass Nia
+Zoom +
+Map
+Weapons Bay
+Target Practice passed! Try both cannons on the model ship beside Nia.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Both cannons have power. Tap the model ship beside Nia and fire both.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Back to the room
+won 390 625 [0, 0, 0]
+won 393 650 [0, 0, 0]
+won 768 1024 [0, 0, 0]
+won 820 1180 [0, 0, 0]
+won 1024 704 [0, 0, 0]
+won 1180 820 [0, 0, 0]
+reload Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Both cannons have power. Tap the model ship beside Nia and fire both.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Weapons · 2 of 3 tasks complete. You passed Target Practice and earned a battle card!
+
+Get ready…
+review Nia
+Zoom +
+Map
+Weapons Bay
+Target Practice passed! Try both cannons on the model ship beside Nia.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Both cannons have power. Tap the model ship beside Nia and fire both.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Back to the room
+retry Nia
+Zoom +
+Map
+Weapons Bay
+Target Practice passed! Try both cannons on the model ship beside Nia.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Both cannons have power. Tap the model ship beside Nia and fire both.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Back to the room
+PASS new
