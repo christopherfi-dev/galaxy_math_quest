@@ -370,3 +370,27 @@ test('Ammo Count preserves six earned cards, a find and fitted parts across inte
  next.credit({racks:true});
  assert.equal(saved.cards.length,8);
 });
+
+test('Weapons preserves both orders, assisted shares and the first card through a replay',()=>{
+ for(const targetFirst of [true,false]){
+   const pilot=empty();
+   const course=award.weaponsAward(pilot,bag,noop,()=>assert.fail('no draw'),lessons);
+   const target={hits:[9,6,5,6,6],answer:'32',share:targetFirst?'':'16',revealed:targetFirst,
+     attempts:[{kind:'total',guess:31},{kind:'total',guess:32},...(targetFirst?[]:[{kind:'share',guess:16}])]};
+   const racks={counts:[3,4,5,6,7],add:[1,0,1,0,1],attempts:[{}],helped:false};
+   const one={target:targetFirst,racks:!targetFirst};
+   assert.equal(course.credit(one,{target,racks}),1);
+   const first=copy(pilot.cards[0]);
+   const both={target:true,racks:true};
+   assert.equal(course.credit(both,{target,racks}),2);
+   assert.equal(course.acknowledge(),2);
+   assert.deepEqual(copy(pilot.cards[0]),first);
+   const report=pilot.log.find(l=>l.task==='target');
+   assert.deepEqual([report.total,report.share,report.help,report.misses],[32,targetFirst?null:16,targetFirst,1]);
+   assert.deepEqual(pilot.parts,[]);
+   assert.equal(course.choose('safe'),false);
+   const old=copy(pilot);
+   course.credit(both,{target:{...target,answer:'34',share:'17'},racks});
+   assert.deepEqual(copy(pilot),old);
+ }
+});

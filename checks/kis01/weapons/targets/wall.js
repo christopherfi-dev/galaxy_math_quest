@@ -31,15 +31,15 @@ function mountTarget(root,store){
    const over=s.reason==='over',time=s.reason==='time';
    const progress=done&&store.progress?.();
    const half=total/2;
-   put('result',done?'Target Practice passed!':share?total+' points!':time?'Time’s up!':over?'Past 40!':'You stopped the round.');
+   put('result',done?'Target Practice passed!':share?total+' points!':time?'Time’s up!':over?'Past 40!':'Check your total');
    put('why',done?(progress?'Weapons · '+progress.count+' of 3 tasks complete. ':'')+
       (s.revealed?'Here’s the split. ':'')+total+' points give each cannon '+half+'.'+
       (store.model?' Tap the model beside Nia and fire both.':''):
       share?'Give both cannons the same power so the ship stays straight.':
       time?(s.hits.length?'Check your hits. Next time, stop before the clock runs out.':'You waited twice. Try a round without a timer.'):
-      over?'Check your hits. Next time, stop at 40 or less.':'Take your time. Add your hits to check the power.');
-   hide('finish',!progress);
-   if(progress)put('finish',progress.pending?'Collect my battle card':'Back to Weapons Bay');
+      over?'Check your hits. Next time, stop at 40 or less.':'The timer is off. Add your hits to see how much power you have.');
+   hide('finish',!progress?.pending);
+   if(progress?.pending)put('finish','Collect my battle card');
    put('again',done?'Play again':s.phase==='finished'?'Try again':'Start over');
    hide('math',done||!s.hits.length||s.phase==='finished');
    hide('power',!done);hide('reveal',!share);
@@ -54,7 +54,7 @@ function mountTarget(root,store){
  function display(){
    const live=s.phase==='live';
    hide('intro',true);hide('play',!live);hide('record',!live&&!s.hits.length);hide('end',live);
-   hide('stop',paused||!s.hits.length);hide('resume',!paused);
+   hide('stop',paused);hide('resume',!paused);
    $('stop').disabled=!s.hits.length;
    const checked=['share','charged','finished'].includes(s.phase);
    put('history',s.hits.length?s.hits.join(' + ')+(checked?' = '+W.total(s.hits):''):'No hits yet');
@@ -76,8 +76,8 @@ function mountTarget(root,store){
    }
    if(live){
      put('notice',paused?'Round paused':waited?'The lights changed!':last?'Hit '+s.hits.at(-1)+'!':'Pick a light');
-     const choice=s.hits.length?'Add as you go. Stop when you think you have an even total from 32 to 40.':'Tap any lit number to start.';
-     put('stop',s.quick?'Stop the clock and add':'Stop and check my total');
+     const choice=s.hits.length?'Think you have an even total from 32 to 40? Stop and add your hits.':'Tap any lit number. Add each hit to your total.';
+
      put('note',paused?(s.quick?'Your lights and time are just as you left them.':'Your lights are waiting.'):
        choice);
      if(s.classic&&!paused){
@@ -85,13 +85,13 @@ function mountTarget(root,store){
        if(last&&last.aimed!==last.slot)put('notice','Aimed at '+last.board[last.aimed]+'. Hit '+last.board[last.slot]+'!');
        if(previous>=0)sockets[previous].classList.add('hit');
      }
-   }else end();
+   }else if(s.phase!=='charged')end();
    clock();
    if(review){
      put('clock','Last throw');put('stock','Hit '+s.hits.at(-1));
    }
    save();
-   if(s.phase==='charged'&&store.progress)end();
+   if(s.phase==='charged')end();
  }
  function start(quick,fixed=false,bounce=false){
    $('options').open=false;
@@ -154,5 +154,5 @@ function mountTarget(root,store){
  s=W.restore(store.read());
  if(s){paused=s.phase==='live';display()}else intro();
  setInterval(sync,40);
- return {suspend};
+ return {suspend,refreshResult(){if(s?.phase==='charged')end()}};
 }

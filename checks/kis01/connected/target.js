@@ -36,6 +36,7 @@ function openWall(){
      }
    });
  }
+ targetView.refreshResult();
  panel().append(targetHost);
 }
 function targetFace(){

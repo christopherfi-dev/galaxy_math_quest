@@ -17,15 +17,15 @@ function rackFace(){
    (racks.locked?rect(3,5,93,9,ice,3,'#adfff6',1):
      many(5,i=>rect(5+i*19,6,13,7,'#45617a',2)));
 }
-const rackDone='All five racks are locked. Each row has a shot for each cannon!';
+const rackDone='All five racks are locked. Every colour has an EVEN number of shots. Both cannons have a shot in every row!';
 function inspectRacks(){
- say(racks.locked?rackDone:'Nia says, “One cannon alone makes the ship turn. For Ammo Count, pack a pair in every row so both can fire. Each dot is a practice shot.”',[
+ say(racks.locked?rackDone:'Nia says, “One cannon alone makes the ship turn. For Ammo Count, give each colour an EVEN number of shots so both cannons can fire together.”',[
    [racks.locked?'Look back':racks.started?'Keep practising':'Try it',()=>{
      racks.started=true;save();rackDesk();
    },true],leave]);
 }
 function rackDesk(){
- say(racks.locked?rackDone:'Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.');
+ say(racks.locked?rackDone:'Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.');
  const box=document.createElement('section');
  box.id='rackDesk';$('actions').append(box);
  const add=(parent,tag,cls,text='')=>{

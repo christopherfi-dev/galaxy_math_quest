@@ -11,7 +11,7 @@ const cast={
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
  weapons:{name:'Nia',look:3,x:1300,answers:[
-   ['Where’s the ammo?', ()=>racks.locked?'“You packed it on the racks left of the door. Tap them to see your pairs.”':'“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”'],
+   ['Where’s the ammo?', ()=>racks.locked?'“You packed it on the racks left of the door. Tap them to see your pairs.”':'“See the coloured racks left of the door? Each dot is a practice shot. Each colour needs an EVEN number of shots. Each row feeds both cannons.”'],
    ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
    ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
    ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
@@ -98,8 +98,8 @@ function greet(){
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
        const news=s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
-         racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 so both cannons get equal power.':
-         'Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.';
+         racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.':
+         'Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.';
        tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
      };
      return ask();

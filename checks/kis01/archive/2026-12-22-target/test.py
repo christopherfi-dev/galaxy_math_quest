@@ -4,8 +4,7 @@ import shutil,sys
 from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 old='--old' in sys.argv
-tablet=True
-out=here/('migration' if old else 'screens')
+out=here/('upgrade' if old else 'final')
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -45,6 +44,8 @@ with sync_playwright() as pw:
   p.locator('#gmqc-add').tap(timeout=30000)
   p.wait_for_timeout(1000)
  walk('racks');tap('Try it')
+ if not old:
+  capture('even');assert 'EVEN' in p.locator('#msg').inner_text()
  for el in p.locator('button.supplyRack').all():
   if el.locator('svg g').count()%2:el.tap()
  tap('Lock the racks');tap('Back to the room');collect()
@@ -63,6 +64,7 @@ with sync_playwright() as pw:
    size(w,h)
    d=e('''()=>{let d=document.querySelector('#closeLook');return [d.scrollWidth-d.clientWidth,d.scrollHeight-d.clientHeight,d.scrollTop]}''')
    print(label,w,h,d)
+   assert max(d)<=1,(label,w,h,d)
    if w in (390,768,1024):p.screenshot(path=out/f'{label}-{w}.jpg',quality=88)
    assert not errors,errors
  walk('target');capture('ask');tap('Try it');view('intro')
