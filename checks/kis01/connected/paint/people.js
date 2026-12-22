@@ -17,7 +17,9 @@ cast.nav={name:'Sal',look:7,x:933,
 };
 roomArt.lampBot='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(swapArt().robot(0,true));
 roomArt.sizes.lampBot=[228,199];
+roomArt.sizes.cadet_6_front=[3,5];
 const crewPoses={
+ store:['cadet_6_front','cadet_6_front','cadet_6_front'],
  power:['lampBot','lampBot','lampBot'],
  dock:['A4_3','B4_4','B4_6'],
  shield:['B6_5','B6_8','B6_5'],

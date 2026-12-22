@@ -1,6 +1,7 @@
 // Local blocking study only. Reuse the station classmate renderer for people
 // at work. Their stand-ins never change a real classmate or their rewards.
 const cast={
+ store:{name:'Tess',look:6,x:790},
  power:{name:'Lamp Bot',look:1,x:1190,answers:[]},
  shield:{name:'Coach Rae',look:6,x:764},
  dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
@@ -63,7 +64,7 @@ function startShift(id){
    const start=id==='shield'?640:id==='power'?795:nose?840:id==='dock'?759:id==='weapons'?734:640;
    const stride=id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
    const still=roomArt.sizes&&id!=='mess';
-   const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
+   const y=id==='store'?760:still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=!still&&t>=77&&t<105?'back':'front';
    engine.setMates([{id:'worker',look,name:crew.name,room:destination(id),x:nose?1710:crew.x,y,face}]);
    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
@@ -90,7 +91,8 @@ function greet(){
    if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
    if(mouth()==='power')return visitLamp();
    if(mouth()==='shield'){visitRae();return}
-   if(mouth()==='mess')return meetLou();
+   if(mouth()==='store')return visitTess();
+   if(mouth()==='mess')return tessLou(meetLou);
    const answers=crew.answers.slice();
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);

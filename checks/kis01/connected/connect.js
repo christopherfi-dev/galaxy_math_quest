@@ -116,10 +116,11 @@ function heldRows(){
    id:'kis:'+k,w:'kis',name:title(k),group:k==='mustard'&&s.heardLunch&&!s.shared?'quest':'other',
    look:k==='keepsake'&&s.gift?'Jo gave you her moon card to keep.':things[k],use:()=>useFromBag(k)
  }));
+ if(s.tess?.ship)rows.push(tessShip(s.tess));
  return GMQWorld.bagOrder(rows,'kis');
 }
 const badgeIcon=circle(50,50,41,sun)+label(50,64,'★',44);
-const symbols={wrench:wrenchIcon,ventchip:chipIcon,magnet,mustard:jar,string:rect(29,20,43,63,paper,5)+rect(16,11,68,12,'#bc7745')+rect(16,78,68,12,'#bc7745')+many(6,i=>path('M22 '+(28+i*8)+'l56 4','none','#539bed',7))+path('M72 68Q96 71 92 92','none','#539bed',5),badge:badgeIcon,
+const symbols={paperShip:'<path fill="#fdf1be" stroke="#302453" stroke-width="3" d="M5 48L94 10 59 90 39 56Z"/><path fill="#49dcd8" d="M39 56L94 10 49 65 34 79Z"/>',wrench:wrenchIcon,ventchip:chipIcon,magnet,mustard:jar,string:rect(29,20,43,63,paper,5)+rect(16,11,68,12,'#bc7745')+rect(16,78,68,12,'#bc7745')+many(6,i=>path('M22 '+(28+i*8)+'l56 4','none','#539bed',7))+path('M72 68Q96 71 92 92','none','#539bed',5),badge:badgeIcon,
  key:circle(24,45,18,'none',sun,9)+path('M42 45H91V66M75 45V64','none',sun,9),
  card:rect(6,16,88,68,ice)+rect(8,28,84,15,ink)+circle(26,64,11,white),
  copy:family(false,s),keepsake:art('lost',{taken:{}}),chart:art('sky',s)};
@@ -156,6 +157,9 @@ const connection={
    // on returns. A passive reopen should only refresh the save time.
    TJ();
    const a=api.world.state;
+   if(plan.tessTrial){
+     for(const room of ['ks_dock','ks_tunnel','ks_store'])if(!a.seen.includes(room))a.seen.push(room);
+   }
    if(!s.armFixed || !plan.rooms[a.robotRoom] || !Number.isFinite(a.rx) || !Number.isFinite(a.ry)){
      Object.assign(a,{robotRoom:robotHome.room,rx:robotHome.x,ry:robotHome.y,robotFlip:false});
    }
@@ -191,6 +195,9 @@ const connection={
      if(!where||where.querySelector('small'))return;
      const hint=window.document.createElement('small');
      hint.textContent=cells.some(cell=>cell.star)?'★ There’s something to collect here. Close the map to walk.':'Close the map. Walk through a door.';
+     if(s.passage&&['store','survey'].includes(s.room)){
+       hint.textContent='The ladder joins the Old Store and Survey. Close the map and tap the grille.';
+     }
      where.append(hint);
    });
    for(const cell of cells){

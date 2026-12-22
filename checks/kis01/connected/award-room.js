@@ -321,7 +321,7 @@ function courseEntry(box){
  }
  box.append(list);
  const lead=window.document.getElementById('nextLead');
- if(lead)lead.textContent=missionText();
+ if(lead)lead.textContent=plan.mission;
 }
 creditShield();
 creditEngine();

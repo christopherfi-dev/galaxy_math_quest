@@ -168,8 +168,9 @@ function floorPlan(){
      exit:{shortcut:true,to:destination(to),dx:0,dy,enter:ladder[to].stand,walkIn:inside}});
  }
  return {id:'kis-connected-01',layout:3,name:'KIS Station',rooms,start:destination('dock'),roomControls:true,
-   get mission(){return missionText()},
+   get mission(){return (this.tessTrial&&tessReminder())||missionText()},
    get control(){
+     if(this.tessTrial&&tessReminder())return tessReminder();
      if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'Sal left a jar here. Tap it if you want to ask about the island.';
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();

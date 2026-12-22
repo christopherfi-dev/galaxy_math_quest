@@ -213,7 +213,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     adapter+='\n'.join((practice_lock/f).read_text() for f in ('range.js','patrol.js' if painted else 'stand.js'))
     adapter+='\n'+'\n'.join((repair/f).read_text() for f in ('model.js','shuttle.js','desk.js'))
     adapter+='\n'+'\n'.join((grid/f).read_text() for f in ('model.js','ship.js','desk.js'))
-    scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','pip.js','connect.js'))
+    scene=draw_script(html)+'\n'+'\n'.join((here/f).read_text() for f in ('layout.js','cradle.js','scenery.js','crew.js','arrival.js','workshop.js','shield.js','mat-model.js','mat.js','repair.js','circuit-model.js','circuit.js','racks-model.js','racks.js','plugs-model.js','plugs.js','heat.js','starmap.js','fuel.js','signal.js','allocation.js','emergency.js','target.js','lock.js','exhibit.js','display-walls.js','chance-lesson.js','coach.js','shield-award.js','award-room.js','pip.js','tess.js','connect.js'))
     if painted:
         hook='let paceTimer,paceHeld=false;'
         assert scene.count(hook)==1
@@ -259,5 +259,19 @@ if __name__=='__main__':
     slot.add_argument('--breakfast',action='store_true',help='Separate private Dining Hall art study')
     opt.add_argument('--painted',action='store_true',help='Include Gemini art and the working Dining Hall in the cadet guest')
     opt.add_argument('out',type=Path)
+    opt.add_argument('--tess',action='store_true',help='Open a separate Old Store guest')
     args=opt.parse_args()
-    args.out.write_text(build(args.client,args.images,args.arrival,args.fresh,args.breakfast,args.painted))
+    guest=build(args.client,args.images,args.arrival,args.fresh,args.breakfast,args.painted)
+    if args.tess:
+        assert args.fresh and args.painted
+        guest=guest.replace("ok.disabled?'Get ready…'", "ok.disabled?'Read first…'").replace('content:"Get ready…";','content:"Read first…";')
+        # Do not move a main-game cadet or change the route through the crate.
+        guest=guest.replace('gmq-rehearsal-kis-cadet-01-', 'gmq-rehearsal-kis-tess-01-').replace('kis-cadet-story-01','kis-tess-story-01')
+        guest=guest.replace("const kisReturning=", "if(!S.kisOpening){S.cadet=1;S.kisOpening='done'}\nconst kisReturning=")
+        guest=guest.replace("const rehearsal=startWorld(plan,connection);", '''if(!S.tally?.world){
+ plan.start='ks_store';
+ Object.assign(s,{moved:true,light:true,room:'store',seen:['dock','tunnel','store']});
+}
+plan.tessTrial=true;
+const rehearsal=startWorld(plan,connection);''')
+    args.out.write_text(guest)
