@@ -77,9 +77,9 @@ Marc said "I like a lot of storylines you guys came up with", so the stories bel
 
 **Marc's own idea, not built:** choose from about 40 ship shapes and a colour, with each part glowing in its colour. It is digital only. Codex proposed trying a few shapes first.
 
-## Where the build is behind this direction
+## Not built yet when the Codex thread stopped
 
-From the repository records of 21 December. No new test was run for this page.
+Marc, 22 December: "These were all part of the process... It was not done yet." Items 1 to 4, 6 and 7 are the remaining steps of the plan, not faults. Item 5 is a fault. From the repository records of 21 December. No new test was run for this page.
 
 1. Only Shield and Engine can be earned. This was unfinished work, not a choice by Marc. Weapons was next on Codex's list.
 2. The other nine tasks give no card and no part.
