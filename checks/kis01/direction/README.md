@@ -86,3 +86,9 @@ Marc said "I like a lot of storylines you guys came up with", so the stories bel
 “Paintings for the other rooms can go on beside this.” Send Gemini requests in batches, one ZIP in Google Drive with a GitHub copy. Keep private links out of the repository.
 
 [Earlier wording and assessment corrections](../archive/2026-12-22-repairs/direction/README.md)
+
+## Shield Bay discoveries and Shuttle 3 · 22 December 2026
+
+“The key and things in the drains must be disguise better?” The room already shows the key, so looking closer gives away little new information. “That’s for the future.” Keep this with [later ideas](../ROADMAP.md#ideas-saved-for-later).
+
+On sharing the repair energy, Marc asked “was it unexplained?” and whether every message has a reading delay. [The check](../../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) found no separate explanation before the choice. The timing question is open. No task approval.

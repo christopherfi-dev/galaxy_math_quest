@@ -5,7 +5,7 @@
 22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with Shuttle 3.
-- KIS-01 Purpose and route, KIS-02 return after interruption, KIS-03 answers and help, KIS-04 My Ship rotation remain under observation.
+- KIS-01 Purpose and route, KIS-02 return after interruption, [KIS-03 sharing 35 units](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 
 ## Earlier Tally record
@@ -1304,3 +1304,9 @@ Started on b764714, comparing Pages 4312f81. [Build and checks](../kis01/archive
 **KIS-07 and KIS-09.** The painted arch and sides now accept taps. Both totals appear before the next clue. [Returning guest check](../kis01/archive/2026-12-22-repairs/regress.py) and [observations](../kis01/archive/2026-12-22-repairs/doors.log). At 1180 × 820, (75,320), (1095,320), (150,220) and (1030,220) reached Engine or Survey and allowed return. An old Shield draft and synthetic Engine mark showed Shield 2 of 3 and Engine 1 of 3 in Mission and on return. Adjacent wall samples stayed outside both targets.
 
 **Public guest check.** [Source 440bfd9](https://github.com/christopherfi-dev/galaxy_math_quest/commit/440bfd91744490c05e141e9c1114be0f099b1ad3) · [Pages f097503](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f09750344f639bef40e0b2b86ae4ef5cb0540986). Only `docs/kis-dev/index.html` changed on Pages. Plain and versioned URLs matched the archived guest. [390 × 844 guest](../kis01/archive/2026-12-22-repairs/live.log) reached [Repair shield](../kis01/archive/2026-12-22-repairs/live-shuttle.jpg) from [the dock](../kis01/archive/2026-12-22-repairs/live-dock.jpg). [Standard route](../kis01/archive/2026-12-22-repairs/standard.log) kept the first unseen award and the installed part on reload. Waiting for Marc.
+
+### KIS-03 | When the repair energy arrives
+
+22 December 2026 · Open. Marc asked about the 35-unit step and rapid taps. Pages f097503, source at 5673eac. [Repair screen](../kis01/shield/repair/desk.js) and [room controls](../../mechanics/room-controls.js). New reading cards wait 0.5 seconds plus 0.16 seconds per word, up to 3.5 seconds. Repeated room questions can show choices immediately. The repair uses its own controls.
+
+With a disposable 60 of 95 draft in the standalone repair, enter 35 and tap Get energy twice at the same point. At 390 × 844, 393 × 734 and 844 × 390 in Chromium the second tap left the choice visible. The screen goes straight to “Share 35 units equally across 5 sections.” It shows five 12s. Only after choosing a method does the prompt explain a tap adds one unit or ask how much to add to each section. There is no earlier explanation to skip. These checks cannot establish the taps on a real phone. No game change or sign-off.
