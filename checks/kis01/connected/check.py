@@ -76,7 +76,7 @@ def play(p,opts):
         p.locator('#load button,.cl [data-crate]').nth(i).tap()
     def start_cargo():
         touch('cargo')
-        if p.get_by_text('Load the lift',exact=True).is_visible():btn('Load the lift')
+        if p.get_by_role('button',name='Load the lift',exact=True).is_visible():btn('Load the lift')
     def finish_cargo():
         check('rehearsal.story.loaded')
         if p.locator('.cl .sr-main').is_visible():btn('Collect my battle card');reward()

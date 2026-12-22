@@ -1,15 +1,15 @@
 # KIS Station · 22 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=5e33c4b) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=5e3c04f) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Already built
 
-Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. Fuel Calculation and Coordinate Plotting each give a Navigation card. Cargo Load and the three Power tasks still need rewards.
+Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. All three Navigation tasks give cards. Sal offers the Navigator after three. The three Power tasks still need rewards.
 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. Marc accepted the revised fuel choices. Ten of fifteen approved.
+2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. Marc accepted the revised fuel choices and Scout’s ending. Eleven of fifteen approved.
 3. Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. [Secret people and side quests](#secret-people-and-side-quests) begins immediately after Marc has marked all 15 tasks OK.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -17,11 +17,13 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 
 **While building each room**, keep adding things to pick up and discover. Before Marc approves a task, check that the person explains what’s wrong, why it matters and what the child can do. The child can ask more than one question without having to leave and start again.
 
-Other room paintings can run alongside this work. Keep one Gemini ZIP per batch in Drive and GitHub.
+Give each room a distinct painting and more objects to discover. Keep usable props such as the crates separate from the painting. [Room art question](direction/README.md#cargo-load-and-room-art--22-december-2026). Other room paintings can run alongside this work. Keep one Gemini ZIP per batch in Drive and GitHub.
 
 ## Now playing
 
-**Marc to check · Scout’s ending in Navigation Bay.** From Arrival Dock walk right. Tap the flight map left of the back door, above the drawer. A saved star earns the card on return. Choose **Look back** to read Sal’s message beside the last photo. [What changed](../tally07/REVIEW_LOG.md#scouts-last-photo-in-galaxy-patternox). Wait for Marc before Cargo Load.
+**Marc to check · Cargo Load.** From Arrival Dock walk right into Navigation Bay. Tap the yellow crates beside the fuel gauge. After three Navigation tasks, tap Sal to choose your Navigator. Walk left and tap the orange ship to fit it. [What changed](../tally07/REVIEW_LOG.md#cargo-load-and-the-navigator). Wait for Marc before Power.
+
+**Scout’s ending approved.** Keep the message about Galaxy Patternox and bringing Scout home later.
 
 **Fuel Calculation approved.** Keep [the revised choices](../tally07/REVIEW_LOG.md#sals-flight-log) and the clear space under the moon names.
 
@@ -69,8 +71,8 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Weapons | Target Practice | Weapons Bay | “It must be clear that it’s 32 to 40. It wasn’t very clear. Also, after I finished it didn’t tell me I passed anything.” “In the progress like after you get to 32 or 34 like you say stop and check an ad… Could that be better?” | “Okay 2nd is fine.” · 22 Dec |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | “3rd is okay. Need a bit more after it’s done. And should have a timer as well.” “Yeha. It gave no car. And Nia didn’t explain it well” “No card” [“Let the rest pass is not clear. And I couldn’t find it initially.”](direction/README.md#weapons-coding-after-passing--22-december-2026) “But fire again does nothing.” “You can’t shoot everything. Need to be shooting the things that need to be shot.” “After passing it” | “Ok.  That worked. Next” · 22 Dec |
 | Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." [“This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.”](direction/README.md#sals-flight-log--22-december-2026) | “That works” · 22 Dec |
-| Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." [“That works  but still has weird text at ending.” “That in galaxy patternox or something.” “When you get strong enough, we will send you to go bring scout back home. Or something”](direction/README.md#scouts-last-photo-in-galaxy-patternox--22-december-2026) | |
-| Navigation | Cargo Load | Navigation Bay | None found | |
+| Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." [“That works  but still has weird text at ending.” “That in galaxy patternox or something.” “When you get strong enough, we will send you to go bring scout back home. Or something”](direction/README.md#scouts-last-photo-in-galaxy-patternox--22-december-2026) | “Ok. Fine. Next one.” · 22 Dec |
+| Navigation | Cargo Load | Navigation Bay | [“Doesn’t mention the started items are mandatory or why”](direction/README.md#cargo-load-and-room-art--22-december-2026) | |
 | Power | Circuit Connection | Power Bay | None found | |
 | Power | Power Allocation (robots) | Power Bay | "Ok. Good." | |
 | Power | Emergency Power | Power Bay | Confused him, then reworked. Easy is fine. | |

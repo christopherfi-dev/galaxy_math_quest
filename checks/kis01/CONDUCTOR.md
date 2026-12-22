@@ -6,7 +6,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 2. Follow [the current order and Marc’s try list](ROADMAP.md).
 3. Check [open KIS problems](../tally07/REVIEW_LOG.md#open-kis-problems). Keep the same IDs when recording evidence.
 
-**Wait for Marc to try Scout’s revised ending.** He accepted the fuel choices. Ten of fifteen approved. Sal explains why the last photo matters in Galaxy Patternox. Scout stays missing. A returning pilot can tap the star in Navigation Bay and choose Look back. Wait for Marc before Cargo Load. Give iPad layout priority in both orientations and keep the phone link. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
+**Wait for Marc to try Cargo Load in Navigation Bay.** Scout’s ending approved. Eleven of fifteen approved. The yellow trolley beside the gauge has both starred crates. Check the reason for each and the handover to Sal after three. Wait for Marc before Power. Give iPad layout priority in both orientations and keep the phone link. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
 
 Start with Marc’s changes. Explain why the child is there, what they see, what they decide and what changes. Build, check the words and try mistakes, guesses, help, leaving and returning. Watch a fresh AI player with no answers or code. Fix what they found. Send Marc the phone link and walking directions. Stop for his reply.
 

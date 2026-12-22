@@ -232,3 +232,15 @@ Marc’s Coral flight reached Voltara with six units left. The other button coul
 > When you get strong enough, we will send you to go bring scout back home. Or something
 
 Marc accepted the new fuel choices. His screenshot showed a finished trail and a star in Navigation Bay. The room still asked where Scout took the photo. Use Galaxy Patternox for the last photo. Let Sal explain that tracing the trail tells the crew where to look. Scout remains missing. A stronger ship will be needed to bring Scout home. Keep the rescue itself for later.
+
+## Cargo Load and room art · 22 December 2026
+
+> Ok. Fine. Next one.
+>
+> “Doesn’t mention the started items are mandatory or why
+
+Marc accepted Scout’s ending. Eleven approvals. His Cargo lift picture shows the stars beside Spare parts and Power cells. Make the requirement explicit before choosing and keep it visible on the lift. Voltara needs the parts to repair the power tower and the cells to switch it back on. The lift must balance. Wait for him to try the change.
+
+> For these rooms. They eventually have more objects. The crates.  Differentiated rooms. Etc?  All made by Gemini?
+
+The plan includes distinct room paintings and more objects to discover. The Dining Hall uses Gemini art. The current lift uses drawn icons. Keep interactive objects separate from the walls so they can change or move. Marc asked about the plan, without requesting a new art batch now.
