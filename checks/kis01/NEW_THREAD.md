@@ -112,4 +112,4 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 **Start now**
 
-Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. Stay on the Firefly (formerly Shuttle 3) in step 3. Jo sends the child to the glowing monitor. The rooms stay as they are. Keep temporary build limits out of the child’s dialogue. Check my latest reply and try list before moving on.
+Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. Marc has played all three Shield tasks and said “They all three are good.” Stay on the Shield follow-up in step 3. Has Marc tried the Asteroid Field ending, the walk through the door and the Lucky Draw replay? Check his latest reply and try list before moving on. Keep temporary build limits out of the child’s dialogue. No room changes. Stop after each task.

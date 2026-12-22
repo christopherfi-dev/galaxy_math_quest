@@ -48,11 +48,18 @@ function openBackup(){
 function shieldFace(id){
  const j=drills[id],frame=rect(0,0,100,100,'#0d253b',6,blue,4);
  if(id==='battle'){
+   // Keep the finished screen recognisable as Asteroid Field at phone size.
+   if(j.step===formations.length){
+     return frame+'<g transform="translate(38 40) scale(2.1)">'+asteroidRock()+'</g>'+
+       '<g transform="translate(78 25)">'+asteroidRock()+'</g>'+
+       '<g transform="translate(21 83) scale(.75)">'+asteroidRock()+'</g>'+
+       path('M48 73L62 87L92 51','none',ice,9);
+   }
    const {rows,width}=AsteroidField.field(j);
    const r=Math.min(7.5,35/width,32/rows);
    return frame+many(rows,y=>many(width,x=>{
      const u=6+88*(x+.5)/width,v=6+88*(y+.5)/rows;
-     return circle(u,v,r,j.step===formations.length?ice:'#db8952',paper,1)+circle(u-r*.27,v-r*.33,r*.24,paper,'none');
+     return circle(u,v,r,'#db8952',paper,1)+circle(u-r*.27,v-r*.33,r*.24,paper,'none');
    }));
  }
  return frame+many(4,i=>{

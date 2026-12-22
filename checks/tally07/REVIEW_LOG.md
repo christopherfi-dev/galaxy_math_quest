@@ -4,10 +4,10 @@
 
 22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-- KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with the Firefly.
+- KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- [KIS-03 and KIS-10 · Shield test](#shuttle-3-shield-test) and [five-part wording](#the-firefly-monitor) await Marc’s replay.
+- **Current phone check** [Shield ending, door and draw](#shield-play-on-the-phone). Marc’s latest play predates these three changes.
 
 ## Earlier Tally record
 
@@ -1359,3 +1359,11 @@ The player moved two units from each 15 to the 9, requested 20, sent four per se
 A new guest tried the monitor before talking to Jo, declined the mission, accepted and reloaded. An older guest with a completed Shuttle 3 repair found [the green tick](../kis01/archive/2026-12-22-firefly/390-green.jpg) and kept its card on replay. Also checked a [wrong share](../kis01/archive/2026-12-22-firefly/390-full-or-extra.jpg), partial transfers, Help, leaving during the call and exiting during a repeat test. A check of the compiled guest guards against the old two-part messages returning. A saved card may keep its historical reason. New cards use the Firefly.
 
 [Source e6c9174](https://github.com/christopherfi-dev/galaxy_math_quest/commit/e6c9174c43c6b172267b78e9bdd75bfa21f9a567) · [Pages 08e092b](https://github.com/christopherfi-dev/galaxy_math_quest/commit/08e092b28004210f81241f9889cbb5b038c6633a) · [Live check](../kis01/archive/2026-12-22-firefly/live.log). Only docs/kis-dev/index.html changed on Pages. Both public URLs matched the archive. The live guest walked to [the monitor](../kis01/archive/2026-12-22-firefly/live-glow.jpg), heard the pilot, went from 65 to 95, and showed five marks and five 19s in both tests. Awaiting Marc’s play.
+
+### Shield play on the phone
+
+**22 December 2026 · Awaiting Marc on the revised version.** [Try list in his words](../kis01/ROADMAP.md#now-playing) · [Evidence](../kis01/archive/README.md#22-december-2026--shield-play-on-the-phone).
+
+- **KIS-03 and KIS-10.** The Asteroid Field review mixed the totals of waves one and two into the comparison for waves three and four. The same saved set now shows just the two arrays of 28. The earlier facts still belong to their individual waves.
+- **KIS-01 and KIS-07.** The Shield Bay floor arrow had little tolerance on its inner edge. Side doors lacked sliding panels and the outgoing room took the cadet out of view. The guest now accepts the near edge of the arrow, opens the panels and keeps one walking cadet in view across ordinary room changes. Story locks, ladders and open arches retain their own rules.
+- **KIS-02 and KIS-05.** On the previous guest a change from 390 × 640 to 390 × 712 during the draw triggered the saved-result path. This reproduced a skipped spin. The exact cause on Marc’s phone is unknown. The same animation now fits the changing screen. Reopening a saved result and reduced motion still give a quiet result. Coach Rae’s **Watch again** replays the saved draw on request, even after installation. No new chance, reward or installation.

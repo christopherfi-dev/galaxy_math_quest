@@ -1,0 +1,46 @@
+"""Check the deployed bytes, then use a new Chromium context with no account."""
+import hashlib, subprocess, sys, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+here=Path(__file__).resolve().parent
+url='https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v='+sys.argv[1]
+wanted=(here/'KIS-Cadet.html').read_bytes()
+for _ in range(35):
+    html=subprocess.check_output(['curl','-fsSL','--retry','2',url])
+    if html==wanted:break
+    time.sleep(10)
+else:raise AssertionError('Deployment still pending')
+print('MATCH',url,len(html),hashlib.sha256(html).hexdigest())
+with sync_playwright() as w:
+    browser=w.chromium.launch(executable_path='/usr/bin/chromium')
+    p=browser.new_page(viewport={'width':390,'height':640},has_touch=True,is_mobile=True)
+    errors=[]
+    p.on('pageerror',lambda err:errors.append(str(err)))
+    page=p.goto(url,timeout=90000)
+    assert page.ok and page.body()==wanted
+    for name in ('Cadet 1','Skip','Later'):
+        p.get_by_role('button',name=name,exact=True).tap()
+        p.wait_for_timeout(380)
+    assert p.evaluate("document.getElementById('moreBtn').getBoundingClientRect().bottom<=innerHeight")
+    for key,room in [('dock_shield','shield'),('shield_dock','dock')]:
+        point=p.evaluate("""key=>{
+          const b=document.querySelector('.rm-stage').getBoundingClientRect();
+          const [x,y,u,v]=rehearsal.world.here(key).box;
+          return [b.left+b.width*(x+u)/4000,b.top+b.height*(y+v)/2250]
+        }""",key)
+        if room=='dock':
+            point=p.evaluate("""()=>{
+               const b=document.querySelector('.rm-stage').getBoundingClientRect();
+               return [b.left+b.width*1582/2000,b.top+b.height*642/1125]
+            }""")
+        p.touchscreen.tap(*point)
+        for _ in range(220):
+            p.wait_for_timeout(100)
+            if p.evaluate("!rehearsal.engine.busy&&!rehearsal.engine.walking&&rehearsal.story.room==="+repr(room)):break
+        else:raise AssertionError(room)
+        p.wait_for_timeout(300)
+        p.screenshot(path=here/('live-'+room+'.jpg'),quality=92)
+        print('PASS',room,'390 × 640')
+    assert not errors,errors
+    browser.close()

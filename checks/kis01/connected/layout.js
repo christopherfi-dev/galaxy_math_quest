@@ -126,8 +126,29 @@ function floorPlan(){
      const name=({loose:'crate on the floor',door:'blue door',trail:'footprints'})[gates[edge.id]]||names[to].toLowerCase();
      const spot={id:edge.id,inspectable:!!gates[edge.id],box,stand,face,name,text:'The way is closed.',exit:{to:destination(to),dx,dy,enter,walkIn}};
      if(edge.id==='dock_tunnel')spot.words=['crate','loose crate'];
+     // The Dining Hall has open arches. Keep the blue lock, crawl
+     // tunnel and ladder on their own story paths.
+     if(!gates[edge.id]&&!gates[to+'_'+id])spot.exit.passage=true;
+     if(dx && spot.exit.passage && id!=='mess'){
+       const east=dx>0;
+       const mid=east?1777:223;
+       r.doors??={};
+       r.doors[dir]={box:[mid-103,270,mid+103,704],arriveAt:stand,
+         seam:[[mid,270],[mid,704]],mask:east?
+           'polygon(0 0,100% 105px,100% 100%,0 237px)':
+           'polygon(0 105px,100% 0,100% 237px,0 100%)'};
+       spot.door=dir;
+       // Give the floor arrow a fingertip of space without taking taps
+       // from the ship, the monitor or the box under the locker.
+       spot.box=east?[1540,202,1930,762]:[70,202,460,762];
+       spot.hit=(x,y)=>{
+         const u=east?2000-x:x;
+         return u<=378 || (y>=536 && y<=(id==='dock'?665:720));
+       };
+     }
      if(dir==='north'){
-       r.doors={rear:{box:[855,124,1145,450],seam:[[1000,124],[1000,450]],arriveAt:stand}};
+       r.doors??={};
+       r.doors.rear={box:[855,124,1145,450],seam:[[1000,124],[1000,450]],arriveAt:stand};
        spot.door='rear';
      }
      if(dir==='south'&&!gates[edge.id])r.edgeExit=edge.id;

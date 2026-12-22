@@ -91,8 +91,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
  function summary(){
    const mini=f=>'<div><div class="af-mini" style="--wide:'+f.width+'">'+
      '<i></i>'.repeat(A.cells(f))+'</div>'+fact(f)+'</div>';
-   work.innerHTML='<div class="af-history">'+waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
-     '</div><div class="af-compare">'+waves.slice(2).map(mini).join('')+'</div>';
+   work.innerHTML='<div class="af-compare">'+[previous,A.field(m)].map(mini).join('')+'</div>';
  }
  function render(){
    const f=A.field(m),state=A.mode(m),safe=state==='safe',held=state==='held',fit=state==='fit';
@@ -104,7 +103,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
    send.hidden=safe&&!replay;
    if(safe){
      intro.textContent='You stopped all four waves!';
-     prompt.textContent='Two shapes. The same '+budget+' cells.';
+     prompt.textContent='You used the same '+budget+' cells in both shapes.';
      summary();send.textContent='Try again';
    }else if(held){
      intro.textContent=countText(f)+' One cell for each rock.';

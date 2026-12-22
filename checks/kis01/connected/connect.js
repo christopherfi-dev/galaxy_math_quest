@@ -18,7 +18,6 @@ const room=()=>plan.rooms[host.world.state.room];
 const panel=()=>$('actions');
 function refresh(){
  if(!host)return;
- window.document.getElementById('tallyview')?.toggleAttribute('data-arrival-dock',s.room==='dock');
  dockBlocks(plan.rooms.ks_dock);
  paintArm();
  for(const [rid,el] of Object.entries(host.engine.roomEls)){

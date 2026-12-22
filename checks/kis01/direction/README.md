@@ -114,3 +114,11 @@ Marc returned to the screen idea. “Can you make the glowing monitor and have J
 “Where is shuttle three? Is there a better way of naming it?” “Use the Firefly now.” It is a small spaceship in a field of rocks. Keep 03 on its hull. This is the same rescue and the same card.
 
 “Like you can get two parts today?” “We don’t need the directives to be honest right now.” “We are building this as if we’ll be. The whole thing will be playable.” A temporary build limit could sound like a rule and remain by accident. Keep development status here and on the roadmap. Children hear the lasting rule. Five parts to fly, three tasks for each part. No daily limit.
+
+## Marc’s Shield play · 22 December 2026
+
+“I’ve played all three shield generator tasks. They all three are good.” His follow-up concerns the ending, the walk and the draw.
+
+- “Like this is good choice that like 7×4 is 28 and 4×7 is 28 what are those two equations above?” Keep the last two shapes together. The first two waves used different numbers of cells and made that comparison hard to read.
+- “I was having trouble walking through the door?” “They’re not just vanishing and reappearing in different rooms.” Follow the cadet through an opening door and out the other side as in Tally. The yellow floor arrow should be easy to tap on a phone.
+- “The four different kinds of cards should be speed around and round and round in the circle until one of them pops up” and “Just showing your card that says lucky draw is not what we want.” Keep the original KIS spin, then reveal the winner. Replaying the animation keeps the part already earned.

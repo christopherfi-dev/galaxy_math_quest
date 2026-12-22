@@ -9,7 +9,7 @@
 #closeLook .af-total{text-align:center;color:#94efdc;font-size:1.13em;font-weight:800;padding:7px;background:#061933;border-radius:12px;margin-top:8px}
 #closeLook .af-total.af-over{color:#ffcb86}
 #closeLook .af .sr-help[aria-pressed=true]{background:#ffda7b;color:#132438}
-#closeLook .af-history,#closeLook .af-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#c1d6ee;text-align:center}
+#closeLook .af-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#c1d6ee;text-align:center}
 #closeLook .af-compare>div{color:#98f6e7;font-weight:800;background:#071933;border-radius:12px;margin-top:9px;padding:9px 3px;display:grid;justify-items:center;align-items:center;gap:9px;grid-template-rows:1fr auto}
 #closeLook .af-mini{display:grid;grid-template-columns:repeat(var(--wide),1fr);gap:2px}
 #closeLook .af-mini i{display:block;width:clamp(9px,1.28vw,14px);aspect-ratio:1;background:#7ae6dc;border-radius:22%}

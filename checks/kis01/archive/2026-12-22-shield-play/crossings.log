@@ -1,0 +1,27 @@
+390 shield 225 475 visible frames 296
+390 dock 1642 635 visible frames 217
+390 shield 358 645 visible frames 210
+390 dock 1582 642 visible frames 211
+390 shield 209 444 visible frames 212
+390 engine 1000 278 visible frames 227
+390 shield 1000 972 visible frames 130
+390 dock 1780 440 visible frames 288
+PASS 390 door, arrow, tolerance, rear and return, map, reload
+768 shield 225 475 visible frames 292
+768 dock 1642 635 visible frames 213
+768 shield 358 645 visible frames 216
+768 dock 1582 642 visible frames 214
+768 shield 209 444 visible frames 213
+768 engine 1000 278 visible frames 233
+768 shield 1000 972 visible frames 139
+768 dock 1780 440 visible frames 281
+PASS 768 door, arrow, tolerance, rear and return, map, reload
+1024 shield 225 475 visible frames 289
+1024 dock 1642 635 visible frames 211
+1024 shield 358 645 visible frames 193
+1024 dock 1582 642 visible frames 199
+1024 shield 209 444 visible frames 203
+1024 engine 1000 278 visible frames 214
+1024 shield 1000 972 visible frames 129
+1024 dock 1780 440 visible frames 281
+PASS 1024 door, arrow, tolerance, rear and return, map, reload

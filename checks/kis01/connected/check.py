@@ -913,6 +913,9 @@ def play(p,opts):
                     check('document.querySelector("#shieldDesk").dataset.wave==="'+stage+'"')
                     check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
                     assert p.locator('.af-rock').count()==rocks
+                    if stage=='safe':
+                        assert p.locator('.sr-work').inner_text().splitlines()==['6 × 5 = 30','3 × 10 = 30']
+                        assert p.locator('.af-mini i').count()==60
                     check('Array.from(document.querySelectorAll("#shieldDesk button")).filter(b=>b.offsetWidth).every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)')
                     photo(name)
                 def other():
@@ -932,7 +935,7 @@ def play(p,opts):
                 else:
                     screen('count',12,'rocks')
                     p.keyboard.press('3');readout('3');p.keyboard.press('Enter');feedback('one row')
-                    tapkey('Erase one digit');digits(7);tapkey('Charge');feedback('sum')
+                    tapkey('Erase one digit');digits(7);tapkey('Charge');feedback('include every row')
                     digits(12);tapkey('Charge');screen('held',12,'first')
                     tapkey('Next wave');digits(6);tapkey('Help');screen('count',6,'help');readout('6')
                     btn('Back to Shield Bay');go('dock')

@@ -1,0 +1,5 @@
+Former ['4 × 5 = 20', '2 × 5 = 10', '7 × 4 = 28', '4 × 7 = 28']
+After height change, visible cards 1 result visible True
+Current ['7 × 4 = 28', '4 × 7 = 28']
+After height change, visible cards 4 result visible False
+PASS rotate mid-spin, interrupt, resume, explicit replay with reduced motion, fit and replay. Same award and three cards.

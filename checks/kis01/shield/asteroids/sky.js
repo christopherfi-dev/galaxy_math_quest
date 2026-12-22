@@ -1,3 +1,12 @@
+function asteroidRock(){return `
+  <path d="M-14 -7L-3 -15 8 -13 15 -4 14 6 5 15 -8 13 -15 4Z" fill="#3f2736" stroke="#110e24" stroke-width="2"/>
+  <path d="M-14 -7L-3 -15 8 -13 15 -4 12 5 4 12 -7 10 -15 4Z" fill="#b76240"/>
+  <path d="M-14 -7L-3 -15 8 -13 12 -8 8 0 -3 7 -15 3Z" fill="#f19752"/>
+  <path d="M-14 -7L-3 -15 8 -13 2 -10 -7 -9 -13 1Z" fill="#ffe8ae"/>
+  <path d="M4 12L8 0 15 -4 12 5Z" fill="#914037"/>
+  <circle cx="-4" cy="-4" r="4.1" fill="#ffbf76"/><ellipse cx="-4" cy="-5" rx="4" ry="3.6" fill="#a14a35"/>
+  <circle cx="5" cy="4" r="2.6" fill="#79373b"/><circle cx="-6" cy="5" r="1.45" fill="#954432"/>
+`}
 // Each rock and each shield slot share an address. Keep both anchored
 // to the top left in wave four so that changing the plan never moves a rock.
 function asteroidSky(m,clue=false){
@@ -19,13 +28,7 @@ function asteroidSky(m,clue=false){
  <linearGradient id="af-hull" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#c0e4ff"/><stop offset="1" stop-color="#43598b"/></linearGradient>
  <linearGradient id="af-glass" x2=".35" y2="1"><stop stop-color="#c2fcff"/><stop offset=".4" stop-color="#35d4e8"/><stop offset="1" stop-color="#155189"/></linearGradient>
  <g id="af-stone">
-  <path d="M-14 -7L-3 -15 8 -13 15 -4 14 6 5 15 -8 13 -15 4Z" fill="#3f2736" stroke="#110e24" stroke-width="2"/>
-  <path d="M-14 -7L-3 -15 8 -13 15 -4 12 5 4 12 -7 10 -15 4Z" fill="#b76240"/>
-  <path d="M-14 -7L-3 -15 8 -13 12 -8 8 0 -3 7 -15 3Z" fill="#f19752"/>
-  <path d="M-14 -7L-3 -15 8 -13 2 -10 -7 -9 -13 1Z" fill="#ffe8ae"/>
-  <path d="M4 12L8 0 15 -4 12 5Z" fill="#914037"/>
-  <circle cx="-4" cy="-4" r="4.1" fill="#ffbf76"/><ellipse cx="-4" cy="-5" rx="4" ry="3.6" fill="#a14a35"/>
-  <circle cx="5" cy="4" r="2.6" fill="#79373b"/><circle cx="-6" cy="5" r="1.45" fill="#954432"/>
+${asteroidRock()}
  </g></defs>`;
  const sky=`<rect width="570" height="302" fill="url(#af-sky)"/>
  <path d="M-10 94Q201 20 325 -10H194Q115 21 -10 48" fill="#5378e8" opacity=".11"/>

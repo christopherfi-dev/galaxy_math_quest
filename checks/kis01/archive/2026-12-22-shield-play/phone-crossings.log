@@ -1,0 +1,9 @@
+390 shield 225 475 visible frames 290
+390 dock 1642 635 visible frames 211
+390 shield 358 645 visible frames 215
+390 dock 1582 642 visible frames 209
+390 shield 209 444 visible frames 217
+390 engine 1000 278 visible frames 235
+390 shield 1000 972 visible frames 136
+390 dock 1780 440 visible frames 284
+PASS 390 door, arrow, tolerance, rear and return, map, reload

@@ -71,6 +71,18 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     once('function bgSrc(name, bigW) {','function bgSrc(name, bigW) { if(window.stationRooms?.[name])return window.stationRooms[name];')
     once('function sprSrc(name) {','function sprSrc(name) { if(roomArt[name])return roomArt[name];')
     once('const invPic = (t, size) => {','const invPic = (t, size) => { if(window.stationIcons?.[t.id])return stationIcons[t.id];')
+    # Keep the guest's actual cadet on screen while Tally slides the rooms.
+    # The original arrival block still owns saves, map, camera and walk-in.
+    once('function goThrough(ex, leftBy) {', (here/'doorway.js').read_text()+'\n  function goThrough(ex, leftBy) {')
+    once('    to.style.transition = from.style.transition = \'transform .55s cubic-bezier(.45,.05,.35,1)\';',
+         '    kisPassage(ex, function () {\n    to.style.transition = from.style.transition = \'transform .55s cubic-bezier(.45,.05,.35,1)\';')
+    once('    setTimeout(function () {\n      to.style.transition = from.style.transition',
+         '    }, function () {\n      to.style.transition = from.style.transition')
+    once('walkTo(ex.walkIn[0], ex.walkIn[1]);\n    }, 570);', 'walkTo(ex.walkIn[0], ex.walkIn[1]);\n    });')
+    once('litSprite(cadet[f], \'cadet\', S.room, S.x, S.y, h, true);',
+         'litSprite(cadet[f], \'cadet\', S.room, S.x, S.y, h, true); if(crossing)crossing();')
+    once("d._w = w; d.style.visibility = 'hidden';",
+         "if(D.mask)d.style.clipPath=D.mask; d._w = w; d.style.visibility = 'hidden';")
     # Keep the existing Tally companion trail. This wheeled robot has no
     # jumping idle animation. Let a following robot yield taps to scenery.
     once('S.robotFlip, S.robotAwake ? -Math.abs(Math.sin(performance.now() / 160)) * 6 : 0','S.robotFlip, 0')

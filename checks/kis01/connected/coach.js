@@ -6,6 +6,7 @@ function showCoach(api){
  const noun=engine?'engine':'shield';
  const parts=PVER[part], colours=['red','green','blue','gold'];
  const panel=page.createElement('dialog');
+ let fitDraw;
  panel.id='coach';
  panel.setAttribute('aria-labelledby','coach-title');
  const find=q=>panel.querySelector(q);
@@ -87,7 +88,7 @@ function showCoach(api){
      if(api.choose(how))reveal(api.state(),false);
    });
  }
- function reveal({choice,ship},returning){
+ function reveal({choice,ship,added},returning,replay=false){
    const {i,how}=choice;
    const [name,hp,ap]=parts[i];
    panel.dataset.stage='reveal';
@@ -98,8 +99,8 @@ function showCoach(api){
            <div class="rae-battle">In a card battle · ${hp} HP · ${ap} AP</div>
          </div>
        </div>
-       <div class="rae-destination">Saved for <b class="rae-ship"></b>.${api.atBay?'<br>Tap your ship at the Arrival Dock to add this part.':''}</div>
-       <div class="rae-place">${api.atBay?button('carry','Back to the bay'):button('later','Later')+button('add','Add to my ship')}</div>
+       <div class="rae-destination">${added?'On':'Saved for'} <b class="rae-ship"></b>.${api.atBay&&!added?'<br>Tap your ship at the Arrival Dock to add this part.':''}</div>
+       <div class="rae-place">${api.atBay?(how==='draw'?button('replay','Watch again'):'')+button('carry','Back to the bay'):button('later','Later')+button('add','Add to my ship')}</div>
      </div>`;
    panel.setAttribute('aria-label',how==='safe'?'Your '+noun:'Lucky Draw');
    panel.removeAttribute('aria-labelledby');
@@ -107,7 +108,10 @@ function showCoach(api){
    const stage=find('.rae-show');
    const result=find('#pvcard');
    find('.rae-ship').textContent=ship;
-   if(api.atBay)action('carry',()=>panel.close());
+   if(api.atBay){
+     action('carry',()=>panel.close());
+     if(how==='draw')action('replay',()=>reveal(api.state(),false,true));
+   }
    else{
      action('later',()=>panel.close());
      action('add',()=>{if(api.add())resume()});
@@ -124,15 +128,17 @@ function showCoach(api){
    // Measure only when the dialog is visible. A resumed choice has no second spin.
    requestAnimationFrame(()=>{
      if(!stage.isConnected||!panel.open)return;
-     playPartDraw(stage,part,choice,returning,ready);
-     const observer=new ResizeObserver(()=>{
-       if(!panel.open||!stage.isConnected){observer.disconnect();return}
-       const canvas=stage.querySelector('canvas');
-       if(canvas&&(canvas.width!==stage.clientWidth||canvas.height!==stage.clientHeight)){
-         playPartDraw(stage,part,choice,true,ready);
-       }
+     playPartDraw(stage,part,choice,returning,ready,replay);
+     // Fit the same live animation when mobile browser controls slide or
+     // the phone rotates. Reopening a saved result here skipped the draw.
+     const fx=stage.querySelector('#pvfx'),w=stage.clientWidth,h=stage.clientHeight;
+     fx.style.width=w+'px';fx.style.height=h+'px';
+     fitDraw?.disconnect();
+     fitDraw=new ResizeObserver(()=>{
+       const x=stage.clientWidth,y=stage.clientHeight;
+       fx.style.transform='translate('+((x-w)/2)+'px,'+((y-h)/2)+'px) scale('+Math.min(x/w,y/h)+')';
      });
-     observer.observe(stage);
+     fitDraw.observe(stage);
    });
  }
  function installed({choice:{i},ship,count}){
@@ -149,11 +155,12 @@ function showCoach(api){
  }
  function resume(){
    const state=api.state();
-   if(state.added)installed(state);
+   if(api.replay&&state.choice?.how==='draw')reveal(state,false,true);
+   else if(state.added)installed(state);
    else if(state.choice)reveal(state,true);
    else choose(state);
  }
- panel.addEventListener('close',()=>{panel.remove();api.onClose?.()},{once:true});
+ panel.addEventListener('close',()=>{fitDraw?.disconnect();panel.remove();api.onClose?.()},{once:true});
  panel.addEventListener('keydown',e=>e.stopPropagation());
  resume();
  page.body.append(panel);

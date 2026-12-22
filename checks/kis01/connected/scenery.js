@@ -42,6 +42,8 @@ function roomDrawing(id,r) {
    out+=wallPath('M83 758V362Q83 326 118 308L318 212Q362 195 362 243L376 499Z','url(#rim)')+
       wallPath('M120 704V375L325 270V507Z','#0a1a31')+
       path('M142 406L295 322V493L142 637Z',colour,'#447a91',6)+
+      (r.doors?.[side]?path('M223 323V605','none',ink,7)+
+        path('M194 473L207 464M239 445L252 436','none',ice,9):'')+
       path('M115 354L334 247','none',ice,13)+path('M136 716L358 527','none','#f4cd78',12)+
       path('M368 595L317 648L368 663','none','#ffe19d',10);
   }else{

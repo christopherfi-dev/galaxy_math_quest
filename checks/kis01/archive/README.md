@@ -4,6 +4,31 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Shield play on the phone
+
+Marc played all three Shield tasks in the [previous guest](2026-12-22-firefly/KIS-Cadet.html) at 938df77. [Updated guest](2026-12-22-shield-play/KIS-Cadet.html) · [Try list](../ROADMAP.md#now-playing). No new task, prize or save format.
+
+- **Asteroid Field.** In the [same deal as Marc’s](2026-12-22-shield-play/equal-shapes.jpg) the third and fourth waves explain how the same 28 cells fit two shapes. The 20 and 10 belong to earlier waves. [Touch journey](2026-12-22-shield-play/waves.log) includes a row, a sum, help, a wrong shape with the right total, two returns, the card and a review. [Movement, model and award tests](2026-12-22-shield-play/models.log).
+- **Door.** At 390 pixels wide the side arrow had very little space to its inner side. A wider floor target and two sliding panels now let the [same cadet approach](2026-12-22-shield-play/390-enter.png), [come through](2026-12-22-shield-play/390-emerge.png) and [walk inside](2026-12-22-shield-play/390-walk-in.png). [Three touch layouts](2026-12-22-shield-play/crossings.log) sampled every frame from approach through arrival, with zoom, repeated taps, map and reload. The KIS pack leaves the shared source intact.
+- **Lucky Draw.** [Resize reproduction](2026-12-22-shield-play/play.log) used a disposable local slot. A change of browser height used to replace the live draw with a saved result. The guest now fits the [moving cards](2026-12-22-shield-play/moving.jpg) into the visible area and keeps the same [winner after rotation](2026-12-22-shield-play/landscape-result.jpg). Checked [original KIS motion](2026-12-22-shield-play/comparison.log) for all four outcomes at eleven times each. Coach Rae can replay the same result [after fitting](2026-12-22-shield-play/fitted.jpg). Automatic reduced motion and a quiet return remain available.
+- **Fresh AI player.** No code, hints or answers. An isolated guest had the three Shield tasks complete. The player found Rae via the map, did the optional lesson, saw four cards spin and a Standard Shield emerge, replayed the same result, walked to the dock and fitted and tested it. The lower buttons were below the initial view at 390 × 640. The player looked for the wave review with Rae, in Mission and at the Firefly monitor. The [finished rock screen](2026-12-22-shield-play/find-rocks.jpg) now shows the task’s own rocks and a tick. The portrait layout reserves space for [all five controls](2026-12-22-shield-play/phone-390-640.jpg) and keeps the floor still while changing rooms. [Phone sizes](2026-12-22-shield-play/portrait.log) and [Jo’s choices](2026-12-22-shield-play/jo.log). Chromium with touch emulation. No hardware or student result.
+
+Reproduce from checks/kis01 at this revision. The synthetic slot in fixture.py is for offline checks only. The published guest comes straight from build.py.
+
+```sh
+a=archive/2026-12-22-shield-play
+python3 -B "$a/build.py"
+node --test ../../mechanics/world.test.js shield/asteroids/model.test.js connected/shield-award.test.js
+python3 -B "$a/play.py" --before
+python3 -B "$a/portrait.py"
+python3 -B "$a/phone.py"
+for width in 390 768 1024; do
+  python3 -B connected/doorway_test.py "$a/KIS-Cadet.html" --width "$width" --out "$a"
+done
+python3 -B connected/check.py "$a/KIS-Cadet.html" waves --width 390
+python3 -B connected/check.py "$a/KIS-Cadet.html" qualify --width 390
+```
+
 ## 22 December 2026 · The Firefly monitor
 
 Started at 002d4b0. The [old guest](2026-12-22-jo/KIS-Cadet.html) connected from the conversation. In the [new guest](2026-12-22-firefly/KIS-Cadet.html), [Jo](2026-12-22-firefly/offline-jo.jpg) names the Firefly and sends the child to a [lit screen](2026-12-22-firefly/offline-glow.jpg). The cadet [walks over](2026-12-22-firefly/offline-pilot.jpg) before hearing the pilot. Compare [first landscape position](2026-12-22-firefly/first/844-glow.jpg) with [revised spacing below the paper](2026-12-22-firefly/844-glow.jpg). The [steady screen](2026-12-22-firefly/320-steady.jpg) keeps the cue visible with reduced motion.

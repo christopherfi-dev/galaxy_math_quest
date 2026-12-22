@@ -87,9 +87,9 @@ function announceAward(){
  tSay(part+' · '+n+' of 3 tasks complete. '+news);
  if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
 }
-function offerPart(course,portrait,report){
+function offerPart(course,portrait,report,replay=false){
  course.acknowledge();
- showCoach({...course,atBay:true,portrait,onClose:()=>{
+ showCoach({...course,atBay:true,portrait,replay,onClose:()=>{
    refresh();drawStatus();
    lines=[...lines.slice(-3),{text:report()}];drawLog();
  }});
@@ -116,7 +116,12 @@ function talkToPip(answers){
 function visitRae(){
  const a=shieldCourse.state();
  if(a.added){
-   tSay('“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”');
+   const news='“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”';
+   if(a.choice.how==='draw')tSay(news,[
+     ['Watch again',()=>offerPart(shieldCourse,coachPortrait(),shieldReport,true)],
+     ['Leave',()=>{}]
+   ]);
+   else tSay(news);
    return;
  }
  if(shieldCourse.count()===3){
