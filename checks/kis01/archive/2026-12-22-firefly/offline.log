@@ -1,0 +1,24 @@
+MATCH http://localhost:8964/flight/ 17466385 5b62d1fde18f4c2d78b71ab4c08cecbc602a5c97cf87f650340082555a6062ca
+PASS walked to monitor The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+PASS walked to monitor The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+PASS decline, return, accept, reload without starting over
+PASS separate ship, Jo, computer and radio
+PASS 390 x 844, Repair shield Shield repair
+Help
+Total energy
+65
+9
+15
+13
+15
+13
+03
+
+Jo’s monitor shows the Firefly’s shield.
+
+Tap the weakest section.
+
+Back to dock
+PASS correct total and pilot reply 65 The Firefly needs 85 units for full power. It has 65.
+PASS Test shield five marks, safe result [17, 17, 17, 17, 17]
+PASS Test again five marks, safe result [17, 17, 17, 17, 17]

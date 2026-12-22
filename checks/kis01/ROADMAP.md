@@ -1,6 +1,6 @@
 # KIS Station · 22 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=c165127) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=08e092b) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Already built
 

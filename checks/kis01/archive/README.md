@@ -8,7 +8,7 @@ Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`.
 
 Started at 002d4b0. The [old guest](2026-12-22-jo/KIS-Cadet.html) connected from the conversation. In the [new guest](2026-12-22-firefly/KIS-Cadet.html), [Jo](2026-12-22-firefly/offline-jo.jpg) names the Firefly and sends the child to a [lit screen](2026-12-22-firefly/offline-glow.jpg). The cadet [walks over](2026-12-22-firefly/offline-pilot.jpg) before hearing the pilot. Compare [first landscape position](2026-12-22-firefly/first/844-glow.jpg) with [revised spacing below the paper](2026-12-22-firefly/844-glow.jpg). The [steady screen](2026-12-22-firefly/320-steady.jpg) keeps the cue visible with reduced motion.
 
-Marc asked for the full game’s wording throughout. Compare [naming](2026-12-22-firefly/naming.jpg), [Jo’s five choices](2026-12-22-firefly/lesson-390x660.jpg) and [a small phone](2026-12-22-firefly/lesson-320x568.jpg). [Position and clipping checks](2026-12-22-firefly/phone.log) · [Model and older card check](2026-12-22-firefly/model.log)
+Marc asked for the full game’s wording throughout. Compare [naming](2026-12-22-firefly/naming.jpg), [Jo’s five choices](2026-12-22-firefly/lesson-390x660.jpg) and [a small phone](2026-12-22-firefly/lesson-320x568.jpg). [Position and clipping checks](2026-12-22-firefly/phone.log) · [Model and older card check](2026-12-22-firefly/model.log) · [Words](2026-12-22-firefly/wording.log) · [Paper and screen](2026-12-22-firefly/identity.log) · [Decline and return](2026-12-22-firefly/offline.log) · [Guest upgrade](2026-12-22-firefly/upgrade.log) · [Reward and return](2026-12-22-firefly/walk.log) · [Live guest](2026-12-22-firefly/live.log)
 
 From checks/kis01 in a disposable checkout with Chromium and Python Playwright.
 
@@ -17,6 +17,8 @@ a=archive/2026-12-22-firefly
 python3 -B "$a/build.py"
 python3 -B "$a/identity.py"
 python3 -B "$a/phone.py"
+python3 -B "$a/wording.py"
+python3 -B "$a/live.py" 08e092b
 python3 -B "$a/live.py"
 python3 -B "$a/live.py" --upgrade
 python3 -B connected/check.py "$a/KIS-Cadet.html" shuttle --width 390
