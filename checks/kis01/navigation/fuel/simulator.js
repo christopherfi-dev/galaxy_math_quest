@@ -6,6 +6,7 @@ function mountFuel(parent,d,ship,persist,options={}){
  const box=el(parent,'section','fuelDesk');
  let flightTimer,helping=false,notice='',leaving=false,speaking=false;
  const read=window.speechSynthesis;
+ const landed='Reached Voltara',shortage='Not enough fuel';
  const units=n=>n+(n===1?' unit':' units');
  let reading='';
  const current=()=>d.flights[d.active];
@@ -87,9 +88,10 @@ function mountFuel(parent,d,ship,persist,options={}){
      const text=el(b,'span','routeName');
      el(text,'strong','',M.names[i]);
      const active=f.attempts.length>0||f.helps.length>0;
-     const status=tested?(safe?'Reached Voltara':f.leg===1?'Stopped at moon':'Stopped at pump'):active?'In progress':'To moon · '+units(d.routes[i].cost[0]);
+     const status=tested?(safe?landed:shortage):active?'In progress':'To moon · '+units(d.routes[i].cost[0]);
      el(text,'span','',status);
      reading+=' '+M.names[i]+'. '+status.replace('·','')+'.';
+     if(tested&&!safe)reading+=f.leg===1?' Still at the moon.':' Still at the pump.';
      if(tested){
        const measure=el(b,'span','miniTrack');
        measure.setAttribute('aria-hidden','true');
@@ -125,7 +127,7 @@ function mountFuel(parent,d,ship,persist,options={}){
    [art.station,art.moon(i),art.pump,art.world].forEach((item,j)=>{
      const stop=el(map,'div','portStop'+(j===f.leg?' here':''));
      icon(stop,'portArt',item);
-     el(stop,'span','',stops[j]);
+     el(map,'span','portLabel'+(j===f.leg?' here':''),stops[j]);
      if(j===2&&missed&&f.leg===1)stop.classList.add('unreached');
      if(j===3)return;
      const known=j<f.leg||j===f.leg&&(phase==='ask'||missed);
@@ -133,7 +135,7 @@ function mountFuel(parent,d,ship,persist,options={}){
      line.style.left=12.5+25*j+'%';
      el(line,'span','jetCost',known?String(r.cost[j]):'···');
    });
-   el(map,'span','fuelLegend','Fuel needed in units. Dots hide later costs.');
+   el(map,'span','fuelLegend',phase==='mark'?'Fuel needed in units':'Fuel needed in units. Dots hide later costs.');
  }
  function message(p,text){
    const n=el(p,'div','fuelMessage',text);n.setAttribute('role','status');
@@ -144,7 +146,7 @@ function mountFuel(parent,d,ship,persist,options={}){
    const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'What should Sal write in the flight log?'};
    const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
-     mark:'Check where your ship stopped. Record the result for this route.'};
+     mark:'Check the map. Did you reach Voltara or need more fuel?'};
    const line=phase==='ask'?place+' → '+stops[f.leg+1]:
      phase==='left'?'You landed at '+place+'.':phase==='short'?'Your ship is still at '+place+'.':
      phase==='fill'?'The pump added fuel.':
@@ -181,8 +183,8 @@ function mountFuel(parent,d,ship,persist,options={}){
    button(controls,'',helping?'Hide help':'Help','help');
    if(phase==='ask'||phase==='mark'){
      const mark=phase==='mark';
-     button(controls,'decision',mark?'Reached Voltara':'Yes','decide',true);
-     button(controls,'decision',mark?'Stopped early':'No','decide',false);
+     button(controls,'decision',mark?landed:'Yes','decide',true);
+     button(controls,'decision',mark?shortage:'No','decide',false);
    }else{
      if(options.leave)button(controls,'fuelExit','Back to room','exit');
      button(controls,'fuelGold','Check','check');
