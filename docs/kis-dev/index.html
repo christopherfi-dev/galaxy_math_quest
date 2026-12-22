@@ -1027,7 +1027,8 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #coach .rae-battle{font-size:.92em}
 #coach .rae-destination{overflow-wrap:anywhere;margin:.35em 0 .55em}
 #coach .rae-place{display:grid;grid-template-columns:1fr 2.2fr;gap:.55em}
-#coach .rae-place [data-coach=carry]{grid-column:1/-1}
+#coach .rae-place:has([data-coach=replay]){grid-template-columns:1fr 1.35fr}
+#coach .rae-place [data-coach=carry]:only-child{grid-column:1/-1}
 #coach .rae-place [data-coach]{width:100%;min-height:48px;padding:.35em .15em}
 @media(max-height:660px){
  #coach #pvcard{padding:8px 9px 10px;bottom:2%}
@@ -1512,7 +1513,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #closeLook .af-total{text-align:center;color:#94efdc;font-size:1.13em;font-weight:800;padding:7px;background:#061933;border-radius:12px;margin-top:8px}
 #closeLook .af-total.af-over{color:#ffcb86}
 #closeLook .af .sr-help[aria-pressed=true]{background:#ffda7b;color:#132438}
-#closeLook .af-history,#closeLook .af-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#c1d6ee;text-align:center}
+#closeLook .af-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#c1d6ee;text-align:center}
 #closeLook .af-compare>div{color:#98f6e7;font-weight:800;background:#071933;border-radius:12px;margin-top:9px;padding:9px 3px;display:grid;justify-items:center;align-items:center;gap:9px;grid-template-rows:1fr auto}
 #closeLook .af-mini{display:grid;grid-template-columns:repeat(var(--wide),1fr);gap:2px}
 #closeLook .af-mini i{display:block;width:clamp(9px,1.28vw,14px);aspect-ratio:1;background:#7ae6dc;border-radius:22%}
@@ -1998,11 +1999,16 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
   @keyframes kis-monitor-glow{from{opacity:.38}to{opacity:1}}
 }
 
-/* Keep the dock still while the reading card borrows the words from the log.
+/* Keep the same floor height through a crossing, even with an empty log.
    A short portrait phone needs room for all five conversation choices. */
 @media (orientation:portrait) and (max-width:600px){
-  body:not(.desk) .console:has(#tallyview[data-arrival-dock]) > .log{
-    box-sizing:border-box;height:min(8.4em,26dvh);
+  /* Leave the action buttons within thumb reach on short screens. */
+  body:not(.desk) .console:has(#tallyview){
+    height:min(150vw,100dvh - 204px);
+    min-height:365px;
+  }
+  body:not(.desk) .console:has(#tallyview) > .log{
+    box-sizing:border-box;height:clamp(72px,100dvh - 540px,8.4em);
   }
   body #roomReading #card:has([data-tb="3"]){
     bottom:clamp(0px,calc(100dvh - 475px),34dvh);
@@ -18015,7 +18021,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       d._leaves = [-1, 1].map(function (side) { var L = document.createElement('div'); L.className = 'leaf'; L.style.clipPath = poly(side);
         [[dayPic(R), ''], [R.lit, 'dl']].forEach(function (q) { if (!q[0]) return; var im = document.createElement('img'); im.alt = ''; im.className = q[1]; im.src = bgSrc(q[0], R.big); im.style.left = (-b[0]) + 'px'; im.style.top = (-b[1]) + 'px'; L.appendChild(im); });
         L._side = side; d.appendChild(L); return L; });
-      d._w = w; d.style.visibility = 'hidden'; el.appendChild(d); el._doors[k] = d;   // hidden while shut: the painted door shows
+      if(D.mask)d.style.clipPath=D.mask; d._w = w; d.style.visibility = 'hidden'; el.appendChild(d); el._doors[k] = d;   // hidden while shut: the painted door shows
     }); }
     makeFronts(el, R, a.src);
     if (R.readout) {
@@ -18627,7 +18633,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       if (on) { var h = depthH(R, S.y); cadet[f]._face = f; var dn = cadet[f]._wf && ALIVE.mode === 'drawn' && !(cadet[f]._standRig && (!walk || !ALIVE.on || ALIVE.reduce)); if (cadet[f]._wf) cadet[f]._ratio = dn ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
         placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (dn ? 0.4 : 1) : 0);
         cadetPose(cadet[f], h, walk ? (stationWalk ? walk.phase || 0 : walk.dist / (STEP * h)) : 0, !!walk, performance.now() / 1000);
-        litSprite(cadet[f], 'cadet', S.room, S.x, S.y, h, true); }
+        litSprite(cadet[f], 'cadet', S.room, S.x, S.y, h, true); if(crossing)crossing(); }
     });
     if (S.robotRoom === S.room) {
       var t = THINGS.robot;
@@ -18952,6 +18958,50 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
   }
 
   // ---------- going through a doorway: the picture slides ----------
+  // A rendering bridge for the KIS guest. The walker saves only legal floor
+// points. During the slide the same cadet and contact shadow cross on the
+// stage, then refreshRoom puts both back in the destination's depth order.
+let crossing=null;
+function kisPassage(ex,slide,arrive){
+  if(!ex.passage){slide();setTimeout(arrive,570);return}
+  const {dx,dy,enter}=ex;
+  const step=ALIVE.reduce?0:dx?480:320;
+  const actor=cadet[S.face];
+  els.stage.append(actor._shadow,actor);
+  ALIVE.look=null;
+  const start=performance.now();
+  const x=S.x,y=S.y;
+  // Side sills stop inside the walkable floor. Walk to the painted opening
+  // and out again without storing positions in the wall or behind a crate.
+  const reach=dx?175:65;
+  const from=rooms[S.room];
+  let sliding=null;
+  if(lens.zoom)followCadet();
+  crossing=()=>{
+    const now=performance.now();
+    const spent=now-start;
+    const progress=sliding===null?0:Math.min(1,(now-sliding)/550);
+    // Match the room's easing, including on a slow device.
+    const transform=getComputedStyle(from).transform;
+    const matrix=transform==='none'?null:new DOMMatrixReadOnly(transform);
+    const pan=matrix?Math.min(1,Math.abs(dx?matrix.m41/W:matrix.m42/H)):progress;
+    const offset=step?reach*(Math.min(1,spent/step)-2*pan+
+      (sliding===null?0:Math.max(0,Math.min(1,(now-sliding-550)/step)))):0;
+    const px=x+(enter[0]-x)*pan+dx*offset;
+    const py=y+(enter[1]-y)*pan+dy*offset;
+    if(lens.zoom)moveLens(lens.width/2-px*view.scale);
+    const h=depthH(ROOMS[S.room],py);
+    const phase=spent/1000*389/ROOMS[S.room].depth.hFront/STEP;
+    placeSprite(actor,ROOMS[S.room],px,py,h,false,0);
+    cadetPose(actor,h,phase,true,now/1000);
+  };
+  setTimeout(()=>{
+    sliding=performance.now();
+    slide();
+    setTimeout(()=>{crossing=null;arrive()},570+step);
+  },step);
+}
+
   function goThrough(ex, leftBy) {
     busy = true; if (darkCv) darkCv.style.opacity = '0';
     need(ex.to); var from = rooms[S.room], fromId = S.room, toId = ex.to, to = rooms[toId], dx = ex.dx, dy = ex.dy;
@@ -18961,9 +19011,10 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     to.style.transform = 'translate(' + (dx * W) + 'px,' + (dy * H) + 'px)';
     to.classList.toggle('on', !!(ROOMS[toId].lit && S.lit));
     void to.offsetWidth;
+    kisPassage(ex, function () {
     to.style.transition = from.style.transition = 'transform .55s cubic-bezier(.45,.05,.35,1)';
     to.style.transform = 'translate(0,0)'; from.style.transform = 'translate(' + (-dx * W) + 'px,' + (-dy * H) + 'px)';
-    setTimeout(function () {
+    }, function () {
       to.style.transition = from.style.transition = '';
       S.room = toId; S.x = ex.enter[0]; S.y = ex.enter[1];
       robotTrail = [];
@@ -18973,7 +19024,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       if (inBy) setTimeout(function () { doorSet(toId, inBy, false); }, 650);           // and slides shut behind you as you walk in
       if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else if (ROOMS[toId].arrive) say((altOn(ROOMS[toId]) && ROOMS[toId].alt.arrive) || ROOMS[toId].arrive); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
       walkTo(ex.walkIn[0], ex.walkIn[1]);
-    }, 570);
+    });
   }
 
   // ---------- the picture's size ----------
@@ -24437,6 +24488,15 @@ const AsteroidField=(()=>{
 })();
 if(typeof module==='object'&&module.exports)module.exports=AsteroidField;
 
+function asteroidRock(){return `
+  <path d="M-14 -7L-3 -15 8 -13 15 -4 14 6 5 15 -8 13 -15 4Z" fill="#3f2736" stroke="#110e24" stroke-width="2"/>
+  <path d="M-14 -7L-3 -15 8 -13 15 -4 12 5 4 12 -7 10 -15 4Z" fill="#b76240"/>
+  <path d="M-14 -7L-3 -15 8 -13 12 -8 8 0 -3 7 -15 3Z" fill="#f19752"/>
+  <path d="M-14 -7L-3 -15 8 -13 2 -10 -7 -9 -13 1Z" fill="#ffe8ae"/>
+  <path d="M4 12L8 0 15 -4 12 5Z" fill="#914037"/>
+  <circle cx="-4" cy="-4" r="4.1" fill="#ffbf76"/><ellipse cx="-4" cy="-5" rx="4" ry="3.6" fill="#a14a35"/>
+  <circle cx="5" cy="4" r="2.6" fill="#79373b"/><circle cx="-6" cy="5" r="1.45" fill="#954432"/>
+`}
 // Each rock and each shield slot share an address. Keep both anchored
 // to the top left in wave four so that changing the plan never moves a rock.
 function asteroidSky(m,clue=false){
@@ -24458,13 +24518,7 @@ function asteroidSky(m,clue=false){
  <linearGradient id="af-hull" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#c0e4ff"/><stop offset="1" stop-color="#43598b"/></linearGradient>
  <linearGradient id="af-glass" x2=".35" y2="1"><stop stop-color="#c2fcff"/><stop offset=".4" stop-color="#35d4e8"/><stop offset="1" stop-color="#155189"/></linearGradient>
  <g id="af-stone">
-  <path d="M-14 -7L-3 -15 8 -13 15 -4 14 6 5 15 -8 13 -15 4Z" fill="#3f2736" stroke="#110e24" stroke-width="2"/>
-  <path d="M-14 -7L-3 -15 8 -13 15 -4 12 5 4 12 -7 10 -15 4Z" fill="#b76240"/>
-  <path d="M-14 -7L-3 -15 8 -13 12 -8 8 0 -3 7 -15 3Z" fill="#f19752"/>
-  <path d="M-14 -7L-3 -15 8 -13 2 -10 -7 -9 -13 1Z" fill="#ffe8ae"/>
-  <path d="M4 12L8 0 15 -4 12 5Z" fill="#914037"/>
-  <circle cx="-4" cy="-4" r="4.1" fill="#ffbf76"/><ellipse cx="-4" cy="-5" rx="4" ry="3.6" fill="#a14a35"/>
-  <circle cx="5" cy="4" r="2.6" fill="#79373b"/><circle cx="-6" cy="5" r="1.45" fill="#954432"/>
+${asteroidRock()}
  </g></defs>`;
  const sky=`<rect width="570" height="302" fill="url(#af-sky)"/>
  <path d="M-10 94Q201 20 325 -10H194Q115 21 -10 48" fill="#5378e8" opacity=".11"/>
@@ -24589,8 +24643,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
  function summary(){
    const mini=f=>'<div><div class="af-mini" style="--wide:'+f.width+'">'+
      '<i></i>'.repeat(A.cells(f))+'</div>'+fact(f)+'</div>';
-   work.innerHTML='<div class="af-history">'+waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
-     '</div><div class="af-compare">'+waves.slice(2).map(mini).join('')+'</div>';
+   work.innerHTML='<div class="af-compare">'+[previous,A.field(m)].map(mini).join('')+'</div>';
  }
  function render(){
    const f=A.field(m),state=A.mode(m),safe=state==='safe',held=state==='held',fit=state==='fit';
@@ -24602,7 +24655,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
    send.hidden=safe&&!replay;
    if(safe){
      intro.textContent='You stopped all four waves!';
-     prompt.textContent='Two shapes. The same '+budget+' cells.';
+     prompt.textContent='You used the same '+budget+' cells in both shapes.';
      summary();send.textContent='Try again';
    }else if(held){
      intro.textContent=countText(f)+' One cell for each rock.';
@@ -29139,13 +29192,13 @@ function fieldReport(){
 
 // Filled by draw.py with the same animation as KIS 07. No selection or save
 // code here. The host has already reserved the part, even if this page closes.
-function playPartDraw(st,p,{i,how},resume,onReady){
+function playPartDraw(st,p,{i,how},resume,onReady,replay=false){
  const document=window.document;
  const fx=document.createElement('div');
  fx.id='pvfx';
  fx.setAttribute('aria-hidden','true');
  const $=id=>fx.querySelector('#'+id);
- const calm=resume || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const calm=resume || (!replay && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const V=PVER[p][i], T=PTIER[i];
  const W=st.clientWidth,H=st.clientHeight,cw=Math.max(70,Math.min(120,W*.14)),ch=cw*1.4;
  st.replaceChildren(fx);
@@ -29159,9 +29212,13 @@ function playPartDraw(st,p,{i,how},resume,onReady){
   const burst = (n, gold) => { for (let k = 0; k < n; k++) { const a = Math.random() * 6.283, v = 2 + Math.random() * 6; parts.push({ x: W / 2, y: H * .45, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, life: 1, hue: gold ? Math.random() * 360 : null }); } };
   let flipped = false, shown = false, last = 0;
 
+ // Start on screen. Returning from a suspended tab must not skip the spin.
+ let elapsed=0,previousFrame;
  const frame=now=>{
    if(!fx.isConnected || !fx.closest('dialog[open]'))return;
-   const t=calm?1600:now-t0;
+   if(previousFrame!==undefined)elapsed+=Math.min(100,now-previousFrame);
+   previousFrame=now;
+   const t=calm?1600:elapsed;
    sp.clearRect(0,0,W,H);
        cards.forEach((c, k) => { let x, y, ry, sc = 1, op = 1, sx = 1;
       if (t < spin) { const u = t / spin, a = u * 9 + k * 1.571, R = W * (.18 + .06 * Math.sin(u * 6 + k)); x = cx + Math.cos(a) * R; y = cy + Math.sin(a) * R * .32 - Math.sin(u * 3.14) * H * .08 + Math.sin(u * 20 + k) * 6; ry = 0; sx = Math.max(.08, Math.abs(Math.cos(u * 25 + k * .8))); sc = .75 + .25 * (Math.sin(a) + 1) / 2;      /* spinning shows only the back: the card narrows and widens */
@@ -29316,8 +29373,29 @@ function floorPlan(){
      const name=({loose:'crate on the floor',door:'blue door',trail:'footprints'})[gates[edge.id]]||names[to].toLowerCase();
      const spot={id:edge.id,inspectable:!!gates[edge.id],box,stand,face,name,text:'The way is closed.',exit:{to:destination(to),dx,dy,enter,walkIn}};
      if(edge.id==='dock_tunnel')spot.words=['crate','loose crate'];
+     // The Dining Hall has open arches. Keep the blue lock, crawl
+     // tunnel and ladder on their own story paths.
+     if(!gates[edge.id]&&!gates[to+'_'+id])spot.exit.passage=true;
+     if(dx && spot.exit.passage && id!=='mess'){
+       const east=dx>0;
+       const mid=east?1777:223;
+       r.doors??={};
+       r.doors[dir]={box:[mid-103,270,mid+103,704],arriveAt:stand,
+         seam:[[mid,270],[mid,704]],mask:east?
+           'polygon(0 0,100% 105px,100% 100%,0 237px)':
+           'polygon(0 105px,100% 0,100% 237px,0 100%)'};
+       spot.door=dir;
+       // Give the floor arrow a fingertip of space without taking taps
+       // from the ship, the monitor or the box under the locker.
+       spot.box=east?[1540,202,1930,762]:[70,202,460,762];
+       spot.hit=(x,y)=>{
+         const u=east?2000-x:x;
+         return u<=378 || (y>=536 && y<=(id==='dock'?665:720));
+       };
+     }
      if(dir==='north'){
-       r.doors={rear:{box:[855,124,1145,450],seam:[[1000,124],[1000,450]],arriveAt:stand}};
+       r.doors??={};
+       r.doors.rear={box:[855,124,1145,450],seam:[[1000,124],[1000,450]],arriveAt:stand};
        spot.door='rear';
      }
      if(dir==='south'&&!gates[edge.id])r.edgeExit=edge.id;
@@ -29490,6 +29568,8 @@ function roomDrawing(id,r) {if(id==='mess')return roomArt.breakfast;
    out+=wallPath('M83 758V362Q83 326 118 308L318 212Q362 195 362 243L376 499Z','url(#rim)')+
       wallPath('M120 704V375L325 270V507Z','#0a1a31')+
       path('M142 406L295 322V493L142 637Z',colour,'#447a91',6)+
+      (r.doors?.[side]?path('M223 323V605','none',ink,7)+
+        path('M194 473L207 464M239 445L252 436','none',ice,9):'')+
       path('M115 354L334 247','none',ice,13)+path('M136 716L358 527','none','#f4cd78',12)+
       path('M368 595L317 648L368 663','none','#ffe19d',10);
   }else{
@@ -30126,11 +30206,18 @@ function openBackup(){
 function shieldFace(id){
  const j=drills[id],frame=rect(0,0,100,100,'#0d253b',6,blue,4);
  if(id==='battle'){
+   // Keep the finished screen recognisable as Asteroid Field at phone size.
+   if(j.step===formations.length){
+     return frame+'<g transform="translate(38 40) scale(2.1)">'+asteroidRock()+'</g>'+
+       '<g transform="translate(78 25)">'+asteroidRock()+'</g>'+
+       '<g transform="translate(21 83) scale(.75)">'+asteroidRock()+'</g>'+
+       path('M48 73L62 87L92 51','none',ice,9);
+   }
    const {rows,width}=AsteroidField.field(j);
    const r=Math.min(7.5,35/width,32/rows);
    return frame+many(rows,y=>many(width,x=>{
      const u=6+88*(x+.5)/width,v=6+88*(y+.5)/rows;
-     return circle(u,v,r,j.step===formations.length?ice:'#db8952',paper,1)+circle(u-r*.27,v-r*.33,r*.24,paper,'none');
+     return circle(u,v,r,'#db8952',paper,1)+circle(u-r*.27,v-r*.33,r*.24,paper,'none');
    }));
  }
  return frame+many(4,i=>{
@@ -31679,6 +31766,7 @@ function showCoach(api){
  const noun=engine?'engine':'shield';
  const parts=PVER[part], colours=['red','green','blue','gold'];
  const panel=page.createElement('dialog');
+ let fitDraw;
  panel.id='coach';
  panel.setAttribute('aria-labelledby','coach-title');
  const find=q=>panel.querySelector(q);
@@ -31760,7 +31848,7 @@ function showCoach(api){
      if(api.choose(how))reveal(api.state(),false);
    });
  }
- function reveal({choice,ship},returning){
+ function reveal({choice,ship,added},returning,replay=false){
    const {i,how}=choice;
    const [name,hp,ap]=parts[i];
    panel.dataset.stage='reveal';
@@ -31771,8 +31859,8 @@ function showCoach(api){
            <div class="rae-battle">In a card battle · ${hp} HP · ${ap} AP</div>
          </div>
        </div>
-       <div class="rae-destination">Saved for <b class="rae-ship"></b>.${api.atBay?'<br>Tap your ship at the Arrival Dock to add this part.':''}</div>
-       <div class="rae-place">${api.atBay?button('carry','Back to the bay'):button('later','Later')+button('add','Add to my ship')}</div>
+       <div class="rae-destination">${added?'On':'Saved for'} <b class="rae-ship"></b>.${api.atBay&&!added?'<br>Tap your ship at the Arrival Dock to add this part.':''}</div>
+       <div class="rae-place">${api.atBay?(how==='draw'?button('replay','Watch again'):'')+button('carry','Back to the bay'):button('later','Later')+button('add','Add to my ship')}</div>
      </div>`;
    panel.setAttribute('aria-label',how==='safe'?'Your '+noun:'Lucky Draw');
    panel.removeAttribute('aria-labelledby');
@@ -31780,7 +31868,10 @@ function showCoach(api){
    const stage=find('.rae-show');
    const result=find('#pvcard');
    find('.rae-ship').textContent=ship;
-   if(api.atBay)action('carry',()=>panel.close());
+   if(api.atBay){
+     action('carry',()=>panel.close());
+     if(how==='draw')action('replay',()=>reveal(api.state(),false,true));
+   }
    else{
      action('later',()=>panel.close());
      action('add',()=>{if(api.add())resume()});
@@ -31797,15 +31888,17 @@ function showCoach(api){
    // Measure only when the dialog is visible. A resumed choice has no second spin.
    requestAnimationFrame(()=>{
      if(!stage.isConnected||!panel.open)return;
-     playPartDraw(stage,part,choice,returning,ready);
-     const observer=new ResizeObserver(()=>{
-       if(!panel.open||!stage.isConnected){observer.disconnect();return}
-       const canvas=stage.querySelector('canvas');
-       if(canvas&&(canvas.width!==stage.clientWidth||canvas.height!==stage.clientHeight)){
-         playPartDraw(stage,part,choice,true,ready);
-       }
+     playPartDraw(stage,part,choice,returning,ready,replay);
+     // Fit the same live animation when mobile browser controls slide or
+     // the phone rotates. Reopening a saved result here skipped the draw.
+     const fx=stage.querySelector('#pvfx'),w=stage.clientWidth,h=stage.clientHeight;
+     fx.style.width=w+'px';fx.style.height=h+'px';
+     fitDraw?.disconnect();
+     fitDraw=new ResizeObserver(()=>{
+       const x=stage.clientWidth,y=stage.clientHeight;
+       fx.style.transform='translate('+((x-w)/2)+'px,'+((y-h)/2)+'px) scale('+Math.min(x/w,y/h)+')';
      });
-     observer.observe(stage);
+     fitDraw.observe(stage);
    });
  }
  function installed({choice:{i},ship,count}){
@@ -31822,11 +31915,12 @@ function showCoach(api){
  }
  function resume(){
    const state=api.state();
-   if(state.added)installed(state);
+   if(api.replay&&state.choice?.how==='draw')reveal(state,false,true);
+   else if(state.added)installed(state);
    else if(state.choice)reveal(state,true);
    else choose(state);
  }
- panel.addEventListener('close',()=>{panel.remove();api.onClose?.()},{once:true});
+ panel.addEventListener('close',()=>{fitDraw?.disconnect();panel.remove();api.onClose?.()},{once:true});
  panel.addEventListener('keydown',e=>e.stopPropagation());
  resume();
  page.body.append(panel);
@@ -32099,9 +32193,9 @@ function announceAward(){
  tSay(part+' · '+n+' of 3 tasks complete. '+news);
  if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
 }
-function offerPart(course,portrait,report){
+function offerPart(course,portrait,report,replay=false){
  course.acknowledge();
- showCoach({...course,atBay:true,portrait,onClose:()=>{
+ showCoach({...course,atBay:true,portrait,replay,onClose:()=>{
    refresh();drawStatus();
    lines=[...lines.slice(-3),{text:report()}];drawLog();
  }});
@@ -32128,7 +32222,12 @@ function talkToPip(answers){
 function visitRae(){
  const a=shieldCourse.state();
  if(a.added){
-   tSay('“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”');
+   const news='“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”';
+   if(a.choice.how==='draw')tSay(news,[
+     ['Watch again',()=>offerPart(shieldCourse,coachPortrait(),shieldReport,true)],
+     ['Leave',()=>{}]
+   ]);
+   else tSay(news);
    return;
  }
  if(shieldCourse.count()===3){
@@ -32252,7 +32351,6 @@ const room=()=>plan.rooms[host.world.state.room];
 const panel=()=>$('actions');
 function refresh(){
  if(!host)return;
- window.document.getElementById('tallyview')?.toggleAttribute('data-arrival-dock',s.room==='dock');
  dockBlocks(plan.rooms.ks_dock);
  paintArm();
  for(const [rid,el] of Object.entries(host.engine.roomEls)){
