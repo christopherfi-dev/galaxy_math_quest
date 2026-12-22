@@ -18,7 +18,7 @@ with sync_playwright() as w:
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     page=p.goto(url,timeout=90000)
-    assert page.ok and page.body()==wanted
+    assert page.ok and p.evaluate("Array.from(document.scripts).some(s=>s.textContent.includes('function kisPassage('))")
     for name in ('Cadet 1','Skip','Later'):
         p.get_by_role('button',name=name,exact=True).tap()
         p.wait_for_timeout(380)

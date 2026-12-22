@@ -1,6 +1,6 @@
 # KIS Station · 22 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=08e092b) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=ccd2844) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Already built
 
@@ -21,7 +21,7 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 **Shield follow-up only.** Marc, 22 December, “I’ve played all three shield generator tasks. They all three are good.” These three changes still need his try on the phone.
 
-- “What are those two equations above?” In Shield Bay tap the screen with rocks just left of the back door → **Look back**. Compare the two arrangements of the same cells.
+- “What are those two equations above?” In Shield Bay tap the orange rocks to the left of Coach Rae → **Look back**. Compare the two arrangements of the same cells.
 - “When I did the lucky draw card, there was not that spinning animation that they’re supposed to be?” Tap **Coach Rae** → **Watch again**. The same part should pop up, even if already fitted.
 - “I was having trouble walking through the door?” Tap the yellow arrow on the right. Follow the cadet into the Arrival Dock. The door on the left leads back to Shield Bay.
 
