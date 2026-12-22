@@ -6,7 +6,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 2. Follow [the current order and Marc’s try list](ROADMAP.md).
 3. Check [open KIS problems](../tally07/REVIEW_LOG.md#open-kis-problems). Keep the same IDs when recording evidence.
 
-**Wait for Marc to replay Target Practice in Weapons Bay.** Ammo Count is approved, bringing the total to seven. Weapons Coding waits for his approval of Target Practice. Give iPad layout priority in both orientations and keep the phone link. Marc approved all three Shield and all three Engine Core tasks. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
+**Wait for Marc to replay Weapons Coding in Launch Bay.** Eight of fifteen approved, including Ammo Count and Target Practice. Marc got the stars but no card. Check Nia’s explanation, the timer, the missing card, the choice and fitting Weapons. Wait for his approval before Navigation. Give iPad layout priority in both orientations and keep the phone link. Marc approved all three Shield and all three Engine Core tasks. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
 
 Start with Marc’s changes. Explain why the child is there, what they see, what they decide and what changes. Build, check the words and try mistakes, guesses, help, leaving and returning. Watch a fresh AI player with no answers or code. Fix what they found. Send Marc the phone link and walking directions. Stop for his reply.
 

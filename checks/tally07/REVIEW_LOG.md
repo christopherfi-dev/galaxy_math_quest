@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next check** · [Target Practice in Weapons Bay](#target-practice-in-weapons-bay) awaits Marc’s replay. He approved [Ammo Count](#ammo-count-in-weapons-bay). KIS-01 and KIS-10 cover the reason for the task, directions and ending. Prioritise iPad play. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
+- **Next check** · [Weapons Coding in Launch Bay](#weapons-coding-in-launch-bay) awaits Marc’s replay. He approved [Target Practice](#target-practice-in-weapons-bay) and [Ammo Count](#ammo-count-in-weapons-bay). KIS-01 and KIS-10 cover the reason for the task, directions and ending. Prioritise iPad play. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 
@@ -1463,3 +1463,19 @@ For this trial, a valid charge earns the mark. Existing modes, including Show me
 The [independent AI player](../kis01/archive/2026-12-22-target/visit/observations.md) understood the goal, powered the cannons and tested them, but came back to a second invitation to collect the card. The first fix refreshes the button after collection. The second remembers the model test and mentions the target lights even when the ammo is unpacked. The AI used the untimed mode. Quick play and a real timeout were checked separately by script. No pupil or physical iPad test.
 
 **Retest at af6e8cf.** The [timed round](../kis01/archive/2026-12-22-target/retest.log) kept the same lights and time through travel and reload. A wrong sum of 33 followed by 34 and 17 each earned a single mark. After firing both, [the wall](../kis01/archive/2026-12-22-target/retest/1024-after-model.jpg) remembered the straight flight and hid the collected card option, including on reload. A [second guest](../kis01/archive/2026-12-22-target/release.log) did Ammo Count first and repeated Marc’s five hits. Both marks, both cards and the original log survived reload and replay at 34. The target panel fit at all six tested sizes. The old saved guest upgrade at 83a0b61 also produced the missing mark and card. Marc’s replay is still needed.
+
+**22 December 2026 · Target Practice approved.** Marc said “Okay 2nd is fine.” Eight of fifteen approved.
+
+### Weapons Coding in Launch Bay
+
+**22 December 2026 · KIS-01, KIS-02, KIS-03, KIS-05, KIS-08, KIS-09 and KIS-10 · Waiting for Marc.** [His words](../kis01/direction/README.md#target-practice-approval-and-weapons-coding--22-december-2026) · [Checks](../kis01/archive/README.md#22-december-2026--weapons-coding)
+
+Marc saw “Passed” and two gold stars. There was no card. The prior guest saved the final shot, but the Weapons course counted only the racks and target wall. Nia’s greeting still described the model.
+
+Our ships cross the practice lane. Each sends an EVEN code. The practice targets send ODD codes. Nia asks the cadet to tell them apart before firing. One whole group needs no shots. The first timer trial gives 15 seconds per group, with an untimed option and time to read first. A timeout repeats that group. The safety switch catches a shot at an even code. No credit for opening the lock alone. The two stars after Test cannons earn one mark and one card, including for returning guests with a saved pass. Keep the first result on replay.
+
+Three marks send the child to Nia in Weapons Bay for the four existing versions. Standard and the original Lucky Draw reserve one choice. Only Shield can improve its draw. The child walks to the orange ship, fits the cannons and can fire both at the practice lights to see why the ship stays straight.
+
+**Independent play at 28c2fa62.** The [AI player](../kis01/archive/2026-12-22-coding/visit/observations.md) with no answers or code understood who to protect and chose the untimed option. After earning the card, the player found both stars and a direction to Weapons Bay on return. Hesitation at the lock and a question about automatic group changes led to two prompt changes. The scripted full course [reproduced and recovered a previous pass](../kis01/archive/2026-12-22-coding/upgrade.log). The [new guest](../kis01/archive/2026-12-22-coding/test.log) tried leaving, a real timeout, switching off the clock, the third card, replay, draw, fitting and reload. No scroll was needed on the measured task and choice panels at 390 × 625, 768 × 1024, 820 × 1180, 1024 × 704 and 1180 × 820.
+
+**Retest at 72248703.** The [timed tablet route](../kis01/archive/2026-12-22-coding/tablet.log) checked an even shot, missed odd code, Help, motion, reload, six timed groups, the stars and one card. A [returning pilot](../kis01/archive/2026-12-22-coding/return.log) with eight synthetic cards and two fitted parts received the ninth card. Replaying the draw while turning the screen kept the result. After fitting Weapons and reloading, all nine cards and three parts remained. These are Chromium simulations. A real iPad, spoken audio and pupil use remain unchecked.

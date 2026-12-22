@@ -4,6 +4,17 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Weapons Coding
+
+[Previous guest](2026-12-22-target/KIS-Cadet.html) · [Nia’s safety test](2026-12-22-coding/KIS-Cadet.html) at [72248703](https://github.com/christopherfi-dev/galaxy_math_quest/commit/7224870385cc1ecde8f2c1d2953c5ce41ccb1457) · [Marc’s report](../direction/README.md#target-practice-approval-and-weapons-coding--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#weapons-coding-in-launch-bay)
+
+- Marc approved Target Practice. His next screenshot showed two stars but no card. [The old pass](2026-12-22-coding/saved/passed.jpg) now leads to [the missing award](2026-12-22-coding/saved/congratulations.jpg) on reopening. [Old guest to Standard](2026-12-22-coding/upgrade.log) · [New guest to Lucky Draw](2026-12-22-coding/test.log).
+- [Nia’s explanation](2026-12-22-coding/release/why.jpg) · [Timer](2026-12-22-coding/release/timed-768.jpg) · [Phone pass](2026-12-22-coding/release/passed-390.jpg) · [Choosing](2026-12-22-coding/saved/compare-390.jpg) · [Fitting](2026-12-22-coding/saved/fit-390.jpg). Both journeys used [the first connected draft](https://github.com/christopherfi-dev/galaxy_math_quest/commit/28c2fa62c95409fee31dd9ff25f14aa35238d805). Run [test.py](2026-12-22-coding/test.py) with and without `--old`.
+- [Independent AI visit](2026-12-22-coding/visit/observations.md) · [Retest](2026-12-22-coding/tablet.log) · [Unit checks](2026-12-22-coding/unit.log). The player hesitated at the lock and wondered if the groups moved on automatically. The new prompts name the lock and explain the button. Only Marc can approve Weapons Coding.
+- Rebuild using [build.py](2026-12-22-coding/build.py) and compare the [hash](2026-12-22-coding/build.log). From `checks/kis01` use `python -B connected/check.py archive/2026-12-22-coding/KIS-Cadet.html cannons --width 1024` for the timed route.
+- [Eight earlier cards and two parts](2026-12-22-coding/return.py) · [Ninth card and fitting](2026-12-22-coding/return.log) · [Draw](2026-12-22-coding/return/spin.jpg) · [Rotation](2026-12-22-coding/return/spin-portrait.jpg) · [Ship](2026-12-22-coding/return/mounted.jpg). This separate test uses a synthetic save.
+- [Pages revision 7686472](https://github.com/christopherfi-dev/galaxy_math_quest/commit/7686472cd7381016f8968eaa59bc886cb5bd6d98) changed only the development guest. [GitHub deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51014137335). [Push](2026-12-22-coding/publish.log) · [Byte comparison and offline phone launch](2026-12-22-coding/route.log). Direct access to the live Pages host was blocked here.
+
 ## 22 December 2026 · Target Practice
 
 [Previous guest](2026-12-22-ammo/KIS-Cadet.html) at afbce7fb · [Revised guest](2026-12-22-target/KIS-Cadet.html) at [af6e8cf](https://github.com/christopherfi-dev/galaxy_math_quest/commit/af6e8cfa0d4cb821c229002af4f576855d151cf1) · [Marc’s directions](../direction/README.md#ammo-count-approval-and-target-practice--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#target-practice-in-weapons-bay)

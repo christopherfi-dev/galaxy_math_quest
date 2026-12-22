@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**22 December 2026 · [Target Practice](../../kis01/ROADMAP.md#now-playing)** · Seven of fifteen approved. Marc is next to replay the wall. Check the stopping decision, the pass and the card. Give iPad layout priority. Keep the cargo ship question open and leave Weapons Coding until approval. [Evidence](../REVIEW_LOG.md#target-practice-in-weapons-bay).
+**22 December 2026 · [Weapons Coding](../../kis01/ROADMAP.md#now-playing)** · Eight of fifteen approved. Marc is next to try the timer, Nia’s explanation and the reward after the gold stars. Give iPad play priority. Keep the cargo ship question open. [Evidence](../REVIEW_LOG.md#weapons-coding-in-launch-bay).
 
 **Earlier guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 
