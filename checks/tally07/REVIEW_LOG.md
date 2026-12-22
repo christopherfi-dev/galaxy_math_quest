@@ -7,6 +7,7 @@
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
+- [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Pip and the heat gauge await Marc’s replay. KIS-01 and KIS-10 remain open. Check the reason for the task and the chance to ask follow-up questions now. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for Marc’s approval of all 15 tasks. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
 
 ## Earlier Tally record
@@ -1407,3 +1408,9 @@ Pip responds to the cadet’s idea, explains his own mistake and remembers the p
 A fresh AI player understood the test, made a plan with Pip and chose the route with 37 heat points over 42. They briefly mistook Kit for Pip and expected the radio’s map button to start the flight. Pip now says he will stay in Engine Bay. **Open Star Map** goes straight to the flight. The replay uses separate practice progress. A prior completed guest kept the same three cards, first log and part through a replay. The short landscape check caught an overlong warning and passed after it was shortened.
 
 [Development f6103a5](https://github.com/christopherfi-dev/galaxy_math_quest/commit/f6103a5ec6eb010e4a007bf3f1ad4383c8d2f46e) · [Play f3987ee](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=f3987ee). The public guest matched the archived build byte for byte. A clean 390 × 625 Chromium session walked to Survey, talked to Pip, opened the flight directly and used Help. A separate returning guest tried the other plan from Engine Bay. Physical phone and classroom checks are still open.
+
+### Energy Grid and the cargo ship
+
+**22 December 2026 · KIS-08 and KIS-10 · Open.** On the way to Star Map, Marc saw the mechanic say “The shield held! I can fix D now.” The screen highlights **Cargo ship practice** without explaining that the Shield mark and battle card are already earned. In [f3987ee](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=f3987ee), [the first backup](../kis01/connected/shield.js) triggers [credit](../kis01/connected/award-room.js). Going back to Shield Bay reveals the reward on a first completion. Reopening the panel calls the second ship extra practice. It gives no additional card. Cargo Load in Navigation is a separate task.
+
+Marc wanted a harder independent attempt. The proposal is to celebrate the first backup and ask for the second, with both ships counting as one Energy Grid task. Preserve existing rewards. The credit decision belongs to Marc.

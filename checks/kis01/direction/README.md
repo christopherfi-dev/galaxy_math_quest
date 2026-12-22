@@ -156,3 +156,7 @@ Marc wants a conversation to go several replies deep. Let the cadet offer an ide
 “And. So put a pin in it til later.” Marc wants [Secret people and side quests](../ROADMAP.md#secret-people-and-side-quests) immediately after he marks all 15 tasks OK. Once the tasks are settled, the people can remember choices and share stories across rooms without having to rewrite them as the tasks change.
 
 For now, each person should explain what’s wrong and why their task matters. Let the child ask follow-up questions before leaving. Keep adding things to pick up and discover as each room is built. Leave the existing Pip conversation in place for the Star Map replay.
+
+## Energy Grid and the cargo ship · 22 December 2026
+
+“The energy grid is good. But then again we need to do it one more time or the students need to do it themselves. With a bit harder numbers?” On returning to Shield Bay, Marc asked, “The cargo one seems optional, but I don’t think it is?” He wants the mechanic to acknowledge the first success and say what comes next. Whether the harder second ship should be required for credit is open. “Still making my way back to the Star Map” is not a replay report.
