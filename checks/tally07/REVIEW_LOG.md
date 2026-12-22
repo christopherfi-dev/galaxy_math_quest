@@ -7,7 +7,7 @@
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Pip and the heat gauge await Marc’s replay. KIS-01 and KIS-10 remain open. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
+- **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Pip and the heat gauge await Marc’s replay. KIS-01 and KIS-10 remain open. Check the reason for the task and the chance to ask follow-up questions now. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for Marc’s approval of all 15 tasks. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
 
 ## Earlier Tally record
 

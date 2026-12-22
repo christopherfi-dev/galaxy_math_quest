@@ -11,9 +11,11 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
 2. Marc played all three Engine tasks. Marc asked for the heat gauge and deeper conversations with Pip. Wait for his Star Map replay.
 3. Weapons, then Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
-4. Revisit optional stories and add more secrets with cards.
+4. [Secret people and side quests](#secret-people-and-side-quests) begins immediately after Marc has marked all 15 tasks OK.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
 6. Watch pupils play and use what they actually do to guide changes.
+
+**While building each room**, keep adding things to pick up and discover. Before Marc approves a task, check that the person explains what’s wrong, why it matters and what the child can do. The child can ask more than one question without having to leave and start again.
 
 Other room paintings can run alongside this work. Keep one Gemini ZIP per batch in Drive and GitHub.
 
@@ -58,6 +60,14 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Power | Emergency Power | Power Bay | Confused him, then reworked. Easy is fine. | |
 
 The order is Engine, Weapons, Navigation and Power. [The full process](CONDUCTOR.md).
+
+## Secret people and side quests
+
+**Deferred until Marc marks all 15 tasks OK.** Then plan the optional stories across the station together. Give Marc one connected plan to read and change before building.
+
+- Add secret characters, discoveries that reward cards and small quests linking several people and rooms.
+- Use Skyrim and Fallout as references for conversations lasting 4 to 6 turns. Give each person something they want. Let the child’s choices change how people respond and what they remember on later visits. Someone else might bring up a choice the child made earlier.
+- Everything in this stage is optional. Skipping it must never block or change the main quest.
 
 ## Ideas saved for later
 

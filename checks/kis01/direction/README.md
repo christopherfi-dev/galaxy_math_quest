@@ -150,3 +150,9 @@ Marc clarified what mattered in drawing the map. “A different stars were worth
 Keep Star Map. Pip explains the risk near stars before the cadet walks to Survey. The pipes cool the engine between flights. During a flight each star adds heat. The child predicts the heat and chooses a path that stays at or below 40. The water in Heat Scan still cools the pipes.
 
 Marc wants a conversation to go several replies deep. Let the cadet offer an idea, hear what happened when Pip tried a shortcut and make a plan together. Remember it over the radio. Check for gaps like this as each task comes up. For this try, change Pip and Star Map only.
+
+## Secret people and side quests · 22 December 2026
+
+“And. So put a pin in it til later.” Marc wants [Secret people and side quests](../ROADMAP.md#secret-people-and-side-quests) immediately after he marks all 15 tasks OK. Once the tasks are settled, the people can remember choices and share stories across rooms without having to rewrite them as the tasks change.
+
+For now, each person should explain what’s wrong and why their task matters. Let the child ask follow-up questions before leaving. Keep adding things to pick up and discover as each room is built. Leave the existing Pip conversation in place for the Star Map replay.

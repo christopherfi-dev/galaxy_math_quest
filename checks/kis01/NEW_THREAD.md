@@ -47,7 +47,7 @@ The introduction to the game. Earth needs children because they imagine things a
 4. Weapons.
 5. Navigation.
 6. Power.
-7. The optional stories, and more secrets that give cards.
+7. Secret people and side quests, immediately after I mark all 15 tasks OK. See ROADMAP.md. Until then, keep each task’s purpose clear, let me ask follow-up questions and keep adding things to pick up and discover in each room.
 8. Five parts on the ship, then fly out, with the cards ready for battles.
 9. My students try it. Their real play decides what changes.
 
