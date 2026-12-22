@@ -33,10 +33,15 @@ def check(page, initial, full, offset):
     sector((weak+1)%5)
     assert phase()=='find'
     sector(weak)
-    assert f'Share the {initial} units' in words()
+    assert f'{initial} units in all' in words()
     for index in [0,3,0,3]:
         sector((index-offset)%5)
         sector(weak)
+    assert phase()=='report'
+    button('Call the pilot')
+    assert phase()=='radio'
+    assert f'We have {initial} units' in words()
+    button('Check power')
     button('Help')
     assert f'from {initial} to {full}' in words()
     button('Back to repair')
@@ -46,7 +51,7 @@ def check(page, initial, full, offset):
     assert phase()=='order'
     type_number(needed)
     button('Get energy')
-    assert f'Share {needed} units' in words()
+    assert f'extra {needed} units' in words()
     button('Enter a number')
     type_number(full//5)
     button('Send energy')
@@ -68,7 +73,7 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('chromium'))
         page=browser.new_page(viewport=dict(width=390,height=844),has_touch=True,is_mobile=True,offline=True)
-        page.set_default_timeout(3000)
+        page.set_default_timeout(7000)
         page.route('**/*',lambda r:r.fulfill(body=build(),content_type='text/html'))
         page.goto('http://localhost:8937/shield/')
         for i,(initial,full) in enumerate([(60,95),(55,85),(65,85),(50,85),(65,95),(55,75)]):

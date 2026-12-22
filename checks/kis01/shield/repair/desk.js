@@ -4,14 +4,17 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const each=left/R.sections, extra=missing/R.sections, limit=full/R.sections;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
- let help=false;
+ let help=false,readingTimer;
+ const radioPhase=()=>state.phase==='report'||state.phase==='radio';
  const stop=()=>audio?.cancel();
  const wording={
    find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
-   balance:[`Close the gap. Share the ${left} units equally.`,'Tap a section that can give 1 unit.'],
-   order:[`No gaps! Each section has ${each} units.`,'How many more units fill the shield?'],
-   share:['The repair energy is here!',`Share ${missing} units equally across 5 sections.`],
-   fixed:['You fixed the shield!','You can test it or go back to the dock.'],
+   balance:[`The shield has ${left} units in all. Share them equally among the 5 sections.`,'Tap a section that can give 1 unit.'],
+   report:[`All 5 sections now have ${each} units each. The gap is closed!`,'Tell the pilot you fixed the shield.'],
+   radio:['“Good news! The shield is fixed. We need full power to fly past the rocks.”',`“We have ${left} units. Can you get us up to ${full}?”`],
+   order:[`Shuttle 3 needs ${full} units for full power. It has ${left}.`,'How many more units do you need?'],
+   share:[`The extra ${missing} units you asked for are here!`,'Share them equally so all 5 sections can stop the rocks.'],
+   fixed:['Shuttle 3’s shield is at full power!','You can test it or go back to the dock.'],
    tested:['The shield held! Shuttle 3 is safe.',`All 5 sections have ${limit} units each.`]
  };
  const hints={
@@ -23,10 +26,10 @@ function mountRepair(root,state,{write,leave,replay,check}){
  root.className='sr';
  root.tabIndex=-1;
  root.innerHTML=`<header><h2>Shield repair</h2><button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button type="button" class="sr-help">Help</button></header>
- <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>${full}</strong></span></div>
+ <div class="sr-display"><div class="sr-gauge"><span><span class="sr-label"></span> <b></b></span><div><i></i></div><span>Full <strong>${full}</strong></span></div>
  <div class="sr-stock" hidden><span>Repair units</span><strong role="status"></strong></div>
  <div class="sr-scene"></div></div>
- <div class="sr-info"><p class="sr-context"></p><h3></h3></div>
+ <div class="sr-info"><div class="sr-radio" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><span></span></div><p class="sr-context"></p><h3></h3></div>
  <div class="sr-work"></div>
  <p class="sr-feedback" role="status"></p>
  <div class="sr-actions"><button type="button" class="sr-exit">Back to dock</button><button type="button" class="sr-main"></button></div>`;
@@ -35,7 +38,10 @@ function mountRepair(root,state,{write,leave,replay,check}){
  function read(){
    stop();
    const {phase,method,digits,from}=state;
-   const words=[$('.sr-context').textContent,'Shuttle 3 has '+R.sum(state.levels)+' units out of '+full+'.'];
+   const words=[];
+   if(radioPhase())words.push($('.sr-radio span').textContent+'.');
+   words.push($('.sr-context').textContent);
+   if(phase==='find'||(phase==='balance'&&help))words.push('The shield has '+left+' units in all.');
    if(phase==='find'||phase==='balance'||phase==='share'&&method==='tap'){
      if(phase==='share'){
        const left=R.remaining(state);
@@ -47,7 +53,8 @@ function mountRepair(root,state,{write,leave,replay,check}){
      }
    }
    words.push($('h3').textContent);
-   if(!help&&phase==='share'&&method==='choose')words.push('Tap to share, or enter a number.');
+   if(radioPhase())words.push(main.textContent+'.');
+   if(!help&&phase==='share'&&method==='choose')words.push('Tap to share one unit at a time, or enter how many to add to each section.');
    if(!help&&R.entry(state)&&digits)words.push('You entered '+digits+(+digits===1?' unit':' units')+
      (phase==='order'?' for the whole shield.':' to add to each section.'));
    const equations=root.querySelectorAll('.sr-result span,.sr-changes span');
@@ -93,11 +100,27 @@ function mountRepair(root,state,{write,leave,replay,check}){
    container.append(button);
    return button;
  }
+ // Give the pilot time to speak. Only the new choice waits, never
+ // subsequent taps on the shield, the keypad, speech or the exit.
+ function pauseForReading(buttons){
+   const count=$('.sr-info').innerText.trim().split(/\s+/).length;
+   const delay=Math.min(3500,500+count*160);
+   buttons.forEach(b=>{
+     b.disabled=true;
+     b.classList.add('sr-reading');
+     b.style.setProperty('--reading-time',delay+'ms');
+   });
+   readingTimer=setTimeout(()=>{
+     for(const b of buttons){b.disabled=false;b.classList.remove('sr-reading')}
+   },delay);
+ }
  function act(){
+   if(main.disabled)return;
    stop();
    if(help){help=false;draw();return}
    const prev=state.phase;
-   if(R.entry(state)||prev==='share'){
+   if(radioPhase())R.radio(state);
+   else if(R.entry(state)||prev==='share'){
      const answered=R.entry(state)?!!state.digits:state.method==='tap'&&!R.remaining(state);
      R.submit(state);
      if(answered)check?.(prev===state.phase?'wrong':'correct');
@@ -122,7 +145,16 @@ function mountRepair(root,state,{write,leave,replay,check}){
    else root.focus({preventScroll:true});
  }
  function draw(action=''){
+   clearTimeout(readingTimer);
+   main.classList.remove('sr-reading');
    const phase=state.phase;
+   const first=['find','balance','report'].includes(phase);
+   $('h2').textContent=first?'Shield repair':'Shield power';
+   $('.sr-radio').hidden=!radioPhase();
+   $('.sr-radio span').textContent=phase==='report'?'Radio · Shuttle 3':'Shuttle 3 pilot';
+   $('.sr-label').textContent=first?'Total energy':'Now';
+   $('.sr-gauge strong').parentElement.hidden=first;
+   $('.sr-gauge div').hidden=first;
    const sharing=phase==='share'&&!help;
    const picking=sharing&&state.method==='choose';
    const tapping=sharing&&state.method==='tap';
@@ -162,15 +194,19 @@ function mountRepair(root,state,{write,leave,replay,check}){
    $('h3').textContent=!help&&phase==='balance'&&state.from!==null?
     'Where should that unit go? Tap a section.':task;
    work.replaceChildren();
-   hint.hidden=help||R.complete(state);
+   hint.hidden=help||radioPhase()||R.complete(state);
    main.hidden=(!help&&phase==='find')||picking;
    main.disabled=false;
    main.textContent=help?'Back to repair':({
+    report:'Call the pilot',radio:'Check power',
     balance:state.from!==null?'Cancel move':'Undo move',order:'Get energy',share:'Send energy',
     fixed:'Test shield',tested:replay?'Repair again':'Test again'
    })[phase]||'';
    if(!help&&phase==='balance'&&state.from===null&&!state.moves.length)main.disabled=true;
-   if(help){
+   if(radioPhase()){
+     msg.textContent='';
+     pauseForReading([main]);
+   }else if(help){
      msg.textContent='';
      if(phase==='order')work.innerHTML=`<div class="sr-jumps"><span>${left}</span><b>+ ?</b><span>${jump}</span><b>+ ?</b><span>${full}</span></div>`;
      if(phase==='share')work.innerHTML='<div class="sr-fives">'+Array.from({length:5},()=>'<span>+1</span>').join('')+'</div>';
@@ -178,8 +214,14 @@ function mountRepair(root,state,{write,leave,replay,check}){
      const tap='<circle cx="24" cy="14" r="12" fill="#ffd16c"/><path d="M19 14h10m-5-5v10" stroke="#183451" stroke-width="3" stroke-linecap="round"/><path d="M21 31V20a3 3 0 0 1 6 0v7q14 0 12 9l-3 9H20L10 33q0-5 5-3l6 4Z" fill="#edfbff" stroke="#122942" stroke-width="2"/>';
      const keypad='<rect x="7" y="3" width="34" height="42" rx="6" fill="#d3faff"/><rect x="12" y="8" width="24" height="8" rx="2" fill="#153854"/>'+
        Array.from({length:9},(_,i)=>'<circle cx="'+(16+8*(i%3))+'" cy="'+(22+8*Math.floor(i/3))+'" r="2.6" fill="#1b4a68"/>').join('');
-     tool(work,'Tap to share',()=>switchTo('tap'),tap);
-     tool(work,'Enter a number',()=>switchTo('number'),keypad);
+     const byTap=tool(work,'Tap to share',()=>switchTo('tap'),tap);
+     const byKey=tool(work,'Enter a number',()=>switchTo('number'),keypad);
+     for(const [button,text] of [[byTap,'Add 1 at a time'],[byKey,'How many to add to each']]){
+       const caption=window.document.createElement('small');
+       caption.textContent=text;caption.setAttribute('aria-hidden','true');
+       button.append(caption);
+     }
+     pauseForReading([byTap,byKey]);
      note();
    }else if(tapping){
      const take=tool(work,state.take?'Cancel':'Take 1 back',()=>{
@@ -218,5 +260,5 @@ function mountRepair(root,state,{write,leave,replay,check}){
  };
  draw();
  requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
- return stop;
+ return ()=>{clearTimeout(readingTimer);stop()};
 }

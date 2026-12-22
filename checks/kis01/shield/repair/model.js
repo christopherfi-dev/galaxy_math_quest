@@ -42,7 +42,7 @@ const ShuttleRepair=(()=>{
    else if(!ready(m))fail(m,'Use “Take 1 back” to move a dot.');
  }
  function restore(data){
-   if(!data||data.version!==1||!['find','balance','order','share','fixed','tested'].includes(data.phase))return fresh();
+   if(!data||data.version!==1||!['find','balance','report','radio','order','share','fixed','tested'].includes(data.phase))return fresh();
    const m={...fresh(),...data};
    const {left,full}=m;
    if(!plans.some(([a,b])=>a===left&&b===full))return fresh();
@@ -52,7 +52,7 @@ const ShuttleRepair=(()=>{
        !m.levels.every(n=>Number.isInteger(n)&&n>=0&&n<=limit)||
        sum(m.levels)!==(complete(m)?full:left)||
        (m.phase==='find'&&[...m.levels].sort().join()!==[...start].sort().join())||
-       (['order','share'].includes(m.phase)&&!balanced(m))||m.reserve!==(m.phase==='share'?missing:0))return fresh();
+       (['report','radio','order','share'].includes(m.phase)&&!balanced(m))||m.reserve!==(m.phase==='share'?missing:0))return fresh();
    m.levels=m.levels.slice();
    m.moves=m.phase==='balance'&&Array.isArray(m.moves)?m.moves.filter(p=>Array.isArray(p)&&p.length===2&&p.every(index)).slice(-60):[];
    if(m.phase!=='balance'||!index(m.from)||!m.levels[m.from])m.from=null;
@@ -92,8 +92,13 @@ const ShuttleRepair=(()=>{
    m.moves.push([j,i]);
    if(m.moves.length>60)m.moves.shift();
    if(balanced(m)){
-     m.phase='order';m.moves=[];
+     m.phase='report';m.moves=[];
    }
+ }
+ // Only a deliberate call starts the power request. No credit at the break.
+ function radio(m){
+   if(m.phase==='report')m.phase='radio';
+   else if(m.phase==='radio')m.phase='order';
  }
  function undo(m){
    if(m.phase!=='balance')return;
@@ -145,7 +150,7 @@ const ShuttleRepair=(()=>{
    m.groups=fresh().groups;m.take=false;m.method='choose';
  }
  function test(m){if(complete(m))m.phase='tested'}
- return {fresh,restore,complete,entry,touch,undo,key,submit,test,sum,newGuest,sections,
+ return {fresh,restore,complete,entry,touch,radio,undo,key,submit,test,sum,newGuest,sections,
          remaining,ready,method,taking};
 })();
 if(typeof module==='object'&&module.exports)module.exports=ShuttleRepair;

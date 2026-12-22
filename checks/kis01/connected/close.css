@@ -208,3 +208,9 @@
 @keyframes engine-start{from{filter:none}to{filter:drop-shadow(0 0 12px var(--tint)) brightness(1.35)}}
 #closeLook:has(.heatDesk:is([data-stage="cool"],[data-stage="tested"])) .return{
  background:#ffda7b;color:#102237;border-color:#fff0af}
+
+/* Reserve the reading cue's space so the choices don't move under a finger. */
+#roomReading #cardrow[data-wait=""]:has([data-tb])::after {
+  content:"Get ready…";
+  visibility:hidden;
+}

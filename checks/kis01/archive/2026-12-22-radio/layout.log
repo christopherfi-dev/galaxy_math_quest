@@ -1,0 +1,13 @@
+PASS sharing choices and correction 844 390
+PASS repair, test, reload and replay 844 390
+PASS sharing choices and correction 390 844
+PASS repair, test, reload and replay 390 844
+PASS sharing choices and correction 1024 768
+PASS repair, test, reload and replay 1024 768
+PASS sharing choices and correction 768 1024
+PASS repair, test, reload and replay 768 1024
+PASS sharing choices and correction 375 667
+PASS repair, test, reload and replay 375 667
+PASS sharing choices and correction 320 568
+PASS repair, test, reload and replay 320 568
+PASS visible controls at least 44 px, no scrolling or overflow

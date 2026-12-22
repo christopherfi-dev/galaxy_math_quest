@@ -1,0 +1,31 @@
+✔ A submitted repair survives a return before Test or the reveal. Help and corrections persist. (8.470393ms)
+✔ All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence (5.876213ms)
+✔ Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield (0.705462ms)
+✔ Three old marks without cards recover in a single save, with no extra starter on a full pack (0.79945ms)
+✔ Three different jobs, any order, one notice per job. No early choice or extra credit. (0.637852ms)
+✔ One equal chance per token, save before reveal, no second roll on return or second addition (1.86334ms)
+✔ Standard uses no random numbers and respects other installed parts and a spent lesson (0.269377ms)
+✔ Use the archived client rules for gold cap, red streak, last part and dynamic odds (76.448493ms)
+✔ A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award (52.90383ms)
+✔ Engine jobs can come in all six orders, including Survey first. No reward for revisiting. (2.012911ms)
+✔ A find, six starter slots and two pending choices survive either installation order (0.971444ms)
+✔ All ten Engine draw positions use the displayed odds, including an adjusted bag (0.386821ms)
+✔ Old Engine task names do not create a duplicate card or log when recovered (0.163852ms)
+✔ Every orientation needs a diagnosis, four transfers, one request and a per-section amount (7.501558ms)
+✔ Moves are reversible. Selection can be cancelled and saved separately. (1.499113ms)
+✔ No incorrect two-digit answer spends a unit. Full and extra are distinct. (5.519487ms)
+✔ Keep partial entries. Reject impossible saves and preserve an untouched start for old guests. (0.665833ms)
+✔ All 35 taps can be placed before the child decides to send (0.890294ms)
+✔ An uneven plan can be corrected, even with all 35 on one section (0.292532ms)
+✔ Number and dots are separate saved plans and only one can be sent (0.2916ms)
+✔ Older keypad saves keep the digit. Bad drafts leave the original 60 and 35 intact. (0.346461ms)
+✔ all guest plans stay stable, with distinct practice, wrong attempts and either method (11.636647ms)
+✔ a version 1 draft without totals reopens on the original 60 to 95 repair (0.474891ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.569557

@@ -476,6 +476,8 @@ def play(p,opts):
             offset=levels.index(min(levels))-2
             missing=job.get('full',95)-sum(levels)
             for i in (2,0,2,3,2,3,2,0,2):wedge((i+offset)%5)
+            if e("rehearsal.story.shuttleRepair.phase==='report'"):
+                btn('Call the pilot');btn('Check power')
             units('.sr',missing);btn('Get energy');btn('Enter a number')
             units('.sr',missing//5);btn('Send energy')
             if opts.leave_before_test:
@@ -631,6 +633,14 @@ def play(p,opts):
             pad();btn('Continue repair')
             assert state()==saved
             for i in [2,3,2,0,2]:wedge((i+offset)%5)
+            if state()['phase']=='report':
+                stage('report')
+                check('!S.done.calib && S.cards.length===0')
+                btn('Call the pilot');stage('radio')
+                check('!S.done.calib && S.cards.length===0')
+                btn('Back to dock');pad();btn('Continue repair');stage('radio')
+                btn('Check power')
+                print('PASS pilot call survives exit without early credit')
             stage('order');number(share//2)
             if not opts.previous:
                 p.reload(timeout=120000);reset();pad();btn('Continue repair')

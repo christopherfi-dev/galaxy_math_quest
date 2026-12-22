@@ -4,6 +4,26 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Shuttle 3 radio call
+
+Started at 690d2f6. Marc wants the cadet to know the starting total and why the pilot asks for more energy. The previous [guest](2026-12-22-repairs/KIS-Cadet.html) went straight from balancing to a number entry. The [updated guest](2026-12-22-radio/KIS-Cadet.html) keeps the [total](2026-12-22-radio/390-balance.jpg) visible, then pauses for [the report](2026-12-22-radio/390-report.jpg) and [the pilot](2026-12-22-radio/390-radio.jpg). Compare [asking for energy](2026-12-22-radio/390-order.jpg) and [sharing it](2026-12-22-radio/390-after-35.jpg). The part, credit and draw rules stay the same. Marc's replay is pending.
+
+From checks/kis01 with Python Playwright and Chromium, run the following in a disposable checkout. The build and capture scripts reproduce the archived files.
+
+```sh
+a=archive/2026-12-22-radio
+python3 -B "$a/build.py"
+python3 -B "$a/live.py"
+node --test shield/repair/model.test.js connected/shield-award.test.js
+python3 -B shield/repair/radio_check.py
+python3 -B shield/repair/check_variants.py
+python3 -B shield/repair/pack.py "$a/repair.html"
+python3 -B shield/repair/check.py "$a/repair.html" "$a/frames"
+python3 -B connected/check.py "$a/KIS-Cadet.html" shuttle --width 390
+```
+
+[Model](2026-12-22-radio/model.log) · [Reading and reload](2026-12-22-radio/reading.log) · [Numbers](2026-12-22-radio/variants.log) · [Phone walk](2026-12-22-radio/walk.log) · [Dock button retest](2026-12-22-radio/button.log)
+
 ## 22 December 2026 · KIS repairs
 
 Started from b764714. Marc’s order replaces the review request. Earlier [directions](2026-12-22-repairs/direction/README.md), [roadmap](2026-12-22-repairs/ROADMAP.md), [Conductor](2026-12-22-repairs/CONDUCTOR.md) and [review brief](2026-12-22-repairs/NEXT_CONDUCTOR.md) remain available.

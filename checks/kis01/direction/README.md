@@ -92,3 +92,7 @@ Marc said "I like a lot of storylines you guys came up with", so the stories bel
 “The key and things in the drains must be disguise better?” The room already shows the key, so looking closer gives away little new information. “That’s for the future.” Keep this with [later ideas](../ROADMAP.md#ideas-saved-for-later).
 
 On sharing the repair energy, Marc asked “was it unexplained?” and whether every message has a reading delay. [The check](../../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) found no separate explanation before the choice. The timing question is open. No task approval.
+
+## Why full power comes next · 22 December 2026
+
+Marc asked, “So did it explain clearly why she was doing that step?” and wanted “two steps” with a chance to tell someone the repair worked. “Change it now with the radio call.” Make the starting total clear so a child can use it without adding all five numbers. The child repairs the gap and reports back. The pilot needs full power to get past the rocks. Only then does the child request the missing energy and share it equally. Use the numbers on that shield. Both steps belong to Shuttle 3.

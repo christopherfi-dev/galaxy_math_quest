@@ -103,6 +103,10 @@ def check(browser,opts,w,h):
         a=levels()
         assert sum(a)==60
         press(a.index(max(a)));press(a.index(min(a)))
+    assert phase()=='report'
+    snap('report');button('Call the pilot')
+    assert phase()=='radio'
+    snap('radio');button('Check power')
     assert phase()=='order' and levels()==[12]*5
     snap('order')
     if w in (390,1024):

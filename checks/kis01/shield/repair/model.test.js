@@ -16,6 +16,8 @@ function even(offset=0){
  for(let i=0;i<4;i++){
    move(m,m.levels.indexOf(Math.max(...m.levels)),m.levels.indexOf(Math.min(...m.levels)));
  }
+ assert.equal(m.phase,'report');
+ R.radio(m);R.radio(m);
  assert.equal(m.phase,'order');
  assert.deepEqual(m.levels,[12,12,12,12,12]);
  return m;
@@ -169,6 +171,13 @@ test('all guest plans stay stable, with distinct practice, wrong attempts and ei
      restore();
      R.touch(m,low);
      assert.equal(R.sum(m.levels),left);
+   }
+   for(const phase of ['report','radio']){
+     assert.equal(m.phase,phase);
+     enter(m,missing);R.touch(m,0);R.test(m);
+     assert.equal(m.phase,phase);
+     assert.equal(R.complete(m),false);
+     restore();R.radio(m);
    }
    assert.equal(m.phase,'order');
    enter(m,missing-1);assert.equal(m.phase,'order');
