@@ -44,7 +44,7 @@ The introduction to the game. Earth needs children because they imagine things a
 1. KIS notes tidied. Keep them up to date.
 2. KIS-05, KIS-06, KIS-07 and KIS-09 have development fixes. Check them as I play.
 3. All 15 tasks are approved. Keep them in place.
-4. Secret people and side quests. Check the Tess trial in ROADMAP.md and wait for my play report. Keep all stories optional.
+4. Secret people and side quests. Marc played Tess. Start with his feedback and the proposed conversation process in ROADMAP.md. Keep all stories optional.
 5. Five parts on the ship, then fly out, with the cards ready for battles.
 6. My students try it. Their real play decides what changes.
 
@@ -111,4 +111,4 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 Read the files, then tell me in under ten lines where we are. I approved Emergency Power with “Ok. It works”. That makes 15 of 15. The playable version is https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d
 
-**Tess only. Waiting for Marc to play.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict. The Energy Grid cargo question stays open. Keep the drain disguises on the list. No other stories, launch or battles until I decide.
+**Marc played Tess. Discuss the [proposed process](ROADMAP.md#proposed-conversation-process) before revising any dialogue or code.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict. The Energy Grid cargo question stays open. Keep the drain disguises on the list. No other stories, launch or battles until I decide.

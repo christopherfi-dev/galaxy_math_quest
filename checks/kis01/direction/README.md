@@ -294,3 +294,9 @@ Marc invited the Conductor to accept or reject Claude’s suggestions. [Three st
 “Quite linear.? 2 lines?” “Could be more engaging? Could it work? There could be multiple secrets to be found” “Ok. Let’s go. Let’s do one”
 
 Marc wants a person worth visiting for more than one reason. The earlier Tess draft brought children back to the same countdown too soon. The Conductor chose [Tess](../ROADMAP.md#tess-playtest) for one trial. Talking about folding, a noise or a worry can lead to different activities and later replies. No approval of a story reward, a second person or the finished dialogue is implied.
+
+## Reading Tess as a conversation
+
+“This is for third grade. Not first grade.” Marc played the countdown, questioned who laughed, wanted the pretend ship explained and found that after giving Tess time the countdown “just loops in a circle.” He wants different readers to hear each branch as ordinary speech and judge whether it makes sense and is enjoyable.
+
+“Don’t revise until you share their feedback and discuss with me” and “Clearly we need a new process”. [Report Marc supplied](../archive/2026-12-22-tess-voices/GMQ_Tess_Conversation_Feedback_2026-12-22.md) · [Proposal for discussion](../ROADMAP.md#proposed-conversation-process). No dialogue has been approved or changed.

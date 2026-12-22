@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next decision** · [Tess in the Old Store](#tess-in-the-old-store) awaits Marc’s play report. [All 15 tasks approved](#all-15-kis-tasks-approved).
+- **Next decision** · Marc played [Tess in the Old Store](#tess-in-the-old-store). Discuss the [proposed process](../kis01/ROADMAP.md#proposed-conversation-process) before revising. [All 15 tasks approved](#all-15-kis-tasks-approved).
 
 ## Earlier Tally record
 
@@ -1568,3 +1568,5 @@ KIS-02 and KIS-08 · Before changing the optional stories, check existing saves 
 ### Tess in the Old Store
 
 22 December 2026 · KIS-01, KIS-02, KIS-08, KIS-09. [Guest, tests and fresh AI observations](../kis01/archive/2026-12-22-tess/README.md). A detached room on the first map and the Jo reminder obscured the way to Lou. The separate trial now shows the tunnel and remembers the promise. Both successful fresh AI conversations started with the noise. The other routes have automated checks only. Real tablet and pupil evidence remain open. No reward decision. Await Marc.
+
+KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repeated. The [model check](../kis01/archive/2026-12-22-tess/branches.test.js) required waiting to lead back to the countdown. The [scripted walk](../kis01/archive/2026-12-22-tess/final.log#L21-L24) followed that loop and passed. It did not establish that waiting advanced the story. The readers also flagged answers to the wrong questions, forgotten promises and absent props. [Full reports](../kis01/ROADMAP.md#proposed-conversation-process). No revision pending discussion.
