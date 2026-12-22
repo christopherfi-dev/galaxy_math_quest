@@ -244,3 +244,13 @@ Marc accepted Scout’s ending. Eleven approvals. His Cargo lift picture shows t
 > For these rooms. They eventually have more objects. The crates.  Differentiated rooms. Etc?  All made by Gemini?
 
 The plan includes distinct room paintings and more objects to discover. The Dining Hall uses Gemini art. The current lift uses drawn icons. Keep interactive objects separate from the walls so they can change or move. Marc asked about the plan, without requesting a new art batch now.
+
+## Cargo Load approval · 22 December 2026
+
+> Ok. Continue
+
+Asked whether Marc had played and approved Cargo Load before moving on.
+
+> Yeah. Approved
+
+This is the twelfth approval. Keep both starred crates and the reason for each. Next is Circuit Connection only. The separate Energy Grid cargo ship question stays open.

@@ -4,6 +4,15 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Circuit Connection
+
+[Marc’s words](../direction/README.md#cargo-load-approval--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#circuit-connection-and-the-landing-lights) · [Previous guest](2026-12-22-cargo/KIS-Cadet.html) · [Circuit guest](2026-12-22-circuit/KIS-Cadet.html) at [6a5ec319](https://github.com/christopherfi-dev/galaxy_math_quest/commit/6a5ec319ddb54734fcd91cbab4767a383b03dae2)
+
+- [First revision](https://github.com/christopherfi-dev/galaxy_math_quest/commit/a6ccdaf729b683e74478db7cfccbc16765dddcaa) · [Tablet walk](2026-12-22-circuit/tablet.log) · [Fresh AI visit](2026-12-22-circuit/visit/observations.md). A pilot needs the runway. Each board supplies one row of lights. At the end the child sees both expanded numbers and the landing. Collect now leads straight to the card.
+- [First layout check](2026-12-22-circuit/layouts.log) found small contacts and clipping on optional practice. [Retest](2026-12-22-circuit/checked.log) · [Portrait iPad](2026-12-22-circuit/checked/empty-768.jpg) · [Landscape iPad](2026-12-22-circuit/checked/second-1024.jpg) · [Phone](2026-12-22-circuit/checked/crossed-390.jpg) · [Landing](2026-12-22-circuit/checked/lit-768.jpg) · [Card recovery](2026-12-22-circuit/upgrade.log). The synthetic guest retained the first twelve cards and four fitted parts. [Initial upgrade](2026-12-22-circuit/previous.log).
+- Run [build.py](2026-12-22-circuit/build.py) then [test.py](2026-12-22-circuit/test.py) with `--final` and `--old --final`. From `checks/kis01` use `python -B connected/check.py archive/2026-12-22-circuit/KIS-Cadet.html circuit --width 1024` for the walk from Arrival Dock. [Wiring bench](2026-12-22-circuit/demo/Circuit-Bench.html) · [Tap and drag](2026-12-22-circuit/demo.log) · [93 automated checks](2026-12-22-circuit/unit.log).
+- [Pages 96b745e](https://github.com/christopherfi-dev/galaxy_math_quest/commit/96b745e96ad5c34b60d3e4f6284df824868760f2) · [Deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51041447100) · [File comparison and offline phone launch](2026-12-22-circuit/route.log). Only `docs/kis-dev/index.html` changed. The workspace proxy blocked a direct request to Pages with 403.
+
 ## 22 December 2026 · Cargo Load and the Navigator
 
 [Marc’s words](../direction/README.md#cargo-load-and-room-art--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#cargo-load-and-the-navigator) · [Previous guest](2026-12-22-scout/KIS-Cadet.html) · [Revised guest](2026-12-22-cargo/KIS-Cadet.html) at [d3e626a5](https://github.com/christopherfi-dev/galaxy_math_quest/commit/d3e626a570d345cfbc148098de239b9b2352796f)

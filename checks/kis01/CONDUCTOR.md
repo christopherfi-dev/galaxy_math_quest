@@ -6,7 +6,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 2. Follow [the current order and Marc’s try list](ROADMAP.md).
 3. Check [open KIS problems](../tally07/REVIEW_LOG.md#open-kis-problems). Keep the same IDs when recording evidence.
 
-**Wait for Marc to try Cargo Load in Navigation Bay.** Scout’s ending approved. Eleven of fifteen approved. The yellow trolley beside the gauge has both starred crates. Check the reason for each and the handover to Sal after three. Wait for Marc before Power. Give iPad layout priority in both orientations and keep the phone link. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
+**Wait for Marc to play Circuit Connection in Power Bay.** Cargo Load approved. Twelve of fifteen approved. The board on the left lights the runway. Both rows earn a single Power card. The extra board is optional. Stop before Power Allocation. Give iPad layout priority in both orientations and keep the phone link. Cargo ship practice stays optional pending Marc’s decision. Leave deeper conversations and side quests until all 15 tasks have his approval.
 
 Start with Marc’s changes. Explain why the child is there, what they see, what they decide and what changes. Build, check the words and try mistakes, guesses, help, leaving and returning. Watch a fresh AI player with no answers or code. Fix what they found. Send Marc the phone link and walking directions. Stop for his reply.
 

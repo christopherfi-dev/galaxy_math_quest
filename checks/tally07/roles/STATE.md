@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**22 December 2026 · [Cargo Load](../../kis01/ROADMAP.md#now-playing)** · Eleven of fifteen approved. Marc accepted Scout’s ending. Wait for him to try the starred crates and Navigator before Power. The Energy Grid cargo ship question stays open. [Evidence](../REVIEW_LOG.md#cargo-load-and-the-navigator).
+**22 December 2026 · [Circuit Connection](../../kis01/ROADMAP.md#now-playing)** · Twelve of fifteen approved. Marc approved Cargo Load. Wait for him to play the landing lights in Power Bay before Power Allocation. The Energy Grid cargo ship question stays open. [Evidence](../REVIEW_LOG.md#circuit-connection-and-the-landing-lights).
 
 **Earlier guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 
