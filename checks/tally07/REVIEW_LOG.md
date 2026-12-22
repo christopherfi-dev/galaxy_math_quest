@@ -1279,4 +1279,4 @@ The guest observed was the d8fd798 source and 4312f81 Pages revision. [Transfer 
 
 ### KIS-10 | The maths and the mystery do not touch
 
-**Observation.** The blind player's best moments had almost no maths, and the jobs had thin reasons and no endings. In Tally the answer is the next clue. Proposal: finish the Shield as one rescue story, then use it as the pattern.
+**Observation.** The blind player's best moments had almost no maths, and the jobs had thin reasons and no endings. In Tally the answer is the next clue. Proposal: finish the Shield as one rescue story, then use it as the pattern. **22 December: proposal withdrawn.** KIS is an introduction to the game, not a second mystery. [Marc's decision](../../INFO_FROM_MARC.md#22-december-2026--the-new-kis-stays-the-base-and-why-its-tasks-changed).

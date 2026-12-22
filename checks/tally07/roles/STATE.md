@@ -1,6 +1,6 @@
 # Resume KIS · 21 December 2026
 
-**Fresh assessment done · 21 December 2026.** [Read it first](../../kis01/archive/2026-12-21-fresh-review/README.md). KIS has a strong body, but its maths jobs and its mystery do not touch. Finish the Shield as one complete example before Weapons. This is a proposal: Marc has three questions to answer (what earns credit, one Shield story, linking the maths and the mystery). New findings are KIS-05 to KIS-10 in the [register](../REVIEW_LOG.md). No game change is approved yet.
+**Fresh assessment done · 21 December 2026.** [Read it first](../../kis01/archive/2026-12-21-fresh-review/README.md). Marc's words of 22 December come first: KIS is an introduction to the game, and the new KIS stays the base because earlier tasks confused pupils. [Reasons for each task and the proposed order](../../../INFO_FROM_MARC.md#22-december-2026--the-new-kis-stays-the-base-and-why-its-tasks-changed). The review's advice to finish Shield before Weapons is withdrawn. New findings are KIS-05 to KIS-10 in the [register](../REVIEW_LOG.md). No game change is approved yet.
 
 **Start here · Fresh assessment requested on 21 December 2026.** [Message for the new thread](../../kis01/NEW_THREAD.md) · [Full brief, corrections and remaining decisions](../../kis01/NEXT_CONDUCTOR.md) · [Exact files and recovery](../../kis01/archive/2026-12-21-conductor/README.md).
 
