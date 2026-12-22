@@ -196,3 +196,15 @@ For Target Practice, “It must be clear that it’s 32 to 40. It wasn’t very 
 > No card
 
 Marc approved Target Practice. His photo showed two gold stars and a pass in Launch Bay. The game had saved the stars without giving the Weapons Coding card. Keep that pass, award the missing card and let Nia explain why the codes matter and what to do next. Marc will try the timer and ending.
+
+## Weapons Coding after passing · 22 December 2026
+
+> Let the rest pass is not clear. And I couldn’t find it initially. There should be like a major button like “finished. Next!” or something
+>
+> Also. It says I could fire the test kit again. But fire again does nothing.
+>
+> I don’t understand this fire again thing. Or even fire in the test cabinets? Everything else works, but I don’t understand this part. Goal is just teaching the cadet to learn to fire. You can’t shoot everything. Need to be shooting the things that need to be shot. Why are we fired? The test can at two random things and there’s no animation and I don’t even know why I’m doing it.
+
+> After passing it
+
+The child decides when to fire and when to wait. Make the button that checks the group easy to find. Once the cadet has cleared the last group safely, explain what earned the stars. Repeating the skill means trying new codes.

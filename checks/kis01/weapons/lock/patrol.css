@@ -1,6 +1,6 @@
 #closeLook:has(.patrol){width:min(96vw,690px);padding:clamp(9px,2vmin,18px);max-height:98dvh;background:linear-gradient(145deg,#153d60,#081933);font:600 clamp(16px,2.6vmin,20px)/1.23 system-ui,sans-serif}
 #closeLook:has(.patrol) :is(#msg,.return),#closeLook .patrol [hidden]{display:none}
-#closeLook .patrol{width:100%;display:grid;align-items:center;gap:clamp(7px,1.45vh,13px);grid-template-areas:"head" "brief" "space" "reply" "tools" "footer";grid-template-columns:minmax(0,1fr)}
+#closeLook .patrol{width:100%;display:grid;align-items:center;gap:clamp(7px,1.45vh,13px);grid-template-areas:"head" "brief" "clock" "space" "next" "reply" "tools" "footer";grid-template-columns:minmax(0,1fr)}
 #closeLook .patrol :is(h2,p){margin:0}
 #closeLook .patrol :is(header,.tools,footer){display:flex;align-items:center;gap:6px}
 #closeLook .patrol header{grid-area:head;justify-content:space-between}
@@ -29,7 +29,7 @@
 #closeLook .patrol .exit{flex:1}
 @media(orientation:landscape) and (max-height:600px){
  #closeLook:has(.patrol){width:min(98vw,970px);font-size:16px}
- #closeLook .patrol{grid-template-columns:1fr 1.25fr;grid-template-areas:"head space" "brief space" "reply space" "tools space" "footer space";column-gap:14px}
+ #closeLook .patrol{grid-template-columns:1fr 1.25fr;grid-template-areas:"head space" "brief space" "clock space" "next space" "reply space" "tools space" "footer space";column-gap:14px}
  #closeLook .patrol .space button{--size:clamp(56px,21vh,82px);font-size:clamp(18px,6.3vh,25px)}
  #closeLook .patrol header span{font-size:.8em}
 }
@@ -41,20 +41,32 @@
 #closeLook .patrol .space .shot{position:absolute;bottom:0;left:50%;transform-origin:center bottom;width:3px;border-radius:4px;background:white;box-shadow:0 0 8px 2px #48dcff;pointer-events:none;animation:patrolShot .29s ease-out both}
 @keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
 @media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
-#closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
-#closeLook .patrol{grid-template-areas:"head" "brief" "clock" "space" "reply" "tools" "footer"}
 #closeLook .patrol .clock{grid-area:clock;display:flex;align-items:center;gap:12px;color:#ffe39a;font-variant-numeric:tabular-nums}
 #closeLook .patrol .clock meter{flex:1;min-width:0;height:24px}
 #closeLook .patrol .clock button{font-size:.9em;padding:5px 10px;min-height:44px}
 #closeLook .patrol .start{grid-area:space;background:#091c3c;padding:1em;border:2px solid #477baf;border-radius:18px;display:grid;gap:10px}
 #closeLook .patrol .start button{min-height:48px}
-#closeLook .patrol footer:has(.next[hidden]){grid-template-columns:1fr}
 @media (max-height:740px){
  #closeLook .patrol{gap:7px}
  #closeLook .patrol .space button{--size:clamp(48px,9.2vh,66px)}
  #closeLook .patrol .space>div{padding:3px}
 }
-@media(orientation:landscape) and (max-height:600px){
- #closeLook .patrol{grid-template-areas:"head space" "brief space" "clock space" "reply space" "tools space" "footer space"}
- #closeLook .patrol .space button{--size:clamp(56px,21vh,82px)}
+
+#closeLook .patrol .next,#closeLook .patrol .exit.gold{
+ width:100%;min-height:clamp(52px,8vh,68px);padding:6px;font-size:1.2em;font-weight:800;
+ background:linear-gradient(#ffe794,#ffc54d);color:#101f37;border:2px solid #fff3bf;
+ box-shadow:0 4px #996122;border-radius:15px;touch-action:manipulation
+}
+#closeLook .patrol .next{grid-area:next}
+#closeLook .patrol .next:active{transform:translateY(2px);box-shadow:0 2px #996122}
+#closeLook .patrol .results{padding:8px 6px 16px;gap:5px}
+#closeLook .patrol .results section{text-align:center;color:#ffebaa;display:grid;gap:6px;justify-items:center}
+#closeLook .patrol .results section svg{width:clamp(54px,10vmin,82px);filter:drop-shadow(0 0 8px #fac6544a)}
+#closeLook .patrol .homeward{width:100%;max-height:95px}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .patrol .celebrate .returning{animation:patrolHome 1.35s var(--delay) ease-out both}
+ #closeLook .patrol .celebrate .rangeStar{animation:patrolStar .65s .25s ease-out both}
+ #closeLook .patrol .celebrate section:last-child .rangeStar{animation-delay:.8s}
+ @keyframes patrolHome{from{transform:translateX(-310px)}}
+ @keyframes patrolStar{from{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}to{transform:scale(1);opacity:1}}
 }

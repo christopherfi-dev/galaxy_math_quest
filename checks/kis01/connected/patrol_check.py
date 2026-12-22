@@ -65,6 +65,9 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state,reward):
     for i in range(6):
         assert state()['round']==i
         assert state()['timed'] and p.locator('.seconds').inner_text() in ('15 s left','14 s left','13 s left')
+        action=p.locator('.patrol .next')
+        assert action.inner_text()==('Finish the test' if i==5 else 'Finished! Next group')
+        assert action.bounding_box()['width']>=board.bounding_box()['width']-1
         total=sum(n%2 for n,b in group())
         counts.append(total)
         if not total:inspect('no-shot')
@@ -73,15 +76,23 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state,reward):
         advance()
         if i<5:assert state()['round']==i+1 and not state().get('mistake')
     assert sorted(counts)==[0,2,3,3,4,4]
-    assert state()['open'] and not state().get('tested') and len(state()['lit'])==16
+    assert state()['open'] and state().get('tested') and len(state()['lit'])==16
     assert all(state()['nums'][i]%2 for i in state()['lit'])
-    inspect('unlock');keep()
-    btn('Test cannons');p.wait_for_timeout(790);inspect('stars')
+    photo('homeward');p.wait_for_timeout(1700);inspect('stars')
+    assert '16 ODD targets hit' in board.inner_text() and '20 EVEN ships safe' in board.inner_text()
+    assert not p.locator('.patrol .next').is_visible()
     assert state()['tested'] and board.locator('.rangeStar').count()==2
     assert p.evaluate("S.cards.length===1&&S.cards[0].task==='drones'")
     btn('Collect my battle card');reward()
     p.reload(timeout=120000);reset();stand();touch('drones')
     assert p.evaluate('S.cards.length===1&&S.done.drones')
-    btn('Fire again');btn('Back to Launch Bay');stand()
+    inspect('revisit')
+    assert 'Fire again' not in p.locator('.patrol').inner_text()
+    btn('Practise again');btn('Play without a timer')
+    fire(1);btn('Back to Launch Bay');stand()
+    touch('drones');btn('Resume practice');btn('Play without a timer')
+    assert len(state()['practice']['lit'])==1 and state()['tested']
+    btn('Back to Launch Bay');stand()
+    assert p.evaluate('S.cards.length===1&&S.done.drones')
     assert p.evaluate('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
     print('Passed timed groups',counts,'and replay. Both stars, one card, no launch or part credit.')

@@ -15,7 +15,6 @@ const cast={
    ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
    ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
    ['What else needs testing?',()=>s.cannon?.tested?'“Two gold stars! You spotted the ODD targets and let our ships with EVEN codes fly past. You know when to hold your fire.”':
-     s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
      '“Our ships have EVEN codes. Practice targets have ODD codes. Try Weapons Coding in Launch Bay. Can you keep our ships safe?”'],
    ['Why 32 to 40 points?', '“Each cannon needs at least 16 points and can hold 20. They need equal power, so stop on an even total.”'],
    ['What should I watch?', ()=>s.cannonTrial?'“The wall gave both cannons power. Watch how the ship moves when you fire one, then both.”':'“Watch which way the ship turns when one cannon fires.”']],
@@ -108,8 +107,7 @@ function greet(){
        }
        if(racks.locked&&S.done.target){
          const back=[['Back to Nia',ask],['Leave',()=>{}]];
-         const line=s.cannon?.open?'The lane is clear. Test both cannons in Launch Bay to finish.':
-           'Our ships fly past the targets. Can I trust you to fire safely? Try Weapons Coding in Launch Bay.';
+         const line='Our ships fly past the practice targets. Can you hit the targets and keep our ships safe? Try Weapons Coding in Launch Bay.';
          return tSay('Nia says, “'+line+'”',[
            ['How can I tell them apart?',()=>tSay('“On my screen they all look like dots. Check the number each one sends. Our ships send EVEN codes. Only shoot the ODD ones. Those are targets.”',back)],
            ['Where do I go?',()=>tSay('“Go up to Shield Bay. Go right twice, then up to Launch Bay. Tap the practice cannons on the right.”',back)],

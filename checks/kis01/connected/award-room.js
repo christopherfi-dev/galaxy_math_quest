@@ -7,6 +7,9 @@ const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 function creditWeapons(){
+ // In the previous guest, open meant the cadet had already identified
+ // every target. The separate firing button added no further decision.
+ if(s.cannon?.open&&!s.cannon.tested){s.cannon.tested=true;save()}
  // Older guests may have restarted the wall after powering the model.
  const round=WallRules.restore(s.targetRound);
  const charged=round?.phase==='charged';
@@ -83,9 +86,7 @@ function nextStep(){
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
- if(s.room==='launch'&&!S.done.drones)return s.cannon?.open?
-   'Tap the green V on the right to test both cannons.':
-   'Tap the padlock on the right to start Nia’s safety test.';
+ if(s.room==='launch'&&!S.done.drones)return 'Tap the padlock on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
  if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. Tap your ship at the Arrival Dock to test them.';
  const lastEngine=S.kisLastPart==='Engine Core';

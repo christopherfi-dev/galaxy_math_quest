@@ -77,9 +77,10 @@ function mountRange(root,saved,{write,leave,check,progress}){
  <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●●</div><p><b>7 is odd.</b> One dot is left over.</p>
  <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●● &nbsp; <em>●</em></div>
  <p>Look at the last digit. An odd number ends in <b>1, 3, 5, 7 or 9</b>.</p></div>
+ <button class="gold next" hidden></button>
  <p role="status" class="reply"></p>
  <div class="tools"><button class="again" hidden></button><button class="pause"></button><button class="help">Help</button><button class="voice">Read to me</button></div>
- <footer><button class="exit">Back to Launch Bay</button><button class="gold next"></button></footer>`;
+ <footer><button class="exit">Back to Launch Bay</button></footer>`;
  const space=$('.space'),reply=$('.reply'),pause=$('.pause'),assist=$('.help'),read=$('.voice'),advance=$('.next');
  const current=()=>grid.groups[grid.round];
  const count=()=>'Group '+(grid.round+1)+' of '+grid.groups.length;
@@ -90,7 +91,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
  function say(line,warning=false){
    reply.textContent=line;reply.classList.toggle('warn',warning);
  }
- function render(shot=false){
+ function render(celebrate=false){
    freeze();silence();
    const won=grid.open&&grid.tested,award=won&&progress?.();
    const waiting=ready&&!help;
@@ -99,28 +100,27 @@ function mountRange(root,saved,{write,leave,check,progress}){
    $('.begin').textContent=left===limit?'Start timer':'Resume · '+Math.ceil(left/1000)+' s left';
    $('.clock').hidden=grid.open||help||waiting;
    $('.clock button').textContent=timed?'Turn timer off':'Use timer';
-   advance.hidden=waiting;
+   advance.hidden=waiting||won;
+   space.classList.toggle('results',!!won);
+   space.classList.toggle('celebrate',celebrate&&!paused);
    $('.again').hidden=!grid.open;
    $('.again').textContent=saved.practice?'Resume practice':'Practise again';
-   $('header span').textContent=won?'Passed':grid.open?'Unlocked':count();
+   $('header span').textContent=won?'Passed!':count();
    $('.brief').textContent=help?'Which numbers are odd?':won?
-    'Nia says, “Two gold stars! You hit both targets and let our ships fly home safely.”':
-    grid.open?'The lane is clear! Fire both cannons together to finish Nia’s safety test.':
-    waiting?'Nia says, “Our ships fly past the targets. Check each code first. ODD means a target. EVEN means one of our ships!”':
-    'Tap every ODD code. Let ships with EVEN codes pass.';
+    'Nia says, “You knew when to fire and when to wait. All our ships made it home!”':
+    waiting?'Nia says, “Our ships fly past the practice targets. Check the code before you fire. ODD means a target. EVEN means one of our ships.”':
+    'Tap every ODD target. Keep the EVEN ships safe.';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
    const pending=award?.pending;
-   advance.textContent=help?'Back to the test':won?'Fire again':'Test cannons';
+   if(help)advance.textContent='Back to the test';
    $('.exit').textContent=pending?'Collect my battle card':'Back to Launch Bay';
    $('.exit').classList.toggle('gold',!!pending);
-   advance.classList.toggle('gold',!pending);
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
-   if(waiting){say('Tap the ODD codes. Use the gold button to finish each group.');return}
-   if(grid.open){
-     space.innerHTML=rangePicture(grid,false,shot);
-     say(won&&award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:
-       won?'You passed Nia’s safety test!':grid.heldLast?'You let all six ships pass safely.':'All six groups are safe.');
+   if(waiting){say('Tap the ODD codes to fire. Tap Finished when you’re ready.');return}
+   if(won){
+     space.innerHTML=patrolResults(grid);
+     say(award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:'You passed Nia’s safety test!');
      return;
    }
    space.replaceChildren();
@@ -149,7 +149,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
          space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
-       notice='Hit! '+grid.nums[id]+' is odd. Only ships left? Tap “Let the rest pass”.';
+       notice='Hit! '+grid.nums[id]+' is odd. Check the other codes.';
        if(deadline)grid.remaining=Math.max(0,deadline-performance.now());
        write(grid);update();
        if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
@@ -158,7 +158,6 @@ function mountRange(root,saved,{write,leave,check,progress}){
    update();run();
  }
  function update(){
-   const hits=current().filter(id=>grid.lit.includes(id)).length;
    space.querySelectorAll('button').forEach((b,i)=>{
      const id=current()[i],hit=grid.lit.includes(id);
      b.classList.toggle('hit',hit);
@@ -166,9 +165,10 @@ function mountRange(root,saved,{write,leave,check,progress}){
      if(hit)b.setAttribute('aria-label',grid.nums[id]+' hit');
    });
    space.classList.toggle('retry',!!grid.mistake);
-   advance.textContent=grid.mistake?'Try this group again':hits?'Let the rest pass':'Let them pass';
+   advance.textContent=grid.mistake?'Try this group again':
+     grid.round+1===grid.groups.length?'Finish the test':'Finished! Next group';
    showTime();
-   say(grid.mistake||notice||'All EVEN codes? Tap “Let them pass”.',!!grid.mistake);
+   say(grid.mistake||notice||'All EVEN codes? Tap Finished without firing.',!!grid.mistake);
  }
  function begin(on){
    ready=false;grid.timed=timed=on;write(grid);render();
@@ -195,7 +195,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
  read.hidden=!speaker||!window.SpeechSynthesisUtterance;
  read.onclick=()=>{
    freeze();silence();reading=true;
-   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):ready?$('.start'):null,reply,advance.hidden?null:advance].filter(Boolean)
+   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):ready?$('.start'):grid.open?space:null,reply,advance.hidden?$('.exit'):advance].filter(Boolean)
     .map(el=>el.innerText.replace(/●/g,'')).join('. ');
    const voice=new SpeechSynthesisUtterance(words);voice.lang='en';voice.rate=.9;
    voice.onend=voice.onerror=()=>{if(read.current===voice){reading=false;run()}};
@@ -204,7 +204,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
  advance.onclick=event=>{
    silence();
    if(help){help=false;render();assist.focus({preventScroll:true});return}
-   if(grid.open){grid.tested=true;write(grid,true);render(true);return}
+   if(grid.open)return;
    if(!grid.mistake){showTime();if(grid.mistake)return}
    freeze();
    if(grid.mistake){
@@ -223,7 +223,8 @@ function mountRange(root,saved,{write,leave,check,progress}){
      notice=grid.heldLast?'You let all six ships in the last group pass safely!':
        'Our ships got through safely. Here comes the next group!';
      grid.round++;
-     if(grid.round===grid.groups.length)grid.open=true;
+     // The sixth safe group is the pass. Keep both flags for older guests.
+     if(grid.round===grid.groups.length)grid.open=grid.tested=true;
    }
    left=limit;delete grid.remaining;
    if(grid.open&&grid!==saved){
@@ -233,8 +234,32 @@ function mountRange(root,saved,{write,leave,check,progress}){
      delete saved.practice;
      grid=saved;
    }
-   write(grid,grid.open);render();
+   write(grid,grid.open);render(grid.open);
+   if(grid.open)$('h2').focus({preventScroll:true});
    if(!grid.open&&event.detail===0)space.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
  };
  render();return dispose;
+}
+
+// Each star reports a different decision from the completed exercise.
+function patrolResults(grid){
+ const numbers=grid.nums||[];
+ const targets=numbers.filter(n=>n%2===1).length;
+ const ships=numbers.length-targets;
+ const badge=label=>`<section><svg class="rangeStar" aria-hidden="true" viewBox="0 0 80 80">
+   <circle cx="40" cy="40" r="36" fill="#123550" stroke="#579ac7" stroke-width="2"/>
+   <path d="M40 6L50 27L73 30L56 47L60 70L40 59L20 70L24 47L7 30L30 27Z" fill="#ffd465" stroke="#ff982c" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M40 11L49 30L66 32L43 40L23 61L27 46L14 32L33 30Z" fill="#fff2ab"/>
+ </svg><strong>${label}</strong></section>`;
+ return `<svg class="homeward" aria-hidden="true" viewBox="0 0 400 70">
+   <path d="M-20 54Q95 54 187 35T359 35" stroke="#58b1d1" stroke-dasharray="6 7" fill="none"/>
+   <circle cx="354" cy="35" r="30" fill="#2676ab" stroke="#87f4ed" stroke-width="2"/>
+   <path d="M343 8L361 11L366 21L349 24L345 36L331 30L328 22ZM380 26L383 38L372 54L355 61L360 46L355 36Z" fill="#6de4b8"/>
+   <path d="M325 36Q286 67 354 44T382 27" stroke="#fbd696" stroke-width="4" fill="none"/>
+   ${[17,35,53].map((y,i)=>`<g transform="translate(${i===1?257:213} ${y})"><g class="returning" style="--delay:${i*.13}s">
+     <path d="M0 -3L-36 0L0 3Z" fill="#4ee9ff"/>
+     <path d="M2 -4L-2 -12L6 -12L18 -6Q29 -5 35 0Q29 5 18 6L6 12H-2L2 4Z" stroke="#06182e" stroke-width="2" fill="#f0f6fe"/>
+     <path d="M2 -4H10V4H2Z" fill="#ffa83f"/><path d="M18 -4Q30 0 18 4Z" fill="#146194"/>
+   </g></g>`).join('')}
+ </svg>${badge((targets||'All')+' ODD targets hit')}${badge((ships||'All')+' EVEN ships safe')}`;
 }
