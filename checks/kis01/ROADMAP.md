@@ -21,7 +21,7 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) is ready for Marc to read.
+**All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) now includes [Tess’s complete draft](#tess-in-the-old-store) for Marc to change before building.
 
 **Replay Emergency Power.** Walk right from Arrival Dock into Navigation Bay and down to Power Bay. Send the yellow crates if the lift is blocked. Tap the fan on the right. Check the story and batteries after life support starts. After all three Power tasks talk to Lamp Bot, choose a Power Module and walk up then left to fit it at the orange ship. [Review](../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries).
 
@@ -96,6 +96,77 @@ Keep several small mysteries that can cross in any order. A child can finish one
 - For a four to six exchange conversation, give the child a choice that changes the next question and something on a later visit. Let the child leave and return. In the proposal below, a private countdown stays private. Only Tess waves. If Tess invites the crew, others can remember the sounds. Both endings count equally.
 
 The Flying Pan is already part of Jo’s childhood. Adding Tess, Bo, their pretend flight and any reward still needs Marc’s review. No change to training, saves or ship progress.
+
+### Three stories and one Bag
+
+**Current Conductor draft for Marc to review.** This replaces the scope of the [earlier pitch](#earlier-flying-pan-pitch). Marc’s [item example](direction/README.md#collecting-things) and the [existing cast](connected/FIRST_DAY.md) anchor the stories. Only Tess and Bo would be new. The stories work in any order, including when a child skips one forever.
+
+1. **Tess wants to call the countdown.** Lou’s paper ship is one clue. The child can also follow the prints and find Tess in the Old Store without it. A quiet flight earns exactly the same as a crew flight. Tess alone remembers a private moment. Lou can remember being asked about the paper ship without knowing the ending.
+2. **Bo wants to make an engine sound real.** He practises beside a pipe in the Trophy Room. Pip hears it in Engine Bay and goes looking for a loose part. The sound stops when Bo takes a breath. Let the child hear that before anyone explains. Pip can be met first. He asks, “Did you hear that too?” No hint names Bo. Once the child knows, give them three ways to help.
+   - Tell Pip it was Bo. Pip goes to talk to him. Bo later says, “I wish you’d asked me first.” The child can apologise. Pip remembers who solved it.
+   - Keep Bo’s name private. Show Pip where the sound travels. Pip stops checking the engine. Bo finds a quieter place and thanks the child next time.
+   - Go with Bo. Bo tells Pip himself. Pip invites him to make the sound for a model engine. On return the child can hear them trying it together.
+
+   No lie about a real fault, broken equipment or effect on Engine training. Only if Bo has met the child may Tess invite him. In a crew flight after the pipe mystery he makes the sound away from the pipe. Neither story resolves the other.
+3. **Bea wants a turn at the wheel.** Protect the existing three children and four mugs. Keep the choice to ask Jo or Bea about the old picture after noticing it. No Tess line, Bo line, Bag label, reward or new artwork reveals the photographer. Keep the decision to offer to take a picture, set the timer together or come back. The new picture puts Bea at the wheel beside the cadet. Jo remembers. Preserve both pictures and completed saves.
+
+**Reward recommendation for Marc.** One battle card once per completed story, whichever ending the child chooses. Neither ending earns a bonus. The same Tess card must preserve her privacy. A child who already took Bea’s new picture should receive equal credit without repeating the story. Check prior awards before adding anything. Keep Jo’s moon card as a separate personal choice, both secret cards, the 15 tasks, Lucky Draw and fitted parts. No battle rules change.
+
+### Tess in the Old Store
+
+**Full proposed dialogue.** The child sees two chairs facing Earth. A paper ship sticks out from under one. A voice behind it says, “Five, four, three, two…” Then silence. Touching the curtain or photograph still works independently. The pretend radio is made of cardboard.
+
+**1. Tess** — “Oh! Did you hear me?”
+
+- “Why did you stop at two?” → “After one I have to say ‘Lift off!’ What if my voice squeaks?”
+- “Is this your ship?” → “I found these chairs. I made the radio out of a box. I can count down until someone listens.”
+- If the child has seen Lou’s note, “Did you write ‘Can I fly too?’” → “Yes. I folded that ship. It’s easier to write it than to ask.”
+
+**2. Tess** — “I want to be the one who says ‘Lift off!’”
+
+- “Can I fly with you?” → “Yes! You steer. I’ll use the radio.”
+- “Shall I say it with you?” → “Yes, please. Then I’ll hear your voice too.”
+
+**3. Tess** — “I’m ready to try. We could play here or ask some friends to join us.”
+
+- “Just us?” → “Yes. Let’s keep this flight between us.”
+- “Would you like a crew?” → “Yes! I’ll call them when we’re ready.” Tess adds, “I’ll ask Lou.” Lou is available even if the boot is missing. If the child knows Bo, Tess adds, “I’ll ask Bo to make the engine sound.” Nobody has been called yet.
+
+**4. Tess** — “How will I know when to start?”
+
+- “Watch my hand. I’ll wave.” → “I’ll watch you. Let’s count down.”
+- “I’ll tap the chair twice.” → “Like this? Tap, tap. I’m ready.”
+
+**5.** For a crew flight Tess calls, “Come in, crew!” Lou comes in quietly. Bo joins if known. For a private flight the two chairs stay just as they were. The child counts, “Three, two, one…”
+
+- If they chose a wave, “Wave to Tess.” If they chose taps, “Tap twice.” The chosen action happens on screen. If they offered to speak together, the action says “Wave and say ‘Lift off!’” or “Tap twice and say ‘Lift off!’” Both voices say “Lift off!” Otherwise Tess says it on her own.
+- “Give her a moment.” → “Thanks. Let’s try again.” Return to the count with the same crew and cue. Nobody enters twice.
+
+Paper stars slide past the chairs. The real ship stays at the dock.
+
+- **Private.** Tess whispers, “We did it. That’s our secret signal now.” She repeats the wave or taps. On return she gives the same signal. Nobody else mentions the flight.
+- **Crew.** Lou stomps after the call, using the recovered boot if available. Bo adds a rumble if present. Tess says, “Did you hear that? They waited for me!” Later Lou says, “I was ready to stomp. Then I saw Tess watching your hand!” or “I waited for those two taps!” Bo only remembers if present.
+
+At every choice, “I’ll come back.” → “I’ll save your seat.” Save the last choice. On return Tess says, “Ready to try again?” “I’ll come back” → “I’ll save your seat.” “Yes” resumes the unfinished exchange. “Let’s change the plan” returns to 2 before anyone has been called. After the crew enters, only resume or leave. No repeated audience, public hints or duplicate prize on reload. No speech input required.
+
+### Collecting and exploring
+
+**One Bag.** [Current sorting](../../mechanics/world.js) already prioritises known requests in the current world. [KIS](connected/connect.js) applies it to mustard. Keep that order, then ordinary local items, then things from other worlds. Keep discovery order within each group. No new tabs for now. Add a small coloured star and words like “Kit asked for this” only when the child knows. No reliance on colour alone. Remove the marker when the request ends. Keeping an object, walking away or cancelling a handover does not give it away.
+
+- **Ordinary finds.** Try a striped pencil in Survey and a spare button in the Dining Hall. Take, leave, inspect and keep. Some finds can vary between cadets. Save their locations so a return visit makes sense. Keep story objects in reliable places.
+- **Something for later.** A worn luggage tag with a tiny island in Navigation could matter on another world. For now the child can inspect it and wonder. No star, destination or implied job. Keep its identity across visits.
+- **A known use.** Find mustard in the fridge before or after asking Kit about lunch in Survey. Meeting Kit alone reveals nothing. Share it and Kit offers the blue string from the wrapper. Ask about the knot instead and the same string is available. Never duplicate it. The Bag must never suggest the magnet combination in advance.
+- **An experiment.** The locker magnet can lift a clipped card in Shield Bay for the Navigation drawer. At the deeper drain it stops short. String alone slips. Join them to reach the steel cup key for the Trophy Room in Launch Bay. Show a glint and a ripple until close inspection. Keep the moon card route available without a conversation with Bo.
+- **Another way through.** Keep the poster switch in Shield Bay, the loose crate at Arrival, the Crawl Tunnel and the Old Store ladder back to Survey. Preserve the public walk through Dining. The boot, photo, locker and shortcut stay usable in old saves.
+
+### Walk before painting
+
+1. Review Tess’s words and outcomes with Marc. No build until he agrees. Then try Tess alone with existing scenery, a paper ship and temporary cues. Leave Bo out until his turn. Walk from Arrival through the tunnel and back by Survey. Try Lou first and Tess first, including a save where Lou already found the boot.
+2. Check the other route through Dining to Survey and back to Shield. Try mustard first, Kit first, refusing, joining, untying, a wrong target, dropping out and returning. Keep the 15 tasks playable with every story skipped. Check progress, cards, animations, parts and old photos across reloads.
+3. Use a fresh AI player with no code, answers or hints. Check iPad portrait and landscape first, then phones. Fix problems. Give Marc the link and directions and wait for his play report. Repeat separately for Bo and the existing Bea story. Record pupil play separately.
+4. After each walk works, prepare Gemini batches as one ZIP per batch in Drive and GitHub. First cover the Old Store, tunnel and paper ship, then the drains, Trophy Room and pipe, then remaining room details. Reuse the Dining Hall. Keep chairs, doors, finds, people and changing props separate from backgrounds. Include empty and collected states, Bag pictures, speaking poses and both signals. Walk both ways with the paintings. Check feet, paths, readable choices and small targets on iPad and phone.
+
+### Earlier Flying Pan pitch
 
 **The Flying Pan · Proposal for Marc to change before building**
 

@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-[Both chat records](../../kis01/archive/README.md#chat-total-and-chat-total-3) · [Conductor decision](../../kis01/ROADMAP.md#conductor-decision-for-discussion). Separate optional mysteries can overlap. Marc is reviewing the design before any build.
+[Both chat records](../../kis01/archive/README.md#chat-total-and-chat-total-3) · [Conductor decision](../../kis01/ROADMAP.md#conductor-decision-for-discussion). Separate optional mysteries can overlap. Marc is reviewing [Tess’s dialogue](../../kis01/ROADMAP.md#tess-in-the-old-store) and the [Bag](../../kis01/ROADMAP.md#collecting-and-exploring) before any build.
 
 **22 December 2026 · [All 15 tasks approved](../REVIEW_LOG.md#all-15-kis-tasks-approved)** · Marc tried Emergency Power. [Secret people and side quests](../../kis01/ROADMAP.md#secret-people-and-side-quests) is now at proposal stage. Wait for Marc before building. The Energy Grid cargo ship question stays open.
 

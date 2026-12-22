@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## Three stories and one Bag
+
+From [5a6a1837](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5a6a1837d3c6e82bf75197cc77c24e89518db6ac). [Marc’s item idea](../direction/README.md#collecting-things) · [Conductor draft and earlier pitch](../ROADMAP.md#three-stories-and-one-bag) · [Tess’s words](../ROADMAP.md#tess-in-the-old-store). Checked the existing mustard ordering, separate string route, crew photo and shortcut against the source. One Bag keeps the connection hidden until the child discovers it. Selected three overlapping stories for discussion. Kept the private ending private and gave Bo a way to solve the noise problem without exposing him. Rewards still proposed. No code, build, images or play tests.
+
 ## Chat total and Chat total 3
 
 At [c3d71414](https://github.com/christopherfi-dev/galaxy_math_quest/commit/c3d714148e1858f46e6f6a88dcb1a0653f9e8ce7) both Google Docs already had public copies. Compared the text, added the original titles and restored the cut-off ending in [Chat total](../../tally07/CONVERSATION.md) and the closing exchange in [Chat total 3](../direction/CONVERSATION.md). Kept the privacy edits and left the originals in Drive. [Marc’s direction](../direction/README.md#how-the-stories-connect) · [Conductor decision](../ROADMAP.md#conductor-decision-for-discussion). Discussion only. No game changes or play tests.

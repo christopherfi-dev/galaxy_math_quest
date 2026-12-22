@@ -278,3 +278,13 @@ Marc tried the revised Emergency Power screen after the story and question were 
 In [Chat total](../../tally07/CONVERSATION.md), Marc wanted “multiple ways of talking to somebody” and for people to remember the conversation. In [Chat total 3](CONVERSATION.md), he described a mystery “you might solve might not” and the choice to bring a favourite card back to its owner.
 
 [Conductor decision](../ROADMAP.md#conductor-decision-for-discussion) · Let the stories overlap while each has its own ending. That way a child can follow a question they care about, leave and see later that someone remembers. Marc wants to shape the design before any build. The proposed new characters and reward remain open.
+
+## Collecting things
+
+“Items. We shoud be able to collect them. Some may be random. Some may be are a future quest.”
+
+“Like the mustard leading to a piece of string I suggested to one”
+
+In [Chat total 3](CONVERSATION.md), Marc wanted items for the current location near the top. He suggested tabs or colour when a child discovers who wants an object. The [Conductor’s choice](../ROADMAP.md#collecting-and-exploring) keeps one Bag. Prioritise items only when the child knows the connection. This protects the pleasure of finding a use for an ordinary object later.
+
+Marc invited the Conductor to accept or reject Claude’s suggestions. [Three stories](../ROADMAP.md#three-stories-and-one-bag), [Tess’s dialogue](../ROADMAP.md#tess-in-the-old-store) and the proposed rewards are for discussion. No story or new card has Marc’s approval yet.

@@ -111,4 +111,4 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 Read the files, then tell me in under ten lines where we are. I approved Emergency Power with “Ok. It works”. That makes 15 of 15. The playable version is https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d
 
-Start with my response to The Flying Pan proposal under Secret people and side quests in ROADMAP.md. If I have not replied, show me the short version and wait. Do not build until I have reviewed it. Keep the better disguised drain finds in the proposal. Cargo ship practice in Shield’s Energy Grid stays optional until I decide otherwise. Prioritise iPad in both orientations and keep the phone link.
+Start with my response to “Three stories and one Bag” and “Tess in the Old Store” in ROADMAP.md. If I have not replied, show me Tess’s choices and wait. Do not build until I agree. Keep the better disguised drain finds in the proposal. Cargo ship practice in Shield’s Energy Grid stays optional until I decide otherwise. Prioritise iPad in both orientations and keep the phone link.
