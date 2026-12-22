@@ -1247,7 +1247,6 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
 #closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
 #closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
-#closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
 #closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
 #closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
 #closeLook .sr .sr-gauge[hidden]{display:none}
@@ -1263,11 +1262,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
 @media(prefers-reduced-motion:no-preference){
  #closeLook .sr-gauge i{transition:width .6s ease}
- #closeLook .sr-impact{animation:srStrike .86s ease-in both}
- #closeLook .sr-bounce{animation:srGlow .5s ease-out both}
  #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
- @keyframes srStrike{0%{opacity:0;transform:translateY(-65px)}28%{opacity:1;transform:translateY(1px)}55%{opacity:1;transform:translate(16px,-17px)}100%{opacity:0;transform:translate(48px,-70px)}}
- @keyframes srGlow{0%,100%{opacity:0}35%{opacity:1}}
  @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
 }
 @media(max-width:740px),(max-aspect-ratio:9/10){
@@ -27655,9 +27650,19 @@ function repairPicture(m,action=''){
    <path d="M-17 -6L-7 -16L9 -15L2 -10L-10 -3Z" fill="#ebba85"/>
    <ellipse cx="6" cy="0" rx="8" ry="6" fill="#665365"/><circle cx="-7" cy="6" r="3" fill="#51425b"/>
  </g>`;
- const strike=action==='test'?Array.from({length:5},(_,i)=>`<g transform="rotate(${(i+.5)*72} 210 200)">
-  <g class="sr-impact" style="animation-delay:${i*.12}s">${rock(210,9,.72)}</g>
-  <path class="sr-bounce" style="animation-delay:${i*.12+.25}s" d="M183 28Q210 34 237 28" fill="none" stroke="#fffbc6" stroke-width="9" stroke-linecap="round"/></g>`).join(''):'';
+ const testing=action==='test';
+ const passed=m.phase==='tested'&&!testing;
+ // Leave a clear mark outside each tested section without covering its number.
+ const marks=testing||passed?cellsForTest():'';
+ function cellsForTest(){
+   return m.levels.map((_,i)=>{
+     const [x,y]=coord(188,(i+.5)*Math.PI*2/sections).split(' ');
+     return `<g class="sr-pass" opacity="${passed?1:0}" transform="translate(${x} ${y})">
+       <circle r="13" fill="#90ffd6" stroke="#083a47" stroke-width="3"/>
+       <path d="M-6 0l4 4 8-9" stroke="#06344a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>`;
+   }).join('');
+ }
  return `<svg class="sr-dial ${action==='send'?'sr-charge':''}" viewBox="0 0 420 400" role="group" aria-label="Shuttle 3 and its five shield sections">
  <defs>
   ${[['blue','#205b86','#11395d'],['weak','#9c3f44','#512339'],['held','#ffe795','#ffb84e'],['full','#127969','#113d50'],['stone','#c09471','#594462'],['fin','#5fd7e6','#20618e']].map(([id,a,b])=>`<linearGradient id="sr-${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
@@ -27665,9 +27670,10 @@ function repairPicture(m,action=''){
   <radialGradient id="sr-cabin" cx=".3" cy=".15" r=".9"><stop stop-color="#d4ffff"/><stop offset=".32" stop-color="#54cedf"/><stop offset="1" stop-color="#113664"/></radialGradient>
   <radialGradient id="sr-glow"><stop stop-color="#143d5c"/><stop offset=".76" stop-color="#0b1a36"/><stop offset=".88" stop-color="${light}" stop-opacity=".26"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient>
  </defs>
+ <g class="sr-orbit">
  <circle cx="210" cy="200" r="200" fill="url(#sr-glow)"/>
  <circle cx="210" cy="200" r="187" fill="none" stroke="${light}" stroke-dasharray="1 7" stroke-width="3" opacity=".55"/>
- ${rock(45,47,.85)}${rock(74,23,.36)}${rock(371,331,.67)}${rock(395,297,.32)}${rock(363,69,.44)}
+ ${testing||passed?'':`${rock(45,47,.85)}${rock(74,23,.36)}${rock(371,331,.67)}${rock(395,297,.32)}${rock(363,69,.44)}`}
  ${cells}
  <g aria-hidden="true" pointer-events="none">
  <circle cx="210" cy="200" r="89" fill="#081931" stroke="#4e7898" stroke-width="2"/>
@@ -27688,8 +27694,105 @@ function repairPicture(m,action=''){
   <path d="M-20 27H20" stroke="#e67334" stroke-width="8"/>
   <text x="0" y="14" font-size="20" font-weight="900" font-family="system-ui" text-anchor="middle" fill="#193554" stroke="none">03</text>
  </g></g>
- ${strike}
+ <g aria-hidden="true" pointer-events="none">
+ ${marks}
+ ${testing?shieldRocks():''}
+ </g></g>
  </svg>`;
+}
+
+// A different approach angle, size, spin and silhouette for each impact.
+// Sector 0 starts at twelve o'clock. Alternate sides to make each hit distinct.
+const shieldStrikes=[
+ {sector:4,angle:-41,r:19,drift:49,spin:136},
+ {sector:1,angle:115,r:16,drift:-58,spin:-178},
+ {sector:3,angle:239,r:21,drift:46,spin:147},
+ {sector:0,angle:42,r:17,drift:-42,spin:-112},
+ {sector:2,angle:170,r:22,drift:68,spin:193}
+];
+function shieldRocks(){
+ return shieldStrikes.map(({angle,r,sector},i)=>{
+   const outline=Array.from({length:10},(_,k)=>{
+     const t=k*Math.PI/5,rad=19+2*Math.sin(3*t+i*2);
+     return (rad*Math.sin(t)).toFixed(1)+','+(-rad*Math.cos(t)).toFixed(1);
+   }).join(' ');
+   return `<g class="sr-strike" transform="rotate(${angle} 210 200) translate(210 26)">
+     <g class="sr-flight" opacity="0">
+       <path class="sr-trail" d="M-13 0L-3 -43L0 -30L5 -68L13 0Z" fill="#ffac53" opacity=".65"/>
+       <g class="sr-spin"><g transform="scale(${r/20})">
+         <polygon points="${outline}" fill="url(#sr-stone)" stroke="#ffbb68" stroke-width="2"/>
+         <path d="M-15 -7L-6 -16L8 -16L1 -10L-10 -3Z" fill="#ffda99"/>
+         <path d="M-15 5L-2 12L13 7L7 15L0 18L-12 13Z" fill="#4d364b"/>
+         <ellipse cx="6" cy="-1" rx="7" ry="5" fill="#573e48"/>
+         <circle cx="-7" cy="5" r="${3+i%3}" fill="#70505a"/>
+       </g></g>
+     </g>
+     <g class="sr-flare" opacity="0">
+       <path d="M-54 9Q0 -9 54 9" fill="none" stroke="#ffee91" stroke-width="9" stroke-linecap="round"/>
+       <path d="M-32 0L-10 -6L-9 -24L0 -10L17 -30L11 -7L34 -4L12 4L2 19L-7 5Z" fill="#fffbea"/>
+       ${[-71,-48,-19,11,42,69].map((a,j)=>`<path transform="rotate(${a})" d="M0 -25v-${9+(j*7+i)%13}" stroke="${j%2?'#fff':'#ffc86a'}" stroke-width="4" stroke-linecap="round"/>`).join('')}
+     </g>
+   </g>`;
+ }).join('');
+}
+
+function runShieldTest(svg,onHit,finish){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const orbit=svg.querySelector('.sr-orbit');
+ const plates=svg.querySelectorAll('.sr-plate'),marks=svg.querySelectorAll('.sr-pass');
+ const hits=Array.from(svg.querySelectorAll('.sr-strike'),(group,i)=>({
+   ...shieldStrikes[i],flight:group.querySelector('.sr-flight'),spinNode:group.querySelector('.sr-spin'),
+   trail:group.querySelector('.sr-trail'),flare:group.querySelector('.sr-flare'),counted:false
+ }));
+ const attr=(el,key,value)=>el.setAttribute(key,String(value));
+ const step=reduced?510:830,first=reduced?250:900;
+ const last=first+step*(hits.length-1);
+ let elapsed=0,previous,frame;
+ function tick(now){
+   // Pause with a background tab. Do not skip an impact on a slow phone.
+   if(previous!==undefined)elapsed+=Math.min(80,now-previous);
+   previous=now;
+   if(!reduced){
+     const zoom=Math.min(1,elapsed/340,(last+950-elapsed)/340);
+     attr(orbit,'transform',`translate(210 200) scale(${1-.31*Math.max(0,zoom)}) translate(-210 -200)`);
+   }
+   hits.forEach((hit,i)=>{
+     const t=elapsed-first-i*step;
+     if(t< -610 || hit.done)return;
+     const {sector,r,drift,spin,flight,spinNode,trail,flare}=hit;
+     const plate=plates[sector],mark=marks[sector];
+     if(t>=0&&!hit.counted){
+       hit.counted=true;
+       attr(plate,'fill','#198b76');
+       onHit(i+1);
+     }
+     if(reduced){
+       if(hit.counted){attr(mark,'opacity',1);hit.done=true}
+       return;
+     }
+     // The component along the rim continues. The outward component
+     // reverses at contact, with a small loss of speed on the rebound.
+     const u=t/540,dx=drift*u,dy=-r-3-Math.abs(u)*(t<0?132:114);
+     attr(flight,'transform',`translate(${dx} ${dy})`);
+     attr(flight,'opacity',Math.max(0,Math.min(1,(610-Math.abs(t))/140)));
+     attr(trail,'transform',`rotate(${Math.atan2(-drift,t<0?132:-114)*180/Math.PI})`);
+     attr(spinNode,'transform',`rotate(${spin*u})`);
+     if(t>=0){
+       const f=Math.min(1,t/460);
+       attr(flare,'opacity',1-f);
+       attr(flare,'transform',`scale(${.65+f*.95})`);
+       attr(plate,'fill',t<200?'#287eae':t<400?'#168b80':'url(#sr-full)');
+       attr(plate,'stroke',t<400?'#ffe886':'#83ffcd');
+       attr(plate,'stroke-width',t<400?6:2);
+       attr(mark,'opacity',Math.max(0,Math.min(1,(t-220)/130)));
+       if(t>=610)hit.done=true;
+     }
+   });
+   if(elapsed>=last+(reduced?450:950))finish();
+   else frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+ return ()=>cancelAnimationFrame(frame);
 }
 
 function mountRepair(root,state,{write,leave,replay,check}){
@@ -27698,7 +27801,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const each=left/R.sections, extra=missing/R.sections, limit=full/R.sections;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
- let help=false,readingTimer;
+ let help=false,readingTimer,cancelTest;
  const radioPhase=()=>state.phase==='report'||state.phase==='radio';
  const stop=()=>audio?.cancel();
  const wording={
@@ -27821,10 +27924,27 @@ function mountRepair(root,state,{write,leave,replay,check}){
    }
    else if(state.phase==='balance')R.undo(state);
    else if(prev==='tested'&&replay)return replay();
-   else if(R.complete(state))R.test(state);
+   else if(R.complete(state)){
+     // The repair has already earned the card. Keep the test optional,
+     // and only report the result once all five rocks have been stopped.
+     main.disabled=true;main.textContent='Testing…';
+     $('.sr-context').textContent='Rocks are heading for Shuttle 3!';
+     $('h3').textContent='Watch each section of the shield.';
+     msg.textContent='';
+     $('.sr-scene').innerHTML=repairPicture(state,'test');
+     cancelTest=runShieldTest($('.sr-dial'),n=>{
+       msg.textContent=n+' of 5 rocks stopped.';
+     },()=>{
+       cancelTest=null;
+       R.test(state);
+       if(prev!==state.phase)write(state,true);
+       draw();
+     });
+     return;
+   }
    write(state,prev!==state.phase);
    if(prev===state.phase&&R.entry(state)){note();return}
-   draw(state.phase==='tested'?'test':state.phase==='fixed'?'send':'');
+   draw(state.phase==='fixed'?'send':'');
  }
  main.onclick=act;
  function select(i){
@@ -27942,7 +28062,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
        (phase==='fixed'?`5 × ${extra} = ${missing}</span><span>${each} + ${extra} = ${limit}`:`${each} + ${extra} = ${limit}</span><span>5 × ${limit} = ${full}`)+'</span></div>';
      note();
    }
-   if(action==='test')msg.textContent='All five sections stopped the rocks.';
+   if(phase==='tested')msg.textContent='All five sections stopped the rocks.';
  }
  root.onkeydown=e=>{
    if(help||!R.entry(state))return;
@@ -27954,7 +28074,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  };
  draw();
  requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
- return ()=>{clearTimeout(readingTimer);stop()};
+ return ()=>{clearTimeout(readingTimer);cancelTest?.();stop()};
 }
 
 // The loose cells belong to D. A plan can move them, never create more.
