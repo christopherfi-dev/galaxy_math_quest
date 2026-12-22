@@ -6,10 +6,12 @@ Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`.
 
 ## 22 December 2026 · Sal’s flight log
 
-[Marc’s report](../direction/README.md#sals-flight-log--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#sals-flight-log) · [Previous guest](2026-12-22-fuel/KIS-Cadet.html) · [Revised guest](2026-12-22-fuel-log/KIS-Cadet.html) at [d47207f9](https://github.com/christopherfi-dev/galaxy_math_quest/commit/d47207f9a1008b4c5946148c805e1b7250e5256f)
+[Marc’s report](../direction/README.md#sals-flight-log--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#sals-flight-log) · [Previous guest](2026-12-22-fuel/KIS-Cadet.html) · [First revision at d47207f9](https://github.com/christopherfi-dev/galaxy_math_quest/commit/d47207f9a1008b4c5946148c805e1b7250e5256f)
 
 - A route can fail because the ship needs more fuel. Keep the number of units short beside the reason. Compare [Coral before](2026-12-22-fuel-log/coral/before.jpg), [Coral after](2026-12-22-fuel-log/coral/land-320.jpg) and the [two results](2026-12-22-fuel-log/coral/log.jpg).
 - Run [build.py](2026-12-22-fuel-log/build.py), [coral.py](2026-12-22-fuel-log/coral.py) and [test.py](2026-12-22-fuel-log/test.py) with `--final`. [Phone and iPad dimensions](2026-12-22-fuel-log/coral.log) · [Full chart](2026-12-22-fuel-log/final.log) · [76 checks](2026-12-22-fuel-log/unit.log). The [practice export](2026-12-22-fuel-log/demo/Fuel.html) and [checks](2026-12-22-fuel-log/demo.log) use the same simulator through `navigation/fuel/bench.py` and `navigation/fuel/check.py`.
+- [Fresh AI play](2026-12-22-fuel-log/visit/observations.md) · [Final guest](2026-12-22-fuel-log/KIS-Cadet.html) at [6b300e9d](https://github.com/christopherfi-dev/galaxy_math_quest/commit/6b300e9d1fb9fcf53f91c2b33c6028a293e28552). The player understood both log choices. The [tablet cross](2026-12-22-fuel-log/coral/short-1024.jpg) is larger. Both the saved chart and the standalone motion checks passed again.
+- [Pages 8a91c03](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8a91c032cac85ecaa30eb7799341270bf4dc1900) · [Deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51024688764) · [Byte match and offline phone launch](2026-12-22-fuel-log/route.log). Only `docs/kis-dev/index.html` changed. The workspace proxy blocked direct HTTP access with 403.
 
 ## 22 December 2026 · Fuel Calculation
 
