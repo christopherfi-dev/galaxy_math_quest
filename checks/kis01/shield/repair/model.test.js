@@ -146,3 +146,53 @@ test('Older keypad saves keep the digit. Bad drafts leave the original 60 and 35
  }
  assert.equal(R.restore({...old,digits:''}).method,'choose');
 });
+test('all guest plans stay stable, with distinct practice, wrong attempts and either method',()=>{
+ const mat=require('../../connected/mat-model.js').fresh();
+ const variants=new Set();
+ for(let i=0;i<5;i++)for(let j=0;j<6;j++){
+   const draws=[i/5,j/6];
+   let m=R.newGuest(()=>draws.shift());
+   const restore=()=>{
+     const copy=R.restore(JSON.parse(JSON.stringify(m)));
+     assert.deepEqual(copy,m);
+     m=copy;
+   };
+   restore();
+   const {left,full}=m, missing=full-left;
+   assert.notEqual(missing,mat.total);
+   const low=m.levels.indexOf(Math.min(...m.levels));
+   variants.add([low,left,full].join());
+   R.touch(m,(low+1)%5);assert.equal(m.phase,'find');
+   R.touch(m,low);
+   for(let k=0;k<4;k++){
+     R.touch(m,m.levels.indexOf(Math.max(...m.levels)));
+     restore();
+     R.touch(m,low);
+     assert.equal(R.sum(m.levels),left);
+   }
+   assert.equal(m.phase,'order');
+   enter(m,missing-1);assert.equal(m.phase,'order');
+   enter(m,missing);assert.equal(m.phase,'share');
+   enter(m,full/5);
+   assert.equal(m.phase,'share');
+   assert.ok(m.notice.includes(full/5+' is full'));
+   R.method(m,'tap');
+   R.touch(m,low);restore();
+   const typed=R.restore(m);
+   R.method(typed,'number');
+   enter(typed,missing/5);assert.equal(typed.phase,'fixed');
+   for(let k=1;k<missing;k++)R.touch(m,(low+k)%5);
+   R.submit(m);assert.equal(m.phase,'fixed');
+   assert.deepEqual(typed,m);
+   assert.equal(R.sum(m.levels),full);
+   restore();R.test(m);restore();
+ }
+ assert.equal(variants.size,30);
+});
+test('a version 1 draft without totals reopens on the original 60 to 95 repair',()=>{
+ const m=share();
+ R.touch(m,3);
+ const {left,full,...draft}=m;
+ assert.deepEqual(R.restore(draft),m);
+ assert.deepEqual(R.restore({...m,full:100}),R.fresh());
+});

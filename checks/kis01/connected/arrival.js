@@ -76,7 +76,7 @@ function inspectSharing(){
  say(S.done.calib?'You’ve already helped Shuttle 3. You can practise sharing tokens on the mat for fun.':
    'You can practise sharing tokens on the mat. Repairing Shuttle 3 counts as one Shield task.',[
    [action,openMat,true],
-   ['See a practice question',()=>say('Your shield has five sections. If you share 35 tokens equally, how many tokens go on each section?',[
+   ['See a practice question',()=>say('Your shield has five sections. If you share '+mat.total+' tokens equally, how many tokens go on each section?',[
      ['Back',inspectSharing],leave])],
    [S.done.calib?'Check Shuttle 3':'Help Shuttle 3',inspectPad],leave]);
 }

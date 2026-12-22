@@ -20,8 +20,8 @@ const key=shareOnly?'kis-shuttle-sharing-01':'kis-shuttle-repair-01';
 function newRound(offset=0){
  const m=ShuttleRepair.fresh(offset);
  if(shareOnly){
-   m.phase='share';m.levels.fill(ShuttleRepair.left/ShuttleRepair.sections);
-   m.reserve=ShuttleRepair.missing;
+   m.phase='share';m.levels.fill(m.left/ShuttleRepair.sections);
+   m.reserve=m.full-m.left;
  }
  return m;
 }

@@ -90,3 +90,23 @@ test('a completed shipment cannot be altered from the review',()=>{
  enter(m,30);assert.ok(m.loaded);
  const previous=C.restore(m);C.toggle(m,9);C.key(m,'9');C.weigh(m);assert.deepEqual(m,previous);
 });
+
+test('each guest rotation keeps the same star gate and eleven valid loads',()=>{
+ const deals=new Set();
+ for(let offset=0;offset<9;offset++){
+   const lift=C.cargoManifest(offset);
+   deals.add(JSON.stringify(lift.crates));
+   assert.deepEqual(lift.required,[5,7]);
+   let count=0;
+   for(let mask=0;mask<2048;mask++){
+     const ids=lift.crates.map((_,i)=>i).filter(i=>mask&(1<<i));
+     if(!lift.ready(ids))continue;
+     const m=lift.restore({load:ids,total:'30'});
+     lift.weigh(m);
+     assert.equal(m.loaded,true);
+     count++;
+   }
+   assert.equal(count,11);
+ }
+ assert.equal(deals.size,9);
+});

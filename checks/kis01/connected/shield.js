@@ -1,9 +1,9 @@
 // Local equipment practice. Neither device requires the other or a companion.
-// The four arrays stay in the same order as the flight-school study.
+// Deal once per guest. Saved drills without a variant keep the original numbers.
 const drills=s.shieldPractice??={
- battle:{step:0,digits:''},grid:{step:0,digits:'',moves:[]}
+ battle:AsteroidField.draw(),grid:BackupGrid.draw()
 };
-const formations=AsteroidField.waves;
+const formations=AsteroidField.sequence(drills.battle);
 drills.battle=AsteroidField.restore(drills.battle);
 let stopField;
 function openField(){
@@ -39,7 +39,7 @@ function openBackup(){
      drawFurniture('shield',host.engine.roomEls.ks_shield);
      if(m.step===3){
        creditShield();
-       lines=[...lines.slice(-3),{text:m.job===1?'Cargo ship ready. All 24 cells are working.':'Backup on. All 12 shield cells are working.'}];
+       lines=[...lines.slice(-3),{text:(m.job===1?'Cargo ship ready.':'Backup on.')+' All '+BackupGrid.spec(m).total+' cells are working.'}];
        drawLog();
      }
    }
@@ -60,7 +60,7 @@ function shieldFace(id){
    if(i===3&&j.step===3)return path('M36 83L46 91L63 73','none','#8cffcf',5);
    if(i===3&&j.step)return path('M12 82H37L42 76L49 91L56 79L62 84H88','none',red,3);
    const base=BackupGrid.spec(j).base,n=BackupGrid.count(j,i);
-   const pitch=j.job===1?Math.min(10,80/n):13;
+   const pitch=Math.min(j.job===1?10:13,80/n);
    return rect(7,y,86,18,'#335572',3,blue,1)+many(n,k=>rect(11+k*pitch,y+3,pitch-2,12,k<base?ice:sun,2,ink,1));
  });
 }
@@ -73,7 +73,7 @@ function inspectShield(id){
      ['See my first plan',openBackup],leave]);
  }
  if(!rocks&&j.job===1){
-   return say(done?'“All 24 cells are working. We can take off!”':
+   return say(done?'“All '+BackupGrid.spec(j).total+' cells are working. We can take off!”':
      j.step===2?'The cargo crew has your plan. Ready to set the dial?':
      j.step===0?'The cargo crew needs a count of all the shield cells.':'The cargo ship is waiting for your backup plan.',[
      [done?'Look back':'Keep practising',openBackup,true],leave]);

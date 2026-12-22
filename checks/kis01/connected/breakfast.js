@@ -39,12 +39,12 @@ function breakfastPlan(){
  }
  r.spots.push({id:'breakfast',name:'table',words:['toast','tray','bench','breakfast'],
    box:[1370,686,1630,912],stand:[1290,821],face:'right',text:'A breakfast tray.'});
- // Trace the clear passage inside the silver frame. An axis-aligned box
- // would include both the solid jamb and a triangle of ordinary floor.
- const hole=[[148,409],[325,278],[344,299],[365,563],[211,813],[183,775]];
+ // Include the painted arch and both jambs. Keep the triangles of
+ // walkable floor below the diagonal sills and the adjacent walls free.
+ const hole=[[48,371],[68,309],[330,168],[395,195],[412,560],[196,891],[50,833]];
  for (const east of [false,true]){
    const door=r.spots.find(p=>p.id===(east?'mess_survey':'mess_engine'));
-   door.box=east?[1635,278,1852,813]:[148,278,365,813];
+   door.box=east?[1588,168,1952,891]:[48,168,412,891];
    door.hit=(x,y)=>{
      if(east)x=2000-x;
      return hole.every(([a,b],i)=>{

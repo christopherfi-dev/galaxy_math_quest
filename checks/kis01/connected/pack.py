@@ -17,6 +17,10 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
         nonlocal html
         assert html.count(old)==1,old
         html=html.replace(old,new)
+    # KIS waits for all panels to close before showing a card. Fold the
+    # active panel with its tray, including outside taps and switching to Actions.
+    once("const fold=()=>{left.replaceChildren();",
+         "const fold=()=>{if(MENU.open)menuOpen(null);left.replaceChildren();")
     # Guard both save records in this private guest, including the Tally
     # reload helper which can answer another tab's request for a lost save.
     once('let S, widget = null;', (here/'guest-tab.js').read_text()+'\nlet S, widget = null;')

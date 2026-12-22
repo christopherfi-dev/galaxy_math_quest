@@ -76,16 +76,15 @@
  #closeLook .eg .sr-feedback{font-size:15px;min-height:2.3em}
 }
 
-/* Keep the first six cells in the same columns during the comparison.
-   Overfilled rows can still hold all twelve while a child experiments. */
-#closeLook .eg[data-job="1"] .eg-cells{gap:4px;min-width:0}
-#closeLook .eg[data-job="1"] .eg-cell{width:min(calc((100% + 4px) / var(--eg-columns) - 4px),33px,3.7dvh);min-width:0;flex-shrink:1}
-#closeLook .eg[data-job="1"] .eg-row strong{width:20%}
-#closeLook .eg[data-job="1"] .eg-rack .eg-before strong,
-#closeLook .eg[data-job="1"] .eg-rack .eg-plan strong{width:30%}
-#closeLook .eg[data-job="1"] .eg-row.eg-loose strong{min-width:2.8em}
+/* Align the two rows during the comparison, even for the largest grid. */
+#closeLook .eg .eg-wide .eg-cells{gap:4px;min-width:0}
+#closeLook .eg .eg-wide .eg-cell{width:min(calc((100% + 4px) / var(--eg-columns) - 4px),33px,3.7dvh);min-width:0;box-sizing:border-box;flex-shrink:1}
+#closeLook .eg .eg-wide .eg-row strong{width:20%}
+#closeLook .eg .eg-wide .eg-before strong,
+#closeLook .eg .eg-wide .eg-plan strong{width:30%}
+#closeLook .eg .eg-wide .eg-row.eg-loose strong{min-width:2.8em}
 @media(max-width:460px){
- #closeLook .eg[data-job="1"] .eg-cell{border-width:1.5px}
- #closeLook .eg[data-job="1"] .eg-cells{gap:3px}
+ #closeLook .eg .eg-wide .eg-cell{border-width:1.5px}
+ #closeLook .eg .eg-wide .eg-cells{gap:3px}
  #closeLook .eg .sr-actions button{padding-inline:5px}
 }

@@ -1,27 +1,29 @@
 function mountRepair(root,state,{write,leave,replay,check}){
  const R=ShuttleRepair;
+ const {left,full}=state, missing=full-left, jump=full-5;
+ const each=left/R.sections, extra=missing/R.sections, limit=full/R.sections;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
  let help=false;
  const stop=()=>audio?.cancel();
  const wording={
    find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
-   balance:['Close the gap. Share the 60 units equally.','Tap a section that can give 1 unit.'],
-   order:['No gaps! Each section has 12 units.','How many more units fill the shield?'],
-   share:['The repair energy is here!','Share 35 units equally across 5 sections.'],
-   fixed:['The shield is full!','Each section had 12. You added 7 to each.'],
-   tested:['The shield held! Shuttle 3 is safe.','All 5 sections have 19 units each.']
+   balance:[`Close the gap. Share the ${left} units equally.`,'Tap a section that can give 1 unit.'],
+   order:[`No gaps! Each section has ${each} units.`,'How many more units fill the shield?'],
+   share:['The repair energy is here!',`Share ${missing} units equally across 5 sections.`],
+   fixed:['You fixed the shield!','You can test it or go back to the dock.'],
+   tested:['The shield held! Shuttle 3 is safe.',`All 5 sections have ${limit} units each.`]
  };
  const hints={
    find:['Compare the numbers on the shield.','A smaller number means less protection. Where is the smallest number?'],
-   balance:['Move 1 unit at a time.','Try moving energy from a bigger number to a smaller one. You still have 60 units in all.'],
-   order:['Count up from 60 to 95.','How far is it from 60 to 90? How much farther is it from 90 to 95? Add both jumps.'],
-   share:['Make 5 equal groups.','You can count by fives. Each time you count 5, every section gets 1 more. Stop at 35.']
+   balance:['Move 1 unit at a time.',`Try moving energy from a bigger number to a smaller one. You still have ${left} units in all.`],
+   order:[`Count up from ${left} to ${full}.`,`How far is it from ${left} to ${jump}? How much farther is it from ${jump} to ${full}? Add both jumps.`],
+   share:['Make 5 equal groups.',`You can count by fives. Each time you count 5, every section gets 1 more. Stop at ${missing}.`]
  };
  root.className='sr';
  root.tabIndex=-1;
  root.innerHTML=`<header><h2>Shield repair</h2><button type="button" class="sr-voice" aria-label="Read to me" title="Read to me"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button type="button" class="sr-help">Help</button></header>
- <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>95</strong></span></div>
+ <div class="sr-display"><div class="sr-gauge"><span>Now <b></b></span><div><i></i></div><span>Full <strong>${full}</strong></span></div>
  <div class="sr-stock" hidden><span>Repair units</span><strong role="status"></strong></div>
  <div class="sr-scene"></div></div>
  <div class="sr-info"><p class="sr-context"></p><h3></h3></div>
@@ -33,7 +35,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  function read(){
    stop();
    const {phase,method,digits,from}=state;
-   const words=[$('.sr-context').textContent,'Shuttle 3 has '+R.sum(state.levels)+' units out of '+R.full+'.'];
+   const words=[$('.sr-context').textContent,'Shuttle 3 has '+R.sum(state.levels)+' units out of '+full+'.'];
    if(phase==='find'||phase==='balance'||phase==='share'&&method==='tap'){
      if(phase==='share'){
        const left=R.remaining(state);
@@ -132,7 +134,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    root.classList.toggle('sr-healthy',R.complete(state));
    const now=R.sum(state.levels);
    $('.sr-gauge b').textContent=now;
-   $('.sr-gauge i').style.width=100*now/R.full+'%';
+   $('.sr-gauge i').style.width=100*now/full+'%';
    $('.sr-gauge').hidden=tapping;
    $('.sr-stock').hidden=!tapping;
    if(tapping)$('.sr-stock strong').textContent=R.remaining(state)+' left';
@@ -147,11 +149,11 @@ function mountRepair(root,state,{write,leave,replay,check}){
    });
    let [intro,task]=help?hints[phase]:wording[phase];
    if(byNumber){
-     intro='Share 35 units equally.';
+     intro=`Share ${missing} units equally.`;
      task='How many will you add to each of the 5 sections?';
    }
    if(tapping){
-     intro='Share the 35 units equally.';
+     intro=`Share the ${missing} units equally.`;
      task=state.take?'Tap a section to take 1 back.':
        R.ready(state)?'All 5 match! Send the energy.':
        R.remaining(state)===0?'The groups don’t match. Take 1 back.':'Tap a section to add 1 unit.';
@@ -170,7 +172,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    if(!help&&phase==='balance'&&state.from===null&&!state.moves.length)main.disabled=true;
    if(help){
      msg.textContent='';
-     if(phase==='order')work.innerHTML='<div class="sr-jumps"><span>60</span><b>+ ?</b><span>90</span><b>+ ?</b><span>95</span></div>';
+     if(phase==='order')work.innerHTML=`<div class="sr-jumps"><span>${left}</span><b>+ ?</b><span>${jump}</span><b>+ ?</b><span>${full}</span></div>`;
      if(phase==='share')work.innerHTML='<div class="sr-fives">'+Array.from({length:5},()=>'<span>+1</span>').join('')+'</div>';
    }else if(picking){
      const tap='<circle cx="24" cy="14" r="12" fill="#ffd16c"/><path d="M19 14h10m-5-5v10" stroke="#183451" stroke-width="3" stroke-linecap="round"/><path d="M21 31V20a3 3 0 0 1 6 0v7q14 0 12 9l-3 9H20L10 33q0-5 5-3l6 4Z" fill="#edfbff" stroke="#122942" stroke-width="2"/>';
@@ -187,7 +189,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      tool(work,'Enter a number',()=>switchTo('number'));
      note();
    }else if(R.entry(state)){
-     const equation=phase==='order'?'60 + <output aria-label="Extra units">?</output> = 95':'+ <output aria-label="Units to add">?</output> each';
+     const equation=phase==='order'?`${left} + <output aria-label="Extra units">?</output> = ${full}`:'+ <output aria-label="Units to add">?</output> each';
      work.innerHTML='<div class="sr-equation">'+equation+'</div><div class="sr-grid"></div>';
      if(byNumber)tool($('.sr-equation'),'Tap to share',()=>switchTo('tap'));
      for(const k of keys){
@@ -201,7 +203,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      note();
    }else{
      if(R.complete(state))work.innerHTML='<div class="sr-result"><span>'+
-       (phase==='fixed'?'5 × 7 = 35</span><span>12 + 7 = 19':'12 + 7 = 19</span><span>5 × 19 = 95')+'</span></div>';
+       (phase==='fixed'?`5 × ${extra} = ${missing}</span><span>${each} + ${extra} = ${limit}`:`${each} + ${extra} = ${limit}</span><span>5 × ${limit} = ${full}`)+'</span></div>';
      note();
    }
    if(action==='test')msg.textContent='All five sections stopped the rocks.';

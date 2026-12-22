@@ -1,6 +1,6 @@
 // A remote job on a visiting shuttle. Neither the cadet's hull nor the
 // optional sharing mat is replaced or reset by completing this call.
-const repair=s.shuttleRepair=ShuttleRepair.restore(s.shuttleRepair);
+const repair=s.shuttleRepair=s.shuttleRepair?ShuttleRepair.restore(s.shuttleRepair):ShuttleRepair.newGuest();
 let stopRepair;
 function repairShuttle(){
  say('Shield repair');

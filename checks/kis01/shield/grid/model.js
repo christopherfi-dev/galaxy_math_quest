@@ -1,22 +1,25 @@
 // The loose cells belong to D. A plan can move them, never create more.
 const BackupGrid=(()=>{
  const active=3;
- const jobs=[3,6].map(base=>{
+ // The four rows must share evenly among three. Start with either
+ // three or six per row, then ask for the next harder plan.
+ const jobs=[3,6,9].map(base=>{
    const total=(active+1)*base,each=total/active;
    return {base,total,each,gain:each-base};
  });
- const spec=m=>jobs[m.job===1?1:0];
- const fresh=(job=0)=>({job:job===1?1:0,step:0,digits:'',moves:[],method:'choose',notice:'',replace:false});
+ const spec=m=>jobs[(m.job===1?1:0)+(m.variant===1?1:0)];
+ const draw=(random=Math.random)=>fresh(0,random()<.5?0:1);
+ const fresh=(job=0,variant=0)=>({variant:variant===1?1:0,job:job===1?1:0,step:0,digits:'',moves:[],method:'choose',notice:'',replace:false});
  // Only a completed test leads to the independent cargo job. Keep the
  // same state object in the guest save and the open control panel.
  function next(m){
    if(m.job!==0||m.step!==3)return false;
-   Object.assign(m,fresh(1));return true;
+   Object.assign(m,fresh(1,m.variant));return true;
  }
  const distribution=m=>Array.from({length:spec(m).base},(_,i)=>i%active);
  const valid=i=>Number.isInteger(i)&&i>=0&&i<active;
  function restore(raw){
-   const m=fresh();
+   const m=fresh(0,raw?.variant);
    if(!raw||!Number.isInteger(raw.step)||raw.step<0||raw.step>3)return m;
    // Older saves contain just the original ship, including its completed state.
    m.job=raw.job===1?1:0;
@@ -89,13 +92,13 @@ const BackupGrid=(()=>{
      if(n===gain)return 'Include the blue cells and the extra cells. How many in one row?';
      if(n===total)return 'That is the whole shield. How many in one row?';
      if(n>total)return 'That is more than the whole shield has.';
-     return n*active<total?'That uses '+n*active+' cells. Use all 12.':'That needs '+n*active+' cells. You have 12.';
+     return n*active<total?'That uses '+n*active+' cells. Use all '+total+'.':'That needs '+n*active+' cells. You have '+total+'.';
    }
    if(m.step===2&&n!==gain){
      if(m.job===1)return n<gain?'That adds too few cells. Compare the rows.':'That adds too many. Compare the rows.';
-     if(n===each)return '4 is the new total for A. Count only the extra cells.';
-     if(n===base)return '3 is what A had before. What did A gain?';
-     return n===0?'Look for a cell that was added.':'That adds too many. Match the blue cells.';
+     if(n===each)return each+' is the new total for A. Count only the extra cells.';
+     if(n===base)return base+' is what A had before. What did A gain?';
+     return n<gain?'Look for the cells that were added.':'That adds too many. Match the blue cells.';
    }
    return '';
  }
@@ -112,6 +115,6 @@ const BackupGrid=(()=>{
    if(m.step===1&&m.method==='number')m.moves=distribution(m);
    m.step++;m.digits='';m.method='choose';
  }
- return {fresh,restore,method,move,undo,key,submit,count,loose,spec,next,active};
+ return {draw,fresh,restore,method,move,undo,key,submit,count,loose,spec,next,active};
 })();
 if(typeof module==='object'&&module.exports)module.exports=BackupGrid;

@@ -1,6 +1,6 @@
 # What Marc wants from KIS Station
 
-22 December 2026 · from [the whole KIS conversation](../../CONVERSATION.md) of 19 to 21 December, read start to finish, and Marc's messages of 21 and 22 December
+22 December 2026 · from [the whole KIS conversation](../../../direction/CONVERSATION.md) of 19 to 21 December, read start to finish, and Marc's messages of 21 and 22 December
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 

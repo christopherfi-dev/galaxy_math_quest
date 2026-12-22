@@ -41,18 +41,25 @@ function engineClue(){
  return 'Can you keep the engine cool in flight? Try the Star Map in the Survey Room.';
 }
 function missionText(){
+ const shield=shieldCourse.count(),engine=engineCourse.count();
+ if(!shield&&!engine)return nextStep();
+ const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine);
+ return totals+'. '+nextStep();
+}
+function nextStep(){
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added)return 'You added both of today’s parts! That’s 2 of 5. Try them at the dock or explore the other bays.';
  if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
  if(a.choice&&!a.added)return shieldReport();
- if(n===3&&!b.added)return engineReport();
- if(shieldCourse.count()===3&&!a.added)return shieldReport();
+ if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
+ if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
  if(b.added&&!shieldCourse.count())return '1 of 5 parts added. For a shield, tap your ship at the dock and choose “Help Shuttle 3”.';
- if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineReport()+' '+engineClue();
- if(shieldCourse.count())return shieldReport()+' '+shieldClue();
- return 'Each part takes 3 tasks. For an engine, try Engine Bay and the Survey Room. For a shield, try your ship and Shield Bay.';
+ if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
+ if(shieldCourse.count())return shieldClue();
+ return 'Each part takes 3 tasks. Tap your ship to help Shuttle 3, or visit Shield Bay. For an engine, try Engine Bay and the Survey Room.';
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
@@ -74,6 +81,9 @@ function announceAward(){
  const part=engine?'Engine Core':'Shield Generator';
  const news=n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
+ // A recovered notice may already be in the reading history. Show the
+ // acknowledged milestone before the new card even on that return path.
+ if(READ.on)READFORCE=true;
  tSay(part+' · '+n+' of 3 tasks complete. '+news);
  if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
 }

@@ -1,8 +1,8 @@
-// The test shuttle and personal ship share a supply, never a distribution.
+// Practice has its own supply and does not count towards the repair.
 const mat=s.shipMat=GMQMat.restore(s.shipMat);
 const matNames=['top right','right','bottom','left','top left'];
 function matRing(example){
- const counts=example?GMQMat.sample:mat.groups;
+ const counts=example?GMQMat.sample(mat):mat.groups;
  const wedge=(i,n)=>{
    const pt=(r,a)=>[190+r*Math.cos(a),190+r*Math.sin(a)].map(x=>x.toFixed(2));
    const mid=(i+.5)*2*Math.PI/5-Math.PI/2,span=Math.PI/5-.014;
@@ -36,7 +36,7 @@ function matRing(example){
 function openMat(){
  const example=!mat.seen;
  say(example?'Rocks hit this test shuttle. Where did they get through?':
-   mat.done?'Every side has the same protection.':'Share all 35 tokens equally across 5 sections. Enter how many go in each.');
+   mat.done?'Every side has the same protection.':'Share all '+mat.total+' tokens equally across 5 sections. Enter how many go in each.');
  const make=(parent,tag,cls,text='')=>{
    const node=document.createElement(tag);
    node.className=cls;node.textContent=text;parent.append(node);return node;
@@ -60,7 +60,7 @@ function openMat(){
        if(example){
          sky.querySelector('.chosen')?.classList.remove('chosen');
          slice.classList.add('chosen');
-         if(GMQMat.sample[i]*5>=mat.total)return tell('No dents here. Look for a section with fewer tokens.');
+         if(GMQMat.sample(mat)[i]*5>=mat.total)return tell('No dents here. Look for a section with fewer tokens.');
          mat.seen=true;save();
          side.replaceChildren();
          make(side,'h3','','You found a weak side.');
@@ -81,13 +81,13 @@ function openMat(){
  };
  update();
  if(example){
-   make(side,'h3','','35 tokens · 5 sections');
+   make(side,'h3','',mat.total+' tokens · 5 sections');
    make(side,'p','','Two sections have too few tokens. Tap either one.');
    return;
  }
  if(mat.done){
    make(side,'h3','','Balanced!');
-   make(side,'p','','You put '+mat.groups[0]+' tokens on each of the five sides. All 35 are in place.');
+   make(side,'p','','You put '+mat.groups[0]+' tokens on each of the five sides. All '+mat.total+' are in place.');
    make(side,'p','','All five sections of your practice shield are green!');
    return;
  }
@@ -150,7 +150,7 @@ function openMat(){
      make(aside,'h3','','Start over?');
      make(aside,'p','','This puts all the tokens back and clears your number.');
      press(aside,'Yes, start over',()=>{
-       Object.assign(mat,GMQMat.fresh(),{seen:true});save();present(openMat);
+       Object.assign(mat,GMQMat.fresh(mat.total),{seen:true});save();present(openMat);
      });
    }
    press(aside,help?'Back to my shield':'Keep my work',()=>{

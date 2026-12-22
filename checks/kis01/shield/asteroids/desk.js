@@ -1,5 +1,6 @@
 function mountAsteroids(root,m,{write,leave,replay,check}){
  const A=AsteroidField,$=q=>root.querySelector(q);
+ const waves=A.sequence(m),previous=waves[A.last-1],budget=A.cells(previous);
  const audio=window.speechSynthesis,stop=()=>audio?.cancel();
  let clue=false;
  root.className='sr af';root.tabIndex=-1;
@@ -24,7 +25,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
    const layout=state==='count'||state==='fit'?$('.af-window').getAttribute('aria-label'):'';
    const plan=state==='fit'?'Your plan uses '+A.cells(m)+unit(A.cells(m))+'.':
      state==='count'&&m.digits?'You entered '+m.digits+unit(+m.digits)+'.':
-     state==='safe'?'You changed '+A.previous.rows+' rows of '+A.previous.width+' into '+countText(A.field(m)):'';
+     state==='safe'?'You changed '+previous.rows+' rows of '+previous.width+' into '+countText(A.field(m)):'';
    const saying=new SpeechSynthesisUtterance([intro.textContent,layout,plan,prompt.textContent,notice.textContent].filter(Boolean).join(' '));
    saying.lang='en';saying.rate=.87;audio.speak(saying);
  };
@@ -37,7 +38,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
      $('[data-plus="'+k+'"]').disabled=m[k]===A.limit[k];
    }
    $('.af-total').textContent='Plan · '+fact(m)+unit(A.cells(m));
-   $('.af-total').classList.toggle('af-over',A.cells(m)>A.cells(A.previous));
+   $('.af-total').classList.toggle('af-over',A.cells(m)>budget);
  }
  function help(){
    stop();clue=!clue;
@@ -90,20 +91,20 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
  function summary(){
    const mini=f=>'<div><div class="af-mini" style="--wide:'+f.width+'">'+
      '<i></i>'.repeat(A.cells(f))+'</div>'+fact(f)+'</div>';
-   work.innerHTML='<div class="af-history">'+A.waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
-     '</div><div class="af-compare">'+A.waves.slice(2).map(mini).join('')+'</div>';
+   work.innerHTML='<div class="af-history">'+waves.slice(0,2).map(f=>'<span>'+fact(f)+'</span>').join('')+
+     '</div><div class="af-compare">'+waves.slice(2).map(mini).join('')+'</div>';
  }
  function render(){
    const f=A.field(m),state=A.mode(m),safe=state==='safe',held=state==='held',fit=state==='fit';
    root.dataset.wave=state;
    hint.hidden=held||safe;hint.setAttribute('aria-pressed','false');
-   $('.af-line strong').textContent='Wave '+(A.waves.indexOf(f)+1)+' of '+A.waves.length;
-   $('.af-line span').textContent=safe?'Ship safe':held?'Shield held!':fit?'30 cells ready':'Shield off';
+   $('.af-line strong').textContent='Wave '+(waves.indexOf(f)+1)+' of '+waves.length;
+   $('.af-line span').textContent=safe?'Ship safe':held?'Shield held!':fit?budget+' cells ready':'Shield off';
    notice.textContent='';work.replaceChildren();
    send.hidden=safe&&!replay;
    if(safe){
      intro.textContent='You stopped all four waves!';
-     prompt.textContent='Two shapes. The same 30 cells.';
+     prompt.textContent='Two shapes. The same '+budget+' cells.';
      summary();send.textContent='Try again';
    }else if(held){
      intro.textContent=countText(f)+' One cell for each rock.';
@@ -112,7 +113,7 @@ function mountAsteroids(root,m,{write,leave,replay,check}){
      send.textContent='Next wave';
    }else if(fit){
      intro.textContent='The last wave has longer rows.';
-     prompt.textContent='Use all 30 cells. Cover every rock.';
+     prompt.textContent='Use all '+budget+' cells. Cover every rock.';
      controls();send.textContent='Test shield';
      if(m.digits)notice.textContent='Your earlier total was '+Number(m.digits)+'. Now make the rows fit.';
    }else{

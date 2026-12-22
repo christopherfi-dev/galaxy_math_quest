@@ -94,3 +94,36 @@ test('invalid dimensions fall back safely and controls stop at the display edges
  A.adjust(m,'step',1);A.adjust(m,'rows',0.25);
  assert.equal(m.step,3);assert.equal(m.rows,1);
 });
+
+test('each new wave set survives reload and has one possible final shield',()=>{
+ const totals=[];
+ for(let variant=0;variant<4;variant++){
+   let m=A.draw(()=>(variant+.5)/4);
+   assert.equal(m.variant,variant);
+   const waves=A.sequence(m);
+   totals.push(waves.map(A.cells));
+   for(const f of waves.slice(0,3)){
+     type(m,f.width);assert.match(A.test(m),/one row/);
+     m=A.restore(JSON.parse(JSON.stringify(m)));
+     type(m,A.cells(f));A.test(m);
+     assert.equal(A.mode(m),'held');
+     assert.deepEqual(A.field(m),f);
+     A.test(m);
+   }
+   assert.equal(A.cells(m),A.cells(A.field(m)));
+   assert.ok(A.field(m).width>m.width);
+   assert.match(A.test(m),/outside/);
+   let wins=0;
+   for(let rows=1;rows<=A.limit.rows;rows++)for(let width=1;width<=A.limit.width;width++){
+     const attempt=A.restore({...m,rows,width});
+     A.test(attempt);
+     if(A.mode(attempt)==='safe'){
+       assert.deepEqual({rows,width},waves[3]);
+       assert.deepEqual(A.restore(attempt),attempt);
+       wins++;
+     }
+   }
+   assert.equal(wins,1);
+ }
+ for(let step=0;step<4;step++)assert.equal(new Set(totals.map(t=>t[step])).size,4);
+});

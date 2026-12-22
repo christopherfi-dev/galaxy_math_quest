@@ -7,7 +7,17 @@ from patrol_check import patrol,save_one
 def play(p,opts):
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
-    p.route('**/*',lambda r:r.fulfill(path=(opts.previous or opts.html).resolve()) if r.request.resource_type=='document' else r.abort())
+    def serve(route):
+        if route.request.resource_type!='document':
+            return route.abort()
+        path=(opts.previous or opts.html).resolve()
+        # These historical journeys exercise the original numbers.
+        # The full qualify route uses the unmodified random deal.
+        if opts.journey in ('waves','share'):
+            html=path.read_text().replace('AsteroidField.draw()', 'AsteroidField.draw(()=>0)').replace('BackupGrid.draw()', 'BackupGrid.draw(()=>0)')
+            return route.fulfill(body=html,content_type='text/html')
+        route.fulfill(path=path)
+    p.route('**/*',serve)
     # A slow archived-client tap may finish rendering just as the reading guard clears.
     p.set_default_timeout(60000 if opts.journey in ('engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons') else 7200)
@@ -49,6 +59,11 @@ def play(p,opts):
         # Older guests call the remote repair screen a pad.
         btn('Look at the pad' if p.get_by_role('button',name='Look at the pad',exact=True).is_visible()
             else 'Check Shuttle 3' if e('!!S.done.calib') else 'Help Shuttle 3')
+    def crate(i):
+        offset=e('rehearsal.story.cargoOffset||0')
+        ids=[0,1,2,3,4,6,8,9,10]
+        if i in ids:i=ids[(ids.index(i)-offset)%len(ids)]
+        p.locator('#load button,.cl [data-crate]').nth(i).tap()
     def cargo_total(value):
         if p.locator('.cl').count():
             for digit in str(value):p.locator(f'.cl [data-unit="{digit}"]').tap()
@@ -209,7 +224,7 @@ def play(p,opts):
             touch('nav_power')
             check('!rehearsal.story.loaded')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power')
@@ -218,7 +233,7 @@ def play(p,opts):
             print('PASS Cargo gate and return to dock')
         elif opts.journey=='cargo':
             def pick(*ids):
-                for i in ids:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+                for i in ids:crate(i)
             def total(n):
                 cargo_total(n)
             if opts.prior:
@@ -400,6 +415,13 @@ def play(p,opts):
             def observed_rewards():
                 print('Observed',e('({jobIds:Object.keys(S.done||{}).filter(k=>S.done[k]),cards:S.cards.length,jobCards:S.cards.filter(c=>c.st).length,logEntries:S.log.length})'))
             observed_rewards()
+            if not opts.prior:
+                p.locator('#trailBtn').tap()
+                check("MENU.open==='mission'")
+                edge(1000,900)
+                wait()
+                check("!MENU.open && !document.body.dataset.tray")
+                print('PASS Mission closed on room tap before training')
             jobs=['grid','calib','battle'] if opts.grid_first else ['calib','battle','grid']
             def progress(count):
                 task=jobs[count-1]
@@ -441,16 +463,21 @@ def play(p,opts):
             check('!!S.ship')
             def grid_task():
                 station('grid')
-                units('.eg',12);btn('Check total');btn('Enter a number')
-                units('.eg',4);btn('Check plan');btn('1');btn('Start backup')
+                gain=1+e('rehearsal.story.shieldPractice.grid.variant||0')
+                units('.eg',12*gain);btn('Check total');btn('Enter a number')
+                units('.eg',4*gain);btn('Check plan');btn(str(gain));btn('Start backup')
                 check('rehearsal.story.shieldPractice.grid.job===0 && rehearsal.story.shieldPractice.grid.step===3')
                 photo('first-backup');progress(jobs.index('grid')+1)
             if opts.grid_first:
                 go('shield');grid_task();go('dock')
-            edge(1388,880);shuttle_button();btn('Repair shield')
-            for i in (2,0,2,3,2,3,2,0,2):wedge(i)
-            units('.sr',35);btn('Get energy');btn('Enter a number')
-            units('.sr',7);btn('Send energy')
+            touch('calib');shuttle_button();btn('Repair shield')
+            job=e('rehearsal.story.shuttleRepair')
+            levels=job['levels']
+            offset=levels.index(min(levels))-2
+            missing=job.get('full',95)-sum(levels)
+            for i in (2,0,2,3,2,3,2,0,2):wedge((i+offset)%5)
+            units('.sr',missing);btn('Get energy');btn('Enter a number')
+            units('.sr',missing//5);btn('Send energy')
             if opts.leave_before_test:
                 check('rehearsal.story.shuttleRepair.phase==="fixed" && S.done.calib')
                 photo('fixed-before-test');progress(jobs.index('calib')+1)
@@ -463,10 +490,14 @@ def play(p,opts):
                 check('rehearsal.story.shuttleRepair.phase==="tested"')
                 photo('shuttle-tested');progress(jobs.index('calib')+1)
             go('shield');station('battle')
-            for n in (12,6,30):
-                digits(n);tapkey('Charge');tapkey('Next wave')
-            for _ in range(3):tapkey('Decrease rows')
-            for _ in range(5):tapkey('Increase cells in each row')
+            for _ in range(3):
+                digits(p.locator('.af-rock').count());tapkey('Charge');tapkey('Next wave')
+            def dimensions(selector):
+                return p.locator(selector).evaluate_all('els=>[new Set(els.map(el=>el.transform.baseVal.getItem(0).matrix.f)).size,els.length]')
+            rows,n=dimensions('.af-rock')
+            shield=e('rehearsal.story.shieldPractice.battle')
+            for _ in range(shield['rows']-rows):tapkey('Decrease rows')
+            for _ in range(n//rows-shield['width']):tapkey('Increase cells in each row')
             tapkey('Test shield')
             check('rehearsal.story.shieldPractice.battle.step===4')
             photo('four-waves');progress(jobs.index('battle')+1)
@@ -587,41 +618,47 @@ def play(p,opts):
             before=e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
             if opts.width==390:assert before[1]
             pad();photo('call');btn('Repair shield');stage('find')
-            wedge(2);wedge(0);wedge(2);wedge(3);stage('balance')
+            levels=state()['levels']
+            offset=levels.index(min(levels))-2
+            average=sum(levels)//5
+            full=state().get('full',95)//5
+            share=full-average
+            for i in (2,0,2,3):wedge((i+offset)%5)
+            stage('balance')
             saved=state()
-            assert saved['levels']==[13,12,9,14,12] and saved['from']==3,saved
+            assert [saved['levels'][(j+offset)%5]-average for j in range(5)]==[1,0,-3,2,0] and saved['from']==(3+offset)%5,saved
             btn('Back to dock');go('shield');go('dock')
             pad();btn('Continue repair')
             assert state()==saved
-            for i in [2,3,2,0,2]:wedge(i)
-            stage('order');number(3)
+            for i in [2,3,2,0,2]:wedge((i+offset)%5)
+            stage('order');number(share//2)
             if not opts.previous:
                 p.reload(timeout=120000);reset();pad();btn('Continue repair')
-                assert state()['digits']=='3'
-            number(5);btn('Get energy');stage('share')
+                assert state()['digits']==str(share//2)
+            number(share*5%10);btn('Get energy');stage('share')
             if opts.previous:
                 number(1);photo('previous-entry');opts.previous=None
                 p.reload(timeout=120000);reset();pad();btn('Continue repair')
                 assert state()['method']=='number' and state()['digits']=='1'
                 photo('kept-entry');number(9)
             else:
-                btn('Enter a number');number(19)
+                btn('Enter a number');number(full)
             btn('Send energy');photo('full-or-extra')
-            assert state()['reserve']==35 and '19 is full' in state()['notice']
+            assert state()['reserve']==share*5 and f'{full} is full' in state()['notice']
             btn('Tap to share');wedge(2);wedge(3);wedge(2)
             saved=state()
-            assert saved['groups']==[0,0,2,1,0] and saved['levels']==[12]*5
+            assert saved['groups']==[0,0,2,1,0] and saved['levels']==[average]*5
             photo('three');btn('Back to dock');pad();btn('Continue repair')
             assert saved==state()
             if opts.width==390:
-                for i,n in enumerate([7,7,5,6,7]):
+                for i,n in enumerate([share,share,share-2,share-1,share]):
                     for _ in range(n):wedge(i)
-                assert state()['groups']==[7]*5 and state()['reserve']==35
+                assert state()['groups']==[share]*5 and state()['reserve']==share*5
                 photo('matched')
             else:
-                btn('Enter a number');number(7);photo('number')
+                btn('Enter a number');number(share);photo('number')
             btn('Send energy');stage('fixed')
-            assert state()['levels']==[19]*5 and state()['reserve']==0
+            assert state()['levels']==[full]*5 and state()['reserve']==0
             print('PASS saved dots, one delivery via', 'tapping' if opts.width==390 else 'number')
             btn('Test shield');stage('tested');btn('Back to dock');reward()
             check('S.cards.length===1&&S.cards[0].task==="calib"&&S.log.length===1')
@@ -635,7 +672,7 @@ def play(p,opts):
             btn('Back to dock')
             assert before==e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
             pad();btn('Practise sharing');btn('See a practice question')
-            assert '35 tokens' in p.locator('#msg').inner_text()
+            assert str(e('rehearsal.story.shipMat.total'))+' tokens' in p.locator('#msg').inner_text()
             print('PASS transfer, revisit, partial digits, reserve, test, Jo, separate mat and Shield Bay, cadet, ship, parts and cards')
         elif opts.journey=='cannons':
             def state():return e('rehearsal.story.cannon')
@@ -728,7 +765,7 @@ def play(p,opts):
             photo('partly-lit');btn('Back to Launch Bay')
             go('nav');touch('nav_power');photo('locked')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(29);photo('mistake')
             check('!rehearsal.story.loaded')
             cargo_total(30);photo('loaded')
@@ -1024,7 +1061,7 @@ def play(p,opts):
                 assert state['groups']==groups and state['digits']==digits and state['tool']==tool,state
                 assert p.locator('#groupSize').text_content()==(digits or '–')
                 assert p.locator('.matTools [aria-pressed=true]').text_content()==tool
-                assert p.locator('.supply').text_content().startswith(str(35-sum(groups))+' ')
+                assert p.locator('.supply').text_content().startswith(str(state['total']-sum(groups))+' ')
                 assert p.locator('.slice').evaluate_all('els=>els.map(x=>x.querySelectorAll("circle").length)')==groups
                 print('restored',groups,repr(digits),tool)
             def feedback(fragment):
@@ -1035,55 +1072,55 @@ def play(p,opts):
             slice_tap(3 if opts.journey=='mat' else 4);photo('weak')
             key('Practise on my ship');photo('empty')
             if opts.journey=='mat':
-                key('6');key('Add 1');slice_tap(0)
-                snapshot([1,0,0,0,0],'6','Add 1');photo('before')
+                key('4');key('Add 1');slice_tap(0)
+                snapshot([1,0,0,0,0],'4','Add 1');photo('before')
                 btn('Back to the room');mat_open('Keep practising')
-                snapshot([1,0,0,0,0],'6','Add 1');photo('returned')
+                snapshot([1,0,0,0,0],'4','Add 1');photo('returned')
                 p.reload(timeout=45000);reset();mat_open('Keep practising')
-                snapshot([1,0,0,0,0],'6','Add 1');photo('reload')
+                snapshot([1,0,0,0,0],'4','Add 1');photo('reload')
                 key('Help');key('Give one to each');photo('help');key('Give one to each')
                 feedback('How many does each ship have?')
-                key('Back to my shield');snapshot([1,0,0,0,0],'6','Add 1')
+                key('Back to my shield');snapshot([1,0,0,0,0],'4','Add 1')
                 key('Set group size')
                 for i in range(5):slice_tap(i)
-                key('Check');feedback('pile');photo('six')
-                key('Clear');key('7');slice_tap(0);slice_tap(2)
+                key('Check');feedback('pile');photo('four')
+                key('Clear');key('5');slice_tap(0);slice_tap(2)
                 key('Take 1 back');photo('before-jo');btn('Back to the room')
                 touch('jo');btn('How can I fly my ship?');btn('What about my shield?');btn('Leave')
                 go('shield');go('dock');p.reload(timeout=45000);reset()
-                mat_open('Keep practising');snapshot([7,6,7,6,6],'7','Take 1 back');photo('after-jo')
+                mat_open('Keep practising');snapshot([5,4,5,4,4],'5','Take 1 back');photo('after-jo')
                 key('Set group size')
                 for i in (1,3,4):slice_tap(i)
                 key('Check')
             else:
-                key('7');key('Check');feedback('Tap a section')
+                key('5');key('Check');feedback('Tap a section')
                 slice_tap(1);key('Start over');key('Keep my work')
-                snapshot([0,7,0,0,0],'7','Set group size')
+                snapshot([0,5,0,0,0],'5','Set group size')
                 key('Start over');key('Yes, start over')
                 snapshot([0]*5,'','Set group size')
                 key('Take 1 back');slice_tap(2);feedback('empty')
-                key('3');key('5');key('Set group size');slice_tap(0);photo('crowded')
+                key('2');key('5');key('Set group size');slice_tap(0);photo('crowded')
                 slice_tap(1);feedback('too few')
                 key('Start over');key('Yes, start over')
                 key('Add 1')
-                for j in range(35):slice_tap(0 if j==34 else j%5)
+                for j in range(25):slice_tap(0 if j==24 else j%5)
                 slice_tap(4);feedback('empty')
                 key('Check');feedback('more');photo('uneven')
                 key('Take 1 back');slice_tap(0)
                 assert p.locator('.supply').text_content()=='1 token left'
                 key('Add 1');slice_tap(4)
                 key('Check');feedback('Count one')
-                key('6');key('Check');feedback('match');photo('rethink')
-                snapshot([7]*5,'6','Add 1')
+                key('4');key('Check');feedback('match');photo('rethink')
+                snapshot([5]*5,'4','Add 1')
                 p.keyboard.press('Escape');mat_open('Keep practising')
-                snapshot([7]*5,'6','Add 1')
-                p.keyboard.press('Backspace');p.keyboard.press('7');key('Check')
+                snapshot([5]*5,'4','Add 1')
+                p.keyboard.press('Backspace');p.keyboard.press('5');key('Check')
             check('rehearsal.story.shipMat.done')
             photo('balanced');btn('Back to the room')
             p.reload(timeout=45000);reset();photo('green')
             check(r'document.querySelectorAll(".pad-light").length===0')
             mat_open('Look back')
-            check('document.querySelectorAll(".balanced .powerToken").length===35')
+            check('document.querySelectorAll(".balanced .powerToken").length===25')
             btn('Back to the room')
             touch('wing');btn('Open the small door');btn('Leave it here')
             finish_text();assert e('S.cards.length')==cards
@@ -1102,7 +1139,7 @@ def play(p,opts):
             shuttle_button()
             photo('pad')
             btn('Practise sharing');btn('See a practice question');photo('example')
-            check('document.body.innerText.includes("35 tokens")')
+            check('document.body.innerText.includes("25 tokens")')
             btn('Leave')
             peer=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
             assert peer and peer['h']>0
@@ -1773,7 +1810,7 @@ def play(p,opts):
             touch('nav_power');room('nav')
             check('!rehearsal.story.loaded')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
@@ -1838,7 +1875,7 @@ def play(p,opts):
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
@@ -1928,7 +1965,7 @@ def play(p,opts):
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
             touch('cargo')
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');photo('dark')
@@ -2015,7 +2052,7 @@ def play(p,opts):
             touch('cargo')
             photo('cargo')
             # Food, filters, science, radio, parts, cells and charts.
-            for i in [0,1,2,4,5,7,9]:p.locator('#load button,.cl [data-crate]').nth(i).tap()
+            for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             check('rehearsal.story.loaded')
             go('power');go('nav');go('launch')

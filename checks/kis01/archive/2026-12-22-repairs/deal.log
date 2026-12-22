@@ -1,0 +1,6 @@
+room dock
+restored [0, 5, 0, 0, 0] '5' Set group size
+restored [0, 0, 0, 0, 0] '' Set group size
+restored [5, 5, 5, 5, 5] '4' Add 1
+restored [5, 5, 5, 5, 5] '4' Add 1
+PASS deal

@@ -1,7 +1,7 @@
 // One view throughout the repair. Energy is read from the same model that
 // moves the units. The pilot's orange ship stays parked in Arrival Dock.
 function repairPicture(m,action=''){
- const {complete,limit}=ShuttleRepair;
+ const {complete,sections}=ShuttleRepair,limit=m.full/sections;
  const tapping=m.phase==='share'&&m.method==='tap';
  const fixed=complete(m),move=m.phase==='balance',locate=move||m.phase==='find';
  const interactive=locate||tapping;

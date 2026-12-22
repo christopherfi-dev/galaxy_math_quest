@@ -75,6 +75,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
    // Keep all three rows at the same scale, even with an uneven draft.
    const columns=Math.max(each,...[0,1,2].map(i=>G.count(m,i)));
    rack.style.setProperty('--eg-columns',columns);
+   rack.classList.toggle('eg-wide',base>=6);
    rack.replaceChildren();
    function line(name,blue,gold,style='',action=null){
      const row=window.document.createElement(action?'button':'div');
@@ -154,18 +155,18 @@ function mountGrid(root,m,{write,leave,replay,check}){
    root.classList.toggle('sr-healthy',s===3);
    const text=cargo?[
      ['“We need to fix D before we can take off.”','How many power cells in all?'],
-     mode==='tap'?['D is off. Keep all 24 cells.','']:
+     mode==='tap'?['D is off. Keep all '+total+' cells.','']:
      mode==='number'?['D is off. Share all the cells equally.','How many in each working row?']:
      ['D is off. Its cells still work.','Share the cells equally across A, B and C.'],
      ['Compare row A before and after.','How many extra cells for A? Set the dial.'],
-     ['Each row has 2 more cells. All 24 are working.','The cargo ship can fly!']
+     ['Each row has '+gain+' more cells. All '+total+' are working.','The cargo ship can fly!']
    ]:[
      ['D needs repairs. Can we keep the shield on?','How many power cells in all?'],
      mode==='tap'?['Share the gold cells equally.','']:
-     mode==='number'?['Share all 12 cells equally across A, B and C.','How many cells in each row?']:
-     ['D is off. Its 3 cells still work.','Share all 12 cells equally across A, B and C.'],
-     ['Each row will have 4 cells. Look at row A.','How many extra cells for A? Set the dial.'],
-     ['Each row has 1 more cell. All 12 are working.','“The shield held! I can fix D now.”']
+     mode==='number'?['Share all '+total+' cells equally across A, B and C.','How many cells in each row?']:
+     ['D is off. Its '+base+' cells still work.','Share all '+total+' cells equally across A, B and C.'],
+     ['Each row will have '+each+' cells. Look at row A.','How many extra cells for A? Set the dial.'],
+     ['Each row has '+gain+' more '+(gain===1?'cell':'cells')+'. All '+total+' are working.','“The shield held! I can fix D now.”']
    ];
    const hints=[
      ['Each blue block is one cell.','Count one row at a time. Include D.'],

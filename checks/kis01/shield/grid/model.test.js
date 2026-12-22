@@ -160,3 +160,34 @@ test('After returning to cargo, a placement in all three rows can still be uneve
  enter(m,1);m=G.restore(m);assert.equal(m.digits,'1');
  enter(m,2);assert.equal(m.step,3);cargoTotal(m);
 });
+
+test('both grid pairs work by touch or number and keep the harder cargo task on return',()=>{
+ for(const variant of [0,1])for(const method of ['tap','number']){
+   let m=G.draw(()=>(variant+.5)/2);
+   for(let job=0;job<2;job++){
+     const {total,each,base,gain}=G.spec(m);
+     assert.equal(total,(1+variant+job)*12);
+     enter(m,0);assert.equal(m.step,0);
+     enter(m,total);assert.equal(m.step,1);
+     G.method(m,method);
+     if(method==='tap'){
+       for(let i=0;i<base;i++)G.move(m,0);
+       G.submit(m);assert.match(m.notice,/uneven/);
+       for(let i=0;i<base;i++)G.undo(m);
+       for(let i=0;i<base;i++)G.move(m,i%3);
+       m=G.restore(JSON.parse(JSON.stringify(m)));
+       G.submit(m);
+     }else{
+       enter(m,base);assert.equal(m.step,1);
+       enter(m,each);
+     }
+     assert.equal(m.step,2);
+     for(let i=0;i<3;i++)assert.equal(G.count(m,i),each);
+     enter(m,gain-1);assert.equal(m.step,2);assert.doesNotMatch(m.notice,/too many/);
+     enter(m,gain);assert.equal(m.step,3);
+     assert.equal(G.next(m),!job);
+     m=G.restore(JSON.parse(JSON.stringify(m)));
+     assert.equal(m.variant,variant);
+   }
+ }
+});

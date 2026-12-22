@@ -8,7 +8,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 
 ## In order
 
-1. Notes consolidated. Repair KIS-05 first, then 06, 07 and 09.
+1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc’s play is pending.
 2. Marc replays the six Shield and Engine tasks below, starting with Shuttle 3. Stop after each.
 3. Weapons, then Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. Revisit optional stories and add more secrets with cards.
@@ -16,6 +16,10 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 6. Watch pupils play and use what they actually do to guide changes.
 
 Other room paintings can run alongside this work. Keep one Gemini ZIP per batch in Drive and GitHub.
+
+## Now playing
+
+**Shuttle 3 only.** At the Arrival Dock, tap your ship, choose **Help Shuttle 3** and then **Repair shield**. A private browser tab gives you a fresh guest if your usual one has already helped. Keep the usual save. Wait for Marc’s words before moving on.
 
 ## Marc's try list
 

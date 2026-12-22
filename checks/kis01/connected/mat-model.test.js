@@ -1,11 +1,14 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const M=require('./mat-model.js');
-const state=()=>({...M.fresh(),seen:true});
+const state=()=>({...M.fresh(35),seen:true});
 const reopen=m=>M.restore(JSON.parse(JSON.stringify(m)));
 test('same supply on the test shuttle and the pad, two weak sections',()=>{
- assert.equal(M.sample.reduce((a,b)=>a+b),M.total);
- assert.equal(M.sample.filter(n=>n*5<M.total).length,2);
+ for(const m of [M.fresh(),state()]){
+   const sample=M.sample(m);
+   assert.equal(sample.reduce((a,b)=>a+b),m.total);
+   assert.equal(sample.filter(n=>n*5<m.total).length,2);
+ }
 });
 test('leave an incorrect idea in place with any tool, including an empty entry',()=>{
  for(const tool of M.tools)for(const digits of ['6','','0','07','35']){
@@ -48,4 +51,15 @@ test('stale or broken drafts cannot invent tokens or complete the practice',()=>
  assert.equal(reopen(m).done,false);
  for(const bad of [{total:40},{tool:'x'},{digits:'1e1'},{groups:[1,2,3]},{groups:[36,0,0,0,0]},
    {groups:[-1,2,2,2,2]},{groups:[1,.5,0,0,0]}])assert.deepEqual(reopen({...m,...bad}),M.fresh());
+});
+test('a new practice set uses its own 25 tokens and restores a partial plan',()=>{
+ let m={...M.fresh(),seen:true,digits:'5'};
+ assert.equal(m.total,25);
+ for(let i=0;i<5;i++){
+   M.place(m,i);
+   m=reopen(m);
+   assert.equal(M.left(m),20-5*i);
+ }
+ assert.equal(M.feedback(m),'');
+ assert.equal(reopen({...m,done:true}).done,true);
 });

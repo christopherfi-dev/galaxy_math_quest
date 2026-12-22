@@ -1,5 +1,5 @@
-function mountCargo(root,m,{write,leave,replay}){
- const C=CargoLift,$=q=>root.querySelector(q);
+function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
+ const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis,stop=()=>audio?.cancel();
  const make=(parent,text,action)=>{
    const b=window.document.createElement('button');

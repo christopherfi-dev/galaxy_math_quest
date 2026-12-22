@@ -1,9 +1,16 @@
 // Cargo IDs and load ordering are shared with existing station saves.
 // A prediction belongs to one selection. A verified total remains useful
 // for comparing other selections, including a change of several crates.
-const CargoLift=(()=>{
+// Rotate the same weights among the nine optional crates. Keep both
+// required crates, all eleven valid loads (permuted), and the lift limit.
+function cargoManifest(offset=0){
  const crates=[['Food',3],['Air filters',7],['Science kit',5],['Water',6],['Radio',4],['Spare parts',4],['Wheels',2],['Power cells',4],['Suits',2],['Charts',3],['Extra food',3]];
  const required=[5,7],goal=30,capacity=7;
+ const optional=crates.map((_,i)=>i).filter(i=>!required.includes(i));
+ const weights=optional.map(i=>crates[i][1]);
+ if(Number.isInteger(offset)&&offset>0&&offset<optional.length){
+   optional.forEach((id,i)=>{crates[id][1]=weights[(i+offset)%optional.length]});
+ }
  const valid=a=>Array.isArray(a)&&a.length<=capacity&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&!!crates[i]);
  const full=a=>valid(a)&&a.length===capacity&&required.every(i=>a.includes(i));
  const tons=a=>a.reduce((n,i)=>n+crates[i][1],0);
@@ -53,5 +60,6 @@ const CargoLift=(()=>{
    return 'Yes, '+actual+' tons! Try a '+(actual<goal?'heavier':'lighter')+' load.';
  }
  return {crates,required,capacity,goal,example,full,tons,ready,restore,toggle,key,weigh,diff};
-})();
-if(typeof module==='object'&&module.exports)module.exports=CargoLift;
+}
+const CargoLift=cargoManifest();
+if(typeof module==='object'&&module.exports)module.exports={...CargoLift,cargoManifest};

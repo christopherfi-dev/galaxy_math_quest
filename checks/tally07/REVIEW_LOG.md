@@ -4,10 +4,7 @@
 
 22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-- KIS-05 Mission can hide earned cards. First repair.
-- KIS-06 Fixed Shield numbers and repeated practice answers.
-- KIS-07 Dining Hall door edges miss taps.
-- KIS-09 Working on one part hides the other total.
+- KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with Shuttle 3.
 - KIS-01 Purpose and route, KIS-02 return after interruption, KIS-03 answers and help, KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 
@@ -1293,3 +1290,15 @@ The guest observed was the d8fd798 source and 4312f81 Pages revision. [Transfer 
 ### KIS-10 | The maths and the mystery do not touch
 
 **Observation.** The blind player's best moments had almost no maths, and the jobs had thin reasons and no endings. In Tally the answer is the next clue. Proposal: finish the Shield as one rescue story, then use it as the pattern. **22 December: proposal withdrawn.** KIS is an introduction to the game, not a second mystery. [Marc's decision](../../INFO_FROM_MARC.md#22-december-2026--the-new-kis-stays-the-base-and-why-its-tasks-changed).
+
+## 22 December 2026 · KIS repairs
+
+Started on b764714, comparing Pages 4312f81. [Build and checks](../kis01/archive/README.md#22-december-2026--kis-repairs). Guest only. No student or real iPad evidence. Marc’s next play is Shuttle 3.
+
+**KIS-05.** Closing the tray now closes its menu in the KIS export. Opening Mission, tapping the room and completing the first job showed the count and starter. The original two-card fixture had already seen the third message, so the first fix let the card cover its caption. The one-time notice now uses the reading guard even for a familiar sentence. [Repeat with the old save](../kis01/archive/2026-12-22-repairs/reward.py). [Result](../kis01/archive/2026-12-22-repairs/reward.log) and [third card](../kis01/archive/2026-12-22-repairs/reward.jpg) at 1180 × 820. All three cards survived reload.
+
+**KIS-06.** New guests draw from six Shuttle 3 repairs with five possible weak spots, four sets of waves and two grid sequences. Practice uses 25 tokens. A saved practice draft keeps its supply. The optional cargo ship has a harder grid. Cargo Load rotates weights among the nine unstarred crates, preserving seven places, both required supplies, 30 tons and eleven valid loads. Older guests retain their loads. Two players can still draw the same numbers.
+
+**Independent AI visit, 390 × 844.** A fresh player used screenshots and taps only, chose a cadet, skipped the story and named a ship. They tapped their own ship first and found Help Shuttle 3, selected 9, balanced 65, ordered 20 and sent 4 to each section. They recognised 1 of 3 and Shield Bay. They wondered where Shuttle 3 was before tapping and whether testing counted. The opening now names Shuttle 3 beside the ship instruction. [The repair says it is finished](../kis01/archive/2026-12-22-repairs/1024-fixed-before-test.jpg). Leaving before testing still earned the card. This was an AI visit before the two wording changes.
+
+**KIS-07 and KIS-09.** The painted arch and sides now accept taps. Both totals appear before the next clue. [Returning guest check](../kis01/archive/2026-12-22-repairs/regress.py) and [observations](../kis01/archive/2026-12-22-repairs/doors.log). At 1180 × 820, (75,320), (1095,320), (150,220) and (1030,220) reached Engine or Survey and allowed return. An old Shield draft and synthetic Engine mark showed Shield 2 of 3 and Engine 1 of 3 in Mission and on return. Adjacent wall samples stayed outside both targets.
