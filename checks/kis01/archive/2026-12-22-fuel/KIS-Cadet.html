@@ -26419,8 +26419,8 @@ function mountFuel(parent,d,ship,persist,options={}){
    const training=options.pending&&!options.practice;
    title(p,done?(training?'Fuel Calculation passed!':'Practice plan ready!'):
      best?'Which route leaves the most fuel?':'Test routes to Voltara');
-   const result=done?M.names[d.winner]+' leaves '+units(d.flights[d.winner].tank):'';
-   const sub=el(p,'p','fuelSub',done?(training?'Sal saved your plan. ':'')+result+' to fly while we wait for the landing pad.':
+   const result=done?(training?'Sal saved the ':'You chose the ')+M.names[d.winner]+' route. With '+units(d.flights[d.winner].tank)+' left, we can keep flying until the pad is free!':'';
+   const sub=el(p,'p','fuelSub',done?result:
      best?'Two routes reached Voltara. Tap the one that gives us more fuel to wait.':
      'Try all five routes. Each starts with 100 units of fuel.');
    reading=p.querySelector('.fuelHeading').textContent+' '+sub.textContent;
@@ -26489,10 +26489,10 @@ function mountFuel(parent,d,ship,persist,options={}){
  function trip(p,phase){
    const i=d.active,r=d.routes[i],f=current();
    const stops=['KIS',M.names[i]+' Moon','Pump','Voltara'],place=stops[f.leg];
-   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'Did this route get you to Voltara?'};
+   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'What should Sal write in the flight log?'};
    const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
-     mark:'Find your ship on the map. Where did you land?'};
+     mark:'Check where your ship stopped. Record the result for this route.'};
    const line=phase==='ask'?place+' → '+stops[f.leg+1]:
      phase==='left'?'You landed at '+place+'.':phase==='short'?'Your ship is still at '+place+'.':
      phase==='fill'?'The pump added fuel.':
@@ -31703,18 +31703,34 @@ function fuelClue(){
  if(count===5)return 'All five routes tested. Tap the gauge to choose the one with the most fuel left.';
  return (count?count+' of 5 routes tested. ':'Sal needs fuel to wait for a landing pad. ')+'Tap the fuel gauge just right of the back door.';
 }
+// Show the time left on the existing reading pause. The reader still
+// owns the buttons and decides when they can be used.
+function salSays(text,answers){
+ tSay(text,answers);
+ const doc=window.document,ok=doc.getElementById('cardok');
+ if(!READ.open||!ok.disabled)return;
+ const timer=READ.tm,end=performance.now()+READ.wait;
+ function tick(){
+   if(!READ.open||timer!==READ.tm||!ok.disabled)return;
+   const left=end-performance.now(),n=Math.max(1,Math.ceil(left/1000));
+   if(ok.hidden)doc.getElementById('cardrow').dataset.wait='Tap in '+n+'s';
+   else doc.getElementById('cardlab').textContent='OK in '+n+'s';
+   if(left>0)setTimeout(tick,Math.max(25,left-(n-1)*1000+5));
+ }
+ window.requestAnimationFrame(tick);
+}
 function visitSal(crew,answers){
  const leave=['Leave',()=>{}];
  const back=[['Ask Sal again',ask],leave];
- const reply=text=>()=>tSay('“'+text+'”',back);
+ const reply=text=>()=>salSays('“'+text+'”',back);
  function ask(){
    const w=fuelPlan.winner;
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
-   tSay(line,[
+   salSays(line,[
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
      ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
-     ['About the island',()=>tSay('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,back)]),...back])],
+     ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])],
      leave
    ]);
  }
@@ -32909,7 +32925,12 @@ function missionText(){
  return totals+'. '+nextStep();
 }
 function nextStep(){
- if(s.room==='nav')return fuelClue();
+ if(s.room==='nav'){
+   // A pilot walking back from Launch Bay still needs directions to Nia.
+   if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
+      fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))return weaponsReport();
+   return fuelClue();
+ }
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
@@ -32969,12 +32990,14 @@ function announceAward(){
  const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=nav?'You passed Fuel Calculation and earned a battle card! '+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
+ const news=nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
- tSay(part+' · '+n+' of 3 tasks complete. '+news);
+ const speak=nav?salSays:tSay;
+ speak(part+' · '+n+' of 3 tasks complete. '+news);
  if(pending())setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
@@ -33274,7 +33297,8 @@ function present(fn){
  const children=[...panel().children];
  if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
    if(modal.open)modal.close();
-   tSay(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
+   const speak=fn===inspectFuel?salSays:tSay;
+   speak(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
    if(!modal.open)modal.showModal();

@@ -71,8 +71,8 @@ function mountFuel(parent,d,ship,persist,options={}){
    const training=options.pending&&!options.practice;
    title(p,done?(training?'Fuel Calculation passed!':'Practice plan ready!'):
      best?'Which route leaves the most fuel?':'Test routes to Voltara');
-   const result=done?M.names[d.winner]+' leaves '+units(d.flights[d.winner].tank):'';
-   const sub=el(p,'p','fuelSub',done?(training?'Sal saved your plan. ':'')+result+' to fly while we wait for the landing pad.':
+   const result=done?(training?'Sal saved the ':'You chose the ')+M.names[d.winner]+' route. With '+units(d.flights[d.winner].tank)+' left, we can keep flying until the pad is free!':'';
+   const sub=el(p,'p','fuelSub',done?result:
      best?'Two routes reached Voltara. Tap the one that gives us more fuel to wait.':
      'Try all five routes. Each starts with 100 units of fuel.');
    reading=p.querySelector('.fuelHeading').textContent+' '+sub.textContent;
@@ -141,10 +141,10 @@ function mountFuel(parent,d,ship,persist,options={}){
  function trip(p,phase){
    const i=d.active,r=d.routes[i],f=current();
    const stops=['KIS',M.names[i]+' Moon','Pump','Voltara'],place=stops[f.leg];
-   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'Did this route get you to Voltara?'};
+   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'What should Sal write in the flight log?'};
    const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
-     mark:'Find your ship on the map. Where did you land?'};
+     mark:'Check where your ship stopped. Record the result for this route.'};
    const line=phase==='ask'?place+' → '+stops[f.leg+1]:
      phase==='left'?'You landed at '+place+'.':phase==='short'?'Your ship is still at '+place+'.':
      phase==='fill'?'The pump added fuel.':

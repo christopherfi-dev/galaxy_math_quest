@@ -13,18 +13,34 @@ function fuelClue(){
  if(count===5)return 'All five routes tested. Tap the gauge to choose the one with the most fuel left.';
  return (count?count+' of 5 routes tested. ':'Sal needs fuel to wait for a landing pad. ')+'Tap the fuel gauge just right of the back door.';
 }
+// Show the time left on the existing reading pause. The reader still
+// owns the buttons and decides when they can be used.
+function salSays(text,answers){
+ tSay(text,answers);
+ const doc=window.document,ok=doc.getElementById('cardok');
+ if(!READ.open||!ok.disabled)return;
+ const timer=READ.tm,end=performance.now()+READ.wait;
+ function tick(){
+   if(!READ.open||timer!==READ.tm||!ok.disabled)return;
+   const left=end-performance.now(),n=Math.max(1,Math.ceil(left/1000));
+   if(ok.hidden)doc.getElementById('cardrow').dataset.wait='Tap in '+n+'s';
+   else doc.getElementById('cardlab').textContent='OK in '+n+'s';
+   if(left>0)setTimeout(tick,Math.max(25,left-(n-1)*1000+5));
+ }
+ window.requestAnimationFrame(tick);
+}
 function visitSal(crew,answers){
  const leave=['Leave',()=>{}];
  const back=[['Ask Sal again',ask],leave];
- const reply=text=>()=>tSay('“'+text+'”',back);
+ const reply=text=>()=>salSays('“'+text+'”',back);
  function ask(){
    const w=fuelPlan.winner;
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
-   tSay(line,[
+   salSays(line,[
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
      ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
-     ['About the island',()=>tSay('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,back)]),...back])],
+     ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])],
      leave
    ]);
  }

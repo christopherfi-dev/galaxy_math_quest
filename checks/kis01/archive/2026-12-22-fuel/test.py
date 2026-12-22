@@ -62,7 +62,19 @@ with sync_playwright() as pw:
    return now==prior
   p.reload(timeout=90000);p.wait_for_timeout(1350);capture('dock')
   assert check_items('first load')
- walk('dock_nav');capture('nav');walk('fuel');capture('brief');tap('Test routes')
+ walk('dock_nav');capture('nav')
+ if '--final' in sys.argv:
+  walk('sal');capture('sal')
+  cue=p.locator('#cardrow').get_attribute('data-wait')
+  print('Reading cue',cue)
+  assert cue.startswith('Tap in ')
+  p.wait_for_timeout(1070)
+  assert p.locator('#cardrow').get_attribute('data-wait')!=cue
+  tap('What if I run out?');capture('question');tap('Leave')
+ walk('fuel');capture('brief')
+ if '--final' in sys.argv:
+  assert p.get_by_role('button',name='Test routes').is_enabled(), 'Should not delay the same text twice'
+ tap('Test routes')
  desk=p.locator('.fuelDesk')
  bad=[]
  def view(label):
@@ -91,6 +103,7 @@ with sync_playwright() as pw:
     if j==1 and not old:
      hit('help');view('short');hit('help')
     num(c-tank)
+    if j==1 and not old:view('log')
     hit('decidetrue')
     hit('decidefalse')
     break
@@ -104,6 +117,7 @@ with sync_playwright() as pw:
     if not land:view('pump')
     tank+=r['add'];num(tank)
   else:
+   if not land:view('land')
    land.append((tank,i))
    hit('decidetrue')
   assert not e('S.done.fuel')
@@ -137,6 +151,7 @@ with sync_playwright() as pw:
  assert desk.locator('output').inner_text()=='2'
  assert e('[S.cards,S.log,rehearsal.story.fuelPlan]')==first
  if returning:
+  tap('Back to the room')
   p.tap('#moreBtn');p.tap('#m_ship')
   entry=p.locator('.kis-course')
   assert 'Navigation · 1 of 3 tasks complete' in entry.inner_text()

@@ -90,7 +90,12 @@ function missionText(){
  return totals+'. '+nextStep();
 }
 function nextStep(){
- if(s.room==='nav')return fuelClue();
+ if(s.room==='nav'){
+   // A pilot walking back from Launch Bay still needs directions to Nia.
+   if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
+      fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))return weaponsReport();
+   return fuelClue();
+ }
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
@@ -150,12 +155,14 @@ function announceAward(){
  const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=nav?'You passed Fuel Calculation and earned a battle card! '+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
+ const news=nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
- tSay(part+' · '+n+' of 3 tasks complete. '+news);
+ const speak=nav?salSays:tSay;
+ speak(part+' · '+n+' of 3 tasks complete. '+news);
  if(pending())setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
