@@ -97,7 +97,7 @@ function greet(){
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
        const news=racks.locked?'Thanks! Every row has a shot for each cannon. '+(s.cannonTrial?'Try firing both on the model.':'Now the model needs power from the target wall.'):
-         'My model spun round when one cannon ran out of ammo! Can you pack the practice shots in pairs so both cannons can fire together?';
+         'Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.';
        tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
      };
      return ask();

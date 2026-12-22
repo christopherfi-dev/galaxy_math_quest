@@ -4,7 +4,7 @@ import shutil,sys
 from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 tablet='--tablet' in sys.argv
-out=here/('tablet' if tablet else 'phone-final')
+out=here/('ipad' if tablet else 'mobile')
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -36,11 +36,25 @@ with sync_playwright() as pw:
   p.wait_for_timeout(430)
  tap('Cadet 1');tap('Skip');tap('Later')
  while e('READ.open'):p.tap('#cardok');p.wait_for_timeout(350)
- walk('dock_shield');walk('shield_weapons')
+ if tablet:
+  walk('dock_shield');walk('shield_weapons')
+ else:
+  # The independent player tapped a second time while walking out.
+  # Replay the same visible door and arrow with one tap each, waiting for arrival.
+  for x,y,room in [(60,149,'shield'),(195,246,'weapons')]:
+   capture('before-'+room)
+   p.touchscreen.tap(x,y)
+   for _ in range(180):
+    if e('rehearsal.story.room')==room and e('!rehearsal.engine.walking&&!rehearsal.engine.busy'):break
+    p.wait_for_timeout(100)
+   p.wait_for_timeout(500)
+   capture('arrived-'+room)
+   assert e('rehearsal.story.room')==room and not p.locator('#exhibit[open]').count()
  walk('nia');capture('nia')
+ assert 'Ammo Count' in p.locator('#cardtext').inner_text()
  for i,label in enumerate(['Why fire together?', 'Why a model?', 'What should I watch?', 'What else needs testing?', 'Where’s the ammo?']):
   tap(label);capture('reply'+str(i));tap('Ask Nia again')
- tap('Leave');capture('after-nia');walk('racks');capture('first');tap('Leave');walk('racks');tap('Try it')
+ tap('Leave');capture('after-nia');walk('racks');capture('first');assert 'Ammo Count' in p.locator('#cardtext').inner_text();tap('Leave');walk('racks');tap('Try it')
  capture('open')
  y=p.locator('.supplyRack').first.bounding_box()['y']
  for el in p.locator('button.supplyRack').all():el.tap()
