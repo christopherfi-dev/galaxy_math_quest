@@ -535,6 +535,60 @@ dialog#closeLook:has(.fuelDesk){width:min(96vw,950px);max-height:98dvh;padding:1
  .fuelDesk .back{grid-column:span 2}
  .fuelDesk .fuelMessage{font-size:15px}
 }
+
+/* Keep the two landing amounts and the reward together, including with
+   browser controls visible on a short portrait phone. */
+.fuelDesk .fuelReward{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#94f7e1;margin-top:10px}
+#closeLook .fuelDesk .fuelClaim{padding:8px 12px}
+#closeLook:has(.fuelClaim) .return{display:none}
+#closeLook .fuelDesk[data-phase=done] .fuelHeading{color:#94f7e1}
+#closeLook .fuelDesk .fuelPath:focus-visible{outline-offset:1px}
+@media(max-height:790px){
+ dialog#closeLook:has(.fuelDesk){padding:9px 14px}
+ #closeLook .fuelDesk .fuelPath{min-height:65px;padding-block:4px}
+ .fuelDesk .flightList{gap:6px}
+ .fuelDesk .miniMoon{height:52px}
+ .fuelDesk .fuelHeading{margin:6px 0;font-size:25px}
+ .fuelDesk .fuelSub{margin:5px 0 9px}
+ .fuelDesk .fuelSky{height:clamp(144px,23vh,178px)}
+ .fuelDesk .fuelMeters{margin-top:7px}
+ .fuelDesk .fuelRead{padding:6px 12px 10px}
+ .fuelDesk .fuelEntry{margin:7px 0}
+ .fuelDesk .fuelControls{margin-top:8px}
+}
+@media(max-width:700px){
+ dialog#closeLook:has(.fuelDesk){padding:9px}
+ .fuelDesk .fuelReward{flex-direction:column;justify-content:center;font-size:16px}
+ #closeLook .fuelDesk .fuelClaim{width:100%}
+ .fuelDesk .fuelName{letter-spacing:.5px}
+ .fuelDesk .fuelHeading{font-size:21px}
+ .fuelDesk .fuelHead .fuelTally{text-align:center}
+ .fuelDesk .fuelRead{padding:6px 7px 10px}
+ .fuelDesk .fuelLegend{bottom:2px}
+ .fuelDesk .fuelEntry{gap:6px}
+ .fuelDesk .portStop{font-size:12px}
+}
+.fuelDesk .fuelExit{display:none}
+@media(max-width:700px) and (max-height:715px){
+ #closeLook:has(.fuelExit) .return{display:none}
+ #closeLook .fuelDesk .fuelExit{display:block}
+ .fuelDesk .fuelControls:has(.fuelExit){gap:5px}
+ #closeLook .fuelDesk .fuelControls:has(.fuelExit) button{font-size:15px;min-width:0;padding:6px;flex:auto}
+ .fuelDesk .fuelMessage:empty{display:none}
+ .fuelDesk .fuelExit{order:-1}
+ .fuelDesk .fuelSky{height:133px}
+ .fuelDesk .portStop{top:27%;gap:1px;line-height:1.06;height:63%}
+ .fuelDesk .jetCost{bottom:25px}
+ .fuelDesk .fuelTube{height:10px}
+ .fuelDesk .fuelLocation{margin-bottom:4px}
+ .fuelDesk .fuelHeading{margin:4px 0}
+ .fuelDesk .flightList{gap:4px}
+ #closeLook .fuelDesk .fuelPath{min-height:58px;padding-block:3px}
+ .fuelDesk .routeName{gap:1px}
+ .fuelDesk .miniMoon{height:42px}
+ .fuelDesk .fuelReward{margin-top:5px}
+ .fuelDesk .fuelMessage{margin:4px 0 0}
+}
 dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:15px}
 #closeLook:has(.starPilot) #msg{display:none}
 #closeLook:has(.starPilot) .return{margin-top:8px}
@@ -5075,7 +5129,7 @@ const CARD_ART = {
 };
 function drawCards(freshIdx) {
   $('cards').innerHTML = `<h3>Your cards · ${S.cards.length} in all${S.cards.length > 1 ? ', including copies' : ''}</h3>` + (S.cards.length ? '<p><button class="btn" type="button" id="cardbook">Open my card book</button> <span class="note">In your book, tap a card to see what it does.</span></p>' : '') + (S.cards.length ? `<div class="cardrow">${S.cards.map((c, i) => c.unseen ? '<div class="card"><span class="pic" aria-hidden="true">?</span><span class="n">New card waiting</span></div>' : `<div class="card ${c.r}${i === freshIdx ? ' fresh' : ''}"><span class="pic">${CARD_ART[c.n] || CARD_ART['Laser Cannon']}</span><span class="r">${CARDNAME[c.r] || c.r}</span><span class="n">${esc(c.n)}</span></div>`).join('')}</div>`
-    : '<p class="note">Finish an Engine or Shield task to earn a battle card. Explore KIS for hidden cards too. You can collect cards here and read what they do.</p>');
+    : '<p class="note">Complete a training task to earn a battle card. Explore KIS for hidden cards too. You can collect cards here and read what they do.</p>');
   const q4 = S.q4 || 0; if (q4) { const d = document.createElement('div'), whole = Math.floor(q4 / 4); d.className = 'credits';
     d.innerHTML = `<h3>Practice credits: ${fmtQ(q4)} <span class="note">= ${q4 / 4} = ${q4} quarter${q4 === 1 ? '' : 's'}</span></h3><p class="pies" aria-hidden="true">${whole ? `<span class="note">${whole} whole${whole > 1 ? 's' : ''}</span>` : ''}${qPie(q4 % 4 || (whole ? 4 : 0))}</p><p class="note">Each asteroid belt you get through, and each time wisp or band of mud rats you beat, is worth ¼ (0.25). 4 quarters make 1 whole credit. Cards are not swapped. Only credits are turned in.</p><div class="field">` +
       ['common', 'rare', 'gold'].map(r => { const need = QCOST[r] * 4 - q4; return need <= 0 ? `<button class="btn quiet" type="button" data-to="${r}">Turn in ${QCOST[r]} ${QCOST[r] > 1 ? 'credits' : 'credit'} for ${aCard(r)}</button>` : `<span class="note">${aCard(r).replace(/^a/, 'A')} costs ${QCOST[r]}. You need ${fmtQ(need)} more.</span>`; }).join('') + '</div>'; $('cards').appendChild(d);
@@ -9503,7 +9557,7 @@ function book(host, cards, done, opt) {
     all.forEach(function (c, i) { if (!c) return; if (c.unseen) waiting.push(i); else { if (c.id && firstAt[c.id] === undefined) firstAt[c.id] = i; newest = i; } });
     SECS.forEach(function (s) { POOL[s[0]].forEach(function (id) { tot++; if (m[id]) got++; }); });
     h += '<div class="gmqc-bkh"><h2>My cards</h2><p>Different cards opened · ' + got + ' of ' + tot + '</p></div><p class="gmqc-none">This book shows the full set. You can earn some of these cards at KIS.</p>';
-    if (!have.length && !waiting.length) h += '<p class="gmqc-none">Finish an Engine or Shield task to earn your first card.</p>';
+    if (!have.length && !waiting.length) h += '<p class="gmqc-none">Finish a training task to earn your first card.</p>';
     if (waiting.length) { h += '<div class="gmqc-sec" data-k="new"><h3><i style="background:#6db3ff"></i>Waiting for you<span>' + waiting.length + '</span></h3><div class="gmqc-grid">'; waiting.forEach(function (i) { h += waitHTML(i); }); h += '</div></div>'; }
     var other = []; have.forEach(function (c) { if (!c.id || !BY[c.id]) other.push(all.indexOf(c)); });
     if (other.length) { h += '<div class="gmqc-sec" data-k="old"><h3><i style="background:' + KINDC.old + '"></i>' + (other.every(function (i) { return !all[i].id; }) ? 'First cards' : 'Other cards') + '<span>' + other.length + '</span></h3><div class="gmqc-grid">'; other.forEach(function (i) { h += tileHTML(all[i], i, 1, false); }); h += '</div></div>'; }
@@ -9527,7 +9581,7 @@ function book(host, cards, done, opt) {
     var js = d.querySelectorAll('[data-j]'); for (var i = 0; i < js.length; i++) js[i].onclick = function () { var s = bk.querySelector('[data-k="' + this.getAttribute('data-j') + '"]'); if (s) bk.scrollTop = s.offsetTop - 6; };
     if (opt.extra && opt.extra.wire) { try { opt.extra.wire(d); } catch (e) {} } }
   function tap() { var b = this, msg = btn('gmqc-msg');
-    if (b.getAttribute('data-e')) { if (msg) msg.textContent = 'This space is empty. Engine and Shield tasks earn cards. You can find cards as you explore too.'; beep(330, 0.06, 'sine'); return; }
+    if (b.getAttribute('data-e')) { if (msg) msg.textContent = 'This space is empty. Training tasks earn battle cards. You can find cards as you explore too.'; beep(330, 0.06, 'sine'); return; }
     if (b.getAttribute('data-w')) { var c = all[+b.getAttribute('data-w')]; teardown();
       show(host, c, c.why, function () { book(host, all, done, opt); }); return; }
     read(+b.getAttribute('data-o')); }
@@ -9777,7 +9831,7 @@ const CARDS_HOST = { stage: () => document.querySelector('.stage'), toy: h => to
 function cardWhy() { for (let i = S.log.length - 1; i >= 0; i--) { const l = S.log[i]; if (!l || !l.what) continue; if (l.what === 'Practice battle' || l.what === 'Practice credits turned in') continue; return `For ${l.what}.`; } return 'For your work.'; }      /* [v105] a battle or a credit turn-in earns no card, so it is never named as a card's reason */
 function cardsSoon() { if (window.GMQ_NO_CARDPOP) return; let n = 0; const tm = setInterval(() => {
     if (++n > 900) return clearInterval(tm); if (GMQCards.isOpen()) return; const c = GMQCards.unseen(S.cards)[0]; if (!c) return clearInterval(tm);
-    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && S.kisWeapons?.notice) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
+    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
     GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); else rehearsal.afterCard(c); });
   }, 400); }
 const BAY = { Shield: 'Shield Bay', 'Engine Core': 'Engine Bay', Weapons: 'Weapons Bay', Navigation: 'Navigation Bay', Power: 'Power Bay' };
@@ -26292,13 +26346,13 @@ function fuelInstruments(){
  return {paints,moon,station,pump,world,stars};
 }
 
-function mountFuel(parent,d,ship,persist){
+function mountFuel(parent,d,ship,persist,options={}){
  const M=GMQFuel,art=fuelInstruments(),doc=window.document;
  function el(p,tag,cls,txt=''){
    const a=doc.createElement(tag);a.className=cls;a.textContent=txt;p.append(a);return a;
  }
  const box=el(parent,'section','fuelDesk');
- let helping=false,notice='',leaving=false,speaking=false;
+ let flightTimer,helping=false,notice='',leaving=false,speaking=false;
  const read=window.speechSynthesis;
  const units=n=>n+(n===1?' unit':' units');
  let reading='';
@@ -26323,6 +26377,7 @@ function mountFuel(parent,d,ship,persist){
  function act(action,n){
    if(leaving)return;
    stop();
+   if(action==='collect'||action==='exit'){options.leave();return}
    const prev=M.stage(d),from=current()?.leg;
    if(action==='help')helping=!helping;
    notice=M.act(d,action,n)||'';
@@ -26335,7 +26390,7 @@ function mountFuel(parent,d,ship,persist){
      box.querySelectorAll('button').forEach(b=>b.disabled=true);
      box.querySelector('.fuelHeading').textContent='Flying…';
      box.querySelector('.flightSprite').style.left=(12.5+(from+1)*25)+'%';
-     window.setTimeout(()=>{
+     flightTimer=window.setTimeout(()=>{
        if(!box.isConnected)return;
        leaving=false;render();focus();
      },610);
@@ -26361,9 +26416,13 @@ function mountFuel(parent,d,ship,persist){
  }
  function flightList(p,phase){
    const best=phase==='best',done=phase==='done';
-   title(p,done?'Practice flight plan ready':best?'Which route leaves the most fuel?':'Pick a route to Voltara.');
-   const sub=el(p,'p','fuelSub',done?`${M.names[d.winner]} leaves ${units(d.flights[d.winner].tank)}. That’s the most fuel left.`:
-    best?'Tap one of the routes that got you to Voltara.':'Test all five routes. Each starts with 100 units of fuel.');
+   const training=options.pending&&!options.practice;
+   title(p,done?(training?'Fuel Calculation passed!':'Practice plan ready!'):
+     best?'Which route leaves the most fuel?':'Test routes to Voltara');
+   const result=done?(training?'Sal saved the ':'You chose the ')+M.names[d.winner]+' route. With '+units(d.flights[d.winner].tank)+' left, we can keep flying until the pad is free!':'';
+   const sub=el(p,'p','fuelSub',done?result:
+     best?'Two routes reached Voltara. Tap the one that gives us more fuel to wait.':
+     'Try all five routes. Each starts with 100 units of fuel.');
    reading=p.querySelector('.fuelHeading').textContent+' '+sub.textContent;
    const list=el(p,'div','flightList');
    d.flights.forEach((f,i)=>{
@@ -26396,7 +26455,12 @@ function mountFuel(parent,d,ship,persist){
      }
      el(b,'span','pointer',can?'›':done&&i===d.winner?'✓':'');
    });
-   if(!best&&!done)reading+=' '+el(p,'p','fuelTip','Find the route that leaves the most fuel.').textContent;
+   if(!best&&!done)reading+=' '+el(p,'p','fuelTip','We may need to keep flying until the landing pad is free.').textContent;
+   if(done&&training){
+     const reward=el(p,'div','fuelReward');
+     reading+=' '+el(reward,'strong','','Navigation · 1 of 3 tasks complete').textContent;
+     if(options.pending())button(reward,'fuelGold fuelClaim','Collect my battle card','collect');
+   }
    if(notice)message(p,notice);
  }
  function scene(p,phase,i,r,f,stops){
@@ -26425,13 +26489,13 @@ function mountFuel(parent,d,ship,persist){
  function trip(p,phase){
    const i=d.active,r=d.routes[i],f=current();
    const stops=['KIS',M.names[i]+' Moon','Pump','Voltara'],place=stops[f.leg];
-   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank now?',short:'How much more fuel do you need?',mark:'Did this route get you to Voltara?'};
+   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'What should Sal write in the flight log?'};
    const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
-     mark:'Find your ship on the map. Where did you land?'};
+     mark:'Check where your ship stopped. Record the result for this route.'};
    const line=phase==='ask'?place+' → '+stops[f.leg+1]:
      phase==='left'?'You landed at '+place+'.':phase==='short'?'Your ship is still at '+place+'.':
-     phase==='fill'?'The pump sent fuel to your ship.':
+     phase==='fill'?'The pump added fuel.':
      f.leg===3?`Voltara · ${f.tank} ${f.tank===1?'unit':'units'} left`:
      `${place} · ${f.short} ${f.short===1?'unit':'units'} short`;
    title(p,prompts[phase]);
@@ -26467,15 +26531,19 @@ function mountFuel(parent,d,ship,persist){
      const mark=phase==='mark';
      button(controls,'decision',mark?'Reached Voltara':'Yes','decide',true);
      button(controls,'decision',mark?'Stopped early':'No','decide',false);
-   }else button(controls,'fuelGold','Check','check');
+   }else{
+     if(options.leave)button(controls,'fuelExit','Back to room','exit');
+     button(controls,'fuelGold','Check','check');
+   }
    const helpText=notice||(helping?help[phase]:'');
    message(p,helpText);
  }
  function render(){
    box.replaceChildren();
    const phase=M.stage(d),f=current();
+   box.dataset.phase=phase;
    const head=el(box,'header','fuelHead');
-   const where=f?M.names[d.active]+' route':'Navigation Bay';
+   const where=f?M.names[d.active]+' route':options.practice?'Practice':'Fuel Calculation';
    el(head,'strong','fuelName',where);
    el(head,'span','fuelTally',M.count(d)+' of 5 tested');
    if(read)button(head,'listen','Read to me','listen');
@@ -26489,7 +26557,7 @@ function mountFuel(parent,d,ship,persist){
    if(e.key==='Backspace'){e.preventDefault();act('erase')}
  });
  render();
- return {stop};
+ return {stop(){window.clearTimeout(flightTimer);stop()}};
 }
 // One independent exchange at a time. No inventory is carried to the next robot.
 const GMQSwap=(()=>{
@@ -29734,7 +29802,7 @@ const doors={
  east:[[1622,244,1906,736],[1558,650],[1375,650],'right']
 };
 const gates={dock_tunnel:'loose',launch_club:'door',tunnel_store:'trail'};
-const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'flight map',fuel:'gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map',racks:'supply racks',alloc:'robot battery bench',blocks:'spare batteries',cups:'silver cup',frame:'crew photo',shore:'shore photo'};
+const objName={mine:'parcel',parcel:'lunch',calib:'ship',photo:'photo',lost:'card',stack:'stack of boxes',jo:'jo',note:'note',poster:'poster',hop:'flight map',fuel:'fuel gauge',drones:'practice cannons',console:'desk',cargo:'trolley',sample:'jar',starmap:'star map',racks:'supply racks',alloc:'robot battery bench',blocks:'spare batteries',cups:'silver cup',frame:'crew photo',shore:'shore photo'};
 const destination=id=>'ks_'+id;
 const local=id=>id.slice(3);
 function sill(room,dir){
@@ -29795,6 +29863,7 @@ function floorPlan(){
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1158,168,1326,529];p.words=['pilot']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
+     if(key==='fuel')p.words=['gauge','fuel','fuel calculation'];
      if(key==='drones')p.words=['cannon','cannons','lock','cannon lock','play button','weapons coding'];
      if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
@@ -29855,8 +29924,8 @@ function floorPlan(){
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
      if(s.room==='weapons')return ammoClue();
-     if(s.room==='launch'||(s.room==='nav'&&S.kisLastPart==='Weapons'))return nextStep();
-     if(['nav','power'].includes(s.room))return decor[s.room][2];
+     if(s.room==='launch'||s.room==='nav')return nextStep();
+     if(s.room==='power')return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};
@@ -30283,6 +30352,7 @@ function greet(){
    const answers=crew.answers.slice();
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);
+   if(mouth()==='nav')return visitSal(crew,answers);
    if(mouth()==='weapons'){
      if(!s.metNia){s.metNia=true;save();drawStatus()}
      const ask=()=>{
@@ -31621,6 +31691,51 @@ function inspectStars(){
 // A practice plan cannot spend real fuel or launch the real ship.
 let fuelView;
 const fuelPlan=s.fuelPlan=GMQFuel.restore(s.fuelPlan)||GMQFuel.fresh();
+const fuelBrief='Sal says, “Voltara’s landing pad gets busy. We might have to fly around and wait. Which route leaves us the most fuel?”';
+function fuelReport(){
+ const w=fuelPlan.winner;
+ return w===null?'Sal saved your flight plan.':
+   'Sal saved the '+GMQFuel.names[w]+' route with '+fuelPlan.flights[w].tank+' units left.';
+}
+function fuelClue(){
+ if(fuelPlan.winner!==null)return fuelReport()+' Tap the gauge to look back.';
+ const count=GMQFuel.count(fuelPlan);
+ if(count===5)return 'All five routes tested. Tap the gauge to choose the one with the most fuel left.';
+ return (count?count+' of 5 routes tested. ':'Sal needs fuel to wait for a landing pad. ')+'Tap the fuel gauge just right of the back door.';
+}
+// Show the time left on the existing reading pause. The reader still
+// owns the buttons and decides when they can be used.
+function salSays(text,answers){
+ tSay(text,answers);
+ const doc=window.document,ok=doc.getElementById('cardok');
+ if(!READ.open||!ok.disabled)return;
+ const timer=READ.tm,end=performance.now()+READ.wait;
+ function tick(){
+   if(!READ.open||timer!==READ.tm||!ok.disabled)return;
+   const left=end-performance.now(),n=Math.max(1,Math.ceil(left/1000));
+   if(ok.hidden)doc.getElementById('cardrow').dataset.wait='Tap in '+n+'s';
+   else doc.getElementById('cardlab').textContent='OK in '+n+'s';
+   if(left>0)setTimeout(tick,Math.max(25,left-(n-1)*1000+5));
+ }
+ window.requestAnimationFrame(tick);
+}
+function visitSal(crew,answers){
+ const leave=['Leave',()=>{}];
+ const back=[['Ask Sal again',ask],leave];
+ const reply=text=>()=>salSays('“'+text+'”',back);
+ function ask(){
+   const w=fuelPlan.winner;
+   const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
+   salSays(line,[
+     [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
+     ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
+     ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
+     ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])],
+     leave
+   ]);
+ }
+ ask();
+}
 function gaugeFace(){
  const n=GMQFuel.count(fuelPlan),ready=fuelPlan.winner!==null;
  return rect(0,0,100,100,'#19384e',10,'#839cb0',4)+
@@ -31629,20 +31744,37 @@ function gaugeFace(){
    many(5,i=>path('M'+(20+15*i)+' '+[43,28,25,28,43][i]+'v6','none',white,3))+
    path('M50 52L'+(23+10*n)+' '+[43,37,32,32,37,43][n],'none','#ff8c74',5)+
    circle(50,52,6,white)+many(5,i=>rect(9+17*i,75,14,12,i<n?ice:'#0b1d33',3))+
-   rect(23,90,54,5,ready?ice:'#44566e',2);
+   (ready?path('M32 91L45 97L68 87','none',ice,5):rect(23,90,54,5,'#44566e',2));
 }
 function inspectFuel(){
- const d=fuelPlan,w=d.winner,started=d.active!==null||d.flights.some(f=>f.attempts.length);
- const msg=w!==null?'You picked the '+GMQFuel.names[w]+' route. You had '+d.flights[w].tank+' units of fuel left on your practice flight.':
-   started?'Your practice flights are saved. Which route leaves the most fuel at Voltara?':
-   'Let’s practise flying to Voltara. You might need to fly a little farther. Which route leaves the most fuel when you land?';
- say(msg,[[w!==null?'Look back':started?'Keep testing':'Test routes',()=>{
+ const d=fuelPlan,done=d.winner!==null,started=d.active!==null||d.flights.some(f=>f.attempts.length);
+ const msg=done?'Fuel Calculation passed! '+fuelReport():
+   started?'Sal saved your flights. Which route leaves the most fuel in case the landing pad is busy?':fuelBrief;
+ function open(plan){
+   const practice=plan!==fuelPlan;
    say('Fuel Calculation');
-   fuelView=mountFuel(panel(),d,roomArt.dockShip,()=>{
+   let lights=GMQFuel.count(plan);
+   fuelView=mountFuel(panel(),plan,roomArt.dockShip,()=>{
      save();
-     drawFurniture('nav',host.engine.roomEls.ks_nav);
-   });
- },true],leave]);
+     if(!practice&&(lights!==GMQFuel.count(plan)||plan.winner!==null)){
+       lights=GMQFuel.count(plan);
+       if(plan.winner!==null){
+         creditFuel();
+         lines=[...lines.slice(-3),{text:'Fuel Calculation passed! '+fuelReport()}];drawLog();
+       }
+       drawStatus();drawFurniture('nav',host.engine.roomEls.ks_nav);
+     }
+   },{practice,leave:closeLook,pending:()=>S.cards.some(c=>c.task==='fuel'&&c.unseen)});
+ }
+ const options=[[done?'Look back':started?'Keep testing':'Test routes',()=>open(d),true]];
+ if(done){
+   const replay=GMQFuel.restore(s.fuelPractice);
+   const resume=replay&&replay.winner===null;
+   options.push([resume?'Resume practice':'Try a new map',()=>{
+     s.fuelPractice=resume?replay:GMQFuel.fresh();save();open(s.fuelPractice);
+   }]);
+ }
+ say(msg,[...options,leave]);
 }
 
 // The flight map belongs to Navigation. The old crew photograph, drawer
@@ -32526,6 +32658,18 @@ function engineEvidence(id,d){
 function engineAward(...args){
  return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
 }
+function navigationAward(...args){
+ return equipmentAward('Navigation','kisNavigation',{
+   fuel:{what:'Fuel Calculation',room:'Navigation Bay',skill:'Compare fuel amounts, subtract flight costs and add refills',
+     why:'For finding the route to Voltara with the most fuel left.',
+     evidence:d=>{
+       const attempts=d.flights.flatMap(f=>f.attempts);
+       return {routes:d.flights.length,route:d.winner,land:d.flights[d.winner].tank,
+         tries:attempts.length+d.choices.length,misses:attempts.filter(a=>!a.ok).length+d.choices.length-1,
+         help:d.flights.some(f=>f.helps.length>0)};
+     }}
+ },...args);
+}
 function weaponsAward(...args){
  return equipmentAward('Weapons','kisWeapons',{
    drones:{what:'Weapons Coding',room:'Launch Bay',skill:'Tell odd and even numbers apart',
@@ -32687,7 +32831,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  }
  return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward});
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward,navigationAward});
 
 // Every surface reads the same three jobs and the same equipment reservation.
 // A starter belongs to the pilot even if the desk closes before its reveal.
@@ -32697,6 +32841,13 @@ const trainingPack={
 const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
+const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
+function creditFuel(){
+ // fuelPlan is reconstructed from submitted answers on boot. Only the final
+ // choice can win, and practice uses a separate chart.
+ if(fuelPlan.winner!==null||S.done.fuel)
+   navigationCourse.credit({fuel:fuelPlan.winner!==null},{fuel:fuelPlan});
+}
 function creditWeapons(){
  // In the previous guest, open meant the cadet had already identified
  // every target. The separate firing button added no further decision.
@@ -32767,19 +32918,25 @@ function engineClue(){
 }
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
- const weapons=weaponsCourse.count();
- if(!shield&&!engine&&!weapons)return nextStep();
+ const weapons=weaponsCourse.count(),nav=navigationCourse.count();
+ if(!shield&&!engine&&!weapons&&!nav)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · Navigation '+nav+' of 3':'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
+ if(s.room==='nav'){
+   // A pilot walking back from Launch Bay still needs directions to Nia.
+   if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
+      fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))return weaponsReport();
+   return fuelClue();
+ }
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
  if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
- if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. Tap your ship at the Arrival Dock to test them.';
+ if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.fuel?fuelReport():'Meet Sal in Navigation Bay to plan a flight to Voltara.');
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
@@ -32817,26 +32974,31 @@ function weaponsNews(n){
  return 'You earned a battle card for packing the ammo!';
 }
 function announceAward(){
- if(!S.kisShield?.notice&&!S.kisEngine?.notice&&!S.kisWeapons?.notice)return;
+ const pending=()=>S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice||S.kisNavigation?.notice;
+ if(!pending())return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
    clearTimeout(announceAward.timer);
    announceAward.timer=setTimeout(announceAward,300);return;
  }
  const engine=!!S.kisEngine?.notice;
- const weapons=!engine&&!S.kisShield?.notice;
- const n=(weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
+ const shield=!engine&&!!S.kisShield?.notice;
+ const weapons=!engine&&!shield&&!!S.kisWeapons?.notice;
+ const nav=!engine&&!shield&&!weapons;
+ const n=(nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const part=weapons?'Weapons':engine?'Engine Core':'Shield Generator';
+ const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
+ const news=nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
- tSay(part+' · '+n+' of 3 tasks complete. '+news);
- if(S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice)setTimeout(announceAward,500);
+ const speak=nav?salSays:tSay;
+ speak(part+' · '+n+' of 3 tasks complete. '+news);
+ if(pending())setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
  course.acknowledge();
@@ -32875,7 +33037,8 @@ function courseEntry(box){
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
-   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[])
+   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[]),
+   ...(navigationCourse.count()?[[navigationCourse,'Navigation',fuelReport,fuelReport]]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -32894,6 +33057,7 @@ function courseEntry(box){
 creditShield();
 creditEngine();
 creditWeapons();
+creditFuel();
 
 // Pip remembers an idea the cadet wanted to try. A guess never affects credit.
 function pipLine(text,options){
@@ -33133,7 +33297,8 @@ function present(fn){
  const children=[...panel().children];
  if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
    if(modal.open)modal.close();
-   tSay(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
+   const speak=fn===inspectFuel?salSays:tSay;
+   speak(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
    if(!modal.open)modal.showModal();
