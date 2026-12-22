@@ -9,9 +9,9 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. All three Navigation tasks have his approval. Circuit Connection and Power Allocation approved. Fourteen of fifteen approved.
+2. Marc approved all 15 tasks across Shield, Engine Core, Weapons, Navigation and Power. See [his try list](#marcs-try-list).
 3. Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
-4. [Secret people and side quests](#secret-people-and-side-quests) begins immediately after Marc has marked all 15 tasks OK.
+4. Now review [Secret people and side quests](#secret-people-and-side-quests) with Marc before building.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
 6. Watch pupils play and use what they actually do to guide changes.
 
@@ -21,7 +21,9 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**Marc to check · Emergency Power.** Walk right from Arrival Dock into Navigation Bay and down to Power Bay. Send the yellow crates if the lift is blocked. Tap the fan on the right. Check the story and batteries after life support starts. After all three Power tasks talk to Lamp Bot, choose a Power Module and walk up then left to fit it at the orange ship. [Review](../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries). Stop for Marc.
+**All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) is ready for Marc to read.
+
+**Replay Emergency Power.** Walk right from Arrival Dock into Navigation Bay and down to Power Bay. Send the yellow crates if the lift is blocked. Tap the fan on the right. Check the story and batteries after life support starts. After all three Power tasks talk to Lamp Bot, choose a Power Module and walk up then left to fit it at the orange ship. [Review](../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries).
 
 **Circuit Connection and Power Allocation approved.** Keep both rows of landing lights, the three practice robots and five radios calling Earth.
 
@@ -79,13 +81,37 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Navigation | Cargo Load | Navigation Bay | [“Doesn’t mention the started items are mandatory or why”](direction/README.md#cargo-load-and-room-art--22-december-2026) | [“Yeah. Approved”](direction/README.md#cargo-load-approval--22-december-2026) · 22 Dec |
 | Power | Circuit Connection | Power Bay | Landing lights | “That one was fine.” · 22 Dec |
 | Power | Power Allocation (robots) | Power Bay | "Ok. Good." | “I also tied the batteries and th bots. That one as fine.” · 22 Dec |
-| Power | Emergency Power | Power Bay | [“This one I got  confused.” “These aren’t clear. Nor are the scenarios in smaller white text easy to see with the larger yellow text below it”](direction/README.md#emergency-power--22-december-2026) | |
+| Power | Emergency Power | Power Bay | [“This one I got  confused.” “These aren’t clear. Nor are the scenarios in smaller white text easy to see with the larger yellow text below it”](direction/README.md#emergency-power--22-december-2026) | [“Ok. It works”](direction/README.md#emergency-power-approval--22-december-2026) · 22 Dec |
 
-Only Emergency Power awaits Marc’s approval. [The full process](CONDUCTOR.md).
+All 15 approved on 22 December. The harder cargo ship in Energy Grid remains optional pending Marc’s decision. [The full process](CONDUCTOR.md).
 
 ## Secret people and side quests
 
-**Deferred until Marc marks all 15 tasks OK.** Then plan the optional stories across the station together. Give Marc one connected plan to read and change before building.
+**The Flying Pan · Proposal for Marc to change before building**
+
+When Jo, Bea, Pip and Nia were children, they made a ship from two chairs and a cooking pot. Their photo is still at KIS. A new cadet wants to play too, but she’s afraid everyone will hear her first radio call. Can you help her find a place on the crew?
+
+**Three ways in** · Follow any one. The other stories still work if you miss it.
+
+1. **Lou’s boot.** The Launch Bay radio already reports the missing boot. When Lou gets it back, there’s a little paper ship tucked under the red lace. Ask who folded it or take a closer look. Inside it says “Can I fly too?” Lou last heard someone practising a countdown below the dock.
+2. **The missing pilot.** Follow the small footprints to the Old Store. A voice behind the two chairs keeps starting at ten and stopping at two. Meet Tess, the cadet folding the ships. She wants to say “Lift off!” but freezes when people listen. Bea knows how it feels to be left out. She took the old photo and never got to steer. Keep her existing timer photo with the child at the wheel beside her.
+3. **A very quiet engine.** In Shield Bay, show a glint beneath the bars and a ripple in the deep drain. Only a closer look reveals what’s there. Keep the magnet, Kit’s string, the clipped card for the Navigation drawer and the cup key for the Trophy Room. Explore the pencil cup there and hear two taps back. Meet Bo, a cadet practising engine sounds for the Flying Pan. He can help Tess count down. Keep Jo’s moon card and its return choice separate.
+
+**The child decides who hears the launch.** First ask Tess what she wants. Here is one possible conversation.
+
+- “Why do you stop at two?” — “At one I have to say it. What if my voice squeaks?”
+- “Can we try it together?” — “Just us? I can do that.”
+- “Where should we sit?” — “You take the wheel. I’ll sit by the radio.”
+- “Shall I count down?” — “Yes. Give me a little wave when it’s my turn.”
+- Wave. Tess whispers “Lift off!” The stars start moving past the two chairs.
+
+Keep it between you and Tess, or ask if she wants the crew to join in. If she agrees, Bo can tap the cup and Lou can stomp both boots. Pip and Nia remember the sound next time. If it stays private, Tess gives a little wave next time and nobody else mentions it. Bea can still show the crew photo. It’s a pretend flight in the Old Store. The real ship stays at the dock.
+
+**First piece to try if approved** · Lou’s paper ship and meeting Tess. Let children meet Tess first, leave and come back, or decline to take anything. A returning player who already found the boot can ask Lou about the paper ship. Keep the original boot, photo and locker paths available. Save the choice across visits. Try both orders with a fresh player, including iPad portrait and landscape.
+
+**Rewards for Marc to decide** · I suggest one battle card the first time Tess gets to say “Lift off!” in either ending. The other option is a paper ship for the Bag alone. Preserve the vent and robot cards and all 15 job rewards. No new credit, flight requirement or battle rule has been added.
+
+**Marc’s direction**
 
 - Add secret characters, discoveries that reward cards and small quests linking several people and rooms.
 - Use Skyrim and Fallout as references for conversations lasting 4 to 6 turns. Give each person something they want. Let the child’s choices change how people respond and what they remember on later visits. Someone else might bring up a choice the child made earlier.

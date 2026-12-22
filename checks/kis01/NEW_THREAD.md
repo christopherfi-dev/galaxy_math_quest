@@ -34,8 +34,8 @@ The introduction to the game. Earth needs children because they imagine things a
 
 - Tally's walking, doors, menu and Bag
 - The opening, nine rooms, three hidden places, the people and the optional stories
-- All 15 tasks can be played
-- Shield and Engine give cards and a part that goes on the ship
+- All 15 tasks have my approval
+- All five groups give cards and a part that goes on the ship
 - The Dining Hall painting
 - One full rewrite of the words
 
@@ -43,13 +43,10 @@ The introduction to the game. Earth needs children because they imagine things a
 
 1. KIS notes tidied. Keep them up to date.
 2. KIS-05, KIS-06, KIS-07 and KIS-09 have development fixes. Check them as I play.
-3. I have approved all six Shield and Engine Core tasks. Keep them in place.
-4. Weapons. Start with Ammo Count in Weapons Bay. Wait for my approval before Target Practice, then Weapons Coding.
-5. Navigation.
-6. Power.
-7. Secret people and side quests, immediately after I mark all 15 tasks OK. See ROADMAP.md. Until then, keep each task’s purpose clear, let me ask follow-up questions and keep adding things to pick up and discover in each room.
-8. Five parts on the ship, then fly out, with the cards ready for battles.
-9. My students try it. Their real play decides what changes.
+3. All 15 tasks are approved. Keep them in place.
+4. Secret people and side quests. Read the connected proposal in ROADMAP.md. Let me change it before building. Keep all stories optional.
+5. Five parts on the ship, then fly out, with the cards ready for battles.
+6. My students try it. Their real play decides what changes.
 
 Paintings for the other rooms can go on beside this. Tell me what to make in Gemini, in batches, as one ZIP in Google Drive with a copy in GitHub.
 
@@ -112,6 +109,6 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 **Start now**
 
-Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 to 3 are complete. I approved Engine Plugs, Heat Scan and Star Map. Keep Pip’s heat test, Heat steps and the optional flight log. Cargo ship practice in Shield’s Energy Grid stays optional until I decide otherwise. Keep the better hidden drain finds for later.
+Read the files, then tell me in under ten lines where we are. I approved Emergency Power with “Ok. It works”. That makes 15 of 15. The playable version is https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d
 
-Work on Ammo Count only. It is already playable. Explain its purpose first, then follow the task process above. Keep temporary build limits out of the child’s dialogue. Give me the verified kis-dev link and walking directions, then stop for me to play.
+Start with my response to The Flying Pan proposal under Secret people and side quests in ROADMAP.md. If I have not replied, show me the short version and wait. Do not build until I have reviewed it. Keep the better disguised drain finds in the proposal. Cargo ship practice in Shield’s Energy Grid stays optional until I decide otherwise. Prioritise iPad in both orientations and keep the phone link.

@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · All 15 tasks approved
+
+Starting from [2763f8ca](https://github.com/christopherfi-dev/galaxy_math_quest/commit/2763f8cae113f42b4daa34aba235f273ff167c80), Marc [approved Emergency Power](../direction/README.md#emergency-power-approval--22-december-2026). [Try list](../ROADMAP.md#marcs-try-list) · [Review](../../tally07/REVIEW_LOG.md#all-15-kis-tasks-approved) · [Updated thread message](../NEW_THREAD.md) · [Previous message](https://github.com/christopherfi-dev/galaxy_math_quest/blob/2763f8cae113f42b4daa34aba235f273ff167c80/checks/kis01/NEW_THREAD.md). [The Flying Pan](../ROADMAP.md#secret-people-and-side-quests) links the boot, drains and photos. It is a proposal for Marc to edit before building. The optional reward and the Energy Grid cargo ship decision remain open. No game or Pages changes.
+
 ## 22 December 2026 · Emergency Power
 
 [Marc’s words](../direction/README.md#emergency-power--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries) · [Previous guest](2026-12-22-circuit/KIS-Cadet.html) · [Emergency Power guest](2026-12-22-air/KIS-Cadet.html) at [5432479c](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5432479c1a75a4c7793c049d19e6f38831926a09)

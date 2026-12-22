@@ -264,3 +264,9 @@ This is the twelfth approval. Keep both starred crates and the reason for each. 
 > These aren’t clear. Nor are the scenarios in smaller white text easy to see with the larger yellow text below it
 
 Marc approved Circuit Connection and Power Allocation, the robot battery swaps. Fourteen of fifteen approved. Both pictures show the step after life support starts, with the air pumps still off. The rack already shows what remains. Make the starting power, power used and meaning of the rack clear. The situation needs as much visual weight as the question. Keep the controls in view on iPad and phone. Wait for Marc to try Emergency Power again.
+
+## Emergency Power approval · 22 December 2026
+
+“Ok. It works”
+
+Marc tried the revised Emergency Power screen after the story and question were made equally prominent and the remaining batteries were labelled. This is the fifteenth task approval. Keep all five sets in place. His earlier direction now applies. Give him [one connected proposal](../ROADMAP.md#secret-people-and-side-quests) to change before building optional stories. The cargo ship decision in Energy Grid remains open.
