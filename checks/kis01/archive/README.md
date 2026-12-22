@@ -10,8 +10,11 @@ Marc accepted the Shield follow-up and asked to move to Engine. Started from the
 
 - **First AI play.** A fresh player with no code, hints or answers found Pip, counted and marked sockets, tested the correct order and saw the wall panel light up. The player pointed out that the mission [still said Meet Pip](2026-12-22-engine-plugs/before/clue.jpg). After the conversation the [new clue](2026-12-22-engine-plugs/clue.jpg) explains the point of the test light. The optional metPip flag remembers that visit. Starting at the panel also advances the clue. No gate was added.
 - **Reading the outcome.** That player stopped at the [old progress notice](2026-12-22-engine-plugs/before/count.jpg). The [new notice](2026-12-22-engine-plugs/count.jpg) tells the child they earned a battle card. [Card reveal](2026-12-22-engine-plugs/battle-card.jpg) and [lit panel](2026-12-22-engine-plugs/light-on.jpg).
+- **Second AI play.** The same AI player returned in a fresh phone-sized session. The clue changed on meeting Pip. After the count, the Ten-Tile Wall card explained its battle effect and why it was earned. **Add to my cards** returned the player to Engine Bay with the panel lit. The separate automated guest drew a different card.
 - **Small screens.** Compare [before](2026-12-22-engine-plugs/before/help-390.jpg) and [after](2026-12-22-engine-plugs/help-390.jpg) with Help, marks and spare plugs. [Small portrait](2026-12-22-engine-plugs/help-320.jpg) · [Small landscape](2026-12-22-engine-plugs/help-568.jpg) · [Tablet](2026-12-22-engine-plugs/help-1024.jpg).
 - **Checks.** [Model tests](2026-12-22-engine-plugs/models.log) include all 360 possible count combinations. [Touch journey](2026-12-22-engine-plugs/travel.log) covers the wrong shape with the right total, spares, incomplete answers, Help, leave, reload, correction, card and return. [Nine viewport sizes](2026-12-22-engine-plugs/phone.log) include guessing all zeros or all nines with a fitted Shield, then a correct answer and one new card. The [fixture](2026-12-22-engine-plugs/fixture.py) is for disposable offline guests only. Chromium touch emulation, no hardware or pupil result.
+
+[Development d1ee45d](https://github.com/christopherfi-dev/galaxy_math_quest/commit/d1ee45dfd55c43bea4f52c36830992eb30e1d965) · [Pages 8a695ad](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8a695ad3f79cb6817520e85f86681bb908a20adc) changed only docs/kis-dev/index.html. [Live check](2026-12-22-engine-plugs/live.log) matched the archived bytes and reached [Help](2026-12-22-engine-plugs/live.jpg) through both doors. A separate [upgrade check](2026-12-22-engine-plugs/upgrade.log) kept the [unfinished order and marks](2026-12-22-engine-plugs/upgrade.jpg) from the previous build.
 
 Reproduce from checks/kis01 at this revision.
 
@@ -21,6 +24,7 @@ python3 -B "$a/build.py"
 node --test connected/plugs-model.test.js connected/shield-award.test.js
 python3 -B connected/check.py "$a/KIS-Cadet.html" plugs --width 390 --out "$a/travel"
 python3 -B "$a/try.py"
+python3 -B "$a/upgrade.py"
 ```
 
 ## 22 December 2026 · Shield play on the phone

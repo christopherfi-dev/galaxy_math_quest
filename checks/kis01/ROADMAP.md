@@ -1,6 +1,6 @@
 # KIS Station · 22 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=ccd2844) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=8a695ad) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Already built
 
@@ -19,7 +19,7 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Engine Plugs only.** From the Arrival Dock go left to Shield Bay and through the back door to Engine Bay. Talk to Pip. Look for the panel with shapes on the back wall to the left of the red toolbox. Choose **Look inside**. Marc’s turn is pending.
+**Engine Plugs only.** From the Arrival Dock go left to Shield Bay and through the back door to Engine Bay. Talk to Pip. Look for the panel with shapes on the back wall to the left of the red toolbox. Choose **Look inside**. Check the test light and the card after **1 of 3**. [Marc’s turn is pending](../tally07/REVIEW_LOG.md#engine-plugs-on-the-phone).
 
 ### Shield follow-up · 22 December
 
