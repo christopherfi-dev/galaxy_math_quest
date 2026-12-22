@@ -4,6 +4,14 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## Writing for Grade 3 readers
+
+**Marc’s newest direction · 22 December 2026.** This overrides older guidance to simplify game writing for English learners or keep every sentence short.
+
+> Stop writing for English learners. All but one of my students passed the Grade 3 Acadience ORF and Maze benchmarks. Write for children who read at Grade 3 level: full sentences, longer stories, jokes and interesting words.
+
+Marc’s preference for short phone updates applies to messages to him. Give children the full story. [Thread instructions](../NEW_THREAD.md#rules) · [Storytelling audit, section 6e, rule 5](../../../proposals/GMQ_Storytelling_Audit_v1_2026-12-08.md#6e-ten-writing-rules-from-the-research-proposal)
+
 ## The direction in one paragraph
 
 KIS is the introduction to the game. Earth needs help and asks children, because they see things adults miss. The child becomes a cadet and is given a ship that needs rebuilding. They earn five parts by proving they can fly, protect and repair it when no adult is there to help. The tasks check the foundation skills for Grade 3. Cards and battles with classmates are what keep them going. The station should feel like Tally: a real place, with people, secrets and things to pick up.

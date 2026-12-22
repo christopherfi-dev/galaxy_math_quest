@@ -126,7 +126,7 @@ A research helper read studies of maths games for children, interviews with the 
 - **Talk to the child.** Text with "I" and "you" beat third person in five experiments, one of them a game (Moreno and Mayer, 2000). A review of many studies found a medium-sized gain in using what was learned (Ginns and others, 2013; read in a summary). Its example of polite wording: "Why don't we save the factory now?"
 - **Words you can picture** were "overwhelmingly" the most understood and remembered (Sadoski and others, 1993; the helper did not check the ages tested).
 - **Humour:** by 6 or 7, children discover that one word can mean two things, and they love it. Small jokes and wordplay are within reach.
-- **Not found:** any published target for words per sentence in early chapter books. My "6 to 12 words" in 7b is a judgement, not a research figure. The reading level (520L to 820L, lower for children still learning English) is the better check.
+- **Not found:** any published target for words per sentence in early chapter books. My "6 to 12 words" in 7b is a judgement, not a research figure. Marc’s [22 December direction](../checks/kis01/direction/README.md#writing-for-grade-3-readers) sets the reading level at Grade 3. The Lexile ranges above are background information.
 
 ### 6d. Describing a place
 
@@ -148,7 +148,7 @@ These would go into the voice guide (7b, change 1).
 2. The maths is the action that gets them what they want. If any other sum would fit just as well, rewrite it (the Layton warning).
 3. Keep the story thin at the moment the maths happens.
 4. Talk to the child with "you", "we" and questions ("Shall we try the blue crate?"), not commands.
-5. One idea per speech bubble, in one or two sentences. Check the text against 520L to 820L, and aim lower for children still learning English.
+5. Write for children who read at Grade 3 level. Use full sentences, longer stories, jokes and interesting words. Vary sentence length to suit the speaker and the moment. A joke can be quick. Give a character room to explain an idea or tell a story.
 6. Each person has one personality and one way of speaking, and is friendly by default.
 7. Places: one to three essentials, the key thing first, one sense other than sight, one odd detail.
 8. Name only what the child knows. Detail waits until they look at a thing.

@@ -100,7 +100,7 @@ Make checks/kis01/CONDUCTOR.md one short page that links to those three. Do not 
 - You may update kis-dev. Never change the class game, Tally, the older KIS, accounts or real saves.
 - The repository is public. No student names, stories about a student, passwords or private links.
 - Battle rules are mine. If something is my decision, give me choices and your recommendation.
-- My students are Grade 3 and many are learning English. Use natural sentences, not empty short ones.
+- Write for children who read at Grade 3 level. Use full sentences, longer stories, jokes and interesting words. Follow [my latest reading guidance](direction/README.md#writing-for-grade-3-readers).
 - Talk to me in short, plain messages. I am usually on my phone. Links to Files do not open there.
 
 **When this thread gets long**

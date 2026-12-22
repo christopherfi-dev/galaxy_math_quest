@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Grade 3 reading level
+
+[Marc’s reading guidance](../direction/README.md#writing-for-grade-3-readers) supersedes the earlier advice to lower the reading level. Updated [line 103 of the thread instructions](../NEW_THREAD.md#rules) and [the storytelling audit](../../../proposals/GMQ_Storytelling_Audit_v1_2026-12-08.md#6e-ten-writing-rules-from-the-research-proposal). Game text and published builds stayed unchanged.
+
 ## 22 December 2026 · Conversation process for discussion
 
 [Claude’s report supplied by Marc](2026-12-22-tess-voices/GMQ_Tess_Conversation_Feedback_2026-12-22.md) · [Proposed process](../ROADMAP.md#proposed-conversation-process) · [Countdown finding](../../tally07/REVIEW_LOG.md#tess-in-the-old-store). The report reviews 3c554e0d. Its suggested lines remain examples. No changes to the game or release.
