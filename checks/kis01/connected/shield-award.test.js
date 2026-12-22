@@ -459,3 +459,27 @@ test('Fuel earns card ten once and keeps the three installed parts and earlier a
  award.navigationAward(saved,bag,noop,Math.random,lessons).credit({fuel:true});
  assert.equal(saved.cards.length,10);
 });
+
+test('Scout and Fuel credit either order once, preserve map evidence and never unlock a part at two',()=>{
+ const chart={signals:[[2,1],[7,3],[2,6],[8,9]],stops:[[2,1],[7,3],[2,6],[8,9]],
+   events:[[7,3],'undo',[2,0],[2,2],'help',[2,1],'next',[7,0],[7,3],'next',[2,6],'next',[8,9]],helps:[0]};
+ for(const order of [['hop','fuel'],['fuel','hop']]){
+   const pilot=empty(),build=()=>award.navigationAward(pilot,bag,noop,()=>assert.fail('draw'),lessons);
+   const course=build(),completed={};
+   order.forEach((id,i)=>{
+     completed[id]=true;
+     assert.equal(course.credit(completed,{hop:chart}),i+1);
+     assert.equal(course.acknowledge(),i+1);
+     assert.equal(course.choose('draw'),false);
+     assert.equal(course.choose('safe'),false);
+     assert.equal(course.add(),false);
+   });
+   const row=pilot.log.find(l=>l.task==='hop');
+   assert.deepEqual([row.misses,row.tries,row.help,row.photos,row.star],[2,6,true,4,[8,9]]);
+   assert.deepEqual(pilot.cards.map(c=>c.task),order);
+   assert.deepEqual(pilot.parts,[]);
+   const before=copy(pilot);
+   build().credit(completed,{hop:chart});
+   assert.deepEqual(copy(pilot),before);
+ }
+});

@@ -444,6 +444,15 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
  .signalDesk.sigDone .sigChart{width:min(96%,max(175px,calc(100dvh - 382px)))}
  .signalDesk.sigDone .sigCredit{font-size:15px}
 }
+@media(max-width:700px) and (max-height:585px){
+ .signalDesk .sigFeature>.sigFrame{width:62%;align-self:center}
+ .signalDesk .sigFeature,.signalDesk .sigText{gap:5px}
+ .signalDesk .sigText .sigLead,.signalDesk .sigQuote{font-size:16px}
+ .signalDesk .sigChart{width:min(100%,max(228px,calc(100dvh - 292px)))}
+ .signalDesk.sigDone .sigChart{width:min(100%,max(164px,calc(100dvh - 385px)))}
+ .signalDesk.sigDone .sigEnding{padding:5px;gap:5px}
+ .signalDesk.sigDone .sigEnding .sigFrame{width:21%}
+}
 dialog#closeLook:has(.fuelDesk){width:min(96vw,950px);max-height:98dvh;padding:14px 18px}
 #closeLook:has(.fuelDesk) #msg{display:none}
 #closeLook:has(.fuelDesk) .return{margin-top:5px}
@@ -27583,7 +27592,7 @@ function signalPictures(){
  return {drone,chart};
 }
 
-const scoutMessage='Sal says, “That star is in Galaxy Patternox! Scout is still missing. When your ship is strong enough, we’ll send you to bring Scout home.”';
+const scoutMessage='Sal says, “Scout is still missing. Now we know where to look in Galaxy Patternox! When your ship is strong enough, we’ll send you to bring Scout home.”';
 function mountSignal(parent,d,persist,course){
  const M=GMQSignal,art=signalPictures(),doc=window.document;
  function add(p,tag,cls,text=''){
@@ -27642,7 +27651,7 @@ function mountSignal(parent,d,persist,course){
    image(intro,art.drone(),'sigDrone');
    words(intro,'sigLead','Every month, our drone Scout sent a photo from space.');
    words(col,'sigLead','This was the last one. An alien ship was coming closer. Now Scout is missing.');
-   words(col,'sigQuote','Use the two numbers on each photo to trace Scout’s path. The last spot tells us where to start looking.');
+   words(col,'sigQuote','Trace Scout’s path using each photo’s two numbers. Where should we start looking?');
    button(col,'open',d.opened||d.stops.length?'Back to Scout’s map':'Open Scout’s map','sigGold');
  }
  function log(p){
@@ -27693,7 +27702,7 @@ function mountSignal(parent,d,persist,course){
      // The final tap is the finish. Show the evidence with the answer
      // instead of linking back into the opening question.
      head(col,'You finished the map!').setAttribute('role','status');
-     words(col,'sigResult','Scout saw the ship near the star at '+xy+'.').dataset.read='Scout saw the ship near the star at '+place+'.';
+     words(col,'sigResult','Scout saw the ship at '+xy.replace(' ',' ')+'.').dataset.read='Scout saw the ship at '+place+'.';
      const end=add(col,'div','sigEnding');
      lastPhoto(end);
      words(end,'sigLead',scoutMessage);
@@ -31807,6 +31816,7 @@ function inspectFuel(){
 // and Sal's cooling route are independent stories and remain available.
 let signalView;
 const signalLog=s.signalLog=GMQSignal.restore(s.signalLog)||GMQSignal.fresh();
+const scoutMappedOnArrival=!GMQSignal.remaining(signalLog);
 const scoutReport='Scout’s last photo came from Galaxy Patternox.';
 function showScoutResult(){
  lines=[...lines.slice(-3),{text:scoutReport}];drawLog();
@@ -32900,7 +32910,7 @@ function navigationReport(){
  return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:''].filter(Boolean).join(' ');
 }
 function navigationClue(){
- if(S.done.hop)return scoutReport+(S.done.fuel?' Tap the star to look back.':' Try the fuel gauge by the back door.');
+ if(S.done.hop)return S.done.fuel?'Tap the star on the left to see Scout’s trail again.':'Try the fuel gauge by the back door.';
  if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
  return fuelClue();
 }
@@ -33048,7 +33058,9 @@ function announceAward(){
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
  const scout=nav&&S.kisNavigation.latest==='hop';
  const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
- const news=scout?scoutMessage:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const scoutNews=scoutMappedOnArrival?scoutMessage:S.cards.some(c=>c.task==='hop'&&c.unseen)?
+   'You earned a battle card for tracing Scout’s path!':scoutReport;
+ const news=scout?scoutNews:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.

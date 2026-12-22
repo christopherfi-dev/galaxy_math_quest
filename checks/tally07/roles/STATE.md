@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**22 December 2026 · [Fuel Calculation](../../kis01/ROADMAP.md#now-playing)** · Marc approved Weapons Coding. Nine of fifteen approved. Marc tried Fuel Calculation. Wait for him to check the revised flight log before Scout. Give iPad play priority. Keep the cargo ship question open. [Evidence](../REVIEW_LOG.md#sals-flight-log).
+**22 December 2026 · [Scout’s map](../../kis01/ROADMAP.md#now-playing)** · Ten of fifteen approved. Marc accepted the fuel choices. Wait for him to check Sal’s ending in Navigation Bay. Keep the cargo ship question open. [Evidence](../REVIEW_LOG.md#scouts-last-photo-in-galaxy-patternox).
 
 **Earlier guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 

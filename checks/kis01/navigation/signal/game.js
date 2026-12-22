@@ -1,4 +1,4 @@
-const scoutMessage='Sal says, “That star is in Galaxy Patternox! Scout is still missing. When your ship is strong enough, we’ll send you to bring Scout home.”';
+const scoutMessage='Sal says, “Scout is still missing. Now we know where to look in Galaxy Patternox! When your ship is strong enough, we’ll send you to bring Scout home.”';
 function mountSignal(parent,d,persist,course){
  const M=GMQSignal,art=signalPictures(),doc=window.document;
  function add(p,tag,cls,text=''){
@@ -57,7 +57,7 @@ function mountSignal(parent,d,persist,course){
    image(intro,art.drone(),'sigDrone');
    words(intro,'sigLead','Every month, our drone Scout sent a photo from space.');
    words(col,'sigLead','This was the last one. An alien ship was coming closer. Now Scout is missing.');
-   words(col,'sigQuote','Use the two numbers on each photo to trace Scout’s path. The last spot tells us where to start looking.');
+   words(col,'sigQuote','Trace Scout’s path using each photo’s two numbers. Where should we start looking?');
    button(col,'open',d.opened||d.stops.length?'Back to Scout’s map':'Open Scout’s map','sigGold');
  }
  function log(p){
@@ -108,7 +108,7 @@ function mountSignal(parent,d,persist,course){
      // The final tap is the finish. Show the evidence with the answer
      // instead of linking back into the opening question.
      head(col,'You finished the map!').setAttribute('role','status');
-     words(col,'sigResult','Scout saw the ship near the star at '+xy+'.').dataset.read='Scout saw the ship near the star at '+place+'.';
+     words(col,'sigResult','Scout saw the ship at '+xy.replace(' ',' ')+'.').dataset.read='Scout saw the ship at '+place+'.';
      const end=add(col,'div','sigEnding');
      lastPhoto(end);
      words(end,'sigLead',scoutMessage);

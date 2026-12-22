@@ -18,7 +18,7 @@ function navigationReport(){
  return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:''].filter(Boolean).join(' ');
 }
 function navigationClue(){
- if(S.done.hop)return scoutReport+(S.done.fuel?' Tap the star to look back.':' Try the fuel gauge by the back door.');
+ if(S.done.hop)return S.done.fuel?'Tap the star on the left to see Scout’s trail again.':'Try the fuel gauge by the back door.';
  if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
  return fuelClue();
 }
@@ -166,7 +166,9 @@ function announceAward(){
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
  const scout=nav&&S.kisNavigation.latest==='hop';
  const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
- const news=scout?scoutMessage:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const scoutNews=scoutMappedOnArrival?scoutMessage:S.cards.some(c=>c.task==='hop'&&c.unseen)?
+   'You earned a battle card for tracing Scout’s path!':scoutReport;
+ const news=scout?scoutNews:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.

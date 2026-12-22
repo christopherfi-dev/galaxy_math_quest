@@ -49,7 +49,7 @@ def run(b,w,h):
     plot(4,6);tap('next');plot(7,9)
     def completed():
         assert 'You finished the map!' in p.locator('.sigTitle').inner_text()
-        assert 'ship near the star at (7, 9)' in p.locator('.sigResult').inner_text()
+        assert 'ship at (7, 9)' in p.locator('.sigResult').inner_text().replace('\xa0',' ')
         assert p.locator('.sigEnding img').is_visible() and p.locator('.sigGrid').is_visible()
         assert not p.locator('[data-sig=next],[data-sig=brief],[data-sig=open],[data-point]').count()
     completed();shot('star');resume();completed()

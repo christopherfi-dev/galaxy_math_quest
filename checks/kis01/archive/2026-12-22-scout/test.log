@@ -1,0 +1,156 @@
+nav ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 1 of 3. Tap the flight map left of the back door to trace Scout’s trail.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+clue ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 1 of 3. Tap the flight map left of the back door to trace Scout’s trail.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”
+
+Ask Sal again
+Leave
+brief 320 533 [0, 68, 0]
+brief 390 625 [0, 0, 0]
+brief 768 1024 [0, 0, 0]
+brief 820 1180 [0, 0, 0]
+brief 1024 704 [0, 0, 0]
+brief 1180 820 [0, 0, 0]
+wrong 320 533 [0, 3, 0]
+wrong 390 625 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+column 320 533 [0, 7, 0]
+column 390 625 [0, 0, 0]
+column 768 1024 [0, 0, 0]
+column 820 1180 [0, 0, 0]
+column 1024 704 [0, 0, 0]
+column 1180 820 [0, 0, 0]
+star 320 533 [0, 6, 0]
+star 390 625 [0, 0, 0]
+star 768 1024 [0, 0, 0]
+star 820 1180 [0, 0, 0]
+star 1024 704 [0, 0, 0]
+star 1180 820 [0, 0, 0]
+end s fitted · Navigation 2 of 3. Scout’s last photo came from Galaxy Patternox. Tap the star to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+✓ 5 OF 5 PHOTOS
+My trail
+Read to me
+You finished the map!
+Scout saw the ship near the star at (7, 9).
+Sal says, “That star is in Galaxy Patternox! Scout is still missing. When your ship is strong enough, we’ll send you to bring Scout home.”
+Navigation · 2 of 3 tasks complete
+Collect my battle card
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+news Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Scout’s last photo came from Galaxy Patternox. Tap the star to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Navigation · 2 of 3 tasks complete. Sal says, “That star is in Galaxy Patternox!
+
+1 of 2
+
+OK in 3s
+room Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+Scout’s last photo came from Galaxy Patternox.
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Scout’s last photo came from Galaxy Patternox. Tap the star to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+PASS Navigation 2 of 3, saved map and card 11, previous cards and parts intact
+return 320 533 [0, 8, 0]
+return 390 625 [0, 0, 0]
+return 768 1024 [0, 0, 0]
+return 820 1180 [0, 0, 0]
+return 1024 704 [0, 0, 0]
+return 1180 820 [0, 0, 0]
+trail 320 533 [0, 0, 0]
+trail 390 625 [0, 0, 0]
+trail 768 1024 [0, 0, 0]
+trail 820 1180 [0, 0, 0]
+trail 1024 704 [0, 0, 0]
+trail 1180 820 [0, 0, 0]
+again Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+Scout’s last photo came from Galaxy Patternox.
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Scout’s last photo came from Galaxy Patternox. Tap the star to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Scroll measurements over one pixel [('brief', 320, 533, [0, 68, 0]), ('wrong', 320, 533, [0, 3, 0]), ('column', 320, 533, [0, 7, 0]), ('star', 320, 533, [0, 6, 0]), ('return', 320, 533, [0, 8, 0])]
+Traceback (most recent call last):
+  File "/workspace/galaxy_math_quest/checks/kis01/archive/2026-12-22-scout/test.py", line 112, in <module>
+    assert not issues,issues
+           ^^^^^^^^^^
+AssertionError: [('brief', 320, 533, [0, 68, 0]), ('wrong', 320, 533, [0, 3, 0]), ('column', 320, 533, [0, 7, 0]), ('star', 320, 533, [0, 6, 0]), ('return', 320, 533, [0, 8, 0])]

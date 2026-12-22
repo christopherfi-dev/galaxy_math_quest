@@ -220,3 +220,15 @@ Marc approved the revised ending. Keep the large group button, the two stars for
 > This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.
 
 Marc’s Coral flight reached Voltara with six units left. The other button could suggest the pilot chose to stop. Use **Reached Voltara** and **Not enough fuel** in the choice and saved results. The number of units short tells the pilot what was missing. His phone image also showed map labels behind the fuel note.
+
+## Scout’s last photo in Galaxy Patternox · 22 December 2026
+
+> That works  but still has weird text at ending.
+>
+> Students should read something. Like.
+>
+> That in galaxy patternox or something.
+>
+> When you get strong enough, we will send you to go bring scout back home. Or something
+
+Marc accepted the new fuel choices. His screenshot showed a finished trail and a star in Navigation Bay. The room still asked where Scout took the photo. Use Galaxy Patternox for the last photo. Let Sal explain that tracing the trail tells the crew where to look. Scout remains missing. A stronger ship will be needed to bring Scout home. Keep the rescue itself for later.

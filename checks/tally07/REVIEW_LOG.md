@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next check** · Marc tried Fuel Calculation. [Sal’s flight log](#sals-flight-log) now explains why a route failed. Check the new labels on his phone. He approved [Weapons Coding](#weapons-coding-after-passing), bringing the total to nine of fifteen. KIS-01 and KIS-10 cover directions, purpose and ending. Prioritise iPad play. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
+- **Next check** · Marc accepted [the fuel choices](#sals-flight-log), bringing the total to ten of fifteen. Check [Scout’s ending](#scouts-last-photo-in-galaxy-patternox) with him before Cargo Load. Prioritise iPad play. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 

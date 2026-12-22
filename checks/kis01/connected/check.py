@@ -1345,7 +1345,7 @@ def play(p,opts):
             photo('star')
             def unresolved():
                 assert 'Scout is still missing' in p.locator('.signalDesk').inner_text()
-                assert str(tuple(route['signals'][-1])) in p.locator('.sigResult').inner_text()
+                assert str(tuple(route['signals'][-1])) in p.locator('.sigResult').inner_text().replace('\xa0',' ')
                 assert 'bring Scout home' in p.locator('.sigEnding').inner_text()
                 assert 'Galaxy Patternox' in p.locator('.sigEnding').inner_text()
                 assert p.locator('[data-sig=aim],[data-sig=window]').count()==0

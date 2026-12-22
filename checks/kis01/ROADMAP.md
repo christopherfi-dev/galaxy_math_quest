@@ -4,12 +4,12 @@
 
 ## Already built
 
-Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. Fuel Calculation gives the first Navigation card. The remaining five Navigation and Power tasks still need rewards.
+Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. Fuel Calculation and Coordinate Plotting each give a Navigation card. Cargo Load and the three Power tasks still need rewards.
 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. Nine of fifteen approved.
+2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. Marc accepted the revised fuel choices. Ten of fifteen approved.
 3. Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. [Secret people and side quests](#secret-people-and-side-quests) begins immediately after Marc has marked all 15 tasks OK.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -21,7 +21,9 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Marc’s follow-up · Fuel Calculation in Navigation Bay.** Marc played the task and asked for a clearer way to log a route that cannot reach Voltara. From Arrival Dock go right and tap the gauge beside the yellow crates. Use **Keep testing** for an unfinished chart. After passing, use **Look back** to see the new labels or **Try a new map** to test the choices again. [Flight log check](../tally07/REVIEW_LOG.md#sals-flight-log). Wait for Marc before Scout.
+**Marc to check · Scout’s ending in Navigation Bay.** From Arrival Dock walk right. Tap the flight map left of the back door, above the drawer. A saved star earns the card on return. Choose **Look back** to read Sal’s message beside the last photo. [What changed](../tally07/REVIEW_LOG.md#scouts-last-photo-in-galaxy-patternox). Wait for Marc before Cargo Load.
+
+**Fuel Calculation approved.** Keep [the revised choices](../tally07/REVIEW_LOG.md#sals-flight-log) and the clear space under the moon names.
 
 **Weapons Coding approved.** [Marc’s words](direction/README.md#weapons-coding-approval--22-december-2026). Keep the [group button and ending](../tally07/REVIEW_LOG.md#weapons-coding-after-passing). After three Weapons tasks, visit Nia. From Launch Bay, go down to Navigation, left twice and down to Weapons Bay. Choose Weapons and walk up then right to tap the orange ship.
 
@@ -66,8 +68,8 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Weapons | Ammo Count | Weapons Bay | “Every mathematical activity needs a believable reason.” “Our main concern is the  iPad layout as that’s how most students will be playing.” “The first Task was fine.” “Actually for ammo count. I knew what to do. Maybe make it clear that each color must have an EVEN number.” “EVEN. All caps” | “But the first task was fine.” · 22 Dec |
 | Weapons | Target Practice | Weapons Bay | “It must be clear that it’s 32 to 40. It wasn’t very clear. Also, after I finished it didn’t tell me I passed anything.” “In the progress like after you get to 32 or 34 like you say stop and check an ad… Could that be better?” | “Okay 2nd is fine.” · 22 Dec |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | “3rd is okay. Need a bit more after it’s done. And should have a timer as well.” “Yeha. It gave no car. And Nia didn’t explain it well” “No card” [“Let the rest pass is not clear. And I couldn’t find it initially.”](direction/README.md#weapons-coding-after-passing--22-december-2026) “But fire again does nothing.” “You can’t shoot everything. Need to be shooting the things that need to be shot.” “After passing it” | “Ok.  That worked. Next” · 22 Dec |
-| Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." [“This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.”](direction/README.md#sals-flight-log--22-december-2026) | |
-| Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." Asked for a clearer ending. | |
+| Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." [“This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.”](direction/README.md#sals-flight-log--22-december-2026) | “That works” · 22 Dec |
+| Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." [“That works  but still has weird text at ending.” “That in galaxy patternox or something.” “When you get strong enough, we will send you to go bring scout back home. Or something”](direction/README.md#scouts-last-photo-in-galaxy-patternox--22-december-2026) | |
 | Navigation | Cargo Load | Navigation Bay | None found | |
 | Power | Circuit Connection | Power Bay | None found | |
 | Power | Power Allocation (robots) | Power Bay | "Ok. Good." | |
@@ -90,7 +92,7 @@ The remaining order is Navigation and Power. [The full process](CONDUCTOR.md).
 - Shield Bay drains. Marc wants the key and other finds better disguised. “That’s for the future.” The key is visible before the player looks closer. Revisit it with the optional secrets.
 
 - About 40 ship shapes and colours to choose from, with each part glowing in its colour ([proposal](day-review/FLEET.md)).
-- A quest to find Scout.
+- A later quest to find Scout. The cadet now knows the last photo came from Galaxy Patternox. Keep the search for after all 15 approvals.
 - Two more rooms and extra maths activities ([rooms](day-review/WORLD.md), [maths](day-review/MATHS.md)).
 
 [Earlier plans, evidence and open checks](archive/2026-12-22-repairs/ROADMAP.md)

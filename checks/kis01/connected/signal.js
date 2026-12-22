@@ -2,6 +2,7 @@
 // and Sal's cooling route are independent stories and remain available.
 let signalView;
 const signalLog=s.signalLog=GMQSignal.restore(s.signalLog)||GMQSignal.fresh();
+const scoutMappedOnArrival=!GMQSignal.remaining(signalLog);
 const scoutReport='Scout’s last photo came from Galaxy Patternox.';
 function showScoutResult(){
  lines=[...lines.slice(-3),{text:scoutReport}];drawLog();
