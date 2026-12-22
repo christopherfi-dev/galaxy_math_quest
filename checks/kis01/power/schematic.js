@@ -47,6 +47,20 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
    k.onclick=e=>{if(!e.detail||!ignore)connect(id)};
    keys.set(id,k);
  }
+ // Keep the cable paths and their digit buttons on the same centres.
+ // The dialog opens after paint, and can rotate while a wire is selected.
+ const fit=new ResizeObserver(()=>{
+   if(!pcb.isConnected){fit.disconnect();return}
+   if(!pcb.clientWidth)return;
+   const step=Math.max(four?102:121,47000/pcb.clientWidth);
+   ds.forEach((_,i)=>{
+     const id=-i-1,x=500+(i-(ds.length-1)/2)*step;
+     spots.get(id)[0]=x;
+     keys.get(id).style.left=x/10+'%';
+   });
+   draw();
+ });
+ fit.observe(pcb);
  const bar=make('div','wireBar',root);
  const help=make('button','jackHelp',bar,'Help');
  const status=make('div','signal',bar);status.setAttribute('role','status');

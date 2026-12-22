@@ -62,7 +62,11 @@ function circuitDesk(extra=false){
      add(row,'span','',board.links.join(' + '));
    });
    add(box,'strong','wireProgress','Power · '+powerCourse.count()+' of 3 tasks complete');
-   if(pending)key(box,'gold collectCircuit','Collect my battle card',closeLook);
+   if(pending)key(box,'gold collectCircuit','Collect my battle card',()=>{
+     // The child has already seen the landing and the count. Keep the
+     // reading notice for interrupted or recovered completions only.
+     powerCourse.acknowledge();closeLook();
+   });
    else key(box,'',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
    return;
  }

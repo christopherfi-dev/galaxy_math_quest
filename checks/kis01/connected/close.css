@@ -292,14 +292,16 @@
  #circuitDesk .runway{width:38%}
  #circuitDesk .signal{min-height:2.4em}
 }
-@media(max-width:400px){
- #closeLook #circuitDesk .pcb:not(.four) .core[data-end="-1"]{left:34%!important}
- #closeLook #circuitDesk .pcb:not(.four) .core[data-end="-3"]{left:66%!important}
- #closeLook #circuitDesk .pcb.four .core{min-width:0;width:12%}
- #closeLook #circuitDesk .pcb.four .core[data-end="-1"]{left:30%!important}
- #closeLook #circuitDesk .pcb.four .core[data-end="-2"]{left:43%!important}
- #closeLook #circuitDesk .pcb.four .core[data-end="-3"]{left:57%!important}
- #closeLook #circuitDesk .pcb.four .core[data-end="-4"]{left:70%!important}
+@media(max-width:520px){
+ #closeLook:has(#circuitDesk){max-width:99vw}
+ #closeLook #circuitDesk .pcb .contact{min-width:44px}
+ #closeLook #circuitDesk .pcb .die{left:24%;width:52%}
+ #closeLook #circuitDesk .pcb.four .die{left:18%;width:64%}
+ #closeLook #circuitDesk .pcb.four .contact:not(.core){font-size:14px}
+ #closeLook #circuitDesk .pcb .stamp{letter-spacing:-1px}
+ #closeLook #circuitDesk .pcb .left .stamp{margin-right:8px}
+ #closeLook #circuitDesk .pcb .right .stamp{margin-left:8px}
+ #closeLook:has(#circuitDesk .four) .return{display:none}
 }
 @media(max-width:650px) and (max-height:620px){
  #closeLook:has(#circuitDesk){padding:5px}

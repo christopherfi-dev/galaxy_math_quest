@@ -2286,14 +2286,16 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  #circuitDesk .runway{width:38%}
  #circuitDesk .signal{min-height:2.4em}
 }
-@media(max-width:400px){
- #closeLook #circuitDesk .pcb:not(.four) .core[data-end="-1"]{left:34%!important}
- #closeLook #circuitDesk .pcb:not(.four) .core[data-end="-3"]{left:66%!important}
- #closeLook #circuitDesk .pcb.four .core{min-width:0;width:12%}
- #closeLook #circuitDesk .pcb.four .core[data-end="-1"]{left:30%!important}
- #closeLook #circuitDesk .pcb.four .core[data-end="-2"]{left:43%!important}
- #closeLook #circuitDesk .pcb.four .core[data-end="-3"]{left:57%!important}
- #closeLook #circuitDesk .pcb.four .core[data-end="-4"]{left:70%!important}
+@media(max-width:520px){
+ #closeLook:has(#circuitDesk){max-width:99vw}
+ #closeLook #circuitDesk .pcb .contact{min-width:44px}
+ #closeLook #circuitDesk .pcb .die{left:24%;width:52%}
+ #closeLook #circuitDesk .pcb.four .die{left:18%;width:64%}
+ #closeLook #circuitDesk .pcb.four .contact:not(.core){font-size:14px}
+ #closeLook #circuitDesk .pcb .stamp{letter-spacing:-1px}
+ #closeLook #circuitDesk .pcb .left .stamp{margin-right:8px}
+ #closeLook #circuitDesk .pcb .right .stamp{margin-left:8px}
+ #closeLook:has(#circuitDesk .four) .return{display:none}
 }
 @media(max-width:650px) and (max-height:620px){
  #closeLook:has(#circuitDesk){padding:5px}
@@ -9925,7 +9927,7 @@ const CARDS_HOST = { stage: () => document.querySelector('.stage'), toy: h => to
 function cardWhy() { for (let i = S.log.length - 1; i >= 0; i--) { const l = S.log[i]; if (!l || !l.what) continue; if (l.what === 'Practice battle' || l.what === 'Practice credits turned in') continue; return `For ${l.what}.`; } return 'For your work.'; }      /* [v105] a battle or a credit turn-in earns no card, so it is never named as a card's reason */
 function cardsSoon() { if (window.GMQ_NO_CARDPOP) return; let n = 0; const tm = setInterval(() => {
     if (++n > 900) return clearInterval(tm); if (GMQCards.isOpen()) return; const c = GMQCards.unseen(S.cards)[0]; if (!c) return clearInterval(tm);
-    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
+    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice || S.kisPower?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
     GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); else rehearsal.afterCard(c); });
   }, 400); }
 const BAY = { Shield: 'Shield Bay', 'Engine Core': 'Engine Bay', Weapons: 'Weapons Bay', Navigation: 'Navigation Bay', Power: 'Power Bay' };
@@ -25449,6 +25451,20 @@ function mountSchematic(box,b,saveBoard,powered,caption=''){
    k.onclick=e=>{if(!e.detail||!ignore)connect(id)};
    keys.set(id,k);
  }
+ // Keep the cable paths and their digit buttons on the same centres.
+ // The dialog opens after paint, and can rotate while a wire is selected.
+ const fit=new ResizeObserver(()=>{
+   if(!pcb.isConnected){fit.disconnect();return}
+   if(!pcb.clientWidth)return;
+   const step=Math.max(four?102:121,47000/pcb.clientWidth);
+   ds.forEach((_,i)=>{
+     const id=-i-1,x=500+(i-(ds.length-1)/2)*step;
+     spots.get(id)[0]=x;
+     keys.get(id).style.left=x/10+'%';
+   });
+   draw();
+ });
+ fit.observe(pcb);
  const bar=make('div','wireBar',root);
  const help=make('button','jackHelp',bar,'Help');
  const status=make('div','signal',bar);status.setAttribute('role','status');
@@ -31430,7 +31446,11 @@ function circuitDesk(extra=false){
      add(row,'span','',board.links.join(' + '));
    });
    add(box,'strong','wireProgress','Power · '+powerCourse.count()+' of 3 tasks complete');
-   if(pending)key(box,'gold collectCircuit','Collect my battle card',closeLook);
+   if(pending)key(box,'gold collectCircuit','Collect my battle card',()=>{
+     // The child has already seen the landing and the count. Keep the
+     // reading notice for interrupted or recovered completions only.
+     powerCourse.acknowledge();closeLook();
+   });
    else key(box,'',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
    return;
  }

@@ -111,7 +111,7 @@ def build(client=None,images=IMAGES,arrival=False,fresh=False,breakfast=False,pa
     # A training desk is a native dialog, distinct from the Tally toy.
     # Defer the card until the desk and the reading guard both close.
     once("if (READ.open || widget || FLY) return; clearInterval(tm); widget = { kind: 'cards' }",
-         "if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }")
+         "if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice || S.kisPower?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }")
     once("why: c.why, whyHead: 'How you got it'", """why: n>1 ? [...new Set(owned().filter(k=>k.id===c.id).map(k=>k.why).filter(Boolean))].join(' ') : c.why, whyHead: 'How you got it'""")
     once('No cards yet. Secrets, mini quests and mini battles give random cards. A project gives an epic card.',
          'Complete a training task to earn a battle card. Explore KIS for hidden cards too. You can collect cards here and read what they do.')

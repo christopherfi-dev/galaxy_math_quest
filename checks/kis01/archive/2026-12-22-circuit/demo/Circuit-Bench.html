@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit connection · Galaxy Math Quest</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#153847,#061522 77%);color:#f5fbff;font:600 18px/1.35 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,930px);padding:14px 0}header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:9px}
+header{margin-bottom:16px}h1{font-size:clamp(25px,3.5vw,36px);margin:0;letter-spacing:-1px}small{color:#8cecd7;letter-spacing:2px;font-size:13px}
+nav button,footer button{border:1px solid #638aa2;background:#183649;color:white;border-radius:12px;font:inherit;min-height:46px;padding:6px 14px;cursor:pointer}
+nav [aria-pressed=true]{background:#ffda7b;color:#17232a}
+footer{border-top:1px solid #34536a;margin-top:8px;padding-top:12px}
+footer span{font-size:16px;color:#b8dae6}
+@media(max-width:630px){header{display:grid;gap:10px}nav button{flex:1}body{font-size:16px}footer span{font-size:14px}}
+.schematic{width:100%;--rim:#739b92;--lime:#87f4c0;--pcb:#0e3938;font:600 18px/1.25 system-ui,sans-serif;color:#eefbff}
+.schematic *{box-sizing:border-box}
+.schematic .pcb{width:100%;height:clamp(355px,min(52dvh,51vw),468px);border:4px solid #62847b;position:relative;isolation:isolate;overflow:hidden;border-radius:21px;background:linear-gradient(90deg,#5daba415 1px,transparent 1px) 0 0/19px 19px,linear-gradient(#5daba415 1px,transparent 1px) 0 0/19px 19px,radial-gradient(ellipse at 42% 40%,#194f47,#092b2a);box-shadow:inset 0 0 0 4px #081f21,inset 0 0 33px #0008,0 5px #08141d}
+.schematic .etching,.schematic .cables,.schematic .pcb svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.schematic .die{position:absolute;left:29%;width:42%;top:32%;height:30%;border-radius:16px;border:3px solid #809c97;background:linear-gradient(#24444c,#122331);box-shadow:0 5px 0 #051c1d,inset 0 0 0 5px #12222c}
+.schematic .four .die{left:27%;width:46%}
+.schematic .pcb .contact{position:absolute;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;color:#eaffe9;font:750 clamp(21px,3.2vw,31px)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px;border-radius:12px;padding:0;border:2px solid #659287;background:linear-gradient(#214d45,#123132);box-shadow:0 3px #051b1e,inset 0 2px #58857c55;min-height:0;width:13%;height:14.1%;overflow:visible}
+.schematic .contact>*{pointer-events:none}
+.schematic .pcb .contact.core{width:10.7%;height:21%;transform:translate(-50%,-100%);font:800 clamp(37px,6vw,68px)/1 ui-monospace,monospace;color:#ffdf8b;text-shadow:0 0 18px #ffd56755;background:#071722;border:2px solid #405361;box-shadow:inset 0 4px 8px #0008}
+.schematic .pcb.four .contact.core{width:9.3%}
+.schematic .contact.top{transform:translate(-50%,-100%)}
+.schematic .contact.bottom{transform:translate(-50%,0)}
+.schematic .contact.left{transform:translate(-100%,-50%)}
+.schematic .contact.right{transform:translate(0,-50%)}
+.schematic .jack{width:clamp(16px,3vw,26px);aspect-ratio:1;position:absolute;border:3px solid #c2b28b;background:#061b20;border-radius:50%;box-shadow:0 0 0 3px #081721,inset 0 0 0 2px #2c504d}
+.schematic .top .jack,.schematic .core .jack{bottom:0;left:50%;transform:translate(-50%,55%)}
+.schematic .bottom .jack{top:0;left:50%;transform:translate(-50%,-55%)}
+.schematic .left .jack{right:0;top:50%;transform:translate(55%,-50%)}
+.schematic .right .jack{left:0;top:50%;transform:translate(-55%,-50%)}
+.schematic .contact.wired .jack{background:var(--lead);border-color:var(--lead);box-shadow:0 0 0 3px #081920,inset 0 0 0 4px #113034}
+.schematic .contact.armed .jack,.schematic .contact.parked .jack{background:white}
+.schematic .contact.parked .jack{box-shadow:inset 0 0 0 5px #112732}
+.schematic .pcb .contact.armed,.schematic .pcb .contact:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.schematic.powered .pcb{border-color:var(--lime)}
+.schematic .contact:disabled{opacity:1;cursor:default}
+.schematic .wireBar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding-top:8px}
+.schematic .signal{text-align:center;flex:1;font-weight:650;color:#e0f0f4}
+.schematic .wireBar button{font:inherit;min-height:48px;padding:8px 16px;color:#eefaff;border:1px solid #6e9cbc;background:#21475d;border-radius:12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.schematic .wireBar button.gold{background:#ffda7b;color:#102230;border-color:#ffeeaf}
+.schematic.powered .signal{font-size:1.3em;color:#8ef8dc}
+@media(max-width:650px){
+ .schematic .pcb{height:clamp(334px,53dvh,475px)}
+ .schematic .pcb .contact{font-size:clamp(18px,4.5vw,24px);width:15.5%;height:13%;border-radius:8px}
+ .schematic .pcb.four .contact{font-size:clamp(15px,4vw,21px)}
+ .schematic .pcb .contact.core,.schematic .pcb.four .contact.core{font-size:clamp(26px,7vw,43px)}
+ .schematic .contact.left .stamp{margin-right:6px}
+ .schematic .contact.right .stamp{margin-left:6px}
+ .schematic .jack{width:16px;border-width:2px}
+ .schematic .wireBar{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:16px}
+ .schematic .signal{grid-row:1;grid-column:1/-1;min-height:42px}
+}
+
+</style>
+<main><header><div><small>POWER BAY · KIS STATION</small><h1>Circuit connection</h1></div>
+<nav aria-label="Practice boards"><button>634</button><button>1,432</button></nav></header>
+<div id="board"></div><footer><span id="result" role="status"></span><button id="again">Reset board</button></footer></main>
+<script>// The digit socket is the source, the pad marked with its value the destination.
+// A wire stores both ends. Picking the right set of plugs is insufficient.
+const GMQWires=(()=>{
+ const digits=b=>[...String(b.n)].map(Number);
+ const values=b=>digits(b).map((n,i,a)=>n*10**(a.length-i-1));
+ const match=(b,links=b.links)=>values(b).filter((n,i)=>links[i]===n).length;
+ const complete=b=>match(b)===b.links.length;
+ function board(n,labels){
+   return {n,labels,links:digits({n}).map(()=>null),pending:null,helped:false,attempts:[],powered:false,parked:[]};
+ }
+ // Clockwise from the upper left edge of the 2023 drawing. The optional
+ // extension has twelve contacts and adds thousands.
+ const example=()=>board(634,[4,60,30,600,40,400,6,300,3]);
+ const challenge=()=>board(1432,[40,1000,2,4000,20,300,30,100,4,400,3,200]);
+ const key=(b,end)=>Number.isInteger(end)&&(end<0?-end<=b.links.length:b.labels.includes(end));
+ const used=(b,end)=>end<0?b.links[-end-1]!==null:b.links.includes(end);
+ const index=(b,end)=>end<0?-end-1:b.links.indexOf(end);
+ const occupied=b=>'That end has a wire. Tap '+(b.pending<0?'digit '+digits(b)[-b.pending-1]:'value '+b.pending.toLocaleString('en-US'))+' again to cancel.';
+ function tap(b,end){
+   if(b.powered||!key(b,end))return;
+   if(used(b,end)){
+     if(b.pending!==null)return occupied(b);
+     b.links[index(b,end)]=null;return;
+   }
+   if(b.pending===end){b.pending=null;return}
+   if(b.pending===null||Math.sign(b.pending)===Math.sign(end)){b.pending=end;return}
+   const n=Math.max(end,b.pending),i=-Math.min(end,b.pending)-1;
+   b.links[i]=n;b.parked=b.parked.filter(v=>v!==n);b.pending=null;
+ }
+ function join(b,a,z){
+   if(b.powered||!key(b,a)||!key(b,z)||Math.sign(a)===Math.sign(z))return;
+   if(used(b,a)||used(b,z))return b.pending!==null?occupied(b):'Tap a connected end to unplug it first.';
+   b.pending=a;return tap(b,z);
+ }
+ function test(b){
+   if(b.powered)return;
+   if(b.links.includes(null))return 'Connect every digit first.';
+   b.attempts.push({links:b.links.slice(),helped:b.helped});
+   b.powered=complete(b);
+   if(!b.powered)return match(b)+' of '+b.links.length+' correct. What is each digit worth in its place?';
+ }
+ function valid(b){
+   if(!b||!Number.isInteger(b.n)||!(/^[1-9]{3}$/.test(String(b.n))||b.n===1432))return false;
+   const ds=digits(b),len=ds.length;
+   if(new Set(ds).size!==len||!Array.isArray(b.labels)||b.labels.length!==3*len||
+      new Set(b.labels).size!==3*len||!values(b).every(n=>b.labels.includes(n))||
+      !b.labels.every(n=>ds.some(d=>ds.some((_,i)=>d*10**i===n))))return false;
+   function good(a){
+     return Array.isArray(a)&&a.length===len&&a.every(n=>n===null||b.labels.includes(n))&&
+       new Set(a.filter(Boolean)).size===a.filter(Boolean).length;
+   }
+   if(!good(b.links)||!Array.isArray(b.parked)||!b.parked.every(v=>b.labels.includes(v)&&!b.links.includes(v))||
+      (b.pending!==null&&(!key(b,b.pending)||used(b,b.pending)))||
+      typeof b.powered!=='boolean'||typeof b.helped!=='boolean'||!Array.isArray(b.attempts))return false;
+   if(b.powered&&(!b.attempts.length||!complete(b)))return false;
+   return b.attempts.every((a,i)=>a&&good(a.links)&&!a.links.includes(null)&&typeof a.helped==='boolean'&&
+     (!a.helped||b.helped)&&(match(b,a.links)===len)===(b.powered&&i===b.attempts.length-1));
+ }
+ return {board,example,challenge,digits,values,match,complete,tap,join,test,valid};
+})();
+if(typeof module==='object'&&module.exports)module.exports=GMQWires;
+</script>
+<script>// Common touchscreen panel for the station and the standalone print study.
+function mountSchematic(box,b,saveBoard,powered,caption=''){
+ const W=GMQWires,ds=W.digits(b),four=ds.length===4;
+ const doc=window.document;
+ const colors=['#ffbc50','#50def9','#ff8299','#c2a1ff'];
+ const spots=new Map(),keys=new Map();
+ const pos=four?[200,400,600,800]:[275,500,725];
+ const edges=[...pos.map(x=>[x,91,'top']),[833,181,'right'],[833,334,'right'],
+   ...(four?pos.slice().reverse():[614,386]).map(x=>[x,430,'bottom']),[167,334,'left'],[167,181,'left']];
+ ds.forEach((_,i)=>spots.set(-i-1,[500+(i-(ds.length-1)/2)*(four?102:121),302,'core']));
+ b.labels.forEach((n,i)=>spots.set(n,edges[i]));
+ function make(tag,cls,el,txt=''){
+   const node=doc.createElement(tag);node.className=cls;node.textContent=txt;el.append(node);return node;
+ }
+ const root=make('section','schematic',box);
+ const pcb=make('div','pcb'+(four?' four':''),root);
+ const artwork=make('div','etching',pcb);
+ const vector=content=>'<svg viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">'+content+'</svg>';
+ // Unpowered printed traces end at small vias. The flexible cables sit
+ // above the copper. No background trace links a digit to an answer.
+ let traces='';
+ for(let i=0;i<4;i++){
+   const corner=i%2?'translate(1000,0) scale(-1,1)':'';
+   const flip=i>1?'translate(0,520) scale(1,-1)':'';
+   traces+='<g transform="'+corner+' '+flip+'"><circle cx="26" cy="26" r="12" fill="#718482" stroke="#102626" stroke-width="4"/><path d="M20 32L32 20" stroke="#172528" stroke-width="5"/>';
+   for(let k=0;k<4;k++){
+     const x=114+k*13,y=35+k*12;
+     traces+='<path d="M8 '+(y+38)+'H'+(x-40)+'l38 38v50" fill="none" stroke="#437068" stroke-width="3"/><circle cx="'+(x-2)+'" cy="'+(y+126)+'" r="4" fill="#8aa68c"/>';
+   }
+   traces+='<path d="M180 260h64l68-68M180 247h58l75-75h58M180 234h52l70-70" fill="none" stroke="#326a64" stroke-width="3"/></g>';
+ }
+ artwork.innerHTML=vector(traces);
+ make('div','die',pcb);
+ const cables=make('div','cables',pcb);
+ const format=n=>n.toLocaleString('en-US');
+ pcb.setAttribute('role','group');
+ pcb.setAttribute('aria-label','Wire the number '+format(b.n)+'.');
+ function connect(end){
+   const error=W.tap(b,end);hint=false;paint(error);saveBoard();
+ }
+ for(const [id,[x,y,direction]] of spots){
+   const digit=id<0,txt=digit?ds[-id-1]:format(id);
+   const k=make('button','contact '+direction,pcb);
+   k.type='button';k.dataset.end=id;k.style.left=x/10+'%';k.style.top=y/5.2+'%';
+   make('span','stamp',k,txt);make('span','jack',k);
+   k.setAttribute('aria-label',(digit?'Digit ':'Value ')+txt);
+   k.onclick=e=>{if(!e.detail||!ignore)connect(id)};
+   keys.set(id,k);
+ }
+ // Keep the cable paths and their digit buttons on the same centres.
+ // The dialog opens after paint, and can rotate while a wire is selected.
+ const fit=new ResizeObserver(()=>{
+   if(!pcb.isConnected){fit.disconnect();return}
+   if(!pcb.clientWidth)return;
+   const step=Math.max(four?102:121,47000/pcb.clientWidth);
+   ds.forEach((_,i)=>{
+     const id=-i-1,x=500+(i-(ds.length-1)/2)*step;
+     spots.get(id)[0]=x;
+     keys.get(id).style.left=x/10+'%';
+   });
+   draw();
+ });
+ fit.observe(pcb);
+ const bar=make('div','wireBar',root);
+ const help=make('button','jackHelp',bar,'Help');
+ const status=make('div','signal',bar);status.setAttribute('role','status');
+ const test=make('button','gold checkPower',bar,'Switch on');
+ help.type=test.type='button';
+ let hint=false,ignore=false,drag=null;
+ const start='Tap a digit in the middle. Then tap its value on the edge.';
+ function pathFor(i,v){
+   const [x,y]=spots.get(-1-i),[u,w,side]=spots.get(v);
+   if(side==='bottom')return 'M'+x+' '+y+'C'+x+' '+(353+i*13)+' '+u+' '+(360+i*10)+' '+u+' '+w;
+   const sign=u===500?(i<ds.length/2?-1:1):u<500?-1:1;
+   const lane=350+i*19,rail=500+sign*(242+i*15);
+   const bend='M'+x+' '+y+' C'+x+' '+(lane+14)+' '+(x+sign*38)+' '+lane+' '+(x+sign*68)+' '+lane;
+   if(side!=='top')return bend+' C'+rail+' '+lane+' '+rail+' '+w+' '+u+' '+w;
+   return bend+' Q'+rail+' '+lane+' '+rail+' '+(lane-58)+' L'+rail+' 199 C'+rail+' 115 '+u+' 165 '+u+' '+w;
+ }
+ function strand(d,color){
+   return '<path d="'+d+'" fill="none" stroke="#041418" stroke-width="15"/>'+
+     '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="9"/>'+
+     '<path d="'+d+'" fill="none" stroke="white" stroke-opacity=".34" stroke-width="2" transform="translate(0,-2)"/>';
+ }
+ function draw(tail=''){
+   cables.innerHTML=vector(b.links.map((v,i)=>v===null?'':strand(pathFor(i,v),colors[i])).join('')+tail);
+ }
+ function paint(msg){
+   for(const [id,k] of keys){
+     const i=id<0?(b.links[-id-1]===null?-1:-id-1):b.links.indexOf(id);
+     k.classList.toggle('wired',i>=0);
+     k.classList.toggle('armed',id===b.pending);
+     k.classList.toggle('parked',b.parked.includes(id));
+     k.style.setProperty('--lead',colors[i]||'#fff');
+     k.disabled=b.powered;
+     k.setAttribute('aria-pressed',String(i>=0||id===b.pending));
+     const state=id===b.pending?'Selected':'Free';
+     k.setAttribute('aria-description',i>=0?'Digit '+ds[i]+' wired to '+format(b.links[i]):
+       b.parked.includes(id)?'Earlier choice. '+state:state);
+   }
+   draw();
+   root.classList.toggle('powered',b.powered);
+   help.textContent=hint?'Hide help':'Help';
+   help.hidden=test.hidden=b.powered;
+   if(b.powered)status.textContent=format(b.n)+' = '+b.links.map(format).join(' + ');
+   else if(hint){
+     const [a,c,d]=[2,3,4,5,6,7,8,9,1].filter(n=>!ds.includes(n));
+     status.textContent='In '+a+c+d+', the '+c+' means '+c+'0. In '+a+d+c+', it means '+c+'.';
+   }else if(msg)status.textContent=msg;
+   else if(b.pending!==null)status.textContent=b.pending<0?'You picked the digit '+ds[-b.pending-1]+'. Tap its value.':
+     'You picked '+format(b.pending)+'. Tap the digit worth that much.';
+   else if(b.links.every(Boolean))status.textContent='Ready to test? Tap Switch on.';
+   else if(b.parked.length)status.textContent='Dots show values you picked before. You can change them.';
+   else status.textContent=b.links.some(Boolean)?'Tap a digit, then its value. Tap a wire end to unplug it.':caption||start;
+ }
+ help.onclick=()=>{hint=!hint;if(hint)b.helped=true;paint();saveBoard()};
+ test.onclick=()=>{hint=false;const msg=W.test(b);paint(msg);saveBoard();if(b.powered)powered()};
+ pcb.onpointerdown=e=>{
+   const k=e.target.closest('[data-end]');
+   if(!k||!e.isPrimary||e.button!==0||b.powered)return;
+   ignore=false;
+   drag={id:e.pointerId,k,source:Number(k.dataset.end),x:e.clientX,y:e.clientY};
+   k.setPointerCapture(e.pointerId);
+ };
+ pcb.onpointermove=e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+   drag.moved=true;
+   const r=pcb.getBoundingClientRect(),[x,y]=spots.get(drag.source);
+   const u=(e.clientX-r.x)*1000/r.width,v=(e.clientY-r.y)*520/r.height;
+   draw(strand('M'+x+' '+y+'Q'+((u+x)/2)+' '+(Math.max(y,v)+30)+' '+u+' '+v,'#edfaff'));
+ };
+ pcb.onpointerup=e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   const from=drag;drag=null;
+   if(!from.moved)return;
+   const dest=doc.elementFromPoint(e.clientX,e.clientY)?.closest('[data-end]');
+   draw();
+   if(dest===from.k)return;
+   ignore=true;
+   if(dest&&pcb.contains(dest)){
+     const error=W.join(b,from.source,Number(dest.dataset.end));
+     hint=false;paint(error);saveBoard();
+   }
+ };
+ pcb.onpointercancel=()=>{drag=null;draw()};
+ paint();
+}
+</script>
+<script>
+const W=GMQWires,key='gmq-practice-wires-01',factory=[W.example,W.challenge];
+let boards=factory.map(f=>f()),active=0;
+try{
+ const d=JSON.parse(localStorage.getItem(key));
+ if(d&&[0,1].includes(d.active)&&d.boards.length===2&&d.boards.every((b,i)=>W.valid(b)&&b.n===boards[i].n)){
+   boards=d.boards;active=d.active;
+ }
+}catch{}
+function save(){
+ const b=boards[active];
+ document.getElementById('result').textContent=b.powered?'Power on. Every wire matches.':
+   b.links.filter(Boolean).length+' of '+b.links.length+' connected';
+ try{localStorage.setItem(key,JSON.stringify({active,boards}))}catch{}
+}
+function render(){
+ const box=document.getElementById('board');box.replaceChildren();
+ document.querySelectorAll('nav button').forEach((button,i)=>{
+   button.setAttribute('aria-pressed',String(i===active));
+   button.onclick=()=>{active=i;render()};
+ });
+ mountSchematic(box,boards[active],save,save);save();
+}
+document.getElementById('again').onclick=()=>{
+ if(!boards[active].powered&&(boards[active].links.some(Boolean)||boards[active].pending!==null)&&
+   !confirm('Clear the wires on this board?'))return;
+ boards[active]=factory[active]();render();
+};
+render();
+</script>
+</html>

@@ -1,0 +1,10 @@
+room dock
+room nav
+room nav
+room power
+room power
+room nav
+room power
+Held through reload and travel {'n': 271, 'labels': [1, 20, 10, 70, 100, 200, 7, 700, 2], 'links': [200, None, None], 'pending': -2, 'helped': False, 'attempts': [], 'powered': False, 'parked': []}
+room nav
+PASS circuit
