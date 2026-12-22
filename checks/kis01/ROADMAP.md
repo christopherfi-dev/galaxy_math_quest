@@ -1,10 +1,10 @@
 # KIS Station · 22 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=95baf36) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=88f17d2) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Already built
 
-Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield and Engine award six cards and two installable parts. Two secrets give cards. Ammo Count now gives a battle card and one Weapons mark. The eight remaining tasks have no card or part yet.
+Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield and Engine award six cards and two installable parts. Two secrets give cards. Ammo Count and Target Practice each give a battle card and one Weapons mark. The seven remaining tasks have no card or part yet.
 
 ## In order
 
@@ -21,9 +21,11 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Marc to play · Ammo Count only.** From Arrival Dock go left into Shield Bay. Take the yellow down arrows into Weapons Bay. Talk to Nia by the model ship. Tap the coloured racks left of the door. If you already packed them, choose **Look back**. [What changed](../tally07/REVIEW_LOG.md#ammo-count-in-weapons-bay).
+**Marc to try again · Target Practice only.** Seven of fifteen approved, including Ammo Count. From Arrival Dock, go left into Shield Bay, then down into Weapons Bay. Tap the lights to the right of Nia’s model. On a saved pass, collect the card and choose **See my round** then **Play again**. [What changed](../tally07/REVIEW_LOG.md#target-practice-in-weapons-bay).
 
-Check whether the child can explain why the cannons need pairs and what the lock means. Prioritise iPad portrait and landscape. [Marc’s direction](direction/README.md#ammo-count-and-ipad-play--22-december-2026). Six approvals. Wait for Marc before Target Practice.
+Check that the child understands when to stop and what equal power does. Keep iPad portrait and landscape first. Wait for Marc before Weapons Coding.
+
+**Ammo Count approved.** [Marc’s words](direction/README.md#ammo-count-approval-and-target-practice--22-december-2026). Each colour needs an EVEN number of shots. The racks and first card are unchanged.
 
 **Open Shield question.** [Cargo ship practice](../tally07/REVIEW_LOG.md#energy-grid-and-the-cargo-ship) remains optional. Marc has not changed the credit rule. Keep it separate from Navigation’s Cargo Load.
 
@@ -59,8 +61,8 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Engine | Engine Plugs | Engine Bay | “These 2 tasks seem ok.” “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” | “I approve of this engine core  tasks.” · 22 Dec |
 | Engine | Heat Scan | Engine Bay | “These 2 tasks seem ok.” “Jets needed 12 more spots than pumps.” “I don’t understand what’s happening there. The math is fun. It’s fine. I don’t know what that wording means.” | “I approve of this engine core  tasks.” · 22 Dec |
 | Engine | Star Map | Survey Room | “Where’s the third task” Reached home, 3 of 3. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “what was I trying to do with those tasks?” “A different stars were worth different amounts…” “the one that we have right now could be fine, but I just don’t understand about the water drops and things like that.” “Change it. Because I didn’t understand what I was doing.” “You must find where the narrative is broken.” “One answer. Another question. One answer. There’s no engagement.” “That’s better. Heat steps button does nothing.” “We have somewhere like we need to figure out how much we’ve used up or some reason to add them all up.” | “I approve of this engine core  tasks.” · 22 Dec |
-| Weapons | Ammo Count | Weapons Bay | “Every mathematical activity needs a believable reason.” “Our main concern is the  iPad layout as that’s how most students will be playing.” Awaiting play. | |
-| Weapons | Target Practice | Weapons Bay | His design. None found since it was built. | |
+| Weapons | Ammo Count | Weapons Bay | “Every mathematical activity needs a believable reason.” “Our main concern is the  iPad layout as that’s how most students will be playing.” “The first Task was fine.” “Actually for ammo count. I knew what to do. Maybe make it clear that each color must have an EVEN number.” “EVEN. All caps” | “But the first task was fine.” · 22 Dec |
+| Weapons | Target Practice | Weapons Bay | “It must be clear that it’s 32 to 40. It wasn’t very clear. Also, after I finished it didn’t tell me I passed anything.” “In the progress like after you get to 32 or 34 like you say stop and check an ad… Could that be better?” | |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | His odd-number idea. None found since it was built. | |
 | Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." | |
 | Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." Asked for a clearer ending. | |

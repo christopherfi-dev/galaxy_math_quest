@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next check** · [Ammo Count in Weapons Bay](#ammo-count-in-weapons-bay) awaits Marc’s play. KIS-01 and KIS-10 cover the reason for the task, directions and ending. Prioritise iPad play. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
+- **Next check** · [Target Practice in Weapons Bay](#target-practice-in-weapons-bay) awaits Marc’s replay. He approved [Ammo Count](#ammo-count-in-weapons-bay). KIS-01 and KIS-10 cover the reason for the task, directions and ending. Prioritise iPad play. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 
@@ -1447,3 +1447,19 @@ Automated checks covered guesses, Help, both error messages, undo, departure, re
 **KIS-07 retest.** At 390 × 625 one tap at (60,149) reached [Shield Bay](../kis01/archive/2026-12-22-ammo/mobile/arrived-shield.jpg). After arrival, one tap at (195,246) reached [Weapons Bay](../kis01/archive/2026-12-22-ammo/mobile/arrived-weapons.jpg). The Shield display stayed closed. This replay used a fresh guest and waited for each crossing.
 
 **KIS-01 and KIS-10 retest at 808ddb4.** At fdd076e the direct rack introduction spanned two reading cards. It now fits on one with the choice visible. The final visit followed Nia’s five questions, left and reopened the racks, tried a spare everywhere, opened Help, rotated, corrected the choices and locked. The [iPad layout check](../kis01/archive/2026-12-22-ammo/ipad.log) kept the controls and feedback in view at seven sizes from 768 × 1024 to 1180 × 820 including 1024 × 704. The [phone check](../kis01/archive/2026-12-22-ammo/mobile.log) reloaded before the reveal. Both guests returned to Nia with one card. Chromium touch simulation only.
+
+**22 December 2026 · Ammo Count approved.** “The first Task was fine.” “But the first task was fine.” Seven of fifteen approved. Marc later asked for [EVEN in capitals](../kis01/direction/README.md#ammo-count-approval-and-target-practice--22-december-2026). [Phone](../kis01/archive/2026-12-22-target/racks/390-open.jpg) and [tablet](../kis01/archive/2026-12-22-target/final/even.jpg) show the rule for each colour. The lock, accepted pairs and reward remain the same.
+
+### Target Practice in Weapons Bay
+
+**22 December 2026 · KIS-01, KIS-02, KIS-03, KIS-05, KIS-08, KIS-09 and KIS-10 · Waiting for Marc.** [His words](../kis01/ROADMAP.md#marcs-try-list) · [History and tests](../kis01/archive/README.md#22-december-2026--target-practice)
+
+Marc’s screen showed 9 + 6 + 5 + 6 + 6, power of 16 each and Start over. Only part of the goal was visible. Weapons still said 1 of 3 and the room asked for power. In afbce7fb a valid charge lit the model but never awarded Target Practice. A synthetic saved guest reproduced that state.
+
+Nia explains the limit. Each cannon needs 16 to 20 points and equal power keeps the model straight. The range and even rule stay above the wall. Stop and check my total turns off the clock before the child enters a sum. Hits stay visible. The child still chooses when to stop without a supplied running sum. The pass shows the equation, the split and actual progress. Collect my battle card returns to the usual reveal. A player who starts here gets 1 of 3. With Ammo Count it is 2 of 3.
+
+For this trial, a valid charge earns the mark. Existing modes, including Show me the share, still power the model. A shown share is logged as helped with no independent share claimed. Earlier guests who restarted after a pass can have only the saved power result left. Recover the mark without inventing attempts. Marc owns the credit rule. The model test remains optional.
+
+The [independent AI player](../kis01/archive/2026-12-22-target/visit/observations.md) understood the goal, powered the cannons and tested them, but came back to a second invitation to collect the card. The first fix refreshes the button after collection. The second remembers the model test and mentions the target lights even when the ammo is unpacked. The AI used the untimed mode. Quick play and a real timeout were checked separately by script. No pupil or physical iPad test.
+
+**Retest at af6e8cf.** The [timed round](../kis01/archive/2026-12-22-target/retest.log) kept the same lights and time through travel and reload. A wrong sum of 33 followed by 34 and 17 each earned a single mark. After firing both, [the wall](../kis01/archive/2026-12-22-target/retest/1024-after-model.jpg) remembered the straight flight and hid the collected card option, including on reload. A [second guest](../kis01/archive/2026-12-22-target/release.log) did Ammo Count first and repeated Marc’s five hits. Both marks, both cards and the original log survived reload and replay at 34. The target panel fit at all six tested sizes. The old saved guest upgrade at 83a0b61 also produced the missing mark and card. Marc’s replay is still needed.

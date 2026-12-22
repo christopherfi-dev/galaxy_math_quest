@@ -180,3 +180,9 @@ This covers Engine Plugs, Heat Scan and Star Map. Keep the cooling test and the 
 “Every mathematical activity needs a believable reason. Check the narrative leading into the task, the task itself and what happens afterwards. Children should understand why they are doing it.” For Ammo Count, keep the pairing decision with the child. Check what they think will happen if one cannon runs out and what the completed racks change. [Current try](../ROADMAP.md#now-playing).
 
 “Our main concern is the  iPad layout as that’s how most students will be playing. But if you can fix the phone  layout, that’s fine as well.” Give iPad play priority in both orientations. Keep the phone link for Marc. No verdict on Ammo Count yet.
+
+## Ammo Count approval and Target Practice · 22 December 2026
+
+“The first Task was fine.” “But the first task was fine.” Marc approved Ammo Count, the seventh task. He asked for one clarification. “Actually for ammo count. I knew what to do. Maybe make it clear that each color must have an EVEN number.” “EVEN. All caps” Keep the pairs and make **EVEN** visible on the racks.
+
+For Target Practice, “It must be clear that it’s 32 to 40. It wasn’t very clear. Also, after I finished it didn’t tell me I passed anything.” He asked if the stopping step at 32 or 34 could be clearer. His hits made 32. The cannons received 16 each but the room still showed Weapons 1 of 3. Make the range visible throughout, explain the decision to stop, and let the child see the pass, progress and card. [Evidence](../../tally07/REVIEW_LOG.md#target-practice-in-weapons-bay) · [Try list](../ROADMAP.md#now-playing)

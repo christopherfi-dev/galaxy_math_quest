@@ -1,0 +1,204 @@
+nia Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+Why 32 to 40 points?
+What should I watch?
+Leave
+where Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“See the coloured racks left of the door? Each dot is a practice shot. Each colour needs an EVEN number of shots. Each row feeds both cannons.”
+
+Ask Nia again
+Leave
+even Nia
+Zoom +
+Map
+Weapons Bay
+Nia says, “One cannon alone makes the ship turn. For Ammo Count, give each colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Help
+Lock the racks
+Back to the room
+packed Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+Why 32 to 40 points?
+What should I watch?
+Leave
+reason Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Each cannon needs at least 16 points and can hold 20. They need equal power, so stop on an even total.”
+
+Ask Nia again
+Leave
+ask Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “My model turns if one cannon pushes harder. Can you hit the lights and share 32 to 40 power points equally?”
+
+Try it
+Leave
+intro 390 625 [0, 0, 0]
+intro 393 650 [0, 0, 0]
+intro 768 1024 [0, 0, 0]
+intro 820 1180 [0, 0, 0]
+intro 1024 704 [0, 0, 0]
+intro 1180 820 [0, 0, 0]
+live 390 625 [0, 0, 0]
+live 393 650 [0, 0, 0]
+live 768 1024 [0, 0, 0]
+live 820 1180 [0, 0, 0]
+live 1024 704 [0, 0, 0]
+live 1180 820 [0, 0, 0]
+wrong 390 625 [0, 0, 0]
+wrong 393 650 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+stop 390 625 [0, 0, 0]
+stop 393 650 [0, 0, 0]
+stop 768 1024 [0, 0, 0]
+stop 820 1180 [0, 0, 0]
+stop 1024 704 [0, 0, 0]
+stop 1180 820 [0, 0, 0]
+split 390 625 [0, 0, 0]
+split 393 650 [0, 0, 0]
+split 768 1024 [0, 0, 0]
+split 820 1180 [0, 0, 0]
+split 1024 704 [0, 0, 0]
+split 1180 820 [0, 0, 0]
+pass Nia
+Zoom +
+Map
+Weapons Bay
+Target Practice passed! Tap the model beside Nia and fire both cannons.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Target Practice passed! Tap the model beside Nia and fire both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Back to the room
+won 390 625 [0, 0, 0]
+won 393 650 [0, 0, 0]
+won 768 1024 [0, 0, 0]
+won 820 1180 [0, 0, 0]
+won 1024 704 [0, 0, 0]
+won 1180 820 [0, 0, 0]
+reload Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Target Practice passed! Tap the model beside Nia and fire both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Weapons · 2 of 3 tasks complete. You passed Target Practice and earned a battle card!
+
+Get ready…
+review Nia
+Zoom +
+Map
+Weapons Bay
+Target Practice passed! Tap the model beside Nia and fire both cannons.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Target Practice passed! Tap the model beside Nia and fire both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Back to the room
+retry Nia
+Zoom +
+Map
+Weapons Bay
+Target Practice passed! Tap the model beside Nia and fire both cannons.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 2 of 3. Target Practice passed! Tap the model beside Nia and fire both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Back to the room
+PASS new

@@ -1,0 +1,8 @@
+390 live [390, 844]
+390 finished 4 + 9 + 8 + 4 + 7 = 32 = 32
+768 live [768, 1024]
+768 finished 4 + 9 + 8 + 4 + 7 = 32 = 32
+1024 live [1024, 768]
+1024 finished 4 + 9 + 4 + 9 + 8 = 34 = 34
+Real clock: refreshed once, hit once, then ended
+PASS

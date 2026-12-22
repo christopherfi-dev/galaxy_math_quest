@@ -1,0 +1,12 @@
+room dock
+room shield
+room weapons
+room shield
+room weapons
+room weapons
+Held board during trip and reload [7, 0, 1, 0, 0, 8, 0, 0, 2] [9] 4424.5 0
+Answers [{'kind': 'total', 'guess': 33}, {'kind': 'total', 'guess': 34}, {'kind': 'share', 'guess': 17}]
+room weapons
+room shield
+room dock
+PASS target

@@ -1,0 +1,7 @@
+# Target Practice · fresh AI visit
+
+The player started at the cadet chooser with a fresh save on 529bca70, 1024 × 768, Chromium touch. They saw only [screenshots](000.jpg) and could [send inputs](taps.tsv) through [player_view.py](../player_view.py). The player agreed to use only that interface in a shared workspace. No source, answers, hints, preloaded progress or route supplied. The assignment was to try Target Practice in Weapons Bay, see the outcome and revisit it without attempting any other task.
+
+The first tap was the bottom-right cadet. They skipped the story, chose Lunar Falcon, used the map and walked left then down. They guessed the [lit circles](007.jpg) were the targets because the room referred only to ammo. They chose untimed practice so they could add. They understood that unequal power would turn the ship, hit four 8s, chose to stop, entered [32](015.jpg) and gave [16 to each](016.jpg). They saw the pass and Weapons 1 of 3 because this was their first job. They collected Probe Drone and fired both cannons. The ship stayed straight.
+
+[Returning](023.jpg) showed the correct hits but still offered to collect the same card and asked them to fire again. The offer was stale. The card itself was already saved. The Conductor added the second direction in the room, refreshed the result from the card record on every visit and kept the outcome of firing both cannons. [Scripted revisit](../retest/1024-after-model.jpg). The AI did not play the final revision. No pupil or physical iPad evidence.
