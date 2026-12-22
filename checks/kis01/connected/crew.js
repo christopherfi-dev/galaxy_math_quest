@@ -14,9 +14,9 @@ const cast={
    ['Where’s the ammo?', ()=>racks.locked?'“You packed it on the racks left of the door. Tap them to see your pairs.”':'“See the coloured racks left of the door? Each dot is a practice shot. Each colour needs an EVEN number of shots. Each row feeds both cannons.”'],
    ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
    ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
-   ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
+   ['What else needs testing?',()=>s.cannon?.tested?'“Two gold stars! You spotted the ODD targets and let our ships with EVEN codes fly past. You know when to hold your fire.”':
      s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
-     '“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”'],
+     '“Our ships have EVEN codes. Practice targets have ODD codes. Try Weapons Coding in Launch Bay. Can you keep our ships safe?”'],
    ['Why 32 to 40 points?', '“Each cannon needs at least 16 points and can hold 20. They need equal power, so stop on an even total.”'],
    ['What should I watch?', ()=>s.cannonTrial?'“The wall gave both cannons power. Watch how the ship moves when you fire one, then both.”':'“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
@@ -50,7 +50,8 @@ function startShift(id){
    const stopped=READ.open||modal.open||coachOpen()||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    // Pip waits at the workbench once the cadet has earned the core.
-   const waiting=id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added;
+   const waiting=(id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added)||
+     (id==='weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added);
    const t=reduced||waiting?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
    // With a companion, keep the approach to the ship clear. The cadet
@@ -97,7 +98,26 @@ function greet(){
        const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
-       const news=s.testedCannons?'Did you see it fly straight? Both cannons pushed just as hard! '+(racks.locked?'The ammo is packed too.':'Can you pack the ammo next?'):s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
+       const a=weaponsCourse.state();
+       if(weaponsCourse.count()===3){
+         const offer=replay=>offerPart(weaponsCourse,roomArt.A5_3||roomArt.cadet_3_front,weaponsReport,replay);
+         const action=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
+           [[a.choice?'See my Weapons':'Choose my Weapons',()=>offer(false)]];
+         const news=a.choice?weaponsReport():'You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.';
+         return tSay('Nia says, “'+news+'”',[...action,['Why did I earn them?',()=>tSay('“If one cannon runs out, your ship turns. You kept both firing together. And you knew when to stop so our ships could get home.”',[['Back to Nia',ask],['Leave',()=>{}]])],['Other questions',()=>tSay('“What would you like to know?”',[...choices,['Leave',()=>{}]])],['Leave',()=>{}]]);
+       }
+       if(racks.locked&&S.done.target){
+         const back=[['Back to Nia',ask],['Leave',()=>{}]];
+         const line=s.cannon?.open?'The lane is clear. Test both cannons in Launch Bay to finish.':
+           'Our ships fly past the targets. Can I trust you to fire safely? Try Weapons Coding in Launch Bay.';
+         return tSay('Nia says, “'+line+'”',[
+           ['How can I tell them apart?',()=>tSay('“On my screen they all look like dots. Check the number each one sends. Our ships send EVEN codes. Only shoot the ODD ones. Those are targets.”',back)],
+           ['Where do I go?',()=>tSay('“Go up to Shield Bay. Go right twice, then up to Launch Bay. Tap the practice cannons on the right.”',back)],
+           ['What do I earn?',()=>tSay('“Pass my safety test for your third Weapons card. Come back here and choose the Weapons for your ship!”',back)],
+           ['Other questions',()=>tSay('“What would you like to know?”',[...choices,['Leave',()=>{}]])],['Leave',()=>{}]]);
+       }
+       const news=S.done.drones?'Those two gold stars tell me you know when to hold your fire. '+weaponsReport():
+         s.testedCannons?'Did you see it fly straight? Both cannons pushed just as hard! '+(racks.locked?'The ammo is packed too.':'Can you pack the ammo next?'):s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
          racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.':
          'Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.';
        tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);

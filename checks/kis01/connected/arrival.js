@@ -70,7 +70,9 @@ function meetJo(showCheck=true){
  // Remember the highest milestone even if the cadet has learnt the knock.
  // Keep both the souvenir and the radio conversation available.
  const a=shieldCourse.state(),b=engineCourse.state();
- const progress=b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
+ const w=weaponsCourse.state();
+ const progress=w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
+   b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
    b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
    b.added&&shieldCourse.count()===3?'“Your Engine Core is in place! Coach Rae has your shield in Shield Bay.”':
@@ -121,6 +123,15 @@ function inspectShip(){
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
  const a=shieldCourse.state(),b=engineCourse.state();
+ const w=weaponsCourse.state();
+ if(w.choice){
+   const parts=[w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true),true]];
+   if(b.choice)parts.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true),true]);
+   if(a.choice)parts.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true),true]);
+   const status=w.added?w.count+' of 5 parts added. What would you like to try?':
+     'Nia sent the '+PVER.Weapons[w.choice.i][0]+'. Fit both cannons to '+w.ship+'?';
+   return say(identity+status,[...parts,['More options',()=>say('What else would you like to try?',[...choices,leave])],leave]);
+ }
  if(b.choice){
    const name=PVER['Engine Core'][b.choice.i][0];
    const parts=[b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true),true]];
@@ -197,5 +208,37 @@ function dockEngine(add){
    </div>
    <strong>${a.count} of 5 parts added</strong>
    <span>${add?'The core gives your engine the power to start.':'Water flows through the pipes. Your engine stays cool!'}</span>`;
+ panel().prepend(scene);
+}
+
+// Both barrels face the practice lights. The shots stay on the dock simulator.
+function dockWeapons(add){
+ if(s.room!=='dock')return idle();
+ if(add&&!weaponsCourse.add())return inspectShip();
+ const a=weaponsCourse.state();
+ if(!a.added)return inspectShip();
+ const [name,,ap]=PVER.Weapons[a.choice.i];
+ drawStatus();
+ const status=add?'You added the '+name+' to '+a.ship+'!':'Both practice lights are on! Your ship stayed straight.';
+ lines=[...lines.slice(-3),{text:status}];drawLog();
+ say(status,[[add?'Test my Weapons':'Test again',()=>dockWeapons(false),true],leave]);
+ const scene=document.createElement('div');
+ scene.className='kis-test';
+ scene.innerHTML=`
+   <div class="kis-test-stage" aria-hidden="true">
+     <svg viewBox="0 0 160 80">
+       <g transform="translate(7 15)">
+         <image href="${roomArt.dockShip}" width="100" height="48.34"/>
+         <g transform="scale(1 .68)">${shipDecals()}</g>
+       </g>
+       ${[34,53].map(y=>`<g transform="translate(0 ${y})">
+         <path d="M98 0H140" stroke="#417693" stroke-dasharray="2 3"/>
+         <circle cx="140" r="7" fill="#102443" stroke="#70a3bc"/>
+         ${add?'':'<path class="dock-pulse" d="M98 0H140" stroke="#bbffff" stroke-width="2"/><circle class="dock-hit" cx="140" r="5" fill="#ffdf77"/>'}
+       </g>`).join('')}
+     </svg>
+   </div>
+   <strong>${a.count} of 5 parts added</strong>
+   <span>${add?'Fire both cannons together so your ship stays straight.':'In card battles, your Weapons give you '+ap+' attack points.'}</span>`;
  panel().prepend(scene);
 }

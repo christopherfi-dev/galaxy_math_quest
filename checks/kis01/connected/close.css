@@ -263,3 +263,9 @@
  #closeLook:has(#wallHost){padding:8px;max-height:98dvh}
  #closeLook:has(#wallHost) .return{margin-top:6px}
 }
+@media(prefers-reduced-motion:no-preference){
+ .kis-test .dock-pulse{stroke-dasharray:42;animation:dockPulse .56s ease-in both}
+ .kis-test .dock-hit{animation:dockHit .26s .26s both}
+ @keyframes dockPulse{from{stroke-dashoffset:42}to{stroke-dashoffset:-42}}
+ @keyframes dockHit{from{opacity:0}to{opacity:1}}
+}

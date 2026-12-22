@@ -40,7 +40,14 @@ function shipDecals(){
    <circle cx="50" cy="50" r="48" fill="#0d253b" stroke="${PTIER[core.i][1]}" stroke-width="6"/>
    ${exhibitIcon('Engine Core',core.i).replace('<svg ','<svg width="100" height="100" ')}
    </g>`:'';
- return title+generator+engine;
+ const guns=S.pv?.Weapons;
+ const pair=guns?[28,56].map(y=>`<g class="mounted-cannon" transform="translate(66 ${y})" stroke="#092340" stroke-width="1.2">
+   <rect x="6" y="-3" width="18" height="6" rx="1.5" fill="#c5e7f6"/>
+   <rect y="-5" width="13" height="10" rx="3" fill="${PTIER[guns.i][1]}"/>
+   <path d="M3 0H9" stroke="white" stroke-width="2"/>
+   <rect x="21" y="-4" width="4" height="8" rx="1" fill="#67fce5"/>
+ </g>`).join(''):'';
+ return title+generator+engine+pair;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.

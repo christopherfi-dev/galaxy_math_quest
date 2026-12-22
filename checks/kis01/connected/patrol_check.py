@@ -8,12 +8,13 @@ def save_one(p):
     if not p.locator('.patrol').count():
         p.locator('#numbers button').nth(0).tap()
         return 0
+    if p.locator('.untimed').is_visible():p.locator('.untimed').tap()
     b=next(b for b in p.locator('.space button').all() if int(b.inner_text())%2)
     tap_in_motion(p,b)
     assert b.is_disabled()
     return p.evaluate('rehearsal.story.cannon.lit[0]')
 
-def patrol(p,photo,btn,touch,reset,stand,inspect,state):
+def patrol(p,photo,btn,touch,reset,stand,inspect,state,reward):
     board=p.locator('.patrol .space')
     def group():
         return [(int(b.inner_text()),b) for b in board.locator('button').all()]
@@ -22,13 +23,23 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state):
         tap_in_motion(p,b)
         assert str(n) in p.locator('.patrol .reply').inner_text()
     def advance():
-        p.locator('.patrol .gold').tap()
+        p.locator('.patrol .next').tap()
         p.wait_for_timeout(120)
     def keep():
         old=state()
         btn('Back to Launch Bay')
         p.reload(timeout=120000);reset();stand();touch('drones')
         assert state()==old
+        if p.locator('.untimed').is_visible():btn('Play without a timer')
+    btn('Start timer')
+    inspect('timed')
+    p.wait_for_timeout(1150)
+    btn('Help');held=state()['remaining']
+    assert 0<held<14900
+    p.wait_for_timeout(1200)
+    assert state()['remaining']==held
+    btn('Back to the test')
+    btn('Turn timer off')
     data=state()
     assert len(set(data['nums']))==36 and sorted(sum(data['groups'],[]))==list(range(36))
     print('All 36 original numbers present. Prior hits',data['lit'])
@@ -65,6 +76,10 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state):
     inspect('unlock');keep()
     btn('Test cannons');p.wait_for_timeout(790);inspect('stars')
     assert state()['tested'] and board.locator('.rangeStar').count()==2
-    keep();btn('Fire again');btn('Back to Launch Bay');stand()
+    assert p.evaluate("S.cards.length===1&&S.cards[0].task==='drones'")
+    btn('Collect my battle card');reward()
+    p.reload(timeout=120000);reset();stand();touch('drones')
+    assert p.evaluate('S.cards.length===1&&S.done.drones')
+    btn('Fire again');btn('Back to Launch Bay');stand()
     assert p.evaluate('rehearsal.engine.roomEls.ks_launch.querySelectorAll("[data-prop=drones] .rangeStar").length===2')
-    print('Passed groups',counts,'and replay. Both stars, no launch or part credit.')
+    print('Passed groups',counts,'and replay. Both stars, one card, no launch or part credit.')

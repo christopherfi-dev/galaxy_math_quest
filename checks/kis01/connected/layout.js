@@ -172,7 +172,8 @@ function floorPlan(){
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
      if(s.room==='weapons')return ammoClue();
-     if(['nav','power','launch'].includes(s.room))return decor[s.room][2];
+     if(s.room==='launch'||(s.room==='nav'&&S.kisLastPart==='Weapons'))return nextStep();
+     if(['nav','power'].includes(s.room))return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};

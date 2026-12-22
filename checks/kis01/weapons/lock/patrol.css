@@ -42,3 +42,19 @@
 @keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
 @media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
 #closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+#closeLook .patrol{grid-template-areas:"head" "brief" "clock" "space" "reply" "tools" "footer"}
+#closeLook .patrol .clock{grid-area:clock;display:flex;align-items:center;gap:12px;color:#ffe39a;font-variant-numeric:tabular-nums}
+#closeLook .patrol .clock meter{flex:1;min-width:0;height:24px}
+#closeLook .patrol .clock button{font-size:.9em;padding:5px 10px;min-height:44px}
+#closeLook .patrol .start{grid-area:space;background:#091c3c;padding:1em;border:2px solid #477baf;border-radius:18px;display:grid;gap:10px}
+#closeLook .patrol .start button{min-height:48px}
+#closeLook .patrol footer:has(.next[hidden]){grid-template-columns:1fr}
+@media (max-height:740px){
+ #closeLook .patrol{gap:7px}
+ #closeLook .patrol .space button{--size:clamp(48px,9.2vh,66px)}
+ #closeLook .patrol .space>div{padding:3px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #closeLook .patrol{grid-template-areas:"head space" "brief space" "clock space" "reply space" "tools space" "footer space"}
+ #closeLook .patrol .space button{--size:clamp(56px,21vh,82px)}
+}

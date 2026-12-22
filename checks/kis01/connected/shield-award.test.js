@@ -394,3 +394,41 @@ test('Weapons preserves both orders, assisted shares and the first card through 
    assert.deepEqual(copy(pilot),old);
  }
 });
+
+test('Weapons Coding completes the course once, in any order. Existing cards, boosts and fitted parts survive.',()=>{
+ for(const order of [['drones','target','racks'],['racks','drones','target'],['racks','target','drones']]){
+   for(const how of ['draw','safe']){
+     const pilot=empty();
+     for(const [build,jobs] of [[award,all],[award.engineAward,motor]]){
+       const earlier=build(pilot,bag,noop,()=>.1,lessons);
+       earlier.credit(jobs);earlier.acknowledge();earlier.choose('draw');earlier.add();
+     }
+     const before=copy(pilot);
+     const course=award.weaponsAward(pilot,bag,noop,()=>.01,lessons);
+     course.check('drones','help');course.check('drones','wrong');
+     order.forEach((task,j)=>{
+       assert.equal(course.credit({[task]:true}),j+1);
+       assert.equal(course.acknowledge(),j+1);
+       assert.equal(course.boost(),false);
+       if(j<2)assert.equal(course.choose(how),false);
+     });
+     assert.deepEqual(copy(pilot.cards.slice(0,6)),before.cards);
+     assert.deepEqual(pilot.pv,before.pv);
+     assert.deepEqual(pilot.cards.slice(6).map(c=>c.task),order);
+     assert.deepEqual(pilot.parts,['Shield','Engine Core','Weapons']);
+     assert.equal(pilot.log.find(l=>l.task==='drones').misses,1);
+     assert.equal(course.choose(how),true);
+     const loaded=award.weaponsAward(pilot,bag,noop,()=>assert.fail('second spin'),lessons);
+     assert.equal(loaded.choose('draw'),false);
+     assert.equal(loaded.state().added,false);
+     assert.equal(loaded.add(),true);
+     assert.equal(loaded.state().count,3);
+     assert.equal(pilot.pv.Weapons.i,how==='draw'?3:1);
+     const fitted=copy(pilot);
+     loaded.check('drones','wrong');
+     loaded.credit({drones:true});
+     assert.equal(loaded.add(),false);
+     assert.deepEqual(copy(pilot),fitted);
+   }
+ }
+});

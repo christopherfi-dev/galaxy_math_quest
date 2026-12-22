@@ -33,6 +33,8 @@ function engineAward(...args){
 }
 function weaponsAward(...args){
  return equipmentAward('Weapons','kisWeapons',{
+   drones:{what:'Weapons Coding',room:'Launch Bay',skill:'Tell odd and even numbers apart',
+     why:'For hitting the practice targets and letting our ships pass safely.'},
    racks:{what:'Ammo Count',room:'Weapons Bay',skill:'Find odd numbers and make pairs',
      why:'For packing one shot for each cannon in every row.',
      evidence:d=>({counts:d.counts.slice(),spares:d.add.slice(),tries:d.attempts.length,

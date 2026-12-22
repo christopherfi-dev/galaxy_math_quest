@@ -735,7 +735,8 @@ def play(p,opts):
                 })()''')
             def stand():
                 check('TS().room==="ks_launch" && !rehearsal.story.unlocked && !rehearsal.story.cannonTrial')
-                check('S.cadet===1 && !S.launched && !S.parts.length && !S.done.drones')
+                check('S.cadet===1 && !S.launched && !S.parts.length')
+                check('!!S.done.drones===!!rehearsal.story.cannon?.tested')
             go('nav');go('launch')
             if opts.previous:
                 # Use a real pre-upgrade grid, then switch only the served HTML.
@@ -748,7 +749,7 @@ def play(p,opts):
                 photo('upgraded')
             edge(1142,300);inspect('start')
             if p.locator('.patrol').count():
-                patrol(p,photo,btn,touch,reset,stand,inspect,state)
+                patrol(p,photo,btn,touch,reset,stand,inspect,state,reward)
             else:
                 if state()['lit']:tile(0)
                 nums=state()['nums']

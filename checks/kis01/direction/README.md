@@ -186,3 +186,13 @@ This covers Engine Plugs, Heat Scan and Star Map. Keep the cooling test and the 
 “The first Task was fine.” “But the first task was fine.” Marc approved Ammo Count, the seventh task. He asked for one clarification. “Actually for ammo count. I knew what to do. Maybe make it clear that each color must have an EVEN number.” “EVEN. All caps” Keep the pairs and make **EVEN** visible on the racks.
 
 For Target Practice, “It must be clear that it’s 32 to 40. It wasn’t very clear. Also, after I finished it didn’t tell me I passed anything.” He asked if the stopping step at 32 or 34 could be clearer. His hits made 32. The cannons received 16 each but the room still showed Weapons 1 of 3. Make the range visible throughout, explain the decision to stop, and let the child see the pass, progress and card. [Evidence](../../tally07/REVIEW_LOG.md#target-practice-in-weapons-bay) · [Try list](../ROADMAP.md#now-playing)
+
+## Target Practice approval and Weapons Coding · 22 December 2026
+
+> Okay 2nd is fine. 3rd is okay. Need a bit more after it’s done. And should have a timer as well.
+
+> Yeha. It gave no car. And Nia didn’t explain it well
+
+> No card
+
+Marc approved Target Practice. His photo showed two gold stars and a pass in Launch Bay. The game had saved the stars without giving the Weapons Coding card. Keep that pass, award the missing card and let Nia explain why the codes matter and what to do next. Marc will try the timer and ending.

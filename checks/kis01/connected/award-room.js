@@ -12,11 +12,22 @@ function creditWeapons(){
  const charged=round?.phase==='charged';
  const trial=s.cannonTrial;
  const powered=trial&&Number.isInteger(trial.power)&&trial.power>=16&&trial.power<=20&&typeof trial.shown==='boolean';
- return weaponsCourse.credit({racks:racks.locked,target:charged||powered},
+ return weaponsCourse.credit({racks:racks.locked,target:charged||powered,drones:s.cannon?.open&&s.cannon.tested},
    {racks,target:charged?round:null});
 }
+function weaponsReport(){
+ const a=weaponsCourse.state();
+ if(a.added)return 'Your two cannons fire together to keep your ship straight.';
+ if(a.choice)return 'Tap your orange ship at the Arrival Dock to add your Weapons.';
+ if(weaponsCourse.count()===3)return 'Congratulations! See Nia in Weapons Bay to choose your Weapons.';
+ if(!S.done.racks)return 'Pack the ammo on the coloured racks in Weapons Bay.';
+ if(!S.done.target)return 'Power both cannons at the target wall in Weapons Bay.';
+ return 'Try Weapons Coding at the practice cannons in Launch Bay.';
+}
 function ammoClue(){
- if(S.done.target)return racks.locked?'Target Practice passed! '+modelClue():'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
+ if(weaponsCourse.count()===3)return weaponsReport();
+ if(S.done.target&&racks.locked)return (s.testedCannons?'The model flew straight! ':'')+weaponsReport();
+ if(S.done.target)return 'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
  if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.':'Meet Nia for Ammo Count. Tap the lights on the right for Target Practice.';
  return 'The ammo is packed. Tap the target wall on the right to power both cannons.';
 }
@@ -65,12 +76,16 @@ function missionText(){
  const weapons=weaponsCourse.count();
  if(!shield&&!engine&&!weapons)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · Weapons '+weapons+' of 3':'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
+ const w=weaponsCourse.state();
+ if(s.room==='launch'&&!S.done.drones)return 'Tap the practice cannons on the right for Nia’s safety test.';
+ if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
+ if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. Tap your ship at the Arrival Dock to test them.';
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
@@ -87,8 +102,8 @@ function nextStep(){
  }
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n&&(s.metPip||plugs.started))return engineClue();
- if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
- if(b.added&&!shieldCourse.count())return '1 of 5 parts added. '+rescueClue();
+ if(a.added&&!n)return a.count+' of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
+ if(b.added&&!shieldCourse.count())return b.count+' of 5 parts added. '+rescueClue();
  if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
  if(shieldCourse.count())return shieldClue();
  return rescueClue();
@@ -115,7 +130,8 @@ function announceAward(){
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
  const targetCard=S.cards.some(c=>c.task==='target'&&c.unseen);
- const news=weapons?(targetCard?'You passed Target Practice and earned a battle card!':'You earned a battle card for packing the ammo!'):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const codingCard=S.cards.some(c=>c.task==='drones'&&c.unseen);
+ const news=weapons?(n===3?(codingCard?'You earned the Weapons Coding battle card! ':'You earned a battle card! ')+weaponsReport():codingCard?'You passed Weapons Coding and earned a battle card! '+weaponsReport():targetCard?'You passed Target Practice and earned a battle card!':'You earned a battle card for packing the ammo!'):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
@@ -160,7 +176,7 @@ function courseEntry(box){
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
-   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',null,()=>[S.done.racks&&'Ammo Count',S.done.target&&'Target Practice'].filter(Boolean).join(' and ')+' complete in Weapons Bay.']]:[])
+   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -169,7 +185,7 @@ function courseEntry(box){
    const heading=window.document.createElement('strong');
    heading.textContent=title+' · '+(a.added?'On your ship':n+' of 3 tasks complete');
    copy.append(heading,window.document.createElement('br'));
-   copy.append(a.choice?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
+   copy.append(a.choice||course===weaponsCourse?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
    row.append(copy);list.append(row);
  }
  box.append(list);
