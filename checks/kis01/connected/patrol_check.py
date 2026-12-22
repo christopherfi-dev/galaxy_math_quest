@@ -79,7 +79,9 @@ def patrol(p,photo,btn,touch,reset,stand,inspect,state,reward):
     assert state()['open'] and state().get('tested') and len(state()['lit'])==16
     assert all(state()['nums'][i]%2 for i in state()['lit'])
     photo('homeward');p.wait_for_timeout(1700);inspect('stars')
-    assert '16 ODD targets hit' in board.inner_text() and '20 EVEN ships safe' in board.inner_text()
+    stars=board.locator('section')
+    assert stars.first.inner_text().split()==['ODD','codes','16','targets','hit']
+    assert stars.last.inner_text().split()==['EVEN','codes','20','ships','safe']
     assert not p.locator('.patrol .next').is_visible()
     assert state()['tested'] and board.locator('.rangeStar').count()==2
     assert p.evaluate("S.cards.length===1&&S.cards[0].task==='drones'")

@@ -61,6 +61,7 @@
 #closeLook .patrol .next:active{transform:translateY(2px);box-shadow:0 2px #996122}
 #closeLook .patrol .results{padding:8px 6px 16px;gap:5px}
 #closeLook .patrol .results section{text-align:center;color:#ffebaa;display:grid;gap:6px;justify-items:center}
+#closeLook .patrol .results section span{color:#a8f8ed}
 #closeLook .patrol .results section svg{width:clamp(54px,10vmin,82px);filter:drop-shadow(0 0 8px #fac6544a)}
 #closeLook .patrol .homeward{width:100%;max-height:95px}
 @media(prefers-reduced-motion:no-preference){

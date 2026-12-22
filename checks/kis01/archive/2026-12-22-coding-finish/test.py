@@ -4,7 +4,7 @@ import shutil,sys
 from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 old='--old' in sys.argv
-out=here/('saved' if old else 'release')
+out=here/('saved' if old else 'final' if '--final' in sys.argv else 'release')
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -91,6 +91,8 @@ with sync_playwright() as pw:
   p.reload(timeout=90000);p.wait_for_timeout(950)
  else:
   view('passed')
+  assert p.locator('.patrol .results section span').all_inner_texts()==['16 targets hit','20 ships safe']
+  assert p.locator('.patrol .results section strong').all_inner_texts()==['ODD codes','EVEN codes']
   assert 'Fire again' not in p.locator('.patrol').inner_text()
   tap('Collect my battle card')
  capture('award');collect()

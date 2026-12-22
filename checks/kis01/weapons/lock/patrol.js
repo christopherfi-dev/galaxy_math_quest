@@ -109,7 +109,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
    $('.brief').textContent=help?'Which numbers are odd?':won?
     'Nia says, “You knew when to fire and when to wait. All our ships made it home!”':
     waiting?'Nia says, “Our ships fly past the practice targets. Check the code before you fire. ODD means a target. EVEN means one of our ships.”':
-    'Tap every ODD target. Keep the EVEN ships safe.';
+    'Tap each ODD code to fire. Leave EVEN codes alone.';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
    const pending=award?.pending;
@@ -246,11 +246,11 @@ function patrolResults(grid){
  const numbers=grid.nums||[];
  const targets=numbers.filter(n=>n%2===1).length;
  const ships=numbers.length-targets;
- const badge=label=>`<section><svg class="rangeStar" aria-hidden="true" viewBox="0 0 80 80">
+ const badge=(code,result)=>`<section><svg class="rangeStar" aria-hidden="true" viewBox="0 0 80 80">
    <circle cx="40" cy="40" r="36" fill="#123550" stroke="#579ac7" stroke-width="2"/>
    <path d="M40 6L50 27L73 30L56 47L60 70L40 59L20 70L24 47L7 30L30 27Z" fill="#ffd465" stroke="#ff982c" stroke-width="3" stroke-linejoin="round"/>
    <path d="M40 11L49 30L66 32L43 40L23 61L27 46L14 32L33 30Z" fill="#fff2ab"/>
- </svg><strong>${label}</strong></section>`;
+ </svg><strong>${code} codes</strong><span>${result}</span></section>`;
  return `<svg class="homeward" aria-hidden="true" viewBox="0 0 400 70">
    <path d="M-20 54Q95 54 187 35T359 35" stroke="#58b1d1" stroke-dasharray="6 7" fill="none"/>
    <circle cx="354" cy="35" r="30" fill="#2676ab" stroke="#87f4ed" stroke-width="2"/>
@@ -261,5 +261,5 @@ function patrolResults(grid){
      <path d="M2 -4L-2 -12L6 -12L18 -6Q29 -5 35 0Q29 5 18 6L6 12H-2L2 4Z" stroke="#06182e" stroke-width="2" fill="#f0f6fe"/>
      <path d="M2 -4H10V4H2Z" fill="#ffa83f"/><path d="M18 -4Q30 0 18 4Z" fill="#146194"/>
    </g></g>`).join('')}
- </svg>${badge((targets||'All')+' ODD targets hit')}${badge((ships||'All')+' EVEN ships safe')}`;
+ </svg>${badge('ODD',(targets||'All')+' targets hit')}${badge('EVEN',(ships||'All')+' ships safe')}`;
 }
