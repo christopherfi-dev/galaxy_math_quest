@@ -11,7 +11,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
 2. Marc approved all 15 tasks across Shield, Engine Core, Weapons, Navigation and Power. See [his try list](#marcs-try-list).
 3. Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
-4. Now review [Secret people and side quests](#secret-people-and-side-quests) with Marc before building.
+4. [Tess](#now-playing) is the first trial of [Secret people and side quests](#secret-people-and-side-quests). Stop for Marc to play.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
 6. Watch pupils play and use what they actually do to guide changes.
 
@@ -21,7 +21,9 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) now includes [Tess’s complete draft](#tess-in-the-old-store) for Marc to change before building.
+**Tess only. Waiting for Marc to play.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict. [Checks and observations](archive/2026-12-22-tess/README.md).
+
+**All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) includes the [earlier linear draft](#tess-in-the-old-store) for comparison.
 
 **Replay Emergency Power.** Walk right from Arrival Dock into Navigation Bay and down to Power Bay. Send the yellow crates if the lift is blocked. Tap the fan on the right. Check the story and batteries after life support starts. After all three Power tasks talk to Lamp Bot, choose a Power Module and walk up then left to fit it at the orange ship. [Review](../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries).
 
@@ -86,6 +88,14 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 All 15 approved on 22 December. The harder cargo ship in Energy Grid remains optional pending Marc’s decision. [The full process](CONDUCTOR.md).
 
 ## Secret people and side quests
+
+### Tess playtest
+
+**Tess only. Waiting for Marc to play.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict.
+
+Marc found the earlier countdown too linear. The trial gives Tess other things to do. A child can make a named paper ship, investigate a noise or get to know Tess before a pretend flight. The code can travel to Lou, independently of who heard the flight. Lou uses the radio for the crew version. The paper note in the boot is a story detail here. The child can still discover the existing photograph independently. Only the dedicated guest starts by the chairs. [What Marc asked for](direction/README.md#one-person-to-visit-again) · [Trial and checks](archive/2026-12-22-tess/README.md)
+
+The plans below are earlier proposals. The existing drains, harder Energy Grid cargo practice and battle rules have not changed.
 
 ### Conductor decision for discussion
 

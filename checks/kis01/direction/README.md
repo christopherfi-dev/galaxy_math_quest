@@ -288,3 +288,9 @@ In [Chat total](../../tally07/CONVERSATION.md), Marc wanted “multiple ways of 
 In [Chat total 3](CONVERSATION.md), Marc wanted items for the current location near the top. He suggested tabs or colour when a child discovers who wants an object. The [Conductor’s choice](../ROADMAP.md#collecting-and-exploring) keeps one Bag. Prioritise items only when the child knows the connection. This protects the pleasure of finding a use for an ordinary object later.
 
 Marc invited the Conductor to accept or reject Claude’s suggestions. [Three stories](../ROADMAP.md#three-stories-and-one-bag), [Tess’s dialogue](../ROADMAP.md#tess-in-the-old-store) and the proposed rewards are for discussion. No story or new card has Marc’s approval yet.
+
+## One person to visit again
+
+“Quite linear.? 2 lines?” “Could be more engaging? Could it work? There could be multiple secrets to be found” “Ok. Let’s go. Let’s do one”
+
+Marc wants a person worth visiting for more than one reason. The earlier Tess draft brought children back to the same countdown too soon. The Conductor chose [Tess](../ROADMAP.md#tess-playtest) for one trial. Talking about folding, a noise or a worry can lead to different activities and later replies. No approval of a story reward, a second person or the finished dialogue is implied.

@@ -1,0 +1,12 @@
+75 reachable scenes 155 distinct responses
+✔ Every authored node has a route, readable choices and defined destinations (9.61261ms)
+✔ Eight combinations of audience, signal and voice survive waiting and a saved return (2.094247ms)
+✔ The only way to expose a private flight would be to relaunch. No topic does that. (2.2684ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.121893

@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next decision** · [Emergency Power approved](#all-15-kis-tasks-approved). Marc approved all 15 tasks. [The Flying Pan](../kis01/ROADMAP.md#secret-people-and-side-quests) awaits his review before building. KIS-08 remains open for optional rewards.
+- **Next decision** · [Tess in the Old Store](#tess-in-the-old-store) awaits Marc’s play report. [All 15 tasks approved](#all-15-kis-tasks-approved).
 
 ## Earlier Tally record
 
@@ -1564,3 +1564,7 @@ The [tablet journey](../kis01/archive/2026-12-22-scout/tablet.log) covered wrong
 22 December 2026 · [“Ok. It works”](../kis01/direction/README.md#emergency-power-approval--22-december-2026) after [Emergency Power](#emergency-power-and-the-spare-batteries). The [try list](../kis01/ROADMAP.md#marcs-try-list) now has 15 owner approvals. KIS-09 and KIS-10 retain their earlier evidence. This verdict covers the task. Device coverage, pupil play and the harder Energy Grid cargo ship remain separate questions.
 
 KIS-02 and KIS-08 · Before changing the optional stories, check existing saves where Lou has both boots, the Trophy Room is open, or Bea has already taken the new photo. Preserve both existing secret cards, previous choices and all ship progress. [The Flying Pan](../kis01/ROADMAP.md#secret-people-and-side-quests) and its possible reward await Marc’s decision. No build or deployment in this step.
+
+### Tess in the Old Store
+
+22 December 2026 · KIS-01, KIS-02, KIS-08, KIS-09. [Guest, tests and fresh AI observations](../kis01/archive/2026-12-22-tess/README.md). A detached room on the first map and the Jo reminder obscured the way to Lou. The separate trial now shows the tunnel and remembers the promise. Both successful fresh AI conversations started with the noise. The other routes have automated checks only. Real tablet and pupil evidence remain open. No reward decision. Await Marc.

@@ -1,0 +1,52 @@
+['store', 'ks_store', ['gmq-rehearsal-kis-tess-01-station-sketch-v6', 'kis-tess-story-01']]
+What are you making?
+Show me how to fold it.
+Use the torn bit for a tail.
+A tail light.
+It needs a name.
+Little Comet
+Keep the paper ship
+Goodbye
+Close
+Why stop at two?
+That happened to me too.
+I hid.
+Can I sit beside you?
+Goodbye
+Yes, let’s carry on.
+Say it with me.
+Who should listen?
+Just us.
+I’ll wave.
+Let’s count down.
+Give Tess a moment.
+Let’s count down.
+Wave and say “Lift off!”
+Goodbye
+What went CLUNK?
+Is it just an echo?
+Make a silly noise.
+Tap on the pipe.
+Save me some toast.
+I’ll tell Lou.
+Goodbye
+{'met': True, 'page': 'home', 'passenger': 'light', 'name': 'Little Comet', 'detail': 'light', 'ship': True, 'duet': True, 'audience': 'quiet', 'signal': 'wave', 'flight': 'quiet', 'noise': True, 'code': 'toast', 'tell': True}
+store_tunnel tunnel
+tunnel_dock dock
+dock_mess mess
+Tess and I made a code.
+Goodbye
+Why stop at two?
+Want to practise?
+It’s your turn.
+Would you like Lou to listen?
+I’ll tap twice.
+Let’s count down.
+Tap twice.
+Goodbye
+Where shall we go next?
+Under the ocean.
+Wave to the whale.
+In the bath.
+Goodbye
+PASS

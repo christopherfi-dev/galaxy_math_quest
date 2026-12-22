@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Tess
+
+[First playable conversation trial](2026-12-22-tess/README.md) from [2ae1f704](https://github.com/christopherfi-dev/galaxy_math_quest/commit/2ae1f7040f914e666f6e3ce0b2ab27455d99d535). Marc wanted more than a single path. [Source and guest](https://github.com/christopherfi-dev/galaxy_math_quest/commit/22d1fc921e54e8da1040c1d9ab3c0c0acd40bb32) · [Separate phone page](https://github.com/christopherfi-dev/galaxy_math_quest/commit/0bb7cefee491baa48d2c9fe3e3c3d0adee62b42f) · [Review](../../tally07/REVIEW_LOG.md#tess-in-the-old-store). Wait for Marc.
+
 ## Three stories and one Bag
 
 From [5a6a1837](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5a6a1837d3c6e82bf75197cc77c24e89518db6ac). [Marc’s item idea](../direction/README.md#collecting-things) · [Conductor draft and earlier pitch](../ROADMAP.md#three-stories-and-one-bag) · [Tess’s words](../ROADMAP.md#tess-in-the-old-store). Checked the existing mustard ordering, separate string route, crew photo and shortcut against the source. One Bag keeps the connection hidden until the child discovers it. Selected three overlapping stories for discussion. Kept the private ending private and gave Bo a way to solve the noise problem without exposing him. Rewards still proposed. No code, build, images or play tests.
