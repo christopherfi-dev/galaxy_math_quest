@@ -1,0 +1,94 @@
+intro 390 625 [0, 0, 0]
+intro 768 1024 [0, 0, 0]
+intro 820 1180 [0, 0, 0]
+intro 1024 704 [0, 0, 0]
+intro 1180 820 [0, 0, 0]
+untimed 390 625 [0, 0, 0]
+untimed 768 1024 [0, 0, 0]
+untimed 820 1180 [0, 0, 0]
+untimed 1024 704 [0, 0, 0]
+untimed 1180 820 [0, 0, 0]
+missed 390 625 [0, 0, 0]
+missed 768 1024 [0, 0, 0]
+missed 820 1180 [0, 0, 0]
+missed 1024 704 [0, 0, 0]
+missed 1180 820 [0, 0, 0]
+wrong 390 625 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+help 390 625 [0, 0, 0]
+help 768 1024 [0, 0, 0]
+help 820 1180 [0, 0, 0]
+help 1024 704 [0, 0, 0]
+help 1180 820 [0, 0, 0]
+timed 390 625 [0, 0, 0]
+timed 768 1024 [0, 0, 0]
+timed 820 1180 [0, 0, 0]
+timed 1024 704 [0, 0, 0]
+timed 1180 820 [0, 0, 0]
+timeout 390 625 [0, 0, 0]
+timeout 768 1024 [0, 0, 0]
+timeout 820 1180 [0, 0, 0]
+timeout 1024 704 [0, 0, 0]
+timeout 1180 820 [0, 0, 0]
+first 390 625 [0, 0, 0]
+first 768 1024 [0, 0, 0]
+first 820 1180 [0, 0, 0]
+first 1024 704 [0, 0, 0]
+first 1180 820 [0, 0, 0]
+last 390 625 [0, 0, 0]
+last 768 1024 [0, 0, 0]
+last 820 1180 [0, 0, 0]
+last 1024 704 [0, 0, 0]
+last 1180 820 [0, 0, 0]
+passed 390 625 [0, 0, 0]
+passed 768 1024 [0, 0, 0]
+passed 820 1180 [0, 0, 0]
+passed 1024 704 [0, 0, 0]
+passed 1180 820 [0, 0, 0]
+award ★
+Zoom +
+Map
+Launch Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. Pack the ammo on the coloured racks in Weapons Bay.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Weapons · 1 of 3 tasks complete. You passed Weapons Coding and earned a battle card! Pack the ammo on the coloured racks in Weapons Bay.
+
+Get ready…
+revisit 390 625 [0, 0, 0]
+revisit 768 1024 [0, 0, 0]
+revisit 820 1180 [0, 0, 0]
+revisit 1024 704 [0, 0, 0]
+revisit 1180 820 [0, 0, 0]
+replayed  the ammo on the coloured racks in Weapons Bay.
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. Pack the ammo on the coloured racks in Weapons Bay.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Weapons Coding
+Passed!
+
+Nia says, “You knew when to fire and when to wait. All our ships made it home!”
+
+ODD codes
+16 targets hit
+EVEN codes
+20 ships safe
+
+Weapons · 1 of 3 tasks complete. Pack the ammo on the coloured racks in Weapons Bay.
+
+Practise again
+Read to me
+Back to Launch Bay
+PASS new

@@ -1,5 +1,5 @@
 // Side view of the same enclosed simulator in Launch Bay and at the controls.
-// The targets change only when the child decides to test the unlocked pair.
+// The wall offers a play button until the safety test earns both stars.
 function rangePicture(grid,small=false,shot=false){
  const ready=grid?.open, hit=ready&&grid.tested;
  const id=small?'wallRange':'nearRange';
@@ -10,6 +10,7 @@ function rangePicture(grid,small=false,shot=false){
  const star='<path d="M0 -22L6 -8L21 -7L10 4L14 20L0 12L-14 20L-10 4L-21 -7L-6 -8Z" fill="#ffe374" stroke="#fe9716" stroke-width="3"/>';
  const tag=ready?
   '<circle r="27" fill="#083c52" stroke="#67ffdf" stroke-width="4"/><path d="M-14 -9L0 13L14 -9" stroke="#76ffe3" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/>':
+  small?'<circle class="rangePlay" r="29" fill="#ffdb6e" stroke="#fff3c7" stroke-width="3"/><path d="M-9 -16L17 0L-9 16Z" stroke="#153350" fill="#153350" stroke-width="4" stroke-linejoin="round"/>':
   '<path d="M-15 -6V-17A15 15 0 0 1 15 -17V-6" stroke="#193451" stroke-width="15" fill="none"/><path d="M-15 -6V-17A15 15 0 0 1 15 -17V-6" stroke="#ecf8ff" stroke-width="8" fill="none"/><rect x="-27" y="-11" width="54" height="42" rx="8" fill="#ffc14b" stroke="#422734" stroke-width="4"/><path d="M-22 -4H22" stroke="#ffe591" stroke-width="4"/><circle cy="6" r="7" fill="#492636"/><path d="M0 6V19" stroke="#492636" stroke-width="7"/>';
  return `<svg class="rangeScene${shot?' firing':''}" ${small?'width="100" height="100" preserveAspectRatio="none" aria-hidden="true"':'role="img" aria-label="'+(hit?'Two gold stars on the targets.':ready?'A green V on the unlocked practice cannons.':'A closed lock on two practice cannons facing two targets.')+'"'} viewBox="0 0 434 156">
  <defs>${bevel('case','#5382a1','#263c62')}${bevel('glass','#061328','#24416b')}${bevel('shell','#fff7df','#ff9140')}${bevel('metal','#c4e7fa','#457599')}${bevel('red','#ff9267','#cd3043')}</defs>

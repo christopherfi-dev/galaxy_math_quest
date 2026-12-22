@@ -112,7 +112,7 @@ function floorPlan(){
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1158,168,1326,529];p.words=['pilot']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
-     if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
+     if(key==='drones')p.words=['cannon','cannons','lock','cannon lock','play button','weapons coding'];
      if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
