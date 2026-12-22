@@ -122,3 +122,7 @@ Marc returned to the screen idea. “Can you make the glowing monitor and have J
 - “Like this is good choice that like 7×4 is 28 and 4×7 is 28 what are those two equations above?” Keep the last two shapes together. The first two waves used different numbers of cells and made that comparison hard to read.
 - “I was having trouble walking through the door?” “They’re not just vanishing and reappearing in different rooms.” Follow the cadet through an opening door and out the other side as in Tally. The yellow floor arrow should be easy to tap on a phone.
 - “The four different kinds of cards should be speed around and round and round in the circle until one of them pops up” and “Just showing your card that says lucky draw is not what we want.” Keep the original KIS spin, then reveal the winner. Replaying the animation keeps the part already earned.
+
+## From Shield to Engine · 22 December 2026
+
+“Good enough. Let’s continue.” When asked if he tried the doors, Lucky Draw and Asteroid Field ending, Marc confirmed, “Yeah. Let’s go to engine tasks.” He already played all three Shield tasks. Keep the accepted Shield work in place and move to Engine Plugs first. The other Engine tasks wait for their own turns.

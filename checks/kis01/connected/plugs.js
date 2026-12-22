@@ -25,9 +25,9 @@ function engineFace(){
    })+many(2,i=>rect(9+i*49,83,32,8,led,3,'#0e2033',2));
 }
 function inspectEngine(){
- say(plugs.lit?engineOn:'The test light is off. Each socket needs a plug of the same shape.',[
+ say(plugs.lit?engineOn:'The engine needs power. Fit one matching plug in each socket to turn on the test light.',[
   [plugs.lit?'Look back':plugs.started?'Keep counting':'Look inside',()=>{
-    plugs.started=true;save();engineDesk();
+    plugs.started=true;save();drawStatus();engineDesk();
   },true],leave]);
 }
 function engineDesk(){
@@ -97,9 +97,9 @@ function engineDesk(){
  function paintSockets(){
    cover.textContent=d.covered?'Show marks':'Hide marks';
    cover.hidden=!d.marks.length;
-   tip.textContent=d.lit?'All four kinds fit.':(d.covered?'Your marks are hidden. ':'')+
-     (d.tested?'Filled shapes are plugs. Outlines are empty sockets.':
-      d.covered?'':'Want to mark a socket you’ve counted? Tap it. Tap again to undo.');
+   tip.textContent=d.lit?'The test light is on.':
+     d.tested?'An outline means the socket is empty.':
+     d.covered?'Your marks are hidden.':'Tap a socket to mark it. Tap again to undo.';
    const {filled}=GMQPlugs.result(d);
    for(const {b,i,k} of sockets){
      const marked=!d.covered&&d.marks.includes(i);
@@ -115,7 +115,7 @@ function engineDesk(){
      b.setAttribute('aria-pressed',String(!d.lit&&d.active===k));
      b.setAttribute('aria-label',plugKinds[k][0]+' plugs, '+(n??'blank')+(left?', '+spare:''));
      b.disabled=d.lit;qty.textContent=n??'–';
-     extra.innerHTML=left?spare+' '+many(left,()=>svg(plugIcon(k,true),40,40)):'';
+     extra.innerHTML=left?'<span>'+spare+'</span>'+many(left,()=>svg(plugIcon(k,true),40,40)):'';
    });
    digits.setAttribute('aria-label','Number of '+plugKinds[d.active][0].toLowerCase()+' plugs');
  }
@@ -124,15 +124,15 @@ function engineDesk(){
    help.setAttribute('aria-expanded',String(showingHelp));
    const {filled,spares}=GMQPlugs.result(d);
    const short=d.slots.some((k,i)=>k!==null&&!filled[i]);
-   note.textContent=showingHelp?(d.covered?'Count one shape at a time. Tap Show marks to see your marks.':'Count one shape across each row. You can mark each one as you go.'):
+   note.textContent=showingHelp?(d.covered?'Tap Show marks. Count one shape at a time.':'Count one shape at a time, row by row.'):
       d.lit?'You finished Engine Plugs! It’s one of three tasks for your Engine Core.':
-      !d.tested?'Choose a plug below the sockets. Tap how many you need.':
-      short&&spares.some(Boolean)?'Some sockets are empty. Some plugs are left over.':
+      !d.tested?'Tap a plug, then tap how many you need.':
+      short&&spares.some(Boolean)?'You have empty sockets and spare plugs.':
       short?'Which sockets still need a plug?':'Which plugs are left over?';
  }
  function paint(){
    box.classList.toggle('lit',d.lit);
-   prompt.textContent=d.lit?'Every plug fits!':'How many plugs of each shape do you need?';
+   prompt.textContent=d.lit?'Every plug fits!':'How many of each plug do you need?';
    light.textContent=d.lit?'Light on':'Light off';
    digits.hidden=test.hidden=help.hidden=d.lit;
    paintSockets();paintOrder();message();

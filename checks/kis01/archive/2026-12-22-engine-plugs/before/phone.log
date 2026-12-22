@@ -1,0 +1,13 @@
+Pip In Engine Bay, find the panel with shapes. Each socket needs a plug.
+open overflow [0, 9, -22, -19]
+guess-0 overflow [0, 3, -22, -19]
+guess-9 overflow [0, 3, -22, -19]
+help-320 overflow [0, 181, -19, -19]
+help-375 overflow [0, 41, -21, -19]
+help-390 overflow [0, 28, -22, -19]
+help-430 overflow [0, 0, -36, -19]
+help-768 overflow [0, 0, -164, -21]
+help-1024 overflow [0, 0, -53, -91]
+help-844 overflow [0, 244, -13, -21]
+success overflow [0, 0, -81, -19]
+PASS zero and nine guesses, help, 1 of 3, one new battle card, reloaded lit panel, same Shield and three earlier cards.

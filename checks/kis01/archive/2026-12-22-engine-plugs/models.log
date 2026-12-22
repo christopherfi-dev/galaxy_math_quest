@@ -1,0 +1,25 @@
+✔ for all 360 legal deals, every one-digit edit conserves the plugs and sockets (147.010663ms)
+✔ marks, order, attempt history and help do not overwrite each other (1.422309ms)
+✔ reject impossible layouts, duplicate marks and unearned lights (0.575119ms)
+✔ A submitted repair survives a return before Test or the reveal. Help and corrections persist. (3.282555ms)
+✔ All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence (6.634643ms)
+✔ Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield (0.735636ms)
+✔ Three old marks without cards recover in a single save, with no extra starter on a full pack (0.939226ms)
+✔ Three different jobs, any order, one notice per job. No early choice or extra credit. (0.646534ms)
+✔ One equal chance per token, save before reveal, no second roll on return or second addition (2.06698ms)
+✔ Standard uses no random numbers and respects other installed parts and a spent lesson (0.488992ms)
+✔ Use the archived client rules for gold cap, red streak, last part and dynamic odds (93.489827ms)
+✔ A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award (144.464089ms)
+✔ Engine jobs can come in all six orders, including Survey first. No reward for revisiting. (2.699934ms)
+✔ A find, six starter slots and two pending choices survive either installation order (2.043977ms)
+✔ All ten Engine draw positions use the displayed odds, including an adjusted bag (0.759761ms)
+✔ Old Engine task names do not create a duplicate card or log when recovered (0.308395ms)
+✔ A Shuttle 3 card without a task tag still counts after the Firefly rename (0.637381ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 491.978393

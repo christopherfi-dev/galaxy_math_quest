@@ -7,7 +7,7 @@
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- **Current phone check** [Shield ending, door and draw](#shield-play-on-the-phone). Marc’s latest play predates these three changes.
+- **Current phone check** [Engine Plugs](#engine-plugs-on-the-phone). Marc tried the [Shield follow-up](#shield-play-on-the-phone) and moved on.
 
 ## Earlier Tally record
 
@@ -1369,3 +1369,11 @@ A new guest tried the monitor before talking to Jo, declined the mission, accept
 - **KIS-02 and KIS-05.** On the previous guest a change from 390 × 640 to 390 × 712 during the draw triggered the saved-result path. This reproduced a skipped spin. The exact cause on Marc’s phone is unknown. The same animation now fits the changing screen. Reopening a saved result and reduced motion still give a quiet result. Coach Rae’s **Watch again** replays the saved draw on request, even after installation. No new chance, reward or installation.
 
 **Follow-up from a fresh AI player.** The first test at 390 × 640 hid the bottom controls and the player confused the Firefly mission with the wave review. The second try found the orange asteroid picture in Shield Bay and showed both shapes without scrolling. The same player saw four backs spin and the same Standard Shield win again. A separate [offline Nova upgrade](../kis01/archive/2026-12-22-shield-play/upgrade.log) verified the previous guest’s saved winner. No real device or student test.
+
+**Marc’s follow-up, 22 December.** “Good enough. Let’s continue.” Confirmed he tried the revised ending, door and draw. This resolves the Shield phone follow-up for him. Classroom and physical tablet observations remain separate.
+
+### Engine Plugs on the phone
+
+**22 December 2026 · KIS-01, KIS-02, KIS-05 and KIS-10 · Awaiting Marc.** [Evidence](../kis01/archive/README.md#22-december-2026--engine-plugs). The fresh AI player could count, mark, select plugs and test them. The instruction to meet Pip stayed after the conversation. The progress message sent the player to the pipes before explaining the card. The first session ended at that message. After meeting Pip or starting the job, the clue now points to the panel with shapes. The first Engine Plugs award names the new battle card before the reveal.
+
+On short phones, Help with spare plugs pushed controls below the visible area. Rechecked the return button, test button, spare icons and answers together in portrait and landscape. An undercount with a matching overcount kept the light off. Guesses of zero and nine earned no credit. Marks and a partial order survived travel and reload. A correct order earned one card. Looking back kept the same light, card, original Shield and earlier cards.

@@ -36,7 +36,7 @@ function engineClue(){
  if(engineCourse.state().added)return 'Your engine is ready. Tap your ship at the Arrival Dock to test it.';
  if(engineCourse.count()===3)return engineReport();
  if(!S.done.core&&!S.done.species&&S.done.starmap)return 'Find Pip in Engine Bay. Check the plugs and cool the pipes.';
- if(!S.done.core)return 'In Engine Bay, find the panel with shapes. Each socket needs a plug.';
+ if(!S.done.core)return 'Find the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.';
  if(!S.done.species)return 'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
  return 'Can you keep the engine cool in flight? Try the Star Map in the Survey Room.';
 }
@@ -55,6 +55,7 @@ function nextStep(){
  if(a.choice&&!a.added)return shieldReport();
  if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
+ if(a.added&&!n&&(s.metPip||plugs.started))return engineClue();
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
  if(b.added&&!shieldCourse.count())return '1 of 5 parts added. '+rescueClue();
  if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
@@ -79,7 +80,8 @@ function announceAward(){
  if(!n)return;
  drawStatus();
  const part=engine?'Engine Core':'Shield Generator';
- const news=n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
+ const news=plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
@@ -95,6 +97,7 @@ function offerPart(course,portrait,report,replay=false){
  }});
 }
 function visitPip(answers){
+ if(!s.metPip){s.metPip=true;save();drawStatus()}
  const a=engineCourse.state();
  if(engineCourse.count()===3&&!a.added){
     const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);

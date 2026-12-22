@@ -9,7 +9,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Stay on the Shield follow-up below. After Marc checks it, Engine Plugs, Heat Scan and Star Map follow one at a time. Stop after each.
+2. Marc checked the Shield follow-up. Engine Plugs is next, then Heat Scan and Star Map one at a time. Stop after each.
 3. Weapons, then Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. Revisit optional stories and add more secrets with cards.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -19,13 +19,17 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Shield follow-up only.** Marc, 22 December, “I’ve played all three shield generator tasks. They all three are good.” These three changes still need his try on the phone.
+**Engine Plugs only.** From the Arrival Dock go left to Shield Bay and through the back door to Engine Bay. Talk to Pip. Look for the panel with shapes on the back wall to the left of the red toolbox. Choose **Look inside**. Marc’s turn is pending.
+
+### Shield follow-up · 22 December
+
+“I’ve played all three shield generator tasks. They all three are good.” Marc tried the changes below. “Good enough. Let’s continue.” When asked if he had played the revised version, “Yeah. Let’s go to engine tasks.”
 
 - “What are those two equations above?” In Shield Bay tap the orange rocks to the left of Coach Rae → **Look back**. Compare the two arrangements of the same cells.
 - “When I did the lucky draw card, there was not that spinning animation that they’re supposed to be?” Tap **Coach Rae** → **Watch again**. The same part should pop up, even if already fitted.
 - “I was having trouble walking through the door?” Tap the yellow arrow on the right. Follow the cadet into the Arrival Dock. The door on the left leads back to Shield Bay.
 
-[Changes and checks](../tally07/REVIEW_LOG.md#shield-play-on-the-phone). No Engine task started in this round.
+[Changes and checks](../tally07/REVIEW_LOG.md#shield-play-on-the-phone).
 
 ## Marc's try list
 
@@ -33,10 +37,10 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 
 | Part | Task | Where | Marc's comments so far | Marc says OK |
 |---|---|---|---|---|
-| Shield | The Firefly (Shuttle 3) | Arrival Dock | "That one is okay." Asked for clearer steps, and tap or type. On the 35-unit step, “was it unexplained?” and “Are you putting that delay on each message students cannot just tap tap tap?” “Change it now with the radio call.” Make the starting total clear and explain why the shield still needs power. “Ok. That was good. Except when we tested shield, there should be some sort animation show the different rocks in different parts of the shield.” “How do we know what shuttke 3 is?” “Change it now with Jo.” “Anytime we click on our own ship, they should say this is your ship, NAME..” “Can you make the glowing monitor and have Joe reference it?” “Use the Firefly now.” “We don’t need the directives to be honest right now.” [KIS-01](../tally07/REVIEW_LOG.md#the-firefly-monitor) · [KIS-03](../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) | “They all three are good.” · 22 Dec |
-| Shield | Asteroid Field | Shield Bay | “Like this is good choice that like 7×4 is 28 and 4×7 is 28 what are those two equations above?” Ending awaiting another look. | “They all three are good.” · 22 Dec |
-| Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | “They all three are good.” · 22 Dec |
-| Engine | Engine Plugs | Engine Bay | None found | |
+| Shield | The Firefly (Shuttle 3) | Arrival Dock | "That one is okay." Asked for clearer steps, and tap or type. On the 35-unit step, “was it unexplained?” and “Are you putting that delay on each message students cannot just tap tap tap?” “Change it now with the radio call.” Make the starting total clear and explain why the shield still needs power. “Ok. That was good. Except when we tested shield, there should be some sort animation show the different rocks in different parts of the shield.” “How do we know what shuttke 3 is?” “Change it now with Jo.” “Anytime we click on our own ship, they should say this is your ship, NAME..” “Can you make the glowing monitor and have Joe reference it?” “Use the Firefly now.” “We don’t need the directives to be honest right now.” [KIS-01](../tally07/REVIEW_LOG.md#the-firefly-monitor) · [KIS-03](../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) | “They all three are good.” · Confirmed 22 Dec |
+| Shield | Asteroid Field | Shield Bay | “Like this is good choice that like 7×4 is 28 and 4×7 is 28 what are those two equations above?” Revised ending tried. | “They all three are good.” · Confirmed 22 Dec |
+| Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | “They all three are good.” · Confirmed 22 Dec |
+| Engine | Engine Plugs | Engine Bay | “Yeah. Let’s go to engine tasks.” Awaiting Marc’s first Engine try. | |
 | Engine | Heat Scan | Engine Bay | None found | |
 | Engine | Star Map | Survey Room | None found on the new version | |
 | Weapons | Ammo Count | Weapons Bay | None found | |
@@ -49,7 +53,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Power | Power Allocation (robots) | Power Bay | "Ok. Good." | |
 | Power | Emergency Power | Power Bay | Confused him, then reworked. Easy is fine. | |
 
-The order is Shield follow-up, Engine, Weapons, Navigation and Power. [The full process](CONDUCTOR.md).
+The order is Engine, Weapons, Navigation and Power. [The full process](CONDUCTOR.md).
 
 ## Ideas saved for later
 

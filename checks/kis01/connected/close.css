@@ -148,8 +148,9 @@
 #engineDesk .plugChoice[aria-pressed=true]{background:#36546e;color:white;border-color:#ffdb81;box-shadow:0 0 0 1px #ffdc81}
 #engineDesk .plugChoice>svg{width:30px;height:30px}
 #engineDesk .qty{background:#091c30;color:#ffe2a0;font-size:23px;width:34px;border-radius:8px}
-#engineDesk .extras{display:flex;align-items:center;grid-column:1/-1;color:#ffe5a2;font-size:14px;height:20px}
-#engineDesk .extras svg{width:15px;height:15px}
+#engineDesk .extras{display:flex;align-items:center;grid-column:1/-1;color:#ffe5a2;font-size:14px;height:20px;white-space:nowrap;justify-content:center;width:100%}
+#engineDesk .extras span{margin-right:3px}
+#engineDesk .extras svg{width:15px;height:15px;min-width:0}
 .plugDigits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) 1.5fr;gap:6px}
 #engineDesk .plugDigits button{font-size:21px;padding:3px;font-variant-numeric:tabular-nums}
 #engineDesk .plugDigits button.erase{font-size:17px}
@@ -163,16 +164,52 @@
  .engineLamp{font-size:13px;padding:4px 7px}
  .socketPanel{grid-auto-rows:clamp(33px,9vw,53px);gap:3px;padding:5px}
  #engineDesk .engineSocket svg{width:98%;height:auto}
- #engineDesk .plugChoice{grid-template-columns:1fr 1fr;font-size:14px;padding:4px 2px;gap:1px}
- #engineDesk .qty{width:26px;font-size:19px}
+}
+/* Leave the count, trial fit and exit together on short phones. */
+@media(max-width:700px),(max-height:540px){
+ #closeLook:has(#engineDesk){max-width:none;max-height:98dvh;width:98vw;padding:6px}
+ #engineDesk{gap:4px;line-height:1.25}
+ #engineDesk .countTools,#engineDesk .plugBottom{font-size:14px;gap:4px;min-height:44px}
+ #engineDesk .plugBottom button,#engineDesk .countTools button{padding:4px 6px;font-size:14px}
+ #engineDesk .plugChoice{grid-template-columns:1fr 1fr;font-size:14px;gap:1px;padding:3px 1px}
+ #engineDesk .plugChoice>svg{width:25px;height:25px}
+ #engineDesk .qty{width:25px;font-size:18px}
  #engineDesk .plugName{grid-column:1/-1;grid-row:2}
- #engineDesk .extras{font-size:11px;flex-wrap:wrap;height:26px;justify-content:center}
- #engineDesk .extras svg{width:11px;height:11px}
- .plugOrders{gap:4px}
- .plugDigits{grid-template-columns:repeat(6,1fr);gap:4px}
+ #engineDesk .extras{font-size:12px;display:block;height:25px;text-align:center;line-height:14px}
+ #engineDesk .extras span{display:block;margin:0}
+ #engineDesk .extras svg{width:min(13.9%,10px);height:10px;vertical-align:top}
+ #engineDesk .plugOrders{gap:4px}
+ #engineDesk .plugDigits{grid-template-columns:repeat(6,1fr);gap:4px}
  #engineDesk .plugDigits button.erase{grid-column:span 2}
- #engineDesk .countTools,#engineDesk .plugBottom{font-size:14px;gap:5px}
- #engineDesk .plugBottom button,#engineDesk .countTools button{padding:4px 7px}
+ #closeLook:has(#engineDesk) .return{width:100%;margin-top:4px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #engineDesk .socketPanel{grid-auto-rows:clamp(30px,min(9vw,6dvh),53px);gap:3px;padding:4px}
+ #engineDesk .engineSocket svg{max-height:100%}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #engineDesk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "board order" "board digits" "tools digits" "test test";font-size:15px}
+ #engineDesk .engineTitle{grid-area:head}
+ #engineDesk .socketPanel{grid-area:board;grid-auto-rows:minmax(0,1fr);height:clamp(134px,45dvh,222px);box-sizing:border-box;padding:4px;gap:3px}
+ #engineDesk .engineSocket svg{height:94%;width:auto}
+ #engineDesk .countTools{grid-area:tools}
+ #engineDesk .plugOrders{grid-area:order}
+ #engineDesk .plugDigits{grid-area:digits;align-self:center}
+ #engineDesk .plugBottom{grid-area:test}
+ #engineDesk .plugChoice{align-content:center}
+}
+@media(orientation:landscape) and (max-height:389px){
+ #engineDesk .socketPanel{height:clamp(124px,100dvh - 202px,172px)}
+ #engineDesk .engineTitle strong{font-size:15px}
+ #engineDesk .engineLamp{font-size:13px;padding:3px 6px}
+ #engineDesk .plugChoice{font-size:13px}
+ #engineDesk .countTools{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:355px){
+ #engineDesk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #engineDesk .plugBottom{margin-right:140px}
+ #engineDesk .plugBottom .plugNote{font-size:13px}
+ #closeLook:has(#engineDesk) .return{position:absolute;bottom:6px;right:6px;width:134px;font-size:14px;padding:4px}
 }
 /* The player tests the part on the same named ship they can see at the dock. */
 .kis-test{width:100%;display:grid;text-align:center;gap:8px}
