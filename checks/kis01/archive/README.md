@@ -4,6 +4,15 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Scout’s last photo
+
+[Marc’s report](../direction/README.md#scouts-last-photo-in-galaxy-patternox--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#scouts-last-photo-in-galaxy-patternox) · [Previous guest](2026-12-22-fuel-log/KIS-Cadet.html) · [Revised guest](2026-12-22-scout/KIS-Cadet.html) at [19040b56](https://github.com/christopherfi-dev/galaxy_math_quest/commit/19040b56a25e8ee2e8ff79dd45f6dbeb60850a2d)
+
+- The [previous log](2026-12-22-scout/saved/before.jpg) still asked about the last photo after the map was finished. Sal explains why Galaxy Patternox matters. The [new log](2026-12-22-scout/saved/room.jpg) keeps the result. An [existing chart](2026-12-22-scout/upgrade.log) earns the card once. The drone stays missing.
+- [First revision](https://github.com/christopherfi-dev/galaxy_math_quest/commit/92cdf48391bf67bef3af6085123e8365ce1c6009) · [Tablet walk](2026-12-22-scout/tablet.log) · [Fresh AI visit](2026-12-22-scout/visit/observations.md). The player heard the ending twice before the card. [Revised notice and recovery](https://github.com/christopherfi-dev/galaxy_math_quest/commit/e1d001d0bcff43583d2b4ed1bc4aae96ff1c9ddf) · [Phone and iPad checks](2026-12-22-scout/final.log). [Third photo](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5213350aceb17cb2c6ca79ab6b2a226b07dc3d82) · [Short screen before](2026-12-22-scout/short-screen.log) · [Final retest](2026-12-22-scout/retest.log).
+- Run [build.py](2026-12-22-scout/build.py) then [test.py](2026-12-22-scout/test.py) with `--old` or `--retest`. From `checks/kis01` run `python -B connected/check.py archive/2026-12-22-scout/KIS-Cadet.html signal --width 1024` for the walk and Bea’s follow-up. [Independent practice chart](2026-12-22-scout/demo/Signal.html) · [Practice checks](2026-12-22-scout/demo.log) · [78 automated checks](2026-12-22-scout/unit.log).
+- [Pages 5e33c4b](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5e33c4b9713534e1e8678150d1cd439a5c4535d8) · [Deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51028541353) · [File comparison and offline phone launch](2026-12-22-scout/route.log). Only `docs/kis-dev/index.html` changed. Direct HTTP access was blocked by the workspace proxy with 403.
+
 ## 22 December 2026 · Sal’s flight log
 
 [Marc’s report](../direction/README.md#sals-flight-log--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#sals-flight-log) · [Previous guest](2026-12-22-fuel/KIS-Cadet.html) · [First revision at d47207f9](https://github.com/christopherfi-dev/galaxy_math_quest/commit/d47207f9a1008b4c5946148c805e1b7250e5256f)
