@@ -1958,11 +1958,19 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #rackDesk .supplyRack[aria-pressed=true]{background:#12334d;border-color:#abdfff}
 #rackDesk .supplyRack svg{width:85%;display:block;max-height:255px;aspect-ratio:64/162}
 #rackDesk .rackKeys{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:15px 0 7px}
+/* Keep Help and a retry together without moving the racks. */
 #rackDesk .rackReply{min-height:5em}
+@media(max-width:710px){#rackDesk .rackReply{min-height:7.8em}}
+#rackDesk .rackReply[hidden]{display:none}
+@media(max-height:700px){
+ #rackDesk .supplyRack svg{max-height:26dvh}
+ #closeLook:has(#rackDesk){padding:9px;font-size:16px}
+ #rackDesk .rackKeys{margin:6px 0}
+}
 #rackDesk .rackNote{color:#ffdf95;font-weight:600;min-height:1.5em}
 #rackDesk .rackNote:empty{min-height:0}
 #rackDesk .pairTip:not([hidden]){display:flex;align-items:center;gap:16px;color:#daf7ff;margin-top:9px}
-#rackDesk .pairTip svg{width:30%;flex:none}
+#rackDesk .pairTip svg{width:26%;flex:none}
 @media(max-width:500px){#rackDesk .rackKeys button{font-size:15px;padding:5px 8px}}
 
 #closeLook:has(#wallHost){width:min(914px,97vw);padding:13px}
@@ -29693,7 +29701,8 @@ function floorPlan(){
      if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'Sal left a jar here. Tap it if you want to ask about the island.';
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
-     if(['nav','power','weapons','launch'].includes(s.room))return decor[s.room][2];
+     if(s.room==='weapons')return ammoClue();
+     if(['nav','power','launch'].includes(s.room))return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};
@@ -29988,8 +29997,10 @@ const cast={
    ['What lights up the engine panel?',()=>plugs.lit?(GMQHeat.cool(scan)?'“The test light is on! The plugs fit and the pipes are cool.”':'“The test light is on! Every plug fits. The pipes still need cooling.”'):'“The test light comes on when every socket has a plug that fits. I count one shape at a time.”'],
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
- weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
-   ['Why a model?', '“We can try things here without hurting a real ship. The counters on the racks are for practice. The target wall powers the model.”'],
+ weapons:{name:'Nia',look:3,x:1300,answers:[
+   ['Where’s the ammo?', ()=>racks.locked?'“You packed it on the racks left of the door. Tap them to see your pairs.”':'“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”'],
+   ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
+   ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
    ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
      s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
      '“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”'],
@@ -30110,6 +30121,18 @@ function greet(){
    const answers=crew.answers.slice();
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);
+   if(mouth()==='weapons'){
+     if(!s.metNia){s.metNia=true;save();drawStatus()}
+     const ask=()=>{
+       const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
+         ['Ask Nia again',ask],['Leave',()=>{}]
+       ])]);
+       const news=racks.locked?'Thanks! Every row has a shot for each cannon. '+(s.cannonTrial?'Try firing both on the model.':'Now the model needs power from the target wall.'):
+         'Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.';
+       tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
+     };
+     return ask();
+   }
    const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
    tSay(crew.name+' '+crew.question,[...choices,['Leave',()=>{}]]);
  });
@@ -30979,8 +31002,8 @@ const GMQRacks=(()=>{
    d.attempts.push({add:d.add.slice(),helped:d.helped});
    d.locked=paired(d.counts,d.add);
    if(!d.locked)return d.add.some((a,i)=>a&&d.counts[i]%2===0)?
-     'A counter has no partner. Did a spare start a new row?':
-     'One or more counters need a partner. Where could a spare finish a pair?';
+     'Did a spare start a new row? Tap its rack to take it back.':
+     'A shot is on its own. Where could a spare finish a pair?';
  }
  return {fresh,restore,toggle,lock};
 })();
@@ -31005,15 +31028,15 @@ function rackFace(){
    (racks.locked?rect(3,5,93,9,ice,3,'#adfff6',1):
      many(5,i=>rect(5+i*19,6,13,7,'#45617a',2)));
 }
-const rackDone='All five racks are locked. Every counter has a partner.';
+const rackDone='All five racks are locked. Each row has a shot for each cannon!';
 function inspectRacks(){
- say(racks.locked?rackDone:'One cannon makes a ship turn. Can you pack the ammo in pairs? Each counter is one shot.',[
+ say(racks.locked?rackDone:'Nia says, “One cannon alone makes the ship turn. For Ammo Count, pack a pair in every row so both can fire. Each dot is a practice shot.”',[
    [racks.locked?'Look back':racks.started?'Keep practising':'Try it',()=>{
      racks.started=true;save();rackDesk();
    },true],leave]);
 }
 function rackDesk(){
- say(racks.locked?rackDone:'Make pairs in every rack. Tap a rack to add one spare. Tap it again to take the spare back.');
+ say(racks.locked?rackDone:'Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.');
  const box=document.createElement('section');
  box.id='rackDesk';$('actions').append(box);
  const add=(parent,tag,cls,text='')=>{
@@ -31027,9 +31050,9 @@ function rackDesk(){
    add(el,'span','',name);
    if(racks.locked){
      el.setAttribute('role','img');
-     el.setAttribute('aria-label',name+' rack, '+n+' counters'+(spare?' and a spare':''));
+     el.setAttribute('aria-label',name+' rack, '+n+' shots'+(spare?' and a spare':''));
    }else{
-     el.setAttribute('aria-label',name+' rack, '+n+' counters to start. '+(spare?'Remove the spare.':'Add one spare.'));
+     el.setAttribute('aria-label',name+' rack, '+n+' shots to start. '+(spare?'Remove the spare.':'Add one spare.'));
      el.setAttribute('aria-pressed',String(!!spare));
    }
  }
@@ -31049,15 +31072,15 @@ function rackDesk(){
  }
  if(racks.locked){
    bank.classList.add('latched');
-   controls.textContent='Each pair has one shot for each cannon. '+(s.cannonTrial?
-     'The target wall has already powered both cannons on the model.':'The target wall can power both cannons on the model.');
+   controls.textContent='Ammo Count complete! '+(s.cannonTrial?
+     'Both cannons have power. Try firing them together on the model ship.':'The ammo is ready. Use the target wall on the right to power both cannons on the model ship.');
    return;
  }
  const tip=add(reply,'div','pairTip');
  tip.hidden=true;
  tip.innerHTML=svg(circle(15,16,12,blue)+path('M37 16H63M55 9L63 16L55 23','none',white,3)+
-   circle(85,16,12,blue)+circle(112,16,12,sun,white,2)+path('M105 16H119M112 9V23','none',ink,3),130,32);
- add(tip,'span','','Two counters side by side make a pair. The + marks a spare.');
+   circle(85,16,12,blue)+circle(112,16,12,blue,white,2)+path('M105 16H119M112 9V23','none',ink,3),130,32);
+ add(tip,'span','','An odd number leaves one shot alone. The + is a spare.');
  const help=add(controls,'button','','Help');
  help.setAttribute('aria-expanded','false');
  help.onclick=()=>{
@@ -31069,6 +31092,7 @@ function rackDesk(){
  add(controls,'button','gold','Lock the racks').onclick=()=>{
    const message=GMQRacks.lock(racks);save();
    if(!racks.locked){note.textContent=message;return}
+   creditAmmo();
    lines=[...lines.slice(-3),{text:rackDone}];drawLog();
    present(rackDesk);
  };
@@ -32226,7 +32250,7 @@ function showCoach(api){
 }
 
 // One course owns its tasks, evidence, cards, reservation and installation.
-// Both courses share a single pilot, starter pack and installation order.
+// All courses share a single pilot, starter pack and installation order.
 const engineJobs={
  core:{what:'Engine Plugs',oldTitle:'Alien Artifacts',room:'Engine Bay',skill:'Count sockets by shape',
    why:'For matching every plug to a socket in Engine Bay.'},
@@ -32257,6 +32281,14 @@ function engineEvidence(id,d){
 }
 function engineAward(...args){
  return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
+}
+function weaponsAward(...args){
+ return equipmentAward('Weapons','kisWeapons',{
+   racks:{what:'Ammo Count',room:'Weapons Bay',skill:'Find odd numbers and make pairs',
+     why:'For packing one shot for each cannon in every row.',
+     evidence:d=>({counts:d.counts.slice(),spares:d.add.slice(),tries:d.attempts.length,
+       misses:d.attempts.length-1,help:d.helped})}
+ },...args);
 }
 function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  // Keep the KIS 07 task keys and log titles even when the work moves.
@@ -32297,7 +32329,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
    // Never replace earlier evidence, including a teacher's confirmation.
    if(log.some(l=>l&&(l.task===id||l.what===what||(!l.task&&course[id].oldTitle&&l.what===course[id].oldTitle))))return;
    const row={task:id,what,room,skill,result:'Completed'};
-   const evidence=!shield&&work?engineEvidence(id,work):null;
+   const evidence=work&&(part==='Engine Core'?engineEvidence(id,work):course[id].evidence?.(work));
    if(evidence)Object.assign(row,evidence);
    const h=evidence||pilot.kisChecks?.[id];
    if(h){
@@ -32318,7 +32350,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  function deal(id){
    const {what,why}=course[id];
    const owned=pilot.cards??=[];
-   const oldWhy='For the '+(course[id].oldTitle||what)+' task, in the '+(shield?'Shield':'Engine')+' Bay.';
+   const oldWhy='For the '+(course[id].oldTitle||what)+' task, in the '+(part==='Engine Core'?'Engine':part)+' Bay.';
    if(owned.some(c=>c?.st&&(c.task===id||c.why===oldWhy||c.why===why||(course[id].previousWhy&&c.why===course[id].previousWhy))))return;
    const {cards,rnd}=training;
    // Count starter slots, not finds. During recovery all three marks may
@@ -32401,7 +32433,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  }
  return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward});
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward});
 
 // Every surface reads the same three jobs and the same equipment reservation.
 // A starter belongs to the pilot even if the desk closes before its reveal.
@@ -32410,6 +32442,14 @@ const trainingPack={
 };
 const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
+const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
+function creditAmmo(){
+ return weaponsCourse.credit({racks:racks.locked},{racks});
+}
+function ammoClue(){
+ if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack one shot for each cannon in every row.':'Talk to Nia by the model ship. She needs help packing ammo.';
+ return s.cannonTrial?'The ammo is packed. Test both cannons on the model ship.':'The ammo is packed. The target wall on the right can power both cannons.';
+}
 function creditEngine(){
  return engineCourse.credit({core:plugs.lit,species:GMQHeat.cool(scan),starmap:trip.log.length===3},
     {core:plugs,species:scan,starmap:trip});
@@ -32452,14 +32492,17 @@ function engineClue(){
 }
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
- if(!shield&&!engine)return nextStep();
+ const weapons=weaponsCourse.count();
+ if(!shield&&!engine&&!weapons)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine);
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · Weapons '+weapons+' of 3':'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
+ if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const lastEngine=S.kisLastPart==='Engine Core';
+ if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
  if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
  if(a.choice&&!a.added)return shieldReport();
@@ -32488,25 +32531,26 @@ function shieldClue(){
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
 }
 function announceAward(){
- if(!S.kisShield?.notice&&!S.kisEngine?.notice)return;
+ if(!S.kisShield?.notice&&!S.kisEngine?.notice&&!S.kisWeapons?.notice)return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
    clearTimeout(announceAward.timer);
    announceAward.timer=setTimeout(announceAward,300);return;
  }
  const engine=!!S.kisEngine?.notice;
- const n=(engine?engineCourse:shieldCourse).acknowledge();
+ const ammo=!engine&&!S.kisShield?.notice;
+ const n=(ammo?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const part=engine?'Engine Core':'Shield Generator';
+ const part=ammo?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=ammo?'You earned a battle card for packing the ammo!':heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
  tSay(part+' · '+n+' of 3 tasks complete. '+news);
- if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
+ if(S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice)setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
  course.acknowledge();
@@ -32544,7 +32588,8 @@ function courseEntry(box){
  list.append(total);
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],
-   [shieldCourse,'Shield Generator',shieldReport,shieldClue]
+   [shieldCourse,'Shield Generator',shieldReport,shieldClue],
+   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',null,()=> 'Ammo Count complete in Weapons Bay.']]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -32562,6 +32607,7 @@ function courseEntry(box){
 }
 creditShield();
 creditEngine();
+creditAmmo();
 
 // Pip remembers an idea the cadet wanted to try. A guess never affects credit.
 function pipLine(text,options){
