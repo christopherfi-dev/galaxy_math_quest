@@ -3069,3 +3069,30 @@ Marc wants the mechanics checked before building the worlds and characters. Exer
 Marc, to the new Conductor: "Part of the KI space station is to have the student demonstrate foundational mass skills that they should have by grade 3, and get them there have them pass the tasks in order to gain their initial deck of cards and to get their ship so they fly out into space. I'm not saying that how it is done correct right now. I'm just saying like that is the goal of the station but it still should be engaging. It still should feel like something fun to be doing not just math tasks to be doing for no reason."
 
 He asked for an honest fresh assessment before any more building. [Assessment and three questions for him](checks/kis01/archive/2026-12-21-fresh-review/README.md). No game change was approved.
+
+## 22 December 2026 | The new KIS stays the base, and why its tasks changed
+
+Marc, to the Conductor:
+
+- "The point of KIS station is an intro to the game. Show foundational skills. Get cards. Etc"
+- Asked if the original KIS (November) should be the base instead: "No. The new one has been updating the tasks because a quite a few of the previous ones were confusing for students or they needed help."
+
+**Decided:** keep building on the new KIS (`docs/kis-dev/`). Do not return to the older tasks.
+
+**Why the tasks changed.** These reasons were already recorded, but in separate files. Read this before judging or changing a task.
+
+| Task | What went wrong before | Where it is recorded |
+|---|---|---|
+| Star Map | Pupils were confused because the maths was hard to see. Painting came first. | [Survey notes](checks/kis01/survey/README.md) |
+| Power Allocation | Pupils got lost in the number of blocks, kept tapping, and found that everything left fits the last bin. | This file, 5 December, point 2; [battery swap notes](checks/kis01/power/swap/README.md) |
+| Emergency Power | Marc, on the first phone trial: the question had two right answers, and Pip's own ones were easy to miss. | [Tray notes](checks/kis01/power/air/TRAY.md) |
+| Fuel Calculation | Several pupils struggled. Their exact errors are not recorded. | [Review log](checks/tally07/REVIEW_LOG.md), 18 December, KIS fuel route comparison |
+| Energy Grid | "How many more is that?" could be read more than one way. Marc could not tell what it wanted. | This file, 19 November |
+| Coordinate Plotting (Scout) | Marc saw a plotted starting point with no clear next move. | [Next Conductor](checks/kis01/NEXT_CONDUCTOR.md), [Scout notes](checks/kis01/navigation/signal/README.md) |
+| Cargo Load | Marc reported that the required cargo was easily missed. | [Review log](checks/tally07/REVIEW_LOG.md), 18 December |
+
+No record was found of pupils trying the new versions of these tasks.
+
+**[Proposal], not yet approved:** fix the hidden reward (KIS-05); connect the other nine tasks to cards and to the Weapons, Navigation and Power parts; let a child finish all five parts and fly out; then watch a few pupils. This replaces the advice in the [21 December assessment](checks/kis01/archive/2026-12-21-fresh-review/README.md) to finish Shield before Weapons.
+
+**Also kept on another branch only:** the Claude conductor's notes of 13 to 19 December, with Marc's words, are at the end of [INFO_FROM_MARC.md on claude/laughing-meitner-hyofwx](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/laughing-meitner-hyofwx/INFO_FROM_MARC.md). On 19 December Marc told that thread that Tally Station is what he wants and that Codex leads.

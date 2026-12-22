@@ -6,6 +6,8 @@
 
 No game file, art, live page or classroom setting was changed.
 
+> **Correction, 22 December.** This review did not take into account why the tasks were changed: earlier versions confused pupils or needed a teacher's help. Marc also said KIS is an introduction to the game. The advice to finish Shield before Weapons is withdrawn. Read [the reasons and the current order](../../../../INFO_FROM_MARC.md#22-december-2026--the-new-kis-stays-the-base-and-why-its-tasks-changed) first.
+
 ## The short answer
 
 KIS has a good body and two halves that do not touch.
