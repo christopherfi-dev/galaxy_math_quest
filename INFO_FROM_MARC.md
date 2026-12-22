@@ -3088,7 +3088,7 @@ Marc, to the Conductor:
 | Emergency Power | Marc, on the first phone trial: the question had two right answers, and Pip's own ones were easy to miss. | [Tray notes](checks/kis01/power/air/TRAY.md) |
 | Fuel Calculation | Several pupils struggled. Their exact errors are not recorded. | [Review log](checks/tally07/REVIEW_LOG.md), 18 December, KIS fuel route comparison |
 | Energy Grid | "How many more is that?" could be read more than one way. Marc could not tell what it wanted. | This file, 19 November |
-| Coordinate Plotting (Scout) | Marc saw a plotted starting point with no clear next move. | [Next Conductor](checks/kis01/NEXT_CONDUCTOR.md), [Scout notes](checks/kis01/navigation/signal/README.md) |
+| Coordinate Plotting (Scout) | Marc saw a plotted starting point with no clear next move. | [Next Conductor](checks/kis01/archive/2026-12-22-repairs/NEXT_CONDUCTOR.md), [Scout notes](checks/kis01/navigation/signal/README.md) |
 | Cargo Load | Marc reported that the required cargo was easily missed. | [Review log](checks/tally07/REVIEW_LOG.md), 18 December |
 
 No record was found of pupils trying the new versions of these tasks.

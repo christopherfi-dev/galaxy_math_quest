@@ -1,10 +1,6 @@
-# Resume KIS · 21 December 2026
+# KIS Station history
 
-**Fresh assessment done · 21 December 2026.** [Read it first](../../kis01/archive/2026-12-21-fresh-review/README.md). Marc's words of 22 December come first: KIS is an introduction to the game, and the new KIS stays the base because earlier tasks confused pupils. [Reasons for each task and the proposed order](../../../INFO_FROM_MARC.md#22-december-2026--the-new-kis-stays-the-base-and-why-its-tasks-changed). The review's advice to finish Shield before Weapons is withdrawn. New findings are KIS-05 to KIS-10 in the [register](../REVIEW_LOG.md). No game change is approved yet.
-
-**Start here · Fresh assessment requested on 21 December 2026.** [Message for the new thread](../../kis01/NEW_THREAD.md) · [Full brief, corrections and remaining decisions](../../kis01/NEXT_CONDUCTOR.md) · [Exact files and recovery](../../kis01/archive/2026-12-21-conductor/README.md).
-
-Marc wants a fresh judgement before another build. Keep a first-time reviewer away from spoilers. Then compare the current guest with Tally, check the evidence and report what should change. The earlier proposal to extend Weapons is open to challenge. KIS-01 through KIS-03 remain open. KIS-04 records the My Ship rotation issue. No approval for new game changes follows from this transfer.
+[Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
 **Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 

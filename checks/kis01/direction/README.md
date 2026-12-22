@@ -77,28 +77,12 @@ Marc said "I like a lot of storylines you guys came up with", so the stories bel
 
 **Marc's own idea, not built:** choose from about 40 ship shapes and a colour, with each part glowing in its colour. It is digital only. Codex proposed trying a few shapes first.
 
-## Not built yet when the Codex thread stopped
+## Marc’s order · 22 December 2026
 
-Marc, 22 December: "These were all part of the process... It was not done yet." Items 1 to 4, 6 and 7 are the remaining steps of the plan, not faults. Item 5 is a fault. From the repository records of 21 December. No new test was run for this page.
+“We had a proper order and process, and it was working. Follow it.” The [roadmap](../ROADMAP.md) replaces the proposed order. “KIS-05 first: it hides a card the child has earned.” Cards and battles are the reason to protect every award and keep the original spin.
 
-1. Only Shield and Engine can be earned. This was unfinished work, not a choice by Marc. Weapons was next on Codex's list.
-2. The other nine tasks give no card and no part.
-3. Two secrets give cards. The older KIS had six.
-4. A child cannot finish KIS and fly out, or take the cards into a battle.
-5. A fault can hide an earned card (KIS-05 in the [register](../../tally07/REVIEW_LOG.md)).
-6. Only the Dining Hall has its final painting.
-7. No record was found of Marc's pupils playing the new version.
+“I play the six Shield and Engine tasks again, one at a time, and tell you what to change.” Earlier comments predate the rewrite. “Passing tests does not mean a task is finished.” Only Marc can sign off. “My students try it. Their real play decides what changes.”
 
-## What this corrects in the 21 December assessment
+“Paintings for the other rooms can go on beside this.” Send Gemini requests in batches, one ZIP in Google Drive with a GitHub copy. Keep private links out of the repository.
 
-- It gave the cards and battles too little weight. They are the reason children keep going.
-- It asked whether Shield should become one mystery. Marc did not ask for that.
-- It treated two earnable parts as a possible choice. It was simply where the work stopped.
-
-## Proposed order, not yet approved
-
-1. Fix the hidden card.
-2. Connect Weapons, Navigation and Power to cards and parts, using the same steps as Shield and Engine.
-3. Bring back more secrets that give cards.
-4. Finish: five parts on the ship, then fly out.
-5. Watch a few pupils play before painting more rooms.
+[Earlier wording and assessment corrections](../archive/2026-12-22-repairs/direction/README.md)

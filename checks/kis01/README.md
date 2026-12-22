@@ -1,8 +1,6 @@
-# KIS Station design notebook
+# KIS Station history
 
-**Current handoff · 21 December 2026.** [Start a new thread](NEW_THREAD.md) · [Detailed Conductor brief](NEXT_CONDUCTOR.md) · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Roadmap](ROADMAP.md) · [Verified build](archive/2026-12-21-conductor/README.md).
-
-Engine Core and Shield Generator can both be earned and installed. Weapons, Navigation and Power have playable activities. Cargo opens the lift. The next assignment is a fresh assessment. Compare the actual guest and Tally before recommending another build.
+[Current Conductor instructions](CONDUCTOR.md). The records below describe earlier builds.
 
 ## Earlier milestones in their original context
 

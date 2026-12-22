@@ -1,6 +1,6 @@
 # Fresh Conductor transfer · Evidence at 21 December 2026
 
-[New thread message](../../NEW_THREAD.md) · [Detailed brief](../../NEXT_CONDUCTOR.md) · [Live development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Earlier game release record](../2026-12-21-rewrite/README.md)
+[New thread message](../../NEW_THREAD.md) · [Detailed brief](../../archive/2026-12-22-repairs/NEXT_CONDUCTOR.md) · [Live development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Earlier game release record](../2026-12-21-rewrite/README.md)
 
 This is a **read-only game review and documentation handoff**. The guest code, deployments, Tally, KIS 07, classroom configuration and real saves were left as found. The work below used synthetic state in an isolated browser. No claim about real hardware, independent play or pupil comprehension follows from these checks.
 

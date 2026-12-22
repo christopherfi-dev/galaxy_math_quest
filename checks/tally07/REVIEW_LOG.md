@@ -1,5 +1,18 @@
 # Tally Station review log
 
+## Open KIS problems
+
+22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
+
+- KIS-05 Mission can hide earned cards. First repair.
+- KIS-06 Fixed Shield numbers and repeated practice answers.
+- KIS-07 Dining Hall door edges miss taps.
+- KIS-09 Working on one part hides the other total.
+- KIS-01 Purpose and route, KIS-02 return after interruption, KIS-03 answers and help, KIS-04 My Ship rotation remain under observation.
+- KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
+
+## Earlier Tally record
+
 **17 December 2026 | Build 07, illustrated demo | Open for follow-up**
 
 Keep the rescue and the optional Common Room. The demo supports further playtesting. Classroom readiness remains open. No fixes or release decisions are recorded in this first entry.
@@ -1245,7 +1258,7 @@ After Skip, a [screen-only player](../kis01/archive/2026-12-21-rewrite/visit/obs
 
 Before awarding Weapons, ask what each job changed, whether the child sees the link to Nia, and whether viewing a worked share should lead to an independent attempt. For the next pupil check, try both orders of the moon clue, both photo memories, a return to the named ship, and whether speech helps on an iPad. A scripted success cannot answer these questions. Keep KIS-02 open separately for the visual and walking comparisons.
 
-**KIS-01, KIS-02 and KIS-03 · 21 December 2026 · Conductor transfer · Open.** [Fresh review requested](../kis01/NEW_THREAD.md) · [Open decisions, counterexamples and limits](../kis01/NEXT_CONDUCTOR.md). Correction to the previous handoff and last sentence of the preceding entry. KIS-02 means preserving accepted work on exit and reload. The previous reference to it as visual and walking evidence conflated two different checks. Keep the movement review separately, including the [owner’s original three reports](../kis01/TAKEOVER.md#three-open-reports-from-the-owner). KIS-01 concerns purpose, repair and the route. KIS-03 concerns mathematical input, reasoning, mistakes and help. No issue was closed by a language change.
+**KIS-01, KIS-02 and KIS-03 · 21 December 2026 · Conductor transfer · Open.** [Fresh review requested](../kis01/NEW_THREAD.md) · [Open decisions, counterexamples and limits](../kis01/archive/2026-12-22-repairs/NEXT_CONDUCTOR.md). Correction to the previous handoff and last sentence of the preceding entry. KIS-02 means preserving accepted work on exit and reload. The previous reference to it as visual and walking evidence conflated two different checks. Keep the movement review separately, including the [owner’s original three reports](../kis01/TAKEOVER.md#three-open-reports-from-the-owner). KIS-01 concerns purpose, repair and the route. KIS-03 concerns mathematical input, reasoning, mistakes and help. No issue was closed by a language change.
 
 The guest observed was the d8fd798 source and 4312f81 Pages revision. [Transfer check](../kis01/archive/2026-12-21-conductor/README.md) rebuilt identical bytes without an existing Git history and compared the live KIS development, KIS 07 and Tally files. In the unmodified release a scripted Cadet 4 → Skip → Later → Mission visit repeated the two training routes without restoring the purpose of the flight on that screen. A new assessment should test recovery of that purpose and how a child explains the route before selecting another implementation priority. The previous independent player saw a draft. Neither visitor was a pupil.
 

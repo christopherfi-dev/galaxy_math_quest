@@ -1,8 +1,12 @@
 # KIS development history
 
-[Current work](../TAKEOVER.md) · [Design process](../../../WORLD_DESIGN.md) · [Permanent review register](../../tally07/REVIEW_LOG.md) · [Tally reference](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [KIS 07 reference](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
+[Current work](../CONDUCTOR.md) · [Design process](../../../WORLD_DESIGN.md) · [Permanent review register](../../tally07/REVIEW_LOG.md) · [Tally reference](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [KIS 07 reference](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
+
+## 22 December 2026 · KIS repairs
+
+Started from b764714. Marc’s order replaces the review request. Earlier [directions](2026-12-22-repairs/direction/README.md), [roadmap](2026-12-22-repairs/ROADMAP.md), [Conductor](2026-12-22-repairs/CONDUCTOR.md) and [review brief](2026-12-22-repairs/NEXT_CONDUCTOR.md) remain available.
 
 ## 21 December 2026 · Is KIS the game we meant to make?
 
@@ -280,7 +284,7 @@ The [first integration](https://github.com/christopherfi-dev/galaxy_math_quest/c
 
 ## 21 December 2026 · Fresh Conductor review requested
 
-[New thread](../NEW_THREAD.md) · [Full transfer and open questions](../NEXT_CONDUCTOR.md) · [Matching clean rebuild and rotation evidence](2026-12-21-conductor/README.md). The outgoing Conductor corrected misleading entry points, archived the exact Tally input and checked all three live routes. The first task for the new Conductor is a fresh assessment. The previous Weapons proposal remains open. This transfer changed no game or publication.
+[New thread](../NEW_THREAD.md) · [Full transfer and open questions](../archive/2026-12-22-repairs/NEXT_CONDUCTOR.md) · [Matching clean rebuild and rotation evidence](2026-12-21-conductor/README.md). The outgoing Conductor corrected misleading entry points, archived the exact Tally input and checked all three live routes. The first task for the new Conductor is a fresh assessment. The previous Weapons proposal remains open. This transfer changed no game or publication.
 
 ## Recover the files without this conversation
 

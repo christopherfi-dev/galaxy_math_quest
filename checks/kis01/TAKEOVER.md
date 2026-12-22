@@ -1,8 +1,6 @@
-# KIS Station · Current handoff and earlier KIS 07 evidence
+# KIS Station history
 
-**Start here · Fresh assessment requested on 21 December 2026.** [Message for the new thread](NEW_THREAD.md) · [Full brief, corrections and remaining decisions](NEXT_CONDUCTOR.md) · [Exact files and recovery](archive/2026-12-21-conductor/README.md).
-
-Marc wants a fresh judgement before another build. Keep a first-time reviewer away from spoilers. Then compare the current guest with Tally, check the evidence and report what should change. The earlier proposal to extend Weapons is open to challenge. KIS-01 through KIS-03 remain open. KIS-04 records the My Ship rotation issue. No approval for new game changes follows from this transfer.
+[Current Conductor instructions](CONDUCTOR.md). The records below describe earlier builds.
 
 **Current guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](archive/2026-12-21-rewrite/README.md) · [Opening and cast](connected/FIRST_DAY.md) · [Roadmap](ROADMAP.md)
 
