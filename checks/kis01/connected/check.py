@@ -1460,6 +1460,13 @@ def play(p,opts):
             assert first==e('[S.cards,S.log,S.parts,rehearsal.story.fuelPlan]')
             btn('Back to the room')
             go('dock')
+            p.tap('#moreBtn');p.tap('#m_ship')
+            entry=p.locator('.kis-course')
+            entry.wait_for(timeout=8000)
+            assert 'Navigation · 1 of 3 tasks complete' in entry.inner_text()
+            assert 'Sal saved the ' in entry.inner_text()
+            assert e('[S.cards,S.log,S.parts,rehearsal.story.fuelPlan]')==first
+            photo('my-ship')
         elif opts.journey in ('stars','stars-direct'):
             direct=opts.journey=='stars-direct'
             cards=e('S.cards.length')

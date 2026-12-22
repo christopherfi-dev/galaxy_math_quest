@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next check** · [Weapons Coding in Launch Bay](#weapons-coding-in-launch-bay) awaits Marc’s replay of the [group button and ending](#weapons-coding-after-passing). He approved [Target Practice](#target-practice-in-weapons-bay) and [Ammo Count](#ammo-count-in-weapons-bay). KIS-01 and KIS-10 cover the reason for the task, directions and ending. Prioritise iPad play. Marc [approved all three Engine Core tasks](#engine-core-approval). [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
+- **Next check** · [Fuel Calculation in Navigation Bay](#fuel-calculation-in-navigation-bay) awaits Marc’s play. He approved [Weapons Coding](#weapons-coding-after-passing), bringing the total to nine of fifteen. KIS-01 and KIS-10 cover directions, purpose and ending. Prioritise iPad play. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 
@@ -1491,3 +1491,13 @@ The full-width button under the codes checks the group. A missed target or a sho
 The [fresh AI player](../kis01/archive/2026-12-22-coding-finish/visit/observations.md) paused motion, finished an all-even group without firing, collected the card and saw the same totals on return. A padlock still suggested that the activity might be unavailable. The [revised wall](../kis01/archive/2026-12-22-coding-finish/wall/launch.jpg) now shows a play symbol. The stars show the code rule above the count so that 16 targets cannot be mistaken for an odd code.
 
 Scripted checks included mistakes, early submission, Help, six timed groups, timeout and reload, an old unlocked test, replay, a returning guest with eight cards and two parts, and the [final wall through the reward](../kis01/archive/2026-12-22-coding-finish/wall.log). The [panel checks](../kis01/archive/2026-12-22-coding-finish/final.log) used simulated touch screens in Chromium. No pupil or physical iPad test. Marc’s approval is still pending.
+
+**Marc’s replay · 22 December 2026.** [“Ok.  That worked. Next”](../kis01/direction/README.md#weapons-coding-approval--22-december-2026). All three Weapons tasks approved. Nine of fifteen.
+
+### Fuel Calculation in Navigation Bay
+
+**22 December 2026 · KIS-01, KIS-02, KIS-03, KIS-05, KIS-08, KIS-09 and KIS-10 · Awaiting Marc.** [Build and checks](../kis01/archive/README.md#22-december-2026--fuel-calculation) · [Earlier pump and arrival problem](#20-december-2026--can-i-use-fuel-i-cannot-reach)
+
+Sal’s ship might need to keep flying while Voltara’s landing pad is busy. Ask Sal where to start, why the routes differ or what happens if you run out of fuel. The fuel gauge sits between the door and the yellow crates. Each light stands for a route the pilot has tried and marked. Keep the reach decision before each flight, the calculation after landing, and the refill only at a pump the ship can reach. A pilot who stops early works out the gap. A pilot who reaches Voltara records a landing.
+
+The choice after the fifth route matters. Both landings are possible, but only one leaves the most fuel. Choosing the other one keeps all five results and invites another look. The winner earns the first Navigation mark and a battle card. The gauge lights up and Sal remembers the route and reserve. A new practice map keeps the original evidence, plan and card. Returning from a [previously completed plan](../kis01/archive/2026-12-22-fuel/upgrade.log) also earned one card. No part or draw at one mark.

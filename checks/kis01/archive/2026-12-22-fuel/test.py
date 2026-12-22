@@ -4,7 +4,8 @@ import shutil,sys
 from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 old='--old' in sys.argv
-out=here/('saved' if old else 'final' if '--final' in sys.argv else 'release')
+returning='--returning' in sys.argv
+out=here/('returning' if returning else 'saved' if old else 'final' if '--final' in sys.argv else 'release')
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -42,11 +43,30 @@ with sync_playwright() as pw:
   if e('READ.open'):p.tap('#cardok')
   p.locator('#gmqc-add').tap(timeout=30000)
   p.wait_for_timeout(1000)
- walk('dock_nav');walk('fuel');capture('brief');tap('Test routes')
+ if returning:
+  prior=e("""()=>{
+    for(const task of ['calib','battle','grid','core','species','starmap','racks','target','drones']){
+      S.done[task]=true;
+      const id=GMQCards.starterNext(rnd(2147483647),S.cards,GMQCards.starter().size-S.cards.length,11);
+      const card=GMQCards.record(id,'Pilot test',{st:1,task});
+      delete card.unseen; S.cards.push(card)
+    }
+    S.parts=['Engine Core','Shield','Weapons'];S.pvN=3;
+    S.pv={Shield:{i:2,n:1,how:'draw'},'Engine Core':{i:1,n:2,how:'safe'},Weapons:{i:3,n:3,how:'draw'}};
+    S.ship='Comet';save();
+    return [S.cards,S.pv,S.parts]
+  }""")
+  def check_items(label):
+   now=e('[S.cards.slice(0,9),S.pv,S.parts]')
+   print(label,'cards',e('S.cards.length'), 'changes',[(i,a,b) for i,(a,b) in enumerate(zip(prior[0]+prior[1:],now[0]+now[1:])) if a!=b])
+   return now==prior
+  p.reload(timeout=90000);p.wait_for_timeout(1350);capture('dock')
+  assert check_items('first load')
+ walk('dock_nav');capture('nav');walk('fuel');capture('brief');tap('Test routes')
  desk=p.locator('.fuelDesk')
  bad=[]
  def view(label):
-  if old:return
+  if old or returning:return
   for w,h in [(390,625),(768,1024),(820,1180),(1024,704),(1180,820)]:
    p.set_viewport_size({'width':w,'height':h});p.wait_for_timeout(160)
    d=p.locator('#closeLook').evaluate('d=>[d.scrollWidth-d.clientWidth,d.scrollHeight-d.clientHeight,d.scrollTop]')
@@ -67,7 +87,10 @@ with sync_playwright() as pw:
    hit('decidefalse');view('retry')
   for j,c in enumerate(r['cost']):
    if tank<c:
-    hit('decidefalse');num(c-tank)
+    hit('decidefalse')
+    if j==1 and not old:
+     hit('help');view('short');hit('help')
+    num(c-tank)
     hit('decidetrue')
     hit('decidefalse')
     break
@@ -94,10 +117,15 @@ with sync_playwright() as pw:
   game=here/'KIS-Cadet.html'
  else:
   view('won')
-  assert e('S.done.fuel&&S.cards.length===1')
+  assert e('S.done.fuel&&S.cards.length')==(10 if returning else 1)
  p.reload(timeout=90000);p.wait_for_timeout(1250);capture('return')
  collect()
- assert e('S.cards.length===1&&S.cards[0].task==="fuel"&&S.done.fuel&&S.parts.length===0')
+ assert e('S.cards.filter(c=>c.task==="fuel").length===1&&S.done.fuel')
+ if returning:
+  assert check_items('after flight') and e('S.cards.length===10')
+  print('PASS 9 earlier cards, 3 installed parts and new card 10')
+ else:
+  assert e('S.cards.length===1&&S.parts.length===0')
  assert e('S.log.filter(l=>l.task==="fuel"&&l.help&&l.misses>=4).length===1')
  first=e('[S.cards,S.log,rehearsal.story.fuelPlan]')
  walk('fuel');tap('Look back');view('again')
@@ -108,6 +136,12 @@ with sync_playwright() as pw:
  walk('fuel');tap('Resume practice')
  assert desk.locator('output').inner_text()=='2'
  assert e('[S.cards,S.log,rehearsal.story.fuelPlan]')==first
+ if returning:
+  p.tap('#moreBtn');p.tap('#m_ship')
+  entry=p.locator('.kis-course')
+  assert 'Navigation · 1 of 3 tasks complete' in entry.inner_text()
+  assert '3 of 5 parts added' in entry.inner_text()
+  capture('ship')
  print('Saved card, plan and practice. Scroll issues:',bad)
  assert not bad,bad
  print('PASS upgrade' if old else 'PASS final')

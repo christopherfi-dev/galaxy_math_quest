@@ -208,3 +208,9 @@ Marc approved Target Practice. His photo showed two gold stars and a pass in Lau
 > After passing it
 
 The child decides when to fire and when to wait. Make the button that checks the group easy to find. Once the cadet has cleared the last group safely, explain what earned the stars. Repeating the skill means trying new codes.
+
+## Weapons Coding approval · 22 December 2026
+
+> Ok.  That worked. Next
+
+Marc approved the revised ending. Keep the large group button, the two stars for choosing when to fire and when to wait, and the battle card. All three Weapons tasks now have his approval. Move to Fuel Calculation in Navigation Bay. Nine of fifteen approved.

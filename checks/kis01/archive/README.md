@@ -4,6 +4,13 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Fuel Calculation
+
+[Marc’s Weapons approval](../direction/README.md#weapons-coding-approval--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#fuel-calculation-in-navigation-bay) · [Previous guest](2026-12-22-coding-finish/KIS-Cadet.html) · [Sal’s flight plan](2026-12-22-fuel/KIS-Cadet.html)
+
+- [First build](https://github.com/christopherfi-dev/galaxy_math_quest/commit/55b3599f3bec72716039d731bdc2d648623053c8) · [Phone and tablet layouts](2026-12-22-fuel/test.log) · [Older pass](2026-12-22-fuel/upgrade.log) · [76 checks](2026-12-22-fuel/unit.log). Preserve the five routes. The landing pad gives the child a reason to compare both fuel levels. Short phones keep the keypad and exit on screen even with [Help open](2026-12-22-fuel/release/help-390.jpg).
+- From `checks/kis01`, use [build.py](2026-12-22-fuel/build.py) and [test.py](2026-12-22-fuel/test.py) with `--old`, `--returning` or `--final`. Run `python -B connected/check.py archive/2026-12-22-fuel/KIS-Cadet.html fuel --width 1024` to walk from the dock and try Sal’s questions, mistakes, Help, a return trip, card collection and a second map.
+
 ## 22 December 2026 · Weapons Coding after passing
 
 [Marc’s report](../direction/README.md#weapons-coding-after-passing--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#weapons-coding-after-passing) · [Older guest](2026-12-22-coding/KIS-Cadet.html) · [Revised guest](2026-12-22-coding-finish/KIS-Cadet.html) at [8e2f2323](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8e2f2323ef43967c063f3fdafd5d94073b8f26b6)

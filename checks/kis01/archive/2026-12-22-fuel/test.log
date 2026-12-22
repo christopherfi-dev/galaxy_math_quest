@@ -1,0 +1,128 @@
+brief Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Sal needs fuel to wait for a landing pad. Tap the fuel gauge just right of the back door.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Voltara’s landing pad gets busy. We might have to fly around and wait. Which route leaves us the most fuel?”
+
+Test routes
+Leave
+routes 390 625 [0, 0, 0]
+routes 768 1024 [0, 0, 0]
+routes 820 1180 [0, 0, 0]
+routes 1024 704 [0, 0, 0]
+routes 1180 820 [0, 0, 0]
+retry 390 625 [0, 0, 0]
+retry 768 1024 [0, 0, 0]
+retry 820 1180 [0, 0, 0]
+retry 1024 704 [0, 0, 0]
+retry 1180 820 [0, 0, 0]
+wrong 390 625 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+help 390 625 [0, 0, 0]
+help 768 1024 [0, 0, 0]
+help 820 1180 [0, 0, 0]
+help 1024 704 [0, 0, 0]
+help 1180 820 [0, 0, 0]
+pump 390 625 [0, 0, 0]
+pump 768 1024 [0, 0, 0]
+pump 820 1180 [0, 0, 0]
+pump 1024 704 [0, 0, 0]
+pump 1180 820 [0, 0, 0]
+filed 390 625 [0, 0, 0]
+filed 768 1024 [0, 0, 0]
+filed 820 1180 [0, 0, 0]
+filed 1024 704 [0, 0, 0]
+filed 1180 820 [0, 0, 0]
+pump 390 625 [0, 0, 0]
+pump 768 1024 [0, 0, 0]
+pump 820 1180 [0, 0, 0]
+pump 1024 704 [0, 0, 0]
+pump 1180 820 [0, 0, 0]
+pump 390 625 [0, 0, 0]
+pump 768 1024 [0, 0, 0]
+pump 820 1180 [0, 0, 0]
+pump 1024 704 [0, 0, 0]
+pump 1180 820 [0, 0, 0]
+compare 390 625 [0, 0, 0]
+compare 768 1024 [0, 0, 0]
+compare 820 1180 [0, 0, 0]
+compare 1024 704 [0, 0, 0]
+compare 1180 820 [0, 0, 0]
+smaller 390 625 [0, 0, 0]
+smaller 768 1024 [0, 0, 0]
+smaller 820 1180 [0, 0, 0]
+smaller 1024 704 [0, 0, 0]
+smaller 1180 820 [0, 0, 0]
+done re route with 13 units left. Tap the gauge to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+FUEL CALCULATION
+5 of 5 tested
+Read to me
+Fuel Calculation passed!
+
+Sal saved your plan. Azure leaves 13 units to fly while we wait for the landing pad.
+
+Coral
+Stopped at pump
+1 unit short
+Jade
+Stopped at pump
+4 units short
+Amber
+Stopped at moon
+1 unit short
+Iris
+Reached Voltara
+10 units left
+Azure
+Reached Voltara
+13 units left
+✓
+Navigation · 1 of 3 tasks complete
+Collect my battle card
+won 390 625 [0, 0, 0]
+won 768 1024 [0, 0, 0]
+won 820 1180 [0, 0, 0]
+won 1024 704 [0, 0, 0]
+won 1180 820 [0, 0, 0]
+return ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Navigation 1 of 3. Sal saved the Azure route with 13 units left. Tap the gauge to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Navigation · 1 of 3 tasks complete. You passed Fuel Calculation and earned a battle card! Sal saved the Azure route with 13 units left.
+
+Get ready…
+again 390 625 [0, 0, 0]
+again 768 1024 [0, 0, 0]
+again 820 1180 [0, 0, 0]
+again 1024 704 [0, 0, 0]
+again 1180 820 [0, 0, 0]
+Saved card, plan and practice. Scroll issues: []
+PASS final

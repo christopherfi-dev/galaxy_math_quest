@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**22 December 2026 · [Weapons Coding](../../kis01/ROADMAP.md#now-playing)** · Eight of fifteen approved. Marc is next to try the large group button and the new ending after the sixth group. Give iPad play priority. Keep the cargo ship question open. [Evidence](../REVIEW_LOG.md#weapons-coding-after-passing).
+**22 December 2026 · [Fuel Calculation](../../kis01/ROADMAP.md#now-playing)** · Marc approved Weapons Coding. Nine of fifteen approved. Wait for him to try Sal’s routes and the first Navigation card. Give iPad play priority. Keep the cargo ship question open. [Evidence](../REVIEW_LOG.md#fuel-calculation-in-navigation-bay).
 
 **Earlier guest · 21 December 2026** · [Play KIS development](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Build and review](../../kis01/archive/2026-12-21-rewrite/README.md) · [Opening and cast](../../kis01/connected/FIRST_DAY.md) · [Roadmap](../../kis01/ROADMAP.md)
 
