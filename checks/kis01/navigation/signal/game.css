@@ -122,7 +122,7 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
  .signalDesk .sigFeature>.sigFrame{width:62%;align-self:center}
  .signalDesk .sigFeature,.signalDesk .sigText{gap:5px}
  .signalDesk .sigText .sigLead,.signalDesk .sigQuote{font-size:16px}
- .signalDesk .sigChart{width:min(100%,max(228px,calc(100dvh - 292px)))}
+ .signalDesk .sigChart{width:min(100%,max(224px,calc(100dvh - 302px)))}
  .signalDesk.sigDone .sigChart{width:min(100%,max(164px,calc(100dvh - 385px)))}
  .signalDesk.sigDone .sigEnding{padding:5px;gap:5px}
  .signalDesk.sigDone .sigEnding .sigFrame{width:21%}

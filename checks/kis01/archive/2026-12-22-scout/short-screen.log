@@ -1,0 +1,160 @@
+nav ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 1 of 3. Tap the flight map left of the back door to trace Scout’s trail.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+clue ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 1 of 3. Tap the flight map left of the back door to trace Scout’s trail.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”
+
+Ask Sal again
+Leave
+brief 320 533 [0, 0, 0]
+brief 390 625 [0, 0, 0]
+brief 768 1024 [0, 0, 0]
+brief 820 1180 [0, 0, 0]
+brief 1024 704 [0, 0, 0]
+brief 1180 820 [0, 0, 0]
+wrong 320 533 [0, 0, 0]
+wrong 390 625 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+column 320 533 [0, 0, 0]
+column 390 625 [0, 0, 0]
+column 768 1024 [0, 0, 0]
+column 820 1180 [0, 0, 0]
+column 1024 704 [0, 0, 0]
+column 1180 820 [0, 0, 0]
+third 320 533 [0, 4, 0]
+third 390 625 [0, 0, 0]
+third 768 1024 [0, 0, 0]
+third 820 1180 [0, 0, 0]
+third 1024 704 [0, 0, 0]
+third 1180 820 [0, 0, 0]
+star 320 533 [0, 0, 0]
+star 390 625 [0, 0, 0]
+star 768 1024 [0, 0, 0]
+star 820 1180 [0, 0, 0]
+star 1024 704 [0, 0, 0]
+star 1180 820 [0, 0, 0]
+end Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the star on the left to see Scout’s trail again.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+✓ 4 OF 4 PHOTOS
+My trail
+Read to me
+You finished the map!
+Scout saw the ship at (8, 9).
+Sal says, “Scout is still missing. Now we know where to look in Galaxy Patternox! When your ship is strong enough, we’ll send you to bring Scout home.”
+Navigation · 2 of 3 tasks complete
+Collect my battle card
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+news Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the star on the left to see Scout’s trail again.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Navigation · 2 of 3 tasks complete. You earned a battle card for tracing Scout’s path!
+
+OK in 3s
+room Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+Scout’s last photo came from Galaxy Patternox.
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the star on the left to see Scout’s trail again.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+PASS Navigation 2 of 3, saved map and card 11, previous cards and parts intact
+return 320 533 [0, 0, 0]
+return 390 625 [0, 0, 0]
+return 768 1024 [0, 0, 0]
+return 820 1180 [0, 0, 0]
+return 1024 704 [0, 0, 0]
+return 1180 820 [0, 0, 0]
+trail 320 533 [0, 0, 0]
+trail 390 625 [0, 0, 0]
+trail 768 1024 [0, 0, 0]
+trail 820 1180 [0, 0, 0]
+trail 1024 704 [0, 0, 0]
+trail 1180 820 [0, 0, 0]
+again Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+Scout’s last photo came from Galaxy Patternox.
+KIS Station
+Shield fitted · Engine fitted · Weapons fitted · Navigation 2 of 3. Tap the star on the left to see Scout’s trail again.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+Scroll measurements over one pixel [('third', 320, 533, [0, 4, 0])]
+Traceback (most recent call last):
+  File "/workspace/galaxy_math_quest/checks/kis01/archive/2026-12-22-scout/test.py", line 115, in <module>
+    assert not issues,issues
+           ^^^^^^^^^^
+AssertionError: [('third', 320, 533, [0, 4, 0])]
