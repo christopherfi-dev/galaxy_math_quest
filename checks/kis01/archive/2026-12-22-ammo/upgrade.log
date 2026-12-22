@@ -1,0 +1,12 @@
+room dock
+room shield
+room weapons
+room shield
+room weapons
+after travel [[8, 'true', 'Red rack, 7 counters to start. Remove the spare.'], [7, 'false', 'Blue rack, 7 counters to start. Add one spare.'], [9, 'false', 'Green rack, 9 counters to start. Add one spare.'], [9, 'true', 'Gold rack, 8 counters to start. Remove the spare.'], [8, 'false', 'White rack, 8 counters to start. Add one spare.']]
+room weapons
+after reload [[8, 'true', 'Red rack, 7 counters to start. Remove the spare.'], [7, 'false', 'Blue rack, 7 counters to start. Add one spare.'], [9, 'false', 'Green rack, 9 counters to start. Add one spare.'], [9, 'true', 'Gold rack, 8 counters to start. Remove the spare.'], [8, 'false', 'White rack, 8 counters to start. Add one spare.']]
+room shield
+room dock
+counts and choices {'counts': [7, 7, 9, 8, 8], 'add': [1, 1, 1, 0, 0], 'started': True, 'helped': True, 'attempts': [{'add': [1, 0, 0, 1, 0], 'helped': False}, {'add': [1, 0, 0, 0, 0], 'helped': True}, {'add': [1, 1, 1, 0, 0], 'helped': True}], 'locked': True}
+PASS racks
