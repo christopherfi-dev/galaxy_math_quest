@@ -17,15 +17,15 @@ function rackFace(){
    (racks.locked?rect(3,5,93,9,ice,3,'#adfff6',1):
      many(5,i=>rect(5+i*19,6,13,7,'#45617a',2)));
 }
-const rackDone='All five racks are locked. Every counter has a partner.';
+const rackDone='All five racks are locked. Each row has a shot for each cannon!';
 function inspectRacks(){
- say(racks.locked?rackDone:'One cannon makes a ship turn. Can you pack the ammo in pairs? Each counter is one shot.',[
+ say(racks.locked?rackDone:'Nia says, “If one cannon fires alone, the ship turns. Each dot is a practice shot. Can you pack a pair in every row so we can fire both together?”',[
    [racks.locked?'Look back':racks.started?'Keep practising':'Try it',()=>{
      racks.started=true;save();rackDesk();
    },true],leave]);
 }
 function rackDesk(){
- say(racks.locked?rackDone:'Make pairs in every rack. Tap a rack to add one spare. Tap it again to take the spare back.');
+ say(racks.locked?rackDone:'Pack two shots in each row. Tap a rack to add a spare. Tap again to take it back.');
  const box=document.createElement('section');
  box.id='rackDesk';$('actions').append(box);
  const add=(parent,tag,cls,text='')=>{
@@ -39,9 +39,9 @@ function rackDesk(){
    add(el,'span','',name);
    if(racks.locked){
      el.setAttribute('role','img');
-     el.setAttribute('aria-label',name+' rack, '+n+' counters'+(spare?' and a spare':''));
+     el.setAttribute('aria-label',name+' rack, '+n+' shots'+(spare?' and a spare':''));
    }else{
-     el.setAttribute('aria-label',name+' rack, '+n+' counters to start. '+(spare?'Remove the spare.':'Add one spare.'));
+     el.setAttribute('aria-label',name+' rack, '+n+' shots to start. '+(spare?'Remove the spare.':'Add one spare.'));
      el.setAttribute('aria-pressed',String(!!spare));
    }
  }
@@ -61,15 +61,15 @@ function rackDesk(){
  }
  if(racks.locked){
    bank.classList.add('latched');
-   controls.textContent='Each pair has one shot for each cannon. '+(s.cannonTrial?
-     'The target wall has already powered both cannons on the model.':'The target wall can power both cannons on the model.');
+   controls.textContent='Ammo Count complete! '+(s.cannonTrial?
+     'Both cannons have power. Try firing them together on the model ship.':'The ammo is ready. Use the target wall on the right to power both cannons on the model ship.');
    return;
  }
  const tip=add(reply,'div','pairTip');
  tip.hidden=true;
  tip.innerHTML=svg(circle(15,16,12,blue)+path('M37 16H63M55 9L63 16L55 23','none',white,3)+
-   circle(85,16,12,blue)+circle(112,16,12,sun,white,2)+path('M105 16H119M112 9V23','none',ink,3),130,32);
- add(tip,'span','','Two counters side by side make a pair. The + marks a spare.');
+   circle(85,16,12,blue)+circle(112,16,12,blue,white,2)+path('M105 16H119M112 9V23','none',ink,3),130,32);
+ add(tip,'span','','An odd number leaves one shot alone. The + is a spare.');
  const help=add(controls,'button','','Help');
  help.setAttribute('aria-expanded','false');
  help.onclick=()=>{
@@ -81,6 +81,7 @@ function rackDesk(){
  add(controls,'button','gold','Lock the racks').onclick=()=>{
    const message=GMQRacks.lock(racks);save();
    if(!racks.locked){note.textContent=message;return}
+   creditAmmo();
    lines=[...lines.slice(-3),{text:rackDone}];drawLog();
    present(rackDesk);
  };

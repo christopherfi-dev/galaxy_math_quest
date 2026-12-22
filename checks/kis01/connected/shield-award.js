@@ -1,5 +1,5 @@
 // One course owns its tasks, evidence, cards, reservation and installation.
-// Both courses share a single pilot, starter pack and installation order.
+// All courses share a single pilot, starter pack and installation order.
 const engineJobs={
  core:{what:'Engine Plugs',oldTitle:'Alien Artifacts',room:'Engine Bay',skill:'Count sockets by shape',
    why:'For matching every plug to a socket in Engine Bay.'},
@@ -30,6 +30,14 @@ function engineEvidence(id,d){
 }
 function engineAward(...args){
  return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
+}
+function weaponsAward(...args){
+ return equipmentAward('Weapons','kisWeapons',{
+   racks:{what:'Ammo Count',room:'Weapons Bay',skill:'Find odd numbers and make pairs',
+     why:'For packing one shot for each cannon in every row.',
+     evidence:d=>({counts:d.counts.slice(),spares:d.add.slice(),tries:d.attempts.length,
+       misses:d.attempts.length-1,help:d.helped})}
+ },...args);
 }
 function shieldAward(pilot,bagFor,savePilot,random=Math.random,training){
  // Keep the KIS 07 task keys and log titles even when the work moves.
@@ -70,7 +78,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
    // Never replace earlier evidence, including a teacher's confirmation.
    if(log.some(l=>l&&(l.task===id||l.what===what||(!l.task&&course[id].oldTitle&&l.what===course[id].oldTitle))))return;
    const row={task:id,what,room,skill,result:'Completed'};
-   const evidence=!shield&&work?engineEvidence(id,work):null;
+   const evidence=work&&(part==='Engine Core'?engineEvidence(id,work):course[id].evidence?.(work));
    if(evidence)Object.assign(row,evidence);
    const h=evidence||pilot.kisChecks?.[id];
    if(h){
@@ -91,7 +99,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  function deal(id){
    const {what,why}=course[id];
    const owned=pilot.cards??=[];
-   const oldWhy='For the '+(course[id].oldTitle||what)+' task, in the '+(shield?'Shield':'Engine')+' Bay.';
+   const oldWhy='For the '+(course[id].oldTitle||what)+' task, in the '+(part==='Engine Core'?'Engine':part)+' Bay.';
    if(owned.some(c=>c?.st&&(c.task===id||c.why===oldWhy||c.why===why||(course[id].previousWhy&&c.why===course[id].previousWhy))))return;
    const {cards,rnd}=training;
    // Count starter slots, not finds. During recovery all three marks may
@@ -174,4 +182,4 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  }
  return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward});
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward});

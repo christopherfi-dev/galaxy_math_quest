@@ -100,11 +100,17 @@
 #rackDesk .supplyRack[aria-pressed=true]{background:#12334d;border-color:#abdfff}
 #rackDesk .supplyRack svg{width:85%;display:block;max-height:255px;aspect-ratio:64/162}
 #rackDesk .rackKeys{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:15px 0 7px}
-#rackDesk .rackReply{min-height:5em}
+#rackDesk .rackReply{min-height:7.8em}
+#rackDesk .rackReply[hidden]{display:none}
+@media(max-height:700px){
+ #rackDesk .supplyRack svg{max-height:26dvh}
+ #closeLook:has(#rackDesk){padding:9px;font-size:16px}
+ #rackDesk .rackKeys{margin:6px 0}
+}
 #rackDesk .rackNote{color:#ffdf95;font-weight:600;min-height:1.5em}
 #rackDesk .rackNote:empty{min-height:0}
 #rackDesk .pairTip:not([hidden]){display:flex;align-items:center;gap:16px;color:#daf7ff;margin-top:9px}
-#rackDesk .pairTip svg{width:30%;flex:none}
+#rackDesk .pairTip svg{width:26%;flex:none}
 @media(max-width:500px){#rackDesk .rackKeys button{font-size:15px;padding:5px 8px}}
 
 #closeLook:has(#wallHost){width:min(914px,97vw);padding:13px}

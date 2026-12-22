@@ -336,3 +336,37 @@ test('A Shuttle 3 card without a task tag still counts after the Firefly rename'
  assert.deepEqual(copy(pilot.cards),previous);
  assert.deepEqual(reveals,[]);
 });
+
+test('Ammo Count preserves six earned cards, a find and fitted parts across interruption',()=>{
+ const pilot=empty();
+ pilot.cards=[{id:42,why:'A find'}];
+ for(const [build,jobs] of [[award,all],[award.engineAward,motor]]){
+   const course=build(pilot,bag,noop,()=>.1,lessons);
+   course.credit(jobs);course.acknowledge();course.choose('draw');course.add();
+ }
+ const before=copy(pilot);
+ let saved;
+ const course=award.weaponsAward(pilot,bag,()=>saved=copy(pilot),Math.random,lessons);
+ assert.equal(course.credit({racks:false}),0);
+ assert.equal(saved,undefined);
+ const racks={counts:[3,4,5,6,7],add:[1,0,1,0,1],attempts:[{},{}],helped:true};
+ assert.equal(course.credit({racks:true},{racks}),1);
+ assert.deepEqual(saved.cards.slice(0,7),before.cards);
+ assert.equal(saved.cards[7].task,'racks');
+ assert.equal(saved.log.at(-1).misses,1);
+ assert.equal(saved.log.at(-1).help,true);
+ assert.deepEqual(saved.pv,before.pv);
+ assert.deepEqual(saved.parts,before.parts);
+ const next=award.weaponsAward(saved,bag,noop,Math.random,lessons);
+ assert.equal(next.credit({racks:true}),1);
+ assert.equal(next.acknowledge(),1);
+ assert.equal(next.acknowledge(),undefined);
+ assert.equal(next.choose('draw'),false);
+ assert.equal(next.boost(),false);
+ assert.equal(saved.cards.length,8);
+ assert.equal(saved.log.length,7);
+ delete saved.cards[7].task;
+ saved.cards[7].why='For the Ammo Count task, in the Weapons Bay.';
+ next.credit({racks:true});
+ assert.equal(saved.cards.length,8);
+});

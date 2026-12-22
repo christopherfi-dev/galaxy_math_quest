@@ -1842,8 +1842,22 @@ def play(p,opts):
             assert [x[0] for x in snapshot()]==[x[0] for x in solved]
             assert not p.locator('button.supplyRack').count()
             btn('Back to the room');photo('room-locked')
-            assert 'All five racks are locked' in p.locator('#log .new').inner_text()
-            p.reload(timeout=45000);reset();bench('Look back')
+            if not opts.previous:
+                assert 'Weapons · 1 of 3 tasks complete' in p.locator('#cardtext').inner_text()
+                reward()
+                cards+=1
+            else:
+                assert e('S.cards.length')==cards
+                opts.previous=None
+                cards+=1
+            p.reload(timeout=90000);reset()
+            if not e('S.done.racks'):raise AssertionError('Missing rack credit')
+            if e('S.cards.some(c=>c.task==="racks"&&c.unseen)'):
+                p.wait_for_timeout(650)
+                reward()
+            check('S.log.filter(l=>l.task==="racks"&&l.tries===3&&l.help).length===1')
+            check('S.cards.filter(c=>c.task==="racks").length===1')
+            bench('Look back')
             assert [x[0] for x in snapshot()]==[x[0] for x in solved]
             assert e('S.cards.length')==cards
             btn('Back to the room');go('shield');go('dock')

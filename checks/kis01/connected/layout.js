@@ -171,7 +171,8 @@ function floorPlan(){
      if(s.room==='survey'&&s.kisQuestion&&!s.kisSalVisit)return 'Sal left a jar here. Tap it if you want to ask about the island.';
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
-     if(['nav','power','weapons','launch'].includes(s.room))return decor[s.room][2];
+     if(s.room==='weapons')return ammoClue();
+     if(['nav','power','launch'].includes(s.room))return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};

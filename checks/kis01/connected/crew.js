@@ -10,7 +10,9 @@ const cast={
    ['What lights up the engine panel?',()=>plugs.lit?(GMQHeat.cool(scan)?'“The test light is on! The plugs fit and the pipes are cool.”':'“The test light is on! Every plug fits. The pipes still need cooling.”'):'“The test light comes on when every socket has a plug that fits. I count one shape at a time.”'],
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
- weapons:{name:'Nia',look:3,x:1300,question:'“Ready to test the model ship?”',answers:[
+ weapons:{name:'Nia',look:3,x:1300,answers:[
+   ['Where’s the ammo?', '“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”'],
+   ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
    ['Why a model?', '“We can try things here without hurting a real ship. The counters on the racks are for practice. The target wall powers the model.”'],
    ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
      s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
@@ -88,6 +90,17 @@ function greet(){
    const answers=crew.answers.slice();
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);
+   if(mouth()==='weapons'){
+     const ask=()=>{
+       const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
+         ['Ask Nia again',ask],['Leave',()=>{}]
+       ])]);
+       const news=racks.locked?'Thanks! Every row has a shot for each cannon. '+(s.cannonTrial?'Try firing both on the model.':'Now the model needs power from the target wall.'):
+         'My model spun round when one cannon ran out of ammo! Can you pack the practice shots in pairs so both cannons can fire together?';
+       tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
+     };
+     return ask();
+   }
    const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
    tSay(crew.name+' '+crew.question,[...choices,['Leave',()=>{}]]);
  });

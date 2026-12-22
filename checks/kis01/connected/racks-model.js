@@ -33,8 +33,8 @@ const GMQRacks=(()=>{
    d.attempts.push({add:d.add.slice(),helped:d.helped});
    d.locked=paired(d.counts,d.add);
    if(!d.locked)return d.add.some((a,i)=>a&&d.counts[i]%2===0)?
-     'A counter has no partner. Did a spare start a new row?':
-     'One or more counters need a partner. Where could a spare finish a pair?';
+     'Did a spare start a new row? Tap its rack to take it back.':
+     'A shot is on its own. Where could a spare finish a pair?';
  }
  return {fresh,restore,toggle,lock};
 })();

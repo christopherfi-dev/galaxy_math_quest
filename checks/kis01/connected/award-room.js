@@ -5,6 +5,14 @@ const trainingPack={
 };
 const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
+const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
+function creditAmmo(){
+ return weaponsCourse.credit({racks:racks.locked},{racks});
+}
+function ammoClue(){
+ if(!racks.locked)return racks.started?'Tap the coloured racks left of the door to finish packing the ammo.':'Talk to Nia by the model ship. She needs help packing ammo.';
+ return s.cannonTrial?'The ammo is packed. Test both cannons on the model ship.':'The ammo is packed. The target wall on the right can power both cannons.';
+}
 function creditEngine(){
  return engineCourse.credit({core:plugs.lit,species:GMQHeat.cool(scan),starmap:trip.log.length===3},
     {core:plugs,species:scan,starmap:trip});
@@ -47,14 +55,17 @@ function engineClue(){
 }
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
- if(!shield&&!engine)return nextStep();
+ const weapons=weaponsCourse.count();
+ if(!shield&&!engine&&!weapons)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine);
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · Weapons '+weapons+' of 3':'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
+ if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const lastEngine=S.kisLastPart==='Engine Core';
+ if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
  if(b.choice&&!b.added&&(lastEngine||!a.choice||a.added))return engineReport();
  if(a.choice&&!a.added)return shieldReport();
@@ -83,25 +94,26 @@ function shieldClue(){
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
 }
 function announceAward(){
- if(!S.kisShield?.notice&&!S.kisEngine?.notice)return;
+ if(!S.kisShield?.notice&&!S.kisEngine?.notice&&!S.kisWeapons?.notice)return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
    clearTimeout(announceAward.timer);
    announceAward.timer=setTimeout(announceAward,300);return;
  }
  const engine=!!S.kisEngine?.notice;
- const n=(engine?engineCourse:shieldCourse).acknowledge();
+ const ammo=!engine&&!S.kisShield?.notice;
+ const n=(ammo?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const part=engine?'Engine Core':'Shield Generator';
+ const part=ammo?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=ammo?'You earned a battle card for packing the ammo!':heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
  tSay(part+' · '+n+' of 3 tasks complete. '+news);
- if(S.kisShield?.notice||S.kisEngine?.notice)setTimeout(announceAward,500);
+ if(S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice)setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
  course.acknowledge();
@@ -139,7 +151,8 @@ function courseEntry(box){
  list.append(total);
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],
-   [shieldCourse,'Shield Generator',shieldReport,shieldClue]
+   [shieldCourse,'Shield Generator',shieldReport,shieldClue],
+   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',null,()=> 'Ammo Count complete in Weapons Bay.']]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -157,3 +170,4 @@ function courseEntry(box){
 }
 creditShield();
 creditEngine();
+creditAmmo();
