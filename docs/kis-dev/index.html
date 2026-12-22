@@ -1849,6 +1849,22 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 @keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
 @media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
 #closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+#closeLook .patrol{grid-template-areas:"head" "brief" "clock" "space" "reply" "tools" "footer"}
+#closeLook .patrol .clock{grid-area:clock;display:flex;align-items:center;gap:12px;color:#ffe39a;font-variant-numeric:tabular-nums}
+#closeLook .patrol .clock meter{flex:1;min-width:0;height:24px}
+#closeLook .patrol .clock button{font-size:.9em;padding:5px 10px;min-height:44px}
+#closeLook .patrol .start{grid-area:space;background:#091c3c;padding:1em;border:2px solid #477baf;border-radius:18px;display:grid;gap:10px}
+#closeLook .patrol .start button{min-height:48px}
+#closeLook .patrol footer:has(.next[hidden]){grid-template-columns:1fr}
+@media (max-height:740px){
+ #closeLook .patrol{gap:7px}
+ #closeLook .patrol .space button{--size:clamp(48px,9.2vh,66px)}
+ #closeLook .patrol .space>div{padding:3px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #closeLook .patrol{grid-template-areas:"head space" "brief space" "clock space" "reply space" "tools space" "footer space"}
+ #closeLook .patrol .space button{--size:clamp(56px,21vh,82px)}
+}
 #closeLook:has(.dock-paper),#closeLook:has(.moon-code){width:min(94vw,490px);padding:clamp(16px,4vw,26px)}
 #closeLook:has(.dock-paper){background:repeating-linear-gradient(transparent 0 30px,#e9d8af70 30px 31px),linear-gradient(125deg,#fff9df,#fff5d1 82%,#f9e8b2);border:3px solid #e0aa4f;color:#172f50;box-shadow:0 12px 35px #06142bb3}
 #closeLook:has(.dock-paper) #msg,#closeLook:has(.moon-code) #msg{display:flex;align-items:center;gap:15px;font-size:clamp(20px,4vw,25px);font-weight:800}
@@ -2120,6 +2136,12 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 @media(max-width:700px){
  #closeLook:has(#wallHost){padding:8px;max-height:98dvh}
  #closeLook:has(#wallHost) .return{margin-top:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .kis-test .dock-pulse{stroke-dasharray:42;animation:dockPulse .56s ease-in both}
+ .kis-test .dock-hit{animation:dockHit .26s .26s both}
+ @keyframes dockPulse{from{stroke-dashoffset:42}to{stroke-dashoffset:-42}}
+ @keyframes dockHit{from{opacity:0}to{opacity:1}}
 }
 #kisArrival{
   background:radial-gradient(ellipse at 46% 16%,#194269 0%,#0a1d37 50%,#061225 95%);
@@ -27646,10 +27668,10 @@ function rangePicture(grid,small=false,shot=false){
 
 // The same personal set of numbers survives upgrades, practice and reloads.
 // New groups preserve earlier correct selections and any completed test.
-function mountRange(root,saved,{write,leave},resume=false){
+function mountRange(root,saved,{write,leave,check,progress}){
  // A cadet who opened the old number lock can still try the new activity.
  // Preserve any unlock, stars and the original draw during a replay.
- let grid=resume?saved.practice:saved;
+ let grid=saved;
  const speaker=window.speechSynthesis,stop=()=>speaker?.cancel();
  const $=q=>root.querySelector(q);
  const odd=k=>grid.nums[k]%2===1;
@@ -27660,7 +27682,9 @@ function mountRange(root,saved,{write,leave},resume=false){
    }
    return items;
  }
- if(!grid.open&&!grid.groups){
+ prepare();
+ function prepare(){
+   if(grid.open||grid.groups)return;
    const ids=grid.nums.map((_,i)=>i);
    const targets=shuffle(ids.filter(odd)),friends=shuffle(ids.filter(i=>!odd(i)));
    const counts=shuffle([2,3,3,4,4]);
@@ -27670,10 +27694,52 @@ function mountRange(root,saved,{write,leave},resume=false){
    grid.round=0;write(grid);
  }
  let paused=grid.paused??window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let help=false,notice='';
+ let help=false,notice='',ready=!grid.open&&!grid.mistake;
+ let timed=grid.timed!==false,reading=false;
+ const limit=15000;
+ let left=grid.remaining??limit,deadline=0,tick;
+ function freeze(){
+   if(!deadline)return;
+   clearInterval(tick);
+   grid.remaining=left=Math.max(0,deadline-performance.now());
+   deadline=0;
+ }
+ function showTime(){
+   const ms=deadline?deadline-performance.now():left;
+   $('.seconds').textContent=timed?Math.max(0,Math.ceil(ms/1000))+' s left':'No timer';
+   $('.clock meter').value=timed?ms:limit;
+   if(deadline&&ms<=0){
+     freeze();
+     grid.mistake='Time’s up! Try this group again. You can turn off the timer.';
+     write(grid);update();
+   }
+ }
+ function run(){
+   if(deadline||ready||help||grid.open||grid.mistake||reading||window.document.hidden)return;
+   if(timed){
+     deadline=performance.now()+left;
+     tick=setInterval(showTime,100);
+   }
+   showTime();
+ }
+ function suspend(){freeze();write(grid)}
+ function visibility(){if(window.document.hidden)suspend();else run()}
+ function silence(){read.current=null;reading=false;stop()}
+ function dispose(){
+   freeze();silence();write(grid);
+   window.document.removeEventListener('visibilitychange',visibility);
+   window.removeEventListener('pagehide',suspend);
+   window.removeEventListener('pageshow',run);
+ }
+ window.document.addEventListener('visibilitychange',visibility);
+ window.addEventListener('pagehide',suspend);
+ window.addEventListener('pageshow',run);
  root.className='patrol';
- root.innerHTML=`<header><h2 tabindex="-1" autofocus>Nia’s safety test</h2><span></span></header>
+ root.innerHTML=`<header><h2 tabindex="-1" autofocus>Weapons Coding</h2><span></span></header>
  <p class="brief"></p>
+ <div class="start" hidden><p>Each group flies past in 15 seconds. You can also play without a timer.</p>
+ <button class="begin gold"></button><button class="untimed">Play without a timer</button></div>
+ <div class="clock" hidden><span class="seconds" role="timer"></span><meter min="0" max="15000" low="4000" high="8000" optimum="15000" aria-hidden="true"></meter><button></button></div>
  <div class="space" role="group" aria-label="Practice flight"></div>
  <div class="lesson" hidden><p><b>6 is even.</b> Every dot has a partner.</p>
  <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●●</div><p><b>7 is odd.</b> One dot is left over.</p>
@@ -27681,8 +27747,8 @@ function mountRange(root,saved,{write,leave},resume=false){
  <p>Look at the last digit. An odd number ends in <b>1, 3, 5, 7 or 9</b>.</p></div>
  <p role="status" class="reply"></p>
  <div class="tools"><button class="again" hidden></button><button class="pause"></button><button class="help">Help</button><button class="voice">Read to me</button></div>
- <footer><button class="exit">Back to Launch Bay</button><button class="gold"></button></footer>`;
- const space=$('.space'),reply=$('.reply'),pause=$('.pause'),assist=$('.help'),read=$('.voice'),advance=$('.gold');
+ <footer><button class="exit">Back to Launch Bay</button><button class="gold next"></button></footer>`;
+ const space=$('.space'),reply=$('.reply'),pause=$('.pause'),assist=$('.help'),read=$('.voice'),advance=$('.next');
  const current=()=>grid.groups[grid.round];
  const count=()=>'Group '+(grid.round+1)+' of '+grid.groups.length;
  function motion(){
@@ -27693,27 +27759,38 @@ function mountRange(root,saved,{write,leave},resume=false){
    reply.textContent=line;reply.classList.toggle('warn',warning);
  }
  function render(shot=false){
-   stop();
-   space.hidden=help;$('.lesson').hidden=!help;
-   const passed=!!grid.groups||grid.passed;
+   freeze();silence();
+   const won=grid.open&&grid.tested,award=won&&progress?.();
+   const waiting=ready&&!help;
+   space.hidden=help||waiting;$('.lesson').hidden=!help;
+   $('.start').hidden=!waiting;
+   $('.begin').textContent=left===limit?'Start timer':'Resume · '+Math.ceil(left/1000)+' s left';
+   $('.clock').hidden=grid.open||help||waiting;
+   $('.clock button').textContent=timed?'Turn timer off':'Use timer';
+   advance.hidden=waiting;
    $('.again').hidden=!grid.open;
-   $('.again').textContent=saved.practice?'Resume practice':passed?'Practise again':'Try moving targets';
-   $('header span').textContent=grid.open?(passed?'Passed':'Unlocked'):count();
-   $('.brief').textContent=help?'Which numbers are odd?':grid.open?
-    (passed?'You kept our ships safe! ':'')+'Both practice cannons are ready.':
-    'Tap every odd number to hit a practice target. Our ships have even numbers. Let them pass!';
+   $('.again').textContent=saved.practice?'Resume practice':'Practise again';
+   $('header span').textContent=won?'Passed':grid.open?'Unlocked':count();
+   $('.brief').textContent=help?'Which numbers are odd?':won?
+    'Nia says, “Two gold stars! You hit both targets and let our ships fly home safely.”':
+    grid.open?'The lane is clear! Fire both cannons together to finish Nia’s safety test.':
+    waiting?'Nia says, “Our ships fly past the targets. Check each code first. ODD means a target. EVEN means one of our ships!”':
+    'Tap every ODD code. Let ships with EVEN codes pass.';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
-   advance.textContent=help?'Back to the test':grid.open?(grid.tested?'Fire again':'Test cannons'):
-    grid.mistake?'Try this group again':'Let them pass';
+   const pending=award?.pending;
+   advance.textContent=help?'Back to the test':won?'Fire again':'Test cannons';
+   $('.exit').textContent=pending?'Collect my battle card':'Back to Launch Bay';
+   $('.exit').classList.toggle('gold',!!pending);
+   advance.classList.toggle('gold',!pending);
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
+   if(waiting){say('Tap the ODD codes. Use the gold button to finish each group.');return}
    if(grid.open){
      space.innerHTML=rangePicture(grid,false,shot);
-     say(grid.tested?(shot?'Both shots hit their targets. You got two gold stars!':'Your two gold stars are still here. Want to fire again?'):
-       grid.heldLast?'You let all six ships pass safely. Try both cannons now.':'Try a test shot with both cannons.');
+     say(won&&award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:
+       won?'You passed Nia’s safety test!':grid.heldLast?'You let all six ships pass safely.':'All six groups are safe.');
      return;
    }
-   say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
    space.replaceChildren();
    current().forEach((id,i)=>{
      const lane=window.document.createElement('div'),b=window.document.createElement('button');
@@ -27722,9 +27799,11 @@ function mountRange(root,saved,{write,leave},resume=false){
      b.style.animationDelay=(-.7*(i+1))+'s';
      lane.append(b);space.append(lane);
      b.addEventListener('click',event=>{
+       showTime();
        if(help||grid.mistake||grid.open||b.disabled)return;
-       stop();
+       silence();run();
        if(!odd(id)){
+         freeze();check?.('wrong');
          grid.mistake=grid.nums[id]+' is even. The safety switch stopped your shot. Let that ship pass.';
          write(grid);update();if(event.detail===0)advance.focus({preventScroll:true});return;
        }
@@ -27738,12 +27817,13 @@ function mountRange(root,saved,{write,leave},resume=false){
          space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
-       notice='Hit! '+grid.nums[id]+' is odd.';
+       notice='Hit! '+grid.nums[id]+' is odd. Only ships left? Tap “Let the rest pass”.';
+       if(deadline)grid.remaining=Math.max(0,deadline-performance.now());
        write(grid);update();
        if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
      });
    });
-   update();
+   update();run();
  }
  function update(){
    const hits=current().filter(id=>grid.lit.includes(id)).length;
@@ -27755,28 +27835,46 @@ function mountRange(root,saved,{write,leave},resume=false){
    });
    space.classList.toggle('retry',!!grid.mistake);
    advance.textContent=grid.mistake?'Try this group again':hits?'Let the rest pass':'Let them pass';
-   say(grid.mistake||notice||'Take your time. Finish each group when you’re ready.',!!grid.mistake);
+   showTime();
+   say(grid.mistake||notice||'All EVEN codes? Tap “Let them pass”.',!!grid.mistake);
  }
+ function begin(on){
+   ready=false;grid.timed=timed=on;write(grid);render();
+   $('h2').focus({preventScroll:true});
+ }
+ $('.begin').onclick=()=>begin(true);
+ $('.untimed').onclick=()=>begin(false);
+ $('.clock button').onclick=()=>{
+   showTime();freeze();grid.timed=timed=!timed;
+   $('.clock button').textContent=timed?'Turn timer off':'Use timer';
+   write(grid);showTime();run();
+ };
  $('.exit').onclick=leave;
  $('.again').onclick=()=>{
-   stop();
+   freeze();
    if(!saved.practice)saved.practice={...makeLock(),paused};
-   mountRange(root,saved,{write,leave},true);
+   grid=saved.practice;left=grid.remaining??limit;
+   ready=!grid.mistake;timed=grid.timed!==false;
+   prepare();notice='';render();
    root.querySelector('h2').focus({preventScroll:true});
  };
  pause.onclick=()=>{paused=!paused;grid.paused=paused;motion();write(grid)};
- assist.onclick=()=>{help=true;render();advance.focus({preventScroll:true})};
+ assist.onclick=()=>{check?.('help');help=true;render();advance.focus({preventScroll:true})};
  read.hidden=!speaker||!window.SpeechSynthesisUtterance;
  read.onclick=()=>{
-   stop();
-   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):null,reply,advance].filter(Boolean)
+   freeze();silence();reading=true;
+   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):ready?$('.start'):null,reply,advance.hidden?null:advance].filter(Boolean)
     .map(el=>el.innerText.replace(/●/g,'')).join('. ');
-   const voice=new SpeechSynthesisUtterance(words);voice.lang='en';voice.rate=.9;speaker.speak(voice);
+   const voice=new SpeechSynthesisUtterance(words);voice.lang='en';voice.rate=.9;
+   voice.onend=voice.onerror=()=>{if(read.current===voice){reading=false;run()}};
+   read.current=voice;speaker.speak(voice);
  };
  advance.onclick=event=>{
-   stop();
+   silence();
    if(help){help=false;render();assist.focus({preventScroll:true});return}
-   if(grid.open){grid.tested=true;render(true);write(grid,true);return}
+   if(grid.open){grid.tested=true;write(grid,true);render(true);return}
+   if(!grid.mistake){showTime();if(grid.mistake)return}
+   freeze();
    if(grid.mistake){
      grid.lit=grid.lit.filter(id=>!current().includes(id));
      delete grid.mistake;
@@ -27784,15 +27882,18 @@ function mountRange(root,saved,{write,leave},resume=false){
    }else{
      const missed=current().find(id=>odd(id)&&!grid.lit.includes(id));
      if(missed!==undefined){
+       check?.('wrong');
        grid.mistake=grid.nums[missed]+' flew past. It ends in '+grid.nums[missed]%10+', so it’s odd.';
        write(grid);update();return;
      }
+     check?.('correct');
      grid.heldLast=!current().some(odd);
      notice=grid.heldLast?'You let all six ships in the last group pass safely!':
        'Our ships got through safely. Here comes the next group!';
      grid.round++;
      if(grid.round===grid.groups.length)grid.open=true;
    }
+   left=limit;delete grid.remaining;
    if(grid.open&&grid!==saved){
      saved.passed=true;
      saved.paused=paused;
@@ -27803,7 +27904,7 @@ function mountRange(root,saved,{write,leave},resume=false){
    write(grid,grid.open);render();
    if(!grid.open&&event.detail===0)space.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
  };
- render();return stop;
+ render();return dispose;
 }
 
 // A single five-section shield. Its battery and the repair supply are
@@ -29715,7 +29816,8 @@ function floorPlan(){
      if(s.room==='engine'||s.room==='survey')return engineClue();
      if(s.room==='shield')return shieldClue();
      if(s.room==='weapons')return ammoClue();
-     if(['nav','power','launch'].includes(s.room))return decor[s.room][2];
+     if(s.room==='launch'||(s.room==='nav'&&S.kisLastPart==='Weapons'))return nextStep();
+     if(['nav','power'].includes(s.room))return decor[s.room][2];
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
      return rescueClue();
    },hint:'Look around.'};
@@ -29763,7 +29865,14 @@ function shipDecals(){
    <circle cx="50" cy="50" r="48" fill="#0d253b" stroke="${PTIER[core.i][1]}" stroke-width="6"/>
    ${exhibitIcon('Engine Core',core.i).replace('<svg ','<svg width="100" height="100" ')}
    </g>`:'';
- return title+generator+engine;
+ const guns=S.pv?.Weapons;
+ const pair=guns?[28,56].map(y=>`<g class="mounted-cannon" transform="translate(66 ${y})" stroke="#092340" stroke-width="1.2">
+   <rect x="6" y="-3" width="18" height="6" rx="1.5" fill="#c5e7f6"/>
+   <rect y="-5" width="13" height="10" rx="3" fill="${PTIER[guns.i][1]}"/>
+   <path d="M3 0H9" stroke="white" stroke-width="2"/>
+   <rect x="21" y="-4" width="4" height="8" rx="1" fill="#67fce5"/>
+ </g>`).join(''):'';
+ return title+generator+engine+pair;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.
@@ -30014,9 +30123,9 @@ const cast={
    ['Where’s the ammo?', ()=>racks.locked?'“You packed it on the racks left of the door. Tap them to see your pairs.”':'“See the coloured racks left of the door? Each dot is a practice shot. Each colour needs an EVEN number of shots. Each row feeds both cannons.”'],
    ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
    ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
-   ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
+   ['What else needs testing?',()=>s.cannon?.tested?'“Two gold stars! You spotted the ODD targets and let our ships with EVEN codes fly past. You know when to hold your fire.”':
      s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
-     '“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”'],
+     '“Our ships have EVEN codes. Practice targets have ODD codes. Try Weapons Coding in Launch Bay. Can you keep our ships safe?”'],
    ['Why 32 to 40 points?', '“Each cannon needs at least 16 points and can hold 20. They need equal power, so stop on an even total.”'],
    ['What should I watch?', ()=>s.cannonTrial?'“The wall gave both cannons power. Watch how the ship moves when you fire one, then both.”':'“Watch which way the ship turns when one cannon fires.”']],
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
@@ -30094,7 +30203,8 @@ function startShift(id){
    const stopped=READ.open||modal.open||coachOpen()||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    // Pip waits at the workbench once the cadet has earned the core.
-   const waiting=id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added;
+   const waiting=(id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added)||
+     (id==='weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added);
    const t=reduced||waiting?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
    // With a companion, keep the approach to the ship clear. The cadet
@@ -30141,7 +30251,26 @@ function greet(){
        const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
-       const news=s.testedCannons?'Did you see it fly straight? Both cannons pushed just as hard! '+(racks.locked?'The ammo is packed too.':'Can you pack the ammo next?'):s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
+       const a=weaponsCourse.state();
+       if(weaponsCourse.count()===3){
+         const offer=replay=>offerPart(weaponsCourse,roomArt.A5_3||roomArt.cadet_3_front,weaponsReport,replay);
+         const action=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
+           [[a.choice?'See my Weapons':'Choose my Weapons',()=>offer(false)]];
+         const news=a.choice?weaponsReport():'You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.';
+         return tSay('Nia says, “'+news+'”',[...action,['Why did I earn them?',()=>tSay('“If one cannon runs out, your ship turns. You kept both firing together. And you knew when to stop so our ships could get home.”',[['Back to Nia',ask],['Leave',()=>{}]])],['Other questions',()=>tSay('“What would you like to know?”',[...choices,['Leave',()=>{}]])],['Leave',()=>{}]]);
+       }
+       if(racks.locked&&S.done.target){
+         const back=[['Back to Nia',ask],['Leave',()=>{}]];
+         const line=s.cannon?.open?'The lane is clear. Test both cannons in Launch Bay to finish.':
+           'Our ships fly past the targets. Can I trust you to fire safely? Try Weapons Coding in Launch Bay.';
+         return tSay('Nia says, “'+line+'”',[
+           ['How can I tell them apart?',()=>tSay('“On my screen they all look like dots. Check the number each one sends. Our ships send EVEN codes. Only shoot the ODD ones. Those are targets.”',back)],
+           ['Where do I go?',()=>tSay('“Go up to Shield Bay. Go right twice, then up to Launch Bay. Tap the practice cannons on the right.”',back)],
+           ['What do I earn?',()=>tSay('“Pass my safety test for your third Weapons card. Come back here and choose the Weapons for your ship!”',back)],
+           ['Other questions',()=>tSay('“What would you like to know?”',[...choices,['Leave',()=>{}]])],['Leave',()=>{}]]);
+       }
+       const news=S.done.drones?'Those two gold stars tell me you know when to hold your fire. '+weaponsReport():
+         s.testedCannons?'Did you see it fly straight? Both cannons pushed just as hard! '+(racks.locked?'The ammo is packed too.':'Can you pack the ammo next?'):s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
          racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.':
          'Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.';
        tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
@@ -30225,7 +30354,9 @@ function meetJo(showCheck=true){
  // Remember the highest milestone even if the cadet has learnt the knock.
  // Keep both the souvenir and the radio conversation available.
  const a=shieldCourse.state(),b=engineCourse.state();
- const progress=b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
+ const w=weaponsCourse.state();
+ const progress=w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
+   b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
    b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
    b.added&&shieldCourse.count()===3?'“Your Engine Core is in place! Coach Rae has your shield in Shield Bay.”':
@@ -30276,6 +30407,15 @@ function inspectShip(){
    say('Tap, tap. Jo smiles and taps twice, too.');
  }]);
  const a=shieldCourse.state(),b=engineCourse.state();
+ const w=weaponsCourse.state();
+ if(w.choice){
+   const parts=[w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true),true]];
+   if(b.choice)parts.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true),true]);
+   if(a.choice)parts.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true),true]);
+   const status=w.added?w.count+' of 5 parts added. What would you like to try?':
+     'Nia sent the '+PVER.Weapons[w.choice.i][0]+'. Fit both cannons to '+w.ship+'?';
+   return say(identity+status,[...parts,['More options',()=>say('What else would you like to try?',[...choices,leave])],leave]);
+ }
  if(b.choice){
    const name=PVER['Engine Core'][b.choice.i][0];
    const parts=[b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true),true]];
@@ -30352,6 +30492,38 @@ function dockEngine(add){
    </div>
    <strong>${a.count} of 5 parts added</strong>
    <span>${add?'The core gives your engine the power to start.':'Water flows through the pipes. Your engine stays cool!'}</span>`;
+ panel().prepend(scene);
+}
+
+// Both barrels face the practice lights. The shots stay on the dock simulator.
+function dockWeapons(add){
+ if(s.room!=='dock')return idle();
+ if(add&&!weaponsCourse.add())return inspectShip();
+ const a=weaponsCourse.state();
+ if(!a.added)return inspectShip();
+ const [name,,ap]=PVER.Weapons[a.choice.i];
+ drawStatus();
+ const status=add?'You added the '+name+' to '+a.ship+'!':'Both practice lights are on! Your ship stayed straight.';
+ lines=[...lines.slice(-3),{text:status}];drawLog();
+ say(status,[[add?'Test my Weapons':'Test again',()=>dockWeapons(false),true],leave]);
+ const scene=document.createElement('div');
+ scene.className='kis-test';
+ scene.innerHTML=`
+   <div class="kis-test-stage" aria-hidden="true">
+     <svg viewBox="0 0 160 80">
+       <g transform="translate(7 15)">
+         <image href="${roomArt.dockShip}" width="100" height="48.34"/>
+         <g transform="scale(1 .68)">${shipDecals()}</g>
+       </g>
+       ${[34,53].map(y=>`<g transform="translate(0 ${y})">
+         <path d="M98 0H140" stroke="#417693" stroke-dasharray="2 3"/>
+         <circle cx="140" r="7" fill="#102443" stroke="#70a3bc"/>
+         ${add?'':'<path class="dock-pulse" d="M98 0H140" stroke="#bbffff" stroke-width="2"/><circle class="dock-hit" cx="140" r="5" fill="#ffdf77"/>'}
+       </g>`).join('')}
+     </svg>
+   </div>
+   <strong>${a.count} of 5 parts added</strong>
+   <span>${add?'Fire both cannons together so your ship stays straight.':'In card battles, your Weapons give you '+ap+' attack points.'}</span>`;
  panel().prepend(scene);
 }
 
@@ -31641,11 +31813,15 @@ function inspectCannon(){
  panel().append(stand);
  stopRange=mountRange(stand,grid,{
    leave:closeLook,
+   check:event=>weaponsCourse.check('drones',event),
+   progress:()=>({count:weaponsCourse.count(),next:weaponsReport(),
+     pending:S.cards.some(c=>c.task==='drones'&&c.unseen)}),
    write(_grid,changed){
      save();
      if(!changed)return;
+     if(grid.open&&grid.tested){creditWeapons();drawStatus()}
      drawFurniture('launch',host.engine.roomEls.ks_launch);
-     lines=[...lines.slice(-3),{text:grid.tested?'Both practice cannons hit their targets.':'The practice cannons are unlocked.'}];
+     lines=[...lines.slice(-3),{text:grid.tested?'Weapons Coding passed! '+weaponsReport():'The practice cannons are unlocked.'}];
      drawLog();
    }
  });
@@ -32114,8 +32290,8 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
 function showCoach(api){
  const page=window.document;
  if(page.getElementById('coach'))return;
- const part=api.part||'Shield',engine=part==='Engine Core';
- const noun=engine?'engine':'shield';
+ const part=api.part||'Shield',engine=part==='Engine Core',weapons=part==='Weapons';
+ const noun=weapons?'Weapons':engine?'engine':'shield';
  const parts=PVER[part], colours=['red','green','blue','gold'];
  const panel=page.createElement('dialog');
  let fitDraw;
@@ -32131,7 +32307,7 @@ function showCoach(api){
    panel.innerHTML=`
     <div class="rae-head">
      <img alt="">
-     <div><span>${engine?'Pip':'Coach Rae'}${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
+     <div><span>${weapons?'Nia':engine?'Pip':'Coach Rae'}${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
       <h2 id="coach-title" tabindex="-1" autofocus>${title}</h2></div>
      ${stage==='added'?'':button('later','Later')}
     </div>${html}`;
@@ -32161,11 +32337,12 @@ function showCoach(api){
    const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red card':'2 red cards';
    const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
      'Take <b>Standard</b> or draw once for Standard or a stronger shield.':
+     weapons?'Take <b>Standard</b> or draw once. Your weapon could be '+chances(bag)+'.':
      engine?'Take <b>Standard</b> or draw one card. You might gain HP but lose AP, or gain AP but lose HP.':
      'Take <b>Standard</b> or draw once. Your shield could be '+chances(bag)+'.';
    const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of gold.</b> ${10-bag[3]} cards aren’t gold.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Finish to turn ${swap} gold for this draw only.</span></div>`:'';
-   screen('choose',engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
+   screen('choose',weapons?'Choose your Weapons':engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
     <div class="rae-rack">${parts.map(([name,hp,ap],i)=>`
      <button type="button" data-shield="${i}" style="--tier:${PTIER[i][1]}" aria-pressed="false"
       aria-label="Inspect ${name}, ${colours[i]}${bag[i]?'':', out of this draw'}, ${hp} health points, ${ap} attack points">
@@ -32174,7 +32351,7 @@ function showCoach(api){
       <strong>${name}</strong>${stats(i)}
      </button>`).join('')}</div>
     ${key}
-    <div class="rae-read" role="status">Tap a ${engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
+    <div class="rae-read" role="status">Tap a ${weapons?'weapon':engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
      <div>${offer}${bag[3]?' <strong>Gold wins the '+parts[3][0]+'.</strong>':''}</div>
     </div>
@@ -32186,7 +32363,7 @@ function showCoach(api){
        cards.forEach(other=>other.setAttribute('aria-pressed',String(other===card)));
        const delta=(a,b)=>a===b?'same':Math.abs(a-b)+(a>b?' more':' fewer');
        const [,hp,ap,info]=parts[i];
-       const detail=i===3&&!engine?'The strongest shield.':info;
+       const detail=i===3&&part==='Shield'?'The strongest shield.':info;
        const [,h,a]=parts[1];
        const compare=i===1?'Take Standard to get this one for sure.':`Compared with Standard, ${delta(hp,h)} HP and ${delta(ap,a)} AP.`;
        find('.rae-read').textContent=(bag[i]?detail:'This one is out of the draw.')+' '+compare;
@@ -32255,11 +32432,11 @@ function showCoach(api){
  }
  function installed({choice:{i},ship,count}){
    const [name]=parts[i];
-   screen('added',engine?'Engine added!':'Shield added!',`
+   screen('added',weapons?'Weapons added!':engine?'Engine added!':'Shield added!',`
     <div class="rae-result" style="--tier:${PTIER[i][1]}">
      <div class="rae-sky">${exhibitIcon(part,i)}</div>
      <strong>${name}</strong>${stats(i)}${key}
-     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! ${engine?'It powers your engine.':'It blocks rocks in space.'} All five parts help your ship in card battles.</div>
+     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! ${weapons?'Your cannons fire together.':engine?'It powers your engine.':'It blocks rocks in space.'} All five parts help your ship in card battles.</div>
      <div class="rae-count">${count} of 5 parts added</div>${button('done','Back to bay')}
     </div>`);
    find('.rae-ship').textContent=ship;
@@ -32314,6 +32491,8 @@ function engineAward(...args){
 }
 function weaponsAward(...args){
  return equipmentAward('Weapons','kisWeapons',{
+   drones:{what:'Weapons Coding',room:'Launch Bay',skill:'Tell odd and even numbers apart',
+     why:'For hitting the practice targets and letting our ships pass safely.'},
    racks:{what:'Ammo Count',room:'Weapons Bay',skill:'Find odd numbers and make pairs',
      why:'For packing one shot for each cannon in every row.',
      evidence:d=>({counts:d.counts.slice(),spares:d.add.slice(),tries:d.attempts.length,
@@ -32487,11 +32666,22 @@ function creditWeapons(){
  const charged=round?.phase==='charged';
  const trial=s.cannonTrial;
  const powered=trial&&Number.isInteger(trial.power)&&trial.power>=16&&trial.power<=20&&typeof trial.shown==='boolean';
- return weaponsCourse.credit({racks:racks.locked,target:charged||powered},
+ return weaponsCourse.credit({racks:racks.locked,target:charged||powered,drones:s.cannon?.open&&s.cannon.tested},
    {racks,target:charged?round:null});
 }
+function weaponsReport(){
+ const a=weaponsCourse.state();
+ if(a.added)return 'Your two cannons fire together to keep your ship straight.';
+ if(a.choice)return 'Tap your orange ship at the Arrival Dock to add your Weapons.';
+ if(weaponsCourse.count()===3)return 'Congratulations! See Nia in Weapons Bay to choose your Weapons.';
+ if(!S.done.racks)return 'Pack the ammo on the coloured racks in Weapons Bay.';
+ if(!S.done.target)return 'Power both cannons at the target wall in Weapons Bay.';
+ return 'Try Weapons Coding at the practice cannons in Launch Bay.';
+}
 function ammoClue(){
- if(S.done.target)return racks.locked?'Target Practice passed! '+modelClue():'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
+ if(weaponsCourse.count()===3)return weaponsReport();
+ if(S.done.target&&racks.locked)return (s.testedCannons?'The model flew straight! ':'')+weaponsReport();
+ if(S.done.target)return 'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
  if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.':'Meet Nia for Ammo Count. Tap the lights on the right for Target Practice.';
  return 'The ammo is packed. Tap the target wall on the right to power both cannons.';
 }
@@ -32540,12 +32730,18 @@ function missionText(){
  const weapons=weaponsCourse.count();
  if(!shield&&!engine&&!weapons)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · Weapons '+weapons+' of 3':'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
+ const w=weaponsCourse.state();
+ if(s.room==='launch'&&!S.done.drones)return s.cannon?.open?
+   'Tap the green V on the right to test both cannons.':
+   'Tap the padlock on the right to start Nia’s safety test.';
+ if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
+ if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. Tap your ship at the Arrival Dock to test them.';
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
@@ -32562,8 +32758,8 @@ function nextStep(){
  }
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n&&(s.metPip||plugs.started))return engineClue();
- if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
- if(b.added&&!shieldCourse.count())return '1 of 5 parts added. '+rescueClue();
+ if(a.added&&!n)return a.count+' of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
+ if(b.added&&!shieldCourse.count())return b.count+' of 5 parts added. '+rescueClue();
  if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
  if(shieldCourse.count())return shieldClue();
  return rescueClue();
@@ -32574,6 +32770,13 @@ function shieldClue(){
  if(!S.done.battle&&!S.done.grid)return 'In Shield Bay, look for the screen with rocks and the grid of lights.';
  if(!S.done.battle)return 'Can you stop the rocks? Look for the rock screen in Shield Bay.';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
+}
+function weaponsNews(n){
+ const unseen=task=>S.cards.some(c=>c.task===task&&c.unseen);
+ if(n===3)return (unseen('drones')?'You earned the Weapons Coding battle card! ':'You earned a battle card! ')+weaponsReport();
+ if(unseen('drones'))return 'You passed Weapons Coding and earned a battle card! '+weaponsReport();
+ if(unseen('target'))return 'You passed Target Practice and earned a battle card!';
+ return 'You earned a battle card for packing the ammo!';
 }
 function announceAward(){
  if(!S.kisShield?.notice&&!S.kisEngine?.notice&&!S.kisWeapons?.notice)return;
@@ -32589,8 +32792,7 @@ function announceAward(){
  const part=weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const targetCard=S.cards.some(c=>c.task==='target'&&c.unseen);
- const news=weapons?(targetCard?'You passed Target Practice and earned a battle card!':'You earned a battle card for packing the ammo!'):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
@@ -32635,7 +32837,7 @@ function courseEntry(box){
  for(const [course,title,report,clue] of [
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
-   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',null,()=>[S.done.racks&&'Ammo Count',S.done.target&&'Target Practice'].filter(Boolean).join(' and ')+' complete in Weapons Bay.']]:[])
+   ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -32644,7 +32846,7 @@ function courseEntry(box){
    const heading=window.document.createElement('strong');
    heading.textContent=title+' · '+(a.added?'On your ship':n+' of 3 tasks complete');
    copy.append(heading,window.document.createElement('br'));
-   copy.append(a.choice?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
+   copy.append(a.choice||course===weaponsCourse?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
    row.append(copy);list.append(row);
  }
  box.append(list);
