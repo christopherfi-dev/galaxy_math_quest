@@ -10,7 +10,7 @@ function creditAmmo(){
  return weaponsCourse.credit({racks:racks.locked},{racks});
 }
 function ammoClue(){
- if(!racks.locked)return racks.started?'Tap the coloured racks left of the door to finish packing the ammo.':'Talk to Nia by the model ship. She needs help packing ammo.';
+ if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack one shot for each cannon in every row.':'Talk to Nia by the model ship. She needs help packing ammo.';
  return s.cannonTrial?'The ammo is packed. Test both cannons on the model ship.':'The ammo is packed. The target wall on the right can power both cannons.';
 }
 function creditEngine(){

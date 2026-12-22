@@ -1958,7 +1958,9 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #rackDesk .supplyRack[aria-pressed=true]{background:#12334d;border-color:#abdfff}
 #rackDesk .supplyRack svg{width:85%;display:block;max-height:255px;aspect-ratio:64/162}
 #rackDesk .rackKeys{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:15px 0 7px}
-#rackDesk .rackReply{min-height:7.8em}
+/* Keep Help and a retry together without moving the racks. */
+#rackDesk .rackReply{min-height:5em}
+@media(max-width:710px){#rackDesk .rackReply{min-height:7.8em}}
 #rackDesk .rackReply[hidden]{display:none}
 @media(max-height:700px){
  #rackDesk .supplyRack svg{max-height:26dvh}
@@ -29996,9 +29998,9 @@ const cast={
    ['What are the pipes for?', ()=>GMQHeat.cool(scan)?'“Feel that? The water cooled all four pipes. Thanks!”':'“The engine gets hot. Water in the pipes cools it.”']],
    memory:()=>s.newPhoto?'“My old helmet still fits. Just! Bea caught me trying to get it off.”':'“That’s me in a helmet. I fixed our ship with a spoon from Jo’s kitchen.”'},
  weapons:{name:'Nia',look:3,x:1300,answers:[
-   ['Where’s the ammo?', '“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”'],
+   ['Where’s the ammo?', ()=>racks.locked?'“You packed it on the racks left of the door. Tap them to see your pairs.”':'“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”'],
    ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
-   ['Why a model?', '“We can try things here without hurting a real ship. The counters on the racks are for practice. The target wall powers the model.”'],
+   ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
    ['What else needs testing?',()=>s.cannon?.tested?'“I got your results from Launch Bay. Two gold stars! You hit both targets. Thanks, Cadet!”':
      s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
      '“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”'],
@@ -30120,6 +30122,7 @@ function greet(){
    if(s.seenPhoto&&crew.memory)answers.push([s.newPhoto?'Our new photo':'The old photo',crew.memory]);
    if(mouth()==='engine')return visitPip(answers);
    if(mouth()==='weapons'){
+     if(!s.metNia){s.metNia=true;save();drawStatus()}
      const ask=()=>{
        const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
          ['Ask Nia again',ask],['Leave',()=>{}]
@@ -32444,7 +32447,7 @@ function creditAmmo(){
  return weaponsCourse.credit({racks:racks.locked},{racks});
 }
 function ammoClue(){
- if(!racks.locked)return racks.started?'Tap the coloured racks left of the door to finish packing the ammo.':'Talk to Nia by the model ship. She needs help packing ammo.';
+ if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack one shot for each cannon in every row.':'Talk to Nia by the model ship. She needs help packing ammo.';
  return s.cannonTrial?'The ammo is packed. Test both cannons on the model ship.':'The ammo is packed. The target wall on the right can power both cannons.';
 }
 function creditEngine(){

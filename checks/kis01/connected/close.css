@@ -100,7 +100,9 @@
 #rackDesk .supplyRack[aria-pressed=true]{background:#12334d;border-color:#abdfff}
 #rackDesk .supplyRack svg{width:85%;display:block;max-height:255px;aspect-ratio:64/162}
 #rackDesk .rackKeys{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:15px 0 7px}
-#rackDesk .rackReply{min-height:7.8em}
+/* Keep Help and a retry together without moving the racks. */
+#rackDesk .rackReply{min-height:5em}
+@media(max-width:710px){#rackDesk .rackReply{min-height:7.8em}}
 #rackDesk .rackReply[hidden]{display:none}
 @media(max-height:700px){
  #rackDesk .supplyRack svg{max-height:26dvh}
