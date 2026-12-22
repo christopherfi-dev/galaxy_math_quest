@@ -5,8 +5,9 @@
 22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with Shuttle 3.
-- KIS-01 Purpose and route, KIS-02 return after interruption, [KIS-03 sharing 35 units](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
+- KIS-01 Purpose and route, KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
+- [KIS-03 and KIS-10 · Shuttle 3 shield test](#shuttle-3-shield-test) awaits Marc’s replay.
 
 ## Earlier Tally record
 
@@ -1318,3 +1319,11 @@ In the first check, a radio label stayed visible outside the call and caused ove
 A fresh AI player used screenshots and taps at 390 × 844. They chose a cadet and tapped the ship after reading the dock clue. They saw 55 across five sections, moved energy to the weak section, called the pilot and requested 30 to reach 85. They entered 6 per section, tested the shield and saw 1 of 3 at the dock. No help or wrong answer. The player initially missed Help Shuttle 3 when the reading cue disappeared. Reserved that space in the KIS guest. [Retest](../kis01/archive/2026-12-22-radio/button.log) found identical button bounds and reached the pilot by tapping the original position. No pupil or physical device check.
 
 [Source 99a6d34](https://github.com/christopherfi-dev/galaxy_math_quest/commit/99a6d34033551ab7b039d9335459989395e2b9ae) · [Pages a285cff](https://github.com/christopherfi-dev/galaxy_math_quest/commit/a285cff77e0cb845dc3a01c07975192531d9a492) · [Live check](../kis01/archive/2026-12-22-radio/live.log). Only docs/kis-dev/index.html changed on Pages. In a fresh 390 × 844 guest the Help Shuttle 3 button stayed in place, [65 units](../kis01/archive/2026-12-22-radio/live-total.jpg) matched the sections, and the [pilot](../kis01/archive/2026-12-22-radio/live-radio.jpg) asked for 85. Old saves already at the sharing step need a separate fresh guest to replay the call.
+
+### Shuttle 3 shield test
+
+**22 December 2026 · KIS-03 and KIS-10 · Open.** Marc tried the radio version. The old test showed the safe result immediately and sent five small rocks almost together. A child could miss which sections held. The [new test](../kis01/archive/README.md#22-december-2026--shuttle-3-shield-test) shows one hit on each section, a bounce, a running count and a tick. Only after the fifth hit does the safe message appear. With reduced motion the ticks and count advance without flying rocks. The card is earned at full power. The test is optional.
+
+**KIS-02.** Checked leaving during a replay, returning and keeping the original card. Reloading a finished test keeps the five ticks. The animation adds no saved fields.
+
+Tried an incorrect section, zero extra units, entering the full amount instead of the extra share, help and reload on all six repairs. Watched individual impacts at 390 × 844, 844 × 390 and 320 × 568, and checked reduced motion at 390 × 844. The full guest passed Test shield and Test again. The first draft of the browser check waited for a nonexistent testing phase. The corrected check observes the flying rocks and waits for the button to become available again. No new phase is stored.

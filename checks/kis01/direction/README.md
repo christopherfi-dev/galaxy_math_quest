@@ -96,3 +96,5 @@ On sharing the repair energy, Marc asked “was it unexplained?” and whether e
 ## Why full power comes next · 22 December 2026
 
 Marc asked, “So did it explain clearly why she was doing that step?” and wanted “two steps” with a chance to tell someone the repair worked. “Change it now with the radio call.” Make the starting total clear so a child can use it without adding all five numbers. The child repairs the gap and reports back. The pilot needs full power to get past the rocks. Only then does the child request the missing energy and share it equally. Use the numbers on that shield. Both steps belong to Shuttle 3.
+
+“Ok. That was good. Except when we tested shield, there should be some sort animation show the different rocks in different parts of the shield.” The test should let the child see what the equal shares did. Show a rock reaching each section before saying the shuttle is safe.

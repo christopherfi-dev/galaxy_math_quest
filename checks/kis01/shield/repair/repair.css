@@ -64,7 +64,6 @@
 #closeLook .sr-jumps,#closeLook .sr-fives,#closeLook .sr-result{display:flex;justify-content:space-evenly;gap:5px;align-items:center;border:1px solid #416482;border-radius:13px;background:#071c34;padding:15px 6px;color:#96f6e2}
 #closeLook .sr-jumps b{border-bottom:2px solid #eeb257;color:#ffda91}
 #closeLook .sr-fives span{border-radius:50%;padding:6px;background:#22506a}
-#closeLook .sr-impact,#closeLook .sr-bounce{opacity:0;pointer-events:none}
 #closeLook .sr-stock{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#0b2038;font-size:clamp(17px,2.1vw,22px)}
 #closeLook .sr-stock strong{color:#ffe079;font-size:1.22em;font-variant-numeric:tabular-nums}
 #closeLook .sr .sr-gauge[hidden]{display:none}
@@ -80,11 +79,7 @@
 #closeLook .sr .sr-actions:has(.sr-exit[hidden]):has(.sr-main[hidden]){display:none}
 @media(prefers-reduced-motion:no-preference){
  #closeLook .sr-gauge i{transition:width .6s ease}
- #closeLook .sr-impact{animation:srStrike .86s ease-in both}
- #closeLook .sr-bounce{animation:srGlow .5s ease-out both}
  #closeLook .sr-charge .sr-sector{animation:srCharge .65s ease-out both}
- @keyframes srStrike{0%{opacity:0;transform:translateY(-65px)}28%{opacity:1;transform:translateY(1px)}55%{opacity:1;transform:translate(16px,-17px)}100%{opacity:0;transform:translate(48px,-70px)}}
- @keyframes srGlow{0%,100%{opacity:0}35%{opacity:1}}
  @keyframes srCharge{0%{opacity:.45}60%{filter:brightness(1.55)}100%{opacity:1}}
 }
 @media(max-width:740px),(max-aspect-ratio:9/10){

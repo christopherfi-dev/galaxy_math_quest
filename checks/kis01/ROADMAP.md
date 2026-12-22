@@ -19,7 +19,7 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Shuttle 3 only.** At the Arrival Dock, tap your ship, choose **Help Shuttle 3** and then **Repair shield**. If your save is already past the repair, use a fresh private tab to hear the pilot and keep your usual progress. Awaiting Marc’s replay.
+**Shuttle 3 only.** Marc tried the pilot call and asked to see the rocks hit different sections. At the Arrival Dock tap your ship → **Check Shuttle 3** → **Check shield** → **Test again**. If you haven’t tested it yet, choose **Test shield**. On a new guest, use **Help Shuttle 3** → **Repair shield** first. Awaiting Marc’s replay of the test.
 
 ## Marc's try list
 
@@ -27,7 +27,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 
 | Part | Task | Where | Marc's comments so far | Marc says OK |
 |---|---|---|---|---|
-| Shield | Shuttle 3 shield | Arrival Dock | "That one is okay." Asked for clearer steps, and tap or type. On the 35-unit step, “was it unexplained?” and “Are you putting that delay on each message students cannot just tap tap tap?” “Change it now with the radio call.” Make the starting total clear and explain why the shield still needs power. [KIS-03](../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) | |
+| Shield | Shuttle 3 shield | Arrival Dock | "That one is okay." Asked for clearer steps, and tap or type. On the 35-unit step, “was it unexplained?” and “Are you putting that delay on each message students cannot just tap tap tap?” “Change it now with the radio call.” Make the starting total clear and explain why the shield still needs power. “Ok. That was good. Except when we tested shield, there should be some sort animation show the different rocks in different parts of the shield.” [KIS-03](../tally07/REVIEW_LOG.md#kis-03--when-the-repair-energy-arrives) | |
 | Shield | Asteroid Field | Shield Bay | None found | |
 | Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | |
 | Engine | Engine Plugs | Engine Bay | None found | |

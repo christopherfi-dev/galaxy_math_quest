@@ -4,7 +4,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const each=left/R.sections, extra=missing/R.sections, limit=full/R.sections;
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis;
- let help=false,readingTimer;
+ let help=false,readingTimer,cancelTest;
  const radioPhase=()=>state.phase==='report'||state.phase==='radio';
  const stop=()=>audio?.cancel();
  const wording={
@@ -127,10 +127,27 @@ function mountRepair(root,state,{write,leave,replay,check}){
    }
    else if(state.phase==='balance')R.undo(state);
    else if(prev==='tested'&&replay)return replay();
-   else if(R.complete(state))R.test(state);
+   else if(R.complete(state)){
+     // The repair has already earned the card. Keep the test optional,
+     // and only report the result once all five rocks have been stopped.
+     main.disabled=true;main.textContent='Testing…';
+     $('.sr-context').textContent='Rocks are heading for Shuttle 3!';
+     $('h3').textContent='Watch each section of the shield.';
+     msg.textContent='';
+     $('.sr-scene').innerHTML=repairPicture(state,'test');
+     cancelTest=runShieldTest($('.sr-dial'),n=>{
+       msg.textContent=n+' of 5 rocks stopped.';
+     },()=>{
+       cancelTest=null;
+       R.test(state);
+       if(prev!==state.phase)write(state,true);
+       draw();
+     });
+     return;
+   }
    write(state,prev!==state.phase);
    if(prev===state.phase&&R.entry(state)){note();return}
-   draw(state.phase==='tested'?'test':state.phase==='fixed'?'send':'');
+   draw(state.phase==='fixed'?'send':'');
  }
  main.onclick=act;
  function select(i){
@@ -248,7 +265,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
        (phase==='fixed'?`5 × ${extra} = ${missing}</span><span>${each} + ${extra} = ${limit}`:`${each} + ${extra} = ${limit}</span><span>5 × ${limit} = ${full}`)+'</span></div>';
      note();
    }
-   if(action==='test')msg.textContent='All five sections stopped the rocks.';
+   if(phase==='tested')msg.textContent='All five sections stopped the rocks.';
  }
  root.onkeydown=e=>{
    if(help||!R.entry(state))return;
@@ -260,5 +277,5 @@ function mountRepair(root,state,{write,leave,replay,check}){
  };
  draw();
  requestAnimationFrame(()=>{if(root.isConnected)root.focus({preventScroll:true})});
- return ()=>{clearTimeout(readingTimer);stop()};
+ return ()=>{clearTimeout(readingTimer);cancelTest?.();stop()};
 }

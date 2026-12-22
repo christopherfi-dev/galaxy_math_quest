@@ -4,6 +4,24 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Shuttle 3 shield test
+
+Started at a384060. Marc wanted to see the effect of spreading energy around the whole shield. The [previous guest](2026-12-22-radio/KIS-Cadet.html) showed the result before the hits were clear. In the [new guest](2026-12-22-shield-test/KIS-Cadet.html) choose **Test shield** or **Test again** to watch the [approach](2026-12-22-shield-test/390-approach.jpg), [first hit](2026-12-22-shield-test/390-hit-1.jpg), [second hit](2026-12-22-shield-test/390-hit-2.jpg), [rebound](2026-12-22-shield-test/390-rebound.jpg), [third](2026-12-22-shield-test/390-hit-3.jpg), [fourth](2026-12-22-shield-test/390-hit-4.jpg), [last](2026-12-22-shield-test/844-hit-5.jpg) and [safe result](2026-12-22-shield-test/offline-held.jpg). The panel checks use 85 units. The complete guest can draw other totals.
+
+From checks/kis01, use Python Playwright and Chromium in a disposable checkout of the source revision.
+
+```sh
+a=archive/2026-12-22-shield-test
+python3 -B "$a/build.py"
+python3 -B "$a/live.py"
+python3 -B shield/repair/impact_check.py "$a/frames"
+python3 -B shield/repair/check_variants.py
+node --test shield/repair/model.test.js connected/shield-award.test.js
+python3 -B connected/check.py "$a/KIS-Cadet.html" shuttle --width 390
+```
+
+[Five impacts, sizes and reduced motion](2026-12-22-shield-test/impacts.log) · [Six repairs, mistakes and help](2026-12-22-shield-test/variants.log) · [Model and awards](2026-12-22-shield-test/model.log) · [Interrupted replay](2026-12-22-shield-test/walk.log) · [Full guest and repeat](2026-12-22-shield-test/offline.log)
+
 ## 22 December 2026 · Shuttle 3 radio call
 
 Started at 690d2f6. Marc wants the cadet to know the starting total and why the pilot asks for more energy. The previous [guest](2026-12-22-repairs/KIS-Cadet.html) went straight from balancing to a number entry. The [updated guest](2026-12-22-radio/KIS-Cadet.html) keeps the [total](2026-12-22-radio/390-balance.jpg) visible, then pauses for [the report](2026-12-22-radio/390-report.jpg) and [the pilot](2026-12-22-radio/390-radio.jpg). Compare [asking for energy](2026-12-22-radio/390-order.jpg) and [sharing it](2026-12-22-radio/390-after-35.jpg). The part, credit and draw rules stay the same. Marc's replay is pending.

@@ -69,7 +69,7 @@ def check(browser,opts,w,h):
             left(0);snap('matched')
             assert p.locator('.sr-dial').bounding_box()==first
             action();assert phase()=='fixed' and levels()==[19]*5
-            action();assert phase()=='tested';action()
+            action();p.locator('.sr[data-step=tested]').wait_for(timeout=15000);action()
             assert phase()=='share'
         else:
             button('Enter a number');number(7);action()
@@ -123,7 +123,7 @@ def check(browser,opts,w,h):
     number(7);action();p.wait_for_timeout(690)
     assert phase()=='fixed' and levels()==[19]*5 and p.locator('.sr-gauge b').inner_text()=='95'
     assert '5 × 7 = 35' in p.locator('.sr-result').inner_text()
-    snap('fixed');action();p.wait_for_timeout(375);snap('tested')
+    snap('fixed');action();p.locator('.sr[data-step=tested]').wait_for(timeout=15000);snap('tested')
     p.reload();assert phase()=='tested' and levels()==[19]*5
     action();assert phase()=='find' and sum(levels())==60
     print('PASS repair, test, reload and replay',w,h)

@@ -489,6 +489,7 @@ def play(p,opts):
                 print('PASS repair credit persisted without tapping Test shield')
             else:
                 btn('Test shield')
+                p.locator('.sr[data-step=tested]').wait_for()
                 check('rehearsal.story.shuttleRepair.phase==="tested"')
                 photo('shuttle-tested');progress(jobs.index('calib')+1)
             go('shield');station('battle')
@@ -670,7 +671,17 @@ def play(p,opts):
             btn('Send energy');stage('fixed')
             assert state()['levels']==[full]*5 and state()['reserve']==0
             print('PASS saved dots, one delivery via', 'tapping' if opts.width==390 else 'number')
-            btn('Test shield');stage('tested');btn('Back to dock');reward()
+            cards=e('S.cards.map(c=>c.id)')
+            btn('Test shield')
+            p.locator('.sr[data-step=tested]').wait_for()
+            stage('tested')
+            assert p.locator('.sr-pass').count()==5
+            btn('Test again')
+            assert p.locator('.sr-main').is_disabled()
+            assert 'Shuttle 3 is safe' not in p.locator('.sr').inner_text()
+            btn('Back to dock');reward()
+            assert e('S.cards.map(c=>c.id)')==cards
+            print('PASS five sections, exit during replay, same award')
             check('S.cards.length===1&&S.cards[0].task==="calib"&&S.log.length===1')
             before[3]=e('S.cards')
             touch('jo');btn('How can I fly my ship?');btn('What about my shield?')

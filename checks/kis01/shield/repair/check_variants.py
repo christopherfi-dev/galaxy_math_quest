@@ -64,6 +64,7 @@ def check(page, initial, full, offset):
     button('Send energy')
     assert f'5 × {needed//5} = {needed}' in words()
     button('Test shield')
+    page.locator('.sr[data-step=tested]').wait_for(timeout=15000)
     assert f'5 × {full//5} = {full}' in words()
     page.reload()
     assert phase()=='tested'

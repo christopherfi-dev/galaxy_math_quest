@@ -41,8 +41,8 @@ The introduction to the game. Earth needs children because they imagine things a
 
 **The order from here**
 
-1. Tidy the KIS notes (see "Keep GitHub clear").
-2. Fix KIS-05, KIS-06, KIS-07 and KIS-09. KIS-05 first: it hides a card the child has earned.
+1. KIS notes tidied. Keep them up to date.
+2. KIS-05, KIS-06, KIS-07 and KIS-09 have development fixes. Check them as I play.
 3. I play the six Shield and Engine tasks again, one at a time, and tell you what to change.
 4. Weapons.
 5. Navigation.
@@ -112,4 +112,4 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 **Start now**
 
-Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Then do steps 1 and 2 and stop so I can play.
+Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. Stay on Shuttle 3 in step 3. I tried the radio call and asked to see rocks hit the different parts of the shield. Check my latest reply and try list before moving on.
