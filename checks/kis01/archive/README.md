@@ -4,6 +4,16 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Weapons Coding after passing
+
+[Marc’s report](../direction/README.md#weapons-coding-after-passing--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#weapons-coding-after-passing) · [Older guest](2026-12-22-coding/KIS-Cadet.html) · [Revised guest](2026-12-22-coding-finish/KIS-Cadet.html) at [8e2f2323](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8e2f2323ef43967c063f3fdafd5d94073b8f26b6)
+
+- The cadet finishes each group with a [large button](2026-12-22-coding-finish/wall/next.jpg). The [sixth group](2026-12-22-coding-finish/final/last-390.jpg) leads directly to [the two stars](2026-12-22-coding-finish/final/passed-390.jpg) and the card. No extra shot. A [previously unlocked group test](2026-12-22-coding-finish/saved/old-unlock.jpg) also [received credit](2026-12-22-coding-finish/upgrade.log).
+- [First draft](https://github.com/christopherfi-dev/galaxy_math_quest/commit/fab01cad78f3cd8380c4c3e3db140e24e68fc2e0) · [Independent AI visit](2026-12-22-coding-finish/visit/observations.md) · [Timed groups](2026-12-22-coding-finish/tablet.log) · [Phone and iPad sizes](2026-12-22-coding-finish/test.log) · [Earlier cards, parts and draw](2026-12-22-coding-finish/return.log). The visitor wondered whether the padlock meant the task was closed.
+- [65d0d686](https://github.com/christopherfi-dev/galaxy_math_quest/commit/65d0d6860fd60d8a9d5a8bc443d795117be0724d) separates the type of code from each count. [Timed retest](2026-12-22-coding-finish/retest.log) · [Layout, timeout and replay](2026-12-22-coding-finish/final.log). The release adds a [play symbol](2026-12-22-coding-finish/wall/launch.jpg) and a matching message. [Touch test from that button through the card](2026-12-22-coding-finish/wall.log) · [71 checks](2026-12-22-coding-finish/unit.log).
+- Run [build.py](2026-12-22-coding-finish/build.py), then [wall.py](2026-12-22-coding-finish/wall.py), [test.py](2026-12-22-coding-finish/test.py) with `--final` or `--old`, and [return.py](2026-12-22-coding-finish/return.py). For moving targets run `python -B connected/check.py archive/2026-12-22-coding-finish/KIS-Cadet.html cannons --width 1024` from `checks/kis01`.
+- [Pages revision 195a01d](https://github.com/christopherfi-dev/galaxy_math_quest/commit/195a01dee63587a901d23ef25f1fdec8865235a8) · [Deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51017422791) · [Byte match and offline phone launch](2026-12-22-coding-finish/route.log). Only the development guest changed. Direct HTTP access to the live site was blocked from the workspace.
+
 ## 22 December 2026 · Weapons Coding
 
 [Previous guest](2026-12-22-target/KIS-Cadet.html) · [Nia’s safety test](2026-12-22-coding/KIS-Cadet.html) at [72248703](https://github.com/christopherfi-dev/galaxy_math_quest/commit/7224870385cc1ecde8f2c1d2953c5ce41ccb1457) · [Marc’s report](../direction/README.md#target-practice-approval-and-weapons-coding--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#weapons-coding-in-launch-bay)
