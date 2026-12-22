@@ -9,7 +9,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc played Engine Plugs and Heat Scan. Check his follow-up on Pip and the water comparison. Star Map is the third Engine task. Stop for Marc before changing it.
+2. Marc played all three Engine tasks. Stay on Star Map while Marc decides what the third job should prove.
 3. Weapons, then Navigation, then Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. Revisit optional stories and add more secrets with cards.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -18,6 +18,8 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 Other room paintings can run alongside this work. Keep one Gemini ZIP per batch in Drive and GitHub.
 
 ## Now playing
+
+**Star Map is under discussion.** Marc landed with 37 drops. [What was he trying to teach?](direction/README.md#what-engine-was-testing--22-december-2026) · [Open problem](../tally07/REVIEW_LOG.md#why-does-pip-need-a-star-map). One option is to count fuel cells by value to set an engine gauge. Navigation would keep route planning and refuelling. No change chosen.
 
 **Pip and Heat Scan follow-up.** Try asking Pip two questions in Engine Bay, then ask the first one again. The shapes are on the left and the pipes are on the right. Tap the pipes and choose **Look back** to compare hot spots and drops after the extra test. [Phone report](../tally07/REVIEW_LOG.md#pip-and-heat-scan-on-the-phone).
 
@@ -44,7 +46,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | “They all three are good.” · Confirmed 22 Dec |
 | Engine | Engine Plugs | Engine Bay | “These 2 tasks seem ok.” “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” | |
 | Engine | Heat Scan | Engine Bay | “These 2 tasks seem ok.” “Jets needed 12 more spots than pumps.” “I don’t understand what’s happening there. The math is fun. It’s fine. I don’t know what that wording means.” | |
-| Engine | Star Map | Survey Room | “Where’s the third task” Directions given. No play report yet. | |
+| Engine | Star Map | Survey Room | “Where’s the third task” Reached home, 3 of 3. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “what was I trying to do with those tasks?” | |
 | Weapons | Ammo Count | Weapons Bay | None found | |
 | Weapons | Target Practice | Weapons Bay | His design. None found since it was built. | |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | His odd-number idea. None found since it was built. | |

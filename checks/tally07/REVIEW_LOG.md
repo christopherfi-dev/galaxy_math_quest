@@ -7,7 +7,7 @@
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
-- **Current phone check** [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone). Marc played [Engine Plugs](#engine-plugs-on-the-phone) and Heat Scan. Star Map directions requested.
+- **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Marc reached home. KIS-01 and KIS-10 remain open. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
 
 ## Earlier Tally record
 
@@ -1391,3 +1391,9 @@ The extra test left “What happened to the number of drops?” on a finished ta
 A fresh AI player at 390 × 625 asked two questions, cooled the pipes, explained both differences and identified the route to Survey. They selected 8 by tapping just above 7 and had to scroll for the end of the reward message. Clarified where to tap and shortened the message. The visible directions also stayed on Engine Bay after walking, even though the menu was correct. Updating both on arrival fixed that mismatch. The touch replay reached **Try a flight** and stopped there. Two cards survived the return. The tablet run covered wrong answers, help and resuming. Physical device retest remains with Marc.
 
 [Development 9991a2e](https://github.com/christopherfi-dev/galaxy_math_quest/commit/9991a2e793801d5f2208392b803147b534a3a2b5) · [Play 09ec600](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=09ec600). The deployed file matched the archive byte for byte. A clean Chromium guest at 390 × 640 walked from the dock to Engine Bay and used Heat Scan Help. A separate fresh start confirmed the left panel directions on both readings.
+
+### Why does Pip need a Star Map?
+
+**22 December 2026 · KIS-01 and KIS-10 · Open for Marc’s decision.** Marc’s phone play on the Pip follow-up reached the third landing. Pip mentions a test flight in the greeting. The pipes reply says they are cool and the follow-up question gives directions. The screen in Survey introduces the exact water requirement. Pip never explains why a safe engine should land with no water left. The first keypad and final return control are partly below the visible area in the phone captures.
+
+The [earlier task](../../reference/gmq-site-2023/pages/space-station-tasks__engine-core__1-3-star-map.txt) required selecting and counting the right objects. [Star Map](../kis01/survey/README.md) now prints the terms in order. A child can add them without reading the map. [Navigation](../kis01/navigation/fuel/README.md) already tests comparing routes and tracking fuel. Marc asked what Engine was meant to teach. No game change or approval recorded.

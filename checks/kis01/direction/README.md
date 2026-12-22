@@ -134,3 +134,9 @@ Marc returned to the screen idea. “Can you make the glowing monitor and have J
 - “We are already there..” “Second time reading. It’s covered” “Each prompt in conversation is one shot and leaves the talk. No option to ask more questions.” Give directions from where the cadet stands. Let the child read an answer again or stay with Pip to ask something else.
 - “Jets needed 12 more spots than pumps.” “The math is fun. It’s fine. I don’t know what that wording means.” Show the hot spots and the drops of water together. The extra test changes how much water each spot needs. It does not add spots.
 - “Where’s the third task” Once the plugs fit and the pipes are cool, Pip should explain why the engine needs a test flight and point the cadet through the Dining Hall to the Star Map in the Survey Room.
+
+## What Engine was testing · 22 December 2026
+
+Marc reached the Star Map landing. “Pip never tells us this? Abt the task.” “Why are we not doing how much fuel we need?” “And I’m not saying the 2023 tasks are the best of the gospel but what was I trying to do with those tasks?”
+
+The [original station introduction](../../../reference/gmq-site-2023/pages/space-station-tasks.txt) names counting and number recognition for Engine, addition and subtraction for Navigation. The cadet proves they can command a ship by recovering its parts. The [Star Mapping task](../../../reference/gmq-site-2023/pages/space-station-tasks__engine-core__1-3-star-map.txt) asked the child to count each kind on a path and use the star values for a start code. Today the game supplies the entire addition. The purpose of the third task is open. Marc has not chosen a replacement.
