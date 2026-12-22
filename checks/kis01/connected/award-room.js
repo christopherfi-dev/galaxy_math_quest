@@ -9,11 +9,58 @@ const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
 const powerCourse=powerAward(S,pvBag,storeShip,Math.random,trainingPack);
 function creditPower(){
- // GMQBridge validates both saved boards before recovery. A visit alone counts for nothing.
- powerCourse.credit({board:circuit?.solved===2},{board:circuit});
+ // Restore functions validate the recorded work. A practice swap or a
+ // partly filled tray cannot earn the mark, even after leaving the room.
+ const completed={board:circuit?.solved===2,alloc:powerPlan.done&&!!radioCrew.reply,blocks:spare.stage===6};
+ powerCourse.credit(completed,{board:circuit,alloc:{practice:powerPlan,radio:radioCrew},blocks:spare});
 }
 function powerReport(){
- return S.done.board?'Both rows are lit. The pilot landed safely.':landingStatus[circuit?.solved||0];
+ const a=powerCourse.state();
+ if(a.added)return 'Your Power Module keeps the lights and radio on.';
+ if(a.choice)return 'Tap your orange ship at Arrival Dock to add your Power Module.';
+ if(powerCourse.count()===3)return 'Talk to Lamp Bot in Power Bay to choose your Power Module.';
+ return [S.done.board?'The pilot landed safely.':'',S.done.alloc?'Earth heard the radio call.':'',S.done.blocks?'Both air systems work.':''].filter(Boolean).join(' ');
+}
+function powerStep(){
+ const a=powerCourse.state();
+ if(a.added)return powerReport();
+ if(a.choice)return 'Go up to Navigation Bay, then left to Arrival Dock. Tap your ship.';
+ if(powerCourse.count()===3)return powerReport();
+ if(spare.stage>0&&spare.stage<6)return 'Tap the fan on the right to finish testing the spare batteries.';
+ if(!S.done.board)return (circuit?.solved?'One row is lit.':'A pilot can’t see the runway.')+' Tap the wire board on the left to '+(circuit?.solved?'light the other side.':'light both sides.');
+ if(!S.done.alloc)return 'Tap the yellow robot screen by the door to help the robots call Earth.';
+ return 'Tap the fan on the right. Can the spare batteries keep air moving?';
+}
+function powerFinish(box,task){
+ const n=powerCourse.count(),doc=window.document;
+ const result=doc.createElement('div');
+ result.className='powerResult';
+ result.textContent='Power · '+n+' of 3 tasks complete'+(n===3?'! '+powerReport():'');
+ box.append(result);
+ if(!S.cards.some(c=>c.task===task&&c.unseen))return;
+ const collect=doc.createElement('button');
+ collect.className='collectPower gold';collect.textContent='Collect my battle card';
+ collect.onclick=()=>{powerCourse.acknowledge();closeLook()};
+ box.append(collect);
+}
+function visitLamp(){
+ const a=powerCourse.state();
+ const ask=()=>{
+   const more=[['Ask again',ask],['Leave',()=>{}]];
+   const answer=text=>()=>salSays('Lamp Bot says, “'+text+'”',more);
+   const actions=[];
+   if(powerCourse.count()===3){
+     const offer=()=>offerPart(powerCourse,roomArt.lampBot,powerReport,!!a.added);
+     if(!a.added)actions.push([a.choice?'See my Power Module':'Choose my Power Module',offer,true]);
+     else if(a.choice.how==='draw')actions.push(['Watch again',offer]);
+   }
+   const message=powerCourse.count()===3&&!a.choice?'Congratulations! You lit the runway, called Earth and kept the air moving. Choose your Power Module.':powerStep();
+   salSays('Lamp Bot says, “'+message+'”',[...actions,
+     ['Why spare batteries?',answer('If the main power fails, life support needs spare power to clean our air. The pumps move that air around the ship.')],
+     ['How do I help?',answer(S.done.blocks?'You started both systems. The moving ribbon shows air is flowing.':'Tap the fan on the right. Read the numbers on the batteries. I’ll pack the tray and you can help me finish it.')],
+     ['Leave',()=>{}]]);
+ };
+ ask();
 }
 function creditNavigation(){
  // An open passage alone is not a shipment. Check the actual saved crates.
@@ -129,10 +176,14 @@ function missionText(){
  return totals+'. '+nextStep();
 }
 function nextStep(){
- if(s.room==='power'){
-   if(S.done.board)return powerReport()+' Tap the wire board on the left to look back.';
-   return (circuit?.solved?'One row is lit.':'A pilot can’t see the runway.')+' Tap the wire board on the left to '+(circuit?.solved?'light the other side.':'light both sides.');
+ if(s.room==='power')return powerStep();
+ const module=powerCourse.state();
+ if(module.added&&module.count===5)return 'All five parts are fitted! Your ship has power.';
+ if(module.choice&&!module.added){
+   if(s.room==='dock')return powerReport();
+   if(s.room==='nav')return 'Go left to Arrival Dock. Tap your ship to add the Power Module.';
  }
+ if(powerCourse.count()===3&&!module.choice&&['nav','dock'].includes(s.room))return powerReport();
  if(s.room==='nav'){
    // A pilot walking back from Launch Bay still needs directions to Nia.
    if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
@@ -202,7 +253,7 @@ function announceAward(){
  const part=power?'Power':nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=power?'Circuit Connection passed! '+powerReport()+(S.cards.some(c=>c.task==='board'&&c.unseen)?' You earned a battle card!':''):nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=power?(n===3?'Congratulations! ':'')+powerReport():nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.

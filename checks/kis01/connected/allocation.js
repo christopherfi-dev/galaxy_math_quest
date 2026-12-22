@@ -30,11 +30,12 @@ function inspectAllocation(){
      say('Battery swap');
      const view=mountSwap(panel(),d,()=>{
        save();drawFurniture('power',host.engine.roomEls.ks_power);
-     },radioCrew);
+       if(radioCrew.reply){creditPower();drawStatus()}
+     },radioCrew,box=>powerFinish(box,'alloc'));
      powerBenchView={stop(){
        view.stop();powerBenchView=null;
        const now=allocationStatus();
-       if(now!==before)tSay(now);
+       if(!radioCrew.reply&&now!==before)tSay(now);
      }};
    },true],leave]);
 }

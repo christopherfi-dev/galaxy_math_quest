@@ -1,0 +1,119 @@
+✔ declining keeps the gate locked, taking once opens it and survives reload (5.04068ms)
+✔ an old offer, exit or setback cannot act in another room (0.666845ms)
+✔ practice recovery survives reload, resolves once and keeps inventory (4.584357ms)
+✔ bad room definitions fail before play (4.761732ms)
+✔ reject blocked feet, missing paths and snapped endpoints (161.316848ms)
+✔ incompatible progress is refused without being rewritten (9.785941ms)
+✔ a valid endpoint cannot excuse walking through a wall (1.223901ms)
+✔ a new world uses the station profile and cannot override the gate or pause (246.005089ms)
+✔ map follows door directions, access and discoveries, including the reverse lock (2.433659ms)
+✔ a hidden room never leaks a name or connector on the map before discovery (0.735807ms)
+✔ reject an incomplete foreground outline (0.337819ms)
+✔ an older save restores the original pass without creating the new find (1.029155ms)
+✔ no key can be lost by putting, dropping or giving it away (0.894599ms)
+✔ one room and surface own the exact item through save, return and moving it (1.219376ms)
+✔ cancel, changed location and a recipient withdrawing an offer preserve ownership (3.380885ms)
+✔ use never gives, reload never confirms, and a confirmed gift returns once (2.651358ms)
+✔ putting down and recovering invalidates an earlier offer (2.076731ms)
+✔ a conflicting or inaccessible saved location cannot silently destroy progress (2.91624ms)
+✔ a hidden find occupies its box without naming the contents (3.223294ms)
+✔ changing the chosen lantern invalidates earlier offers and pickups (0.493332ms)
+✔ a second drop needs room for an independent tap (0.478608ms)
+✔ similar items need distinct labels and a valid container picture (0.838618ms)
+✔ an old save under the new box keeps the lantern on reachable floor (1.281292ms)
+✔ a two-column map room keeps vertical links on its east square (0.533673ms)
+✔ both approaches to Navigation agree and the whole wide footprint is reserved (2.695396ms)
+✔ Bag shows the current world first without changing ownership or discovery order (0.250822ms)
+✔ a service passage needs a reciprocal sill and keeps the public map intact (1.579948ms)
+✔ two previous floors map independently and only once on upgrade (0.893542ms)
+✔ every three-digit board with distinct non-zero digits accepts exactly its own three place values (237.259123ms)
+✔ the two boards move two digits, use each label once and start unplugged (63.302104ms)
+✔ a wrong answer remains editable and later help stays separate (1.323296ms)
+✔ board two retains every intermediate selection, including an incorrect one (20.017296ms)
+✔ never derive completion from three selections or an invalid draft (0.837014ms)
+✔ same supply on the test shuttle and the pad, two weak sections (2.020173ms)
+✔ leave an incorrect idea in place with any tool, including an empty entry (2.56953ms)
+✔ a group replaces only the tapped section, with no overdraft (5.260027ms)
+✔ a child may deal first, correct one section and then change a guess (4.160468ms)
+✔ no unequal or unfinished distribution passes with a correct prediction (146.351337ms)
+✔ stale or broken drafts cannot invent tokens or complete the practice (1.435112ms)
+✔ a new practice set uses its own 25 tokens and restores a partial plan (0.917089ms)
+✔ for all 360 legal deals, every one-digit edit conserves the plugs and sockets (339.654738ms)
+✔ marks, order, attempt history and help do not overwrite each other (2.184611ms)
+✔ reject impossible layouts, duplicate marks and unearned lights (0.790906ms)
+✔ one arrangement locks each legal set of five racks, only on request (313.332698ms)
+✔ every partial arrangement survives, including unmatched spares (2.523587ms)
+✔ reversing one mistake preserves the others and the earlier unassisted attempt (0.627661ms)
+✔ new racks have the old mix and impossible saves do not award a lock (5.234403ms)
+✔ A submitted repair survives a return before Test or the reveal. Help and corrections persist. (5.430034ms)
+✔ All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence (20.111085ms)
+✔ Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield (1.706593ms)
+✔ Three old marks without cards recover in a single save, with no extra starter on a full pack (0.863412ms)
+✔ Three different jobs, any order, one notice per job. No early choice or extra credit. (1.108637ms)
+✔ One equal chance per token, save before reveal, no second roll on return or second addition (3.727774ms)
+✔ Standard uses no random numbers and respects other installed parts and a spent lesson (0.248531ms)
+✔ Use the archived client rules for gold cap, red streak, last part and dynamic odds (67.116789ms)
+✔ A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award (91.279314ms)
+✔ Engine jobs can come in all six orders, including Survey first. No reward for revisiting. (3.031519ms)
+✔ A find, six starter slots and two pending choices survive either installation order (2.914573ms)
+✔ All ten Engine draw positions use the displayed odds, including an adjusted bag (0.496106ms)
+✔ Old Engine task names do not create a duplicate card or log when recovered (0.169965ms)
+✔ A Shuttle 3 card without a task tag still counts after the Firefly rename (0.35052ms)
+✔ Ammo Count preserves six earned cards, a find and fitted parts across interruption (1.428072ms)
+✔ Weapons preserves both orders, assisted shares and the first card through a replay (1.047835ms)
+✔ Weapons Coding completes the course once, in any order. Existing cards, boosts and fitted parts survive. (7.874196ms)
+✔ Fuel earns card ten once and keeps the three installed parts and earlier awards (1.531121ms)
+✔ Scout and Fuel credit either order once, preserve map evidence and never unlock a part at two (1.291577ms)
+✔ all six Navigation orders give three cards, one Navigator and no odds boost (24.230619ms)
+✔ The landing lights earn card 13 once. Optional wiring never counts twice or changes four fitted parts. (5.897592ms)
+✔ the original supplies and every valid 30-ton solution still work (28.398759ms)
+✔ a correct 27 survives an incorrect answer and two changed drafts (1.804803ms)
+✔ none of the 20 legal one-crate changes from 27 finishes the trip (1.056786ms)
+✔ the pilot can make both swaps without measuring in between (0.358364ms)
+✔ every two-stage plan compares the changed weights with the checked load (514.565521ms)
+✔ a valid draft only clears on a real change, including removing a star (0.303149ms)
+✔ malformed selections never create a duplicate crate or a checked total (0.582335ms)
+✔ a completed shipment cannot be altered from the review (0.216596ms)
+✔ each guest rotation keeps the same star gate and eleven valid loads (40.563295ms)
+✔ 10,000 charts, every row can win, one missed pump and two failed final legs per chart (589.540121ms)
+✔ reach a pump with zero, reject an unreachable refill and keep the larger landing (5.069089ms)
+✔ two interrupted routes retain different drafts, retries and help (0.89794ms)
+✔ corrupt tank, refill, submission, early label and winner cannot earn a plan (0.990532ms)
+PASS practice, guided and direct plots, wrong axis, undo, help, replay and invalid progress
+PASS old (8, 3) draft separated, all confirmed stops kept, mismatched history rejected
+PASS 10,000 generated trails, plot all and restore { '4': 5042, '5': 4958 }
+✔ navigation/signal/route.test.js (763.042972ms)
+PASS start / life support / air pumps / left 232 / 115 / 64 / 53
+PASS start / life support / air pumps / left 223 / 107 / 42 / 74
+PASS start / life support / air pumps / left 241 / 126 / 73 / 42
+PASS start / life support / air pumps / left 231 / 113 / 53 / 65
+PASS start / life support / air pumps / left 222 / 107 / 81 / 34
+PASS start / life support / air pumps / left 233 / 116 / 72 / 45
+PASS 12,000 reserve readings, 12,000 tray readings, all ten possible loads per tray, unique answers, physical stock, assistance, draft recovery and invalid saves
+✔ power/air/model.test.js (705.548286ms)
+PASS 120 orders, 24 finishes per robot, 406 units, retries, drafts, review, two calls, no premature credit
+PASS 24 replay variations, unaided responses, invalid saves rejected
+PASS 5 and 7 reserved in any order, no copied balance, optional last help, both splits in progress, invalid splits rejected
+✔ power/swap/crew.test.js (382.68971ms)
+PASS 4 pieces, 120 total units, missed second hundred, two kinds of evidence, resume and bad saves
+PASS 24 practice combinations, all guesses 0–250 at each robot, three independent responses required
+✔ power/swap/model.test.js (193.478605ms)
+✔ one legal wiring for every three-digit deal and the four-digit example (164.271389ms)
+✔ the same three values can be wrong, and undo keeps the third wire (3.114736ms)
+✔ a busy terminal cannot be stolen. A second tap cancels a loose end (0.345325ms)
+✔ migrate the old completed row and keep unfinished selections with no guessed endpoint (1.92959ms)
+✔ every first crossing of 32 offers a legal stop, no special help after crossing (6.376002ms)
+✔ four different digits change places, no repeat set and no repeat shot at the same socket (144.353756ms)
+✔ one refresh in the entire round, a hit cannot buy it back (1.57084ms)
+✔ 39 can be stranded. One extra board can help or fail (5.800743ms)
+✔ practice has no time limit or reroll. Only the pilot stops. Overshooting ends the run (0.826695ms)
+✔ classic throws land exactly and the bouncy ball can land only one circle away (26.612116ms)
+✔ resume retains all fields, rejects invalid clocks and never manufactures a charge (1.387041ms)
+ℹ tests 96
+ℹ suites 0
+ℹ pass 96
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2491.293237

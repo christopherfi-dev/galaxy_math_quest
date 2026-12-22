@@ -73,7 +73,7 @@ function present(fn){
  const children=[...panel().children];
  if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
    if(modal.open)modal.close();
-   const speak=fn===inspectFuel||fn===cargo||fn===inspectCircuit?salSays:tSay;
+   const speak=fn===inspectFuel||fn===cargo||fn===inspectCircuit||fn===inspectSpare?salSays:tSay;
    speak(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));

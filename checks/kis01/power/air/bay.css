@@ -132,3 +132,61 @@ dialog#closeLook:has(.ap){width:min(1010px,98vw);max-height:99dvh;padding:13px 1
  .aptray .apArt{max-width:270px}
  .apExample .apRows{gap:6px}
 }
+
+/* Give the situation and the question equal weight. Keep each beside
+   the batteries it describes, including when the display stacks. */
+dialog#closeLook:has(.ap){max-width:99vw}
+#closeLook .ap{--copy:clamp(21px,2.2vw,24px)}
+.ap .apText,.ap .apTitle{font-size:var(--copy);font-weight:730;line-height:1.2;letter-spacing:normal}
+.ap .apText{color:white;text-align:left}
+.ap .apTitle{color:#ffe4a0}
+.ap .apLabel{font-weight:700;color:#e5f4ff}
+.ap .apAmount{flex-shrink:0}
+.ap .apNote:empty{display:none}
+.ap .apNote{min-height:0;line-height:1.2}
+.ap .apMiss{color:#ffcda7}
+.ap .apText:first-child{border-left:4px solid #7debdc;padding-left:10px}
+.ap .apVisual{align-content:center}
+.ap .apSide{align-content:center}
+#closeLook .ap .apGold{font-size:clamp(17px,2.2vw,21px)}
+@media(max-width:875px){
+ #closeLook .ap{--copy:21px}
+ #closeLook .apBody{max-width:630px}
+ .apArt{max-width:440px;justify-self:center;width:100%}
+}
+@media(max-width:600px){
+ #closeLook .ap{--copy:18px;--gap:7px;--pad:8px}
+ .ap .apLabel{font-size:15px}
+ .ap .apNote{font-size:16px}
+ .ap .apRack{gap:7px}
+ .ap .apArt{max-width:300px}
+ .ap .apAmount{min-width:2.6em}
+ #closeLook .ap button{min-height:44px}
+ .ap .apStatus{font-size:14px}
+}
+@media(max-width:875px) and (max-height:820px){
+ #closeLook .ap{--copy:18px;--gap:6px;--pad:7px;--u:min(7.6vw,34px)}
+ .ap:not(.apdone):not(.apbreak) .apArt{max-width:190px}
+ #closeLook .ap .apPad button{min-height:44px;padding:3px}
+ #closeLook .ap .apGold{padding:5px 7px}
+ .ap .apHead{margin-bottom:5px}
+ #closeLook:has(.ap) .return{min-height:44px;margin-top:5px;padding:4px 10px}
+}
+@media(max-width:875px) and (max-height:700px){
+ dialog#closeLook:has(.ap){padding:6px}
+ #closeLook .ap{--gap:5px;--pad:6px}
+ .ap:not(.apdone):not(.apbreak) .apArt{display:none}
+ .ap .apRack{gap:6px}
+ .ap .apNote{font-size:15px}
+ .ap .apText:first-child{padding-left:7px}
+}
+@media(max-width:875px) and (max-height:580px){
+ #closeLook .ap{--copy:16px;--gap:4px;--pad:4px}
+ .ap .apStatus{font-size:13px}
+ .ap .apLabel,.ap .apNote{font-size:14px}
+ .ap .apHead{margin-bottom:3px}
+ .ap .apPad{gap:3px}
+ .ap .apValue{font-size:19px}
+ .ap .apAdd{padding:3px}
+ .ap .apArt{max-width:200px}
+}

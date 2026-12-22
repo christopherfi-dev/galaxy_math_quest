@@ -72,7 +72,8 @@ function meetJo(showCheck=true){
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
  const nav=navigationCourse.state();
- const progress=nav.choice&&!nav.added?'“Sal sent your Navigator! Tap your ship to fit it.”':w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
+ const power=powerCourse.state();
+ const progress=power.choice&&!power.added?'“Lamp Bot sent your Power Module! Tap your ship to fit it.”':nav.choice&&!nav.added?'“Sal sent your Navigator! Tap your ship to fit it.”':w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
    b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
    b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
@@ -126,6 +127,18 @@ function inspectShip(){
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
  const nav=navigationCourse.state();
+ const power=powerCourse.state();
+ if(power.choice){
+   const other=[];
+   if(nav.choice)other.push(nav.added?['Check my route',()=>dockNavigator(false)]:['Add Navigator',()=>dockNavigator(true)]);
+   if(w.choice)other.push(w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true)]);
+   if(b.choice)other.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true)]);
+   if(a.choice)other.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true)]);
+   const controls=[power.added?['Test my power',()=>dockPower(false)]:['Add Power Module',()=>dockPower(true),true]];
+   if(other.length)controls.push(['Other ship parts',()=>say('Which part would you like to see?',[...other,leave])]);
+   controls.push(['More options',()=>say('What else would you like to try?',[...choices,leave])],leave);
+   return say(identity+(power.added?powerReport():'Lamp Bot sent the '+PVER.Power[power.choice.i][0]+'. Add it to your ship?'),controls);
+ }
  if(nav.choice){
    const other=[];
    if(w.choice)other.push(w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true)]);
@@ -288,5 +301,29 @@ function dockNavigator(add){
    </div>
    <strong>${a.count} of 5 parts added</strong>
    <span>${add?'Your Navigator guides you past the moon and fuel pump to Voltara.':route+' The spare parts and power cells are aboard.'}</span>`;
+ panel().prepend(scene);
+}
+
+function dockPower(add){
+ if(s.room!=='dock')return idle();
+ if(add&&!powerCourse.add())return inspectShip();
+ const a=powerCourse.state();
+ if(!a.added)return inspectShip();
+ drawStatus();
+ const line=add?'You added the '+PVER.Power[a.choice.i][0]+' to '+a.ship+'!':'Lights on! Your radio is sending a signal.';
+ lines=[...lines.slice(-3),{text:line}];drawLog();
+ say(line,[...(add?[['Test my power',()=>dockPower(false),true]]:[]),leave]);
+ const scene=document.createElement('div');
+ scene.className='kis-test';
+ scene.innerHTML=`
+   <div class="kis-test-stage" aria-hidden="true"><svg viewBox="0 0 160 80">
+    <g transform="translate(11 10) scale(1.22)">
+     <image href="${roomArt.dockShip}" width="100" height="48.34"/>
+     <g transform="scale(1 .68)">${shipDecals()}</g>
+    </g>
+    ${add?'':'<path d="M126 38L158 23V53Z" fill="#fff79a" opacity=".55"/><path d="M98 21Q104 14 112 21M93 17Q104 5 117 17M88 13Q104 -3 122 13" fill="none" stroke="#7ffae8" stroke-width="2.2"/>'}
+   </svg></div>
+   <strong>${a.count} of 5 parts added</strong>
+   <span>${add?'The Power Module runs your lights and radio.':'Now you can see in the dark and call Earth.'}</span>`;
  panel().prepend(scene);
 }

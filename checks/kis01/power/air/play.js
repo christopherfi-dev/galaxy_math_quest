@@ -1,4 +1,4 @@
-function mountAir(parent,d,save,again){
+function mountAir(parent,d,save,again,finish){
  const M=GMQAir,doc=window.document;
  const add=(p,kind,cls='',text='')=>{
    const a=doc.createElement(kind);a.className=cls;a.textContent=text;p.append(a);return a;
@@ -51,6 +51,10 @@ function mountAir(parent,d,save,again){
    if(!done)button(head,'help','Help').setAttribute('aria-pressed',String(f.help));
    if(speech)button(head,'read','Read to me');
    const main=add(root,'div','apBody'),visual=add(main,'div','apVisual');
+   const fromRack=t.step==='read';
+   if(fromRack)put(visual,'apText',t.r?
+     'We started with '+M.value(t.base)+' units. Life support used '+M.value(d.sent[0].load)+'.':
+     'The ship has lost power. We need spare batteries to keep the air moving.');
    const art=add(visual,'div','apArt');art.innerHTML=airInstruments(d.sent.length);
    const status=add(visual,'div','apStatus');
    ['Life support','Air pumps'].forEach((name,i)=>{
@@ -59,10 +63,11 @@ function mountAir(parent,d,save,again){
    });
    const side=add(main,'div','apSide');
    if(done){
-     put(side,'apTitle','The air is moving!');
-     put(side,'apText','Look at the red ribbon. The spare batteries passed the test.');
+     put(side,'apTitle','Emergency Power passed!');
+     put(side,'apText','The red ribbon is flying! The pumps are moving air through the ship again.');
      rack(visual,t.store,'Still in the rack');
      put(side,'apOK','✓ Both systems are on');
+     if(finish)finish(side);
      if(again)button(side,'again','Try new batteries','apGold');
      return;
    }
@@ -84,14 +89,14 @@ function mountAir(parent,d,save,again){
      if(!f.input)put(cells,'apBlank','Choose how many.');
      for(let i=0;i<Number(f.input);i++)cell(cells,t.unit);
    }else if(tray)rack(visual,t.tray,'Lamp Bot’s tray');
-   else rack(visual,t.store,d.stage<3?'Each battery shows its power in units.':'Batteries left');
-   if(tray)put(side,'apText','Lamp Bot started the tray. Save the new '+t.word+' to finish it.');
-   else if(read)put(side,'apText',t.r?'Life support is on! Lamp Bot sent '+M.value(d.sent[0].load)+' units from the rack.':
-     'Life support gives us air to breathe. Can the spare batteries run it and the air pumps?');
+   else rack(visual,t.store,t.r?'Batteries left after powering life support':'Power in each battery');
+   if(tray)put(side,'apText','Lamp Bot packed these batteries first. The new '+t.word+' are still on the rack.');
+   else if(load)put(side,'apText','Fill the tray to exactly '+t.need+' units to start '+(t.r?'the air pumps.':'life support.'));
+   else if(!read)put(side,'apText',(t.r?'The air pumps':'The life support controls')+' need smaller batteries. Split one pack without losing power.');
    const q=add(side,'div','apAsk');
    const prompt=tray?'How many units are in Lamp Bot’s tray?':
-     read?(t.r?'How many units are left for the air pumps?':'How many units of power are in the rack?'):
-     load?'How many '+t.word+' will you add?':'Which battery is worth exactly 10 '+t.word+'?';
+     read?(t.r?'How many units are left for the air pumps?':'How many units are in the whole rack?'):
+     load?'How many '+t.word+' should you add?':'Which battery is worth exactly 10 '+t.word+'?';
    const question=put(q,'apTitle',prompt);
    question.setAttribute('role','status');
    if(read||load){

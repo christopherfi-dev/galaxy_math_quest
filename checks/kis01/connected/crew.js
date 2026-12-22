@@ -1,6 +1,7 @@
 // Local blocking study only. Reuse the station classmate renderer for people
 // at work. Their stand-ins never change a real classmate or their rewards.
 const cast={
+ power:{name:'Lamp Bot',look:1,x:1190,answers:[]},
  shield:{name:'Coach Rae',look:6,x:764},
  dock:{name:'Cadet Sam',look:2,x:888,question:'“I still feel like I’m flying!”',answers:[
    ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
@@ -59,7 +60,7 @@ function startShift(id){
    const nose=id==='dock' && s.armFixed;
    // Nia tests the model ship. Even at the back of her path, her name
    // must clear the wall and she must leave the rack approach open.
-   const start=id==='shield'?640:nose?840:id==='dock'?759:id==='weapons'?734:640;
+   const start=id==='shield'?640:id==='power'?795:nose?840:id==='dock'?759:id==='weapons'?734:640;
    const stride=id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
    const still=roomArt.sizes&&id!=='mess';
    const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
@@ -87,6 +88,7 @@ function greet(){
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
    if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
+   if(mouth()==='power')return visitLamp();
    if(mouth()==='shield'){visitRae();return}
    if(mouth()==='mess')return meetLou();
    const answers=crew.answers.slice();

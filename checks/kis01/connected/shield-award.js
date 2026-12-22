@@ -40,6 +40,20 @@ function powerAward(...args){
        const attempts=d.boards.flatMap(b=>b.attempts);
        return {rows:d.boards.map(b=>b.n),tries:attempts.length,misses:attempts.length-2,
          help:d.boards.some(b=>b.helped)};
+     }},
+   alloc:{what:'Power Allocation',room:'Power Bay',skill:'Exchange equal amounts of battery power',
+     why:'For powering five robot radios and calling Earth.',
+     evidence:({practice,radio})=>{
+       const rounds=[...practice.attempts,...radio.bots.flatMap(b=>b.split?[b.attempts,b.split.attempts]:[b.attempts])];
+       const a=rounds.flat();
+       return {radios:radio.bots.length,tries:a.length,misses:a.length-rounds.length,help:a.some(t=>t.seen)};
+     }},
+   blocks:{what:'Emergency Power',room:'Power Bay',skill:'Regroup hundreds, tens and ones to power two systems',
+     why:'For using spare batteries to keep air moving through the ship.',
+     evidence:d=>{
+       const trays=d.trays.filter(Boolean),a=d.history.concat(trays.flatMap(t=>t.attempts));
+       return {tries:a.length,misses:a.length-6-trays.length,help:a.some(t=>t.seen),
+         sent:d.sent.map(r=>r.load.slice())};
      }}
  },...args);
 }

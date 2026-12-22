@@ -15,7 +15,10 @@ cast.nav={name:'Sal',look:7,x:933,
    ['Why are your boots muddy?', '“I walked up the hill to get a better look. I even got mud on a photo!”']
  ]}
 };
+roomArt.lampBot='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(swapArt().robot(0,true));
+roomArt.sizes.lampBot=[228,199];
 const crewPoses={
+ power:['lampBot','lampBot','lampBot'],
  dock:['A4_3','B4_4','B4_6'],
  shield:['B6_5','B6_8','B6_5'],
  engine:['A5_2','B5_2','A5_2'],

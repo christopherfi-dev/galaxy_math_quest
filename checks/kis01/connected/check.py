@@ -19,9 +19,9 @@ def play(p,opts):
         route.fulfill(path=path)
     p.route('**/*',serve)
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('circuit','engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
+    p.set_default_timeout(60000 if opts.journey in ('air','alloc','circuit','engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons','fuel') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('circuit','exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('air','alloc','circuit','exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -1925,7 +1925,6 @@ def play(p,opts):
             btn('Back to the room');go('shield');go('dock')
             print('counts and choices',e('rehearsal.story.racks'))
         elif opts.journey=='air':
-            cards=e('S.cards.length')
             go('nav')
             touch('nav_power');room('nav')
             check('!rehearsal.story.loaded')
@@ -1933,6 +1932,7 @@ def play(p,opts):
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             finish_cargo()
+            cards=e('S.cards')
             go('power');photo('dark')
             prior=e('[rehearsal.story.powerSwap,rehearsal.story.radioCrew,rehearsal.story.powerWires]')
             def state():return e('rehearsal.story.emergencyPower')
@@ -1977,20 +1977,18 @@ def play(p,opts):
             final=state()
             assert final['stage']==6 and final['sent'][1]==dict(unit=10,load=[0,6,4])
             assert not p.locator('[data-air=again]').count()
-            btn('Back to the room');finish_text();photo('lit')
-            assert 'ribbon is flying' in p.locator('#log').inner_text()
-            assert 'still off' not in p.locator('#log').inner_text()
+            btn('Collect my battle card');reward();photo('lit')
+            check('S.done.blocks&&S.cards.at(-1).task==="blocks"')
             check('!!document.querySelector("[data-prop=blocks] .airFan")')
             p.reload(timeout=65000);reset();room('power');open_air('Look back')
             assert state()==final
             btn('Back to the room')
             assert e('[rehearsal.story.powerSwap,rehearsal.story.radioCrew,rehearsal.story.powerWires]')==prior
-            assert e('S.cards.length')==cards
+            assert e('S.cards.slice(0,-1)')==cards
             check('rehearsal.story.loaded&&!rehearsal.story.scanned')
             go('nav')
             print('Emergency Power',final['sent'],'gate, no early spend, two drafts, fan, full reload, other jobs and cards unchanged')
         elif opts.journey=='alloc':
-            cards=e('S.cards.length')
             go('nav')
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
@@ -1998,6 +1996,7 @@ def play(p,opts):
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             finish_cargo()
+            cards=e('S.cards')
             go('power');photo('dark')
             def fits():
                 for side in ('Height','Width'):
@@ -2030,7 +2029,7 @@ def play(p,opts):
             saved=state()
             btn('Back to the room');go('nav');go('power')
             check('!badFeet.length')
-            p.reload(timeout=45000);reset();room('power')
+            p.reload(timeout=100000);reset();room('power')
             bench('Keep helping');photo('resume')
             assert state()==saved
             hit('3');hit('send');photo('lamp')
@@ -2051,7 +2050,7 @@ def play(p,opts):
             assert saved['bots'][1]['input']=='1' and saved['bots'][1]['opened']
             btn('Back to the room');photo('one-light')
             check('!badFeet.length')
-            p.reload(timeout=45000);reset();room('power');bench('Radio crew')
+            p.reload(timeout=100000);reset();room('power');bench('Radio crew')
             assert state()==final and radio()==saved
             hit('bot1');photo('resume-lux');hit('1');hit('send')
             hit('bot3');send(23);hit('bot0');send(14);photo('light');sizes('light')
@@ -2067,12 +2066,13 @@ def play(p,opts):
             answer='voice' if opts.width==768 else 'taps'
             hit(answer);photo('reply')
             assert radio()['reply']==answer and all(b['won'] for b in radio()['bots'])
-            btn('Back to the room');photo('lit')
-            p.reload(timeout=45000);reset();room('power');bench('Look back')
+            btn('Collect my battle card');reward();photo('lit')
+            check('S.done.alloc&&S.cards.at(-1).task==="alloc"')
+            p.reload(timeout=100000);reset();room('power');bench('Look back')
             assert state()==final and radio()['reply']==answer
             btn('Back to the room')
             check('rehearsal.story.loaded&&!rehearsal.story.powerWires&&!rehearsal.story.scanned')
-            assert e('S.cards.length')==cards
+            assert e('S.cards.slice(0,-1)')==cards
             go('nav');go('dock');touch('jo');btn('Earth answered!')
             p.get_by_role('button',name='Leave',exact=True).wait_for(timeout=15000)
             photo('jo-radio')

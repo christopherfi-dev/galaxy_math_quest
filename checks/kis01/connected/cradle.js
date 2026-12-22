@@ -52,7 +52,12 @@ function shipDecals(){
    <circle cx="50" cy="50" r="48" fill="#081e37" stroke="${PTIER[nav.i][1]}" stroke-width="6"/>
    ${exhibitIcon('Navigation',nav.i).replace('<svg ','<svg width="100" height="100" ')}
  </g>`:'';
- return title+generator+engine+pair+guide;
+ const power=S.pv?.Power;
+ const battery=power?`<g class="mounted-power" transform="translate(31 41) scale(.16 .22)">
+   <circle cx="50" cy="50" r="48" fill="#0b2238" stroke="${PTIER[power.i][1]}" stroke-width="6"/>
+   ${exhibitIcon('Power',power.i).replace('<svg ','<svg width="100" height="100" ')}
+   </g>`:'';
+ return title+generator+engine+pair+guide+battery;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.

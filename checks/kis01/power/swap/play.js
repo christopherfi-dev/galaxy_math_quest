@@ -1,4 +1,4 @@
-function mountSwap(parent,practice,persist,radio){
+function mountSwap(parent,practice,persist,radio,finish){
  const R=GMQRadio;
  let d=practice,justLit='';
  const current=()=>radio.started?R.task(radio):M.current(practice);
@@ -165,6 +165,7 @@ function mountSwap(parent,practice,persist,radio){
      line(col,'sxMission',taps?'You tap twice. Two taps come back from Earth.':'You ask, “Can you hear me?”');
      line(col,'sxReply',taps?'“Come back safe, Cadet.”':'“Loud and clear, Cadet! Call us when you reach Voltara.”');
      line(col,'sxPick','✓ Radio test complete');
+     finish?.(col);
    }
  }
  function render(unpack=false){

@@ -4,14 +4,14 @@ let spareView,spareAtEntry;
 function spareStatus(){
  return spare.stage===6?'The ribbon is flying. The air pumps work on spare power.':
    spare.sent.length?'Life support is on. The air pumps are still off.':
-   'What if your ship loses power? Help Lamp Bot test the spare batteries.';
+   'Lamp Bot says, “If the power fails, we still need clean air. Help me test the spare batteries for life support and the air pumps.”';
 }
 function leaveSpare(){
  if(!spareView)return;
  spareView.stop();spareView=null;
  // Tally keeps the last spoken line in the room. Update it once if a system
  // came on while the cadet was working. Keep the ordinary reading guard.
- if(spareAtEntry!==spare.sent.length)tSay(spareStatus());
+ if(spare.stage!==6&&spareAtEntry!==spare.sent.length)tSay(spareStatus());
 }
 const spare=s.emergencyPower=GMQAir.restore(s.emergencyPower)||GMQAir.fresh();
 function spareFace(){
@@ -33,6 +33,7 @@ function inspectSpare(){
      spareAtEntry=spare.sent.length;
      spareView=mountAir(panel(),spare,()=>{
        save();drawFurniture('power',host.engine.roomEls.ks_power);
-     },false);
+       if(spare.stage===6){creditPower();drawStatus()}
+     },false,box=>powerFinish(box,'blocks'));
    },true],leave]);
 }

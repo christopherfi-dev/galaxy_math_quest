@@ -312,3 +312,6 @@
  #closeLook:has(#circuitDesk) .return{margin-top:3px}
  #closeLook:has(#circuitDesk .four) .return{display:none}
 }
+#closeLook .powerResult{color:#97ffe6;font-weight:750;font-size:18px;line-height:1.2}
+#closeLook .collectPower{background:#ffda7b;color:#10243d;font-size:18px;font-weight:800;width:100%;min-height:48px}
+#closeLook:has(.collectPower) .return{display:none}
