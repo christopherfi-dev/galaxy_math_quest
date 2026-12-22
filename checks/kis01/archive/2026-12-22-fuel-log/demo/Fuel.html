@@ -66,6 +66,10 @@ dialog#closeLook:has(.fuelDesk){width:min(96vw,950px);max-height:98dvh;padding:1
 .fuelDesk .jetTrail.blocked{border-color:#ff9275}
 .fuelDesk .jetTrail.blocked:after{content:"×";color:#ff9275;background:#162d51;top:-12px;right:40%;height:auto;width:20px;transform:none;border:0;font-size:20px}
 .fuelDesk .jetCost{display:block;position:relative;bottom:36px;font-size:23px;font-weight:800;color:#ffdc8c}
+@media(min-width:701px){
+ .fuelDesk .jetTrail.blocked:after{width:30px;right:calc(50% - 15px);top:-16px;line-height:30px;font-size:32px;font-weight:800;border-radius:50%}
+ .fuelDesk .jetTrail.blocked .jetCost{bottom:44px}
+}
 .fuelDesk .fuelLegend{grid-area:3/1/4/-1;padding:3px 0 5px;color:#bdd4e8;text-align:center;font-size:15px}
 .fuelDesk .fuelMeters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .fuelDesk .fuelRead{border:1px solid #4a6884;border-radius:14px;padding:9px 16px 14px;background:#0b213b}
