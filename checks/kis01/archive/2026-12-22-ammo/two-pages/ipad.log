@@ -1,0 +1,154 @@
+nia Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+What should I watch?
+Leave
+reply0 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”
+
+Ask Nia again
+Leave
+reply1 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”
+
+Ask Nia again
+Leave
+reply2 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Watch which way the ship turns when one cannon fires.”
+
+Ask Nia again
+Leave
+reply3 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Pilots need to know when to shoot and when to wait. In Launch Bay, can you hit just the odd numbers?”
+
+Ask Nia again
+Leave
+reply4 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“See the coloured racks left of the door? Each dot is a practice shot. Each row feeds both cannons. Tap the racks to check them.”
+
+Ask Nia again
+Leave
+after-nia Nia
+Zoom +
+Map
+Weapons Bay
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out of ammo! Pack the shots in pairs so both can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+first Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack one shot for each cannon in every row.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “For Ammo Count, each dot is a practice shot. One cannon firing alone turns the ship.
+
+1 of 2
+
+Get ready…
+Traceback (most recent call last):
+  File "/workspace/galaxy_math_quest/checks/kis01/archive/2026-12-22-ammo/story.py", line 57, in <module>
+    tap('Leave');capture('after-nia');walk('racks');capture('first');assert 'Ammo Count' in p.locator('#cardtext').inner_text();tap('Leave');walk('racks');tap('Try it')
+                                                                                                                                ^^^^^^^^^^^^
+  File "/workspace/galaxy_math_quest/checks/kis01/archive/2026-12-22-ammo/story.py", line 23, in tap
+    p.get_by_role('button',name=name,exact=True).tap()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 20248, in tap
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 676, in tap
+    return await self._frame.tap(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 625, in tap
+    await self._channel.send("tap", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.tap: Timeout 16000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Leave", exact=True)
+

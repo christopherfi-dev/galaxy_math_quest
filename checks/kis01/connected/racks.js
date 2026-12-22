@@ -19,7 +19,7 @@ function rackFace(){
 }
 const rackDone='All five racks are locked. Each row has a shot for each cannon!';
 function inspectRacks(){
- say(racks.locked?rackDone:'Nia says, “For Ammo Count, each dot is a practice shot. One cannon firing alone turns the ship. Can you pack a pair in every row so both can fire together?”',[
+ say(racks.locked?rackDone:'Nia says, “One cannon alone makes the ship turn. For Ammo Count, pack a pair in every row so both can fire. Each dot is a practice shot.”',[
    [racks.locked?'Look back':racks.started?'Keep practising':'Try it',()=>{
      racks.started=true;save();rackDesk();
    },true],leave]);
