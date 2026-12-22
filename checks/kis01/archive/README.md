@@ -14,13 +14,15 @@ From checks/kis01, use Python Playwright and Chromium in a disposable checkout o
 a=archive/2026-12-22-shield-test
 python3 -B "$a/build.py"
 python3 -B "$a/live.py"
+python3 -B "$a/live.py" --upgrade
+python3 -B "$a/live.py" afefd3a
 python3 -B shield/repair/impact_check.py "$a/frames"
 python3 -B shield/repair/check_variants.py
 node --test shield/repair/model.test.js connected/shield-award.test.js
 python3 -B connected/check.py "$a/KIS-Cadet.html" shuttle --width 390
 ```
 
-[Five impacts, sizes and reduced motion](2026-12-22-shield-test/impacts.log) · [Six repairs, mistakes and help](2026-12-22-shield-test/variants.log) · [Model and awards](2026-12-22-shield-test/model.log) · [Interrupted replay](2026-12-22-shield-test/walk.log) · [Full guest and repeat](2026-12-22-shield-test/offline.log)
+[Five impacts, sizes and reduced motion](2026-12-22-shield-test/impacts.log) · [Six repairs, mistakes and help](2026-12-22-shield-test/variants.log) · [Model and awards](2026-12-22-shield-test/model.log) · [Interrupted replay](2026-12-22-shield-test/walk.log) · [Full guest and repeat](2026-12-22-shield-test/offline.log) · [Older save](2026-12-22-shield-test/upgrade.log) · [Live guest](2026-12-22-shield-test/live.log)
 
 ## 22 December 2026 · Shuttle 3 radio call
 

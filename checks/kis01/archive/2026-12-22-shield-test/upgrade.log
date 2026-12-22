@@ -1,0 +1,21 @@
+MATCH http://localhost:8964/flight/ 17456125 b356eb532ccfdff43587c8b85d7bcec0986b4d6409c10cba23415c6b021108fc
+Help Shuttle 3 before and after reading {'x': 27, 'y': 396.859375, 'width': 147.125, 'height': 46} {'x': 27, 'y': 396.859375, 'width': 147.125, 'height': 46}
+PASS 390 x 844, ship tap to Help Shuttle 3 and Repair shield Shield repair
+Help
+Total energy
+55
+13
+11
+13
+11
+7
+03
+
+Shuttle 3 came through the asteroid belt. A rock hit its shield!
+
+Tap the weakest section.
+
+Back to dock
+PASS correct total and pilot reply 55 Shuttle 3 needs 85 units for full power. It has 55.
+PASS previous guest to Check Shuttle 3 and Check shield, same card
+PASS Test again five marks, safe result [17, 17, 17, 17, 17]

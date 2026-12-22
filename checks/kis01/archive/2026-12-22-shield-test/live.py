@@ -7,13 +7,18 @@ here=Path(__file__).resolve().parent
 wanted=(here/'KIS-Cadet.html').read_bytes()
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path='/usr/bin/chromium')
- local=len(sys.argv)==1
+ upgrade=sys.argv[1:]==['--upgrade']
+ local=len(sys.argv)==1 or upgrade
  prefix='offline' if local else 'live'
+ if upgrade:
+    prefix='upgrade'
+    current=(here.parent/'2026-12-22-radio'/'KIS-Cadet.html').read_bytes()
+ else:current=wanted
  for i in range(26):
     p=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
     if local:
         u='http://localhost:8964/flight/'
-        p.route('**/*',lambda route:route.fulfill(body=wanted,content_type='text/html'))
+        p.route('**/*',lambda route:route.fulfill(body=current,content_type='text/html'))
         p.goto(u,wait_until='domcontentloaded',timeout=90000)
         break
     u=url+'?v='+sys.argv[1]
@@ -25,7 +30,7 @@ with sync_playwright() as w:
     p.close()
     time.sleep(10)
  else:raise AssertionError('Pages still pending')
- print('MATCH',u,len(wanted),hashlib.sha256(wanted).hexdigest(),flush=True)
+ print('MATCH',u,len(current),hashlib.sha256(current).hexdigest(),flush=True)
  def tap(s):p.get_by_role('button',name=s,exact=True).tap(timeout=18000)
  tap('Cadet 1');tap('Skip');tap('Later')
  assert 'Shuttle 3' in p.locator('#nextLead').inner_text()
@@ -71,7 +76,28 @@ with sync_playwright() as w:
     for k in str(n):p.locator(f'.sr [data-unit="{k}"]').tap()
  needed=int(p.locator('.sr-gauge strong').inner_text())-sum(start)
  digits(needed);tap('Get energy');tap('Enter a number');digits(needed//5);tap('Send energy')
- for label in ['Test shield','Test again']:
+ if upgrade:
+    tap('Test shield')
+    p.locator('.sr[data-step=tested]').wait_for()
+    tap('Back to dock')
+    p.wait_for_timeout(500)
+    for _ in range(5):
+        if not p.evaluate('READ.open'):break
+        p.locator('#cardok').tap(timeout=12000)
+        p.wait_for_timeout(310)
+    p.locator('#gmqc-add').tap(timeout=25000)
+    p.wait_for_timeout(1800)
+    original=p.evaluate('S.cards')
+    assert len(original)==1
+    current=wanted
+    p.reload(timeout=90000)
+    p.wait_for_timeout(1500)
+    r=p.locator('.rm-stage').bounding_box()
+    p.touchscreen.tap(r['x']+r['width']*.694,r['y']+r['height']*.782)
+    tap('Check Shuttle 3');tap('Check shield')
+    assert p.evaluate('S.cards')==original
+    print('PASS previous guest to Check Shuttle 3 and Check shield, same card')
+ for label in (['Test again'] if upgrade else ['Test shield','Test again']):
     tap(label)
     p.locator('.sr-flight').first.wait_for(timeout=3000)
     assert p.locator('.sr-main').is_disabled()
@@ -81,5 +107,6 @@ with sync_playwright() as w:
     assert p.locator('.sr-pass').count()==5
     assert 'Shuttle 3 is safe' in p.locator('.sr-context').inner_text()
     print('PASS',label,'five marks, safe result',levels())
+ if upgrade:assert p.evaluate('S.cards')==original
  p.screenshot(path=here/f'{prefix}-held.jpg')
  b.close()
