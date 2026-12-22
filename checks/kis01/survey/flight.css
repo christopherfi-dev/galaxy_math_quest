@@ -59,7 +59,17 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
 
 .starPilot .tripRows,.starPilot .starGuide{display:grid;gap:8px}
 .starPilot .tripRow,.starPilot .guideRow{padding:12px 20px;background:#0d2141;border:1px solid #385b80;border-radius:14px;min-height:78px}
-.starPilot .tripRow div,.starPilot .guideRow div{flex:1}
+.starPilot .tripName,.starPilot .guideRow div{flex:1;text-align:left}
+.starPilot .tripName strong{color:white;font-size:clamp(14px,3.9vw,18px)}
+#closeLook .starPilot .tripRow{padding:6px 8px;gap:6px}
+.starPilot .tripRow .seeSteps{font-size:14px;max-width:6ch;color:#ffe08e}
+.starPilot[data-view=steps] .pilot{width:8%}
+.starPilot .currentStar rect{stroke:#fff;stroke-width:5;fill:#174b58}
+.starPilot .currentStar .addend{fill:#fff}
+@media(max-width:370px),(orientation:landscape) and (max-height:410px){
+ #closeLook .starPilot .tripRow{padding:3px;gap:4px}
+ .starPilot .tripRow svg{display:none}
+}
 .starPilot .tripRow svg,.starPilot .guideRow svg{width:56px;height:56px}
 .starPilot .tripRow span,.starPilot .guideRow span{display:block;color:#b6cee9;font-size:16px}
 .starPilot .tripRow b{font-size:21px;color:#8ff8d6}

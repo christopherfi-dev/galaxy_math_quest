@@ -4,6 +4,14 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Heat steps and the flight log
+
+[Previous guest](2026-12-22-star-heat/KIS-Cadet.html) · [Revised guest](2026-12-22-heat-steps/KIS-Cadet.html) · [Marc’s feedback](../direction/README.md#heat-steps-and-the-flight-log--22-december-2026) · [Fresh AI player and fixes](../../tally07/REVIEW_LOG.md#heat-steps-and-the-flight-log)
+
+- Reduced motion repeated the landing without changing the screen. Now the child can step through the [first star](2026-12-22-heat-steps/upgrade/saved-start-2.jpg) to the [last star](2026-12-22-heat-steps/upgrade/saved-end-2.jpg) of any logged path. The regular animated replay stays available.
+- [Pip’s counter](2026-12-22-heat-steps/layout/390x625-3.jpg) · [Help](2026-12-22-heat-steps/layout/390x625-3help.jpg) · [Restored total](2026-12-22-heat-steps/upgrade/saved-total.jpg). The player tests the cooling pipes in a simulation. Each leg starts at zero. The optional total checks Pip’s count of all heat removed.
+- [Models](2026-12-22-heat-steps/models.log) · [Three screen sizes and both motion settings](2026-12-22-heat-steps/bench.log) · [Layout checks](2026-12-22-heat-steps/layout.log) · [Connected flight and card](2026-12-22-heat-steps/connected.log) · [Previous guest and separate practice](2026-12-22-heat-steps/upgrade.log). Run the archived build.py, sizes.py and upgrade.py with Python from this revision. The isolated fixture reproduces the three paths from Marc’s screen without using a real save.
+
 ## 22 December 2026 · Star Map and Pip
 
 [Previous guest](2026-12-22-pip-heat/KIS-Cadet.html) · [New guest](2026-12-22-star-heat/KIS-Cadet.html) · [Task and saved progress](../survey/README.md) · [Marc’s try list](../ROADMAP.md#now-playing)

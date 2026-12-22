@@ -1,6 +1,6 @@
 # Star Map · Can the engine handle the heat?
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Marc’s decision](../direction/README.md#give-pip-a-real-conversation--22-december-2026) · [Evidence](../archive/README.md#22-december-2026--star-map-and-pip) · [Earlier water version](../archive/2026-12-22-star-heat/before/README.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Marc’s decision](../direction/README.md#give-pip-a-real-conversation--22-december-2026) · [Evidence](../archive/README.md#22-december-2026--heat-steps-and-the-flight-log) · [Earlier water version](../archive/2026-12-22-star-heat/before/README.md)
 
 ## From Pip to the radio
 
@@ -14,7 +14,11 @@ The pilot stays at the station. On each practice flight, the engine starts at ze
 2. Pick either path to the telescope. Switching paths keeps each draft.
 3. Fly back to KIS. Exactly one path stays at or below 40. A correct total above 40 means the pilot must choose a cooler route.
 
-The third landing earns one Engine mark and one battle card. The total in the flight log is optional. Go back through the Dining Hall to Pip. If all three jobs are complete, choose the Engine Core and fit it at the dock.
+The third landing earns one Engine mark and one battle card. Pip asks the child to check his counter by adding the heat the pipes cleared on all three flights. The total can be above 40 because the engine cools after each flight. The check is optional.
+
+With reduced motion, **Heat steps** opens the first star on landing. Use **Next star** or **Previous star** to see the heat each star added. The recorded paths also open from each flight log row on all devices. Reviewing a path leaves answers, attempts and credit alone.
+
+Go back through the Dining Hall to Pip. If all three jobs are complete, choose the Engine Core and fit it at the dock.
 
 ## Returning cadets
 

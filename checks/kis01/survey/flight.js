@@ -2,7 +2,9 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  const R=GMQRoutes,art=routeSky(),doc=window.document;
  const box=doc.createElement('section');
  box.className='starPilot';parent.append(box);
- let guide=false,help=false,playing=false,stamp=0;
+ // A new digit after a rejected total starts over. Erase still edits it.
+ let retryTotal=d.phase==='home'&&!d.filled&&d.refill===String(d.checks.at(-1)?.water);
+ let review=null,guide=false,help=false,playing=false,stamp=0;
  function el(p,tag,cls,text=''){
    const v=doc.createElement(tag);
    v.className=cls;v.textContent=text;p.append(v);return v;
@@ -16,7 +18,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  function pathName(i){return 'Path '+(i?'B':'A')}
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function cue(){
-   if(d.phase==='home')return 'Add the three numbers on the right.';
+   if(d.phase==='home')return 'Add the flights. '+R.cost(d).join(' + ')+' = ?';
    const route=R.selected(d);
    if(!route)return 'Follow one dotted line. Which stars will you pass?';
    return route.join(' + ')+' = ? '+(d.leg===2?'Limit 40.':'Count each star once.');
@@ -34,17 +36,68 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    reading.textContent=n;
  }
  function prompt(home,land){
-   if(home)return d.filled?'All three flights are in your log. Great work, pilot!':'Flight test complete! Can you add all three heat totals?';
+   if(home)return d.filled
+     ?'Pip says, “My counter says '+d.refill+' too! The pipes cleared '+d.refill+' heat points over three flights.”'
+     :'Pip asks, “The pipes cooled us to 0 after each flight. How much heat did they clear in all? Let’s check my counter!”';
    if(land){
      if(d.leg===0)return 'Pip says, “You got it! The pipes cool the engine back to zero before the next flight.”';
      if(d.leg===1)return 'Pip says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
      const count=engineProgress?.();
-     return 'Pip says, “You made it home on '+pathName(d.choice)+' with '+points(Number(R.answer(d)))+'!” Star Map complete.'+
+     return 'Pip says, “You’re home on '+pathName(d.choice)+'! Let’s check my heat counter in the flight log.” Star Map complete.'+
        (count?' Engine Core · '+count+' of 3 tasks.':'');
    }
    if(d.leg===0)return 'Each star heats your engine. Add the heat points on your path.';
    if(d.leg===1)return 'Choose a path. How much heat will its stars add?';
    return 'Above 40 is too hot. Which path gets you home safely?';
+ }
+ function heatBand(){
+     const readout=el(box,'div','heatBand');
+     el(readout,'span','','Engine heat');
+     reading=el(readout,'b','');
+     meter=el(readout,'progress','');
+     meter.max=R.limit;
+     meter.setAttribute('aria-label','Engine heat');
+     el(readout,'span','','Limit 40');
+ }
+ // Revisit a recorded path without changing the flight, guesses or card.
+ function showStep(leg,index){
+   const choice=d.log[leg],route=d.maps[leg][choice],v=route[index];
+   const after=R.heatTrail(route)[index],last=index===route.length-1;
+   review={leg,index};
+   box.replaceChildren();
+   box.dataset.view='steps';
+   const dialog=box.closest('dialog');
+   if(dialog)dialog.scrollTop=0;
+   const top=el(box,'header','pilotHead');
+   const title=el(top,'div','');
+   el(title,'span','tag','HEAT STEPS  /  '+R.ports[leg]+(leg?' · '+pathName(choice):''));
+   el(title,'h1','','Star '+(index+1)+' of '+route.length);
+   button(top,'guideKey',d.phase==='home'?'Back to log':'Back to flight','closeSteps');
+   const q=el(box,'p','pilotTask','The '+art.names[v].toLowerCase()+' added '+points(v)+'.');
+   const sky=el(box,'div','orbital');
+   const scene=art.draw(sky,{...d,leg,choice,phase:'land'},ship);
+   const [x,y]=scene.points[choice][index+1];
+   scene.move(x-78,y);
+   const label=sky.querySelectorAll('.addend')[index];
+   label.parentNode.classList.add('currentStar');
+   const halo=doc.createElementNS('http://www.w3.org/2000/svg','circle');
+   halo.setAttribute('r','36');
+   halo.setAttribute('fill','#0c526c');
+   halo.setAttribute('stroke','#9fffe4');
+   halo.setAttribute('stroke-width','5');
+   label.parentNode.prepend(halo);
+   heatBand();
+   heat(after);
+   const math=el(box,'div','pilotMath');
+   const eq=el(math,'div','starSum',(after-v)+' + '+v+' = ');
+   el(eq,'strong','result',String(after));
+   const foot=el(box,'div','flightFooter');
+   if(index)button(foot,'','Previous star','previousStar');
+   el(foot,'div','pilotInfo',last?'You landed with '+points(after)+'.':'The engine started at 0.');
+   button(foot,'flyNow',last?'Done':'Next star',last?'closeSteps':'nextStar');
+   q.tabIndex=-1;
+   q.setAttribute('aria-label',title.lastChild.textContent+'. '+q.textContent+' Engine heat '+after+'.');
+   q.focus({preventScroll:true});
  }
  function render(note=''){
    box.replaceChildren();
@@ -74,12 +127,13 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    if(home){
      const rows=el(box,'div','tripRows');
      d.log.forEach((path,i)=>{
-       const row=el(rows,'div','tripRow');
+       const row=button(rows,'tripRow','','steps',i);
        row.innerHTML=`<svg viewBox="-65 -70 130 140" aria-hidden="true">${art.port(i)}</svg>`;
-       const detail=el(row,'div','');
+       const detail=el(row,'span','tripName');
        el(detail,'strong','',R.ports[i]+(i?' · '+pathName(path):''));
        el(detail,'span','',d.maps[i][path].join(' + '));
        el(row,'b','addend',String(R.cost(d)[i]));
+       el(row,'span','seeSteps','Heat steps ›');
      });
    }else{
      panel=el(box,'div','orbital');
@@ -91,13 +145,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
      });
    }
    if(!home){
-     const readout=el(box,'div','heatBand');
-     el(readout,'span','','Engine heat');
-     reading=el(readout,'b','');
-     meter=el(readout,'progress','');
-     meter.max=R.limit;
-     meter.setAttribute('aria-label','Engine heat');
-     el(readout,'span','','Limit 40');
+     heatBand();
      heat(land?Number(R.answer(d)):0);
    }
    const row=el(box,'div','pilotMath');
@@ -129,8 +177,8 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    const foot=el(box,'div','flightFooter');
    if(!land&&!d.filled)button(foot,'',help?'Hide help':'Help','help');
    info=el(foot,'div','pilotInfo'+(note?' notice':''),note||(help?cue():
-     home?(d.filled?'You counted every flight!':'This part is optional.') :
-     land?d.leg===2?(!engineProgress?'Practice complete. Your flight is in the log.':'Tap Back to the room to get your card.'):'Ready for the next flight?':
+     home?(d.filled?'The engine cooled to 0 after each flight.':'Optional. The total can be over 40.') :
+     land?d.leg===2?(!engineProgress?'Practice complete. The log is optional.':'Tap Back to the room to get your card.'):'Ready for the next flight?':
      !picked?'Start at the ship. Follow one dotted line.':'Enter the heat at the end of the path.'));
    info.setAttribute('role','status');
    if(land){
@@ -140,11 +188,24 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  }
  function act(task,n){
    if(playing)return;
+   if(task==='steps')return showStep(n,0);
+   if(task==='replay'&&reduced())return showStep(d.leg,0);
+   if(task==='previousStar')return showStep(review.leg,review.index-1);
+   if(task==='nextStar')return showStep(review.leg,review.index+1);
+   if(task==='closeSteps'){
+     const key=d.phase==='home'?'steps'+review.leg:'replay';
+     review=null;render();
+     box.querySelector('[data-flight='+key+']').focus({preventScroll:true});
+     return;
+   }
    if(task==='guide')guide=!guide;
    if(task==='help')help=!help;
    if(task==='choose'||task==='next'||task==='fly')help=false;
+   if(task==='digit'&&retryTotal)d.refill='';
+   if(task==='digit'||task==='erase')retryTotal=false;
    const entry=Number(R.answer(d));
    const run=task==='replay'?R.outcome(R.selected(d),entry):R.act(d,task,n);
+   if(task==='fly'&&d.phase==='home')retryTotal=!!d.refill&&!d.filled;
    if(task!=='replay')persist();
    if(run&&typeof run==='object'){
      if(run.result!=='land')render(explain(run));
@@ -179,13 +240,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
      stamp++;playing=false;delete box.dataset.flying;
      render(explain(run));
    }
-   if(reduced()){
-     finish();
-     const steps='0 → '+trail.join(' → ');
-     if(d.leg===2)el(info,'div','',steps);
-     else info.textContent=steps;
-     return;
-   }
+   if(reduced())return finish();
    function tick(t){
      if(version!==stamp||!box.isConnected)return;
      if(last&&!paused)elapsed+=Math.min(80,t-last);
@@ -211,7 +266,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  }
  function suspend(){stamp++;playing=false}
  box.addEventListener('keydown',e=>{
-   if(guide||playing||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(review||guide||playing||e.altKey||e.ctrlKey||e.metaKey)return;
    if(/^[0-9]$/.test(e.key)){e.preventDefault();act('digit',+e.key)}
    if(e.key==='Backspace'){e.preventDefault();act('erase')}
  });

@@ -67,7 +67,7 @@ const GMQRoutes=(()=>{
    if(home){
      d.checks.push({water,helped});
      d.filled=water===sum(cost(d));
-     return d.filled?undefined:'Add the three flight totals. Count each flight once.';
+     return d.filled?undefined:'Try again. Type a new total.';
    }
    const run=outcome(selected(d),water,available(d));
    d.tries.push({leg:d.leg,path:d.choice,water,helped,result:run.result});

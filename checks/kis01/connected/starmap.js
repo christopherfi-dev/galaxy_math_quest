@@ -40,7 +40,7 @@ function inspectStars(){
  const idea=s.pipIdea==='sum'?'You do the sums. I’ll watch the gauge.':s.pipIdea==='gauge'?'You watch the gauge. Predict the heat first.':'Each star adds heat to the engine.';
  const message=continuing?'Pip calls on the radio. “I saved your practice flight. Let’s pick up where we left off.”':
    done?'Pip calls on the radio. “'+idea+' Want to fly again? The limit is 40 heat points.”':
-   'Pip calls on the radio. “'+idea+' Try three practice flights. Keep the engine at 40 heat points or less.”';
+   'Pip calls on the radio. “'+idea+' Let’s test the cooling pipes on three practice flights. Stay at 40 heat points or less.”';
  say(message,[...options,['Talk to Pip',()=>{
    // Leave the paper-story button wrapper idle while Pip uses the reading card.
    idle();pipFlight(()=>present(launch),true);

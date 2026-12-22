@@ -1,0 +1,26 @@
+✔ A submitted repair survives a return before Test or the reveal. Help and corrections persist. (5.116954ms)
+✔ All Shield orders, a discovery, a second grid and a fitted part keep the original pack and evidence (5.737ms)
+✔ Recover missing entries once, retaining older card reasons, teacher evidence and the saved Shield (0.697961ms)
+✔ Three old marks without cards recover in a single save, with no extra starter on a full pack (0.79964ms)
+✔ Three different jobs, any order, one notice per job. No early choice or extra credit. (0.596931ms)
+✔ One equal chance per token, save before reveal, no second roll on return or second addition (5.386012ms)
+✔ Standard uses no random numbers and respects other installed parts and a spent lesson (0.33883ms)
+✔ Use the archived client rules for gold cap, red streak, last part and dynamic odds (40.214082ms)
+✔ A saved Shield contributes its own battle stats when all five parts are on the ship, without a deck award (83.389987ms)
+✔ Engine jobs can come in all six orders, including Survey first. No reward for revisiting. (3.054399ms)
+✔ A find, six starter slots and two pending choices survive either installation order (1.996056ms)
+✔ All ten Engine draw positions use the displayed odds, including an adjusted bag (0.972426ms)
+✔ Old Engine task names do not create a duplicate card or log when recovered (1.364584ms)
+✔ A Shuttle 3 card without a task tag still counts after the Firefly rename (0.682187ms)
+✔ An estimate of 12 is too low. Changing one digit reaches the satellite (3.586685ms)
+✔ two drafts, right sum but too hot, then an optional flight log total (3.15664ms)
+✔ 1,000 trips, every heat prediction up to 125 on every path, both choices of second flight (279.89376ms)
+✔ reject invalid completed trips and negative heat (0.411427ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 367.102279

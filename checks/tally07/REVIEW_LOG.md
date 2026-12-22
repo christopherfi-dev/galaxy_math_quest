@@ -8,7 +8,7 @@
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
-- **Current phone check** [Why does Pip need a Star Map?](#why-does-pip-need-a-star-map) Pip and the heat gauge await Marc’s replay. KIS-01 and KIS-10 remain open. Check the reason for the task and the chance to ask follow-up questions now. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for Marc’s approval of all 15 tasks. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
+- **Current phone check** [Heat steps and the flight log](#heat-steps-and-the-flight-log) Marc tried [Pip and the heat gauge](#why-does-pip-need-a-star-map). Wait for him to try the new ending. KIS-01 and KIS-10 remain open. Check the reason for the task and the chance to ask follow-up questions now. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for Marc’s approval of all 15 tasks. [Pip and Heat Scan](#pip-and-heat-scan-on-the-phone).
 
 ## Earlier Tally record
 
@@ -1414,3 +1414,11 @@ A fresh AI player understood the test, made a plan with Pip and chose the route 
 **22 December 2026 · KIS-08 and KIS-10 · Open.** On the way to Star Map, Marc saw the mechanic say “The shield held! I can fix D now.” The screen highlights **Cargo ship practice** without explaining that the Shield mark and battle card are already earned. In [f3987ee](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=f3987ee), [the first backup](../kis01/connected/shield.js) triggers [credit](../kis01/connected/award-room.js). Going back to Shield Bay reveals the reward on a first completion. Reopening the panel calls the second ship extra practice. It gives no additional card. Cargo Load in Navigation is a separate task.
 
 Marc wanted a harder independent attempt. The proposal is to celebrate the first backup and ask for the second, with both ships counting as one Energy Grid task. Preserve existing rewards. The credit decision belongs to Marc.
+
+### Heat steps and the flight log
+
+**22 December 2026 · KIS-10 · Waiting for Marc.** On the last flight, tapping Heat steps with reduced motion ran the landing again and printed the same numbers. Marc also saw no reason to add the flights. He reached 40 on the return and 71 in the log.
+
+The [flight screen](../kis01/survey/flight.js) now highlights one star per tap, with a running sum and gauge. Revisit any of the three paths from a saved log. Pip asks for the total heat the pipes cleared so he can compare it with his counter. Each flight starts at zero. The third landing earns the Engine mark and card whether or not the child checks the total. [Build and checks](../kis01/archive/README.md#22-december-2026--heat-steps-and-the-flight-log).
+
+A fresh AI player used the visible controls without hints. They understood the counter check but wondered how 71 could be safe. When they retried a wrong answer, new digits joined the old answer. Pip now explains the cooling before the question. A new digit replaces a rejected total. **Erase** still edits one digit at a time. A wrong answer also uncovered a four-pixel overflow at 390 × 625. The shorter reply fits. No student or physical device was involved.

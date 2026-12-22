@@ -160,3 +160,9 @@ For now, each person should explain what’s wrong and why their task matters. L
 ## Energy Grid and the cargo ship · 22 December 2026
 
 “The energy grid is good. But then again we need to do it one more time or the students need to do it themselves. With a bit harder numbers?” On returning to Shield Bay, Marc asked, “The cargo one seems optional, but I don’t think it is?” He wants the mechanic to acknowledge the first success and say what comes next. Whether the harder second ship should be required for credit is open. “Still making my way back to the Star Map” is not a replay report.
+
+## Heat steps and the flight log · 22 December 2026
+
+“That’s better. Heat steps button does nothing.” “We have somewhere like we need to figure out how much we’ve used up or some reason to add them all up.”
+
+Marc flew home with 40 and reached a total of 71. He needs a reason to add the three flights. In this try, Pip asks the child to check his counter against the heat the pipes carried away. The engine starts each flight at zero. The child can check a single star at a time, even after closing the flight. Marc has yet to try this change.
