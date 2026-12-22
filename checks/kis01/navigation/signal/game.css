@@ -104,3 +104,17 @@ dialog#closeLook:has(.signalDesk){width:min(97vw,1010px);max-height:98dvh;paddin
  .signalDesk .sigEnding{width:min(96%,60dvh);margin:auto}
  .signalDesk .sigEnding .sigFrame{width:29%}
 }
+.signalDesk .sigCredit{color:#94f7e1;font-weight:800}
+#closeLook:has([data-sig=collect]) .return{display:none}
+.signalDesk.sigDone .sigEnding{flex-direction:column;align-items:start;text-align:left}
+.signalDesk.sigDone .sigEnding .sigFrame{width:min(70%,235px);margin:auto}
+@media(max-width:920px){
+ .signalDesk.sigDone .sigEnding{flex-direction:row;align-items:center;gap:8px}
+ .signalDesk.sigDone .sigEnding .sigFrame{width:25%}
+ .signalDesk.sigDone .sigCredit,.signalDesk.sigDone [data-sig=collect]{order:3;text-align:center}
+}
+@media(max-width:700px){
+ .signalDesk.sigDone .sigEnding .sigLead{font-size:15px}
+ .signalDesk.sigDone .sigChart{width:min(96%,max(175px,calc(100dvh - 382px)))}
+ .signalDesk.sigDone .sigCredit{font-size:15px}
+}

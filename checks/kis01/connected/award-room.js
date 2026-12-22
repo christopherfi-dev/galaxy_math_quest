@@ -7,11 +7,20 @@ const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
-function creditFuel(){
- // fuelPlan is reconstructed from submitted answers on boot. Only the final
- // choice can win, and practice uses a separate chart.
- if(fuelPlan.winner!==null||S.done.fuel)
-   navigationCourse.credit({fuel:fuelPlan.winner!==null},{fuel:fuelPlan});
+function creditNavigation(){
+ // Both plans are validated by replaying their own event histories on load.
+ const fuel=fuelPlan.winner!==null,hop=!GMQSignal.remaining(signalLog);
+ if(hop&&!S.done.hop)S.kisNavigation.latest='hop';
+ else if(fuel&&!S.done.fuel)S.kisNavigation.latest='fuel';
+ navigationCourse.credit({fuel,hop},{fuel:fuelPlan,hop:signalLog});
+}
+function navigationReport(){
+ return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:''].filter(Boolean).join(' ');
+}
+function navigationClue(){
+ if(S.done.hop)return scoutReport+(S.done.fuel?' Tap the star to look back.':' Try the fuel gauge by the back door.');
+ if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
+ return fuelClue();
 }
 function creditWeapons(){
  // In the previous guest, open meant the cadet had already identified
@@ -94,14 +103,14 @@ function nextStep(){
    // A pilot walking back from Launch Bay still needs directions to Nia.
    if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
       fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))return weaponsReport();
-   return fuelClue();
+   return navigationClue();
  }
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
  if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
- if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.fuel?fuelReport():'Meet Sal in Navigation Bay to plan a flight to Voltara.');
+ if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?navigationReport():S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
@@ -155,14 +164,16 @@ function announceAward(){
  const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
+ const scout=nav&&S.kisNavigation.latest==='hop';
  const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
- const news=nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=scout?scoutMessage:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
  const speak=nav?salSays:tSay;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
+ if(scout&&READ.open)showScoutResult();
  if(pending())setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
@@ -203,7 +214,7 @@ function courseEntry(box){
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
    ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[]),
-   ...(navigationCourse.count()?[[navigationCourse,'Navigation',fuelReport,fuelReport]]:[])
+   ...(navigationCourse.count()?[[navigationCourse,'Navigation',navigationReport,navigationReport]]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -222,4 +233,4 @@ function courseEntry(box){
 creditShield();
 creditEngine();
 creditWeapons();
-creditFuel();
+creditNavigation();

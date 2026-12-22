@@ -1,4 +1,5 @@
-function mountSignal(parent,d,persist){
+const scoutMessage='Sal says, “That star is in Galaxy Patternox! Scout is still missing. When your ship is strong enough, we’ll send you to bring Scout home.”';
+function mountSignal(parent,d,persist,course){
  const M=GMQSignal,art=signalPictures(),doc=window.document;
  function add(p,tag,cls,text=''){
    const el=doc.createElement(tag);el.className=cls;el.textContent=text;p.append(el);return el;
@@ -27,6 +28,7 @@ function mountSignal(parent,d,persist){
  }
  function act(key,value){
    stop();
+   if(key==='collect'){course.leave();return}
    if(key==='read'){read();return}
    if(key==='log')showLog=!showLog;
    else if(key==='brief'){brief=true;showLog=false}
@@ -55,7 +57,7 @@ function mountSignal(parent,d,persist){
    image(intro,art.drone(),'sigDrone');
    words(intro,'sigLead','Every month, our drone Scout sent a photo from space.');
    words(col,'sigLead','This was the last one. An alien ship was coming closer. Now Scout is missing.');
-   words(col,'sigQuote','Where did Scout see the ship? Each photo has two numbers. Use them to draw Scout’s path.');
+   words(col,'sigQuote','Use the two numbers on each photo to trace Scout’s path. The last spot tells us where to start looking.');
    button(col,'open',d.opened||d.stops.length?'Back to Scout’s map':'Open Scout’s map','sigGold');
  }
  function log(p){
@@ -109,7 +111,11 @@ function mountSignal(parent,d,persist){
      words(col,'sigResult','Scout saw the ship near the star at '+xy+'.').dataset.read='Scout saw the ship near the star at '+place+'.';
      const end=add(col,'div','sigEnding');
      lastPhoto(end);
-     words(end,'sigLead','Scout is still missing. Bea in the Dining Hall will keep listening.');
+     words(end,'sigLead',scoutMessage);
+     if(course){
+       words(col,'sigCredit','Navigation · '+course.count()+' of 3 tasks complete');
+       if(course.pending())button(col,'collect','Collect my battle card','sigGold');
+     }
      return;
    }
    head(col,'You found the spot!');

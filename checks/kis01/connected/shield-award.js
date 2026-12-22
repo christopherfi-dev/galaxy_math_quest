@@ -33,6 +33,19 @@ function engineAward(...args){
 }
 function navigationAward(...args){
  return equipmentAward('Navigation','kisNavigation',{
+   hop:{what:'Coordinate Plotting',room:'Navigation Bay',skill:'Plot coordinate pairs from zero',
+     why:'For tracing Scout’s photos to a star in Galaxy Patternox.',
+     evidence:d=>{
+       let i=0,misses=0;
+       for(const tap of d.events){
+         if(!Array.isArray(tap))continue;
+         const [x,y]=d.signals[i];
+         if(tap[0]===x&&tap[1]===y)i++;
+         else if(tap[0]!==x||tap[1]!==0)misses++;
+       }
+       return {photos:d.stops.length,star:d.stops.at(-1).slice(),tries:d.stops.length+misses,
+         misses,help:d.helps.length>0};
+     }},
    fuel:{what:'Fuel Calculation',room:'Navigation Bay',skill:'Compare fuel amounts, subtract flight costs and add refills',
      why:'For finding the route to Voltara with the most fuel left.',
      evidence:d=>{

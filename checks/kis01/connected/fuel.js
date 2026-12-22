@@ -37,6 +37,7 @@ function visitSal(crew,answers){
    const w=fuelPlan.winner;
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
    salSays(line,[
+     ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
      ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
@@ -69,12 +70,12 @@ function inspectFuel(){
      if(!practice&&(lights!==GMQFuel.count(plan)||plan.winner!==null)){
        lights=GMQFuel.count(plan);
        if(plan.winner!==null){
-         creditFuel();
+         creditNavigation();
          lines=[...lines.slice(-3),{text:'Fuel Calculation passed! '+fuelReport()}];drawLog();
        }
        drawStatus();drawFurniture('nav',host.engine.roomEls.ks_nav);
      }
-   },{practice,leave:closeLook,pending:()=>S.cards.some(c=>c.task==='fuel'&&c.unseen)});
+   },{practice,leave:closeLook,count:()=>navigationCourse.count(),pending:()=>S.cards.some(c=>c.task==='fuel'&&c.unseen)});
  }
  const options=[[done?'Look back':started?'Keep testing':'Test routes',()=>open(d),true]];
  if(done){

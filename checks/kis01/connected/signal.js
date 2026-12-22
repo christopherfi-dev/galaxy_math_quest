@@ -2,6 +2,10 @@
 // and Sal's cooling route are independent stories and remain available.
 let signalView;
 const signalLog=s.signalLog=GMQSignal.restore(s.signalLog)||GMQSignal.fresh();
+const scoutReport='Scout’s last photo came from Galaxy Patternox.';
+function showScoutResult(){
+ lines=[...lines.slice(-3),{text:scoutReport}];drawLog();
+}
 function signalFace(){
  const d=signalLog,stops=d.stops.length?d.stops:[[5,5]];
  const pos=([x,y])=>[11+7.8*x,78-6.8*y];
@@ -17,19 +21,23 @@ function signalFace(){
 function inspectSignal(){
  const d=signalLog,done=!GMQSignal.remaining(d);
  say(!d.opened?'Our little drone Scout is missing. Its last photo is here on the flight map.':
-   done?'The star marks where Scout took the last photo. We haven’t heard from Scout since.':
+   done?scoutReport:
    (d.stops.length?'Your marks are still on Scout’s map. ':'Scout’s map is ready. ')+'Where did Scout take the last photo?',[
    [!d.opened?'Look closer':done?'Look back':'Keep tracing',()=>{
      say('Scout’s last photo');
      signalView=mountSignal(panel(),d,()=>{
-       save();drawFurniture('nav',host.engine.roomEls.ks_nav);
-     });
+       save();
+       if(!GMQSignal.remaining(d)){
+         creditNavigation();drawStatus();showScoutResult();
+       }
+       drawFurniture('nav',host.engine.roomEls.ks_nav);
+     },{count:()=>navigationCourse.count(),pending:()=>S.cards.some(c=>c.task==='hop'&&c.unseen),leave:closeLook});
    },true],leave]);
 }
 function askBeaAboutSignal(){
  const d=signalLog;
  const line=GMQSignal.remaining(d)?
    '“Our little drone Scout sent us a photo every month. You can see the last one on the flight map in Navigation Bay. I keep hoping another one will come.”':
-   '“Thanks for marking that star. I’ll keep listening for Scout.”';
+   '“You found the star in Galaxy Patternox! I’ll keep listening for Scout until you can go and look.”';
  say(line,[['Back',bea],leave]);
 }

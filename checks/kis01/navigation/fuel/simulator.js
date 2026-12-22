@@ -112,7 +112,7 @@ function mountFuel(parent,d,ship,persist,options={}){
    if(!best&&!done)reading+=' '+el(p,'p','fuelTip','We may need to keep flying until the landing pad is free.').textContent;
    if(done&&training){
      const reward=el(p,'div','fuelReward');
-     reading+=' '+el(reward,'strong','','Navigation · 1 of 3 tasks complete').textContent;
+     reading+=' '+el(reward,'strong','','Navigation · '+options.count()+' of 3 tasks complete').textContent;
      if(options.pending())button(reward,'fuelGold fuelClaim','Collect my battle card','collect');
    }
    if(notice)message(p,notice);
