@@ -1807,7 +1807,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 }
 #closeLook:has(.patrol){width:min(96vw,690px);padding:clamp(9px,2vmin,18px);max-height:98dvh;background:linear-gradient(145deg,#153d60,#081933);font:600 clamp(16px,2.6vmin,20px)/1.23 system-ui,sans-serif}
 #closeLook:has(.patrol) :is(#msg,.return),#closeLook .patrol [hidden]{display:none}
-#closeLook .patrol{width:100%;display:grid;align-items:center;gap:clamp(7px,1.45vh,13px);grid-template-areas:"head" "brief" "space" "reply" "tools" "footer";grid-template-columns:minmax(0,1fr)}
+#closeLook .patrol{width:100%;display:grid;align-items:center;gap:clamp(7px,1.45vh,13px);grid-template-areas:"head" "brief" "clock" "space" "next" "reply" "tools" "footer";grid-template-columns:minmax(0,1fr)}
 #closeLook .patrol :is(h2,p){margin:0}
 #closeLook .patrol :is(header,.tools,footer){display:flex;align-items:center;gap:6px}
 #closeLook .patrol header{grid-area:head;justify-content:space-between}
@@ -1836,7 +1836,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #closeLook .patrol .exit{flex:1}
 @media(orientation:landscape) and (max-height:600px){
  #closeLook:has(.patrol){width:min(98vw,970px);font-size:16px}
- #closeLook .patrol{grid-template-columns:1fr 1.25fr;grid-template-areas:"head space" "brief space" "reply space" "tools space" "footer space";column-gap:14px}
+ #closeLook .patrol{grid-template-columns:1fr 1.25fr;grid-template-areas:"head space" "brief space" "clock space" "next space" "reply space" "tools space" "footer space";column-gap:14px}
  #closeLook .patrol .space button{--size:clamp(56px,21vh,82px);font-size:clamp(18px,6.3vh,25px)}
  #closeLook .patrol header span{font-size:.8em}
 }
@@ -1848,22 +1848,35 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #closeLook .patrol .space .shot{position:absolute;bottom:0;left:50%;transform-origin:center bottom;width:3px;border-radius:4px;background:white;box-shadow:0 0 8px 2px #48dcff;pointer-events:none;animation:patrolShot .29s ease-out both}
 @keyframes patrolShot{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
 @media(prefers-reduced-motion:reduce){#closeLook .patrol .space .shot{display:none}}
-#closeLook .patrol footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
-#closeLook .patrol{grid-template-areas:"head" "brief" "clock" "space" "reply" "tools" "footer"}
 #closeLook .patrol .clock{grid-area:clock;display:flex;align-items:center;gap:12px;color:#ffe39a;font-variant-numeric:tabular-nums}
 #closeLook .patrol .clock meter{flex:1;min-width:0;height:24px}
 #closeLook .patrol .clock button{font-size:.9em;padding:5px 10px;min-height:44px}
 #closeLook .patrol .start{grid-area:space;background:#091c3c;padding:1em;border:2px solid #477baf;border-radius:18px;display:grid;gap:10px}
 #closeLook .patrol .start button{min-height:48px}
-#closeLook .patrol footer:has(.next[hidden]){grid-template-columns:1fr}
 @media (max-height:740px){
  #closeLook .patrol{gap:7px}
  #closeLook .patrol .space button{--size:clamp(48px,9.2vh,66px)}
  #closeLook .patrol .space>div{padding:3px}
 }
-@media(orientation:landscape) and (max-height:600px){
- #closeLook .patrol{grid-template-areas:"head space" "brief space" "clock space" "reply space" "tools space" "footer space"}
- #closeLook .patrol .space button{--size:clamp(56px,21vh,82px)}
+
+#closeLook .patrol .next,#closeLook .patrol .exit.gold{
+ width:100%;min-height:clamp(52px,8vh,68px);padding:6px;font-size:1.2em;font-weight:800;
+ background:linear-gradient(#ffe794,#ffc54d);color:#101f37;border:2px solid #fff3bf;
+ box-shadow:0 4px #996122;border-radius:15px;touch-action:manipulation
+}
+#closeLook .patrol .next{grid-area:next}
+#closeLook .patrol .next:active{transform:translateY(2px);box-shadow:0 2px #996122}
+#closeLook .patrol .results{padding:8px 6px 16px;gap:5px}
+#closeLook .patrol .results section{text-align:center;color:#ffebaa;display:grid;gap:6px;justify-items:center}
+#closeLook .patrol .results section span{color:#a8f8ed}
+#closeLook .patrol .results section svg{width:clamp(54px,10vmin,82px);filter:drop-shadow(0 0 8px #fac6544a)}
+#closeLook .patrol .homeward{width:100%;max-height:95px}
+@media(prefers-reduced-motion:no-preference){
+ #closeLook .patrol .celebrate .returning{animation:patrolHome 1.35s var(--delay) ease-out both}
+ #closeLook .patrol .celebrate .rangeStar{animation:patrolStar .65s .25s ease-out both}
+ #closeLook .patrol .celebrate section:last-child .rangeStar{animation-delay:.8s}
+ @keyframes patrolHome{from{transform:translateX(-310px)}}
+ @keyframes patrolStar{from{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}to{transform:scale(1);opacity:1}}
 }
 #closeLook:has(.dock-paper),#closeLook:has(.moon-code){width:min(94vw,490px);padding:clamp(16px,4vw,26px)}
 #closeLook:has(.dock-paper){background:repeating-linear-gradient(transparent 0 30px,#e9d8af70 30px 31px),linear-gradient(125deg,#fff9df,#fff5d1 82%,#f9e8b2);border:3px solid #e0aa4f;color:#172f50;box-shadow:0 12px 35px #06142bb3}
@@ -27625,7 +27638,7 @@ function mountSignal(parent,d,persist){
  return {stop};
 }
 // Side view of the same enclosed simulator in Launch Bay and at the controls.
-// The targets change only when the child decides to test the unlocked pair.
+// The wall offers a play button until the safety test earns both stars.
 function rangePicture(grid,small=false,shot=false){
  const ready=grid?.open, hit=ready&&grid.tested;
  const id=small?'wallRange':'nearRange';
@@ -27636,6 +27649,7 @@ function rangePicture(grid,small=false,shot=false){
  const star='<path d="M0 -22L6 -8L21 -7L10 4L14 20L0 12L-14 20L-10 4L-21 -7L-6 -8Z" fill="#ffe374" stroke="#fe9716" stroke-width="3"/>';
  const tag=ready?
   '<circle r="27" fill="#083c52" stroke="#67ffdf" stroke-width="4"/><path d="M-14 -9L0 13L14 -9" stroke="#76ffe3" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/>':
+  small?'<circle class="rangePlay" r="29" fill="#ffdb6e" stroke="#fff3c7" stroke-width="3"/><path d="M-9 -16L17 0L-9 16Z" stroke="#153350" fill="#153350" stroke-width="4" stroke-linejoin="round"/>':
   '<path d="M-15 -6V-17A15 15 0 0 1 15 -17V-6" stroke="#193451" stroke-width="15" fill="none"/><path d="M-15 -6V-17A15 15 0 0 1 15 -17V-6" stroke="#ecf8ff" stroke-width="8" fill="none"/><rect x="-27" y="-11" width="54" height="42" rx="8" fill="#ffc14b" stroke="#422734" stroke-width="4"/><path d="M-22 -4H22" stroke="#ffe591" stroke-width="4"/><circle cy="6" r="7" fill="#492636"/><path d="M0 6V19" stroke="#492636" stroke-width="7"/>';
  return `<svg class="rangeScene${shot?' firing':''}" ${small?'width="100" height="100" preserveAspectRatio="none" aria-hidden="true"':'role="img" aria-label="'+(hit?'Two gold stars on the targets.':ready?'A green V on the unlocked practice cannons.':'A closed lock on two practice cannons facing two targets.')+'"'} viewBox="0 0 434 156">
  <defs>${bevel('case','#5382a1','#263c62')}${bevel('glass','#061328','#24416b')}${bevel('shell','#fff7df','#ff9140')}${bevel('metal','#c4e7fa','#457599')}${bevel('red','#ff9267','#cd3043')}</defs>
@@ -27745,9 +27759,10 @@ function mountRange(root,saved,{write,leave,check,progress}){
  <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●●</div><p><b>7 is odd.</b> One dot is left over.</p>
  <div aria-hidden="true">●● &nbsp; ●● &nbsp; ●● &nbsp; <em>●</em></div>
  <p>Look at the last digit. An odd number ends in <b>1, 3, 5, 7 or 9</b>.</p></div>
+ <button class="gold next" hidden></button>
  <p role="status" class="reply"></p>
  <div class="tools"><button class="again" hidden></button><button class="pause"></button><button class="help">Help</button><button class="voice">Read to me</button></div>
- <footer><button class="exit">Back to Launch Bay</button><button class="gold next"></button></footer>`;
+ <footer><button class="exit">Back to Launch Bay</button></footer>`;
  const space=$('.space'),reply=$('.reply'),pause=$('.pause'),assist=$('.help'),read=$('.voice'),advance=$('.next');
  const current=()=>grid.groups[grid.round];
  const count=()=>'Group '+(grid.round+1)+' of '+grid.groups.length;
@@ -27758,7 +27773,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
  function say(line,warning=false){
    reply.textContent=line;reply.classList.toggle('warn',warning);
  }
- function render(shot=false){
+ function render(celebrate=false){
    freeze();silence();
    const won=grid.open&&grid.tested,award=won&&progress?.();
    const waiting=ready&&!help;
@@ -27767,28 +27782,27 @@ function mountRange(root,saved,{write,leave,check,progress}){
    $('.begin').textContent=left===limit?'Start timer':'Resume · '+Math.ceil(left/1000)+' s left';
    $('.clock').hidden=grid.open||help||waiting;
    $('.clock button').textContent=timed?'Turn timer off':'Use timer';
-   advance.hidden=waiting;
+   advance.hidden=waiting||won;
+   space.classList.toggle('results',!!won);
+   space.classList.toggle('celebrate',celebrate&&!paused);
    $('.again').hidden=!grid.open;
    $('.again').textContent=saved.practice?'Resume practice':'Practise again';
-   $('header span').textContent=won?'Passed':grid.open?'Unlocked':count();
+   $('header span').textContent=won?'Passed!':count();
    $('.brief').textContent=help?'Which numbers are odd?':won?
-    'Nia says, “Two gold stars! You hit both targets and let our ships fly home safely.”':
-    grid.open?'The lane is clear! Fire both cannons together to finish Nia’s safety test.':
-    waiting?'Nia says, “Our ships fly past the targets. Check each code first. ODD means a target. EVEN means one of our ships!”':
-    'Tap every ODD code. Let ships with EVEN codes pass.';
+    'Nia says, “You knew when to fire and when to wait. All our ships made it home!”':
+    waiting?'Nia says, “Our ships fly past the practice targets. Check the code before you fire. ODD means a target. EVEN means one of our ships.”':
+    'Tap each ODD code to fire. Leave EVEN codes alone.';
    pause.hidden=grid.open||help;assist.hidden=grid.open||help;
    motion();
    const pending=award?.pending;
-   advance.textContent=help?'Back to the test':won?'Fire again':'Test cannons';
+   if(help)advance.textContent='Back to the test';
    $('.exit').textContent=pending?'Collect my battle card':'Back to Launch Bay';
    $('.exit').classList.toggle('gold',!!pending);
-   advance.classList.toggle('gold',!pending);
    if(help){say('For example, 127 ends in 7, so it’s odd.');return}
-   if(waiting){say('Tap the ODD codes. Use the gold button to finish each group.');return}
-   if(grid.open){
-     space.innerHTML=rangePicture(grid,false,shot);
-     say(won&&award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:
-       won?'You passed Nia’s safety test!':grid.heldLast?'You let all six ships pass safely.':'All six groups are safe.');
+   if(waiting){say('Tap the ODD codes to fire. Tap Finished when you’re ready.');return}
+   if(won){
+     space.innerHTML=patrolResults(grid);
+     say(award?'Weapons · '+award.count+' of 3 tasks complete. '+award.next:'You passed Nia’s safety test!');
      return;
    }
    space.replaceChildren();
@@ -27817,7 +27831,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
          space.append(flash);setTimeout(()=>flash.remove(),330);
        }
        grid.lit.push(id);
-       notice='Hit! '+grid.nums[id]+' is odd. Only ships left? Tap “Let the rest pass”.';
+       notice='Hit! '+grid.nums[id]+' is odd. Check the other codes.';
        if(deadline)grid.remaining=Math.max(0,deadline-performance.now());
        write(grid);update();
        if(event.detail===0)(space.querySelector('button:not(:disabled)')||advance).focus({preventScroll:true});
@@ -27826,7 +27840,6 @@ function mountRange(root,saved,{write,leave,check,progress}){
    update();run();
  }
  function update(){
-   const hits=current().filter(id=>grid.lit.includes(id)).length;
    space.querySelectorAll('button').forEach((b,i)=>{
      const id=current()[i],hit=grid.lit.includes(id);
      b.classList.toggle('hit',hit);
@@ -27834,9 +27847,10 @@ function mountRange(root,saved,{write,leave,check,progress}){
      if(hit)b.setAttribute('aria-label',grid.nums[id]+' hit');
    });
    space.classList.toggle('retry',!!grid.mistake);
-   advance.textContent=grid.mistake?'Try this group again':hits?'Let the rest pass':'Let them pass';
+   advance.textContent=grid.mistake?'Try this group again':
+     grid.round+1===grid.groups.length?'Finish the test':'Finished! Next group';
    showTime();
-   say(grid.mistake||notice||'All EVEN codes? Tap “Let them pass”.',!!grid.mistake);
+   say(grid.mistake||notice||'All EVEN codes? Tap Finished without firing.',!!grid.mistake);
  }
  function begin(on){
    ready=false;grid.timed=timed=on;write(grid);render();
@@ -27863,7 +27877,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
  read.hidden=!speaker||!window.SpeechSynthesisUtterance;
  read.onclick=()=>{
    freeze();silence();reading=true;
-   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):ready?$('.start'):null,reply,advance.hidden?null:advance].filter(Boolean)
+   const words=[$('h2'),$('header span'),$('.brief'),help?$('.lesson'):ready?$('.start'):grid.open?space:null,reply,advance.hidden?$('.exit'):advance].filter(Boolean)
     .map(el=>el.innerText.replace(/●/g,'')).join('. ');
    const voice=new SpeechSynthesisUtterance(words);voice.lang='en';voice.rate=.9;
    voice.onend=voice.onerror=()=>{if(read.current===voice){reading=false;run()}};
@@ -27872,7 +27886,7 @@ function mountRange(root,saved,{write,leave,check,progress}){
  advance.onclick=event=>{
    silence();
    if(help){help=false;render();assist.focus({preventScroll:true});return}
-   if(grid.open){grid.tested=true;write(grid,true);render(true);return}
+   if(grid.open)return;
    if(!grid.mistake){showTime();if(grid.mistake)return}
    freeze();
    if(grid.mistake){
@@ -27891,7 +27905,8 @@ function mountRange(root,saved,{write,leave,check,progress}){
      notice=grid.heldLast?'You let all six ships in the last group pass safely!':
        'Our ships got through safely. Here comes the next group!';
      grid.round++;
-     if(grid.round===grid.groups.length)grid.open=true;
+     // The sixth safe group is the pass. Keep both flags for older guests.
+     if(grid.round===grid.groups.length)grid.open=grid.tested=true;
    }
    left=limit;delete grid.remaining;
    if(grid.open&&grid!==saved){
@@ -27901,10 +27916,34 @@ function mountRange(root,saved,{write,leave,check,progress}){
      delete saved.practice;
      grid=saved;
    }
-   write(grid,grid.open);render();
+   write(grid,grid.open);render(grid.open);
+   if(grid.open)$('h2').focus({preventScroll:true});
    if(!grid.open&&event.detail===0)space.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
  };
  render();return dispose;
+}
+
+// Each star reports a different decision from the completed exercise.
+function patrolResults(grid){
+ const numbers=grid.nums||[];
+ const targets=numbers.filter(n=>n%2===1).length;
+ const ships=numbers.length-targets;
+ const badge=(code,result)=>`<section><svg class="rangeStar" aria-hidden="true" viewBox="0 0 80 80">
+   <circle cx="40" cy="40" r="36" fill="#123550" stroke="#579ac7" stroke-width="2"/>
+   <path d="M40 6L50 27L73 30L56 47L60 70L40 59L20 70L24 47L7 30L30 27Z" fill="#ffd465" stroke="#ff982c" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M40 11L49 30L66 32L43 40L23 61L27 46L14 32L33 30Z" fill="#fff2ab"/>
+ </svg><strong>${code} codes</strong><span>${result}</span></section>`;
+ return `<svg class="homeward" aria-hidden="true" viewBox="0 0 400 70">
+   <path d="M-20 54Q95 54 187 35T359 35" stroke="#58b1d1" stroke-dasharray="6 7" fill="none"/>
+   <circle cx="354" cy="35" r="30" fill="#2676ab" stroke="#87f4ed" stroke-width="2"/>
+   <path d="M343 8L361 11L366 21L349 24L345 36L331 30L328 22ZM380 26L383 38L372 54L355 61L360 46L355 36Z" fill="#6de4b8"/>
+   <path d="M325 36Q286 67 354 44T382 27" stroke="#fbd696" stroke-width="4" fill="none"/>
+   ${[17,35,53].map((y,i)=>`<g transform="translate(${i===1?257:213} ${y})"><g class="returning" style="--delay:${i*.13}s">
+     <path d="M0 -3L-36 0L0 3Z" fill="#4ee9ff"/>
+     <path d="M2 -4L-2 -12L6 -12L18 -6Q29 -5 35 0Q29 5 18 6L6 12H-2L2 4Z" stroke="#06182e" stroke-width="2" fill="#f0f6fe"/>
+     <path d="M2 -4H10V4H2Z" fill="#ffa83f"/><path d="M18 -4Q30 0 18 4Z" fill="#146194"/>
+   </g></g>`).join('')}
+ </svg>${badge('ODD',(targets||'All')+' targets hit')}${badge('EVEN',(ships||'All')+' ships safe')}`;
 }
 
 // A single five-section shield. Its battery and the repair supply are
@@ -29756,7 +29795,7 @@ function floorPlan(){
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1158,168,1326,529];p.words=['pilot']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
-     if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
+     if(key==='drones')p.words=['cannon','cannons','lock','cannon lock','play button','weapons coding'];
      if(key==='stack')p.words=['boxes','stack','crates'];
      if(key==='wing'){p.face='right';p.words=['hatch','small door','under the wing'];p.inside='calib'}
      if(key==='mugs')p.examine={under:'The star mug says “Jo”. The one with dots says “Bea”.'};
@@ -30124,7 +30163,6 @@ const cast={
    ['Why fire together?', '“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”'],
    ['Why a model?', '“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”'],
    ['What else needs testing?',()=>s.cannon?.tested?'“Two gold stars! You spotted the ODD targets and let our ships with EVEN codes fly past. You know when to hold your fire.”':
-     s.cannon?.open?'“My screen says the cannons are ready. You can try firing them together in Launch Bay.”':
      '“Our ships have EVEN codes. Practice targets have ODD codes. Try Weapons Coding in Launch Bay. Can you keep our ships safe?”'],
    ['Why 32 to 40 points?', '“Each cannon needs at least 16 points and can hold 20. They need equal power, so stop on an even total.”'],
    ['What should I watch?', ()=>s.cannonTrial?'“The wall gave both cannons power. Watch how the ship moves when you fire one, then both.”':'“Watch which way the ship turns when one cannon fires.”']],
@@ -30261,8 +30299,7 @@ function greet(){
        }
        if(racks.locked&&S.done.target){
          const back=[['Back to Nia',ask],['Leave',()=>{}]];
-         const line=s.cannon?.open?'The lane is clear. Test both cannons in Launch Bay to finish.':
-           'Our ships fly past the targets. Can I trust you to fire safely? Try Weapons Coding in Launch Bay.';
+         const line='Our ships fly past the practice targets. Can you hit the targets and keep our ships safe? Try Weapons Coding in Launch Bay.';
          return tSay('Nia says, “'+line+'”',[
            ['How can I tell them apart?',()=>tSay('“On my screen they all look like dots. Check the number each one sends. Our ships send EVEN codes. Only shoot the ODD ones. Those are targets.”',back)],
            ['Where do I go?',()=>tSay('“Go up to Shield Bay. Go right twice, then up to Launch Bay. Tap the practice cannons on the right.”',back)],
@@ -32661,6 +32698,9 @@ const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 function creditWeapons(){
+ // In the previous guest, open meant the cadet had already identified
+ // every target. The separate firing button added no further decision.
+ if(s.cannon?.open&&!s.cannon.tested){s.cannon.tested=true;save()}
  // Older guests may have restarted the wall after powering the model.
  const round=WallRules.restore(s.targetRound);
  const charged=round?.phase==='charged';
@@ -32737,9 +32777,7 @@ function nextStep(){
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
- if(s.room==='launch'&&!S.done.drones)return s.cannon?.open?
-   'Tap the green V on the right to test both cannons.':
-   'Tap the padlock on the right to start Nia’s safety test.';
+ if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
  if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. Tap your ship at the Arrival Dock to test them.';
  const lastEngine=S.kisLastPart==='Engine Core';
