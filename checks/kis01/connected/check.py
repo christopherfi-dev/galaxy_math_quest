@@ -55,10 +55,19 @@ def play(p,opts):
         p.get_by_role('button',name=name,exact=True).tap()
         p.wait_for_timeout(350)
         assert not errors,errors
-    def shuttle_button():
-        # Older guests call the remote repair screen a pad.
-        btn('Look at the pad' if p.get_by_role('button',name='Look at the pad',exact=True).is_visible()
-            else 'Check Shuttle 3' if e('!!S.done.calib') else 'Help Shuttle 3')
+    def rescue():
+        if opts.previous:
+            edge(1388,880)
+            btn('Look at the pad' if p.get_by_role('button',name='Look at the pad',exact=True).is_visible() else 'Help Shuttle 3')
+            return
+        touch('jo')
+        if e('!!S.done.calib'):btn('Check Shuttle 3')
+        elif e("!rehearsal.story.joRescue && rehearsal.story.shuttleRepair.phase==='find'"):
+            assert 'out in space' in p.locator('#cardtext').inner_text()
+            btn('How can I help?')
+            assert 'computer' in p.locator('#cardtext').inner_text()
+            btn('Help Shuttle 3')
+            check('rehearsal.story.joRescue && !S.done.calib')
     def crate(i):
         offset=e('rehearsal.story.cargoOffset||0')
         ids=[0,1,2,3,4,6,8,9,10]
@@ -87,6 +96,8 @@ def play(p,opts):
         assert coords,(key,e('TS().room'))
         p.touchscreen.tap(*coords)
         wait()
+        if key=='jo' and opts.journey!='shuttle' and opts.journey!='qualify' and p.get_by_role('button',name='Other questions',exact=True).is_visible():
+            btn('Other questions')
     def point(x,y):
         return e('''([x,y])=>{
             const b=document.querySelector('.rm-stage').getBoundingClientRect();
@@ -470,7 +481,7 @@ def play(p,opts):
                 photo('first-backup');progress(jobs.index('grid')+1)
             if opts.grid_first:
                 go('shield');grid_task();go('dock')
-            touch('calib');shuttle_button();btn('Repair shield')
+            rescue();btn('Repair shield')
             job=e('rehearsal.story.shuttleRepair')
             levels=job['levels']
             offset=levels.index(min(levels))-2
@@ -599,8 +610,7 @@ def play(p,opts):
                     print('PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield')
         elif opts.journey=='shuttle':
             def state():return e('rehearsal.story.shuttleRepair')
-            def pad():
-                edge(1388,880);shuttle_button()
+            def pad():rescue()
             def stage(step):
                 assert state()['phase']==step,state()
                 check('''(()=>{
@@ -620,6 +630,11 @@ def play(p,opts):
                 assert before==e('rehearsal.story.shipMat')
             before=e('[S.cadet,S.ship,S.parts,S.cards,S.launched,rehearsal.story.shieldPractice,rehearsal.story.shipMat]')
             if opts.width==390:assert before[1]
+            if not opts.previous:
+                touch('calib')
+                assert 'This is your ship' in p.locator('#cardtext').inner_text()
+                assert not p.get_by_role('button',name='Help Shuttle 3',exact=True).count()
+                btn('Leave')
             pad();photo('call');btn('Repair shield');stage('find')
             levels=state()['levels']
             offset=levels.index(min(levels))-2
@@ -1065,7 +1080,7 @@ def play(p,opts):
             cards=e('S.cards.length')
             def mat_open(choice):
                 edge(1388,880)
-                shuttle_button();btn('Practise sharing');btn(choice)
+                btn('Practise sharing');btn(choice)
                 check('document.querySelector("#closeLook").open')
                 check('document.querySelector("#closeLook").scrollHeight<=document.querySelector("#closeLook").clientHeight+1')
             def slice_tap(i):
@@ -1157,7 +1172,6 @@ def play(p,opts):
             check('TS().x===1040 && TS().y===819')
             btn('Leave')
             edge(1388,880)
-            shuttle_button()
             photo('pad')
             btn('Practise sharing');btn('See a practice question');photo('example')
             check('document.body.innerText.includes("25 tokens")')

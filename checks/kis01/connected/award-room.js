@@ -56,14 +56,14 @@ function nextStep(){
  if(n===3&&!b.added)return 'Choose your core with Pip in Engine Bay.';
  if(shieldCourse.count()===3&&!a.added)return 'Choose your shield with Coach Rae in Shield Bay.';
  if(a.added&&!n)return '1 of 5 parts added. Meet Pip in Engine Bay to earn your Engine Core.';
- if(b.added&&!shieldCourse.count())return '1 of 5 parts added. For a shield, tap your ship at the dock and choose “Help Shuttle 3”.';
+ if(b.added&&!shieldCourse.count())return '1 of 5 parts added. '+rescueClue();
  if(n&&!b.added&&(lastEngine||a.added||!shieldCourse.count()))return engineClue();
  if(shieldCourse.count())return shieldClue();
- return 'Each part takes 3 tasks. Tap your ship to help Shuttle 3, or visit Shield Bay. For an engine, try Engine Bay and the Survey Room.';
+ return rescueClue();
 }
 function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
- if(!S.done.calib)return 'At the Arrival Dock, tap your ship. Choose “Help Shuttle 3” to fix another ship’s shield.';
+ if(!S.done.calib)return rescueClue();
  if(!S.done.battle&&!S.done.grid)return 'In Shield Bay, look for the screen with rocks and the grid of lights.';
  if(!S.done.battle)return 'Can you stop the rocks? Look for the rock screen in Shield Bay.';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';

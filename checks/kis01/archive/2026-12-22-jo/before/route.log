@@ -1,0 +1,20 @@
+intro 1 Earth needs your help! |  | It’s 2028. Our cities are crowded. Our oceans are dirty. It’s getting harder to grow food.
+intro 2 Project Second Home |  | Could people live on another world? Earth needs explorers to find out.
+intro 3 Why you? |  | Explorers need fresh ideas. You might spot something the grown-ups missed. What would you ask Sal about this photo?
+intro 4 Your flight school |  | You’re a cadet. That means you’re learning to fly at Kepler International Space Station. We call it KIS.
+intro 5 A ship of your own |  | The crew has some old ships to fix. This one is yours to rebuild. It needs five parts to fly.
+intro 6 Five galaxies |  | Out there, help may be far away. Learn to fly, protect your ship and fix it. Tell Earth what you find.
+intro 7 All aboard! |  | “Buckle up, Cadet! I’ll fly you to KIS. Next time you leave the station, you’ll be the pilot.”
+jo welcome
+mission Each part takes 3 tasks. Tap your ship to help Shuttle 3, or visit Shield Bay. For an engine, try Engine Bay and the Survey Room.
+jo greeting Jo taps her screen twice. “Every pilot remembers their first ship.”
+jo parts “You’ll need five parts to fly. Today you can earn an Engine Core and a Shield Generator. Each takes three tasks.”
+jo shield At the Arrival Dock, tap your ship. Choose “Help Shuttle 3” to fix another ship’s shield.
+jo call Twinkling Flare needs five parts to fly. Shuttle 3 is calling for help. This pad can reach it.
+jo explanation “A rock hit another ship, Shuttle 3. Can you use this pad to fix its shield? One day you may need to fix yours.”
+jo task Shield repair | Help | Total energy | 50 | 6 | 12 | 10 | 12 | 10 | 03 |  | Shuttle 3 came through the asteroid belt. A rock hit its shield! |  | Tap the weakest section. |  | Back to dock
+ship welcome
+mission Each part takes 3 tasks. Tap your ship to help Shuttle 3, or visit Shield Bay. For an engine, try Engine Bay and the Survey Room.
+ship call Your ship needs five parts to fly. Shuttle 3 is calling for help. This pad can reach it.
+ship explanation “A rock hit another ship, Shuttle 3. Can you use this pad to fix its shield? One day you may need to fix yours.”
+ship task Shield repair | Help | Total energy | 55 | 13 | 11 | 13 | 11 | 7 | 03 |  | Shuttle 3 came through the asteroid belt. A rock hit its shield! |  | Tap the weakest section. |  | Back to dock

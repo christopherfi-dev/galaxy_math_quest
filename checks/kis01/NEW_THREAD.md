@@ -112,4 +112,4 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 **Start now**
 
-Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. Stay on Shuttle 3 in step 3. I tried the radio call and asked to see rocks hit the different parts of the shield. Check my latest reply and try list before moving on.
+Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Steps 1 and 2 are already in place. Stay on Shuttle 3 in step 3. The radio call, rock impacts, rescue from Jo and ship name are in development. I asked about a glowing monitor and the room layout for discussion only. Check my latest reply and try list before moving on.

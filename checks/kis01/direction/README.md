@@ -98,3 +98,11 @@ On sharing the repair energy, Marc asked “was it unexplained?” and whether e
 Marc asked, “So did it explain clearly why she was doing that step?” and wanted “two steps” with a chance to tell someone the repair worked. “Change it now with the radio call.” Make the starting total clear so a child can use it without adding all five numbers. The child repairs the gap and reports back. The pilot needs full power to get past the rocks. Only then does the child request the missing energy and share it equally. Use the numbers on that shield. Both steps belong to Shuttle 3.
 
 “Ok. That was good. Except when we tested shield, there should be some sort animation show the different rocks in different parts of the shield.” The test should let the child see what the equal shares did. Show a rock reaching each section before saying the shuttle is safe.
+
+## Meeting Shuttle 3 · 22 December 2026
+
+Marc asked, “How do we know what shuttke 3 is?” and “Part of your training is this? Do they do that?” Check when a child learns whose ship it is and why a cadet would help. [What the child sees](../../tally07/REVIEW_LOG.md#meeting-shuttle-3). “Change it now with Jo.” Marc wants the child to get the rescue by talking to someone first. “But we get the help shuttle three by clicking on our own shuttle” made two different ships seem like one. Explain that Shuttle 3 is still in space, that Jo’s computer reaches it and that the radio connects the pilot.
+
+“Anytime we click on our own ship, they should say this is your ship, NAME..” Keep the cadet’s chosen name on the orange ship at the dock.
+
+On a monitor glowing and the locations of the Shield tasks, “Don’t make any changes about this thing. I’m just asking questions off the top of my head right now.” These are questions for discussion.

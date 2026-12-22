@@ -97,6 +97,14 @@ function drawFurniture(id,host) {
    }
    if(id==='dock'){
      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
+     if(key==='jo'){
+       place('jo-computer',1294,395,84,120,535,
+         '<path d="M41 45H59V88H87V99H14V88H41Z" fill="#6a879d" stroke="#142b42" stroke-width="6"/>'+
+         '<rect x="1" y="1" width="98" height="60" rx="6" fill="#0b3048" stroke="#92b8ce" stroke-width="6"/>'+
+         '<path class="pilot-screen" d="M11 34H27L38 15L52 47L64 27L72 34H89" stroke="#6ee0e4" fill="none" stroke-width="7"/>');
+       place('jo-name',1167,173,188,103,548,
+         '<rect width="100" height="100" rx="23" fill="#07152c" opacity=".94"/><text x="50" y="74" text-anchor="middle" fill="#fff" font-family="system-ui" font-weight="700" font-size="77" transform="translate(22 0) scale(.56 1)">Jo</text>');
+     }
      if(key==='jo'&&roomArt.sizes){place('jo',x,y,w,h,y+h,'<ellipse cx="50" cy="99" rx="42" ry="4" fill="#061629" opacity=".55"/>'+stamp('A5_1',0,0,100,100,w/h));continue}
      if(key==='jo'){drawPilot(place,x,y,w,h);continue}
      const moon=path('M77 6A13 13 0 1 0 94 23A16 16 0 0 1 77 6Z',sun,ink,2);

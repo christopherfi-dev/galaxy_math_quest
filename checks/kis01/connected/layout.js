@@ -31,7 +31,7 @@ const layout={
    shore:[1276,161,276,256,1407,555],lost:[1390,726,135,141,1270,811]}
 };
 const decor={
- dock:['#247e98','docking','Jo checks the shuttle. Earth needs pilots. Try the ship or explore.'],
+ dock:['#247e98','docking','Talk to Jo by the back door about pilot training.'],
  mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
  survey:['#157f75','observatory','Kit is on a lunch break. Sal left a jar here and is calling from Navigation Bay.'],
  launch:['#385ab9','control','Nia wants to know when you’ll hold your fire. Try the practice cannons by the desk.'],
@@ -106,6 +106,8 @@ function floorPlan(){
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
      const originalLabel=original.spots.find(p=>p.id===key)?.name.toLowerCase();
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
+     // The name tag is also a target. Leave the rear door and note clear.
+     if(key==='jo'){p.box=[1158,168,1371,529];p.words=['pilot','computer']}
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='drones')p.words=['cannon','cannons','lock','cannon lock'];
      if(key==='stack')p.words=['boxes','stack','crates'];
@@ -147,6 +149,6 @@ function floorPlan(){
      if(s.room==='shield')return shieldClue();
      if(['nav','power','weapons','launch'].includes(s.room))return 'You can practise here. '+missionText();
      if(S.kisLastPart||shieldCourse.count()||engineCourse.count())return missionText();
-     return 'For an engine, meet Pip in Engine Bay. For a shield, help Shuttle 3 at the dock.';
+     return rescueClue();
    },hint:'Look around.'};
 }

@@ -250,7 +250,7 @@ const connection={
    if(workshopAction(p.id))return true;
    if(mouth()==='dock' && p.id==='pushed'){present(()=>say(p.text));return true}
    if(!selected && mouth()==='dock'){
-     const action={jo:meetJo,calib:inspectShip,stack:inspectBoxes}[p.id];
+     const action={jo:talkToJo,calib:inspectShip,stack:inspectBoxes}[p.id];
      if(p.id==='note'&&typeof readDockPaper==='function'){present(readDockPaper);return true}
      if(p.id==='locker'&&typeof moonLocker==='function'){present(moonLocker);return true}
      if(action){present(action);return true}

@@ -8,7 +8,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
  const radioPhase=()=>state.phase==='report'||state.phase==='radio';
  const stop=()=>audio?.cancel();
  const wording={
-   find:['Shuttle 3 came through the asteroid belt. A rock hit its shield!','Tap the weakest section.'],
+   find:['Jo’s computer shows the shield on Shuttle 3.','Tap the weakest section.'],
    balance:[`The shield has ${left} units in all. Share them equally among the 5 sections.`,'Tap a section that can give 1 unit.'],
    report:[`All 5 sections now have ${each} units each. The gap is closed!`,'Tell the pilot you fixed the shield.'],
    radio:['“Good news! The shield is fixed. We need full power to fly past the rocks.”',`“We have ${left} units. Can you get us up to ${full}?”`],
@@ -131,7 +131,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
      // The repair has already earned the card. Keep the test optional,
      // and only report the result once all five rocks have been stopped.
      main.disabled=true;main.textContent='Testing…';
-     $('.sr-context').textContent='Rocks are heading for Shuttle 3!';
+     $('.sr-context').textContent=prev==='tested'?'Watch Shuttle 3 fly past the rocks again.':'Shuttle 3 is flying through the rocks!';
      $('h3').textContent='Watch each section of the shield.';
      msg.textContent='';
      $('.sr-scene').innerHTML=repairPicture(state,'test');

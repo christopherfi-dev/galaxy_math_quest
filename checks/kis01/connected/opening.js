@@ -148,14 +148,14 @@ function kisNames(first=false){
     shipTake(offers[+b.dataset.ship],b);
   });
 }
-const kisWelcome='“I’m Jo, the pilot by the back door. Want to hear about my first ship?”';
+const kisWelcome='“I’m Jo. Tap me by the back door. I just got a call for help!”';
 function kisReady(){
   kisSaveStep('done');
   kisArrival.close();
   drawStatus();
   rehearsal.repaint();
   // The dock is immediately playable. A name choice gets its own acknowledgement.
-  lines=[{text:S.ship?kisWelcome:'Jo says, “You can name your ship later in My Ship. What do you want to explore first?”'}];
+  lines=[{text:S.ship?kisWelcome:'Jo says, “You can name your ship later. Tap me by the back door. I just got a call for help!”'}];
   drawLog();
 }
 function kisBegin(){

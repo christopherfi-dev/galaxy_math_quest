@@ -4,6 +4,28 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Meeting Shuttle 3
+
+Started at d51d67b. In the [previous guest](2026-12-22-shield-test/KIS-Cadet.html), the [dock](2026-12-22-jo/before/jo-welcome.jpg) sent the child to their own ship. [Jo’s greeting](2026-12-22-jo/before/jo-greeting.jpg) led to an optional [shield clue](2026-12-22-jo/before/jo-shield.jpg). Going directly to [the ship](2026-12-22-jo/before/ship-call.jpg) put the name before [the explanation](2026-12-22-jo/before/ship-explanation.jpg).
+
+In the [new guest](2026-12-22-jo/KIS-Cadet.html), the [ship](2026-12-22-jo/844-mine.jpg) and [wing](2026-12-22-jo/844-wing.jpg) give the cadet’s chosen name. [Jo](2026-12-22-jo/390-dock.jpg) explains [which ship is in space](2026-12-22-jo/offline-request.jpg) and [why the cadet can help](2026-12-22-jo/offline-training.jpg). The [radio call](2026-12-22-jo/offline-pilot.jpg) leads to [the shield on her computer](2026-12-22-jo/offline-shuttle.jpg). The [card](2026-12-22-jo/390-card-1.jpg) still belongs to the same repair.
+
+[Names, help and reload](2026-12-22-jo/identity.log) · [Decline and accept](2026-12-22-jo/offline.log) · [Model](2026-12-22-jo/model.log) · [Return and reward](2026-12-22-jo/walk.log) · [Older guest](2026-12-22-jo/upgrade.log)
+
+Run from checks/kis01 in a disposable checkout with Chromium and Python Playwright.
+
+```sh
+a=archive/2026-12-22-jo
+python3 -B "$a/before/shuttle_entry.py" archive/2026-12-22-shield-test/KIS-Cadet.html "$a/before"
+python3 -B "$a/build.py"
+python3 -B "$a/identity.py"
+python3 -B "$a/live.py"
+python3 -B "$a/live.py" --upgrade
+python3 -B connected/check.py "$a/KIS-Cadet.html" shuttle --width 390
+python3 -B connected/conversations_test.py "$a/KIS-Cadet.html" --width 390
+node --test shield/repair/model.test.js connected/shield-award.test.js
+```
+
 ## 22 December 2026 · Shuttle 3 shield test
 
 Started at a384060. Marc wanted to see the effect of spreading energy around the whole shield. The [previous guest](2026-12-22-radio/KIS-Cadet.html) showed the result before the hits were clear. In the [new guest](2026-12-22-shield-test/KIS-Cadet.html) choose **Test shield** or **Test again** to watch the [approach](2026-12-22-shield-test/390-approach.jpg), [first hit](2026-12-22-shield-test/390-hit-1.jpg), [second hit](2026-12-22-shield-test/390-hit-2.jpg), [rebound](2026-12-22-shield-test/390-rebound.jpg), [third](2026-12-22-shield-test/390-hit-3.jpg), [fourth](2026-12-22-shield-test/390-hit-4.jpg), [last](2026-12-22-shield-test/844-hit-5.jpg) and [safe result](2026-12-22-shield-test/offline-held.jpg). The panel checks use 85 units. The complete guest can draw other totals.

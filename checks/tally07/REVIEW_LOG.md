@@ -5,7 +5,7 @@
 22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Awaiting Marc’s play, starting with Shuttle 3.
-- KIS-01 Purpose and route, KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
+- [KIS-01 · Meeting Shuttle 3](#meeting-shuttle-3), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [KIS-03 and KIS-10 · Shuttle 3 shield test](#shuttle-3-shield-test) awaits Marc’s replay.
 
@@ -1331,3 +1331,17 @@ Tried an incorrect section, zero extra units, entering the full amount instead o
 **Fresh AI player, 390 × 844, no answers, code or hints.** The player briefly wondered what would happen while the cadet walked to the ship, then reached Help Shuttle 3 without another tap. Keep the walk and watch for a repeated hesitation under KIS-01. They moved two units from each 14 to the 8, ordered 35 and sent 7 to each section. They recognised the instruction to watch. They saw upper left, right, left, upper right and bottom stop one rock each, with a flash, bounce, tick and count. They saw five 19s and 95 throughout. After the last bounce they recognised the safe message and replayed the test. No wrong answers or missed impacts. [First hit](../kis01/archive/2026-12-22-shield-test/player-3.png) · [Fifth](../kis01/archive/2026-12-22-shield-test/player-14.png) · [Replay](../kis01/archive/2026-12-22-shield-test/player-20.png) · [End](../kis01/archive/2026-12-22-shield-test/player-33.png). No student or physical iPhone check.
 
 [Source 1dab460](https://github.com/christopherfi-dev/galaxy_math_quest/commit/1dab46009d34857484a825d3984f87a278cc8199) · [Pages afefd3a](https://github.com/christopherfi-dev/galaxy_math_quest/commit/afefd3aa5504d7b4492ca5128e059917a2a06a7f) · [Live check](../kis01/archive/2026-12-22-shield-test/live.log). Only docs/kis-dev/index.html changed on Pages. Both public URLs matched the archived guest. A fresh guest went from 65 to 85 and tested twice, [ending with five 17s](../kis01/archive/2026-12-22-shield-test/live-held.jpg). A disposable [guest from the radio build](../kis01/archive/2026-12-22-shield-test/upgrade.log) reached Check Shuttle 3 → Check shield → Test again and kept the same card. Awaiting Marc’s replay.
+
+### Meeting Shuttle 3
+
+**22 December 2026 · KIS-01, KIS-02 and KIS-10 · Open.** Marc asked when the child learns what Shuttle 3 is and how a ship at the dock could still be hit by rocks. [Two paths into the old task and a repeatable check](../kis01/archive/README.md#22-december-2026--meeting-shuttle-3). The opening offered a ride on a shuttle. The dock gave the cadet an orange ship and told them to tap it to help Shuttle 3. Jo’s explanation was two questions deep. Going straight to the ship meant choosing Help Shuttle 3 before hearing it was another ship.
+
+Marc chose “Change it now with Jo.” Both opening paths point to Jo by the back door. The cadet can leave, ask other questions or accept a call. Jo explains where the pilot is, how to repair the shield from the station and why this is pilot training. The orange ship introduces itself by its chosen name, including at the wing hatch. A guest who chose Later can name it in My Ship. An accepted call is saved. A previous repair past the first selection or a completed repair goes straight to its current state via Jo. Returning to a completed repair does not replay the introduction.
+
+No tasks moved. The Arrival Dock contains the cadet’s ship and Jo’s computer. The other two Shield jobs and Coach Rae remain in Shield Bay. No separate flashing monitor objective. No changes to rewards, other games or accounts.
+
+**Touch checks.** On a 390 × 844 guest, tried the ship first, declined Jo, returned, accepted and reloaded. The radio call resumed. Tried the full amount as a wrong share, partial transfers, Help, leaving and returning, both ways of sharing, Test again and leaving mid-test. A synthetic upgrade kept the original card. At 844 × 390 the chosen name appeared on both hull and wing. The unnamed guest still has My Ship. No student or physical phone check.
+
+**Fresh AI visitor.** Using only screenshots and taps at 390 × 844, the player named their ship Lunar Fox, tapped Jo first at the back door, and described a pilot needing help after a rock hit Shuttle 3. They understood that Jo’s computer let them help from the dock. They found the room small and wondered who Sal was during the earlier introduction. The opening question’s buttons moved between pages. These observations are separate from the requested rescue change.
+
+The player moved two units from each 15 to the 9, requested 20, sent four per section, saw the shield stop five rocks and saw 1 of 3 back at the dock. They noticed the reading pause, with no failed taps during repair. The pause is intentional. Awaiting Marc’s play.

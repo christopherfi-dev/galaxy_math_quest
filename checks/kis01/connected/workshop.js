@@ -36,12 +36,12 @@ function findTool(id,line){
 }
 function wingDoor(){
  if(!s.wingOpen){
-   say('A small door is under the wing.',[
+   say(shipIdentity()+'A small door is under the wing.',[
      ['Open the small door',()=>{s.wingOpen=true;save();wingDoor()}],leave]);
    return;
  }
- if(s.taken.wrench)return say('The little space under the wing is empty.');
- findTool('wing','There’s a wrench inside. Do you want to take it?');
+ if(s.taken.wrench)return say(shipIdentity()+'The little space under the wing is empty.');
+ findTool('wing',shipIdentity()+'There’s a wrench inside. Do you want to take it?');
 }
 function inspectVent(){
  if(s.ventOpen){

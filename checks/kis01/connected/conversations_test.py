@@ -37,6 +37,9 @@ def check(page, args):
         page.wait_for_timeout(200)
         assert not errors, errors
 
+        if spot=='jo' and page.get_by_role('button',name='Other questions',exact=True).is_visible():
+            tap('Other questions')
+
     def photo(name):
         if args.out:
             page.screenshot(path=args.out / (name + '.jpg'), quality=88)
@@ -203,7 +206,7 @@ def check(page, args):
     assert {'What was your first ship?', 'How can I fly my ship?', 'Why two taps?', 'Back'} <= set(ordinary)
     tap('How can I fly my ship?')
     tap('What about my shield?')
-    assert 'Shuttle 3' in page.locator('#cardtext').inner_text()
+    assert 'Tap Jo' in page.locator('#cardtext').inner_text()
     tap('Back')
     tap('More questions')
     tap('Why two taps?')

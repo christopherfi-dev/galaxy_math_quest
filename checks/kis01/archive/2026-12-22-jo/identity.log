@@ -1,0 +1,7 @@
+mine This is your ship, Starry Finch. It needs five parts to fly. Talk to Jo by the back door for your Shield training.
+wing This is your ship, Starry Finch. A small door is under the wing.
+jo Jo says, “A small spaceship called Shuttle 3 is out in space. A rock hit its shield! The pilot needs our help.”
+training “You can fix the shield from here using my computer. This is part of your pilot training. One day you’ll need to fix your own shield.”
+radio Shuttle 3 calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+return Shuttle 3 calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+PASS named hull and wing, positions, help, reload, no early credit
