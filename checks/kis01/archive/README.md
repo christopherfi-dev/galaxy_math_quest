@@ -4,6 +4,15 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Emergency Power
+
+[Marc’s words](../direction/README.md#emergency-power--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries) · [Previous guest](2026-12-22-circuit/KIS-Cadet.html) · [Emergency Power guest](2026-12-22-air/KIS-Cadet.html) at [5432479c](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5432479c1a75a4c7793c049d19e6f38831926a09)
+
+- [First revision](https://github.com/christopherfi-dev/galaxy_math_quest/commit/29dd0c3643f04405a33c406cc00d852cb033eaa8) · [Phone walk](2026-12-22-air/phone.log) · [Radio crew](2026-12-22-air/robots.log) · [Fresh AI visit](2026-12-22-air/visit/observations.md). The batteries left for the air pumps already exclude the 115 units used for life support. We made this explicit, with the story as large as the question. The AI player understood the exchange and the emergency. The [revised card screen](2026-12-22-air/checked/card-15.jpg) retains the outcome and names the action during the pause.
+- [First layouts](2026-12-22-air/layouts.log) · [Previous guest recovery](2026-12-22-air/previous.log) · [Final phone walk](2026-12-22-air/phone-final.log) · [Layout retest and Lucky Draw](2026-12-22-air/checked.log) · [Standard and recovery retest](2026-12-22-air/upgrade.log). [iPad portrait](2026-12-22-air/checked/left-768x1024.jpg) · [iPad landscape](2026-12-22-air/checked/left-1024x704.jpg) · [Short phone](2026-12-22-air/checked/wrong-390x614.jpg) · [Working air pumps](2026-12-22-air/checked/pass-768x1024.jpg) · [Fitted module](2026-12-22-air/checked/mounted.jpg).
+- Run [build.py](2026-12-22-air/build.py) then [test.py](2026-12-22-air/test.py) with `--final` and `--old --final`. From `checks/kis01` run `python -B connected/check.py archive/2026-12-22-air/KIS-Cadet.html air --width 390` for the walk from Arrival Dock. [Standalone](2026-12-22-air/demo/Air.html) · [Four sizes](2026-12-22-air/demo.log) · [97 automated checks](2026-12-22-air/unit.log).
+- [Pages 9c5953d](https://github.com/christopherfi-dev/galaxy_math_quest/commit/9c5953da3ad00f0477fec6ef4f704a18fa7197f6) · [Deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51052015111) · [Published file comparison and offline phone launch](2026-12-22-air/route.log). Only `docs/kis-dev/index.html` changed. Direct access to the live site was blocked in this workspace.
+
 ## 22 December 2026 · Circuit Connection
 
 [Marc’s words](../direction/README.md#cargo-load-approval--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#circuit-connection-and-the-landing-lights) · [Previous guest](2026-12-22-cargo/KIS-Cadet.html) · [Circuit guest](2026-12-22-circuit/KIS-Cadet.html) at [6a5ec319](https://github.com/christopherfi-dev/galaxy_math_quest/commit/6a5ec319ddb54734fcd91cbab4767a383b03dae2)

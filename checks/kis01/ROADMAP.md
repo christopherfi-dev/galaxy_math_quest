@@ -1,15 +1,15 @@
 # KIS Station · 22 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=96b745e) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Already built
 
-Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. All three Navigation tasks give cards. Sal offers the Navigator after three. Circuit Connection awards a Power card. Power Allocation and Emergency Power still need rewards.
+Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. All three Navigation tasks give cards. Sal offers the Navigator after three. All three Power tasks award cards. Lamp Bot offers a Power Module after three. All five parts can be fitted at the orange ship.
 
 ## In order
 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
-2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. All three Navigation tasks have his approval. Twelve of fifteen approved.
+2. Marc approved all three Engine Core tasks. All three Weapons tasks also have his approval. All three Navigation tasks have his approval. Circuit Connection and Power Allocation approved. Fourteen of fifteen approved.
 3. Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
 4. [Secret people and side quests](#secret-people-and-side-quests) begins immediately after Marc has marked all 15 tasks OK.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
@@ -21,7 +21,9 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**Marc to check · Circuit Connection.** Walk right from Arrival Dock into Navigation Bay and down to Power Bay. If the lift is blocked, send the yellow crates beside the gauge first. Tap the board with three coloured wires on the left. [Landing lights](../tally07/REVIEW_LOG.md#circuit-connection-and-the-landing-lights). Wait for Marc before Power Allocation.
+**Marc to check · Emergency Power.** Walk right from Arrival Dock into Navigation Bay and down to Power Bay. Send the yellow crates if the lift is blocked. Tap the fan on the right. Check the story and batteries after life support starts. After all three Power tasks talk to Lamp Bot, choose a Power Module and walk up then left to fit it at the orange ship. [Review](../tally07/REVIEW_LOG.md#emergency-power-and-the-spare-batteries). Stop for Marc.
+
+**Circuit Connection and Power Allocation approved.** Keep both rows of landing lights, the three practice robots and five radios calling Earth.
 
 **Cargo Load approved.** Both starred crates must go. After three Navigation tasks, tap Sal to choose your Navigator. Walk left and tap the orange ship to fit it. [What changed](../tally07/REVIEW_LOG.md#cargo-load-and-the-navigator).
 
@@ -75,11 +77,11 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." [“This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.”](direction/README.md#sals-flight-log--22-december-2026) | “That works” · 22 Dec |
 | Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." [“That works  but still has weird text at ending.” “That in galaxy patternox or something.” “When you get strong enough, we will send you to go bring scout back home. Or something”](direction/README.md#scouts-last-photo-in-galaxy-patternox--22-december-2026) | “Ok. Fine. Next one.” · 22 Dec |
 | Navigation | Cargo Load | Navigation Bay | [“Doesn’t mention the started items are mandatory or why”](direction/README.md#cargo-load-and-room-art--22-december-2026) | [“Yeah. Approved”](direction/README.md#cargo-load-approval--22-december-2026) · 22 Dec |
-| Power | Circuit Connection | Power Bay | None found | |
-| Power | Power Allocation (robots) | Power Bay | "Ok. Good." | |
-| Power | Emergency Power | Power Bay | Confused him, then reworked. Easy is fine. | |
+| Power | Circuit Connection | Power Bay | Landing lights | “That one was fine.” · 22 Dec |
+| Power | Power Allocation (robots) | Power Bay | "Ok. Good." | “I also tied the batteries and th bots. That one as fine.” · 22 Dec |
+| Power | Emergency Power | Power Bay | [“This one I got  confused.” “These aren’t clear. Nor are the scenarios in smaller white text easy to see with the larger yellow text below it”](direction/README.md#emergency-power--22-december-2026) | |
 
-Remaining in Power Bay are Circuit Connection, Power Allocation and Emergency Power, in that order. [The full process](CONDUCTOR.md).
+Only Emergency Power awaits Marc’s approval. [The full process](CONDUCTOR.md).
 
 ## Secret people and side quests
 

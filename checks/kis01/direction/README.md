@@ -254,3 +254,13 @@ Asked whether Marc had played and approved Cargo Load before moving on.
 > Yeah. Approved
 
 This is the twelfth approval. Keep both starred crates and the reason for each. Next is Circuit Connection only. The separate Energy Grid cargo ship question stays open.
+
+## Emergency Power · 22 December 2026
+
+> That one was fine. I also tied the batteries and th bots. That one as fine.
+>
+> This one I got  confused.
+>
+> These aren’t clear. Nor are the scenarios in smaller white text easy to see with the larger yellow text below it
+
+Marc approved Circuit Connection and Power Allocation, the robot battery swaps. Fourteen of fifteen approved. Both pictures show the step after life support starts, with the air pumps still off. The rack already shows what remains. Make the starting power, power used and meaning of the rack clear. The situation needs as much visual weight as the question. Keep the controls in view on iPad and phone. Wait for Marc to try Emergency Power again.
