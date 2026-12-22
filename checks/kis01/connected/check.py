@@ -19,9 +19,9 @@ def play(p,opts):
         route.fulfill(path=path)
     p.route('**/*',serve)
     # A slow archived-client tap may finish rendering just as the reading guard clears.
-    p.set_default_timeout(60000 if opts.journey in ('engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
+    p.set_default_timeout(60000 if opts.journey in ('circuit','engine','exhibits','qualify','shuttle','share','waves','cargo','photos','sandwich') else
                           20000 if opts.journey in ('alloc','air','day','cannons','fuel') else 7200)
-    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
+    p.goto('http://localhost:8964/flight/',timeout=120000 if opts.journey in ('circuit','exhibits','day','cannons','qualify','shuttle','share','waves','cargo','photos','sandwich') else 45000)
     e=p.evaluate
     def photo(name):
         if opts.out:
@@ -2080,7 +2080,6 @@ def play(p,opts):
             btn('Leave')
             print('Radio',answer,'5 robots, guided work, draft, groups, reload, review and Jo')
         elif opts.journey=='circuit':
-            cards=e('S.cards.length')
             go('nav')
             touch('nav_power');photo('gate');room('nav')
             check('!rehearsal.story.loaded && !rehearsal.story.powerWires')
@@ -2088,6 +2087,7 @@ def play(p,opts):
             for i in [0,1,2,4,5,7,9]:crate(i)
             cargo_total(30)
             finish_cargo()
+            cards=e('S.cards')
             go('power');photo('dark')
             def board(action='Keep wiring'):
                 touch('board');btn(action)
@@ -2104,6 +2104,7 @@ def play(p,opts):
                 return [int(t)*10**(2-i) for i,t in enumerate(p.locator('.contact.core').all_inner_texts())]
             def current():
                 return e('rehearsal.story.powerWires')
+            touch('board');btn('How do I wire it?');photo('pilot');btn('Leave')
             board('Wire the lights');photo('first')
             first=match();assert len(first)==3
             for i,n in enumerate([first[1],first[0],first[2]]):
@@ -2137,8 +2138,10 @@ def play(p,opts):
             print('Held through reload and travel',partial['boards'][1])
             connect(second[1]);connect(-3);connect(second[2]);btn('Switch on');photo('lit')
             assert current()['solved']==2 and not current()['boards'][1]['attempts'][0]['helped']
-            btn('Back to the room');photo('room-lit')
-            assert p.locator('#log .new').inner_text()=='Both rows of landing lights are on.'
+            btn('Collect my battle card');reward();photo('room-lit')
+            check('S.done.board&&S.cards.at(-1).task==="board"&&S.log.find(r=>r.task==="board").help')
+            assert cards==e('S.cards.slice(0,-1)')
+            cards=e('S.cards')
             p.reload(timeout=45000);reset();board('Look back')
             check('document.querySelectorAll(".wireReport").length===2')
             btn('Try 1,432');photo('extra')
@@ -2147,7 +2150,7 @@ def play(p,opts):
             btn('Switch on');photo('four')
             assert current()['extra']['powered']
             btn('Back to the lights')
-            assert e('S.cards.length')==cards
+            assert e('S.cards')==cards
             btn('Back to the room');go('nav')
             check('rehearsal.story.loaded && rehearsal.story.powerWires.solved===2')
         elif opts.journey=='flight':

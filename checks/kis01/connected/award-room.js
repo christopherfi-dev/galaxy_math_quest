@@ -7,6 +7,14 @@ const shieldCourse=shieldAward(S,pvBag,storeShip,Math.random,trainingPack);
 const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
+const powerCourse=powerAward(S,pvBag,storeShip,Math.random,trainingPack);
+function creditPower(){
+ // GMQBridge validates both saved boards before recovery. A visit alone counts for nothing.
+ powerCourse.credit({board:circuit?.solved===2},{board:circuit});
+}
+function powerReport(){
+ return S.done.board?'Both rows are lit. The pilot landed safely.':landingStatus[circuit?.solved||0];
+}
 function creditNavigation(){
  // An open passage alone is not a shipment. Check the actual saved crates.
  const cargo=!!s.loaded&&manifest.ready(s.load);
@@ -114,12 +122,17 @@ function engineClue(){
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
  const weapons=weaponsCourse.count(),nav=navigationCourse.count();
- if(!shield&&!engine&&!weapons&&!nav)return nextStep();
+ const power=powerCourse.count();
+ if(!shield&&!engine&&!weapons&&!nav&&!power)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · '+progress('Navigation',navigationCourse,nav):'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · '+progress('Navigation',navigationCourse,nav):'')+(power?' · '+progress('Power',powerCourse,power):'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
+ if(s.room==='power'){
+   if(S.done.board)return powerReport()+' Tap the wire board on the left to look back.';
+   return (circuit?.solved?'One row is lit.':'A pilot can’t see the runway.')+' Tap the wire board on the left to '+(circuit?.solved?'light the other side.':'light both sides.');
+ }
  if(s.room==='nav'){
    // A pilot walking back from Launch Bay still needs directions to Nia.
    if(S.kisLastPart==='Weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added&&
@@ -172,7 +185,7 @@ function weaponsNews(n){
  return 'You earned a battle card for packing the ammo!';
 }
 function announceAward(){
- const pending=()=>S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice||S.kisNavigation?.notice;
+ const pending=()=>S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice||S.kisNavigation?.notice||S.kisPower?.notice;
  if(!pending())return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
    clearTimeout(announceAward.timer);
@@ -181,19 +194,20 @@ function announceAward(){
  const engine=!!S.kisEngine?.notice;
  const shield=!engine&&!!S.kisShield?.notice;
  const weapons=!engine&&!shield&&!!S.kisWeapons?.notice;
- const nav=!engine&&!shield&&!weapons;
- const n=(nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
+ const nav=!engine&&!shield&&!weapons&&!!S.kisNavigation?.notice;
+ const power=!engine&&!shield&&!weapons&&!nav;
+ const n=(power?powerCourse:nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
  if(!n)return;
  drawStatus();
- const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
+ const part=power?'Power':nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=power?'Circuit Connection passed! '+powerReport()+(S.cards.some(c=>c.task==='board'&&c.unseen)?' You earned a battle card!':''):nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
- const speak=nav?salSays:tSay;
+ const speak=nav||power?salSays:tSay;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
  if(nav&&READ.open){
    const latest=S.kisNavigation.latest;
@@ -241,7 +255,8 @@ function courseEntry(box){
    [engineCourse,'Engine Core',engineReport,engineClue],
    [shieldCourse,'Shield Generator',shieldReport,shieldClue],
    ...(weaponsCourse.count()?[[weaponsCourse,'Weapons',weaponsReport,weaponsReport]]:[]),
-   ...(navigationCourse.count()?[[navigationCourse,'Navigation',navigationReport,navigationReport]]:[])
+   ...(navigationCourse.count()?[[navigationCourse,'Navigation',navigationReport,navigationReport]]:[]),
+   ...(powerCourse.count()?[[powerCourse,'Power',powerReport,powerReport]]:[])
  ]){
    const a=course.state(),n=course.count();
    const row=window.document.createElement('div');
@@ -261,3 +276,4 @@ creditShield();
 creditEngine();
 creditWeapons();
 creditNavigation();
+creditPower();

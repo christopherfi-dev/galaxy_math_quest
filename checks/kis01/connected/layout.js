@@ -39,7 +39,7 @@ const decor={
  shield:['#1f759c','power','The crew needs to switch off part of a shield. Can you keep the ship safe?'],
  engine:['#b45032','engine','Pip checks the plugs and hot pipes. Talk to Pip or look for Pip under Actions.'],
  weapons:['#a93959','hangar','What happens if you fire just one cannon on Nia’s model ship?'],
- power:['#37775a','power','The air pumps need power. Can you get them running?'],
+ power:['#37775a','power','The wire board on the left controls the runway lights.'],
  club:['#8c582b','living','Look at the old photos. Who has been here before?'],
  tunnel:['#345362','entry','Small boots have been here.'],
  store:['#76475a','living','Someone kept more than spare parts here.']

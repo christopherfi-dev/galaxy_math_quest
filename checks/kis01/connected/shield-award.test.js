@@ -519,3 +519,31 @@ test('all six Navigation orders give three cards, one Navigator and no odds boos
    assert.deepEqual(copy(pilot),saved);
  }
 });
+
+test('The landing lights earn card 13 once. Optional wiring never counts twice or changes four fitted parts.',()=>{
+ const pilot=empty();
+ for(const [build,jobs] of [[award,all],[award.engineAward,motor],[award.weaponsAward,{racks:true,target:true,drones:true}],[award.navigationAward,{fuel:true,hop:true,cargo:true}]]){
+   const c=build(pilot,bag,noop,()=>.1,lessons);
+   c.credit(jobs);c.acknowledge();c.choose('draw');c.add();
+ }
+ const before=copy(pilot),open=()=>award.powerAward(pilot,bag,noop,()=>assert.fail('draw'),lessons);
+ const c=open();
+ assert.equal(c.credit({board:false}),0);
+ assert.equal(pilot.cards.length,12);
+ const work={boards:[{n:618,attempts:[{},{}],helped:true},{n:168,attempts:[{}]}],extra:{attempts:[{},{}]}};
+ assert.equal(c.credit({board:true},{board:work}),1);
+ assert.equal(open().acknowledge(),1);
+ assert.equal(c.boost(),false);
+ assert.equal(c.choose('draw'),false);
+ assert.equal(c.choose('safe'),false);
+ assert.equal(c.add(),false);
+ assert.deepEqual(copy(pilot.cards.slice(0,12)),before.cards);
+ assert.equal(pilot.cards[12].task,'board');
+ assert.deepEqual(pilot.parts,before.parts);
+ assert.deepEqual(pilot.pv,before.pv);
+ const r=pilot.log.at(-1);
+ assert.deepEqual([r.task,r.tries,r.misses,r.help,r.rows],['board',3,1,true,[618,168]]);
+ const saved=copy(pilot);
+ open().credit({board:true},{board:work});
+ assert.deepEqual(copy(pilot),saved);
+});

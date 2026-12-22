@@ -269,3 +269,44 @@
  @keyframes dockPulse{from{stroke-dashoffset:42}to{stroke-dashoffset:-42}}
  @keyframes dockHit{from{opacity:0}to{opacity:1}}
 }
+
+/* Keep both ends of each wire usable beside the runway and reading controls. */
+#circuitDesk .wireProgress{color:#99f6df}
+#circuitDesk .pilotReply{font-size:1.12em}
+#circuitDesk .wireReport{justify-content:center;gap:.5em;font-size:1.12em}
+#circuitDesk .wireReport strong{font-size:inherit}
+#closeLook #circuitDesk .pcb .contact{padding:0;min-height:44px}
+#closeLook #circuitDesk .wireBar button{min-height:46px}
+#closeLook #circuitDesk .collectCircuit{min-height:52px;font-size:1.1em}
+@keyframes kisLand{from{transform:translateX(-165px)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #circuitDesk .landing image{animation:kisLand 1.6s ease-out both}
+}
+@media(max-width:650px){
+ #closeLook:has(#circuitDesk){padding:9px;width:99vw;max-height:99dvh}
+ #closeLook #circuitDesk .pcb{height:clamp(306px,100dvh - 265px,450px)}
+ #closeLook #circuitDesk .pcb .core{min-width:44px}
+ #closeLook #circuitDesk .wireBar button{padding:4px}
+ #circuitDesk .wireBar{line-height:1.18}
+ #circuitDesk .targetNumber{font-size:15px}
+ #circuitDesk .runway{width:38%}
+ #circuitDesk .signal{min-height:2.4em}
+}
+@media(max-width:400px){
+ #closeLook #circuitDesk .pcb:not(.four) .core[data-end="-1"]{left:34%!important}
+ #closeLook #circuitDesk .pcb:not(.four) .core[data-end="-3"]{left:66%!important}
+ #closeLook #circuitDesk .pcb.four .core{min-width:0;width:12%}
+ #closeLook #circuitDesk .pcb.four .core[data-end="-1"]{left:30%!important}
+ #closeLook #circuitDesk .pcb.four .core[data-end="-2"]{left:43%!important}
+ #closeLook #circuitDesk .pcb.four .core[data-end="-3"]{left:57%!important}
+ #closeLook #circuitDesk .pcb.four .core[data-end="-4"]{left:70%!important}
+}
+@media(max-width:650px) and (max-height:620px){
+ #closeLook:has(#circuitDesk){padding:5px}
+ #circuitDesk{gap:4px}
+ #circuitDesk .runway{max-width:130px}
+ #circuitDesk .targetNumber{font-size:14px;gap:0}
+ #closeLook #circuitDesk .wireBar{padding-top:5px;gap:3px;font-size:15px}
+ #closeLook:has(#circuitDesk) .return{margin-top:3px}
+ #closeLook:has(#circuitDesk .four) .return{display:none}
+}

@@ -31,6 +31,18 @@ function engineEvidence(id,d){
 function engineAward(...args){
  return equipmentAward('Engine Core','kisEngine',engineJobs,...args);
 }
+function powerAward(...args){
+ return equipmentAward('Power','kisPower',{
+   board:{what:'Circuit Connection',room:'Power Bay',skill:'Connect each digit to its place value',
+     why:'For lighting both sides of the runway so the pilot could land safely.',
+     evidence:d=>{
+       // The optional four-digit practice is separate from the two landing circuits.
+       const attempts=d.boards.flatMap(b=>b.attempts);
+       return {rows:d.boards.map(b=>b.n),tries:attempts.length,misses:attempts.length-2,
+         help:d.boards.some(b=>b.helped)};
+     }}
+ },...args);
+}
 function navigationAward(...args){
  return equipmentAward('Navigation','kisNavigation',{
    cargo:{what:'Cargo Load',room:'Navigation Bay',skill:'Add seven weights and compare the total with 30 tons',
@@ -220,4 +232,4 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
  }
  return {part,check,credit,count,acknowledge,state,boost,choose,add};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward,navigationAward});
+if(typeof module!=='undefined'&&module.exports)module.exports=Object.assign(shieldAward,{engineAward,weaponsAward,navigationAward,powerAward});

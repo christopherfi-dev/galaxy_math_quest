@@ -1,5 +1,4 @@
-// Optional guest activity. Leave the Navigation cargo check and the three
-// original Power jobs separate. No class marks, parts or cards here.
+// Two powered rows earn Circuit Connection. The extra board is practice.
 // Older guests stored an unordered selection. Keep its order, history
 // and results. Never guess the child's intended end on an unfinished board.
 let circuit=s.powerWires=GMQBridge.restore(s.powerWires,s.circuit);
@@ -14,17 +13,19 @@ function wireBoardFace(){
    });
 }
 const landingStatus=[
- 'Pilots need these lights to see where to land. Each board lights one row when you wire its number. Can you light both rows?',
- 'One row of landing lights is on. The other is still dark.',
- 'Both rows of landing lights are on.'
+ 'A pilot calls, “I can’t see the runway!” Each row of lights needs just the right amount of power. Light both sides so the pilot can land.',
+ 'One row of landing lights is on. The pilot needs the other side too.',
+ 'Both rows of landing lights are on. The pilot landed safely.'
 ];
 function inspectCircuit(){
  const n=circuit?.solved||0;
- say(landingStatus[n],[
-   [n===2?'Look back':circuit?'Keep wiring':'Wire the lights',()=>{
-     if(!circuit){s.powerWires=circuit=GMQBridge.create(GMQCircuit.fresh());save()}
-     circuitDesk();
-   },true],leave]);
+ const start=[n===2?'Look back':circuit?'Keep wiring':'Wire the lights',()=>{
+   if(!circuit){s.powerWires=circuit=GMQBridge.create(GMQCircuit.fresh());save()}
+   circuitDesk();
+ },true];
+ say(landingStatus[n],n===2?[start,leave]:[start,['How do I wire it?',()=>{
+   say('The middle number tells you how many power units the row needs. Tap each digit, then its value on the edge. Connect all three and tap Switch on.',[start,leave]);
+ }],leave]);
 }
 function circuitDesk(extra=false){
  const solved=circuit.solved,b=extra?circuit.extra:circuit.boards[solved];
@@ -39,8 +40,8 @@ function circuitDesk(extra=false){
  };
  const top=add(box,'div','circuitTop');
  const goal=add(top,'div','targetNumber');
- add(goal,'span','',extra?'Extra board':solved===2?'Both rows are lit':'Board '+(solved+1)+' of 2');
- add(goal,'strong','',extra?'Four digits':solved===2?'Pilots can see where to land!':'Landing lights');
+ add(goal,'span','',extra?'Optional practice':solved===2?'Circuit Connection passed!':'Landing lights · Row '+(solved+1)+' of 2');
+ add(goal,'strong','',extra?'Four digits':solved===2?'Both rows are lit!':b.n+' power units');
  const runway=add(top,'div','runway');
  runway.innerHTML='<svg viewBox="0 0 320 102" role="img" aria-label="'+solved+' of 2 rows lit">'+
    rect(1,1,318,100,'#061629',12,'#38546f')+
@@ -52,12 +53,17 @@ function circuitDesk(extra=false){
        circle(x,y,6,'#203b52','#7b95aa',1.5);
    }))+'<image href="'+roomArt.dockShip+'" x="'+(solved===2?111:12)+'" y="26" width="106" height="52"/></svg>';
  if(solved===2&&!extra){
+   const pending=S.cards.some(c=>c.task==='board'&&c.unseen);
+   if(pending)runway.classList.add('landing');
+   add(box,'div','pilotReply','The pilot calls, “I saw both sides of the runway and landed safely. Thank you!”');
    circuit.boards.forEach(board=>{
      const row=add(box,'div','wireReport');
      add(row,'strong','',board.n+' =');
      add(row,'span','',board.links.join(' + '));
    });
-   key(box,'gold',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
+   add(box,'strong','wireProgress','Power · '+powerCourse.count()+' of 3 tasks complete');
+   if(pending)key(box,'gold collectCircuit','Collect my battle card',closeLook);
+   else key(box,'',circuit.extra.powered?'Review 1,432':'Try 1,432',()=>present(()=>circuitDesk(true)));
    return;
  }
  const first=circuit.boards[0].n;
@@ -66,8 +72,10 @@ function circuitDesk(extra=false){
  mountSchematic(box,b,save,()=>{
    if(extra)return;
    circuit.solved++;save();
+   if(circuit.solved===2)creditPower();
+   drawStatus();
    lines=[...lines.slice(-3),{text:landingStatus[circuit.solved]}];
    drawLog();present(circuitDesk);
- },solved===1?'You wired '+first+'. '+(swapped?'Two digits swapped places. ':'')+'What is each digit worth now?':'');
+ },solved===1?'One row lit! '+(swapped?'Two digits swapped places. ':'')+'What is each worth now?':'');
  if(extra)key(box,'','Back to the lights',()=>present(circuitDesk));
 }
