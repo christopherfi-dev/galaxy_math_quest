@@ -1723,6 +1723,34 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
  #closeLook .cl .sr-equation{margin-bottom:2px}
  #closeLook .cl header button{min-height:44px}
 }
+
+/* Stars stay visible when the check appears on the opposite side. */
+#closeLook .cl .cl-rack .cl-required[aria-pressed=false]{border-color:#ffcf63;background:#403624}
+#closeLook .cl .cl-rack em{position:absolute;left:3px;top:3px;color:#ffdc73;line-height:1;font-size:1.17em}
+#closeLook .cl .sr-info h3{font-size:clamp(18px,2.2vw,24px)}
+#closeLook .cl[data-done=true] .cl-swap{color:#9effe5;font-weight:800}
+@media(max-width:740px){
+ #closeLook .cl .sr-info h3{font-size:17px}
+ #closeLook .cl .cl-rack em{left:1px;font-size:15px}
+}
+@media(max-height:690px) and (max-width:740px){
+ #closeLook .cl .sr-info p,#closeLook .cl .cl-swap{font-size:14px;line-height:1.14}
+ #closeLook .cl .sr-info h3{font-size:16px;padding:4px 6px;line-height:1.12}
+ #closeLook .cl .sr-display{padding:3px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{gap:0;min-height:50px;padding:2px 0}
+ #closeLook .cl .cl-rack svg{height:17px}
+ #closeLook .cl .sr-equation{margin-bottom:3px}
+ #closeLook .cl .sr-equation output{padding:2px 4px}
+}
+/* Leave room for two lines of feedback under the keypad on short phones. */
+@media(max-width:460px) and (max-height:565px){
+ #closeLook:has(.cl){padding:5px;width:99vw}
+ #closeLook .sr.cl{gap:2px}
+ #closeLook .cl .cl-rack button,#closeLook .cl-count{min-height:44px;padding:0;font-size:13px}
+ #closeLook .cl .cl-rack svg{height:11px}
+ #closeLook .cl .sr-feedback{line-height:1.1;font-size:14px}
+ #closeLook .cl .sr-display{padding:2px}
+}
 #closeLook .af .af-window{display:block;width:100%;height:auto;margin:auto}
 #closeLook .af-line{display:flex;align-items:center;justify-content:space-between;background:#102c4a;font-size:clamp(16px,1.75vw,20px);padding:10px 14px;color:#d3e6ff}
 #closeLook .af-line span{color:#8df5da}
@@ -24618,7 +24646,7 @@ const icons=[
  return `<svg viewBox="0 0 60 44" aria-hidden="true"><rect x="3" y="5" width="54" height="34" rx="5" fill="${color}" stroke="#071e34" stroke-width="2"/><path d="M7 8h46" stroke="#fff" opacity=".5" stroke-width="3"/><path d="M6 35h48M13 6v30M47 6v30" stroke="#102837" stroke-width="4" opacity=".35"/><path d="${icons[i]}" stroke="#14334a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"/></svg>`;
 }
 
-function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
+function mountCargo(root,m,{write,leave,replay,check,course,manifest: C=CargoLift}){
  const $=q=>root.querySelector(q);
  const audio=window.speechSynthesis,stop=()=>audio?.cancel();
  const make=(parent,text,action)=>{
@@ -24641,8 +24669,10 @@ function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
  function render(message=''){
    const a=C.diff(m),done=m.loaded,full=m.load.length===C.capacity;
    root.dataset.done=String(done);
-   intro.textContent=done?'The lift is clear.':'Voltara needs both starred crates. Send the lift to reach Power Bay.';
-   prompt.textContent=done?'30 tons aboard! Power Bay is open.':'The lift needs 7 crates weighing exactly 30 tons.';
+   const missing=C.required.filter(i=>!m.load.includes(i));
+   intro.textContent=done?'The spare parts and power cells are on your ship. Voltara can repair its power tower when you arrive.':
+     'Spare parts fix Voltara’s power tower. Power cells start it again.';
+   prompt.textContent=done?'Cargo Load passed! Power Bay is open.':'You must load both ★ crates. 7 crates in all, exactly 30 tons.';
    for(const b of root.querySelectorAll('[data-crate]')){
      const i=Number(b.dataset.crate),aboard=m.load.includes(i);
      b.disabled=done;b.setAttribute('aria-pressed',String(aboard));
@@ -24651,16 +24681,21 @@ function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
    }
    $('.cl-count').innerHTML='<span>'+(done?'Sent':'On lift')+'</span><b>'+m.load.length+' / 7</b>';
    swap.classList.toggle('cl-change',!!a);
-   if(done)swap.textContent='The seven marked crates are on your ship.';
-   else if(full&&!C.full(m.load))swap.textContent='Swap in the missing starred crates.';
+   if(done)swap.textContent='7 crates · 30 tons'+(course?' · Navigation '+course.count()+' of 3 tasks complete':'');
+   else if(missing.length){
+     const need=missing.length===2?'both starred crates':C.crates[missing[0]][0].toLowerCase();
+     swap.textContent=(full?'Swap in ':'Add ')+need+'.';
+   }
    else if(a){
      // Only a previously checked load can anchor the comparison.
      const terms=(a.off?' − '+a.off:'')+(a.on?' + '+a.on:'');
      swap.textContent=terms?'New load · '+a.before+terms+' = ?':'Last load · '+a.before+' tons';
-   }else swap.textContent=full?'Add the weights on the lift.':'Tap a crate to load it or take it off.';
+   }else swap.textContent=full?'Add the weights on the lift.':'Both starred crates loaded! Add '+(C.capacity-m.load.length)+' more.';
    notice.textContent=message;
    $('#cl-total').textContent=m.total||'?';
-   hint.hidden=done;send.textContent=done?'Try again':'Weigh';
+   hint.hidden=done;
+   $('.sr-exit').hidden=!leave||done;
+   send.textContent=!done?'Weigh':replay?'Try again':course.pending()?'Collect my battle card':'Back to the room';
    $('.sr-work').hidden=done;
  }
  function type(k){
@@ -24669,15 +24704,18 @@ function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
  }
  function submit(){
    stop();
-   if(m.loaded){replay?.();return}
-   const result=C.weigh(m);render(result);write(m);
-   if(m.loaded&&leave)leave();
+   if(m.loaded){(replay||leave)?.();return}
+   const result=C.weigh(m);
+   if(C.full(m.load)&&m.total)check?.(m.measured&&C.tons(m.load)===Number(m.total)?'correct':'wrong');
+   write(m);render(result);
+   if(m.loaded)send.focus({preventScroll:true});
  }
  C.crates.forEach(([name,weight],i)=>{
    const b=make($('.cl-rack'),'',()=>{
      stop();const msg=C.toggle(m,i);render(msg);write(m);
    });
    b.dataset.crate=i;
+   if(C.required.includes(i))b.classList.add('cl-required');
    b.innerHTML=cargoCrate(i)+'<span>'+name+'</span><b>'+(C.required.includes(i)?'<em>★</em> ':'')+weight+' tons</b><i aria-hidden="true">✓</i>';
  });
  const count=window.document.createElement('div');
@@ -24690,8 +24728,9 @@ function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
  send.onclick=submit;
  hint.onclick=()=>{
    stop();
+   check?.('help');
    const a=C.diff(m);
-   notice.textContent=!C.full(m.load)?'Choose both starred crates and five others.':
+   notice.textContent=!C.full(m.load)?'Tap both stars and five others. Tap again to take a crate off.':
     a&&(a.off||a.on)?'Subtract what came off. Add what went on.':
     a?'Try a swap. You may need more than one.':'Add the checked weights. Look for pairs that make 10.';
  };
@@ -24702,7 +24741,7 @@ function mountCargo(root,m,{write,leave,replay,manifest: C=CargoLift}){
    const count=m.loaded?'':`You have ${n} ${n===1?'crate':'crates'} on the lift.`;
    const change=a&&(a.off||a.on)&&!m.loaded&&(n<C.capacity||C.full(m.load))?
      a.before+' tons'+(a.off?' minus '+a.off:'')+(a.on?' plus '+a.on:'')+'. How many tons now?':swap.textContent;
-   const words=[intro.textContent,prompt.textContent,count,change,notice.textContent].join(' ');
+   const words=[intro.textContent,prompt.textContent.replace('★','starred'),count,change,notice.textContent].join(' ');
    const line=new SpeechSynthesisUtterance(words);
    line.lang='en';line.rate=.88;audio.speak(line);
  };
@@ -29235,7 +29274,9 @@ function art(type,s){
  case 'lock':return path(s.cannon?.open?'M28 50V25A22 20 0 0 1 72 25':'M28 50V25A22 20 0 0 1 72 25V50','none',white,10)+rect(8,37,84,61,sun)+(s.cannon?.open?label(50,84,'V',44):many(9,i=>circle(29+i%3*21,50+18*Math.floor(i/3),5,ink)));
  case 'drawer':return rect(1,1,98,98,blue)+rect(8,11,84,77,s.drawer?ink:'#b57646')+(s.drawer?(t.chart?'':at(23,13,.62,sky)):rect(24,41,52,13,ink));
  case 'gauge':return rect(8,1,84,98,blue)+circle(50,39,30,white)+path('M50 40L68 18','none',red,5)+circle(50,40,5,ink)+rect(21,78,58,10,ice);
- case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?'':many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
+ case 'cart':return rect(6,75,88,9,white)+path('M9 75V6H1','none',white,5)+circle(23,90,8,ink)+circle(77,90,8,ink)+(s.loaded?
+   rect(17,13,76,53,ink,7,ice,3)+path('M43 27l9 9 13-16','none',ice,5)+label(55,56,'30 t',19,ice):
+   many(4,i=>rect(14+40*(i%2),11+32*Math.floor(i/2),38,30,sun)+(i>1?label(33+40*(i%2),64,'★'):'')));
  case 'rocks':return rect(1,1,98,98,ink,6,blue,4)+many(12,i=>circle(15+23*(i%4),20+29*Math.floor(i/4),9,'#d58450',paper,1));
  case 'grid':return rect(0,0,100,100,blue)+many(6,i=>bolt(19+i%3*31,27+45*Math.floor(i/3)));
  case 'grate':return rect(0,0,100,100,ink,9,blue,4)+(!s.up?at(37,27,.58,card):'')+
@@ -29606,24 +29647,33 @@ function drawing(){
 if(s.cargoOffset==null)s.cargoOffset=old?0:Math.floor(Math.random()*9);
 const manifest=cargoManifest(s.cargoOffset);
 let stopCargo;
+const towerBrief='Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go.';
+const liftBalance='The lift has 7 places. To balance the weight on the other side, your 7 crates must weigh exactly 30 tons together.';
 function cargo(){
- if(s.loaded)return say('The lift is clear. You can walk to Power Bay.');
+ if(s.loaded)return say('All 7 crates are on your ship, including the spare parts and power cells. The way to Power Bay is clear.',[leave]);
+ if(s.load?.length||s.total||s.scaleLoad)return loadCargo();
+ const start=['Load the lift',loadCargo,true];
+ say('Sal says, “'+towerBrief+' Load 7 crates weighing exactly 30 tons.”',[start,['Why 30 tons?',()=>say(liftBalance,[start,leave])],leave]);
+}
+function loadCargo(){
  const draft=manifest.restore({load:s.load,total:s.total,measured:s.scaleLoad,replace:s.scaleReplace});
  say('Cargo lift');
  const desk=document.createElement('section');
  panel().append(desk);
  stopCargo=mountCargo(desk,draft,{
-   manifest,
+   manifest,course:{count:()=>navigationCourse.count(),pending:()=>S.cards.some(c=>c.task==='cargo'&&c.unseen)},
+   check:event=>navigationCourse.check('cargo',event),
    write(m){
      s.load=m.load.slice();s.total=m.total;
      s.scaleLoad=m.measured?.slice()??null;s.scaleReplace=m.replace;
      if(m.loaded)s.loaded=true;
      save();
+     if(m.loaded){
+       creditNavigation();refresh();drawStatus();
+       lines=[...lines.slice(-3),{text:'The cargo is aboard. Power Bay is open.'}];drawLog();
+     }
    },
-   leave(){
-     closeLook();
-     if(s.loaded)present(()=>say('30 tons aboard! You can walk to Power Bay.'));
-   }
+   leave:closeLook
  });
 }
 $('reset').onclick=()=>say('Clear this story on this device?',[['Start fresh',()=>{try{localStorage.removeItem(key)}catch{}location.reload()}],['Cancel',idle]]);
@@ -30014,7 +30064,12 @@ function shipDecals(){
    <path d="M3 0H9" stroke="white" stroke-width="2"/>
    <rect x="21" y="-4" width="4" height="8" rx="1" fill="#67fce5"/>
  </g>`).join(''):'';
- return title+generator+engine+pair;
+ const nav=S.pv?.Navigation;
+ const guide=nav?`<g class="mounted-navigator" transform="translate(53 14) scale(.17 .24)">
+   <circle cx="50" cy="50" r="48" fill="#081e37" stroke="${PTIER[nav.i][1]}" stroke-width="6"/>
+   ${exhibitIcon('Navigation',nav.i).replace('<svg ','<svg width="100" height="100" ')}
+ </g>`:'';
+ return title+generator+engine+pair+guide;
 }
 
 // A standing pilot keeps Jo's uniform, star and cap from the paper study.
@@ -30344,7 +30399,8 @@ function startShift(id){
    const stopped=READ.open||modal.open||coachOpen()||exhibitOpen()||widget||engine.busy||paceHeld||deckDialog?.open;
    if(stopped && ticks)return;
    // Pip waits at the workbench once the cadet has earned the core.
-   const waiting=(id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added)||
+   const waiting=(id==='nav'&&navigationCourse.count()===3&&!navigationCourse.state().added)||
+     (id==='engine'&&engineCourse.count()===3&&!engineCourse.state().added)||
      (id==='weapons'&&weaponsCourse.count()===3&&!weaponsCourse.state().added);
    const t=reduced||waiting?0:ticks%120;
    const walking=(t>=20&&t<48)||(t>=77&&t<105);
@@ -30496,7 +30552,8 @@ function meetJo(showCheck=true){
  // Keep both the souvenir and the radio conversation available.
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
- const progress=w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
+ const nav=navigationCourse.state();
+ const progress=nav.choice&&!nav.added?'“Sal sent your Navigator! Tap your ship to fit it.”':w.choice&&!w.added?'“Nia sent your Weapons! Tap your ship to fit both cannons.”':
    b.added&&a.added?'“Your engine and shield are in place! Can you start the engine and test the shield?”':
    b.choice&&!b.added?'“Pip sent your Engine Core! Tap your ship to add it.”':
    b.added&&a.choice?'“Your Engine Core is in place! Tap your ship to add your shield too.”':
@@ -30549,6 +30606,19 @@ function inspectShip(){
  }]);
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
+ const nav=navigationCourse.state();
+ if(nav.choice){
+   const other=[];
+   if(w.choice)other.push(w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true)]);
+   if(b.choice)other.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true)]);
+   if(a.choice)other.push(a.added?['Test my shield',()=>dockShield(false)]:['Add Shield Generator',()=>dockShield(true)]);
+   const controls=[nav.added?['Check my route',()=>dockNavigator(false)]:['Add Navigator',()=>dockNavigator(true),true]];
+   if(other.length)controls.push(['Other ship parts',()=>say('Which part would you like to see?',[...other,leave])]);
+   controls.push(['More options',()=>say('What else would you like to try?',[...choices,leave])],leave);
+   const status=nav.added?nav.count+' of 5 parts added. Your Navigator can show the way to Voltara.':
+     'Sal sent the '+PVER.Navigation[nav.choice.i][0]+'. Add it to your ship?';
+   return say(identity+status,controls);
+ }
  if(w.choice){
    const parts=[w.added?['Test my Weapons',()=>dockWeapons(false)]:['Add Weapons',()=>dockWeapons(true),true]];
    if(b.choice)parts.push(b.added?['Test my engine',()=>dockEngine(false)]:['Add Engine Core',()=>dockEngine(true),true]);
@@ -30665,6 +30735,40 @@ function dockWeapons(add){
    </div>
    <strong>${a.count} of 5 parts added</strong>
    <span>${add?'Fire both cannons together so your ship stays straight.':'In card battles, your Weapons give you '+ap+' attack points.'}</span>`;
+ panel().prepend(scene);
+}
+
+// The route is a preview at the dock. No fuel or flight progress is spent.
+function dockNavigator(add){
+ if(s.room!=='dock')return idle();
+ if(add&&!navigationCourse.add())return inspectShip();
+ const a=navigationCourse.state();
+ if(!a.added)return inspectShip();
+ drawStatus();
+ const name=PVER.Navigation[a.choice.i][0];
+ const line=add?'You added the '+name+' to '+a.ship+'!':'Your route to Voltara';
+ lines=[...lines.slice(-3),{text:line}];drawLog();
+ say(line,[...(add?[['Check my route',()=>dockNavigator(false),true]]:[]),leave]);
+ const scene=document.createElement('div');
+ scene.className='kis-test';
+ const route=fuelPlan.winner!==null?fuelReport():'Sal saved your route to Voltara.';
+ scene.innerHTML=`
+   <div class="kis-test-stage" aria-hidden="true">
+     <svg viewBox="0 0 160 80">
+       <g transform="translate(4 21) scale(.77)">
+         <image href="${roomArt.dockShip}" width="100" height="48.34"/>
+         <g transform="scale(1 .68)">${shipDecals()}</g>
+       </g>
+       <path d="M74 37L89 17L111 53L140 29" fill="none" stroke="#74fce0" stroke-width="1.6" stroke-dasharray="3 2"/>
+       <circle cx="89" cy="17" r="6" fill="#f9c577"/>
+       <rect x="106" y="48" width="10" height="10" rx="2" fill="#98f6db"/>
+       <circle cx="140" cy="29" r="13" fill="#3b9acf" stroke="#a8fff3"/>
+       <path d="M128 25l8 -7 6 5 -8 3 4 7 -6 3ZM145 30l7 -3 -2 8 -6 5 -2 -6Z" fill="#9ee86f"/>
+       <text x="138" y="53" text-anchor="middle" fill="#fff" font-size="9">Voltara</text>
+     </svg>
+   </div>
+   <strong>${a.count} of 5 parts added</strong>
+   <span>${add?'Your Navigator guides you past the moon and fuel pump to Voltara.':route+' The spare parts and power cells are aboard.'}</span>`;
  panel().prepend(scene);
 }
 
@@ -31758,9 +31862,20 @@ function visitSal(crew,answers){
  const back=[['Ask Sal again',ask],leave];
  const reply=text=>()=>salSays('“'+text+'”',back);
  function ask(){
+   const a=navigationCourse.state();
+   if(navigationCourse.count()!==3)return questions();
+   const offer=replay=>offerPart(navigationCourse,roomArt.B6_1||roomArt.cadet_7_front,navigationReport,replay);
+   const actions=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
+     [[a.choice?'See my Navigator':'Choose my Navigator',()=>offer(false)]];
+   const line=a.choice?navigationReport():'Congratulations! You planned a route, mapped Scout’s trail and packed the tower supplies. Choose a Navigator to guide your ship to Voltara.';
+   salSays('Sal says, “'+line+'”',[...actions,['Other questions',questions],leave]);
+ }
+ function questions(){
    const w=fuelPlan.winner;
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
-   salSays(line,[
+   const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
+   salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the trolley on the right.”':line,[
+     ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['How much can it carry?',reply(liftBalance)],...back])],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
@@ -32503,8 +32618,8 @@ function mountChanceLesson(root,bag,onSuccess,onLeave){
 function showCoach(api){
  const page=window.document;
  if(page.getElementById('coach'))return;
- const part=api.part||'Shield',engine=part==='Engine Core',weapons=part==='Weapons';
- const noun=weapons?'Weapons':engine?'engine':'shield';
+ const part=api.part||'Shield',engine=part==='Engine Core',weapons=part==='Weapons',nav=part==='Navigation';
+ const noun=nav?'Navigator':weapons?'Weapons':engine?'engine':'shield';
  const parts=PVER[part], colours=['red','green','blue','gold'];
  const panel=page.createElement('dialog');
  let fitDraw;
@@ -32520,7 +32635,7 @@ function showCoach(api){
    panel.innerHTML=`
     <div class="rae-head">
      <img alt="">
-     <div><span>${weapons?'Nia':engine?'Pip':'Coach Rae'}${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
+     <div><span>${nav?'Sal':weapons?'Nia':engine?'Pip':'Coach Rae'}${stage==='choose'?' · 3 of 3 <span class="rae-wide">tasks </span>complete':''}</span>
       <h2 id="coach-title" tabindex="-1" autofocus>${title}</h2></div>
      ${stage==='added'?'':button('later','Later')}
     </div>${html}`;
@@ -32550,12 +32665,13 @@ function showCoach(api){
    const swap=(boosted?changed:Math.min(2,bag[0]))===1?'1 red card':'2 red cards';
    const offer=boosted&&!bag[0]&&bag[1]&&(bag[2]||bag[3])?
      'Take <b>Standard</b> or draw once for Standard or a stronger shield.':
+     nav?'Take <b>Standard</b> or draw once. You might gain or lose HP or AP.':
      weapons?'Take <b>Standard</b> or draw once. Your weapon could be '+chances(bag)+'.':
      engine?'Take <b>Standard</b> or draw one card. You might gain HP but lose AP, or gain AP but lose HP.':
      'Take <b>Standard</b> or draw once. Your shield could be '+chances(bag)+'.';
    const bonus=boosted?`<div id="coach-bonus" role="status"><b>${bag[3]} out of 10 = ${bag[3]*10}% chance of gold.</b> ${10-bag[3]} cards aren’t gold.</div>`:
      canBoost?`<div class="rae-try">${button('challenge','Try a challenge')}<span>Finish to turn ${swap} gold for this draw only.</span></div>`:'';
-   screen('choose',weapons?'Choose your Weapons':engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
+   screen('choose',nav?'Choose your Navigator':weapons?'Choose your Weapons':engine?'Choose your Engine Core':api.atBay?'You earned a Shield Generator!':'You earned a shield!',`
     <div class="rae-rack">${parts.map(([name,hp,ap],i)=>`
      <button type="button" data-shield="${i}" style="--tier:${PTIER[i][1]}" aria-pressed="false"
       aria-label="Inspect ${name}, ${colours[i]}${bag[i]?'':', out of this draw'}, ${hp} health points, ${ap} attack points">
@@ -32564,7 +32680,7 @@ function showCoach(api){
       <strong>${name}</strong>${stats(i)}
      </button>`).join('')}</div>
     ${key}
-    <div class="rae-read" role="status">Tap a ${weapons?'weapon':engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
+    <div class="rae-read" role="status">Tap a ${nav?'Navigator':weapons?'weapon':engine?'core':'shield'} to compare. Choose once using the buttons below.</div>
     <div class="rae-offer">${boosted&&originalBag?tray(originalBag,changed):tray(bag)}
      <div>${offer}${bag[3]?' <strong>Gold wins the '+parts[3][0]+'.</strong>':''}</div>
     </div>
@@ -32645,11 +32761,11 @@ function showCoach(api){
  }
  function installed({choice:{i},ship,count}){
    const [name]=parts[i];
-   screen('added',weapons?'Weapons added!':engine?'Engine added!':'Shield added!',`
+   screen('added',nav?'Navigator added!':weapons?'Weapons added!':engine?'Engine added!':'Shield added!',`
     <div class="rae-result" style="--tier:${PTIER[i][1]}">
      <div class="rae-sky">${exhibitIcon(part,i)}</div>
      <strong>${name}</strong>${stats(i)}${key}
-     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! ${weapons?'Your cannons fire together.':engine?'It powers your engine.':'It blocks rocks in space.'} All five parts help your ship in card battles.</div>
+     <div class="rae-message">You added the ${name} to <b class="rae-ship"></b>! ${nav?'It guides your ship to Voltara.':weapons?'Your cannons fire together.':engine?'It powers your engine.':'It blocks rocks in space.'} All five parts help your ship in card battles.</div>
      <div class="rae-count">${count} of 5 parts added</div>${button('done','Back to bay')}
     </div>`);
    find('.rae-ship').textContent=ship;
@@ -32704,6 +32820,8 @@ function engineAward(...args){
 }
 function navigationAward(...args){
  return equipmentAward('Navigation','kisNavigation',{
+   cargo:{what:'Cargo Load',room:'Navigation Bay',skill:'Add seven weights and compare the total with 30 tons',
+     why:'For loading 30 tons, including the spare parts and power cells for Voltara’s tower.'},
    hop:{what:'Coordinate Plotting',room:'Navigation Bay',skill:'Plot coordinate pairs from zero',
      why:'For tracing Scout’s photos to a star in Galaxy Patternox.',
      evidence:d=>{
@@ -32796,6 +32914,7 @@ function equipmentAward(part,slot,course,pilot,bagFor,savePilot,random=Math.rand
    // Snapshot only the outcome. The optional test and second grid must
    // never overwrite the first completion. Old marks may lack a model.
    if(work){
+     if(id==='cargo')row.crates=work.load.slice();
      if(id==='calib')row.sections=work.levels.slice();
      if(id==='battle')row.waves=work.step;
      if(id==='grid'&&work.job===0)row.steps=work.step;
@@ -32900,21 +33019,40 @@ const engineCourse=engineAward(S,pvBag,storeShip,Math.random,trainingPack);
 const weaponsCourse=weaponsAward(S,pvBag,storeShip,Math.random,trainingPack);
 const navigationCourse=navigationAward(S,pvBag,storeShip,Math.random,trainingPack);
 function creditNavigation(){
- // Both plans are validated by replaying their own event histories on load.
+ // An open passage alone is not a shipment. Check the actual saved crates.
+ const cargo=!!s.loaded&&manifest.ready(s.load);
  const fuel=fuelPlan.winner!==null,hop=!GMQSignal.remaining(signalLog);
- if(hop&&!S.done.hop)S.kisNavigation.latest='hop';
+ if(cargo&&!S.done.cargo)S.kisNavigation.latest='cargo';
+ else if(hop&&!S.done.hop)S.kisNavigation.latest='hop';
  else if(fuel&&!S.done.fuel)S.kisNavigation.latest='fuel';
- navigationCourse.credit({fuel,hop},{fuel:fuelPlan,hop:signalLog});
+ navigationCourse.credit({fuel,hop,cargo},{fuel:fuelPlan,hop:signalLog,cargo:s});
 }
 function navigationReport(){
- return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:''].filter(Boolean).join(' ');
+ const a=navigationCourse.state();
+ if(a.added)return PVER.Navigation[a.choice.i][0]+' guides your ship to Voltara.';
+ if(a.choice)return 'Tap your orange ship at the Arrival Dock to add your Navigator.';
+ if(navigationCourse.count()===3)return 'Talk to Sal in Navigation Bay to choose your Navigator.';
+ return [S.done.fuel?fuelReport():'',S.done.hop?scoutReport:'',S.done.cargo?'30 tons aboard. Power Bay is open.':''].filter(Boolean).join(' ');
 }
 function navigationClue(){
- if(S.done.hop)return S.done.fuel?'Tap the star on the left to see Scout’s trail again.':'Try the fuel gauge by the back door.';
+ const a=navigationCourse.state();
+ if(a.added)return 'Your Navigator is fitted. '+(s.room==='dock'?'Go right to Navigation Bay, then down to Power Bay.':'Go down to Power Bay.');
+ if(navigationCourse.count()===3)return navigationReport();
+ if(!S.done.cargo&&(S.done.fuel&&S.done.hop||s.load?.length))
+   return 'Tap the trolley on the right. Voltara needs both starred crates to fix its power tower.';
+ if(S.done.hop)return 'Try the fuel gauge by the back door.';
  if(S.done.fuel||signalLog.opened)return 'Tap the flight map left of the back door to '+(signalLog.opened?'finish':'trace')+' Scout’s trail.';
  if(fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))
-   return 'Scout is missing. Tap the flight map on the left to help. The fuel gauge is just right of the back door.';
+   return 'Scout’s map is on the left. The fuel gauge and cargo trolley are on the right.';
  return fuelClue();
+}
+function navigationNews(n){
+ const task=S.kisNavigation.latest;
+ const award=S.cards.some(c=>c.task===task&&c.unseen)?'You earned a battle card! ':'';
+ if(n===3)return 'Congratulations! '+award+navigationReport();
+ if(task==='cargo')return 'Cargo Load passed! '+award+'The lift is clear. Power Bay is open.';
+ if(task==='hop')return scoutMappedOnArrival?scoutMessage:award||scoutReport;
+ return 'Fuel Calculation passed! '+award+fuelReport();
 }
 function creditWeapons(){
  // In the previous guest, open meant the cadet had already identified
@@ -32989,7 +33127,7 @@ function missionText(){
  const weapons=weaponsCourse.count(),nav=navigationCourse.count();
  if(!shield&&!engine&&!weapons&&!nav)return nextStep();
  const progress=(name,course,n)=>name+' '+(course.state().added?'fitted':n+' of 3');
- const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · Navigation '+nav+' of 3':'');
+ const totals=progress('Shield',shieldCourse,shield)+' · '+progress('Engine',engineCourse,engine)+(weapons?' · '+progress('Weapons',weaponsCourse,weapons):'')+(nav?' · '+progress('Navigation',navigationCourse,nav):'');
  return totals+'. '+nextStep();
 }
 function nextStep(){
@@ -32999,12 +33137,15 @@ function nextStep(){
       fuelPlan.active===null&&!fuelPlan.flights.some(f=>f.attempts.length))return weaponsReport();
    return navigationClue();
  }
+ if(s.room==='dock'&&navigationCourse.count()===3&&(!navigationCourse.state().added||S.kisLastPart==='Navigation'))return navigationClue();
  if(s.room==='weapons')return ammoClue();
  const a=shieldCourse.state(),b=engineCourse.state(),n=engineCourse.count();
  const w=weaponsCourse.state();
  if(s.room==='launch'&&!S.done.drones)return 'Tap the yellow play button by the targets on the right to start Nia’s safety test.';
  if(weaponsCourse.count()&&!w.added&&(S.kisLastPart==='Weapons'||s.room==='launch'||(a.added&&b.added)))return weaponsReport();
- if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?navigationReport():S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
+ if(w.added&&a.added&&b.added&&navigationCourse.state().added)
+   return '4 of 5 parts added. '+(s.room==='power'?'You made it to Power Bay.':'The way to Power Bay is open from Navigation Bay.');
+ if(w.added&&a.added&&b.added)return w.count+' of 5 parts added. '+(S.done.hop?'Visit Sal in Navigation Bay.':S.done.fuel?'Find Scout’s flight map in Navigation Bay.':'Meet Sal in Navigation Bay to plan a flight to Voltara.');
  const lastEngine=S.kisLastPart==='Engine Core';
  if(a.added&&b.added&&!S.done.racks)return 'Meet Nia in Weapons Bay. Follow the down arrows in Shield Bay.';
  if(a.added&&b.added)return 'Your engine and shield are ready. You can test them at the Arrival Dock.';
@@ -33058,18 +33199,19 @@ function announceAward(){
  const part=nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
  const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const scout=nav&&S.kisNavigation.latest==='hop';
- const fuelCard=nav&&S.cards.some(c=>c.task==='fuel'&&c.unseen);
- const scoutNews=scoutMappedOnArrival?scoutMessage:S.cards.some(c=>c.task==='hop'&&c.unseen)?
-   'You earned a battle card for tracing Scout’s path!':scoutReport;
- const news=scout?scoutNews:nav?(fuelCard?'You passed Fuel Calculation and earned a battle card! ':'Fuel Calculation passed! ')+fuelReport():weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
  // A recovered notice may already be in the reading history. Show the
  // acknowledged milestone before the new card even on that return path.
  if(READ.on)READFORCE=true;
  const speak=nav?salSays:tSay;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
- if(scout&&READ.open)showScoutResult();
+ if(nav&&READ.open){
+   const latest=S.kisNavigation.latest;
+   if(n===3||latest==='cargo'){
+     lines=[...lines.slice(-3),{text:n===3?'See Sal for your Navigator.':'30 tons aboard! Power Bay is open.'}];drawLog();
+   }else if(latest==='hop')showScoutResult();
+ }
  if(pending())setTimeout(announceAward,500);
 }
 function offerPart(course,portrait,report,replay=false){
@@ -33119,7 +33261,7 @@ function courseEntry(box){
    const heading=window.document.createElement('strong');
    heading.textContent=title+' · '+(a.added?'On your ship':n+' of 3 tasks complete');
    copy.append(heading,window.document.createElement('br'));
-   copy.append(a.choice||course===weaponsCourse?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
+   copy.append(a.choice||course===weaponsCourse||course===navigationCourse?report():n===3?(course===engineCourse?'Choose your core with Pip in Engine Bay.':'Choose your shield with Coach Rae in Shield Bay.'):clue());
    row.append(copy);list.append(row);
  }
  box.append(list);
@@ -33369,7 +33511,7 @@ function present(fn){
  const children=[...panel().children];
  if(children.every(b=>b.tagName==='BUTTON') && children.length<=5){
    if(modal.open)modal.close();
-   const speak=fn===inspectFuel?salSays:tSay;
+   const speak=fn===inspectFuel||fn===cargo?salSays:tSay;
    speak(msg,children.map(b=>[b.textContent,()=>b.onclick(),b.classList.contains('gold')]));
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
@@ -33529,6 +33671,7 @@ const connection={
      }
      return true;
    }
+   if(!selected && p.id==='cargo'){present(cargo);return true}
    if(!selected && p.id==='hop'){present(inspectSignal);return true}
    if(!selected && p.id==='fuel'){present(inspectFuel);return true}
    if(!selected && p.id==='starmap'){present(inspectStars);return true}
@@ -33552,7 +33695,7 @@ const connection={
      if(p.id==='locker'&&typeof moonLocker==='function'){present(moonLocker);return true}
      if(action){present(action);return true}
    }
-   if(p.id==='nav_power'){tSay('The lift needs cargo. The trolley is by the back wall.');return true}
+   if(p.id==='nav_power'){tSay('Load the trolley on the right to clear the lift. Both starred crates must go to Voltara.');return true}
    if(p.exit?.shortcut){present(grille);return true}
    const id=gates[p.id]||p.id;
    if(!world.here(id))return false;
