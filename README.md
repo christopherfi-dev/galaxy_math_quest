@@ -1,6 +1,6 @@
 # Galaxy Math Quest
 
-**New thread or returning after a break?** [Paste-ready new thread](checks/kis01/NEW_THREAD.md) · [Detailed Conductor handoff](checks/kis01/NEXT_CONDUCTOR.md) · [KIS Conductor](checks/kis01/CONDUCTOR.md) · [Review the activities by room](checks/kis01/ACTIVITY_REVIEW.md). Branch `codex/tally-build-07` holds the design and trials. Pages hosts the current development guest and the older comparisons.
+**New thread or returning after a break?** [Paste-ready new thread](checks/kis01/NEW_THREAD.md) · [What Marc wants from KIS](checks/kis01/direction/README.md) · [KIS Conductor](checks/kis01/CONDUCTOR.md) · [Review the activities by room](checks/kis01/ACTIVITY_REVIEW.md). Branch `codex/tally-build-07` holds the design and trials. Pages hosts the current development guest and the older comparisons.
 
 [Project history and recoverable KIS downloads](checks/kis01/archive/README.md) · [Current KIS handoff](checks/kis01/TAKEOVER.md)
 

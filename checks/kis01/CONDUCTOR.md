@@ -1,5 +1,7 @@
 # Resume Galaxy Math Quest at KIS
 
+**Current assignment, 22 December:** follow [the order and process in the new thread message](NEW_THREAD.md). Marc's go-ahead to change the KIS development version is him sending that message. It replaces the older lines below that ask for a fresh assessment.
+
 **Start with [what Marc wants from KIS](direction/README.md)** (22 December). It comes from the [whole conversation](direction/CONVERSATION.md) and separates his decisions from Codex's suggestions.
 
 **Before judging or changing a task:** read [why the tasks changed](../../INFO_FROM_MARC.md#22-december-2026--the-new-kis-stays-the-base-and-why-its-tasks-changed) (22 December).

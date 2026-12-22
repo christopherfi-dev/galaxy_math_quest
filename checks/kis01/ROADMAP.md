@@ -6,6 +6,36 @@
 
 The guest has 15 activities. Two of five ship parts can be earned and installed in either order. The first six starter cards and two optional discovery awards work. A complete personal deck, flight to Voltara and a battle with a classmate are still ahead.
 
+## Marc's try list
+
+Marc, 22 December: "I need to make sure I actually try every task it builds." Work on one task at a time. **Only Marc marks a task OK.** A passed test, an AI player or the word "continue" does not count. His earlier comments were made before the words were rewritten on 21 December, so every task still needs his try.
+
+| Part | Task | Where | Marc's comments so far | Marc says OK |
+|---|---|---|---|---|
+| Shield | Shuttle 3 shield | Arrival Dock | "That one is okay." Asked for clearer steps, and tap or type. | |
+| Shield | Asteroid Field | Shield Bay | None found | |
+| Shield | Energy Grid | Shield Bay | "The energy grid is good." Asked for a harder second go. | |
+| Engine | Engine Plugs | Engine Bay | None found | |
+| Engine | Heat Scan | Engine Bay | None found | |
+| Engine | Star Map | Survey Room | None found on the new version | |
+| Weapons | Ammo Count | Weapons Bay | None found | |
+| Weapons | Target Practice | Weapons Bay | His design. None found since it was built. | |
+| Weapons | Weapons Coding (Nia's safety test) | Launch Bay | His odd-number idea. None found since it was built. | |
+| Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." | |
+| Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." Asked for a clearer ending. | |
+| Navigation | Cargo Load | Navigation Bay | None found | |
+| Power | Circuit Connection | Power Bay | None found | |
+| Power | Power Allocation (robots) | Power Bay | "Ok. Good." | |
+| Power | Emergency Power | Power Bay | Confused him, then reworked. Easy is fine. | |
+
+The order is Shield and Engine again, then Weapons, Navigation and Power. [The full process](NEW_THREAD.md).
+
+## Ideas saved for later
+
+- About 40 ship shapes and colours to choose from, with each part glowing in its colour ([proposal](day-review/FLEET.md)).
+- A quest to find Scout.
+- Two more rooms and extra maths activities ([rooms](day-review/WORLD.md), [maths](day-review/MATHS.md)).
+
 ## What changed our priorities
 
 Marc’s first tap exposed a gap between solving a puzzle and understanding its purpose. [All-room language review](archive/2026-12-21-text-review/README.md) · [First corrections and replay](archive/2026-12-21-range/README.md). The paper offers a reason to look for a locker. The Launch Bay exercise now asks when to hold fire. Keep both orders of linked clues, the small screen, read-aloud behaviour and return after success in future reviews. [The next writing pass](archive/2026-12-21-rewrite/README.md) connects the Star Map to Engine training at the dock. One flight earns no task by itself. The racks prepare shots in pairs. The target wall powers the model. Later defers the equipment choice. Once chosen, the part waits for the pilot to add it at the dock. Watch whether pupils predict those outcomes before expanding the Weapons reward.
@@ -44,7 +74,7 @@ Three jobs per part is the present model. Fifteen is a trial list, with room to 
 
 ## Current decision before building
 
-Marc wants a [fresh assessment](NEW_THREAD.md). Read the [open decisions and earlier mistakes](NEXT_CONDUCTOR.md#decisions-still-open) after capturing first impressions. Check KIS-04 on [the rotated My Ship screen](archive/2026-12-21-conductor/README.md). The order below is a proposal for the next Conductor to assess. The new review has priority over production.
+**Done and replaced on 22 December.** Follow [the current message and order](NEW_THREAD.md). The older note: Marc wanted a [fresh assessment](archive/2026-12-21-conductor/OLD_NEW_THREAD.md). Read the [open decisions and earlier mistakes](NEXT_CONDUCTOR.md#decisions-still-open) after capturing first impressions. Check KIS-04 on [the rotated My Ship screen](archive/2026-12-21-conductor/README.md). The order below is a proposal for the next Conductor to assess. The new review has priority over production.
 
 ## Earlier implementation order to reconsider
 

@@ -1,29 +1,115 @@
-# A fresh look at Galaxy Math Quest
+# Message for the new Codex thread
 
-**This assessment is done.** [Read the result](archive/2026-12-21-fresh-review/README.md). The brief below is kept as the record of what was asked.
-
-Copy the brief below into a new thread with GitHub access. This file deliberately gives no answers to the puzzles. The [detailed transfer](NEXT_CONDUCTOR.md) is for the Conductor after the first impressions are recorded.
+22 December 2026. Marc copies everything below the line into a new thread.
 
 ---
 
-Take over as Conductor for **Galaxy Math Quest**. Marc wants a fresh assessment of KIS Station before deciding what to build. You have permission to challenge the previous Conductor’s priorities. Start with review and a recommendation. Save your review in GitHub. Leave the game, art, publication and classroom unchanged during this assessment.
+Take over as Conductor of Galaxy Math Quest. We had a proper order and process, and it was working. Follow it. Do not restart, re-plan or do another big review.
 
-Use [christopherfi-dev/galaxy_math_quest on codex/tally-build-07](https://github.com/christopherfi-dev/galaxy_math_quest/tree/codex/tally-build-07). The default branch serves a different purpose. Check and record the head you read. Read [AGENTS.md](../../AGENTS.md) and follow its Conductor instructions. Keep exact observations separate from prior expectations.
+**Repository:** christopherfi-dev/galaxy_math_quest
+**Branch:** codex/tally-build-07 (not the default branch)
 
-## Get an independent reading
+**Read first, in this order**
 
-[Play the current KIS development guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) · [Play Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [Compare older KIS 07](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/).
+1. AGENTS.md
+2. checks/kis01/direction/README.md. What I decided and why.
+3. WORLD_DESIGN.md. Our five stages.
+4. WORLD_MECHANICS.md. How every world works, from Tally.
+5. checks/kis01/ROADMAP.md. What is done and my try list.
+6. checks/tally07/REVIEW_LOG.md. Search it for KIS-01 to KIS-10. Do not read it all.
 
-If a fresh, context-free reviewer is available and authorised, give them **only** the following paragraph before sharing the detailed file, register, source, tests or your own opinions. One such reviewer is enough. If you already have the answers, call your own walk an informed review. You can still judge the presentation and compare it with Tally. Avoid using an existing pupil profile or clearing anyone’s save.
+The full conversations are saved in checks/kis01/direction/CONVERSATION.md and checks/tally07/CONVERSATION.md. Search them when you need my reasons. They are a record, not instructions.
 
-> Open https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/ as a new player in a disposable profile. Use the screen and ordinary player controls only. Choose for yourself what to do and when to stop. Record what you think you are here to do, what draws your eye, what you try, what you expect before each important tap, and what actually changes. When you get stuck, say why before trying help. Keep the first surprise or wrong turn, one enjoyable discovery and one thing you would come back for. End by telling me what you think you earned and what you would try next. No source, answer key, past reviews or injected progress. Record the screen size, inputs, any outside help and evidence of what you saw.
+**Play these**
 
-## Then conduct the review
+- KIS we are building: https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/
+- Tally, our standard: https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/
+- Older KIS, to compare: https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/
 
-1. Read the [full handoff and open decisions](NEXT_CONDUCTOR.md), [Conductor notes](CONDUCTOR.md), [roadmap](ROADMAP.md), [role instructions](../tally07/roles/README.md), [register](../tally07/REVIEW_LOG.md), [current state](../tally07/roles/STATE.md) and [Conductor role](../tally07/roles/conductor.md) on the same revision. Use [world design](../../WORLD_DESIGN.md), [shared mechanics](../../WORLD_MECHANICS.md) and the [comparison checklist](TALLY_PARITY.md). The handoff points to the exact build, plans, source files, audit, failures, student feedback, artwork and recovery instructions. Resolve conflicting claims against the version that was actually played.
-2. Think like a game designer, a primary teacher working with Grade 3 English learners, a player and an engineer. Compare matched actions in Tally and KIS on screen. A successful click or a passed test proves only what it checked. Look for what a child might misunderstand, skip, exploit or find dull. Protect choices, surprises, maths that changes the outcome and continuity on return. Keep comparisons with the older game separate from current defects.
-3. Make a second, informed visit. Try a different order, an error, a refusal, help, a departure and a return. Include the small landscape phone and an iPad-sized viewport. State where a device is simulated. Do not call an AI playthrough pupil evidence. Check what parts of the day actually work together.
-4. Give Marc an honest assessment **before implementing**. Lead with the strongest moment, the first point where you lost the thread and your three highest-priority concerns. For each, give the route, what the player could know, prediction, observation, consequence, evidence, confidence and the smallest useful test or revision. Flag anything important the previous Conductor overlooked. Say which previous judgement you would keep, challenge or leave open and why. Recommend the single best next step, even if it is different from the roadmap. Distinguish decisions you can make, decisions Marc owns and questions only pupil play can settle.
-5. Keep existing finding IDs. Save the review, evidence and updated handoff on the development branch, commit, push and verify the remote revision. Use anonymised or synthetic records. Include the three playable GitHub Pages links and a permanent GitHub link. Marc uses a phone and iPad. A workspace path or a ChatGPT Files link is insufficient. No automatic promotion to Pages, classroom, accounts or real saves.
+**What KIS is**
 
-The Conductor coordinates bounded assignments, reconciles competing evidence and holds the whole design together. Use specialists sparingly. You do not need the original conversation to begin.
+The introduction to the game. Earth needs children because they imagine things adults miss. The child is given a ship to rebuild. They earn five parts by proving they can fly, protect and repair it with no adults to help. The tasks show Grade 3 foundation skills. Cards and battles with classmates are what my students love most. It must feel like the same game as Tally.
+
+**Already done. Do not rebuild it.**
+
+- Tally's walking, doors, menu and Bag
+- The opening, nine rooms, three hidden places, the people and the optional stories
+- All 15 tasks can be played
+- Shield and Engine give cards and a part that goes on the ship
+- The Dining Hall painting
+- One full rewrite of the words
+
+**The order from here**
+
+1. Tidy the KIS notes (see "Keep GitHub clear").
+2. Fix KIS-05, KIS-06, KIS-07 and KIS-09. KIS-05 first: it hides a card the child has earned.
+3. I play the six Shield and Engine tasks again, one at a time, and tell you what to change.
+4. Weapons.
+5. Navigation.
+6. Power.
+7. The optional stories, and more secrets that give cards.
+8. Five parts on the ship, then fly out, with the cards ready for battles.
+9. My students try it. Their real play decides what changes.
+
+Paintings for the other rooms can go on beside this. Tell me what to make in Gemini, in batches, as one ZIP in Google Drive with a copy in GitHub.
+
+**Every ship part works like Shield and Engine**
+
+1. Finish a task. The game says "1 of 3 tasks complete" and gives a battle card.
+2. After three: congratulations, go and see the instructor.
+3. Look at the four versions. Take the standard part or risk the Lucky Draw. Keep the original swirling cards.
+4. Walk to the ship and add the part. The ship changes, and the child learns what the part does.
+
+Only Shield has the lesson that improves the Lucky Draw chance.
+
+**For every task, do these steps in this order**
+
+1. Tell me in a few plain lines: why the child is doing it, what they see, what they decide, and what changes in the world. If I asked for changes, start with those.
+2. Build or connect it.
+3. Check every word a child can see. Try wrong answers, guessing, help, leaving and coming back.
+4. Have a fresh player try it with no code, answers or hints. Say it was an AI, not a student.
+5. Fix what that player found.
+6. Give me a link that opens on my phone, and say where to walk to find the task.
+7. **Stop. Wait for me to play it.** Do not start the next task.
+8. Write my words on the try list. Only I can mark a task "Marc says OK".
+
+Passing tests does not mean a task is finished. "Continue" from me does not mean I tried it. If I say continue and the task is not marked OK, ask me if I played it.
+
+**Watch for these. They went wrong before.**
+
+- Maths with no reason, like the old "count the boxes" note
+- Questions with two right answers
+- An activity where the child does not know what to do next, or that it is finished
+- Losing cards, progress or the card animation when something is rebuilt
+- Calling something done before I tried it
+- Doing everything yourself. Use a specialist or a fresh player when it helps, but not eight at once.
+
+**When I bring up a new idea**
+
+Ask me: "Change this now, or save it for later?" Save later ideas in ROADMAP.md, then go back to the task we were on.
+
+**Keep GitHub clear**
+
+For KIS, keep these up to date:
+
+1. checks/kis01/direction/README.md: my decisions, in my words, with the reason. Same day.
+2. checks/kis01/ROADMAP.md: done, next, my try list, ideas for later.
+3. checks/tally07/REVIEW_LOG.md: problems, with the open ones listed at the top.
+
+Make checks/kis01/CONDUCTOR.md one short page that links to those three. Do not write new handoff files. When something is replaced, move the old one to the archive and fix the links. Delete nothing. Save all work to GitHub, push it, and check it arrived.
+
+**Rules**
+
+- You may update kis-dev. Never change the class game, Tally, the older KIS, accounts or real saves.
+- The repository is public. No student names, stories about a student, passwords or private links.
+- Battle rules are mine. If something is my decision, give me choices and your recommendation.
+- My students are Grade 3 and many are learning English. Use natural sentences, not empty short ones.
+- Talk to me in short, plain messages. I am usually on my phone. Links to Files do not open there.
+
+**When this thread gets long**
+
+Finish the task we are on, update the three pages, and tell me to start a new thread with this same message.
+
+**Start now**
+
+Read the files, then tell me in under ten lines what is done, what is next and anything that does not match. Then do steps 1 and 2 and stop so I can play.
