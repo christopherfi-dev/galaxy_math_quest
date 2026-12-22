@@ -214,3 +214,9 @@ The child decides when to fire and when to wait. Make the button that checks the
 > Ok.  That worked. Next
 
 Marc approved the revised ending. Keep the large group button, the two stars for choosing when to fire and when to wait, and the battle card. All three Weapons tasks now have his approval. Move to Fuel Calculation in Navigation Bay. Nine of fifteen approved.
+
+## Sal’s flight log · 22 December 2026
+
+> This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.
+
+Marc’s Coral flight reached Voltara with six units left. The other button could suggest the pilot chose to stop. Use **Reached Voltara** and **Not enough fuel** in the choice and saved results. The number of units short tells the pilot what was missing. His phone image also showed map labels behind the fuel note.

@@ -1,0 +1,198 @@
+nav ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Sal needs fuel to wait for a landing pad. Tap the fuel gauge just right of the back door.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+sal ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Sal needs fuel to wait for a landing pad. Tap the fuel gauge just right of the back door.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Voltara’s landing pad gets busy. We might have to fly around and wait. Which route leaves us the most fuel?”
+
+Where do I start?
+Why test five routes?
+What if I run out?
+About the island
+Leave
+Reading cue Tap in 3s
+question ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Sal needs fuel to wait for a landing pad. Tap the fuel gauge just right of the back door.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.”
+
+Ask Sal again
+Leave
+brief Sal
+★
+★
+Zoom +
+Map
+Navigation Bay
+Sal says, “Voltara’s landing pad gets busy. We might have to fly around and wait. Which route leaves us the most fuel?”
+KIS Station
+Sal needs fuel to wait for a landing pad. Tap the fuel gauge just right of the back door.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Voltara’s landing pad gets busy. We might have to fly around and wait. Which route leaves us the most fuel?”
+
+Test routes
+Leave
+routes 390 625 [0, 0, 0]
+routes 768 1024 [0, 0, 0]
+routes 820 1180 [0, 0, 0]
+routes 1024 704 [0, 0, 0]
+routes 1180 820 [0, 0, 0]
+retry 320 550 [0, 1, 0]
+retry 360 610 [0, 0, 0]
+retry 390 625 [0, 0, 0]
+retry 768 1024 [0, 0, 0]
+retry 820 1180 [0, 0, 0]
+retry 1024 704 [0, 0, 0]
+retry 1180 820 [0, 0, 0]
+wrong 390 625 [0, 0, 0]
+wrong 768 1024 [0, 0, 0]
+wrong 820 1180 [0, 0, 0]
+wrong 1024 704 [0, 0, 0]
+wrong 1180 820 [0, 0, 0]
+help 390 625 [0, 0, 0]
+help 768 1024 [0, 0, 0]
+help 820 1180 [0, 0, 0]
+help 1024 704 [0, 0, 0]
+help 1180 820 [0, 0, 0]
+short 390 625 [0, 0, 0]
+short 768 1024 [0, 0, 0]
+short 820 1180 [0, 0, 0]
+short 1024 704 [0, 0, 0]
+short 1180 820 [0, 0, 0]
+log 320 550 [0, 0, 0]
+log 360 610 [0, 0, 0]
+log 390 625 [0, 0, 0]
+log 768 1024 [0, 0, 0]
+log 820 1180 [0, 0, 0]
+log 1024 704 [0, 0, 0]
+log 1180 820 [0, 0, 0]
+filed 390 625 [0, 0, 0]
+filed 768 1024 [0, 0, 0]
+filed 820 1180 [0, 0, 0]
+filed 1024 704 [0, 0, 0]
+filed 1180 820 [0, 0, 0]
+pump 390 625 [0, 0, 0]
+pump 768 1024 [0, 0, 0]
+pump 820 1180 [0, 0, 0]
+pump 1024 704 [0, 0, 0]
+pump 1180 820 [0, 0, 0]
+land 320 550 [0, 0, 0]
+land 360 610 [0, 0, 0]
+land 390 625 [0, 0, 0]
+land 768 1024 [0, 0, 0]
+land 820 1180 [0, 0, 0]
+land 1024 704 [0, 0, 0]
+land 1180 820 [0, 0, 0]
+explain 390 625 [0, 0, 0]
+explain 768 1024 [0, 0, 0]
+explain 820 1180 [0, 0, 0]
+explain 1024 704 [0, 0, 0]
+explain 1180 820 [0, 0, 0]
+compare 390 625 [0, 0, 0]
+compare 768 1024 [0, 0, 0]
+compare 820 1180 [0, 0, 0]
+compare 1024 704 [0, 0, 0]
+compare 1180 820 [0, 0, 0]
+smaller 390 625 [0, 0, 0]
+smaller 768 1024 [0, 0, 0]
+smaller 820 1180 [0, 0, 0]
+smaller 1024 704 [0, 0, 0]
+smaller 1180 820 [0, 0, 0]
+done e route with 8 units left. Tap the gauge to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+FUEL CALCULATION
+5 of 5 tested
+Read to me
+Fuel Calculation passed!
+
+Sal saved the Jade route. With 8 units left, we can keep flying until the pad is free!
+
+Coral
+Not enough fuel
+6 units short
+Jade
+Reached Voltara
+8 units left
+✓
+Amber
+Reached Voltara
+2 units left
+Iris
+Not enough fuel
+5 units short
+Azure
+Not enough fuel
+5 units short
+Navigation · 1 of 3 tasks complete
+Collect my battle card
+won 390 625 [0, 0, 0]
+won 768 1024 [0, 0, 0]
+won 820 1180 [0, 0, 0]
+won 1024 704 [0, 0, 0]
+won 1180 820 [0, 0, 0]
+return ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Navigation 1 of 3. Sal saved the Jade route with 8 units left. Tap the gauge to look back.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Navigation · 1 of 3 tasks complete. You passed Fuel Calculation and earned a battle card! Sal saved the Jade route with 8 units left.
+
+OK in 3s
+again 390 625 [0, 0, 0]
+again 768 1024 [0, 0, 0]
+again 820 1180 [0, 0, 0]
+again 1024 704 [0, 0, 0]
+again 1180 820 [0, 0, 0]
+Saved card, plan and practice. Scroll issues: []
+PASS final

@@ -4,6 +4,13 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 22 December 2026 · Sal’s flight log
+
+[Marc’s report](../direction/README.md#sals-flight-log--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#sals-flight-log) · [Previous guest](2026-12-22-fuel/KIS-Cadet.html) · [Revised guest](2026-12-22-fuel-log/KIS-Cadet.html) at [d47207f9](https://github.com/christopherfi-dev/galaxy_math_quest/commit/d47207f9a1008b4c5946148c805e1b7250e5256f)
+
+- A route can fail because the ship needs more fuel. Keep the number of units short beside the reason. Compare [Coral before](2026-12-22-fuel-log/coral/before.jpg), [Coral after](2026-12-22-fuel-log/coral/land-320.jpg) and the [two results](2026-12-22-fuel-log/coral/log.jpg).
+- Run [build.py](2026-12-22-fuel-log/build.py), [coral.py](2026-12-22-fuel-log/coral.py) and [test.py](2026-12-22-fuel-log/test.py) with `--final`. [Phone and iPad dimensions](2026-12-22-fuel-log/coral.log) · [Full chart](2026-12-22-fuel-log/final.log) · [76 checks](2026-12-22-fuel-log/unit.log). The [practice export](2026-12-22-fuel-log/demo/Fuel.html) and [checks](2026-12-22-fuel-log/demo.log) use the same simulator through `navigation/fuel/bench.py` and `navigation/fuel/check.py`.
+
 ## 22 December 2026 · Fuel Calculation
 
 [Marc’s Weapons approval](../direction/README.md#weapons-coding-approval--22-december-2026) · [Review](../../tally07/REVIEW_LOG.md#fuel-calculation-in-navigation-bay) · [Previous guest](2026-12-22-coding-finish/KIS-Cadet.html) · [Sal’s flight plan](2026-12-22-fuel/KIS-Cadet.html)

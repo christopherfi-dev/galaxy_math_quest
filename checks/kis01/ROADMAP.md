@@ -21,7 +21,7 @@ Other room paintings can run alongside this work. Keep one Gemini ZIP per batch 
 
 ## Now playing
 
-**Marc to try · Fuel Calculation in Navigation Bay.** Nine of fifteen approved. From Arrival Dock go right, talk to Sal and tap the gauge between the back door and the yellow crates. Try all five routes and choose which one to save in case Voltara’s landing pad is busy. Check the result and card. If you already passed, use **Look back** or **Try a new map**. [Checks](../tally07/REVIEW_LOG.md#fuel-calculation-in-navigation-bay). Wait for Marc before Scout.
+**Marc’s follow-up · Fuel Calculation in Navigation Bay.** Marc played the task and asked for a clearer way to log a route that cannot reach Voltara. From Arrival Dock go right and tap the gauge beside the yellow crates. Use **Keep testing** for an unfinished chart. After passing, use **Look back** to see the new labels or **Try a new map** to test the choices again. [Flight log check](../tally07/REVIEW_LOG.md#sals-flight-log). Wait for Marc before Scout.
 
 **Weapons Coding approved.** [Marc’s words](direction/README.md#weapons-coding-approval--22-december-2026). Keep the [group button and ending](../tally07/REVIEW_LOG.md#weapons-coding-after-passing). After three Weapons tasks, visit Nia. From Launch Bay, go down to Navigation, left twice and down to Weapons Bay. Choose Weapons and walk up then right to tap the orange ship.
 
@@ -66,7 +66,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Weapons | Ammo Count | Weapons Bay | “Every mathematical activity needs a believable reason.” “Our main concern is the  iPad layout as that’s how most students will be playing.” “The first Task was fine.” “Actually for ammo count. I knew what to do. Maybe make it clear that each color must have an EVEN number.” “EVEN. All caps” | “But the first task was fine.” · 22 Dec |
 | Weapons | Target Practice | Weapons Bay | “It must be clear that it’s 32 to 40. It wasn’t very clear. Also, after I finished it didn’t tell me I passed anything.” “In the progress like after you get to 32 or 34 like you say stop and check an ad… Could that be better?” | “Okay 2nd is fine.” · 22 Dec |
 | Weapons | Weapons Coding (Nia's safety test) | Launch Bay | “3rd is okay. Need a bit more after it’s done. And should have a timer as well.” “Yeha. It gave no car. And Nia didn’t explain it well” “No card” [“Let the rest pass is not clear. And I couldn’t find it initially.”](direction/README.md#weapons-coding-after-passing--22-december-2026) “But fire again does nothing.” “You can’t shoot everything. Need to be shooting the things that need to be shot.” “After passing it” | “Ok.  That worked. Next” · 22 Dec |
-| Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." | |
+| Navigation | Fuel Calculation | Navigation Bay | "The fuel activity looks much better." [“This was good. For the two options is either should be reached Voltara or… Not in enough fuel or can’t make it or something like that? Stopping early doesn’t tell you that it’s not feasible.”](direction/README.md#sals-flight-log--22-december-2026) | |
 | Navigation | Coordinate Plotting (Scout) | Navigation Bay | "It looks good." Asked for a clearer ending. | |
 | Navigation | Cargo Load | Navigation Bay | None found | |
 | Power | Circuit Connection | Power Bay | None found | |

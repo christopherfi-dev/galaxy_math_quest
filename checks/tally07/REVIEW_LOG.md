@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next check** · [Fuel Calculation in Navigation Bay](#fuel-calculation-in-navigation-bay) awaits Marc’s play. He approved [Weapons Coding](#weapons-coding-after-passing), bringing the total to nine of fifteen. KIS-01 and KIS-10 cover directions, purpose and ending. Prioritise iPad play. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
+- **Next check** · Marc tried Fuel Calculation. [Sal’s flight log](#sals-flight-log) now explains why a route failed. Check the new labels on his phone. He approved [Weapons Coding](#weapons-coding-after-passing), bringing the total to nine of fifteen. KIS-01 and KIS-10 cover directions, purpose and ending. Prioritise iPad play. [Secret people and side quests](../kis01/ROADMAP.md#secret-people-and-side-quests) waits for his approval of all 15 tasks.
 
 ## Earlier Tally record
 
@@ -1509,3 +1509,11 @@ The [tablet walk](../kis01/archive/2026-12-22-fuel/tablet.log) covered the movin
 On a short phone the exit was initially below the keypad when Help was open or the pump had refilled the tank. The exit now shares the bottom row with Help and Check. Keep iPad play first. These are simulated Chromium screens. Ask Marc whether the reason for comparing reserves is clear and whether logging each route is useful. A student’s response, physical iPad layout and the spoken voice remain unverified.
 
 [Final retest](../kis01/archive/2026-12-22-fuel/final.log) · The countdown changed on Sal’s first reading. The same words on the gauge allowed an immediate tap. The [shortfall](../kis01/archive/2026-12-22-fuel/final/short-390.jpg), [landing record](../kis01/archive/2026-12-22-fuel/final/land-768.jpg), comparison and [pass](../kis01/archive/2026-12-22-fuel/final/won-1024.jpg) fit at 390 × 625, 768 × 1024, 820 × 1180, 1024 × 704 and 1180 × 820. Reload before collecting and resume during practice preserved the award. Marc’s verdict is pending.
+
+### Sal’s flight log
+
+**22 December 2026 · KIS-01, KIS-02, KIS-03 and KIS-10.** [Marc’s words](../kis01/direction/README.md#sals-flight-log--22-december-2026) · [Evidence](../kis01/archive/README.md#22-december-2026--sals-flight-log)
+
+Marc’s phone showed Coral reaching Voltara with 6 units left. He said “Stopping early doesn’t tell you that it’s not feasible.” The pilot now chooses **Reached Voltara** or **Not enough fuel**. The saved log repeats those words alongside the amount left or the amount missing. Help asks about arrival and fuel. The map gives the artwork, place names and fuel note separate rows. The log no longer explains hidden costs after landing.
+
+The synthetic [old flight](../kis01/archive/2026-12-22-fuel-log/coral/before.jpg) reproduced the collision between Coral Moon and the note at 320 × 533. Reopening that flight in the [updated guest](../kis01/archive/2026-12-22-fuel-log/coral/land-320.jpg) kept every answer. In the same chart [Jade fell 3 short](../kis01/archive/2026-12-22-fuel-log/coral/short-320.jpg). [Both outcomes](../kis01/archive/2026-12-22-fuel-log/coral.log) fit at five sizes in simulated Chromium. The [full journey](../kis01/archive/2026-12-22-fuel-log/final.log) tried wrong answers for each outcome, Help, both landings, the smaller reserve, one card and a return to the same log. The separate [motion check](../kis01/archive/2026-12-22-fuel-log/demo.log) included an exact landing at the pump, refilling from zero and resuming a draft. Real iPad and phone verification remains with Marc.

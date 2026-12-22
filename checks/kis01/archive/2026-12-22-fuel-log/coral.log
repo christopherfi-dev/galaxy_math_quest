@@ -1,0 +1,12 @@
+PASS old chart and progress identical on return
+land 320 533 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+land 360 600 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+land 390 625 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+land 768 1024 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 12]
+land 1024 704 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+short 320 533 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+short 360 600 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+short 390 625 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+short 768 1024 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 12]
+short 1024 704 scroll x/y, gaps before/after caption and above buttons [0, 0, 0, 1, 8]
+PASS Coral landed with 6 left, Jade 3 short. Both recorded. No premature award.
