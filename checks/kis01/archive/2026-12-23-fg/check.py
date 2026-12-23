@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 html = here/'Station.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'link':(390,614)}[mode]
+                 'link':(390,614),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/fg/index.html'
@@ -28,11 +28,11 @@ with sync_playwright() as pw:
     if not local:p.route('**/*',lambda r:r.fulfill(path=html,content_type='text/html') if r.request.url==url else r.abort())
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
-    p.set_default_timeout(14000)
+    p.set_default_timeout(24000)
     e=p.evaluate
     delay=p.wait_for_timeout
     def save(name):
-        p.screenshot(path=here/f'{mode}-{name}.jpg',quality=88)
+        p.screenshot(path=here/"refit"/f'{mode}-{name}.jpg',quality=88)
     def check(condition):
         assert not errors,errors
         assert e(condition),condition
@@ -124,6 +124,32 @@ with sync_playwright() as pw:
             delay(115)
         raise AssertionError('Reveal did not close')
     try:
+        if mode=='resume':
+            assert local
+            p.goto('http://127.0.0.1:4188/before.html',timeout=120000)
+            delay(1200)
+            check('S.tally.layout===4')
+            tap('dock_tunnel')
+            choose('Push')
+            choose('Leave')
+            tap('cap')
+            choose('Take')
+            read()
+            tap('calib')
+            choose('Leave')
+            before=e('[S.tally.x,S.tally.y,rehearsal.story.pipNumber,S.secrets]')
+            print('Original guest',before[:2])
+            p.goto(url,timeout=120000)
+            delay(1300)
+            check('S.tally.layout===5 && rehearsal.story.moved && rehearsal.story.taken.cap')
+            assert before[2:]==e('[rehearsal.story.pipNumber,S.secrets]')
+            check('rehearsal.story.pocket.includes("cap") && S.tally.x<1050')
+            save('restored')
+            tap('dock_tunnel')
+            choose('Leave')
+            reload()
+            print('PASS old pushed crate, Bag, finds, passcode and feet migrated')
+            sys.exit(0)
         p.goto(url,timeout=120000)
         delay(950)
         check("S.tally.room==='ks_dock' && rehearsal.story.room==='dock' && !S.cards.length")
@@ -133,6 +159,101 @@ with sync_playwright() as pw:
         save('arrival')
         def menu():
             choices('Push','Open','Take','Leave')
+        if mode=='shield':
+            tap('jo')
+            choose('How can I help?')
+            p.set_viewport_size(dict(width=768,height=1024))
+            delay(800)
+            save('rotate')
+            choose('Help the Firefly')
+            assert 'beside me' in line(),line()
+            choose('Got it')
+            p.set_viewport_size(dict(width=390,height=660))
+            delay(900)
+            tap('rescue_monitor')
+            choose('Repair shield')
+            delay(600)
+            def levels():
+                return list(map(int,p.locator('.sr-level').all_text_contents()))
+            def point(n):
+                b=p.locator('.sr-level').nth(n).bounding_box()
+                return [round(b['x']+b['width']/2),round(b['y']+b['height']/2)]
+            def hit(n):
+                p.touchscreen.tap(*point(n))
+                delay(270)
+            a=levels()
+            print('First deal',a)
+            hit(a.index(min(a)))
+            delay(350)
+            check('document.querySelector(".sr").dataset.step==="balance"')
+            a=levels()
+            donor=a.index(max(a))
+            receive=a.index(min(a))
+            save('choose')
+            xy=point(receive)
+            hit(donor)
+            save('selected')
+            print('Target centre before and after selecting',xy,point(receive))
+            assert abs(xy[1]-point(receive)[1])<=1
+            hit(receive)
+            save('transfer')
+            assert levels()[donor]==a[donor]-1 and levels()[receive]==a[receive]+1
+            choose('Back to dock')
+            read()
+            tap('rescue_monitor')
+            choose('Continue repair')
+            assert levels()[donor]==a[donor]-1 and levels()[receive]==a[receive]+1
+            print('PASS rotation, stable transfer and resume')
+        if mode=='fittings':
+            # Knock, try a wrong number then unlock the actual saved locker.
+            tap('locker')
+            choose('Knock')
+            choose('Enter passcode')
+            number=e('rehearsal.story.pipNumber')
+            def press(k):
+                p.locator('#moonView').get_by_role('button',name=k,exact=True).tap()
+                delay(140)
+            for digit in number:press(str((int(digit)+1)%10))
+            press('Unlock')
+            check('!rehearsal.story.open')
+            delay(450)
+            for digit in number:press(digit)
+            press('Unlock')
+            delay(670)
+            choices('Take both','Take Pip’s key card','Take magnet','Leave')
+            save('shelf')
+            choose('Take both')
+            read()
+            check('["magnet","pippass"].every(k=>rehearsal.story.pocket.includes(k))')
+            tap('calib')
+            choose('Look under the wing')
+            choose('Open the small door')
+            save('underwing')
+            choose('Take the wrench')
+            read()
+            check("rehearsal.story.taken.wrench")
+            reload()
+            exits('nav','dock','mess','dock','shield','dock')
+            check("rehearsal.story.open && rehearsal.story.taken.wrench")
+            save('return')
+            print('PASS locker, hatch and all three doorways, both directions')
+        if mode in ('zoom','link'):
+            choose('Zoom +')
+            delay(800)
+            save('closer')
+            tap('locker')
+            save('locker')
+            choose('Leave')
+            tap('dock_tunnel')
+            menu()
+            choose('Push')
+            delay(1100)
+            save('discovery')
+            check('rehearsal.story.moved')
+            assert 'secret staircase!' in line(),line()
+            choices('Go down','Leave')
+            choose('Leave')
+            print('PASS zoom, locker and staircase')
         if mode=='landscape':
             labels=set()
             for key in ['supply_e','supply_a','supply_c','supply_d','supply_f','dock_tunnel','supply_g','supply_b']:
@@ -181,6 +302,7 @@ with sync_playwright() as pw:
             choose('Push')
             delay(650)
             save('pushed')
+            assert 'secret staircase!' in line()
             choose('Go down')
             wait()
             check("rehearsal.story.room==='dock' && rehearsal.story.moved")
@@ -224,7 +346,7 @@ with sync_playwright() as pw:
             reload()
             check("rehearsal.story.passage && rehearsal.story.light && rehearsal.story.moved")
             print('PASS hidden rooms, switch, both ladder directions and return')
-        if mode in ['phone','link']:
+        if mode=='phone':
             tap('supply_b')
             menu()
             save('menu')

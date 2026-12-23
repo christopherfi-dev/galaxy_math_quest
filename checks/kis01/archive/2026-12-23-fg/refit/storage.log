@@ -1,0 +1,12 @@
+1024 768 starting []
+hidden find, full box, leave, take and cancel passed
+redirect, reload and reopening Bag during placement passed
+exact item, room change, reload and Actions recovery passed
+floor overlap refused, two exact pickups passed
+old floor save restored, visible and recoverable
+768 1024 starting []
+hidden find, full box, leave, take and cancel passed
+redirect, reload and reopening Bag during placement passed
+exact item, room change, reload and Actions recovery passed
+floor overlap refused, two exact pickups passed
+old floor save restored, visible and recoverable

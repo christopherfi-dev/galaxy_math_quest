@@ -5,17 +5,17 @@ const stock={
   supply_b:['upper right crate','FREE SAMPLES','The crate bumps against the wall.',null,'You lift one corner. The whole crate is too heavy.'],
   supply_c:['lower left crate','BED SHEETS','The stack sways. You steady it.','There’s another crate on top.','The crate above it pins it down.'],
   supply_d:['lower right crate','BATH TOWELS','The bottom crate won’t budge.','The lid is trapped under another crate.','You can’t lift both crates at once.'],
-  supply_e:['first floor crate','WATER BOTTLES','Water sloshes inside. The base stays put.','A metal band holds the lid shut.','You pull on the handles. The crate stays on the floor.'],
-  dock_tunnel:['second floor crate','SPARE TUBES',null,'The clips are locked tight.','It’s too heavy to carry.'],
+  supply_e:['second floor crate','WATER BOTTLES','Water sloshes inside. The base stays put.','A metal band holds the lid shut.','You pull on the handles. The crate stays on the floor.'],
+  dock_tunnel:['first floor crate','SPARE TUBES',null,'The clips are locked tight.','It’s too heavy to carry.'],
   supply_f:['third floor crate','LANDING PADS','The rubber feet grip the floor.','The lid is bolted down.','You can’t lift it off the floor.'],
   supply_g:['fourth floor crate','TOOL KITS','Something clanks inside. The crate stays put.','A padlock holds the clips together.','Even one end is too heavy to lift.']
 };
 const sampleReason='A free sample from the Arrival Dock.';
 const supplyPlaces=[
- ['supply_a',563,208,130,118,631,666],['supply_b',698,208,130,118,763,666],
- ['supply_c',563,327,130,118,631,666],['supply_d',698,327,130,118,763,666],
- ['supply_e',161,778,194,177,390,718],['supply_f',816,778,194,177,1050,721],
- ['supply_g',1643,778,194,177,1659,719]
+ ['supply_a',610,274,100,91,655,662],['supply_b',714,274,100,91,691,668],
+ ['supply_c',610,365,100,91,655,662],['supply_d',714,365,100,91,691,668],
+ ['supply_e',482,836,130,119,550,763],['supply_f',622,836,130,119,685,763],
+ ['supply_g',762,836,130,119,962,765]
 ];
 function supplyOptions(id){
  const moved=id==='pushed';
@@ -23,8 +23,8 @@ function supplyOptions(id){
  if(id==='dock_tunnel'&&s.moved&&!moved)return null;
  const [,label,push,open,take]=stock[id];
  if(id==='supply_b'&&S.kisSample){
-   if(S.kisSample==='taken')return ['You took your free battle card. The others are for the next cadets.',{}];
-   return ['There are battle cards inside. You can take one.',{
+   if(S.kisSample==='taken')return ['You’ve had your pick. The next cadet gets a turn too.',{}];
+   return ['A whole box of battle cards! A little sign says, “One per cadet.”',{
      'Take one':()=>{
        if(!kisTab.current()||mouth()!=='dock'||S.kisSample!=='open')return;
        S.kisSample='taken';
@@ -35,7 +35,7 @@ function supplyOptions(id){
  }
  const again=line=>tryObject({id:moved?'pushed':id},'',line);
  return ['The label says “'+label+'”.',{
-   Push:moved?()=>again('It stops against the next crate.'):push?()=>again(push):moveCrate,
+   Push:moved?()=>again('It bumps against the end of the rail.'):push?()=>again(push):moveCrate,
    Open:open?()=>again(open):()=>{
      if(!kisTab.current()||S.kisSample||mouth()!=='dock')return;
      S.kisSample='open';storeShip();refresh();tryObject({id});
@@ -47,7 +47,7 @@ function supplyOptions(id){
 const belongings={
   pencil:['survey','Striped pencil','The tip is blunt. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
   button:['shield','Green button','A little chip is missing from the rim. It still has all four holes.',2,1037,837,72,51,1000,747],
-  cap:['dock','Woolly hat','The orange wool feels soft. The brim still has a crease in it.',3,577,128,98,86,613,665],
+  cap:['dock','Woolly hat','The orange wool feels soft. The brim still has a crease in it.',3,615,202,86,76,635,665],
   ball:['tunnel','Blue ball','A cream stripe runs around it. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
   spoon:['mess','Bent spoon','One end bends up. It would be hard to eat soup with this.',5,712,724,116,102,849,802],
   bird:['store','Paper bird','One wing is a little bent. Someone folded it from a single sheet of yellow paper.',6,797,746,129,108,730,679]
@@ -88,13 +88,13 @@ function drawLoose(id,place){
  for(const [key,[rid,,,i,x,y,w,h]] of Object.entries({...fixtures,...belongings})){
    if(rid!==id||s.taken[key])continue;
    const tile=(belongings[key]?'F4_':'F3_')+i;
-   place(key,x,y,w,h,key==='shelf'?409:key==='cap'?451:y+h,
+   place(key,x,y,w,h,key==='shelf'?409:key==='cap'?457:y+h,
       (key==='hooks'?'':shade)+stamp(tile,0,0,100,100,w/h));
  }
  if(id==='dock'){
    for(const [key,x,y,w,h] of supplyPlaces){
      const opened=key==='supply_b'&&S.kisSample;
-     const lift=opened?31:0;
+     const lift=opened?24:0;
      const cards=opened?many(3,i=>'<g transform="translate('+(17+i*23)+' 36) rotate('+(i-1)*5+')">'+rect(0,0,22,10,'#244979',2,'#fff4ba',1.5)+'</g>'):'';
      place(key,x,y-lift,w,h+lift,y+h,shade+stamp(opened?'F2_1':'C5_4',0,0,100,100,w/(h+lift))+cards);
    }

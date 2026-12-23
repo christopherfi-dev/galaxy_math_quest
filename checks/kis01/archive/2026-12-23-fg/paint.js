@@ -8,6 +8,15 @@ function paintFG(id,key,place,x,y,w,h){
  };
  switch(key){
    case 'stack':return true;
+   case 'locker':{
+     // Both sprites include their own feet. Anchor the enamel crescent
+     // to the solid lower panel, clear of the vents, lock and handle.
+     const badge='<g transform="translate(50,79) scale(1,.625)">'+
+       path('M-4 -14 A15 15 0 1 0 14 4 A14 14 0 0 1 -4 -14Z','#ffdb61','#493b20',1.6)+'</g>';
+     return image(s.open?'C5_6':'C5_5',x,y,w,h,y+h,true,!s.open?badge:
+       (!s.taken.magnet?stamp('A2_1',33,34,34,23,w/h):'')+
+       (!s.taken.pippass?'<g transform="translate(25 68) scale(.50 .22)">'+passArt()+'</g>':''));
+   }
    case 'poster':{
      if(!s.turned&&!s.light)return image('G4_1');
      const rocker=stamp('G4_2',0,0,100,100);
@@ -47,8 +56,8 @@ function drawFittings(id,place){
    place('shield-display',0,0,2000,1125,392,'<svg viewBox="0 0 2000 1125" width="100" height="100" preserveAspectRatio="none">'+panel+'</svg>');
  }
  if(id!=='dock')return;
- place('wing',1334,753,98,69,867,stamp(s.wingOpen?'F2_5':'F2_4',0,0,100,100,124/91)+
-    (s.wingOpen&&!s.taken.wrench?stamp('C5_3',15,10,70,77,124/91):''));
- place('dockvent',403,101,157,98,406,stamp(s.ventOpen?'F3_2':'F3_1',0,0,100,100,157/98)+
+ place('wing',1366,762,81,56,925,'<g transform="rotate(6 50 50)">'+stamp(s.wingOpen?'F2_5':'F2_4',0,0,100,100,124/91)+
+    (s.wingOpen&&!s.taken.wrench?stamp('C5_3',15,10,70,77,124/91):'')+'</g>');
+ place('dockvent',458,104,142,88,406,stamp(s.ventOpen?'F3_2':'F3_1',0,0,100,100,157/98)+
     (s.ventOpen&&!s.taken.ventchip?stamp('F3_3',16,10,68,70,157/98):''));
 }

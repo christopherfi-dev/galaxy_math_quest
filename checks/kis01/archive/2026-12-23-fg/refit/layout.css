@@ -1,0 +1,45 @@
+/* Keep the text strip in place when the player taps a shield section. */
+#closeLook .sr[data-step=balance] .sr-info h3 {
+  min-height:calc(2lh + 20px);
+  display:flex; align-items:center;
+}
+#closeLook .sr[data-step=tested] button.sr-exit {
+  background:#8ae3d4; color:#10253d; border-color:#bafbf4;
+}
+#closeLook .sr[data-step=tested] button.sr-main {
+  background:#183750; color:white; border-color:#6795b3; box-shadow:none;
+}
+@media (orientation:portrait) {
+  body.onCase:not(.task):not(.tpicking) .wrap {
+    max-width:none; padding:4px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+  }
+  body.onCase:not(.task):not(.tpicking) #side {height:auto!important}
+  body.onCase:not(.task):not(.tpicking) .console {
+    min-height:0!important;
+    height:min(100dvh - 180px, calc(91vw + 105px))!important;
+    grid-template-rows:minmax(0,1fr) 105px;
+  }
+  body.onCase:not(.task) .console>.log {
+    margin:0; height:auto; min-height:0; padding:8px 12px; justify-content:center;
+  }
+  body.onCase:not(.task) .console>.log:has(#logmore:not([hidden])) {justify-content:flex-start}
+  body.onCase:not(.task) .console>.log .new {font-size:clamp(16px,2.45vw,20px);line-height:1.3}
+  /* The shade covers the viewport. Only the card stops above the buttons. */
+  body #roomReading #card {bottom:0}
+}
+/* The reading card must leave the foreground wall in sight even at Zoom +. */
+@media (orientation:portrait) {
+  body #roomReading #card {padding-bottom:clamp(14px,calc(100dvh - 93vw - 220px),26dvh)}
+  body.onCase:not(.task):not(.tpicking) .console:not(:has(.deck-zoom[aria-pressed="true"])) {
+    height:min(100dvh - 180px, calc(56.25vw + 175px))!important;
+  }
+  body.onCase:not(.task) #tallyview:not(:has(.deck-zoom[aria-pressed="true"])) .rm-wrap {
+    top:53px!important;
+  }
+  body.onCase:not(.task) .console>.log #log {margin:0}
+  body.onCase:not(.task) .console>.log #log:has(.new:only-child) {justify-content:center}
+}
+@media (orientation:landscape) and (min-width:900px) {
+  body.onCase.task .toy:has(#gmqc-add) {justify-content:center}
+  #gmqc-desk:has(#gmqc-add) .field {justify-content:center}
+}
