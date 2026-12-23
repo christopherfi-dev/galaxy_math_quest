@@ -1,6 +1,6 @@
 # KIS development history
 
-23 December 2026 · [Gemini returns F and G](2026-12-23-fg/README.md) · Four paintings and 36 props or alternate states in a separate guest. [Play from the Dock](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca). Waiting for Marc.
+23 December 2026 · [Gemini returns F and G](2026-12-23-fg/README.md) · Four paintings and 36 props or alternate states in a separate guest. [Play from the Dock](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca). Marc played. [Dock issues open](../direction/README.md#f-and-g--23-december-2026).
 
 23 December 2026 · [Gemini 05](2026-12-23-room-art/README.md) · One verified ZIP for 11 room backgrounds and 12 magenta sheets. Arrival Dock first.
 

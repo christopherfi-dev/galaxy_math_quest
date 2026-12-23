@@ -4,7 +4,7 @@
 
 ## Exploration comes next
 
-**Waiting for Marc to play** · [F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca) starts in the Arrival Dock. Explore freely. [Evidence](archive/2026-12-23-fg/README.md) includes spoilers. This is the only new Pages route. Keep [batches H, J and K](archive/2026-12-23-room-art/README.md) for later.
+**Played · Dock feedback open** · [F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca) starts in the Arrival Dock. Explore freely. [Evidence](archive/2026-12-23-fg/README.md) includes spoilers. This is the only new Pages route. Keep [batches H, J and K](archive/2026-12-23-room-art/README.md) for later.
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
 
@@ -28,7 +28,7 @@ Pip remembers the paper, the photo or both. If the locker is already open he che
 
 **Dock test authorised.** Most crates stay put, sealed and too heavy to lift. The wall crate slides to expose a black opening in the bottom wall. The samples crate opens and the child can take or leave a battle card. A child may miss both on a first visit. [Before](archive/2026-12-23-keep/wall/before.jpg) · [After Push](archive/2026-12-23-keep/wall/push.jpg)
 
-**Test the discovery.** Could a child identify the rewarding crate from the room view or the buttons alone? If so, the design gives too much away. Let a child read, experiment, leave and come back. Keep the passage a separate discovery. Wait for Marc’s verdict.
+**Test the discovery.** Could a child identify the rewarding crate from the room view or the buttons alone? If so, the design gives too much away. Let a child read, experiment, leave and come back. Keep the passage a separate discovery. Marc spotted the gap on his phone. Check the arrangement before the push and what the child feels and learns afterwards.
 
 [First test for comparison](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Start in the Dining Hall and tap the labelled crate on the left. This is a new test save. Go down for the Dock. The original KIS and Tess links are unchanged.
 
@@ -123,7 +123,7 @@ Earlier [Pip and Heat Scan follow-up](../tally07/REVIEW_LOG.md#pip-and-heat-scan
 
 Marc, 22 December: "I need to make sure I actually try every task it builds." Work on one task at a time. **Only Marc marks a task OK.** A passed test, an AI player or the word "continue" does not count. The Shield comments below include the play after the rewrite. Earlier comments alone do not count as a new try.
 
-**F and G · Awaiting Marc** · [Play the separate test](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca). Start in the Dock. “Yes, try the matching crates in the Dock”. This includes Pip’s revised reminder. [Design feedback](#free-samples).
+**F and G · Played 23 December · Changes under discussion** · [Play the separate test](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca). Start in the Dock. “I can see the gap. The crates are bigger than the ship.” Marc also missed the excitement of discovering secret stairs. [His words](direction/README.md#f-and-g--23-december-2026). [Design feedback](#free-samples).
 
 **Separate discovery trial · Marc says OK** · [Pip’s locker](#the-moon-locker) · “Pip is good.” 23 December 2026. [A reminder addressed to himself](direction/README.md#the-moon-locker--23-december-2026) was requested after approval and added to the development copy. This sits outside the 15 approved tasks.
 

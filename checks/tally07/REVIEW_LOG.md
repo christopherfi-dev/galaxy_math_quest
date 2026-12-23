@@ -4,7 +4,7 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-**KIS-12 · [F and G Dock trial](../kis01/archive/2026-12-23-fg/README.md)** · Marc authorised this test only. The isolated Dining Hall crate was rejected. Wait for his verdict on the group.
+**KIS-12 · [F and G Dock trial](../kis01/archive/2026-12-23-fg/README.md)** · Marc authorised this test only. The isolated Dining Hall crate was rejected. Marc played. The gap, scale and discovery text need attention.
 
 **KIS-12 to KIS-14** · [Pip’s locker](../kis01/archive/2026-12-23-locker/README.md) follows [Free samples](../kis01/archive/2026-12-23-samples/README.md) and the [object experiment](../kis01/archive/2026-12-23-crate/README.md). These are separate tests. The following findings refer to the ordinary guest.
 
@@ -1601,6 +1601,8 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 **Limits.** This was a client test and server code inspection. No real login, deployed server settings, physical iPad or two-player session tested. In the [guest room](../kis01/connected/layout.js#L13-L14) the desk reads a chart. There is no connected training screen. Computer practice can work offline once connected. Classmates need the class server, logins and live play enabled. Verify all four checks in the new KIS, including real play with isolated test accounts, before closing. No approval to change Jo, the desk or any rules.
 
 ## KIS-12 · Physical tasks and hidden discoveries
+
+23 December 2026 · **Open after Marc’s phone play** · [Before](../kis01/archive/2026-12-23-fg/phone-arrival.jpg) shows the crate-sized gap and the small ship. [After](../kis01/archive/2026-12-23-fg/portrait-pushed.jpg), “The crate slides along the wall.” omits the hidden stairs. I removed the reveal when trying to avoid hints. A discovery the player has earned needs a reaction. On retest, have a fresh player describe what looks movable before acting and what they think happened after the push. Check how large the ship looks beside its pilot and cargo. [Marc’s words](../kis01/direction/README.md#f-and-g--23-december-2026). Discussion only.
 
 23 December 2026 · [F and G](../kis01/archive/2026-12-23-fg/README.md) uses four new rooms and eight visually matching closed crates. A [fresh AI visitor](../kis01/archive/2026-12-23-fg/player/notes.md) found the wrench and repaired the arm without hints. Neither crate secret was found on that short visit. The visitor also questioned the emphasis on Test again after success and two delayed taps. Retain for follow-up with the approved rescue task. KIS-11 to KIS-14 stay open on the ordinary guest. No physical device or pupil evidence.
 

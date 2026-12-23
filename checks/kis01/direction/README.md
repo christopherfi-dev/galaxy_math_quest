@@ -8,7 +8,11 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 “First two batches. Incorporate them” · “Yes, try the matching crates in the Dock” · “Yes, publish only this test copy”.
 
-“That’s the idea behind these secrets. Not every student will see them or find them right away the first time.” A tap reveals the label. The four actions belong to every closed crate. Eight is a trial number. Ordinary objects can be worth keeping even if the child never uses them. [Trial and evidence](../archive/2026-12-23-fg/README.md). Wait for Marc to play. His earlier approval of Pip stands.
+“That’s the idea behind these secrets. Not every student will see them or find them right away the first time.” A tap reveals the label. The four actions belong to every closed crate. Eight is a trial number. Ordinary objects can be worth keeping even if the child never uses them. [Trial and evidence](../archive/2026-12-23-fg/README.md). Marc played the test. His earlier approval of Pip stands.
+
+**Dock feedback · 23 December** · “I can see the gap. The crates are bigger than the ship.” “And you don’t say that a secret doorway or stairs appear!” “You’re not writing/ creating for students.”
+
+The room gives away the movement before the child tries it. After the child earns the surprise, the writing skips it. Check both moments through a child’s eyes. A working route alone was a poor test of discovery.
 
 ## The moon locker · 23 December 2026
 
