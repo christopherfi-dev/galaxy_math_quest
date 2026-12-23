@@ -39,6 +39,16 @@ once(" if(mouth()==='mess')text=sampleCommand(text);",r""" if(mouth()==='dock'){
      tSay('Which crate? Tap the one you mean.');return true;
    }
  }""")
+# The separate Actions menu also lets players look behind or under any crate.
+between("   if(['dock_tunnel','pushed'].includes(p.id)", "   tryObject(p,({'look closer at'", """   if((Object.hasOwn(stock,p.id)||p.id==='pushed')&&
+      !(p.id==='dock_tunnel'&&s.moved)&&['look under','look behind'].includes(verb)){
+     const stacked=['supply_a','supply_b'].includes(p.id);
+     const reply=verb==='look behind'?'You press your cheek against the crate. It’s too close to the wall to see behind it.':
+       stacked?'There’s another crate underneath.':'You get down on your knees. The crate sits flat on the floor.';
+     tryObject(p,'',reply);
+     return;
+   }
+""")
 once("if(p.id==='samples'&&selected){","if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id])){")
 once("tSay('You put it back in your bag. The crate is just as you found it.');","tSay('You put it back in your bag.');")
 once("   if(!selected&&tryObject(p))return true;","""   if(!selected&&['grate','well'].includes(p.id)){inspectDrain(p.id);return true}
@@ -157,6 +167,10 @@ once('   if(roomArt.sizes && !READ.open && !SAYQ.length){lines.length=0;drawLog(
      if(local(rid)==='shield')lines.push({text:'Tiny lights blink on the screens. A low hum makes the floor buzz under your boots.'});
      drawLog();
    }''')
+once("say('You leave it here. You can come back for it.')","say('You leave the '+name+' here. You can come back for it.')")
+# Identify the ship once. Let the inspection continue under the wing.
+assert html.count("shipIdentity()+")==3
+html=html.replace("shipIdentity()+",'')
 head=head.replace('Different cards saved · ', 'Cards found · ')
 html=head.replace("A free sample from the Dining Hall.","A free sample from the Arrival Dock.")+html
 # The same portrait layout is used through zoom and rotation.

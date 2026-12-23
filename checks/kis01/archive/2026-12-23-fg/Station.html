@@ -3342,13 +3342,13 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
     height:min(100dvh - 180px, calc(91vw + 105px))!important;
     grid-template-rows:minmax(0,1fr) 105px;
   }
-  body.onCase:not(.task) .console>.log {
+  body.onCase:not(.task) .console:has(#tallyview)>.log {
     margin:0; height:auto; min-height:0; padding:8px 12px; justify-content:center;
   }
   body.onCase:not(.task) .console>.log:has(#logmore:not([hidden])) {justify-content:flex-start}
   body.onCase:not(.task) .console>.log .new {font-size:clamp(16px,2.45vw,20px);line-height:1.3}
   /* The shade covers the viewport. Only the card stops above the buttons. */
-  body #roomReading #card {bottom:0}
+  body #roomReading #card, body #roomReading #card:has([data-tb="3"]) {bottom:0}
 }
 /* The reading card must leave the foreground wall in sight even at Zoom +. */
 @media (orientation:portrait) {
@@ -3366,6 +3366,13 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
   body.onCase.task .toy:has(#gmqc-add) {justify-content:center}
   #gmqc-desk:has(#gmqc-add) .field {justify-content:center}
 }
+/* The game keeps its words for later. Don't let part of the same sentence
+   peek out from under the open reading card. */
+body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
+/* Use the available picture width, including when the Bag is beside the controls. */
+#stageview .invgrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr))}
+#stageview .invcard {min-width:0}
+#stageview .invn {overflow-wrap:anywhere}
 </style><div id="kb" hidden role="group" aria-label="Small keyboard"><div id="kbbar"><span id="kbgrip">⠿ move me</span><span><button type="button" id="kbbig" aria-label="Use the big keyboard">Big keys</button> <button type="button" id="kbx" aria-label="Hide the keyboard">✕</button></span></div><div id="kbkeys"></div></div>
 <div id="pad" hidden role="group" aria-label="Number pad"><div id="padbar"><span id="padgrip">⠿ move me</span><button type="button" id="padkb" aria-label="Use the full keyboard">iPad keys</button></div>
   <div id="padkeys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="x" id="padx" disabled></button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="rub out">⌫</button><button type="button" class="wide" data-k="next" id="padnext">Next box →</button><button type="button" class="wide ok" data-k="ok">Check</button></div></div>
@@ -31215,17 +31222,17 @@ function findTool(id,line){
      if(!world.take(id))return idle();
      save();say('You put the '+name+' in your bag.');
    },true],
-   ['Leave it here',()=>say('You leave it here. You can come back for it.')]
+   ['Leave it here',()=>say('You leave the '+name+' here. You can come back for it.')]
  ]);
 }
 function wingDoor(){
  if(!s.wingOpen){
-   say(shipIdentity()+'A small door is under the wing.',[
+   say('A small door is under the wing.',[
      ['Open the small door',()=>{s.wingOpen=true;save();recordFind('wrench');wingDoor()}],leave]);
    return;
  }
- if(s.taken.wrench)return say(shipIdentity()+'The little space under the wing is empty.');
- findTool('wing',shipIdentity()+'There’s a wrench inside. Do you want to take it?');
+ if(s.taken.wrench)return say('The little space under the wing is empty.');
+ findTool('wing','There’s a wrench inside. Do you want to take it?');
 }
 function inspectVent(){
  if(s.ventOpen){
@@ -34679,9 +34686,12 @@ function objectCommand(text){
    if(mouth()!==roomId||READ.open||widget||modal.open)return;
    host.world.state.face=p.face;
    rememberObject(p);
-   if(['dock_tunnel','pushed'].includes(p.id)&&!(['steps','stairs'].includes(noun))&&
-       ['look under','look behind'].includes(verb)&&!s.moved){
-     tryObject(p,'','The crate sits tight against the wall. You can’t see past it.');
+   if((Object.hasOwn(stock,p.id)||p.id==='pushed')&&
+      !(p.id==='dock_tunnel'&&s.moved)&&['look under','look behind'].includes(verb)){
+     const stacked=['supply_a','supply_b'].includes(p.id);
+     const reply=verb==='look behind'?'You press your cheek against the crate. It’s too close to the wall to see behind it.':
+       stacked?'There’s another crate underneath.':'You get down on your knees. The crate sits flat on the floor.';
+     tryObject(p,'',reply);
      return;
    }
    tryObject(p,({'look closer at':'look closer','look in':'open','listen to':'listen','knock on':'knock',move:'push'})[verb]||verb);

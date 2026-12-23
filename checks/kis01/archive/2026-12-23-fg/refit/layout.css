@@ -19,13 +19,13 @@
     height:min(100dvh - 180px, calc(91vw + 105px))!important;
     grid-template-rows:minmax(0,1fr) 105px;
   }
-  body.onCase:not(.task) .console>.log {
+  body.onCase:not(.task) .console:has(#tallyview)>.log {
     margin:0; height:auto; min-height:0; padding:8px 12px; justify-content:center;
   }
   body.onCase:not(.task) .console>.log:has(#logmore:not([hidden])) {justify-content:flex-start}
   body.onCase:not(.task) .console>.log .new {font-size:clamp(16px,2.45vw,20px);line-height:1.3}
   /* The shade covers the viewport. Only the card stops above the buttons. */
-  body #roomReading #card {bottom:0}
+  body #roomReading #card, body #roomReading #card:has([data-tb="3"]) {bottom:0}
 }
 /* The reading card must leave the foreground wall in sight even at Zoom +. */
 @media (orientation:portrait) {
@@ -43,3 +43,10 @@
   body.onCase.task .toy:has(#gmqc-add) {justify-content:center}
   #gmqc-desk:has(#gmqc-add) .field {justify-content:center}
 }
+/* The game keeps its words for later. Don't let part of the same sentence
+   peek out from under the open reading card. */
+body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
+/* Use the available picture width, including when the Bag is beside the controls. */
+#stageview .invgrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr))}
+#stageview .invcard {min-width:0}
+#stageview .invn {overflow-wrap:anywhere}

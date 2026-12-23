@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 html = here/'Station.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'link':(390,614),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768)}[mode]
+                 'link':(390,614),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/fg/index.html'
@@ -159,6 +159,15 @@ with sync_playwright() as pw:
         save('arrival')
         def menu():
             choices('Push','Open','Take','Leave')
+        if mode=='fittings':
+            for command,phrase in [('look behind lower left crate','cheek'),('look behind first floor crate','cheek'),('look under upper right crate','underneath'),('look under third floor crate','knees')]:
+                e('act('+repr(command)+')')
+                wait()
+                assert phrase in line(),line()
+                menu()
+                print(command,line())
+                choose('Leave')
+            check('!rehearsal.story.moved && !S.kisSample')
         if mode=='shield':
             tap('jo')
             choose('How can I help?')
@@ -204,6 +213,23 @@ with sync_playwright() as pw:
             choose('Continue repair')
             assert levels()[donor]==a[donor]-1 and levels()[receive]==a[receive]+1
             print('PASS rotation, stable transfer and resume')
+        if mode=='bagfit':
+            tap('wing')
+            choose('Open')
+            choose('Take the wrench')
+            read()
+            tap('cap')
+            choose('Take')
+            read()
+            p.tap('#packBtn')
+            p.tap('[data-inv="kis:wrench"]')
+            for w,h in [(900,720),(390,660)]:
+                p.set_viewport_size(dict(width=w,height=h))
+                delay(600)
+                save(str(w))
+                check('''document.querySelectorAll('.invn').length>=2 &&
+                     [...document.querySelectorAll('.invn')].every(el=>el.scrollWidth<=el.clientWidth+1)''')
+            print('PASS item titles inside Bag tiles')
         if mode=='fittings':
             # Knock, try a wrong number then unlock the actual saved locker.
             tap('locker')
@@ -227,7 +253,9 @@ with sync_playwright() as pw:
             check('["magnet","pippass"].every(k=>rehearsal.story.pocket.includes(k))')
             tap('calib')
             choose('Look under the wing')
+            assert 'My Ship' not in line(),line()
             choose('Open the small door')
+            assert 'My Ship' not in line(),line()
             save('underwing')
             choose('Take the wrench')
             read()
@@ -251,6 +279,8 @@ with sync_playwright() as pw:
             save('discovery')
             check('rehearsal.story.moved')
             assert 'secret staircase!' in line(),line()
+            check('''document.querySelector('[data-prop="steps"]').getBoundingClientRect().bottom <
+                     document.querySelector('#cardbox').getBoundingClientRect().top''')
             choices('Go down','Leave')
             choose('Leave')
             print('PASS zoom, locker and staircase')
@@ -349,6 +379,7 @@ with sync_playwright() as pw:
         if mode=='phone':
             tap('supply_b')
             menu()
+            check("document.getElementById('card').getBoundingClientRect().bottom>=innerHeight-1")
             save('menu')
             choose('Leave')
             exits('mess')
