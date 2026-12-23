@@ -320,3 +320,9 @@ Marc supplied [Tess v3](../archive/2026-12-23-tess-memory/Tess_Handoff_v3_2026-1
 “We need to build a number of items for this? Some? Would Tess move around at all during this conversation? Or does that not work?”
 
 The current trial has a curtain, two chairs, a plate, a pipe, a paper ship in the Bag and stars. Tess has a single standing image in the painted Old Store. The proposed next art includes a one-boot walk, sitting at the plate and offering a folded ship. Keep the buttons steady while the child reads. This is a question about what is possible. No character animation or art batch was commissioned.
+
+## Who needs a story · 23 December 2026
+
+“Seems good. What’s next? How many different characters do we need conversations for background for?”
+
+This is positive feedback on the Tess memory trial and a question about the cast. [The suggested scope](../ROADMAP.md#who-needs-a-story) is for discussion. No further build, new character or reward was requested.

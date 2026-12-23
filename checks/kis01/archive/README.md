@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · Who needs a story
+
+After [5909ac1c](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5909ac1c8ebafc6d085599e2d1878534fdfb4b6f) Marc [asked about the cast](../direction/README.md#who-needs-a-story--23-december-2026). [Suggested scope](../ROADMAP.md#who-needs-a-story) counts nine people in the station and Tess in the trial. Lou connects the two through the sound in the pipe. No game or release changes.
+
 ## 23 December 2026 · Tess remembers each story
 
 [Marc’s direction](../direction/README.md#tess-remembers-each-story--23-december-2026) · [Review](../../tally07/REVIEW_LOG.md#tess-remembers-each-story) · [v3 scripts and chart](2026-12-23-tess-memory/Tess_Handoff_v3_2026-12-23.zip) · [Old guest](2026-12-22-tess/Tess.html) · [Trial](2026-12-23-tess-memory/Tess.html) at [35d4dbdf](https://github.com/christopherfi-dev/galaxy_math_quest/commit/35d4dbdf55ca85f54a9e5996db4c9ed0abdd09d3).

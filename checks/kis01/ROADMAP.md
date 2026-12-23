@@ -11,7 +11,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
 2. Marc approved all 15 tasks across Shield, Engine Core, Weapons, Navigation and Power. See [his try list](#marcs-try-list).
 3. Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
-4. [Tess](#now-playing) is the first trial of [Secret people and side quests](#secret-people-and-side-quests). Check her memory with Marc before any further changes.
+4. [Tess](#now-playing) is the first trial of [Secret people and side quests](#secret-people-and-side-quests). Marc responded positively to her memory trial. Discuss the cast before further changes.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
 6. Watch pupils play and use what they actually do to guide changes.
 
@@ -21,7 +21,7 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**Wait for Marc to try Tess’s memory.** [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](archive/README.md#23-december-2026--tess-remembers-each-story).
+**Marc on Tess’s memory trial** · “Seems good.” Discuss [the cast and Lou as a possible next conversation](ROADMAP.md#who-needs-a-story). [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](archive/README.md#23-december-2026--tess-remembers-each-story).
 
 **All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) includes the [earlier linear draft](#tess-in-the-old-store) for comparison.
 
@@ -86,6 +86,14 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 | Power | Emergency Power | Power Bay | [“This one I got  confused.” “These aren’t clear. Nor are the scenarios in smaller white text easy to see with the larger yellow text below it”](direction/README.md#emergency-power--22-december-2026) | [“Ok. It works”](direction/README.md#emergency-power-approval--22-december-2026) · 22 Dec |
 
 All 15 approved on 22 December. The harder cargo ship in Energy Grid remains optional pending Marc’s decision. [The full process](CONDUCTOR.md).
+
+## Who needs a story
+
+[Marc’s question](direction/README.md#who-needs-a-story--23-december-2026) · **Proposed scope.** Give each of the [nine people at KIS](connected/FIRST_DAY.md#who-knows-what) and Tess a short background. Each needs a personal interest, someone they know, a choice for the child and something they remember. Build on the conversations they already have.
+
+- Start with Lou in the Dining Hall. The child could know about the boot from the radio, the footsteps through Tess’s pipe, both or neither. Let Lou remember what the child actually told him. Try meeting Lou first as well as Tess first.
+- Then Bea and Jo connect the mugs, crew photo and two taps. Sal and Kit share the island mystery. Pip, Nia, Coach Rae and Sam can start with smaller conversations. Tess is the tenth person in the separate trial.
+- Give Lamp Bot and the companion with the loose arm shorter exchanges. Milo is on Earth and can stay in letters. Keep the other training robots in their activities. The proposed eleventh person would need a different name because [Bo already powers a fan](power/swap/model.js).
 
 ## Secret people and side quests
 

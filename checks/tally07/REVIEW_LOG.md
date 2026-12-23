@@ -9,7 +9,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next decision** · [Tess remembers each story](#tess-remembers-each-story). Marc asked for the memory code. Wait for his try of the isolated guest. [All 15 training tasks approved](#all-15-kis-tasks-approved).
+- **Next decision** · [Tess remembers each story](#tess-remembers-each-story). Marc said “Seems good.” Discuss [the cast and Lou](../kis01/ROADMAP.md#who-needs-a-story). KIS-02 still needs a check of both meeting orders if Lou’s dialogue expands. [All 15 training tasks approved](#all-15-kis-tasks-approved).
 
 ## Earlier Tally record
 

@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**Wait for Marc to try Tess’s memory.** [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](../REVIEW_LOG.md#tess-remembers-each-story).
+**Marc on Tess’s memory trial** · “Seems good.” Discuss [the cast and Lou as a possible next conversation](../../kis01/ROADMAP.md#who-needs-a-story). [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](../REVIEW_LOG.md#tess-remembers-each-story).
 
 **22 December 2026 · [All 15 tasks approved](../REVIEW_LOG.md#all-15-kis-tasks-approved)** · Marc tried Emergency Power. [Secret people and side quests](../../kis01/ROADMAP.md#secret-people-and-side-quests) is now at proposal stage. Wait for Marc before building. The Energy Grid cargo ship question stays open.
 

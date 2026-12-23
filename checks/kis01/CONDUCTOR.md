@@ -8,7 +8,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 
 [Chat total · Tally](../tally07/CONVERSATION.md) · [Chat total 3 · KIS](direction/CONVERSATION.md) · [Conductor decision on side quests](ROADMAP.md#conductor-decision-for-discussion)
 
-**Wait for Marc to try Tess’s memory.** [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions.
+**Marc on Tess’s memory trial** · “Seems good.” Discuss [the cast and Lou as a possible next conversation](ROADMAP.md#who-needs-a-story). [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions.
 
 **All 15 tasks approved.** Marc’s last verdict was “Ok. It works” for Emergency Power. [The Flying Pan](ROADMAP.md#secret-people-and-side-quests) is a proposal. Only the Tess trial has been built. Keep all stories optional. Cargo ship practice in Energy Grid stays optional until he decides. Keep iPad first in both orientations and give him the phone link.
 
