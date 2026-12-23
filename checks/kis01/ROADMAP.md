@@ -12,6 +12,14 @@
 
 Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
 
+### The moon locker
+
+[Marc’s direction](direction/README.md#the-moon-locker--23-december-2026) · Design discussion. In the [sample guest](archive/2026-12-23-samples/README.md) the locker already takes a numeric code. The paper and the counted stack are both in the Dock. The locker holds only the magnet.
+
+Proposed example. Pip is busy at the engine controls and needs a key card to open the tool cupboard. Pip left a reminder at lunch. A folded note marked with a moon in the Dining Hall reads “My code is the number on the first ship I fixed.” A photo in Launch Bay shows Pip beside that ship with its number on the hull. Let a child see the picture first or try **Enter passcode** at any time. Keep opened lockers, earned items and existing progress.
+
+Put **Pip’s key card** and the **magnet** on the shelf. Returning the pass lets Pip open the cupboard. “You found my key card! You can keep the magnet, Cadet.” Marc suggested one battle card for helping. Leave the uses of the magnet for children to work out. Keep the original key card with the steel clip and the steel key in place. No training depends on this favour.
+
 ### Free samples
 
 [Try the sample crate](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Start in the Dining Hall and tap the labelled crate on the left. This is a new test save. Go down for the Dock. The original KIS and Tess links are unchanged.

@@ -4,6 +4,12 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## The moon locker · 23 December 2026
+
+“The passcode should be somewhere else.” “And the key card. And the person says that the cadet can keep the magnet.”
+
+Marc wants the locker to hold the magnet and a crew member’s key card. Return the key card to its owner, who tells the cadet to keep the magnet. He suggested a paper clue in another room, a number in a picture and a battle card as a thank-you. [The name, clue and reward are proposals](../ROADMAP.md#the-moon-locker). The existing magnet is for optional discoveries. None of the 15 training tasks requires it.
+
 ## Different crates · 23 December 2026
 
 “You can’t just pattern match every single thing…” “Like..free samples.” “And inside is a rare card or something. That is a crate they could Open”
