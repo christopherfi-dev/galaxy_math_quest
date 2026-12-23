@@ -30332,6 +30332,7 @@ function drawFurniture(id,host) {
    host.append(node);
  }
  if(id==='mess')return breakfastArt(place);
+ if(id==='store')drawTessPipe(place);
  drawWorkshop(id,place);
  if(roomArt.sizes && id==='survey'){
    place('survey-counter',623,342,580,114,445,
@@ -33662,186 +33663,159 @@ function talkToPip(answers){
  pipLine(lead,[['What can I try?',now],...(done?[flight]:[choices[1]]),choices[2],['Tell me a story.',stories]]);
 }
 
-// Each choice has a destination and, sometimes, a change to Tess's memory.
-// Render without side effects so leaving, reloading and rereading are safe.
-function tessTalk(m,id,room={}){
- const row=(words,...choices)=>({words,choices});
- const again=['Talk about something else','home'];
- const end=(words,...choices)=>row(words,...choices,again);
- const ship=m.name||'the little ship';
- const signal=m.signal==='wave'?'wave':'tap twice';
- const take=['Keep the paper ship','kept',{ship:true}];
+const tessPages={"1": {"words": "Five, four, three, two… Oh, hi! I'm Tess. I'm playing spaceships. You can play too, if you want.", "choices": [["Are you a cadet too?", 2], ["Why do you always stop at two?", 3], ["Yes! What do I do?", 39]]}, "2": {"words": "Yes! I've been a cadet for nineteen days, and I still get lost on the way to lunch. I like this room best, because nobody minds if I'm loud.", "choices": [["Why do you always stop at two?", 3], ["I want to play!", 39]]}, "3": {"words": "That's where my little brother shouts 'Lift off!' Milo's supposed to wait for one, but he's only five. He once bit a birthday cake with the candles still lit.", "choices": [["So what happens at one?", 4]]}, "4": {"words": "I don't know! We've never got that far. We always took off at two. Now he's at home on Earth, so at two it just goes quiet.", "choices": [["I could shout it for him.", 5], ["Do you miss him?", 43], ["You could shout it.", 44]]}, "5": {"words": "Yes please! You'll have to be loud, though. When Milo does it, every dog in our street starts barking. Ready? Five, four, three, two…", "choices": [["LIFT OFF!", 6], ["Wait… maybe we should go all the way to one?", 49], ["(Say nothing.)", 48]]}, "6": {"words": "That was so loud! Every dog in space heard that!", "choices": [["Can we go all the way to one now?", 7]]}, "7": {"words": "If we're going all the way to one, we'll need the ship! It's behind that red curtain.", "choices": [["(Open the curtain.)", 56]]}, "8": {"words": "No, it was already here. Somebody must have played spaceships before us, and they left the wheel. You steer. I want to look for my house.", "choices": [["Can you see it?", 9], ["Who was it?", 55]]}, "9": {"words": "It's under that cloud. It's always under a cloud! Hi, Milo! Right, now we have to tap our chairs twice.", "choices": [["What are the taps for?", 10], ["(Tap twice.) Five, four, three, two…", 11]]}, "10": {"words": "Jo does it to the shuttle before every flight, so I do it too. I don't know why. You should ask her! Are you ready?", "choices": [["Five, four, three, two…", 11]]}, "11": {"words": "This is where Milo always shouts. Keep going!", "choices": [["One.", 12], ["(Say nothing.)", 54]]}, "12": {"words": "Is that it? Nothing even happened!", "choices": [["Let's do it Milo's way instead.", 13], ["We haven't said \"Lift off!\" yet.", 46]]}, "13": {"words": "Yes! You count, and I'll be Milo. Hold on tight, because he never gives you any warning!", "choices": [["Five, four, three…", 14]]}, "14": {"words": "LIFT OFF! Ha, I squeaked! And I went at three! Milo's never gone at three! I'm even worse than he is!", "choices": [["You have to tell him.", 15]]}, "15": {"words": "I'm going to write to Milo right now. What should I say?", "choices": [["Say you beat him.", 16], ["Say you miss him.", 57]]}, "16": {"words": "'Dear Milo, we went all the way to one and nothing happened. Then I shouted at three. That's even earlier than you, so I win.'", "choices": [["What will he say?", 17]]}, "17": {"words": "Something loud, I bet! Jo can take it to Earth on the shuttle, but then I'll have to wait for him to write back. I hate waiting.", "choices": [["Goodbye, Tess.", 18]]}, "18": {"words": "Bye! Come back and fly with me again. You're really good at steering a dinner plate!", "choices": []}, "19": {"words": "Nothing from Milo yet! How long can one letter take?", "choices": [["Can we fly again?", 95]]}, "20": {"words": "Look what was under my door! Milo and I used to post paper ships to each other that way. I still check all the time, and today there was one!", "choices": [["What does it say?", 21]]}, "21": {"words": "It says, 'LIFT OFF! Dear Tess.' He couldn't even wait for 'Dear Tess'!", "choices": [["Can we fly again?", 95]]}, "39": {"words": "I do the counting, and you shout 'Lift off!' My little brother Milo usually does it, but he's at home on Earth. Ready? Five, four, three, two…", "choices": [["LIFT OFF!", 40], ["Wait… maybe we should go all the way to one?", 42], ["(Say nothing.)", 48]]}, "40": {"words": "That's exactly how Milo does it! He always shouts at two. He's only five, and he can't wait.", "choices": [["So what happens at one?", 41]]}, "41": {"words": "I've got no idea! We've never got to one, because we've always taken off by then.", "choices": [["Let's go all the way to one.", 7]]}, "42": {"words": "All the way to one? I've never done that! Milo's only five, so he can't wait. He always shouts at two.", "choices": [["Let's try it.", 7]]}, "43": {"words": "A bit. It's mostly at breakfast, because nobody steals my toast up here. I didn't think I'd miss that!", "choices": [["I could shout \"Lift off!\" for him.", 5]]}, "44": {"words": "But I do the counting! If I do the shouting as well, I'm just somebody yelling in a storeroom.", "choices": [["Then I'll shout it.", 5], ["Try it anyway!", 45]]}, "45": {"words": "Five, four, three, two… lift off. See? That was terrible! You can't play this on your own.", "choices": [["Then I'll shout it.", 5]]}, "46": {"words": "Oh no, we forgot the most important bit! Let's both shout it. Ready?", "choices": [["LIFT OFF!", 58]]}, "47": {"words": "I'll write it now. 'Dear Milo, we got all the way to one, and it works! You should try it, but you won't wait.'", "choices": [["What will he say?", 17]]}, "48": {"words": "Did you get shy? I get that way sometimes.", "choices": [["Yes…", 50], ["No, my brain was still waiting for one!", 51]]}, "49": {"words": "Could we? Milo's never let me get that far, not even once.", "choices": [["Let's try it.", 7]]}, "50": {"words": "That's okay. When I first got here, I didn't talk to anybody for two whole days. We can say it together, if that's easier.", "choices": [["Okay. Together.", 52], ["Can we whisper it?", 53]]}, "51": {"words": "Really? Nobody's ever waited for one before! Milo's never lasted past two!", "choices": [["Let's go all the way to one.", 7]]}, "52": {"words": "Okay, both of us. Five, four, three, two…", "choices": [["LIFT OFF!", 59]]}, "53": {"words": "Ooh, I've never tried that. Five, four, three, two…", "choices": [["lift off…", 60]]}, "54": {"words": "Go on, say it! I've always wanted to know what happens next!", "choices": [["One.", 12]]}, "55": {"words": "I don't know. I looked for clues, and all I found was some very old gravy on the wheel. You can look too, if you want.", "choices": [["Can you see your house?", 9]]}, "56": {"words": "Ta-da! That's our ship. The dinner plate's the steering wheel.", "choices": [["Did you build it?", 8]]}, "57": {"words": "He'd say 'yuck'! I'll put it at the bottom, really small. 'Dear Milo, I shouted at three, so I win. P.S. I miss you a bit.'", "choices": [["What will he say?", 17]]}, "58": {"words": "We did it properly! Milo's going to be so cross that he missed it!", "choices": [["You have to tell him.", 47]]}, "59": {"words": "That wasn't shy at all! You shouted at two, just like Milo does!", "choices": [["Can we go all the way to one this time?", 7]]}, "60": {"words": "That's the quietest one I've ever done! Milo always shouts it at two. He's never whispered anything.", "choices": [["Can we go all the way to one this time?", 7]]}, "22": {"words": "Shh! Did you hear that? It's in the pipe!", "choices": [["What is it?", 23], ["(Say nothing.)", 61]]}, "23": {"words": "It's a monster! I've been listening to it all morning. It walks up and down but never gets anywhere, and when it stops, I can smell toast.", "choices": [["How many feet has it got?", 24], ["Monsters don't eat toast.", 62]]}, "24": {"words": "I forgot to count! Listen again.", "choices": [["I can only hear one.", 25]]}, "25": {"words": "A monster with one foot! That's so much better than mine. I drew six!", "choices": [["What's it doing in the quiet bit?", 26]]}, "26": {"words": "Hopping, I think. Put your ear on the pipe and tell me.", "choices": [["(Listen to the pipe.)", 63]]}, "27": {"words": "Half monster, half cat! I'm going to test it. I'll take one boot off, and my sock can be the paw.", "choices": [["That's the same noise!", 28]]}, "28": {"words": "It is! So my monster's got one boot and one sock. It must have lost a boot!", "choices": [["Tess, monsters don't wear boots.", 29]]}, "29": {"words": "It's a person? I told it a secret and three of my best jokes! I've spent the whole morning making friends with somebody's foot!", "choices": [["Did it laugh at your jokes?", 30]]}, "30": {"words": "It clunked! I thought that was very polite, for a monster. You knock. I'm not speaking to it.", "choices": [["(Knock on the pipe.)", 31], ["Tell it one more joke.", 73]]}, "31": {"words": "Hello? Is that more toast?", "choices": [["It thinks we're toast!", 32]]}, "32": {"words": "That pipe must go up to the Dining Hall! Somebody's walking round up there in one boot, waiting for more toast!", "choices": [["I'll go and see who it is.", 33]]}, "33": {"words": "Look at the feet first! And if it really is a monster, run back here and tell me!", "choices": []}, "34": {"words": "The wall just knocked at me! I asked if it was more toast, and it went quiet.", "choices": [["That was me and Tess.", 35]]}, "35": {"words": "So there isn't any more toast?", "choices": []}, "36": {"words": "Well? How many feet?", "choices": [["Two feet and one boot. It's Lou!", 37], ["It's Lou, and now Lou's got both boots!", 88]]}, "37": {"words": "It was Lou all morning? 'Walks up and down, smells of toast.' My notes were right! Now we need to find that other boot.", "choices": [["They've found a boot at the dock!", 74]]}, "38": {"words": "Listen! It's grown another foot!", "choices": []}, "61": {"words": "Good idea. If we're really quiet, we might hear it again.", "choices": [["What is it?", 23]]}, "62": {"words": "How do you know? Have you ever asked one?", "choices": [["No… How many feet has it got?", 24]]}, "63": {"words": "What can you hear?", "choices": [["One foot and one paw!", 27], ["A boot and a sock!", 64], ["I've met somebody with one sock!", 65]]}, "64": {"words": "Monsters don't wear boots! Unless it's a really fancy one.", "choices": [["Or it's a person.", 29]]}, "65": {"words": "Who? No, don't tell me! Is it a monster?", "choices": [["It's Lou.", 66]]}, "66": {"words": "Lou? But I told that pipe a secret and three of my best jokes! I've spent the whole morning making friends with Lou's foot!", "choices": [["I'll go and talk to Lou.", 67]]}, "67": {"words": "Find out if Lou liked the jokes! And say the secret was about somebody else.", "choices": []}, "68": {"words": "The wall's been telling me jokes all morning! Why did the moon miss dinner? It was already full!", "choices": [["That was Tess.", 69]]}, "69": {"words": "Tell her I laughed! I had toast in my mouth, so it was a very quiet laugh.", "choices": []}, "70": {"words": "Well? Did Lou laugh?", "choices": [["Yes, with a mouth full of toast.", 71], ["Lou liked the one about the moon.", 72], ["Yes! And now Lou's got both boots!", 89]]}, "71": {"words": "So that's why it smelled of toast! I'm a really good detective. Now we need to find that other boot.", "choices": [["They've found a boot at the dock!", 74]]}, "72": {"words": "That's my best one! I've got hundreds more. Now we need to find that other boot.", "choices": [["They've found a boot at the dock!", 74]]}, "73": {"words": "Fine. Hey, pipe! Why did the moon miss dinner? It was already full! Now you knock, and see if it's laughing.", "choices": [["(Knock on the pipe.)", 31]]}, "74": {"words": "Then what are you doing here? Go and tell Lou!", "choices": []}, "88": {"words": "It was Lou all morning? With both boots on now? Ooh, listen! It's grown another foot!", "choices": []}, "89": {"words": "I knew those jokes were good! Both boots, though? Ooh, listen! It's grown another foot!", "choices": []}, "75": {"words": "There you are! I told Milo all about you, and he's sent you a ship! He folded it himself, so it's a bit squashed.", "choices": [["For me? Tell him thank you!", 76], ["What did you tell him about me?", 77]]}, "76": {"words": "I will! It hasn't got a name yet. He says you have to pick one.", "choices": [["The Crumb.", 78], ["Star Duck.", 79], ["Little Comet.", 80]]}, "77": {"words": "I said you're a good driver and you ask a lot of questions. See? You just did it again! Anyway, it needs a name. Which one?", "choices": [["The Crumb.", 78], ["Star Duck.", 79], ["Little Comet.", 80]]}, "78": {"words": "That's perfect. Milo was probably eating when he made it!", "choices": [["Does it really fly?", 81]]}, "79": {"words": "Ha! Then you have to quack when it takes off.", "choices": [["Does it really fly?", 81]]}, "80": {"words": "Ooh, that sounds fast! Milo's going to wish he'd kept it.", "choices": [["Does it really fly?", 81]]}, "81": {"words": "It flies best by that little yellow handle! There's loads of air there, and I don't know where it comes from.", "choices": [["I'll find out!", 82], ["That's the ladder! I've been up it.", 83]]}, "82": {"words": "Come back and tell me! I bet it's a monster!", "choices": []}, "83": {"words": "No way! I've been playing right next to it this whole time!", "choices": []}, "84": {"words": "Five, four, three, two… Your turn!", "choices": [["LIFT OFF!", 85], ["One!", 86]]}, "85": {"words": "Ha! Milo would be so proud of you.", "choices": [["Can we fly somewhere?", 95]]}, "86": {"words": "LIFT OFF! That's how we do it now. You say one, and I do the shouting!", "choices": [["Can we fly somewhere?", 95]]}, "87": {"words": "Well? Did you find out where the air comes from?", "choices": [["Yes! There's a ladder up to the Survey Room!", 83]]}, "95": {"words": "Yes! Where do you want to go?", "choices": [["Under the ocean!", 96], ["To the moon!", 100]]}, "96": {"words": "Okay, hold your breath! Five, four, three, two…", "choices": [["LIFT OFF!", 97], ["One!", 108]]}, "97": {"words": "Look, a whale's waving at us! Oh. That's its tail. Wave back anyway!", "choices": [["(Wave.)", 98], ["What does it want?", 99]]}, "98": {"words": "It saw you! Now it's following us home! Where are we going to keep a whale?", "choices": [["In the bath.", 101], ["In the Dining Hall.", 102]]}, "99": {"words": "I think it wants to come home with us! Where are we going to keep a whale?", "choices": [["In the bath.", 101], ["In the Dining Hall.", 102]]}, "100": {"words": "Milo says it's made of cheese, so bring a cracker! Five, four, three, two…", "choices": [["LIFT OFF!", 103], ["One!", 109]]}, "101": {"words": "Fine. But you have to get it out when I need a wash!", "choices": []}, "102": {"words": "Then there won't be any lunch left for us!", "choices": []}, "103": {"words": "We've landed in a hole! It really is cheese! How do we get out?", "choices": [["Eat our way out!", 104], ["Climb!", 105]]}, "104": {"words": "You start on that side. Urgh, it's the smelly kind!", "choices": [["Keep eating!", 125]]}, "105": {"words": "I can't, it's too slippery! Who left the moon out of the fridge?", "choices": [["Grab my hand!", 126], ["Then we'll have to eat it!", 104]]}, "108": {"words": "LIFT OFF! Look, a whale's waving at us! Oh. That's its tail. Wave back anyway!", "choices": [["(Wave.)", 98], ["What does it want?", 99]]}, "109": {"words": "LIFT OFF! Oh no, we've landed in a hole! It really is cheese! How do we get out?", "choices": [["Eat our way out!", 104], ["Climb!", 105]]}, "125": {"words": "We're out! I'm never eating cheese again. Well, not until lunch.", "choices": []}, "126": {"words": "We're out! Urgh, I've got cheese up my sleeve!", "choices": []}, "124": {"words": "You're back! What do you want to do?", "choices": [["Let's play spaceships!", 39], ["Let's play spaceships!", 113], ["Let's play spaceships!", 116], ["Let's play spaceships!", 115], ["Let's play spaceships!", 90], ["Let's play spaceships!", 117], ["Let's write to Milo!", 15], ["Let's write to Milo!", 47], ["Is Milo's letter finished?", 118], ["Any news from Milo?", 19], ["Can we fly again?", 95], ["What's that noise in the pipe?", 23], ["What about the monster?", 24], ["What about the monster?", 110], ["What about the monster?", 63], ["What about the monster?", 111], ["What about the monster?", 112], ["Who's in the pipe?", 91], ["Who's in the pipe?", 32], ["I'm going to the Dining Hall.", 33], ["I'm going to see Lou.", 67], ["What about the monster?", 92], ["Who's in the pipe?", 121], ["What about Lou's boot?", 106]]}, "90": {"words": "Quick, sit down! You steer. We're going all the way to one this time!", "choices": [["Five, four, three, two…", 11]]}, "113": {"words": "Yes! Are you going to shout it for Milo? Ready? Five, four, three, two…", "choices": [["LIFT OFF!", 6], ["Wait… maybe we should go all the way to one?", 49], ["(Say nothing.)", 48]]}, "115": {"words": "Yes! Let's go all the way to one this time! We'll need the ship. It's behind that red curtain.", "choices": [["(Open the curtain.)", 56]]}, "116": {"words": "Yes! Do you want to shout it or whisper it?", "choices": [["Let's shout it together.", 52], ["Let's whisper it.", 53]]}, "117": {"words": "Yes! We got all the way to one, and nothing happened! What shall we do now?", "choices": [["Let's do it Milo's way.", 13], ["We haven't said \"Lift off!\" yet.", 46]]}, "118": {"words": "Yes! Jo can take it to Earth on the shuttle, but then I'll have to wait for him to write back. I hate waiting.", "choices": [["Goodbye, Tess.", 18]]}, "110": {"words": "It's only got one foot, remember? Put your ear on the pipe and tell me what it's doing!", "choices": [["(Listen to the pipe.)", 63]]}, "111": {"words": "I've tested it! It's one boot and one sock. What kind of monster wears a boot?", "choices": [["It isn't a monster. It's a person!", 29]]}, "112": {"words": "You said you'd met somebody with one sock! Who is it?", "choices": [["It's Lou.", 66]]}, "91": {"words": "I still can't believe it's a person! You knock. I'm not speaking to it.", "choices": [["(Knock on the pipe.)", 31]]}, "92": {"words": "Listen! It's grown another foot!", "choices": [["That's Lou! Lou's got both boots now!", 93], ["Monsters can't grow feet!", 94]]}, "93": {"words": "It was Lou? But I told that pipe a secret and three of my best jokes!", "choices": []}, "94": {"words": "Then who is it? It only had one foot this morning!", "choices": [["It's Lou! Lou's got both boots now!", 93]]}, "121": {"words": "I don't know, but listen! They've got two boots on now!", "choices": [["That's Lou! Lou lost a boot and got it back!", 122]]}, "122": {"words": "It was Lou the whole time? I've been making friends with Lou's foot!", "choices": []}, "106": {"words": "Have you found it yet?", "choices": [["Not yet.", 107], ["They've found a boot at the dock!", 74]]}, "107": {"words": "Ask Lou where it was last! That's what my mum always says, and it's really annoying, but it works.", "choices": []}, "119": {"words": "Your ship still hasn't got a name! Which one do you like?", "choices": [["The Crumb.", 78], ["Star Duck.", 79], ["Little Comet.", 80]]}, "120": {"words": "Did you try your ship? It flies best by that little yellow handle! There's loads of air there, and I don't know where it comes from.", "choices": [["I'll find out!", 82], ["That's the ladder! I've been up it.", 83]]}};
+// V3. A visit, a flight and the two main stories have independent lifetimes.
+// Reading a menu never advances a story. Each choice commits before the next tap.
+const TessMemory=(()=>{
+ const inRange=(n,a,b)=>n>=a&&n<=b;
+ const naming=['The Crumb','Star Duck','Little Comet'];
+ const flightEnds=[101,102,125,126];
+ const bootEnds=[38,88,89,93,122];
+ const atLou=[34,35,68,69];
+ const topic=id=>inRange(id,1,21)||inRange(id,39,60)||[90,113,115,116,117,118].includes(id)?'count':
+   inRange(id,75,87)||[119,120].includes(id)?'gift':
+   inRange(id,95,105)||[108,109,125,126].includes(id)?'trip':
+   id===124?'menu':'pipe';
 
- const fly=['Let’s count down.','count'];
- switch(id){
- case 'home':{
-   const welcome=m.flight==='quiet'?(m.signal==='wave'?'Tess gives you a tiny wave.':'Tess taps twice and grins.') :
-     m.flight==='crew'?'Tess taps out Lou’s stomping song.':'';
-   const news=m.louReply&&!m.reported?'“Did Lou hear our message?”':
-     m.ship?'“Did the wings on '+ship+' stay up?”':
-     m.noise?'“Shh. I think the wall just sneezed.”':
-     m.met?'“You’re back! I saved you a seat.”':'Tess folds a piece of paper. “Five, four, three, two…” She stops. Something goes CLUNK.';
-   return row([welcome,news].filter(Boolean).join(' '),
-     m.ship?['About '+ship+'…','test']:m.name?['Can I see our ship?','offer']:['What are you making?','fold'],
-     m.louReply&&!m.reported?['Lou sent an answer!','report',{reported:true}]:m.code?['About the secret knocks…','code']:['What went CLUNK?','noise',{noise:true}],
-     m.flight?['Where shall we go next?','next']:['Why stop at two?','two']);
+ function restore(old={}){
+   // Do not interpret v1's string page names or a crew flight as v3 progress.
+   // Retain the original named ship, including its hand-made decoration.
+   if(old?.version!==3){
+     const kept=old?.ship&&typeof old.name==='string';
+     return kept?{version:3,ship:true,name:old.name,detail:old.detail}:{version:3};
+   }
+   const m={...old};
+   for(const k of ['count','pipe','gift','trip']){
+     if(!Number.isInteger(m[k])||!tessPages[m[k]]||topic(m[k])!==k)delete m[k];
+   }
+   return m;
  }
- case 'fold':return row('“A ship. Well, it was a ship. Now it looks like a duck. What would you do?”',
-   ['Give it a beak.','duck'],['Show me how to fold it.','learn'],['Where did it come from?','letter']);
- case 'duck':return row('“A space duck! What does it eat? Please don’t say paper. That’s what it’s made of.”',
-   ['Crumbs from the moon.','moon',{passenger:'duck'}],['My homework.','homework',{passenger:'duck'}],['What if it eats stars?','stars',{passenger:'duck'}]);
- case 'moon':return row('“That explains the holes in the moon! Quick, where shall we hide the duck?”',
-   ['Inside the ship.','seat'],['Give it a space helmet.','helmet'],['Let it drive!','captain']);
- case 'homework':return row('“My duck ate my homework. Do you think my teacher will believe that?”',
-   ['Show her the duck.','captain'],['Only if it can spell.','spell'],['I’ll write you a note.','letter']);
- case 'stars':return row('“Then its tummy would glow in the dark! Could it help us find our way home?”',
-   ['Put it on the nose.','helmet'],['Make it the pilot.','captain'],['Give it a window.','seat']);
- case 'learn':return row('“Fold this corner down. Now the other one. Oh! I’ve torn the wing. Can we save it?”',
-   ['Fold both wings shorter.','short'],['Use the torn bit for a tail.','tail'],['Who taught you?','brother']);
- case 'short':return row('“It spins! My brother would say that’s a crash. What do you call it?”',
-   ['A trick!','trick'],['A very small turn.','circle'],['Can I meet your brother?','brother']);
- case 'tail':return row('“It flies straight now. Look at that little bit sticking up. What does it need?”',
-   ['A flag.','flag',{passenger:'flag'}],['A tail light.','light',{passenger:'light'}],['A tiny pilot.','seat',{passenger:'duck'}]);
- case 'brother':return row('“My little brother taught me. He’s on Earth. We used to send ships under our bedroom doors.”',
-   ['What did you write?','note'],['Do you miss him?','miss'],['What did he send back?','reply']);
- case 'letter':return row('“I made it from a lunch bag. I write notes inside my ships. Want to see one?”',
-   ['Yes, please.','note'],['Who gets them?','brother'],['Is that why you fold them?','miss']);
- case 'note':return row('“This one says, ‘Can I fly too?’ I put it in a red boot. I thought it was a mailbox.”',
-   ['A boot? Really?','boot',{boot:true}],['You can fly with me.',m.flight?'next':'seats'],['What would you write now?','reply']);
- case 'boot':return end('“It was dark! I found toast in there too. Who puts toast in a boot?”',
-   ['Can we make another ship?','name'],['Maybe it was a duck.','duck']);
- case 'miss':return row('“At bedtime I still look under my door. What could I send him from here?”',
-   ['A drawing of Earth.','earth',{passenger:'Earth'}],['A joke.','joke'],['A little ship like his.','name']);
- case 'reply':return row('“He always wrote, ‘Save me a seat.’ Can we fit one more in ours?”',
-   ['I’ll make a seat.','seat',{passenger:'seat'}],['He can steer.','captain',{passenger:'seat'}],['Let’s draw him a window.','earth',{passenger:'Earth'}]);
- case 'joke':return end('“Why did the moon stay home? It was full! He’ll groan. That means he likes it.”',
-   ['Write it on the wing.','name',{passenger:'joke'}],['Let’s try a duck joke.','duck']);
- case 'spell':return end('“Q… U… A… C… K. That’s all it knows. We’d better teach it its name.”',['Let’s name the ship too.','name']);
- case 'trick':return end('“I’m calling that the Tess Twist. You get to name the ship.”',['Let me think.','name']);
- case 'circle':return end('“One trip around my thumb. Shortest flight ever! We need a very grand name.”',['I have one.','name']);
- case 'flag':return end('“A flag with a little flag on it. How many flags can we fit?”',['Save room for a name.','name']);
- case 'light':return end('“One yellow dot. Now it looks like a firefly.”',['It needs a name.','name']);
- case 'earth':return end('“There. A blue circle. And that dot is our house.”',['Let’s name the ship.','name'],['Tell me about your brother.','brother']);
- case 'seat':return end('“There. A little seat by the window. Best view on the ship!”',['Now it needs a name.','name']);
- case 'helmet':return end('“I drew a bubble round its head. Now the duck looks like a fish!”',['What shall we call the ship?','name']);
- case 'captain':return end('“The captain gets the big chair. What shall we call our ship?”',['I have an idea.','name']);
- case 'name':if(m.name)return end('“Our ship already has a name. Remember '+ship+'?”',[m.ship?'Let’s fly it.':'May I keep it?',m.ship?'test':'offer']);return row('“I’ve got a pencil. What should I write on the side?”',
-   ['The Crumb','offer',{name:'The Crumb'}],['Star Duck','offer',{name:'Star Duck'}],['Little Comet','offer',{name:'Little Comet'}]);
- case 'offer':return end('“'+ship+' is ready. Would you like to keep it? I can look after it too.”',take,['Keep it safe for me.','safe']);
- case 'safe':return end('“I’ll tuck it behind my ear. Remind me before I wash my hair!”',take);
- case 'kept':return end('You put '+ship+' in your Bag. Tess grins. “Try it in the air by the little yellow handle.”',['What happens there?','wind']);
- case 'test':return row('“Where should we try '+ship+'?”',
-   ['By the yellow handle.','wind'],['Right at you!','nose'],['Can we look inside?','inside']);
- case 'nose':return end('“Ow! A perfect landing. Right on my nose.” Tess balances the ship there until she sneezes.',
-   ['Try the yellow handle.','wind'],['Let me see inside.','inside']);
- case 'inside':return end('“Look under the wing. I drew two little boots. One for each of us.”',['Why boots?','note'],['Teach me another fold.','learn']);
- case 'wind':return end(room.ladder?'“It’s the air from the ladder! It carries the ship up. Catch it!”':'“The air blows up from below. Even the scrap of paper moves. What’s behind that grille?”',
-   ['I’ll go and look.','look']);
- case 'look':return end('“I’ll stay here and catch anything that blows back.”');
- case 'sounds':return row('“My turn! Guess what this is. PSSSHHHH… plop!”',
-   ['A broken pipe?','splash'],['A space duck?','diver'],['Is that a sneeze?','sneeze']);
- case 'splash':return end('“That’s what Pip thought too. He came running with a bucket. I was opening a bottle of juice!”',['Make another sound.','moo']);
- case 'diver':return end('“It was my juice bottle. But now I can see a duck in a tiny space suit diving into it.”',['Show me the duck.','duck']);
- case 'sneeze':return end('“No, but once I sneezed into the pipe and someone said bless you from two rooms away!”',['Was it Lou?','ear']);
- case 'noise':return row('“It came from the wall. I knocked once and something knocked back. What do you think lives in there?”',
-   ['A hungry monster.','monster'],['Is it just an echo?','echo'],['Let’s knock again.','knock']);
- case 'monster':return row('“It must be tiny. The pipe is only this wide.” Tess makes a ring with her fingers.',
-   ['Offer it a crumb.','crumb'],['Call it Pip.','pip'],['Ask if it can hear us.','knock']);
- case 'crumb':return end('“It sent the crumb back. Very polite for a monster.”',['Maybe it wants to talk.','knock'],['Could it be a person?','ear']);
- case 'pip':return end('“We already have a Pip! Imagine calling them both for lunch.”',['Which one eats bolts?','bolts'],['Let’s listen again.','ear']);
- case 'bolts':return end('“Neither, I hope! Pip had one in his soup once. Now I always stir mine first.”',['Listen to the pipe.','ear']);
- case 'echo':return row('“An echo copies you. What could we try to find out?”',
-   ['Do one slow knock.','knock'],['Whisper something.','ear'],['Make a silly noise.','moo']);
- case 'moo':return end('Tess moos into the pipe. Someone laughs. “Well, I didn’t do THAT bit!”',['Who’s there?','ear'],['Tap on the pipe.','knock']);
- case 'ear':return row('“I hear plates. And someone asking for more toast. Where would you hear that?”',
-   ['The Dining Hall.','plates'],['In a very hungry wall.','wall'],['Let’s send a message.','knock']);
- case 'wall':return end('“Quick! Hide the chairs before it eats them.” The pipe goes clunk again.',['Make a code.','knock'],['Listen for plates.','plates']);
- case 'plates':return end('“Yes! Lou eats there. We need a way to say hello through the pipe.”',['I know a way.','knock']);
- case 'knock':if(m.code)return end('Three knocks come back. “'+tessCode(m)+' Remember?”',['Let’s make silly sounds.','sounds']);return row('You knock once. Three quick knocks come back. “That’s no echo! What shall three knocks mean?”',
-   ['Save me some toast.','code',{code:'toast'}],['A monster is coming!','code',{code:'monster'}],['I miss you.','code',{code:'friend'}]);
- case 'code':if(m.louReply)return end('“I remember our code. '+tessCode(m)+'”',['What did Lou say?','report'],['Let’s play with sounds again.','sounds']);return end('“Three knocks mean ‘'+tessCode(m)+'’ now. Will you tell Lou in the Dining Hall?”',
-   ['I’ll tell Lou.','tell',{tell:true}],['Let’s keep it between us.','secret',{tell:false}]);
- case 'tell':return end('“Tell Lou to tap an answer on the pipe. I’ll keep my ear right here.”');
- case 'secret':return end('“All right. Three knocks are just for us.” Tess taps three times.',['Can I tell Lou after all?','tell',{tell:true}]);
- case 'report':return end(m.code==='toast'?'“Three knocks and a crunch? Lou ate my toast!”':m.code==='monster'?'“A roar? I knew that monster was real!”':'“A little heart on the pipe? I’m drawing one on this end too.”',
-   ['Can we make another sound?','moo']);
- case 'two':return row('“At one, I have to say ‘Lift off!’ Last time my voice squeaked. Everyone laughed.”',
-   ['That happened to me too.','same'],['Who laughed?','laugh'],['Want to practise?','seats']);
- case 'same':return row('“Really? What did you do?”',
-   ['I tried again.','again'],['I hid.','hide'],['I made a louder squeak.','squeak']);
- case 'laugh':return row('“I did, at first. Then I wanted to finish. Nobody could hear me.”',
-   ['I’ll listen.','hide'],['Make it a mouse ship!','squeak'],['Shall we say it together?','together',{duet:true}]);
- case 'again':return end('“Were you still scared? My knees are shaking and I’m sitting down.”',['We can try it sitting down.','seats'],['We can do it together.','together',{duet:true}]);
- case 'hide':return end('“That’s why I come here. Even my knees can stop shaking here.”',['Can I sit beside you?','seats'],['We can just fold paper.','fold']);
- case 'squeak':return end('Tess squeaks. “Captain Mouse reporting for duty! That helped. Shall we fly?”',['Yes, Captain Mouse!','seats',{mouse:true}],['Let’s make a paper ship.','fold']);
- case 'seats':return row('“Two chairs and a box for a radio. You steer. Can I say ‘Lift off!’?”',
-   ['It’s your turn.','audience',{duet:false}],['Say it with me.','together',{duet:true}],['Let’s practise quietly.','practice']);
- case 'practice':return end('“Lift… off.” Tess smiles. “I heard it that time.”',['Ready to fly?','audience',{duet:false}],['I can join in too.','together',{duet:true}]);
- case 'together':return end('“If my voice squeaks, we’ll be a choir of mice.”',['Who should listen?','audience'],['Let’s practise first.','practice']);
- case 'audience':return row('“I want you here. Maybe Lou could make the engine noise over the radio. What do you think?”',
-   ['Just us.','quiet',{audience:'quiet'}],['Would you like Lou to listen?','crew',{audience:'crew'}],['Let’s wait a bit.','practice']);
- case 'quiet':case 'crew':return row(id==='quiet'?'“Just us. The radio stays off. How will I know it’s time?”':'“Yes! I’ll call Lou when we’re ready. How will I know it’s time?”',
-   ['I’ll wave.','ready',{signal:'wave'}],['I’ll tap twice.','ready',{signal:'tap'}],['Let’s decide again.','audience']);
- case 'ready':return end('“You’ll '+signal+'. '+(m.audience==='crew'?'I’ll call Lou on my real radio.':'Nobody else will hear us.')+' Ready?”',fly,['Wait. Who’s listening?','audience']);
- case 'count':return row((m.audience==='crew'?'Lou answers the radio. “Standing by!” ':'')+'You count down. “Three, two, one…” Tess looks at you.',
-   [(signal==='wave'?'Wave':'Tap twice')+(m.duet?' and say “Lift off!”':'.'),'launch',{flight:m.audience}],['Give Tess a moment.','wait']);
- case 'wait':return end('“Thanks for waiting. I’ll take one big breath.”',fly);
- case 'launch':return end((m.duet?'Together you call':'Tess calls')+' “Lift off!” Paper stars fly past the chairs. '+(m.flight==='crew'?'Lou stomps over the radio. “BRRRRM!”':'Tess smiles. “Our secret flight.”'),
-   ['Where are we going?','next']);
- case 'next':return row((m.mouse?'“Captain Mouse here! ':'“')+(m.place?'I remember '+m.place+'. Where to now?”':'You steer. Where shall we land?”'),
-   ['On a moon of cheese.','cheese',{place:'the cheese moon'}],['Under the ocean.','ocean',{place:'the ocean'}],['Back home.','return',{place:'Earth'}]);
- case 'cheese':return end('“We’ve landed in a hole! Quick, eat us a tunnel.”',['Call the space duck.','duck'],['Try another landing.','next']);
- case 'ocean':return end('“A whale just waved at us. Oh! That was its tail. Wave back anyway.”',['Wave to the whale.','whale'],['Find another planet.','next']);
- case 'whale':return end('“It followed us home. Where are we going to keep a whale?”',['In the bath.','bath'],['Fly it home.','next']);
- case 'bath':return end('“Fine. But you have to get it out when I need a wash.”');
- case 'return':return end('“There’s my house! I can see a paper ship in the window.”',['Who made it?','brother'],['One more trip?','next']);
- default:throw Error('Unknown Tess conversation '+id);
+ function move(m,from,to){
+   if(from==='store'&&to!=='store'&&m.letter==='sent')m.letter='arrived';
+   if(from==='store'&&to==='survey')m.climbed=true;
  }
-}
-function tessCode(m){
- return {toast:'Save me some toast.',monster:'A monster is coming!',friend:'I miss you.'}[m.code];
-}
-
+ function enter(m,id){
+   if(id===124)return;
+   if(!tessPages[id])throw Error('No Tess box '+id);
+   m.met=true;
+   const key=topic(id);
+   m[key]=id;
+   if([14,58].includes(id))m.flight=id===14?'early':'one';
+   if([16,47,57].includes(id))m.draft=id;
+   if([17,118].includes(id)&&!m.letter)m.letter='sent';
+   // The envelope is visible at 20. The child has only read it at 21.
+   if(id===21)m.letter='read';
+   if([33,67].includes(id))m.errand=id;
+   if([35,69].includes(id)){m.report=id===35?36:70;delete m.errand}
+   if([37,71,72].includes(id)){m.knowsLou=true;delete m.report}
+   if(bootEnds.includes(id)){
+     m.resolved=true;
+     delete m.report;delete m.errand;
+   }
+   if([78,79,80].includes(id)&&!m.ship){
+     m.name=naming[id-78];m.ship=true;m.miloShip=true;
+   }
+   if(id===83)m.ladderKnown=true;
+   if([97,108,103,109].includes(id))m.launch=[108,109].includes(id)?'one':'early';
+   if(flightEnds.includes(id)){m.lastTrip=id;delete m.trip}
+ }
+ function countdown(id){
+   if([1,2,39].includes(id))return 39;
+   if([4,5,43,44,45].includes(id))return 113;
+   if([48,50].includes(id))return 116;
+   if([6,7,40,41,42,49,51,59,60].includes(id))return 115;
+   if([8,11,54,55,56].includes(id))return 90;
+   if(id===12)return 117;
+   // 9/10 still need the taps. At 13/46 the child has already picked a role.
+   if(id===14)return 15;
+   if(id===58)return 47;
+   if([16,47,57].includes(id))return 118;
+   return id;
+ }
+ function pipe(m,found){
+   const id=m.pipe;
+   if(m.resolved)return;
+   if(m.report)return m.report;
+   if(m.errand)return m.errand;
+   if(m.knowsLou)return found?38:106;
+   if(found){
+     if(!id)return;
+     if([29,30,31,32,73,91,121].includes(id))return 121;
+     return id===94?94:92;
+   }
+   if(!id||[22,23,61,62].includes(id))return 23;
+   if([25,26].includes(id))return 110;
+   if([27,28,64].includes(id))return 111;
+   if(id===65)return 112;
+   if(id===29||id===30)return 91;
+   if(id===31)return 32;
+   if(id===66)return 67;
+   return id;
+ }
+ function ready(m,found){
+   return m.letter==='read'&&found&&(!m.pipe||m.resolved);
+ }
+ function first(m,room){
+   if(!m.met)return 1;
+   const found=room.boot==='found';
+   // Announce news once. Leaving an unanswered question makes it a menu
+   // option on the next visit instead of an unavoidable conversation.
+   if(m.report&&m.pipe!==m.report)return m.report;
+   if(m.letter==='arrived'&&m.count!==20)return 20;
+   if(m.knowsLou&&found&&!m.resolved)return 38;
+   if(ready(m,found)){
+     if(!m.ship)return m.gift?119:75;
+     if([78,79,80,81,120].includes(m.gift))return 120;
+     if(m.gift===82&&m.climbed&&!m.ladderKnown)return 87;
+     if(m.gift===87)return 87;
+     if(m.trip)return 124;
+     return 84;
+   }
+   if(m.letter==='read'&&!m.pipe&&!found)return 22;
+   return 124;
+ }
+ const label=target=>tessPages[124].choices.find(c=>c[1]===target)[0];
+ function menu(m,room){
+   const options=[];
+   if(!m.letter){
+     const id=countdown(m.count||1);
+     // A child who asked about Milo still has a question to ask. Preserve
+     // the authored question itself, even if they explored the pipe first.
+     if(id===3)options.push(tessPages[3].choices[0]);
+     else options.push([label([9,10,13,46,52,53].includes(id)?39:id),id]);
+   }else if(m.letter!=='read'){
+     options.push([label(19),m.letter==='sent'?19:20]);
+   }
+   const id=pipe(m,room.boot==='found');
+   if(id){
+     const alternative={36:'About Lou…',70:'About Lou…',24:tessPages[23].choices[0][0]};
+     options.push([alternative[id]||label(({73:91,94:92})[id]||id),id]);
+   }
+   if(ready(m,room.boot==='found')&&m.ship)options.push([label(39),84]);
+   if(m.flight)options.push([label(95),m.trip||95]);
+   return options;
+ }
+ function choices(m,id,room){
+   const found=room.boot==='found';
+   const rows=id===124?menu(m,room):tessPages[id].choices.filter(([,to])=>{
+     if(to===65)return m.metLou;
+     if(to===74)return room.boot==='heard';
+     if(to===83)return m.climbed;
+     if([37,71,72].includes(to))return !found;
+     if([88,89].includes(to))return found;
+     return true;
+   });
+   // Explicit "Goodbye, Tess." is already the exit at 17 and 118.
+   return rows.some(([text])=>text.startsWith('Goodbye'))?rows:[...rows,['Goodbye',null]];
+ }
+ return {restore,move,first,enter,choices,atLou,topic};
+})();
 function tessShip(m){
  const extra={duck:'A duck in a helmet sits at the wheel.',flag:'A tiny flag sticks up at the back.',light:'A yellow dot lights up the tail.',Earth:'You drew Earth in the window.',seat:'There’s a spare seat for Tess’s brother.',joke:'Why did the moon stay home? It was full!'};
- return {id:'kis:paperShip',w:'kis',group:'other',name:m.name,look:'A paper ship you made with Tess. '+(extra[m.detail]||'Two tiny boots are drawn under a wing.'),
+ return {id:'kis:paperShip',w:'kis',group:'other',name:m.name,look:m.miloShip?'A paper ship Milo folded for you.':'A paper ship you made with Tess. '+(extra[m.detail]||'Two tiny boots are drawn under a wing.'),
    use:()=>tSay(mouth()==='store'?'The paper ship floats past the grille and loops back into your hands.':'It flies in a circle and lands in your hand.',[['Back to my Bag',()=>invOpen()],['Close',()=>{}]])};
 }
 
-function tessReminder(){
- const m=s.tess;
- if(m?.tell&&!m.louReply){
-   return {store:'You promised to tell Lou. The back door leads to the tunnel.' ,tunnel:'The back door leads to the dock. Go through the dock to the Dining Hall.',dock:'Lou is in the Dining Hall. Walk through the back door.',mess:'You promised Tess you’d tell Lou what three knocks mean.',survey:'Lou is in the Dining Hall, to the left.'}[s.room];
- }
- if(s.room==='store'){
-   if(m?.louReply&&!m.reported)return 'Tess is listening for Lou’s answer.';
-   if(m?.flight)return 'Tess saved you a seat. Where will you go this time?';
-   return m?.met?'Talk to Tess again or explore the Old Store.':'Tess is folding something. What’s that noise behind her?';
- }
- if(s.room==='tunnel')return 'The back door leads to the dock. Follow the footprints to visit Tess.';
-}
-function visitTess(){
- const m=s.tess??={};
- function open(id,changes){
-   if(changes?.ship)m.detail=m.passenger||'';
-   Object.assign(m,changes);
-   const page=tessTalk(m,id,{ladder:s.passage});
-   m.met=true;
-   m.page=id;
-   save();drawStatus();
-   const actions=page.choices.map(([label,to,patch])=>[label,()=>open(to,patch)]);
-   // Completing a thought and leaving is different from interrupting a question.
-   const finished=page.choices.some(c=>c[1]==='home');
-   actions.push(['Goodbye',()=>{if(finished){m.page='home';save()}}]);
-   if(id==='launch')tessStars();
-   tSay(page.words,actions);
- }
- if(m.page&&m.page!=='home'&&m.page!=='launch'){
-   return tSay('Tess moves over. “I saved your seat. Shall we carry on?”',[
-     ['Yes, let’s carry on.',()=>open(m.page)],['Let’s talk about something else.',()=>open('home')],['Goodbye',()=>{}]]);
- }
- open('home');
-}
 function tessStars(){
  const doc=window.document;
  const sky=doc.createElement('div');
@@ -33858,18 +33832,89 @@ function tessStars(){
  doc.body.append(sky);
  setTimeout(()=>sky.remove(),4000);
 }
+// Only the separate Old Store guest loads this adapter. The station owns
+// the boot, curtain and passage. Tess stores no second copy of those flags.
+s.tess=TessMemory.restore(s.tess);
+function tessMove(from,to){
+ TessMemory.move(s.tess,from,to);
+}
+function tessReminder(){
+ const m=s.tess;
+ if(m.errand){
+   return {store:'Lou is in the Dining Hall. Take the back door to the tunnel.',
+     tunnel:'Go up to the dock, then through the back door to the Dining Hall.',
+     dock:'Lou is in the Dining Hall. Walk through the back door.',
+     mess:'Talk to Lou about the sound in the pipe.',survey:'Lou is in the Dining Hall, to the left.'}[s.room];
+ }
+ if(s.room==='store'){
+   if(m.report)return 'Tess is listening for Lou’s answer.';
+   if(m.letter==='arrived')return 'Tess has news from Milo.';
+   return m.met?'Talk to Tess again or explore the Old Store.':'Somebody keeps counting down. They always stop at two.';
+ }
+ if(s.room==='tunnel')return 'The back door leads to the dock. Follow the footprints to visit Tess.';
+}
+function drawTessPipe(place){
+ place('sound-pipe',690,74,116,215,435,
+   '<path d="M45 0V67Q45 79 63 79H94" stroke="#0b1728" stroke-width="49" fill="none"/>'+
+   '<path d="M45 0V67Q45 79 63 79H94" stroke="#78aec5" stroke-width="39" fill="none"/>'+
+   '<path d="M35 0V67" stroke="#c9eefa" stroke-width="6"/>'+
+   rect(17,14,56,9,'#38637d',2)+rect(17,43,56,9,'#38637d',2)+
+   '<ellipse cx="94" cy="79" rx="14" ry="23" fill="#0a1b31" stroke="#edb45e" stroke-width="6"/>');
+}
+function tessEffects(id){
+ const doc=window.document;
+ doc.getElementById('tessSound')?.remove();
+ if([14,58,97,108,103,109].includes(id))tessStars();
+ if([56,14,58,97,108,103,109,125,126,101,102].includes(id)){
+   s.curtain=true;refresh();
+   const sky=doc.querySelector('.room.on [data-prop="curtain"] svg');
+   if(sky&&[97,108,103,109].includes(id)){
+     const whale=id===97||id===108;
+     sky.querySelector('rect')?.setAttribute('fill',whale?'#107bb6':'#ffdb64');
+     sky.querySelector('circle')?.remove();
+     sky.insertAdjacentHTML('beforeend',whale?
+       '<path d="M50 38Q53 15 24 9Q27 27 47 26Q46 35 45 38M50 38Q45 17 78 9Q73 27 53 26L55 38" fill="#10304d"/>':
+       many(4,i=>circle(13+i*22,10+i%2*14,6,'#cb812e')));
+   }
+ }
+ const twoBoots=[38,88,89,92,121].includes(id);
+ const sock=id===27||id===63;
+ if(!twoBoots&&!sock&&![22,23,24,31].includes(id))return;
+ const sounds=id===31?['CLUNK']:twoBoots?['CLUNK','CLUNK','CLUNK','CLUNK']:
+   sock?['CLUNK','pff','CLUNK','pff']:['CLUNK','CLUNK'];
+ const caption=doc.createElement('div');
+ caption.id='tessSound';
+ caption.style.cssText='position:absolute;left:4%;top:13%;font:bold clamp(14px,2vw,24px) system-ui;color:#fff1ab;background:#071c32;border:2px solid #72cfe7;border-radius:12px;padding:6px 10px;pointer-events:none';
+ doc.getElementById('roomReading').append(caption);
+ sounds.forEach((sound,i)=>setTimeout(()=>{
+   if(!caption.isConnected)return;
+   caption.textContent+=(i?(i%2&&sounds.length===4?' ':' … '):'')+sound;
+   if(typeof beep==='function')beep(sound==='pff'?230:107,.11,'triangle');
+ },(sounds.length===4?380:690)*i));
+}
+function tessShow(id,ordinary){
+ const m=s.tess;
+ TessMemory.enter(m,id);
+ const rows=TessMemory.choices(m,id,s);
+ if([35,69].includes(id))rows.unshift(['About your boot…','boot']);
+ save();drawStatus();
+ tSay(tessPages[id].words,rows.map(([label,to])=>[label,()=>{
+   window.document.getElementById('tessSound')?.remove();
+   if(to==='boot')return ordinary();
+   if(to===null)return;
+   tessShow(to,ordinary);
+ }]));
+ tessEffects(id);
+ if(id===56)save();
+}
+function visitTess(){
+ tessShow(TessMemory.first(s.tess,s));
+}
 function tessLou(ordinary){
  const m=s.tess;
- if(!m||(!m.tell&&m.flight!=='crew'&&!m.boot))return ordinary();
- const options=[];
- if(m.tell)options.push([m.louReply?'Remember the knocks?':'Tess and I made a code.',()=>{
-   const reply={toast:'Crunch! Sorry, that was the last piece.',monster:'ROAR! Was that scary enough?',friend:'I drew a heart on my end of the pipe.'}[m.code];
-   const line=m.louReply?'“Three knocks! I remember. '+tessCode(m)+'”':'You explain the three knocks. Lou taps back. “'+reply+'”';
-   m.louReply=true;save();drawStatus();tSay(line,[['Talk to Lou',ordinary],['Goodbye',()=>{}]]);
- }]);
- if(m.boot)options.push(['About the paper note…',()=>tSay('“That was my boot! I thought someone had wrapped my toast.”',[['About your boot…',ordinary],['Goodbye',()=>{}]])]);
- if(m.flight==='crew')options.push(['Remember our flight?',()=>tSay('“My foot still hurts from making that engine noise. Next time I get to steer!”',[['About your boot…',ordinary],['Goodbye',()=>{}]])]);
- tSay('Lou waves. “What’s up?”',[...options,['About your boot…',ordinary],['Goodbye',()=>{}]]);
+ m.metLou=true;save();
+ if(m.errand)return tessShow(m.errand===33?34:68,ordinary);
+ return ordinary();
 }
 
 // Story owns the discoveries. The guest movement host owns the current room,
@@ -34116,6 +34161,7 @@ const connection={
    // Close the previous room’s caption without interrupting a reading card
    // or discarding a message that has another page.
    if(roomArt.sizes && !READ.open && !SAYQ.length){lines.length=0;drawLog()}
+   tessMove(s.room,local(rid));
    s.room=local(rid);
    if(!s.seen.includes(s.room))s.seen.push(s.room);
    save();refresh();startShift(s.room);drawStatus();
