@@ -1,0 +1,13 @@
+Chromium offline 390 614 phone https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=local
+Touch supply_b
+Choose Leave
+Touch dock_mess
+Touch note
+Choose Read
+PASS full reminder, both controls visible, no digits or destination
+Choose Leave
+PASS room, number, bag and finds retained
+Touch mess_engine
+Tap Pip
+PASS Pip recognises earlier find
+PASS phone

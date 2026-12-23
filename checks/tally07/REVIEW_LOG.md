@@ -4,7 +4,7 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-**KIS-12 · Free Samples trial** · Marc rejected the isolated crate and its unique Shake action. [Discuss the crate group](../kis01/ROADMAP.md#free-samples) before building. Free Samples is still for discussion only.
+**KIS-12 · [F and G Dock trial](../kis01/archive/2026-12-23-fg/README.md)** · Marc authorised this test only. The isolated Dining Hall crate was rejected. Wait for his verdict on the group.
 
 **KIS-12 to KIS-14** · [Pip’s locker](../kis01/archive/2026-12-23-locker/README.md) follows [Free samples](../kis01/archive/2026-12-23-samples/README.md) and the [object experiment](../kis01/archive/2026-12-23-crate/README.md). These are separate tests. The following findings refer to the ordinary guest.
 
@@ -1601,6 +1601,8 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 **Limits.** This was a client test and server code inspection. No real login, deployed server settings, physical iPad or two-player session tested. In the [guest room](../kis01/connected/layout.js#L13-L14) the desk reads a chart. There is no connected training screen. Computer practice can work offline once connected. Classmates need the class server, logins and live play enabled. Verify all four checks in the new KIS, including real play with isolated test accounts, before closing. No approval to change Jo, the desk or any rules.
 
 ## KIS-12 · Physical tasks and hidden discoveries
+
+23 December 2026 · [F and G](../kis01/archive/2026-12-23-fg/README.md) uses four new rooms and eight visually matching closed crates. A [fresh AI visitor](../kis01/archive/2026-12-23-fg/player/notes.md) found the wrench and repaired the arm without hints. Neither crate secret was found on that short visit. The visitor also questioned the emphasis on Test again after success and two delayed taps. Retain for follow-up with the approved rescue task. KIS-11 to KIS-14 stay open on the ordinary guest. No physical device or pupil evidence.
 
 23 December 2026 · [Gemini 05](../kis01/archive/2026-12-23-room-art/README.md) supplies floor guides and separate cutouts for review. KIS-12 to KIS-14 stay open. Check concealment, gameplay and passage access after art returns.
 

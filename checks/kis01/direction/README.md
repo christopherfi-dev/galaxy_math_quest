@@ -4,6 +4,12 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## F and G · 23 December 2026
+
+“First two batches. Incorporate them” · “Yes, try the matching crates in the Dock” · “Yes, publish only this test copy”.
+
+“That’s the idea behind these secrets. Not every student will see them or find them right away the first time.” A tap reveals the label. The four actions belong to every closed crate. Eight is a trial number. Ordinary objects can be worth keeping even if the child never uses them. [Trial and evidence](../archive/2026-12-23-fg/README.md). Wait for Marc to play. His earlier approval of Pip stands.
+
 ## The moon locker · 23 December 2026
 
 “The passcode should be somewhere else.” “And the key card. And the person says that the cadet can keep the magnet.”
