@@ -1,0 +1,35 @@
+"""Rebuild Marc's private station from the published trial and class client, offline."""
+from pathlib import Path
+import argparse, hashlib, importlib, subprocess
+from flight import client
+from station import restore
+
+HERE = Path(__file__).resolve().parent
+FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
+CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
+
+def build(target, omit=()):
+    data = FG.read_bytes()
+    assert hashlib.sha256(data).hexdigest()=="0d2fa7add2c6de69197ed087d0c0ec11b99688cb1bbbc507f71a9ca06d1d2cdf"
+    html = data.decode()
+    for name in ("roomfix", "discoveries", "classmates"):
+        if name not in omit:
+            html = importlib.import_module(name).apply(html)
+    html = restore(html)
+    original = subprocess.check_output(["git", "cat-file", "blob", CLASS], cwd=HERE).decode()
+    target.mkdir(exist_ok=True, parents=True)
+    for name, body in (("flight.html",client(original,html)), ("Station.html",html)):
+        path=target/name
+        assert not path.is_symlink() and not (path.exists() and path.samefile(FG))
+        assert "tools.constraintlayer.ai" not in body
+        path.write_text(body)
+        print(name,hashlib.sha256(body.encode()).hexdigest())
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path,default=HERE)
+    parser.add_argument("--omit",action="append",choices=["roomfix","discoveries","classmates"],default=[],help="for isolated tests only")
+    args=parser.parse_args()
+    if args.omit and args.out.resolve()==HERE:
+        parser.error("use a scratch --out for partial builds")
+    build(args.out,args.omit)

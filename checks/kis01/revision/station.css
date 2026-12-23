@@ -1,0 +1,33 @@
+/* Reuse the two native collection tabs beside the station label. */
+body.onCase #tbrief:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px 6px
+}
+body.onCase #trailBtn{display:contents}
+body.onCase #trailBtn strong{grid-row:1;grid-column:1;padding-left:6px;margin:0}
+body.onCase #trailBtn:focus-visible strong{outline:2px solid #ffd17f}
+body.onCase #nextLead,body.onCase #aim{grid-column:1/-1;grid-row:2}
+body.onCase #nextLead{padding:1px 6px;line-height:1.22}
+body.onCase #tbrief:has(#aim:not([hidden])) #nextLead{display:none}
+body.onCase #side #tbrief .mbtn{grid-row:1;min-height:44px;position:relative;padding:6px 14px;border-radius:12px;border-style:solid}
+body.onCase #m_ship{grid-column:2}
+body.onCase #m_cards{grid-column:3}
+body.onCase #side .mbtn.new::after{content:'';position:absolute;width:11px;height:11px;background:#ec423a;right:-2px;top:-2px;border:2px solid #ffe2ba;border-radius:50%}
+body.onCase.task #tbrief{display:none!important}
+body.onCase #side #flightDock{flex-shrink:0}
+body.onCase #panels[data-open] {min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:4px}
+body.onCase #side:has(#panels[data-open]){max-height:82dvh}
+body.onCase:not(.task)[data-tray] #side{position:fixed;bottom:7px;left:7px;right:7px;z-index:32;width:auto;max-height:86dvh;overscroll-behavior:contain}
+@media(min-width:900px) and (orientation:landscape){
+ body.onCase.desk:not(.task):not(.tpicking) #side{left:auto;width:min(47vw,530px)}
+ body.onCase.desk:not(.task):not(.tpicking) .console>.log{padding-right:min(50vw,560px)}
+ body.onCase.desk #tbrief:not([hidden]){grid-template-columns:minmax(0,1fr) auto auto}
+ body.onCase.desk #nextLead{grid-column:1;grid-row:1;padding:0 4px}
+ body.onCase.desk #trailBtn strong{display:none}
+ body.onCase.desk #aim{grid-column:1;grid-row:1}
+ body.onCase.desk #side #tbrief .mbtn{padding-inline:8px}
+}
+@media(orientation:portrait){
+ body.onCase:not(.task):not(.tpicking) .console{height:min(100dvh - 194px,calc(91vw + 105px))!important}
+ body.onCase.task:has(.gmqc-bk) .console{height:65dvh!important;min-height:0!important}
+ body.onCase.task:has(.gmqc-bk) #side{height:auto!important;max-height:32dvh;overflow:auto}
+}

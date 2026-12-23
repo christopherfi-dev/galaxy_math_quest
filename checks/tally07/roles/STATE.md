@@ -1,5 +1,7 @@
 # KIS Station history
 
+**Current · 23 December 2026** · Marc authorised private implementation after the audit. [Development source and checks](../../kis01/revision/README.md) · [Open issues](../REVIEW_LOG.md#open-kis-problems). Preserve 15 approved jobs and Pip. Do not publish the private guest or connect to class data.
+
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds. For every comparison begin with [the student game](../../../README.md#keep-what-students-already-use).
 
 **23 December 2026 · Conductor · Waiting for Marc** · [Fresh F/G audit](../../kis01/archive/2026-12-23-fg-audit/README.md) and [open IDs](../REVIEW_LOG.md#open-kis-problems). Read the handoff, direction, full Chat total, current roles and evidence at `864345b4`. Reviewed the unchanged publication file `973a4518` after Pages returned 403. Four independent AI players returned to separate synthetic saves. All rooms, job paths and carryover sampled. [Limits](../../kis01/archive/2026-12-23-fg-audit/METHOD.md#limits-and-reruns). Records only. Next, Marc judges the Dock and grouping. A simple replay is to walk through the back door on a phone and compare that with looking at Earth. Keep all 15 approvals, Pip and the reading time. No implementation or publication authorised.

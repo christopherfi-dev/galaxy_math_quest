@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [Private implementation after the F/G audit](../revision/README.md). Marc asked for the actual student features to carry over. Use the private copy for current work. The public guest is the earlier comparison.
+
 23 December 2026 · [How students find cards and start battles](2026-12-23-student/README.md). Compared the class client and F/G at `973a4518`. [Repository instructions](../../../README.md#keep-what-students-already-use) now identify the student game, Tally and the trial. Documentation and comparison tests only.
 
 23 December 2026 · [Fresh Conductor audit of F/G](2026-12-23-fg-audit/README.md) · [Players](2026-12-23-fg-audit/PLAYERS.md) · [Rooms](2026-12-23-fg-audit/ROOMS.md) · [Training and cards](2026-12-23-fg-audit/TRAINING.md) · [Test limits](2026-12-23-fg-audit/METHOD.md). Publication `973a4518` played from the byte-matched copy. Evidence only. Waiting for Marc.

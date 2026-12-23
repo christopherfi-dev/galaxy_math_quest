@@ -2,9 +2,9 @@
 
 [Student game](https://christopherfi-dev.github.io/galaxy_math_quest/) · [F/G trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) · [Ordinary guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
-## Exploration comes next
+## Private development
 
-**Next** · Marc’s [replay and grouping decision](NEW_THREAD.md#what-is-waiting-for-marc). [Fresh audit of 973a4518](archive/2026-12-23-fg-audit/README.md) · [Four independent AI visits and returns](archive/2026-12-23-fg-audit/PLAYERS.md). Hold all changes. My recommendation for discussion is to separate the Earth view from walking, honour earned parts immediately, keep controls steady and make the picture agree with the reply. Compare the original tight stack and one loose wall crate with the trial. Keep the existing reading delay and leave secrets unmarked. No approval inferred.
+**Now** · [Private copy, build and checks](revision/README.md). Marc authorised fixing the problems and bringing over student features. [F/G audit](archive/2026-12-23-fg-audit/README.md) · [Four visits](archive/2026-12-23-fg-audit/PLAYERS.md) · [Marc’s replay](NEW_THREAD.md#what-is-waiting-for-marc). Keep both published versions untouched.
 
 **Dock and Shield Bay follow-up · grouping still open** · [F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) starts in the Arrival Dock. Progress stays saved. Use a private tab for a fresh visit. [Test record](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) includes spoilers. This is the only new Pages route. Keep [batches H, J and K](archive/2026-12-23-room-art/README.md) for later.
 
@@ -40,7 +40,7 @@ Take one packet to reveal a rare card, or leave and come back. One per saved tes
 
 ## Keep the class game working
 
-[Repository starting point](../../README.md#keep-what-students-already-use) · [Student and F/G side by side](archive/2026-12-23-student/README.md). KIS-09 and KIS-11 remain open. Restore direct access, keep the working card book and retain both ways into battles. This records what the trial still lacks. No implementation approved.
+[Repository starting point](../../README.md#keep-what-students-already-use) · [Student and public F/G comparison](archive/2026-12-23-student/README.md) · [Private implementation and evidence by feature](revision/README.md). KIS-09 and KIS-11 remain open until the device and classroom checks are complete. Keep this table as a regression checklist.
 
 **[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The floor cargo and the rolling chair remain proposals.
 
@@ -58,7 +58,7 @@ Take one packet to reveal a rare card, or leave and come back. One per saved tes
 | Ship | Check the name and all five fitted versions supply the right health and attack values. Keep the equipment and deck separate. |
 | Classmates | With isolated test accounts, check live practice, friendly with one or both qualified, live disabled, leaving and reconnecting. A guest trial cannot prove these. |
 
-Keep the existing shared battle count, ways to earn more and unfinished battles. Check both computer and classmate use. The current guest Launch Bay has the star chart, radio and Nia’s cannons. Protect all three. Battle access is still missing there. Do not promise it in dialogue until it works.
+Keep the existing shared battle count, ways to earn more and unfinished battles. Check both computer and classmate use. Protect the chart, radio and Nia’s cannons. The published F/G guest still lacks battle access. Test the new copy separately.
 
 **Also carry forward from the same plan** · Check the option to stay after fitting all five parts, the timed belt warning and the trip to Voltara and back. Before any migration, check completed and partial saves, separate cadets, rejoining on another device, classroom alternatives and accessibility using test data. Keep [older finds and optional stories](archive/2026-12-22-repairs/ROADMAP.md#3-finish-the-day-and-the-next-morning-return) in view as rooms change. These are checks to keep, not approval to change the class game.
 

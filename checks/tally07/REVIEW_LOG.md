@@ -2,6 +2,8 @@
 
 ## Open KIS problems
 
+**23 December 2026 · After the audit** · Marc authorised [private development and verification](../kis01/revision/README.md). Use its evidence for current status under the IDs below. The findings on the public F/G publication still describe that older build. No change to Marc’s approvals or the class game.
+
 **23 December 2026 · Conductor · [Fresh F/G audit](../kis01/archive/2026-12-23-fg-audit/README.md) · Open for Marc.** Development record `864345b4`, publication `973a4518`. Pages returned 403. Used the byte-matched publication file. [Four independent AI visits and returns](../kis01/archive/2026-12-23-fg-audit/PLAYERS.md) plus separate guided Chromium checks. [Reproduction and limits](../kis01/archive/2026-12-23-fg-audit/METHOD.md). No pupils, physical iPad, release or game change. Preserve the approvals and the existing reading time.
 
 - **KIS-01, KIS-07, KIS-09 · Play and World.** Walking through the back door should reach Dining. At 390 × 760, (201,120) opens Earth and (190,149) walks through. Three independent visitors hit the view while travelling. [Door, labels and approaches](../kis01/archive/2026-12-23-fg-audit/ROOMS.md#arrival-dock). Recheck both aims, both ways, at room scale and zoom.

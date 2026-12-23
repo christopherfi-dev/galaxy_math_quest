@@ -1,10 +1,10 @@
 # KIS Conductor · 23 December 2026
 
-**Wait for Marc.** The [fresh F/G audit](archive/2026-12-23-fg-audit/README.md) covers publication `973a4518`. Read [Chat total](../tally07/CONVERSATION.md) for the thinking behind Tally. Keep the approved maths, Pip’s story and reading delay. Marc still decides how the Dock feels and which crate grouping to use. No development or publication until he authorises it.
+**Current work** · [Private KIS development](revision/README.md). Marc authorised the fixes and restoring working student features following the [F/G audit](archive/2026-12-23-fg-audit/README.md). Use the [same checks](ROADMAP.md#keep-the-class-game-working) every time. Preserve the approved maths, Pip’s story, reading delay and optional discoveries. Marc still decides grouping, the room verdict and any release.
 
 **Dock and Shield Bay follow-up · waiting for Marc** · [Play F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) at the Arrival Dock. Existing guest progress carries over. A private tab starts fresh. Marc authorised the matching crates and publication of this test copy alone. [New visit and evidence](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) · [Remaining Gemini kit](archive/2026-12-23-room-art/README.md).
 
-Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) may change. Keep the class game, both comparisons, accounts and real saves untouched.
+Use `codex/tally-build-07` under [checks/kis01/revision](revision/). Keep the public tests, class game, accounts and real saves untouched.
 
 1. Read [Marc’s decisions and reasons](direction/README.md).
 2. Follow [the current order and Marc’s try list](ROADMAP.md).
@@ -12,7 +12,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 
 [Chat total · Tally](../tally07/CONVERSATION.md) · [Chat total 3 · KIS](direction/CONVERSATION.md) · [Conductor decision on side quests](ROADMAP.md#conductor-decision-for-discussion)
 
-**Standing priority** · [Keep the class game working](ROADMAP.md#keep-the-class-game-working). Before changing a feature or writing about it, check the student version. Preserve day-one practice with the standard deck, personal cards after 15 tasks, fitted ship stats and live classmates. [KIS-11](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles) stays open. Only the specific crew answers in F/G changed. Keep battle work and expanded stories paused.
+**Standing priority** · [Keep the class game working](ROADMAP.md#keep-the-class-game-working). Compare with the student version before changing a feature. Preserve the deck and its limits, the fitted ship, unfinished games, computer and classmate play. Keep [KIS-11](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles) open for any missing classroom evidence.
 
 **Discovery** · The [earlier Samples trial](ROADMAP.md#free-samples) gave the answer away. This time most crates are ordinary. Use Tally Station for mechanics. After repainting, check the actual room at both scales and have fresh players report anything that looks wrong. [Dock correction and four visits](archive/2026-12-23-fg/README.md#dock-correction). Marc questioned the grouping. Compare the [student Dock](archive/2026-12-23-keep/wall/before.jpg) first. Crate grouping stays open. Keep the original reading delay. A child can miss every secret on a first visit. Stop for Marc.
 

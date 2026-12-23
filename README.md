@@ -2,6 +2,8 @@
 
 ## Keep what students already use
 
+**Current KIS work · 23 December** · [Private development copy and checks](checks/kis01/revision/README.md). Marc authorised implementation after the audit. Work from this copy on `codex/tally-build-07`. The public F/G guest and student game remain unchanged. Keep direct collection access, both practice modes and saved progress working on every revision.
+
 **Play the [student game](https://christopherfi-dev.github.io/galaxy_math_quest/) first.** Use an isolated copy of [docs/index.html](docs/index.html) and a test save. Marc’s class already plays this game. The aim is to make the rooms feel like [Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and make the purpose and outcome of each maths task clearer.
 
 **The whole journey.** Earth needs a new home. Children see possibilities adults miss. At KIS a cadet earns five ship parts through 15 jobs, collects cards and can battle friends. From there the cadet flies to Voltara, explores other worlds and reports home. Their ship, discoveries, cards and progress travel with them.

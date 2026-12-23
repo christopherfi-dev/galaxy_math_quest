@@ -1,0 +1,52 @@
+"""Keep the student flight, planets, return trip and guest save in the same isolated origin."""
+import re
+
+def client(original, station):
+    # Same pilot key as F/G. Keep the visited Tally world separate from KIS's room renderer.
+    # Never start the class endpoint, copy a server login or use the student storage keys.
+    html=re.sub(r'^<meta name="gmq-api".*$', '', original, flags=re.M)
+    html=re.sub(r'^<link rel="stylesheet" href="https://fonts.googleapis.*$', '', html,flags=re.M)
+    html=html.replace('gmq-', 'gmq-rehearsal-kis-fg-01-').replace('gmq_battle_', 'trail_demo_gmq_battle_')
+    def patch(before, after):
+        nonlocal html
+        assert html.count(before)==1, before
+        html=html.replace(before,after)
+    patch('<title>KIS Station Sketch</title>',"""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src data:; frame-src 'self' blob: data:">
+<title>Galaxy Math Quest · Flight</title>""")
+    patch('\nnetStart();','\nnetOpen();')
+    guard=station[station.index('const kisTab='):station.index('let S, widget = null;')]
+    patch('let S, widget = null;',guard+'let S, widget = null;')
+    patch("S = load(); if (S.mode === 'star')", """S = load();
+if(!S.kisHome)location.replace('Station.html');
+if (S.mode === 'star')""")
+    # An outdated tab must never write back over a later checkpoint in either direction.
+    html=html.replace('localStorage.setItem(KEY, j);', 'if(!kisTab.store(KEY,j))return;')
+    patch('function save() { if (S && !saveFresh', 'function save() { if (!S?.kisHome||!kisTab.current())return; if (S && !saveFresh')
+    start=html.index('function dockStation(out) {')
+    end=html.index('function flyTo(id, out)',start)
+    html=html[:start]+"""function dockStation(out) {
+  if(!S.kisHome||!kisTab.current())return;
+  tidy();flyStop();
+  // Write one complete return checkpoint. Keep flight saves guarded until navigation.
+  const home={...S,mode:'tally',tally:S.kisHome,kisAway:S.tally,at:'station',t:Date.now()};
+  delete home.kisHome;
+  delete home.fly;
+  const raw=JSON.stringify(home);
+  try {
+    if(!kisTab.store(KEY,raw))return;
+  } catch {return out('There is no room to save. Make some space, then tap the station again.')}
+  try {sessionStorage.setItem(KEY,raw)} catch {}
+  delete S.kisHome;
+  location.replace('Station.html');
+}
+"""+html[end:]
+    # The old restart would discard just one of this guest's two save records.
+    patch('<button class="btn quiet" type="button" id="again">Play again</button>', '')
+    patch("$('again').onclick = () => askRestart($('again'));","")
+    head, tail=html.split('function batLeft() {')
+    part,tail=tail.split('function batHalf(deck)')
+    part=part.replace('NET.on ? NET.liveUsed || 0 : 0','guestBattles()')
+    return head+"""function guestBattles(){
+  try{return JSON.parse(localStorage.getItem(KEY+'-synthetic-guest'))?.used||0}catch{return 0}
+}
+function batLeft() {"""+part+'function batHalf(deck)'+tail
