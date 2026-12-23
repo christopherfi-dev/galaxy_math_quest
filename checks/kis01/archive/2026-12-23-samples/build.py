@@ -36,7 +36,14 @@ def build():
     once("function objectCommand(text){\n if(selected)return false;", """function objectCommand(text){
  if(selected)return false;
  if(mouth()==='mess')text=sampleCommand(text);""")
-    once('listen to|read|knock on|press) ', 'listen to|read|knock on|press|shake|take one) ')
+    # A longer command must match before "take" can absorb "one" into the noun.
+    once('inspect|open|take|push|move|lift|listen to|read|knock on|press) ',
+         'inspect|open|take one|take|push|move|lift|listen to|read|knock on|press|shake) ')
+    # Clarify this gift only. Keep the original deck, reveal and acknowledgement.
+    hook = 'var v = bigView(card, o); v.card = card; L.appendChild(v.big);'
+    once(hook, """if (o.why==='A free sample from the Dining Hall.')
+    o.count = o.count.replace('Different cards saved','Cards found');
+  """ + hook)
     target.write_text(html)
     print(target.name, target.stat().st_size, sha256(target.read_bytes()).hexdigest())
 

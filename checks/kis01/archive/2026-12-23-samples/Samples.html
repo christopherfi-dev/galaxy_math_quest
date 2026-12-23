@@ -9649,6 +9649,8 @@ function show(host, card, why, done) {
   var L = open(host, 'show', done), n = copiesOf(card, host), k = infoOf(card).kind;
   var o = { eye: n > 1 ? 'Another copy!' : 'A new card!', why: why || card.why || '', count: card.id && BY[card.id] && BY[card.id].group === 'battle' ? foundLine(host.cards ? host.cards() : [card]) : '' };
   if (n > 1) o.dup = ['You now have ' + n + ' copies.', DUPW[k] || ''];
+  if (o.why==='A free sample from the Dining Hall.')
+    o.count = o.count.replace('Different cards saved','Cards found');
   var v = bigView(card, o); v.card = card; L.appendChild(v.big); cur.fit = v.fit; v.fit();
   var d = desk('<div class="field"><button class="btn" type="button" id="gmqc-add" disabled><span class="gmqc-fill"></span><b>Add to my cards</b></button><button class="btn quiet" type="button" id="gmqc-read">Read to me</button></div>');
   var add = btn('gmqc-add'), skip = playIn(v, function () { readWait(add, v.text.split(' ').length, 'Add to my cards'); });
@@ -34285,7 +34287,7 @@ function tryObject(p,verb='',reply=''){
 function objectCommand(text){
  if(selected)return false;
  if(mouth()==='mess')text=sampleCommand(text);
- const match=text.match(/^(?:(look closer at|look at|look behind|look under|look in|look|inspect|open|take|push|move|lift|listen to|read|knock on|press|shake|take one) )?(?:the )?(.+)$/);
+ const match=text.match(/^(?:(look closer at|look at|look behind|look under|look in|look|inspect|open|take one|take|push|move|lift|listen to|read|knock on|press|shake) )?(?:the )?(.+)$/);
  if(!match)return false;
  const [,verb,noun]=match;
  const p=room().spots.find(p=>(!p.when||p.when(host.world.state))&&

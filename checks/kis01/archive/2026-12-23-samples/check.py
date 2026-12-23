@@ -72,6 +72,7 @@ with sync_playwright() as pw:
         delay(1800)
         check('S.cards.length===1 && S.cards[0].r==="rare" && !!S.cards[0].unseen')
         assert 'Dining Hall' in e('S.cards[0].why')
+        assert p.locator('.gmqc-ct:visible').first.inner_text().startswith('Cards found')
         print('Rare card',e('S.cards[0].n'))
         return e('S.cards[0].id')
     def finish_card():
@@ -146,7 +147,11 @@ with sync_playwright() as pw:
             tap('samples')
             choices('Take one','Leave')
             print('PASS open crate remembered before pickup')
-        choose('Take one')
+        if mode=='walk':
+            choose('Leave')
+            e("act('take one')")
+            wait()
+        else:choose('Take one')
         card_id=prize()
         save('rare')
         if mode=='interrupt':

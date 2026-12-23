@@ -15,3 +15,9 @@ A new test cadet starts at lunch. Tap the labelled crate to walk over. Choose **
 [Interactions and artwork](samples.js) · [Assembly](build.py) · [Single-file guest](Samples.html) · [Export hash](build.log) · [Touch checks](check.py)
 
 Run `python -B build.py` here to build on the [archived object trial](../2026-12-23-crate/README.md) with its hash checked. The closed crate uses the same C5_4 art as the Dock. The label, inner lid, packet shapes and reduced motion support are local to the test. The test uses the same Tally walking engine. Both its pilot and its story have their own save keys. The original trial, standard KIS, Tess and Tally are separate.
+
+## First play and changes
+
+[Fresh player](player/README.md) · [First build](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8f07debd1f34143485efd877dfae7a339c14f8c6). The visitor shook the crate and expected food. One packet disappearing made the choice clear. We changed the line above the collection button to “Cards found” for this sample. The count includes the new card while the child is still looking at it. The player used the map to find the exit to the Dock. That observation stays on the room review list.
+
+The [first portrait check](first/walk.log) found a separate issue. The command parser split “take one” into “take” and the name of an object. A request after collection produced “Which thing?” The test now tries the full phrase both before and after collecting. Existing buttons still work without typing.
