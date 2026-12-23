@@ -1,0 +1,18 @@
+001	tap 404 321;wait 500
+002	tap 583 660;wait 500
+003	tap 512 717;wait 500;tap 404 325;wait 500
+004	tap 583 659;wait 600
+005	tap 338 660;wait 700
+006	reload;wait 600
+007	tap 410 324;wait 600
+008	tap 565 661;wait 600
+009	tap 478 711;wait 600;tap 403 332;wait 600;tap 315 659;wait 600
+010	tap 565 658;wait 700
+011	tap 387 711;wait 600;tap 404 331;wait 700
+012	tap 588 659;wait 1000;tap 308 714;wait 800
+013	tap 574 718;wait 700;tap 412 327;wait 650
+014	tap 335 681;wait 700
+015	tap 314 713;wait 850
+016	tap 453 713;wait 650;tap 411 326;wait 700
+017	tap 588 684;wait 700
+018	finish

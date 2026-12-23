@@ -1,0 +1,3 @@
+Old guest {'met': True, 'page': 'seats', 'passenger': 'light', 'name': 'Little Comet', 'detail': 'light', 'ship': True}
+PASS saved ship, name and tail light
+PASS both boots, interrupted name, reload, original card and task untouched, separate storage

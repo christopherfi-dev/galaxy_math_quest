@@ -33721,8 +33721,8 @@ const TessMemory=(()=>{
  }
  function countdown(id){
    if([1,2,39].includes(id))return 39;
-   if([3,4,5,43,44,45].includes(id))return 113;
-   if([48,50,52,53].includes(id))return 116;
+   if([4,5,43,44,45].includes(id))return 113;
+   if([48,50].includes(id))return 116;
    if([6,7,40,41,42,49,51,59,60].includes(id))return 115;
    if([8,11,54,55,56].includes(id))return 90;
    if(id===12)return 117;
@@ -33768,7 +33768,7 @@ const TessMemory=(()=>{
      if([78,79,80,81,120].includes(m.gift))return 120;
      if(m.gift===82&&m.climbed&&!m.ladderKnown)return 87;
      if(m.gift===87)return 87;
-     if(m.trip)return m.trip;
+     if(m.trip)return 124;
      return 84;
    }
    if(m.letter==='read'&&!m.pipe&&!found)return 22;
@@ -33779,7 +33779,10 @@ const TessMemory=(()=>{
    const options=[];
    if(!m.letter){
      const id=countdown(m.count||1);
-     options.push([label([9,10,13,46].includes(id)?39:id),id]);
+     // A child who asked about Milo still has a question to ask. Preserve
+     // the authored question itself, even if they explored the pipe first.
+     if(id===3)options.push(tessPages[3].choices[0]);
+     else options.push([label([9,10,13,46,52,53].includes(id)?39:id),id]);
    }else if(m.letter!=='read'){
      options.push([label(19),m.letter==='sent'?19:20]);
    }
@@ -33788,6 +33791,7 @@ const TessMemory=(()=>{
      const alternative={36:'About Lou…',70:'About Lou…',24:tessPages[23].choices[0][0]};
      options.push([alternative[id]||label(({73:91,94:92})[id]||id),id]);
    }
+   if(ready(m,room.boot==='found')&&m.ship)options.push([label(39),84]);
    if(m.flight)options.push([label(95),m.trip||95]);
    return options;
  }

@@ -1,0 +1,15 @@
+✔ 124 pages, one Goodbye per box, destinations defined and guarded for either boot state (16.38003ms)
+✔ Switch at each countdown step and return twice. Preserve decisions, taps and letter (4.382719ms)
+✔ Every pipe pause respects new boots and an unrelated flight in progress (2.654399ms)
+✔ Lou’s report and Milo’s letter can both wait, without losing access to play (0.661582ms)
+✔ First see Lou, respect hearing the radio and recognise both boots only after return (0.449103ms)
+✔ Interrupt all repeat flights at each choice without losing the letter or pipe (1.024263ms)
+✔ One named ship. Keep legacy ships. No gift before the pipe discovery if started (0.624265ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294.399791
