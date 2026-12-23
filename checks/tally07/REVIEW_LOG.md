@@ -4,7 +4,7 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-**KIS-12 to KIS-14** · [Free samples](../kis01/archive/2026-12-23-samples/README.md) extends the [isolated object experiment](../kis01/archive/2026-12-23-crate/README.md). Marc asked for this test only. The following findings refer to the ordinary guest.
+**KIS-12 to KIS-14** · [Pip’s locker](../kis01/archive/2026-12-23-locker/README.md) follows [Free samples](../kis01/archive/2026-12-23-samples/README.md) and the [object experiment](../kis01/archive/2026-12-23-crate/README.md). These are separate tests. The following findings refer to the ordinary guest.
 
 - [KIS-14 · Two answers behind the poster](#kis-14--two-answers-behind-the-poster) · Actions denies the switch. Tapping reveals it. Check both before simplifying controls.
 
@@ -1599,6 +1599,8 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 **Limits.** This was a client test and server code inspection. No real login, deployed server settings, physical iPad or two-player session tested. In the [guest room](../kis01/connected/layout.js#L13-L14) the desk reads a chart. There is no connected training screen. Computer practice can work offline once connected. Classmates need the class server, logins and live play enabled. Verify all four checks in the new KIS, including real play with isolated test accounts, before closing. No approval to change Jo, the desk or any rules.
 
 ## KIS-12 · Physical tasks and hidden discoveries
+
+23 December · [Separate locker guest](../kis01/archive/2026-12-23-locker/README.md). The [blind AI visitor](../kis01/archive/2026-12-23-locker/player/README.md) completed the favour, tried the magnet elsewhere and saw the reward. Other jobs replaced Pip’s request and the room title lagged in the doorway. Keep the errand in view until the cadet chooses training or returns the pass. Update the title with the sliding room. Marc’s new [note-first request](../kis01/direction/README.md#the-moon-locker--23-december-2026) also applies after reload. Check an early unlock with the key card still on the shelf as well as in the Bag. Only one handover pays. KIS-12 to KIS-14 stay open in the ordinary guest.
 
 23 December · [Moon locker discussion](../kis01/ROADMAP.md#the-moon-locker). In the [tested guest](../kis01/archive/2026-12-23-samples/Samples.html) the same room contains the locker, note and counted boxes. Keep the magnet. It can retrieve the clipped card for the Navigation drawer and, with string, the key for the Trophy Room. Both are optional. A returned crew pass must leave those discoveries intact. No new task or reward has been implemented.
 

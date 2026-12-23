@@ -9,7 +9,7 @@ here = Path(__file__).resolve().parent
 html = here/'Locker.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'photo':(1024,768),'shelf':(768,1024),'early':(1024,768)}[mode]
+                 'link':(390,614),'photo':(1024,768),'shelf':(768,1024),'early':(1024,768)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/locker/index.html'
@@ -125,6 +125,22 @@ with sync_playwright() as pw:
         check("S.tally.room==='ks_engine' && rehearsal.story.room==='engine' && !S.cards.length")
         check("KEY.includes('kis-locker-01-')&&!!localStorage['kis-locker-story-01']")
         check("!hereWords().some(x=>/locker|note|key card/.test(x[0]))")
+        if mode=='link':
+            assert rev
+            pip()
+            choices('What’s the code?','Engine training','Leave')
+            save('request')
+            choose('What’s the code?')
+            assert 'Dining Hall' in line()
+            choose('Leave')
+            exits('mess')
+            tap('note')
+            choose('Read')
+            assert 'photo' in line() and 'locker' not in line() and 'code' not in line()
+            save('note')
+            choose('Leave')
+            print('PASS versioned phone path with the checked Pages file')
+            sys.exit(0)
         if mode=='photo':
             exits('mess','survey','launch')
             tap('pipphoto')
@@ -330,7 +346,14 @@ with sync_playwright() as pw:
             bag('pippass')
             pip()
             assert 'before I even asked' in line(),line()
-            print('PASS completed before Pip, direct Bag handover acknowledged')
+            save('early-return')
+            # The direct handover has a longer thank-you. Read both pages
+            # and make sure the card waits for the child to finish reading.
+            check('READ.open && READ.q.length===2 && !GMQCards.isOpen()')
+            p.locator('#cardok').tap()
+            delay(360)
+            check('READ.open && !GMQCards.isOpen()')
+            print('PASS early Bag handover acknowledged before the reward')
         else:
             pip()
             choose('Give Pip the key card')

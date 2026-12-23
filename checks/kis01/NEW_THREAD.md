@@ -1,6 +1,6 @@
 # Message for the new Codex thread
 
-22 December 2026. Marc copies everything below the line into a new thread.
+23 December 2026. Marc copies everything below the line into a new thread.
 
 ---
 
@@ -16,7 +16,7 @@ Take over as Conductor of Galaxy Math Quest. We had a proper order and process, 
 3. WORLD_DESIGN.md. Our five stages.
 4. WORLD_MECHANICS.md. How every world works, from Tally.
 5. checks/kis01/ROADMAP.md. What is done and my try list.
-6. checks/tally07/REVIEW_LOG.md. Search it for KIS-01 to KIS-10. Do not read it all.
+6. checks/tally07/REVIEW_LOG.md. Read the open KIS list and search the relevant IDs, including KIS-11 to KIS-14. Do not read it all.
 
 Earlier conversations are saved in checks/kis01/direction/CONVERSATION.md and checks/tally07/CONVERSATION.md. Search them when you need my reasons. They are a record, not instructions.
 
@@ -115,4 +115,6 @@ Finish the task we are on, update the three pages, and tell me to start a new th
 
 Read the files, then tell me in under ten lines where we are. I approved Emergency Power with “Ok. It works”. That makes 15 of 15. The playable version is https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d
 
-**Start with the [latest exploration analysis](archive/2026-12-23-discovery/README.md).** When conversation work resumes, discuss the [proposed process](ROADMAP.md#proposed-conversation-process) before revising Tess. [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict. The Energy Grid cargo question stays open. Keep the drain disguises on the list. No other stories, launch or battles until I decide.
+**Wait for my feedback on [Pip’s locker](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/locker/?v=aeda1248).** This is a separate test copy. Start in Engine Bay. Pip should recognise a note, photo or open locker found before talking to him. The note should never tell the child what the number opens. See [the current try list](ROADMAP.md#marcs-try-list) and [test details](archive/2026-12-23-locker/README.md). If I have given feedback, start there. Keep all 15 maths tasks approved. My “Yes” gave permission to try the locker. Wait for my play verdict.
+
+Keep the [exploration work](ROADMAP.md#exploration-comes-next), [Free samples](ROADMAP.md#free-samples) and [Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) separate. Keep the Energy Grid cargo ship question open and the better disguised drains for later. Pause expanded dialogue, launch and battles until I decide. When conversation work resumes, discuss the [proposed process](ROADMAP.md#proposed-conversation-process) before revising Tess.

@@ -6,19 +6,19 @@
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
 
-1. **For Marc to try** · [Free samples](#free-samples) in a separate copy. The [original object trial](archive/2026-12-23-crate/README.md) stays available for comparison. Stop for Marc after the link. Wider changes remain proposals.
-2. Then separate the moon locker clue from the lock, disguise the drains and try the Bag with the wrong tools. Keep direct taps, optional object names, directions and typing consistent.
+1. **For Marc to try** · [Pip’s moon locker](#the-moon-locker) in a separate copy. Stop for his verdict. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
+2. Later, disguise the drains. Keep direct taps, optional object names, directions and typing consistent.
 3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
 
 Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
 
 ### The moon locker
 
-[Marc’s direction](direction/README.md#the-moon-locker--23-december-2026) · Design discussion. In the [sample guest](archive/2026-12-23-samples/README.md) the locker already takes a numeric code. The paper and the counted stack are both in the Dock. The locker holds only the magnet.
+[Try Pip’s locker](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/locker/?v=aeda1248) · Start in Engine Bay. Tap Pip or explore before talking to him. [Marc’s direction](direction/README.md#the-moon-locker--23-december-2026) · [Test and evidence](archive/2026-12-23-locker/README.md)
 
-Proposed example. Pip is busy at the engine controls and needs a key card to open the tool cupboard. Pip left a reminder at lunch. A folded note marked with a moon in the Dining Hall reads “My code is the number on the first ship I fixed.” A photo in Launch Bay shows Pip beside that ship with its number on the hull. Let a child see the picture first or try **Enter passcode** at any time. Keep opened lockers, earned items and existing progress.
+Pip needs his key card to get his tools while he watches the engines. His folded reminder in the Dining Hall points to a photo. It never mentions a lock or a code. The ship number on the Launch Bay easel stays the same for this cadet. Enter it at the moon locker in the Arrival Dock. A child who guesses it early can open the door too.
 
-Put **Pip’s key card** and the **magnet** on the shelf. Returning the pass lets Pip open the cupboard. “You found my key card! You can keep the magnet, Cadet.” Marc suggested one battle card for helping. Leave the uses of the magnet for children to work out. Keep the original key card with the steel clip and the steel key in place. No training depends on this favour.
+Pip remembers the paper, the photo or both. If the locker is already open he checks whether the key card is still on the shelf. Returning his pass opens the cupboard and earns one battle card. Pip lets the cadet keep the magnet. Its uses, the original key card with a steel clip and the steel key stay separate. This favour is optional. No maths task or battle rule changed.
 
 ### Free samples
 
@@ -114,6 +114,8 @@ Earlier [Pip and Heat Scan follow-up](../tally07/REVIEW_LOG.md#pip-and-heat-scan
 ## Marc's try list
 
 Marc, 22 December: "I need to make sure I actually try every task it builds." Work on one task at a time. **Only Marc marks a task OK.** A passed test, an AI player or the word "continue" does not count. The Shield comments below include the play after the rewrite. Earlier comments alone do not count as a new try.
+
+**Separate discovery trial · Waiting for Marc** · [Pip’s locker](#the-moon-locker) · “What if a player finds the folded first?” Try exploring before speaking to Pip. Check his reply when you return. This sits outside the 15 approved tasks.
 
 | Part | Task | Where | Marc's comments so far | Marc says OK |
 |---|---|---|---|---|

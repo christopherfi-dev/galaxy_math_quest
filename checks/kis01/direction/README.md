@@ -8,7 +8,13 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 “The passcode should be somewhere else.” “And the key card. And the person says that the cadet can keep the magnet.”
 
-Marc wants the locker to hold the magnet and a crew member’s key card. Return the key card to its owner, who tells the cadet to keep the magnet. He suggested a paper clue in another room, a number in a picture and a battle card as a thank-you. [The name, clue and reward are proposals](../ROADMAP.md#the-moon-locker). The existing magnet is for optional discoveries. None of the 15 training tasks requires it.
+Marc wants the locker to hold the magnet and a crew member’s key card. Return the key card to its owner, who tells the cadet to keep the magnet. He suggested a paper clue in another room, a number in a picture and a battle card as a thank-you. The existing magnet is for optional discoveries. None of the 15 training tasks requires it.
+
+“Yes” to [trying Pip’s errand](../ROADMAP.md#the-moon-locker) in a separate test copy. Waiting for Marc to play.
+
+“What if a player finds the folded first?” “Default note should not say the password to the locker is this. You should say a reminder look at this picture for the number.” “But if they find the photo note where they opened the locker before, PIP tells them to, pip must recognize this”
+
+The number has a purpose that becomes clear when the child connects the clues. Pip should recognise what they found first. He can simply notice their find. “We don’t need to say that, but we can just assume that’s what he does.”
 
 ## Different crates · 23 December 2026
 

@@ -2,6 +2,8 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
+**23 December 2026 · [Pip’s moon locker](../../kis01/ROADMAP.md#the-moon-locker)** · Separate guest. Pip remembers earlier discoveries, opens his cupboard and gives the cadet one card for the return of his pass. Waiting for Marc’s play verdict. Keep the 15 approvals and the class game unchanged.
+
 **23 December 2026 · [Free samples in a separate copy](../../kis01/ROADMAP.md#free-samples)** · Marc asked to try one labelled crate. The original guest, training and battles stay unchanged. Wait for his play verdict.
 
 **23 December 2026 · [Earlier discussion](../../kis01/archive/2026-12-23-crate/README.md)** · The first object experiment was archived for discussion.

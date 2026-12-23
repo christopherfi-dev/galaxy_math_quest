@@ -6,7 +6,7 @@ Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`.
 
 ## 23 December 2026 · The moon locker
 
-[Design discussion](../ROADMAP.md#the-moon-locker) · The owner wants a crew member’s key card beside the magnet and the passcode elsewhere. The hidden key card still serves a separate purpose. No gameplay change.
+[Pip’s locker trial](2026-12-23-locker/README.md) · Marc agreed to [the separate experiment](../ROADMAP.md#the-moon-locker). He asked for a reminder that leaves the purpose of the number open and for Pip to recognise earlier discoveries. The earlier clues remain in the [samples copy](2026-12-23-samples/README.md).
 
 ## 23 December 2026 · A crate that opens
 
