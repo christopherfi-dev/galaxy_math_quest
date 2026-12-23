@@ -351,6 +351,8 @@ In [Chat total](../../tally07/CONVERSATION.md), Marc wanted “multiple ways of 
 
 ## Collecting things
 
+**23 December 2026 · Discussion.** Marc wants the mustard, sandwich, string and magnet to connect. “Hidden until we examine it” applies to what is inside the grate. He is considering a key or another find. Preserve the existing route while discussing how children can experiment. “We use Google Gemini for this.” Keep the Dining Hall painting and plan the other rooms and usable objects separately.
+
 “Items. We shoud be able to collect them. Some may be random. Some may be are a future quest.”
 
 “Like the mustard leading to a piece of string I suggested to one”

@@ -243,6 +243,8 @@ At every choice, “I’ll come back.” → “I’ll save your seat.” Save t
 
 ### Collecting and exploring
 
+**Discussion · 23 December.** The [locker trial](archive/2026-12-23-locker/Locker.html) already contains Kit’s lunch, the alternative of asking about the knot, the loop on Pip’s magnet and the two different drains. Marc wants the find hidden until examination. Decide how to keep the Bag from giving the pair away and whether to keep the other way of obtaining the string before changing anything. The Dining Hall is the one painted public room. Keep movable crates separate when requesting Gemini art.
+
 **One Bag.** [Current sorting](../../mechanics/world.js) already prioritises known requests in the current world. [KIS](connected/connect.js) applies it to mustard. Keep that order, then ordinary local items, then things from other worlds. Keep discovery order within each group. No new tabs for now. Add a small coloured star and words like “Kit asked for this” only when the child knows. No reliance on colour alone. Remove the marker when the request ends. Keeping an object, walking away or cancelling a handover does not give it away.
 
 - **Ordinary finds.** Try a striped pencil in Survey and a spare button in the Dining Hall. Take, leave, inspect and keep. Some finds can vary between cadets. Save their locations so a return visit makes sense. Keep story objects in reliable places.
