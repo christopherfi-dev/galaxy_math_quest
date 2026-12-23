@@ -1,0 +1,9 @@
+# Shield Bay at 1024 × 768
+
+I followed the map left from Arrival Dock. I went straight for the little green button on the bare floor. I could see its four holes but could not make out the chip in the rim. Taking it made it disappear as expected. The friendly robot looked like it was carrying a wrench in its mouth. After reading about the bolt I understood it was a limp arm. The flat, heavy outline around that arm stands out against the shaded robot (wrench-rest.png).
+
+The shield designs on the wall match the four comparison cards. I wanted the gold one because its numbers were highest. The poster's curled corner made Look behind an inviting choice. Seeing the switch and then its indicator change made my discovery feel real. The poster vanished altogether after I pressed it. The reported distant hum sounded a lot like the hum already mentioned when I entered.
+
+The orange panel looked like lights. I couldn't see the little ship the words described until Try it (orange.png, rocks.png). Four rows of three rocks match the orange lights precisely. At zoom my helmet hid part of the bottom row of both wall puzzles (orange.png, cyan-rest.png). The activities themselves were clear and fully visible. Clear and backspace switch sides between them (rocks.png, mechanic.png).
+
+I solved the first asteroid wave, then went to the other screen and finished the Energy Grid. Moving gold cells made the extra two per row obvious. The dial says to look at row A but labels the rows Before and Backup, with no A (plan.png). My favorite detail was seeing the same three rows of eight with two gold on each and a check on the wall after leaving (backup.png, wall-after.png). Odd Rocket's art looks like a hand blaster, and the reward screen has a very large empty area around its buttons (stool.png). The station message still wants me to visit Jo, so I would head there next.

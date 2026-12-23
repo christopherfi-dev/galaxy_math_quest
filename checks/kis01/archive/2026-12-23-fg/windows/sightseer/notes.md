@@ -1,0 +1,6 @@
+Fresh 900×720 touch visit. I would tell a friend, “I can see Earth out the back! Someone left a woolly hat on the crates. My ship has this tiny door that really opens, and there’s a little smiling robot next door whose arm won’t lift.” I imagined the green button and hat belonged to one person, and the four badges were teams I might join. I wanted to know what was behind the planet poster. I liked seeing the actual wall change when I peeked.
+
+- The Earth view looks like a balcony open to space. I wondered if it was safe, especially as I had a helmet and Jo didn’t. The text mentions glass. The doors have no destination marks, so I checked the map to choose left (first.png, map.png).
+- I mistook the robot’s dangling claw for a second loose tool at first (open.png, bot.png). The green button stands upright on its rim. I could see the four holes but couldn’t make out the tiny chip the text mentions (button.png).
+- Tapping the small planet poster at (163,175) took me to face the orange lights on the back wall. I thought I had missed. The dialogue and later change to the wall made clear the tap worked (poster2.png, peek.png). My helmet covers a light while standing here.
+- A dark shape briefly covered part of the right doorway on entering Shield Bay (left.png). It cleared by itself (bay.png).

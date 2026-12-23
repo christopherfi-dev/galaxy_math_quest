@@ -1,0 +1,7 @@
+# First trip on a 390 × 660 phone
+
+I wanted to fly the orange ship immediately. Looking under the wing opened a little hatch and I got a wrench. I thought the pilot in trouble was right there until Jo explained the Firefly was still outside. The bright ship on the monitor was easy to find. I tapped it exactly when Jo told me to, but nothing happened until I pressed Got it and tapped it again (monitor.png, contact.png). A few times I had already read the words and wanted to answer while the buttons were still grey.
+
+The red cracked 7 was obviously the weak spot. I took two from each 13 to make all the pieces 11. The picture still showed a crack at 10, then it was gone at 11 (ten.png, all.png). I needed another 30 for full power, so I put 6 in each. I loved seeing the actual rocks coming and the little ticks popping up all around the ship (test-end.png, safe.png). Now I knew the pilot was safe. My reward was a shield card for a battle, which made me wonder who I would fight (next.png).
+
+In Shield Bay I saw orange dots next to a rock picture and a second grid of glowing blue lights. I wasn’t sure if I needed both. The coach’s name covers some of the orange dots (bay.png). I went straight to the little robot instead. It can roll but can’t wave. It has a bolt sticking out, so I bet the wrench from my ship fits it (arm.png, inventory.png). I want to see it wave and find out what the green ball on the floor is.
