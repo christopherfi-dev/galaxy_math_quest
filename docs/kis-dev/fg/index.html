@@ -3373,6 +3373,18 @@ body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
 #stageview .invgrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr))}
 #stageview .invcard {min-width:0}
 #stageview .invn {overflow-wrap:anywhere}
+/* The paper's far edge recedes with the wall above the blue skirting. */
+.fixture[data-prop="poster"]:has([data-tile="G4_1"]) {
+  transform-origin:0 0;
+  transform:matrix3d(1.25,.165,0,.0032, .04,1,0,0, 0,0,1,0, 0,0,0,1);
+}
+body:has(#closeLook[open] [role="img"]) .console>.log > * {visibility:hidden}
+#cardtext .pocketPicture {
+  float:right; width:clamp(64px,18vw,90px); height:clamp(64px,18vw,90px);
+  object-fit:contain; margin:0 0 5px 12px;
+}
+#cardtext:has(.pocketPicture) {display:flow-root}
+body:has(#roomReading[open] .pocketPicture) #side {visibility:hidden}
 </style><div id="kb" hidden role="group" aria-label="Small keyboard"><div id="kbbar"><span id="kbgrip">⠿ move me</span><span><button type="button" id="kbbig" aria-label="Use the big keyboard">Big keys</button> <button type="button" id="kbx" aria-label="Hide the keyboard">✕</button></span></div><div id="kbkeys"></div></div>
 <div id="pad" hidden role="group" aria-label="Number pad"><div id="padbar"><span id="padgrip">⠿ move me</span><button type="button" id="padkb" aria-label="Use the full keyboard">iPad keys</button></div>
   <div id="padkeys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="x" id="padx" disabled></button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="rub out">⌫</button><button type="button" class="wide" data-k="next" id="padnext">Next box →</button><button type="button" class="wide ok" data-k="ok">Check</button></div></div>
@@ -29404,12 +29416,12 @@ function supplyOptions(id){
 }
 // A small collection of ordinary objects. They are not clues or card sources.
 const belongings={
-  pencil:['survey','Striped pencil','The tip is blunt. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
-  button:['shield','Green button','A little chip is missing from the rim. It still has all four holes.',2,1037,837,72,51,1000,747],
-  cap:['dock','Woolly hat','The orange wool feels soft. The brim still has a crease in it.',3,615,202,86,76,635,665],
-  ball:['tunnel','Blue ball','A cream stripe runs around it. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
-  spoon:['mess','Bent spoon','One end bends up. It would be hard to eat soup with this.',5,712,724,116,102,849,802],
-  bird:['store','Paper bird','One wing is a little bent. Someone folded it from a single sheet of yellow paper.',6,797,746,129,108,730,679]
+  pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
+  button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1037,837,72,51,1000,747],
+  cap:['dock','Woolly hat','It’s an orange woolly hat. It feels soft, and the brim is still folded up.',3,615,202,86,76,635,665],
+  ball:['tunnel','Blue ball','A cream stripe runs around a blue ball. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
+  spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,712,724,116,102,849,802],
+  bird:['store','Paper bird','Someone folded a yellow paper bird. One wing is a little bent.',6,797,746,129,108,730,679]
 };
 const fixtures={
   shelf:['tunnel','work shelf','The shelf is low enough to sit on. The steel feels cold.',4,1197,293,314,201,1316,580],
@@ -29418,13 +29430,17 @@ const fixtures={
 };
 function placeObjects(plan){
  const dock=plan.rooms.ks_dock;
+ // The view ends at the railing. The passage below it still goes to the Dining Hall.
+ dock.spots.push({id:'earth',name:'Earth',words:['earth','window','home'],text:'Earth beyond the glass.',
+   box:[843,114,1156,293],stand:[997,538],face:'back'});
  const block=(r,x,y,w,h)=>{
    r.blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
    r.furniture.push([x,y,x+w,y+h]);
  };
+ block(dock,445,430,384,102);
  for(const [id,x,y,w,h,a,b] of supplyPlaces){
    dock.spots.push({id,name:stock[id][0],text:'A supply crate.',box:[x,y,x+w,y+h],stand:[a,b],face:y<500?'back':'front'});
-   if(y>700)block(dock,x,y+25,w,h-25);
+
  }
  for(const [id,[rid,title,text,i,x,y,w,h,a,b]] of Object.entries({...belongings,...fixtures})){
    const r=plan.rooms[destination(rid)];
@@ -29448,7 +29464,9 @@ function drawLoose(id,place){
    if(rid!==id||s.taken[key])continue;
    const tile=(belongings[key]?'F4_':'F3_')+i;
    place(key,x,y,w,h,key==='shelf'?409:key==='cap'?457:y+h,
-      (key==='hooks'?'':shade)+stamp(tile,0,0,100,100,w/h));
+      key==='button'?'<g transform="translate(0 33) scale(1 .65)">'+
+        '<ellipse cx="50" cy="57" rx="37" ry="49" fill="#172f29" opacity=".62"/>'+stamp(tile,0,0,100,100,w/h)+'</g>':
+        (key==='hooks'?'':shade)+stamp(tile,0,0,100,100,w/h));
  }
  if(id==='dock'){
    for(const [key,x,y,w,h] of supplyPlaces){
@@ -29459,14 +29477,51 @@ function drawLoose(id,place){
    }
  }
 }
+// Reuse the sky through the painted opening, without the floor or door frame.
+function lookHome(){
+ present(()=>{
+   say('Home. You could cover your whole town with the tip of your finger. Everyone you know is down there. That’s why you’re here, looking for a new home for them all.',[leave]);
+   const view=document.createElement('div');
+   view.style.cssText='width:100%;display:flex;justify-content:center';
+   view.innerHTML='<svg role="img" aria-label="Clouds over the blue curve of Earth" viewBox="0 0 276 135" style="width:min(100%,420px);max-height:30dvh">'+
+     rect(1,1,274,133,'#40536a',15,'#92abbf',2)+
+     '<defs><clipPath id="earthGlass"><rect x="6" y="6" width="264" height="123" rx="10"/></clipPath></defs>'+
+     '<g clip-path="url(#earthGlass)"><image href="'+roomArt.F1+'" width="2000" height="1125" x="-862" y="-118"/></g>'+
+     rect(6,6,264,123,'none',10,'#162537',2)+'</svg>';
+   $('actions').prepend(view);
+ });
+}
+// The key and card sit inside the shaft, below its metal cover. Keep that
+// cover in front of them even when the player leans in for a second look.
+function drainView(deep,closer){
+ const base=deep?'G4_6':'G4_5';
+ const h=100*roomArt.sizes[base][1]/roomArt.sizes[base][0];
+ const item=deep?stamp('A2_3',39,38,24,23):stamp('A2_2',27,13,46,35);
+ const bars=deep?[10,18,27,36,50,61]:[7,12,25,32,39,46,53];
+ const cover=bars.map(y=>{
+   const edge=deep?15-y*.134:16.4-y*.151;
+   const bar='M'+edge+' '+y+'H'+(100-edge);
+   return '<g transform="translate(0 1.35)">'+path(bar,'none','#121c29',3.6)+'</g>'+
+     path(bar,'none','#29384a',3.6)+path(bar,'none','#738292',2.6)+
+     '<g transform="translate(0 -.9)">'+path(bar,'none','#c1cbd6',.52)+'</g>';
+ }).join('');
+ const panel=document.createElement('div');
+ panel.style.cssText='width:100%;display:flex;justify-content:center';
+ panel.innerHTML='<svg role="img" aria-label="'+(deep?'Steel key below the grate':'Clipped card below the grate')+'" viewBox="'+
+   (closer?(deep?'24 30 54 37':'15 2 70 49'):'0 0 100 '+h)+'" style="width:min(100%,292px);max-height:31dvh;overflow:hidden">'+
+   stamp(base,0,0,100,h)+item+'<g data-bars="closed">'+cover+'</g></svg>';
+ $('actions').prepend(panel);
+}
 function inspectDrain(id){
  const deep=id==='well', lifted=deep?s.raised:s.up;
  if(lifted)return present(()=>touch(id));
- present(()=>{
-   say(deep?'A little steel key lies far below the bars. Your hand won’t reach it.':'A steel clip holds a plastic card just under the bars.',
-     deep?[['Look closer',()=>say('There’s a tiny cup cut into the top of the key.')],leave]:[leave]);
-   picture(stamp(deep?'G4_6':'G4_5',0,0,100,90)+stamp(deep?'A2_3':'A2_2',deep?37:27,deep?56:33,deep?26:48,deep?25:40));
- });
+ const look=closer=>{
+   say(closer?(deep?'You spot a tiny trophy shape at the top of the steel key.':'The card is plastic. The clip holding it is made of steel.'):
+     (deep?'You peer through the grate. A little steel key lies at the bottom, far beyond your reach.':'You crouch beside the grate. A plastic card hangs from a clip just under the bars.'),
+     closer?[leave]:[['Look closer',()=>look(true)],leave]);
+   drainView(deep,closer);
+ };
+ present(()=>look(false));
 }
 
 function definition(){
@@ -30144,8 +30199,8 @@ const layout={
    drones:[1107,188,434,230,1324,552],door:[1642,265,235,348,1535,660]},
  nav:{hop:[407,103,366,184,611,540],drawer:[424,312,330,119,730,545],
    fuel:[1176,157,170,275,1255,664],cargo:[1354,252,266,185,1440,542]},
- shield:{battle:[391,178,257,219,570,554],poster:[676,177,146,216,739,530],
-   grid:[1172,168,379,231,1380,550],grate:[492,740,245,119,825,825],
+ shield:{battle:[535,179,234,208,502,636],poster:[299,206,106,148,441,580],
+   grid:[1230,179,234,208,1490,634],grate:[492,740,245,119,920,825],
    well:[1307,727,210,146,1215,820]},
  engine:{core:[399,138,394,258,599,655],tools:[867,242,244,191,985,535],
    species:[1226,127,324,302,1410,685]},
@@ -30194,7 +30249,7 @@ function sill(room,dir){
 const crateLeft=layout.dock.loose[0]-layout.dock.loose[2]-10;
 function dockBlocks(r){
  const [x,y,w,h]=layout.dock.loose;
- const left=s.moved?crateLeft:x, top=y+10, right=x+w, bottom=y+h+2;
+ const left=(s.moved?crateLeft:x)-14, top=y-27, right=918, bottom=1004;
  r.blocks[0]=[[left,top],[right,top],[right,bottom],[left,bottom]];
  r.furniture[0]=[left,top,right,bottom];
 }
@@ -30230,6 +30285,7 @@ function floorPlan(){
      const label=objName[key]||original.spots.find(p=>p.id===key).name.toLowerCase();
      const p={id:key,name:label,box:[x,y,x+w,y+h],stand:[sx,sy],face:y>610?sx>x?'left':'right':'back',text:label};
      if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';
+     if(key==='poster')p.face='left';
      if(key==='stack')continue;
      const originalLabel=original.spots.find(p=>p.id===key)?.name.toLowerCase();
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
@@ -30256,7 +30312,7 @@ function floorPlan(){
      // The Dining Hall has open arches. Keep the blue lock, crawl
      // tunnel and ladder on their own story paths.
      if(!gates[edge.id]&&!gates[to+'_'+id])spot.exit.passage=true;
-     if(dx && spot.exit.passage && id!=='mess' && id!=='dock'){
+     if(dx && spot.exit.passage && !['mess','dock','shield'].includes(id)){
        const east=dx>0;
        const mid=east?1777:223;
        r.doors??={};
@@ -30279,7 +30335,7 @@ function floorPlan(){
        spot.door='rear';
      }
      if(id==='dock'){
-       if(dir==='north')spot.box=[840,104,1158,480];
+       if(dir==='north')spot.box=[840,294,1158,480];
        if(dx){
          const east=dx>0;
          spot.box=east?[1610,202,1940,835]:[60,202,390,835];
@@ -30507,9 +30563,14 @@ function paintFG(id,key,place,x,y,w,h){
        (!s.taken.pippass?'<g transform="translate(25 68) scale(.50 .22)">'+passArt()+'</g>':''));
    }
    case 'poster':{
-     if(!s.turned&&!s.light)return image('G4_1');
+     if(!s.turned&&!s.light){
+       // Tuck the whole sheet onto the left wall, short of the corner.
+       place(key,x,y,w,h,420,stamp('G4_1',0,0,100,100,w/h));
+       return true;
+     }
+     place('poster-fold',x,y,w,42,420,'<svg width="100" height="100" viewBox="0 0 100 30" preserveAspectRatio="none" overflow="hidden">'+stamp('G4_1',0,0,100,132,1)+'</svg>'+path('M1 90L95 85L94 98L2 100Z','#f4eedc','#423956',1));
      const rocker=stamp('G4_2',0,0,100,100);
-     place('poster',x+22,y+70,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
+     place('poster',x+22,y+42,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
      return true;
    }
    case 'grate':return image('G4_3',x,y,w,h,2,false,s.up&&!s.taken.card?stamp('A2_2',20,0,64,90,w/h):'');
@@ -30541,14 +30602,36 @@ function paintFG(id,key,place,x,y,w,h){
 }
 function drawFittings(id,place){
  if(id==='shield'){
-   const panel=displayWall(id).replaceAll('url(#rim)','#425d71').replaceAll('url(#window)','#102539');
+   const panel='<g transform="scale(.89 1)">'+shieldCase()+'</g>';
    place('shield-display',0,0,2000,1125,392,'<svg viewBox="0 0 2000 1125" width="100" height="100" preserveAspectRatio="none">'+panel+'</svg>');
  }
  if(id!=='dock')return;
+ place('glass',864,128,272,175,30,'<g fill="#effaff" opacity=".19"><path d="M28 0H38L6 69H0V60Z M41 0H44L12 69H9Z M89 0H94L63 69H58Z"/></g>');
  place('wing',1366,762,81,56,925,'<g transform="rotate(6 50 50)">'+stamp(s.wingOpen?'F2_5':'F2_4',0,0,100,100,124/91)+
     (s.wingOpen&&!s.taken.wrench?stamp('C5_3',15,10,70,77,124/91):'')+'</g>');
  place('dockvent',458,104,142,88,406,stamp(s.ventOpen?'F3_2':'F3_1',0,0,100,100,157/98)+
     (s.ventOpen&&!s.taken.ventchip?stamp('F3_3',16,10,68,70,157/98):''));
+}
+// On G1 the left wall recedes downwards at the ceiling and upwards
+// at the bottom rail. Fit the case inside both seams. Keep the four
+// existing exhibit models and their reading order.
+function shieldCase(){
+ const frame='M54 173L292 230Q303 233 304 245L315 389Q316 400 306 410L69 637Q47 657 46 630L36 194Q35 168 54 173Z';
+ const glass='M55 198L287 249L297 399L65 603Z';
+ let casework=path(frame,'#49657d','#12253a',8)+
+    path('M41 195Q40 174 55 179L293 236','none','#c6d8e3',6)+
+    path(glass,'#112841','#0c1a2a',8)+
+    path('M61 423L292 322M197 231L207 479','none','#05172c',9)+
+    path('M62 426L293 325M201 232L211 475','none','#5b7186',3);
+ const corners=[[51,188],[292,241],[304,397],[59,621]];
+ for(const [x,y] of corners)casework+=circle(x,y,5,'#a3b6c4','#223849',2);
+ const slots=[[125,303,126,-.09],[247,276,90,-.09],[132,464,119,-.64],[255,388,84,-.64]];
+ for(const [i,[x,y,n,slope]] of slots.entries()){
+   const picture=exhibitIcon(displaySystems.shield,i).replace('<svg ','<svg x="-50" y="-50" width="100" height="100" ');
+   casework+='<g transform="translate('+x+' '+y+') scale('+n/100+') matrix(1 '+slope+' 0 1 0 0)">'+
+      path('M-26 44H26','none',PTIER[i][1],4)+picture+'</g>';
+ }
+ return casework;
 }
 
 function drawFurniture(id,host) {
@@ -30771,7 +30854,7 @@ function startShift(id){
    const nose=id==='dock' && s.armFixed;
    // Nia tests the model ship. Even at the back of her path, her name
    // must clear the wall and she must leave the rack approach open.
-   const start=id==='mess'?726:id==='shield'?640:id==='power'?795:id==='dock'?793:id==='weapons'?734:640;
+   const start=id==='mess'?726:id==='shield'?716:id==='power'?795:id==='dock'?793:id==='weapons'?734:640;
    const stride=id==='mess'?5:id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
    const still=roomArt.sizes&&id!=='mess';
    const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
@@ -31299,9 +31382,9 @@ function paintArm(){
  if(!parts){
    sprite.insertAdjacentHTML('beforeend','<svg class="repair-parts" viewBox="0 0 100 100">'+
      '<circle class="power-lamp" cx="45" cy="6" r="5" fill="#74ffb7" stroke="#133c42" stroke-width="2"/>'+
-     '<g class="arm">'+rect(83,63,36,11,'#79a9c6',4,ink,3)+
+     '<g transform="translate(9 6)"><g class="arm">'+rect(83,63,36,11,'#79a9c6',4,ink,3)+
      path('M114 62L122 57L128 59L122 65V72L128 77L122 80L114 75Z','#f9c665',ink,2)+'</g>'+
-     at(74,57,.23,nut)+'</svg>');
+     at(74,57,.23,nut)+'</g></svg>');
    parts=sprite.querySelector('.repair-parts');
  }
  parts.classList.toggle('fixed',!!s.armFixed);
@@ -31398,7 +31481,7 @@ function inspectShield(id){
    done?'The ship made it through all four waves.':
    j.review?'Your shield stopped wave '+j.step+'! Ready to see what’s coming next?':
    j.step||j.digits?'You’re on wave '+(j.step+1)+'. Can you keep the little ship safe?':
-   'Rocks are heading for a little ship on the screen.':
+   'Each orange dot is a rock heading for a little ship. Can you protect it?':
    j.step===2?'“Your plan is ready. Can you set the dial to start the backup?”':
    j.step===1?'“D is off. Can you share its cells across the three rows that still work?”':
    j.digits?'“You started counting our shield cells. Shall we check how many we have?”':
@@ -32812,7 +32895,7 @@ function installDisplayWalls(plan){
    // Keep the lower edge above the repair robot's padded tap area in Shield.
    plan.rooms[destination(room)].spots.push({
      id:'display_'+room,name,words:['display','wall display','parts display','pictures'],
-     box:right?[1668,186,1984,608]:[16,186,332,608],
+     box:room==='shield'?[30,161,290,624]:right?[1668,186,1984,608]:[16,186,332,608],
      stand:[right?1600:400,628],face:right?'right':'left',
      text:'Four versions of the '+system+'.'
    });
@@ -33927,13 +34010,18 @@ function breakfastPlan(){
    // The study started at breakfast. The complete game starts at the dock.
    // A previous save can have a player standing under the booth or inside
    // one of the angled walls. Only the displaced parts of this room move.
-   spec.layout=5;
+   spec.layout=6;
    const arrival=spec.rooms.ks_dock;
    // Keep the same cadet, finds and cards. Only move feet or dropped
    // things that are now inside the enlarged hull or the new row.
    arrival.formerFloor=[1,2,3,4].flatMap(from=>[
      [1008,625,1780,960],[s.moved?165:299,814,939,980],[1195,475,1330,535]
    ].map(box=>({from,box,feet:[978,716],drop:[972,778]})));
+   for(const from of [1,2,3,4,5]){
+     for(const box of [[406,420,860,539],[s.moved?148:285,799,970,1010]]){
+       arrival.formerFloor.push({from,box,feet:[978,716],drop:[972,778]});
+     }
+   }
    for(const spot of spec.rooms.ks_survey.spots){
      if(spot.id==='parcel')spot.box=[626,228,906,456];
      if(spot.id==='sample')spot.box=[907,220,1200,456];
@@ -34395,7 +34483,7 @@ const connection={
    // or discarding a message that has another page.
    if(roomArt.sizes && !READ.open && !SAYQ.length){
      lines.length=0;
-     if(local(rid)==='shield')lines.push({text:'Tiny lights blink on the screens. A low hum makes the floor buzz under your boots.'});
+     if(local(rid)==='shield')lines.push({text:'Orange dots glow on one screen. Rows of blue lights shine on the other.'});
      drawLog();
    }
    s.room=local(rid);
@@ -34456,7 +34544,7 @@ const connection={
    if(!selected&&jobs[p.id])pausePipErrand();
    if(!selected&&['grate','well'].includes(p.id)){inspectDrain(p.id);return true}
    if(!selected&&tryObject(p))return true;
-   if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id])){
+   if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id]||p.id==='earth')){
      selected=null;clearPick();
      tSay('You put it back in your bag.');
      return true;
@@ -34570,7 +34658,7 @@ function lookBehind(){
  save();
  refresh();
  rememberName('switch');
- tSay('You lift the poster. There’s a switch underneath!',[
+ tSay('You fold up the poster. There’s a switch underneath!',[
    ['Press',lightOn],['Leave',()=>{}]]);
 }
 function lightOn(){
@@ -34579,7 +34667,7 @@ function lightOn(){
  save();
  recordFind('poster');
  refresh();
- tSay('Click! You hear a low hum somewhere far away.');
+ tSay('Click! Somewhere beyond this room, a light flickers on.');
 }
 function openOldChest(){
  if(!s.chest){
@@ -34591,6 +34679,7 @@ function openOldChest(){
  present(()=>offer('chest','A dusty badge lies inside the chest.'));
 }
 function objectChoices(id){
+ if(id==='earth')return ['That blue curve beyond the glass is Earth. You can see the clouds from here.',{'Look closer':lookHome}];
  if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);
  if(Object.hasOwn(belongings,id)&&!s.taken[id])return collectOptions(id);
  if(Object.hasOwn(fixtures,id))return [fixtures[id][2],{}];
@@ -34660,7 +34749,17 @@ function tryObject(p,verb='',reply=''){
  if(p.id==='note'&&verb==='open')verb='read';
  const action=buttons.find(([name])=>name.toLowerCase()===verb);
  if(action)action[1]();
- else tSay(reply||line,[...buttons,['Leave',()=>{}]]);
+ else {
+   tSay(reply||line,[...buttons,['Leave',()=>{}]]);
+   const item=belongings[p.id];
+   if(item&&READ.open&&!reply){
+     const still=new Image();
+     still.src=roomArt['F4_'+item[3]];
+     still.className='pocketPicture';
+     still.alt=item[1];
+     window.document.getElementById('cardtext').prepend(still);
+   }
+ }
  return true;
 }
 function objectCommand(text){
