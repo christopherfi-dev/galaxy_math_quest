@@ -1,0 +1,15 @@
+Station.html 3392df563b1d75988ef37177bc10b4af5223c38c2c4beb3cf0a99415ab7a5675
+Station loaded 1180
+Walk dock_nav [1034.85, 325.619]
+Walk nav_launch [590, 211.68]
+Walk trainer [828.21, 445.298]
+Entering liveroom
+1180 Cadet Comet arrived in the battle room
+Station loaded 768
+Walk dock_nav [729.8889739990234, 288.14167350260414]
+Walk nav_launch [384, 184.72]
+Walk trainer [537.965, 335.717]
+Entering liveroom
+768 Cadet Orbit arrived in the battle room
+Mixed friendly decks, five fitted parts, resume after a move, computer takeover and both returns checked.
+Server requests {'room': 18, 'invite': 1, 'invite_answer': 1, 'live': 22, 'live_move': 3, 'live_leave': 2} Errors []

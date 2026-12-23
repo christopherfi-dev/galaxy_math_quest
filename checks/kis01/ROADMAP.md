@@ -2,6 +2,8 @@
 
 [Student game](https://christopherfi-dev.github.io/galaxy_math_quest/) · [F/G trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) · [Ordinary guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
+<a id="exploration-comes-next"></a>
+
 ## Private development
 
 **Now** · [Private copy, build and checks](revision/README.md). Marc authorised fixing the problems and bringing over student features. [F/G audit](archive/2026-12-23-fg-audit/README.md) · [Four visits](archive/2026-12-23-fg-audit/PLAYERS.md) · [Marc’s replay](NEW_THREAD.md#what-is-waiting-for-marc). Keep both published versions untouched.
@@ -12,7 +14,7 @@
 
 1. **Marc approved [Pip’s moon locker](#the-moon-locker)** in the separate copy. He requested the [new reminder](archive/2026-12-23-locker/reminder-390.jpg) for that copy. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
 2. Check Marc’s experience of the drains, passage and ordinary objects. Keep optional names, directions and typing consistent.
-3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
+3. In the private build, replay the floor cargo and chair, the 18 finds and both kinds of battle. Compare visible changes and walking before commissioning art.
 
 Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
 
@@ -42,10 +44,10 @@ Take one packet to reveal a rare card, or leave and come back. One per saved tes
 
 [Repository starting point](../../README.md#keep-what-students-already-use) · [Student and public F/G comparison](archive/2026-12-23-student/README.md) · [Private implementation and evidence by feature](revision/README.md). KIS-09 and KIS-11 remain open until the device and classroom checks are complete. Keep this table as a regression checklist.
 
-**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The floor cargo and the rolling chair remain proposals.
+**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The private build includes floor cargo and a movable chair. Both await review.
 
 - **KIS-12** · Preserve discovery by experiment. The Dock steps and Shield switch already work. Keep the effect distant, disguise the drain items, leave the tool choice open and preserve accessible actions. Keep all secrets optional.
-- **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). Restore missing interactions, protect the six existing card awards and prove find credit survives reload before KIS-11. In [F/G](archive/2026-12-23-fg-audit/TRAINING.md#finds-and-battles) the chest pays again. The bolt, rusty drone and Power plate still lack their original card rewards. Four more interactions work without updating the shared discovery count.
+- **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). The [private test](revision/evidence/expedition.txt) reached all 18, the six card rewards and reload. Keep those checks with KIS-11. In [F/G](archive/2026-12-23-fg-audit/TRAINING.md#finds-and-battles) the chest pays again. The bolt, rusty drone and Power plate still lack their original card rewards. Four more interactions work without updating the shared discovery count.
 
 **Standing priority, including before writing Jo’s welcome.** Compare the feature being worked on with the student game first. Record what works there, what the trial can do and what still needs checking. Reuse working systems. Flag any proposed loss or rule change for Marc. [His direction](direction/README.md#preserve-the-class-game--23-december-2026) · [Original checks](archive/2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) · [Evidence and remaining work](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles).
 

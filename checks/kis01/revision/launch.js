@@ -81,12 +81,18 @@ function confirmFlight(){
 }
 function depart(){
  if(!kisTab.current()||!batShip())return;
+ // Commit the complete pilot once. A failed write must leave the room playable.
+ const away={...S,kisHome:S.tally,tally:S.kisAway||null,ended:true,launched:true,
+    mode:'space',at:'station',t:Date.now()};
+ if(!S.v)away.vFirst=true;
+ delete away.kisAway;
+ const raw=JSON.stringify(away);
+ try {
+   if(!kisTab.store(KEY,raw))return;
+ }catch{
+   return tSay('There is no room to save. Make some space before you fly.');
+ }
+ try{sessionStorage.setItem(KEY,raw)}catch{}
  S.kisHome=S.tally;
- S.tally=S.kisAway||null;
- delete S.kisAway;
- S.ended=true;S.launched=true;
- if(!S.v)S.vFirst=true;
- S.mode='space';S.at='station';
- storeShip();
- location.replace('flight.html');
+ location.replace('flight.html'+(REALON.on?'?real':''));
 }

@@ -22,4 +22,44 @@ Open the local server on port 3000. Use two separate browser profiles for two an
 
 ## Evidence
 
-Integration and checks are in progress. Preserve the existing [before report](../archive/2026-12-23-fg-audit/README.md) for comparisons. Marc retains the choice of Dock grouping, the Energy Grid practice decision and acceptance of the room revision. No release or real pupil testing is authorised.
+**Start with [the full list in the root README](../../../README.md#what-every-contributor-must-preserve).** Marc asked what the earlier review covered beyond cards. See the [whole-station review](../archive/2026-12-23-keep/README.md#check-the-whole-station-as-rooms-change), the [student comparison](../archive/2026-12-23-student/README.md) and the [four independent F/G visits](../archive/2026-12-23-fg-audit/PLAYERS.md). The earlier findings apply to the published trial. This directory has the implementation and checks since that audit.
+
+### What a child can do now
+
+| Area | Private build and evidence |
+| --- | --- |
+| Start or return | [Choose a cadet](evidence/intro-cadets.jpg), see [Earth](evidence/intro-earth.jpg), ask a question, ride with Jo and [name the ship](evidence/intro-naming.jpg). [Reload](evidence/intro.txt) during the opening and after reaching the Dock. The root plays the opening. A first visit to `/Station.html` goes to the Dock for comparisons. |
+| Move and try things | [The doorway](evidence/dock.jpg) leads to Dining. [Earth](evidence/earth.jpg) has its own window. Jo explains why the ship matters. The hat, tool hook, drains, steps, crew labels, Cargo lift and chair respond to the room. [Room tests](roomfix-tests/check.py) · [Seven screen sizes](evidence/room.txt). |
+| Finish a job | Keep the reading delay. Shield number keys and Charge stay still on a retry. Pip offers an earned Engine Core before an optional errand. A fresh player came back midway through Firefly and [heard the first request again](evidence/before-resume.jpg). Now the pilot [remembers the repair](evidence/pilot.jpg) and [resumes the power question](evidence/resume.txt). |
+| Build a ship | [Three Shield credits, odds, Lucky Draw and reload](evidence/qualify.txt) · [final Power job from 14 previous marks](evidence/air.txt) · [all five installed](evidence/five.jpg). The fitted versions appear on the ship and carry into a personal battle. |
+| Find things | [Guided visit](evidence/expedition.txt) with all 18 original finds, six associated card awards and a separate Cargo job. [Bag, chart, optional objects and older guest saves](discover-tests/README.md) include spoilers. |
+| Find a card again | [My cards and dot](evidence/phone-new.jpg) · [book](evidence/tablet-book.jpg) · [what it does and why it was earned](evidence/phone-detail.jpg) · [rotating a phone and returning](evidence/phone.txt). |
+| Play the computer | [Training screen](evidence/battle-bay.jpg) or the flight desk in Launch Bay, typing `battle` or following the link from My cards. [Resume](evidence/battle-resume.jpg) and [finish](evidence/battle-result.jpg). [One debit, no free collection cards](evidence/battle.txt). [14 jobs](evidence/qualified-fourteen.jpg) and [15 jobs](evidence/qualified-fifteen.jpg) tested with synthetic past work. [Cards and part stats](evidence/qualified.txt). |
+| Battle another player | [Two separate browsers](classmates-tests/README.md) completed a practice match, then tested a friendly between a fitted ship and a beginner. Rejoined the same match, then left for computer takeover. [Extra cases](evidence/protocol.txt) include both personal decks, cancellations, refunds and earning more battles. |
+| Leave and return | [Stay or launch](evidence/flight-warning.jpg), resume the flight, [start the timed belt](evidence/flight-belt.jpg), earn a card, [land on Voltara](evidence/flight-voltara.jpg), [return to KIS](evidence/flight-returned.jpg) with ship, discoveries, Bag and collection [checked](evidence/flight.txt). |
+| Classroom alternatives | The four [optional activities](hands-on.js) use the existing `?real` switch. Screen work is the default. [Synthetic confirmations](evidence/classroom.txt) checked rejected input, leaving, credit, cards and reload. The test sets prior access to the lift. The revised lift also tolerates a cleared gate without an old list of crates. |
+| Reading and controls | [Word book](evidence/reading-words.jpg) · [actions](evidence/reading-actions.jpg) · [zoom, music and sound switches](evidence/reading.txt). Carry over the student vocabulary and use the current job descriptions. |
+
+### What still needs checking
+
+- Marc approved the 15 jobs and Pip’s adventure. The room revision, Dock grouping and optional Energy Grid practice decision remain his. The artwork and walking pace in other bays still need review. No public release or classroom trial was approved.
+- These are touch-enabled Chromium checks on successive development builds. Logs identify the tested build where available. The [published F/G audit](../archive/2026-12-23-fg-audit/TRAINING.md#fifteen-jobs) checked every job separately. The private checks used some prepared saves. Repeat an uninterrupted new-cadet journey and later worlds through reporting home before release.
+- Verify on physical iPads, including directions, reading aloud, sound, motion and rotation. Confirm real teacher workflows, isolation of pupil accounts, older partial and complete class saves and cross-device recovery in an authorised test environment. All work here used disposable guests. No class connection was made.
+- Private matches last while the rehearsal server runs. Browser reload can rejoin a live match. Restarting the server clears the temporary room. Guest progress is local to that browser.
+
+### Repeat the checks
+
+Run the server above and use a second terminal with Python Playwright and Chromium installed. The checks refuse external browser requests.
+
+```sh
+out=$(mktemp -d)
+for route in intro phone book tablet reading classroom battle qualified flight
+do
+  python3 -B verify.py "$route" --port 3000 --out "$out" || exit 1
+done
+python3 -B roomfix-tests/check.py Station.html --out "$out"
+python3 -B discover-tests/walk.py Station.html station
+python3 -B classmates-tests/protocol.py --directory .
+```
+
+See [two-player tests](classmates-tests/README.md#repeating-the-checks) and [individual exploration checks](discover-tests/README.md) for the remaining routes. Run `sha256sum Station.html flight.html` against [the export record](evidence/build.txt) before comparing a replay.

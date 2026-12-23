@@ -2,15 +2,6 @@
 
 
 def apply(html: str) -> str:
-    # Keep the two large inline art payloads byte-for-byte outside the edits.
-    art = {}
-    for prefix in ('</style><script>const roomArt={', 'Object.assign(roomArt,{"F1":'):
-        start = html.index(prefix)
-        end = html.index("\n", start)
-        marker = f"/*KIS-IMAGES-{len(art)}*/"
-        art[marker] = html[start:end]
-        html = html[:start] + marker + html[end:]
-
     # Every edit belongs to one known section of the pinned export.
     def patch(old, new):
         nonlocal html
@@ -247,6 +238,15 @@ function use(k,id){
     circle(146,success?108:121,9,'none',sun,5)+path('M155 '+(success?108:121)+'h41v9m-9 0v-9','none',sun,5)),300,138);
  $('actions').prepend(diagram);""",
           """ drainView(true,false,success?'pull':'short');""")
-    for marker, payload in art.items():
-        patch(marker, payload)
+    # A returning pilot should recognise the work that is already on screen.
+    patch(" const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';",
+          """ const action=full?'Check shield':repair.phase==='find'?'Repair shield':'Continue repair';
+ const resume={
+   balance:'“You found the weak spot. Can you share the power equally?”',
+   report:'All five sections match. The pilot is waiting for your call.',
+   radio:'“The gap is closed! We need full power to get past the rocks.”',
+   order:'“You fixed the shield! How much more energy do we need for full power?”',
+   share:'“The extra energy is here. Can you share it equally between the five sections?”'
+ }[repair.phase];""")
+    patch(" say(message,[[action,repairShuttle,true]", " say(resume||message,[[action,repairShuttle,true]")
     return html

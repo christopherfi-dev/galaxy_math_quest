@@ -11,11 +11,23 @@ CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 def build(target, omit=()):
     data = FG.read_bytes()
     assert hashlib.sha256(data).hexdigest()=="0d2fa7add2c6de69197ed087d0c0ec11b99688cb1bbbc507f71a9ca06d1d2cdf"
-    html = data.decode()
+    html=data.decode()
+    # Keep the two large inline art payloads byte-for-byte outside the edits.
+    art = {}
+    for prefix in ('</style><script>const roomArt={', 'Object.assign(roomArt,{"F1":'):
+        start = html.index(prefix)
+        end = html.index("\n", start)
+        marker = f"/*KIS-IMAGES-{len(art)}*/"
+        art[marker] = html[start:end]
+        html = html[:start] + marker + html[end:]
+
     for name in ("roomfix", "discoveries", "classmates"):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
+    for marker, payload in art.items():
+        assert html.count(marker)==1
+        html=html.replace(marker,payload)
     original = subprocess.check_output(["git", "cat-file", "blob", CLASS], cwd=HERE).decode()
     target.mkdir(exist_ok=True, parents=True)
     for name, body in (("flight.html",client(original,html)), ("Station.html",html)):

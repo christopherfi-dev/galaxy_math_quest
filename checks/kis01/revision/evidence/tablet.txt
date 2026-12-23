@@ -1,0 +1,3 @@
+tablet 768 1024 6bb574be0182156a506cb7cff7af6bc504dd08cb756c7bd0ca9fdba3c45b9c47
+Dot, summary, native reveal, book, card reason and return passed
+PASS tablet

@@ -1,0 +1,3 @@
+qualified 1024 768 6bb574be0182156a506cb7cff7af6bc504dd08cb756c7bd0ca9fdba3c45b9c47
+14 locked. 15 practice and personal. All 15 cards and all fitted stats reached the game. [{'part': 'Engine Core', 'name': 'Neutron Reactor', 'hp': 23, 'ap': 0, 'tier': 'red', 'colour': '#ff5a4d'}, {'part': 'Navigation', 'name': 'Standard Navigator', 'hp': 15, 'ap': 5, 'tier': 'green', 'colour': '#3fd06a'}, {'part': 'Shield', 'name': 'Neutron Wall', 'hp': 40, 'ap': 5, 'tier': 'light blue', 'colour': '#7fd3ff'}, {'part': 'Weapons', 'name': 'Supernova Arsenal', 'hp': 15, 'ap': 20, 'tier': 'gold', 'colour': '#ffd25e'}, {'part': 'Power', 'name': 'Proton Generator', 'hp': 28, 'ap': 0, 'tier': 'red', 'colour': '#ff5a4d'}]
+PASS qualified

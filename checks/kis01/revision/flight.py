@@ -12,12 +12,13 @@ def client(original, station):
         assert html.count(before)==1, before
         html=html.replace(before,after)
     patch('<title>KIS Station Sketch</title>',"""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src data:; frame-src 'self' blob: data:">
+<link rel="icon" href="data:,"><style>#m_teacher,#teacherbox{display:none!important}</style>
 <title>Galaxy Math Quest · Flight</title>""")
     patch('\nnetStart();','\nnetOpen();')
     guard=station[station.index('const kisTab='):station.index('let S, widget = null;')]
     patch('let S, widget = null;',guard+'let S, widget = null;')
     patch("S = load(); if (S.mode === 'star')", """S = load();
-if(!S.kisHome)location.replace('Station.html');
+if(!S.kisHome)location.replace('Station.html'+(REALON.on?'?real':''));
 if (S.mode === 'star')""")
     # An outdated tab must never write back over a later checkpoint in either direction.
     html=html.replace('localStorage.setItem(KEY, j);', 'if(!kisTab.store(KEY,j))return;')
@@ -37,9 +38,11 @@ if (S.mode === 'star')""")
   } catch {return out('There is no room to save. Make some space, then tap the station again.')}
   try {sessionStorage.setItem(KEY,raw)} catch {}
   delete S.kisHome;
-  location.replace('Station.html');
+  location.replace('Station.html'+(REALON.on?'?real':''));
 }
 """+html[end:]
+    patch('function restart(all) {', '''function restart(all) {
+  if(S.kisHome)return say('Return to KIS Station to manage your game.');''')
     # The old restart would discard just one of this guest's two save records.
     patch('<button class="btn quiet" type="button" id="again">Play again</button>', '')
     patch("$('again').onclick = () => askRestart($('again'));","")

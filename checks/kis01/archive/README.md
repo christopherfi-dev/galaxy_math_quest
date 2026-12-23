@@ -1,6 +1,6 @@
 # KIS development history
 
-23 December 2026 · [Private implementation after the F/G audit](../revision/README.md). Marc asked for the actual student features to carry over. Use the private copy for current work. The public guest is the earlier comparison.
+23 December 2026 · [Private implementation after the F/G audit](../revision/README.md). Marc asked for the actual student features to carry over. Use the [private export and tests](../revision/README.md#evidence) for current work. Both branches start with [the full list of student features](../../../README.md#what-every-contributor-must-preserve). The public guest is the earlier comparison.
 
 23 December 2026 · [How students find cards and start battles](2026-12-23-student/README.md). Compared the class client and F/G at `973a4518`. [Repository instructions](../../../README.md#keep-what-students-already-use) now identify the student game, Tally and the trial. Documentation and comparison tests only.
 

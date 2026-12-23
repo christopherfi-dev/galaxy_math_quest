@@ -2,7 +2,9 @@
 
 **Current work** · [Private KIS development](revision/README.md). Marc authorised the fixes and restoring working student features following the [F/G audit](archive/2026-12-23-fg-audit/README.md). Use the [same checks](ROADMAP.md#keep-the-class-game-working) every time. Preserve the approved maths, Pip’s story, reading delay and optional discoveries. Marc still decides grouping, the room verdict and any release.
 
-**Dock and Shield Bay follow-up · waiting for Marc** · [Play F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) at the Arrival Dock. Existing guest progress carries over. A private tab starts fresh. Marc authorised the matching crates and publication of this test copy alone. [New visit and evidence](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) · [Remaining Gemini kit](archive/2026-12-23-room-art/README.md).
+**What is already in the code** · [Screenshots, test results and remaining checks](revision/README.md#evidence) follow the [whole project checklist](../../README.md#what-every-contributor-must-preserve). Replay the private copy from the opening or from a saved cadet. Verify classroom compatibility with isolated data before proposing any release.
+
+**Published comparison · Dock and Shield Bay follow-up · waiting for Marc** · [Play F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) at the Arrival Dock. Existing guest progress carries over. A private tab starts fresh. Marc authorised the matching crates and publication of this test copy alone. [New visit and evidence](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) · [Remaining Gemini kit](archive/2026-12-23-room-art/README.md).
 
 Use `codex/tally-build-07` under [checks/kis01/revision](revision/). Keep the public tests, class game, accounts and real saves untouched.
 

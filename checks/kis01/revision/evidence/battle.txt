@@ -1,0 +1,11 @@
+battle 1024 768 b8c292a870a6ae4fc7308bbcb08fd9709a47cf776ecf2693e25e9ebe713d3629
+Computer resume {'round': 1, 'rounds': 0}
+Played a card in round 1
+Played a card in round 2
+Played a card in round 3
+Played a card in round 4
+Played a card in round 5
+Played a card in round 6
+Played a card in round 7
+Played a card in round 8
+PASS battle

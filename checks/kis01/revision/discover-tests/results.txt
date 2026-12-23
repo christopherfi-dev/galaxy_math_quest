@@ -1,0 +1,222 @@
+Guided offline Chromium touchscreen checks, 23 December 2026. Includes spoilers.
+
+Isolated room build before the last art and wording refinements
+Station.html  9cbb3987f96c593d859b38e8fc6be888b9ca4fddbe232466906b397ac16092c3
+
+station
+Tap wing
+Choose Open
+Choose Take the wrench
+Bag wrench use
+Tap dockvent
+Choose Leave it here
+Card For opening the vent with the wrench.
+Tap locker
+Choose Enter passcode
+Choose Take magnet
+Tap dock_shield
+Bag wrench use
+Tap robot
+Card For repairing the robot’s arm.
+Bag magnet use
+Tap grate
+Choose Take
+Tap poster
+Choose Look behind
+Choose Press
+Tap shield_dock
+Tap dock_tunnel
+Choose Push
+Choose Go down
+Tap tunnel_store
+Choose Follow the tracks
+Tap chest
+Choose Open
+Choose Leave
+Card For opening the chest in the Old Store.
+Tap store_tunnel
+Tap tunnel_dock
+Tap dock_nav
+Bag card use
+Tap drawer
+Choose Take
+Tap nav_launch
+Bag chart use
+Tap console
+Choose Map
+Tap launch_nav
+Tap nav_dock
+Reload dock ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course'] 3
+Tap dock_shield
+Tap shield_weapons
+Tap ammo
+Choose Open
+Bag fuse use
+Tap junk
+Tap weapons_shield
+Tap shield_engine
+Tap valve
+Choose Turn
+Tap toolbox
+Choose Open
+Reload engine ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox'] 3
+Tap engine_shield
+Tap shield_weapons
+Bag oil use
+Tap junk
+Card For helping the rusty drone fly again.
+Reload weapons ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk'] 4
+Tap weapons_shield
+Tap shield_dock
+Tap dock_nav
+Tap chair
+Choose Sit down
+Tap chair
+Choose Push
+Reload nav ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk'] 4
+Tap bolt
+Choose Take
+Card For finding the lost bolt in Navigation Bay.
+Tap chair
+Choose Push
+Tap nav_power
+Choose Leave
+Tap scale
+Choose Load the lift
+Choose Leave
+Reload nav ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk', 'bolt'] 5
+Tap crate
+Choose Weigh
+Choose Weigh
+Choose Collect my battle card
+Card For loading 30 tons, including the spare parts and power cells for Voltara’s tower.
+Reload nav ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk', 'bolt'] 6
+Tap cargo
+Choose Leave
+Tap nav_power
+Bag bolt use
+Tap fusebox
+Bag fuse use
+Tap fusebox
+Reload power ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk', 'bolt', 'fusebox'] 6
+Tap plate
+Choose Lift
+Card For lifting the loose floor plate in Power Bay.
+Reload power ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk', 'bolt', 'fusebox', 'plate'] 7
+Tap plate
+Choose Leave
+Tap power_nav
+Reload nav ['wrench', 'vent', 'locker', 'bot', 'keycard', 'poster', 'gap', 'store', 'chest', 'drawer', 'course', 'ammo', 'valve', 'toolbox', 'junk', 'bolt', 'fusebox', 'plate'] 7
+PASS station
+
+gear
+Tap dock_shield
+Tap shield_weapons
+Tap ammo
+Choose Open
+Bag fuse use
+Tap junk
+Tap weapons_shield
+Tap shield_engine
+Tap valve
+Choose Turn
+Tap toolbox
+Choose Open
+Reload engine ['ammo', 'valve', 'toolbox'] 0
+Tap engine_shield
+Tap shield_weapons
+Bag oil use
+Tap junk
+Card For helping the rusty drone fly again.
+Reload weapons ['ammo', 'valve', 'toolbox', 'junk'] 1
+Tap weapons_shield
+Tap shield_dock
+Tap dock_nav
+Tap chair
+Choose Sit down
+Tap chair
+Choose Push
+Reload nav ['ammo', 'valve', 'toolbox', 'junk'] 1
+Tap bolt
+Choose Take
+Card For finding the lost bolt in Navigation Bay.
+Tap chair
+Choose Push
+Tap nav_power
+Choose Leave
+Tap scale
+Choose Load the lift
+Choose Leave
+Reload nav ['ammo', 'valve', 'toolbox', 'junk', 'bolt'] 2
+Tap crate
+Choose Weigh
+Choose Weigh
+Choose Collect my battle card
+Card For loading 30 tons, including the spare parts and power cells for Voltara’s tower.
+Reload nav ['ammo', 'valve', 'toolbox', 'junk', 'bolt'] 3
+Tap cargo
+Choose Leave
+Tap nav_power
+Bag bolt use
+Tap fusebox
+Bag fuse use
+Tap fusebox
+Reload power ['ammo', 'valve', 'toolbox', 'junk', 'bolt', 'fusebox'] 3
+Tap plate
+Choose Lift
+Card For lifting the loose floor plate in Power Bay.
+Reload power ['ammo', 'valve', 'toolbox', 'junk', 'bolt', 'fusebox', 'plate'] 4
+Tap plate
+Choose Leave
+Tap power_nav
+PASS gear
+
+Combined development build
+Station.html  f76b77011e19d7e08478f4aac3769688c4b94f256d319bde3eced4d5106124ea
+
+cargo
+Tap dock_nav
+Tap nav_power
+Choose Leave
+Tap scale
+Choose Load the lift
+Choose Leave
+Reload nav [] 0
+Tap crate
+Choose Weigh
+Choose Weigh
+Choose Collect my battle card
+Card For loading 30 tons, including the spare parts and power cells for Voltara’s tower.
+Reload nav [] 1
+Tap cargo
+Choose Leave
+Tap nav_power
+Tap power_nav
+Reload nav [] 1
+PASS cargo
+
+join
+Bag wrench join
+Choose String
+Choose Leave
+Bag magnet join
+Choose String
+Choose Leave
+Reload dock ['wrench', 'locker', 'keycard', 'toolbox', 'ammo'] 0
+Bag magnet untie
+Choose Close
+Tap dock_shield
+Bag string use
+Tap well
+Bag string join
+Choose Magnet
+Choose Use
+Tap well
+Choose Look at the key
+Choose Take
+PASS join
+
+old
+[['wrench', 'vent', 'locker', 'gap', 'keycard', 'bot', 'poster', 'drawer', 'course', 'store', 'chest'], [['R24', 'For repairing the robot’s arm.', False], ['A05', 'For opening the vent with the wrench.', 1], ['R08', 'For opening the chest in the Old Store.', 1]]]
+Reload dock ['wrench', 'vent', 'locker', 'gap', 'keycard', 'bot', 'poster', 'drawer', 'course', 'store', 'chest'] 3
+PASS old

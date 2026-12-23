@@ -1,0 +1,22 @@
+Checking resume
+tap rescue_monitor
+“You fixed the shield! How much more energy do we need for full power?”
+button Continue repair
+PASS resume
+Checking door
+tap mess_dock
+tap mess_dock
+That blue curve beyond the glass is Earth. You can see the clouds from here.
+button Look closer
+button Leave
+tap dock_shield
+stage {'x': -10, 'y': 65, 'width': 422.239990234375, 'height': 237.510009765625}
+PASS door
+Checking jo
+tap jo
+button How can I help?
+“You can fix the shield from my computer. You’ll need a shield too. Your ship will help us look for a new home.”
+button Help the Firefly
+Jo says, “See the glowing screen beside me? When you’re ready, tap the little spaceship to talk to the pilot.”
+The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+PASS jo

@@ -111,7 +111,9 @@ function drawLift(place){
    path('M21 37Q48 -2 79 37','none',ice,4)+path('M50 37L34 26','none',sun,5)+
    '<text data-load-count="true" x="50" y="57" text-anchor="middle" fill="#ffe49d" font-size="19" font-weight="800">'+(s.load?.length||0)+' / 7</text>');
  manifest.crates.forEach(([name],i)=>{
-   if(parked&&s.load.includes(i))return;
+   // An older checkpoint can have the lift cleared without recording
+   // a crate selection. Keep the passage open without inventing a load.
+   if(parked&&(!Array.isArray(s.load)||s.load.includes(i)))return;
    const [x,y]=crateSlot(i,parked);
    const glyph=cargoCrate(i).replace('<svg ','<svg width="100" height="100" preserveAspectRatio="none" ');
    const selected='<g data-chosen="'+i+'" opacity="'+(s.load?.includes(i)?1:0)+'">'+

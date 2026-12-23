@@ -1,0 +1,21 @@
+Station.html f9afa3788d19ac3eade8398d2aef135cdb78b98018eaa215a84ba1acf34aa66c
+1180 Cadet Comet arrived in the battle room
+768 Cadet Orbit arrived in the battle room
+Card played by seat 0 in round 1
+Card played by seat 1 in round 1
+Card played by seat 1 in round 2
+Card played by seat 0 in round 2
+Card played by seat 0 in round 3
+Card played by seat 1 in round 3
+Card played by seat 1 in round 4
+Card played by seat 0 in round 4
+Card played by seat 0 in round 5
+Card played by seat 1 in round 5
+Card played by seat 1 in round 6
+Card played by seat 0 in round 6
+Card played by seat 0 in round 7
+Card played by seat 1 in round 7
+Card played by seat 1 in round 8
+Card played by seat 0 in round 8
+Both seats recorded 27 matching moves, 8 rounds. Winner by seat 0
+Server requests {'room': 18, 'invite': 1, 'invite_answer': 1, 'live': 400, 'live_move': 27, 'live_end': 2} Errors []

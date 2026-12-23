@@ -2,7 +2,7 @@
 
 ## Keep what students already use
 
-**Current KIS work · 23 December** · [Private development copy and checks](checks/kis01/revision/README.md). Marc authorised implementation after the audit. Work from this copy on `codex/tally-build-07`. The public F/G guest and student game remain unchanged. Keep direct collection access, both practice modes and saved progress working on every revision.
+**Current KIS work · 23 December** · [Private development copy and checks](checks/kis01/revision/README.md). Marc authorised implementation after the audit. Work from this copy on `codex/tally-build-07`. The public F/G guest and student game remain unchanged. Check the full list below on every revision.
 
 **Play the [student game](https://christopherfi-dev.github.io/galaxy_math_quest/) first.** Use an isolated copy of [docs/index.html](docs/index.html) and a test save. Marc’s class already plays this game. The aim is to make the rooms feel like [Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and make the purpose and outcome of each maths task clearer.
 
@@ -10,9 +10,17 @@
 
 ### What every contributor must preserve
 
-- **Cards.** On iPad, **My cards** is visible beside **My ship**. A red dot marks a new reward. Keep **Open my card book**, the card reveal, copies, reasons earned and saved collection.
-- **Battles.** The Launch Bay training screen offers computer practice from arrival. With live play enabled, choose **Battle a classmate** to play someone in the room. Keep the standard 20-card deck and practice ship available before the first job. After 15 jobs the cadet can also use their own cards and fitted ship. Preserve existing friendly battles, limits and unfinished games.
-- **Exploration.** Leave surprises for the child. Preserve ordinary objects, optional discoveries, rewards and the changes a returning player can see.
+**Start here on every change.** [See the private build, proof and outstanding checks](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/revision/README.md#evidence). This list describes what must carry over. A feature counts as working only when a child can reach it, use it and come back.
+
+1. **The opening.** Earth, Project Second Home and the reason children are going. Choose a cadet, ride with Jo, name the ship, skip or resume. Returning players keep their place.
+2. **The 15 approved maths jobs.** Three each for Shield, Engine Core, Weapons, Navigation and Power. Keep the purpose clear, let the child try again, save work and help, show what changed and give credit once. Preserve all four optional teacher-confirmed activities.
+3. **Their ship.** Keep the ship name, progress, parts and stats. Let a child compare versions, see the odds, pick Standard or Lucky Draw, leave and return to the same result, fit and test all five parts.
+4. **Exploration.** Walking, doors, map, typing, ordinary objects, Bag and trying ideas. Keep optional crew stories including Pip’s approved adventure, lunch and photos. Let children discover secrets for themselves. Count the 18 original finds and six associated card rewards once each. Remember what changed.
+5. **The card collection.** Keep **My cards** visible beside **My ship**, the new-card dot, reveal, **Open my card book**, copies and reasons earned. A child can find an earned card again without help.
+6. **The entire battle system.** Start in Launch Bay with computer or classmate practice even with no jobs or cards. Both get the standard ship and 20-card practice deck. Keep practice separate from the collection. At 15 jobs offer personal cards and fitted ship stats too. Keep invitations, friendly matches when either player qualifies, unfinished games, reconnecting and computer takeover.
+7. **Battle limits.** Share the same count across both modes. Start with three. Earn one per three different jobs and finds combined, one per completed quest and one per two belt passes. Keep the existing spend, refund and extra battle rules. Never double-charge after a return.
+8. **The journey beyond KIS.** Choose to stay or fly, see the warning before the timed belt, travel to Voltara and later worlds, return to the station and report home. Carry the ship, collection and discoveries along.
+9. **Reading and classroom use.** Preserve reading time, directions, word book, zoom, narration, sound, reduced motion and usable touch controls in both orientations. Protect separate cadets, partial and completed saves, classroom access and reconnection.
 
 **Before proposing a change**, try the same action in the student game and the trial. Record what the child sees, what works, what is missing and what survives a return. Reuse working behaviour. If the trial drops a feature, keep it on the work list until it returns or Marc decides otherwise. Only Marc changes battle rules or approves release.
 

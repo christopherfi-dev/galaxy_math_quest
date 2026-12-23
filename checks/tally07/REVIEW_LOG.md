@@ -2,7 +2,7 @@
 
 ## Open KIS problems
 
-**23 December 2026 · After the audit** · Marc authorised [private development and verification](../kis01/revision/README.md). Use its evidence for current status under the IDs below. The findings on the public F/G publication still describe that older build. No change to Marc’s approvals or the class game.
+**23 December 2026 · After the audit** · Marc authorised [private development and verification](../kis01/revision/README.md). Check the [results by feature and remaining tests](../kis01/revision/README.md#evidence) for these IDs. KIS-11 has working private computer and two-browser play. KIS-13 has all 18 finds and six associated card awards. Keep classroom verification open. The findings on the public F/G publication still describe that older build. No change to Marc’s approvals or the class game.
 
 **23 December 2026 · Conductor · [Fresh F/G audit](../kis01/archive/2026-12-23-fg-audit/README.md) · Open for Marc.** Development record `864345b4`, publication `973a4518`. Pages returned 403. Used the byte-matched publication file. [Four independent AI visits and returns](../kis01/archive/2026-12-23-fg-audit/PLAYERS.md) plus separate guided Chromium checks. [Reproduction and limits](../kis01/archive/2026-12-23-fg-audit/METHOD.md). No pupils, physical iPad, release or game change. Preserve the approvals and the existing reading time.
 

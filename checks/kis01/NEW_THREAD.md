@@ -16,7 +16,7 @@ Take over on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07
 
 All 15 maths tasks and Pip’s locker adventure have his approval. **The latest F/G revision has no verdict yet.** Marc played earlier builds. Do not infer approval from “continue”, publication or a passing test. The latest revision changes the room framing, stairs, locker detail, poster and switch, rocks, green button position, retry layout and Jo, Rae and Sam’s replies. The reading timer stays as it was.
 
-Marc’s replay starts in the Arrival Dock. He can judge the scale and grouping of the crates, the feeling of finding the stairs, Earth, Pip’s locker and the crew’s reactions. The left door goes to Shield Bay for the grates, wall fittings, screens and Rae. Does the place make him want to poke around again? His verdict on the grouping is still open. Only real student play can establish whether one discovery leads to further searching over time.
+The private root begins with cadet choice and Earth for a new player. The published F/G comparison and the private Dock shortcut start in the Arrival Dock. He can judge the scale and grouping of the crates, the feeling of finding the stairs, Earth, Pip’s locker and the crew’s reactions. The left door goes to Shield Bay for the grates, wall fittings, screens and Rae. Does the place make him want to poke around again? His verdict on the grouping is still open. Only real student play can establish whether one discovery leads to further searching over time.
 
 ## Fresh audit brief
 

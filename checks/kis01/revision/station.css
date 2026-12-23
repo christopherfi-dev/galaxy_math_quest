@@ -31,3 +31,29 @@ body.onCase:not(.task)[data-tray] #side{position:fixed;bottom:7px;left:7px;right
  body.onCase.task:has(.gmqc-bk) .console{height:65dvh!important;min-height:0!important}
  body.onCase.task:has(.gmqc-bk) #side{height:auto!important;max-height:32dvh;overflow:auto}
 }
+/* On a short landscape phone the shell already reserves a caption column.
+   Let the dock share that column so the buttons don't slide below the fold. */
+@media(orientation:landscape) and (max-height:560px) and (min-width:620px){
+ body.onCase:not(.desk) .wrap{max-width:none;padding:4px 6px}
+ body.onCase:not(.desk) .console{height:calc(100dvh - 10px)!important;min-height:0!important}
+ body.onCase:not(.desk):not(.task) .console{grid-template-columns:minmax(0,1fr) clamp(322px,42%,400px);grid-template-rows:minmax(0,1fr) 203px}
+ body.onCase:not(.desk):not(.task) .console .log{grid-column:2;grid-row:1;align-self:start;height:100%;padding:10px 12px;justify-content:flex-start}
+ body.onCase:not(.desk):not(.task):not([data-tray]) #side{
+   position:fixed;bottom:8px;right:9px;width:clamp(316px,calc(42vw - 12px),394px);
+   max-height:198px;z-index:32
+ }
+ body.onCase:not(.desk) #flightDock button{font-size:13px;padding:5px}
+ body.onCase:not(.desk) #nextLead{font-size:14px}
+ body.onCase:not(.desk) #side #tbrief .mbtn{padding-inline:9px}
+}
+body.onCase:not(.task)[data-tray] #side{background:#101f37}
+body.onCase #cards:has(#cardbook) p:has(#cardbook){display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body.onCase #cards:has(#cardbook) p:has(#cardbook) .note{order:3;flex-basis:100%}
+body.onCase.task:has(#gmqc-desk) .console>.log{display:none}
+@media(orientation:portrait){
+ body.onCase.task:has(.gmqc-bk) .console{height:calc(100dvh - 210px)!important}
+ body.onCase.task:not(.desk):has(#gmqc-desk,#trainingChoices) .console{height:calc(100dvh - 22px)!important;min-height:0!important}
+ body.onCase.task:not(.desk) .toy:has(#trainingChoices){max-height:72dvh}
+ body.onCase.task:not(.desk):has(#trainingChoices) .console>.log{display:none}
+ body.onCase.task:not(.desk) .toy:has(#trainingChoices) .story{font-size:1rem;line-height:1.25}
+}
