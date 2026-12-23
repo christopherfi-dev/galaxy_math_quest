@@ -4,6 +4,12 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## Preserve the class game · 23 December 2026
+
+“There is a standard deck that people can use that are not their own cards when they do the practice battles. It already exists.”
+
+Marc wants the working parts of the current KIS sketch carried forward. The [earlier plan](../archive/2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) separated practice, personal cards, ship stats and classmate battles. The shorter roadmap lost that detail. Keep all four visible [in the current plan](../ROADMAP.md#keep-the-class-game-working). Check the class game before describing a feature to children or proposing a replacement. Only Marc decides changes to battle rules. Jo introducing battles on the shuttle and sharing the Launch desk with the star chart are suggestions awaiting his decision.
+
 ## Writing for Grade 3 readers
 
 **Marc’s newest direction · 22 December 2026.** This overrides older guidance to simplify game writing for English learners or keep every sentence short.

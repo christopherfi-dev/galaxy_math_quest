@@ -30,6 +30,8 @@ Earlier conversations are saved in checks/kis01/direction/CONVERSATION.md and ch
 
 The introduction to the game. Earth needs children because they imagine things adults miss. The child is given a ship to rebuild. They earn five parts by proving they can fly, protect and repair it with no adults to help. The tasks show Grade 3 foundation skills. Cards and battles with classmates are what my students love most. It must feel like the same game as Tally.
 
+**Keep what works in the class game.** Read [the active carryover checks](ROADMAP.md#keep-the-class-game-working) before changing a feature or describing it in dialogue. Keep practice from the start with the existing standard deck, personal cards after 15 tasks, fitted ship stats and classmate battles. The guest trial still needs battle access. Marc decides the rules.
+
 **Already done. Do not rebuild it.**
 
 - Tally's walking, doors, menu and Bag

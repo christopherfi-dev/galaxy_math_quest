@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · Keep the existing battles
+
+Marc clarified the role of the standard deck. Restored the [archived checks](2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) to the [current roadmap](../ROADMAP.md#keep-the-class-game-working). [KIS-11](../../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles) · [Offline test](2026-12-23-battle-entry/check.py) · [Results](2026-12-23-battle-entry/result.txt) · [Training screen](2026-12-23-battle-entry/training.jpg) · [Round one](2026-12-23-battle-entry/practice.jpg). No game or account changes.
+
 ## 23 December 2026 · Who needs a story
 
 After [5909ac1c](https://github.com/christopherfi-dev/galaxy_math_quest/commit/5909ac1c8ebafc6d085599e2d1878534fdfb4b6f) Marc [asked about the cast](../direction/README.md#who-needs-a-story--23-december-2026). [Suggested scope](../ROADMAP.md#who-needs-a-story) counts nine people in the station and Tess in the trial. Lou connects the two through the sound in the pipe. No game or release changes.

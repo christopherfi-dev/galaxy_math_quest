@@ -2,6 +2,21 @@
 
 [Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
+## Keep the class game working
+
+**Standing priority, including before writing Jo’s welcome.** Compare the feature being worked on with the student game first. Record what works there, what the trial can do and what still needs checking. Reuse working systems. Flag any proposed loss or rule change for Marc. [His direction](direction/README.md#preserve-the-class-game--23-december-2026) · [Original checks](archive/2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) · [Evidence and remaining work](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles).
+
+| What to keep | What to prove in the new KIS before calling it ready |
+| --- | --- |
+| Practice from arrival | With zero tasks and zero owned cards, play with the existing 20-card practice deck and standard ship. Both sides use them. Keep these cards out of the child’s collection. |
+| Personal cards | Keep every award, animation, card and save. Check the personal deck stays locked through 14 tasks and opens at 15. Keep practice available. |
+| Ship | Check the name and all five fitted versions supply the right health and attack values. Keep the equipment and deck separate. |
+| Classmates | With isolated test accounts, check live practice, friendly with one or both qualified, live disabled, leaving and reconnecting. A guest trial cannot prove these. |
+
+Keep the existing shared battle count, ways to earn more and unfinished battles. Check both computer and classmate use. The current guest Launch Bay has the star chart, radio and Nia’s cannons. Protect all three. Battle access is still missing there. Do not promise it in dialogue until it works.
+
+**Also carry forward from the same plan** · Check the option to stay after fitting all five parts, the timed belt warning and the trip to Voltara and back. Before any migration, check completed and partial saves, separate cadets, rejoining on another device, classroom alternatives and accessibility using test data. Keep [older finds and optional stories](archive/2026-12-22-repairs/ROADMAP.md#3-finish-the-day-and-the-next-morning-return) in view as rooms change. These are checks to keep, not approval to change the class game.
+
 ## Already built
 
 Tally’s controls, opening, nine rooms, three hidden places, crew and optional stories, painted Dining Hall, 15 playable tasks and a Grade 3 rewrite. Shield, Engine and Weapons award nine battle cards and three parts to fit at the dock. Two secrets give cards. All three Navigation tasks give cards. Sal offers the Navigator after three. All three Power tasks award cards. Lamp Bot offers a Power Module after three. All five parts can be fitted at the orange ship.
