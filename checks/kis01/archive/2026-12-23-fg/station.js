@@ -46,7 +46,7 @@ function supplyOptions(id){
 // A small collection of ordinary objects. They are not clues or card sources.
 const belongings={
   pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
-  button:['shield','Green button','It’s a green button. A tiny chip is missing from the rim, but all four holes are still there.',2,1037,837,72,51,1000,747],
+  button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1037,837,72,51,1000,747],
   cap:['dock','Woolly hat','It’s an orange woolly hat. It feels soft, and the brim is still folded up.',3,615,202,86,76,635,665],
   ball:['tunnel','Blue ball','A cream stripe runs around a blue ball. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
   spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,712,724,116,102,849,802],
@@ -66,9 +66,10 @@ function placeObjects(plan){
    r.blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
    r.furniture.push([x,y,x+w,y+h]);
  };
+ block(dock,445,430,384,102);
  for(const [id,x,y,w,h,a,b] of supplyPlaces){
    dock.spots.push({id,name:stock[id][0],text:'A supply crate.',box:[x,y,x+w,y+h],stand:[a,b],face:y<500?'back':'front'});
-   if(y>700)block(dock,x,y+25,w,h-25);
+
  }
  for(const [id,[rid,title,text,i,x,y,w,h,a,b]] of Object.entries({...belongings,...fixtures})){
    const r=plan.rooms[destination(rid)];
@@ -92,7 +93,9 @@ function drawLoose(id,place){
    if(rid!==id||s.taken[key])continue;
    const tile=(belongings[key]?'F4_':'F3_')+i;
    place(key,x,y,w,h,key==='shelf'?409:key==='cap'?457:y+h,
-      (key==='hooks'?'':shade)+stamp(tile,0,0,100,100,w/h));
+      key==='button'?'<g transform="translate(0 33) scale(1 .65)">'+
+        '<ellipse cx="50" cy="57" rx="37" ry="49" fill="#172f29" opacity=".62"/>'+stamp(tile,0,0,100,100,w/h)+'</g>':
+        (key==='hooks'?'':shade)+stamp(tile,0,0,100,100,w/h));
  }
  if(id==='dock'){
    for(const [key,x,y,w,h] of supplyPlaces){
@@ -123,7 +126,7 @@ function drainView(deep,closer){
  const base=deep?'G4_6':'G4_5';
  const h=100*roomArt.sizes[base][1]/roomArt.sizes[base][0];
  const item=deep?stamp('A2_3',39,38,24,23):stamp('A2_2',27,13,46,35);
- const bars=deep?[10,18,27,36,50,61]:[8,13,22,29,36,43,50];
+ const bars=deep?[10,18,27,36,50,61]:[7,12,25,32,39,46,53];
  const cover=bars.map(y=>{
    const edge=deep?15-y*.134:16.4-y*.151;
    const bar='M'+edge+' '+y+'H'+(100-edge);
@@ -142,7 +145,7 @@ function inspectDrain(id){
  const deep=id==='well', lifted=deep?s.raised:s.up;
  if(lifted)return present(()=>touch(id));
  const look=closer=>{
-   say(closer?(deep?'There’s a tiny cup cut into the top of the steel key.':'The card is plastic. The clip holding it is made of steel.'):
+   say(closer?(deep?'You spot a tiny trophy shape at the top of the steel key.':'The card is plastic. The clip holding it is made of steel.'):
      (deep?'You peer through the grate. A little steel key lies at the bottom, far beyond your reach.':'You crouch beside the grate. A plastic card hangs from a clip just under the bars.'),
      closer?[leave]:[['Look closer',()=>look(true)],leave]);
    drainView(deep,closer);

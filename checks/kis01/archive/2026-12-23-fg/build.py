@@ -53,7 +53,7 @@ once("if(p.id==='samples'&&selected){","if(selected&&(Object.hasOwn(stock,p.id)|
 once("tSay('You put it back in your bag. The crate is just as you found it.');","tSay('You put it back in your bag.');")
 once("   if(!selected&&tryObject(p))return true;","""   if(!selected&&['grate','well'].includes(p.id)){inspectDrain(p.id);return true}
    if(!selected&&tryObject(p))return true;""")
-once(" if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';"," if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';\n     if(key==='stack')continue;")
+once(" if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';"," if(id==='dock' && (key==='calib'||key==='jo'))p.face='right';\n     if(key==='poster')p.face='left';\n     if(key==='stack')continue;")
 once("dock_tunnel:s.moved?'steps':'crate on the floor'","dock_tunnel:s.moved?'steps':stock.dock_tunnel[0]")
 once("p.words=s.moved?['stairs']:['crate','loose crate'];","p.words=s.moved?['stairs']:[];")
 once("name:'crate on the floor',words:['crate']","name:'first floor crate',words:[]")
@@ -103,7 +103,7 @@ once("   if(p.id==='dock_tunnel')p.words=s.moved?['stairs']:[];","""   if(p.id==
 once("return [[x,y,x+w,y+h],[sx,sy],[990,656],'left']","return [[x,y,x+w,y+h+42],[sx,sy],[811,612],'front']")
 # The Dock is already painted with open arches. Keep Tally's passage
 # crossing. Only a closed, painted door should split into sliding leaves.
-once("if(dx && spot.exit.passage && id!=='mess')","if(dx && spot.exit.passage && id!=='mess' && id!=='dock')")
+once("if(dx && spot.exit.passage && id!=='mess')","if(dx && spot.exit.passage && !['mess','dock','shield'].includes(id))")
 once("if(dir==='north'){\n       r.doors","if(dir==='north'&&id!=='dock'){\n       r.doors")
 before("     if(dir==='south'&&!gates[edge.id])","""     if(id==='dock'){
        if(dir==='north')spot.box=[840,294,1158,480];
@@ -117,25 +117,51 @@ before("     if(dir==='south'&&!gates[edge.id])","""     if(id==='dock'){
        }
      }""")
 # Match G1's two recessed back panels. Leave the doorway clear.
-once('battle:[391,178,257,219,570,554],poster:[676,177,146,216,739,530]', 'battle:[535,179,234,208,570,554],poster:[299,206,106,148,584,530]')
-once('grid:[1172,168,379,231,1380,550]', 'grid:[1230,179,234,208,1380,550]')
+once('battle:[391,178,257,219,570,554],poster:[676,177,146,216,739,530]', 'battle:[535,179,234,208,502,636],poster:[299,206,106,148,441,580]')
+once('grid:[1172,168,379,231,1380,550]', 'grid:[1230,179,234,208,1490,634]')
 once('box:right?[1668,186,1984,608]:[16,186,332,608]',"box:room==='shield'?[30,161,290,624]:right?[1668,186,1984,608]:[16,186,332,608]")
 once(" if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);", """ if(id==='earth')return ['That blue curve beyond the glass is Earth. You can see the clouds from here.',{'Look closer':lookHome}];
  if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);""")
 once('||belongings[p.id]||fixtures[p.id]',"||belongings[p.id]||fixtures[p.id]||p.id==='earth'")
+once("grate:[492,740,245,119,825,825]", "grate:[492,740,245,119,920,825]")
+# Let the child see what they are about to pocket, including on a small screen.
+once(" else tSay(reply||line,[...buttons,['Leave',()=>{}]]);", """ else {
+   tSay(reply||line,[...buttons,['Leave',()=>{}]]);
+   const item=belongings[p.id];
+   if(item&&READ.open&&!reply){
+     const still=new Image();
+     still.src=roomArt['F4_'+item[3]];
+     still.className='pocketPicture';
+     still.alt=item[1];
+     document.getElementById('cardtext').prepend(still);
+   }
+ }""")
 once("id==='shield'?640:id==='power'", "id==='shield'?716:id==='power'")
 once("wing:[1331,759,120,91,1040,819],dockvent:[389,90,160,122,525,532]","wing:[1357,757,101,76,985,808],dockvent:[451,94,155,110,529,621]")
 once("locker:[386,218,155,214,585,550]","locker:[454,221,146,235,531,645]")
 once("calib:[1160,597,456,308,1040,819]","calib:[1062,549,676,396,985,808]")
 once("1558,589],[1384,589","1558,558],[1412,558")
 once("layout.dock.loose[2]-12","layout.dock.loose[2]-10")
-once("spec.layout=4;","""spec.layout=5;
+# Join the entire front row to the sill, including after the slide.
+once('const left=s.moved?crateLeft:x, top=y+10, right=x+w, bottom=y+h+2;',
+     'const left=(s.moved?crateLeft:x)-14, top=y-27, right=918, bottom=1004;')
+once("Rocks are heading for a little ship on the screen.","Each orange dot is a rock heading for a little ship. Can you protect it?")
+once("Click! You hear a low hum somewhere far away.", "Click! Somewhere beyond this room, a light flickers on.")
+once("You lift the poster. There’s a switch underneath!", "You fold up the poster. There’s a switch underneath!")
+once("'<g class=\"arm\">'+rect(83", "'<g transform=\"translate(9 6)\"><g class=\"arm\">'+rect(83")
+once("at(74,57,.23,nut)+'</svg>'", "at(74,57,.23,nut)+'</g></svg>'")
+once("spec.layout=4;","""spec.layout=6;
    const arrival=spec.rooms.ks_dock;
    // Keep the same cadet, finds and cards. Only move feet or dropped
    // things that are now inside the enlarged hull or the new row.
    arrival.formerFloor=[1,2,3,4].flatMap(from=>[
      [1008,625,1780,960],[s.moved?165:299,814,939,980],[1195,475,1330,535]
-   ].map(box=>({from,box,feet:[978,716],drop:[972,778]})));""")
+   ].map(box=>({from,box,feet:[978,716],drop:[972,778]})));
+   for(const from of [1,2,3,4,5]){
+     for(const box of [[406,420,860,539],[s.moved?148:285,799,970,1010]]){
+       arrival.formerFloor.push({from,box,feet:[978,716],drop:[972,778]});
+     }
+   }""")
 between("     // Both older layouts", "   if(id==='survey')block", """     block(1050,639,684,302);
      block(1224,481,73,45);
      r.depth={yBack:430,hBack:163,yFront:990,hFront:252};
@@ -172,7 +198,7 @@ once(" if(shieldCourse.count()===3)return shieldReport();",""" if(shieldCourse.c
 once('Someone scratched “Pip” above the keypad.', 'Someone scratched “Pip” above the number pad.')
 once('   if(roomArt.sizes && !READ.open && !SAYQ.length){lines.length=0;drawLog()}','''   if(roomArt.sizes && !READ.open && !SAYQ.length){
      lines.length=0;
-     if(local(rid)==='shield')lines.push({text:'Tiny lights blink on the screens. A low hum makes the floor buzz under your boots.'});
+     if(local(rid)==='shield')lines.push({text:'Orange dots glow on one screen. Rows of blue lights shine on the other.'});
      drawLog();
    }''')
 once("say('You leave it here. You can come back for it.')","say('You leave the '+name+' here. You can come back for it.')")

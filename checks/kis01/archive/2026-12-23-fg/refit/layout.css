@@ -50,3 +50,15 @@ body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
 #stageview .invgrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr))}
 #stageview .invcard {min-width:0}
 #stageview .invn {overflow-wrap:anywhere}
+/* The paper's far edge recedes with the wall above the blue skirting. */
+.fixture[data-prop="poster"]:has([data-tile="G4_1"]) {
+  transform-origin:0 0;
+  transform:matrix3d(1.25,.165,0,.0032, .04,1,0,0, 0,0,1,0, 0,0,0,1);
+}
+body:has(#closeLook[open] [role="img"]) .console>.log > * {visibility:hidden}
+#cardtext .pocketPicture {
+  float:right; width:clamp(64px,18vw,90px); height:clamp(64px,18vw,90px);
+  object-fit:contain; margin:0 0 5px 12px;
+}
+#cardtext:has(.pocketPicture) {display:flow-root}
+body:has(#roomReading[open] .pocketPicture) #side {visibility:hidden}

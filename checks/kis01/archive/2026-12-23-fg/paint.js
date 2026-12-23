@@ -20,9 +20,10 @@ function paintFG(id,key,place,x,y,w,h){
    case 'poster':{
      if(!s.turned&&!s.light){
        // Tuck the whole sheet onto the left wall, short of the corner.
-       place(key,x,y,w,h,420,'<g transform="matrix(.93 -.14 .045 1 0 6)">'+stamp('G4_1',0,0,100,100,w/h)+'</g>');
+       place(key,x,y,w,h,420,stamp('G4_1',0,0,100,100,w/h));
        return true;
      }
+     place('poster-fold',x,y,w,42,420,'<svg width="100" height="100" viewBox="0 0 100 30" preserveAspectRatio="none" overflow="hidden">'+stamp('G4_1',0,0,100,132,1)+'</svg>'+path('M1 90L95 85L94 98L2 100Z','#f4eedc','#423956',1));
      const rocker=stamp('G4_2',0,0,100,100);
      place('poster',x+22,y+42,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
      return true;
@@ -60,6 +61,7 @@ function drawFittings(id,place){
    place('shield-display',0,0,2000,1125,392,'<svg viewBox="0 0 2000 1125" width="100" height="100" preserveAspectRatio="none">'+panel+'</svg>');
  }
  if(id!=='dock')return;
+ place('glass',864,128,272,175,30,'<g fill="#effaff" opacity=".19"><path d="M28 0H38L6 69H0V60Z M41 0H44L12 69H9Z M89 0H94L63 69H58Z"/></g>');
  place('wing',1366,762,81,56,925,'<g transform="rotate(6 50 50)">'+stamp(s.wingOpen?'F2_5':'F2_4',0,0,100,100,124/91)+
     (s.wingOpen&&!s.taken.wrench?stamp('C5_3',15,10,70,77,124/91):'')+'</g>');
  place('dockvent',458,104,142,88,406,stamp(s.ventOpen?'F3_2':'F3_1',0,0,100,100,157/98)+

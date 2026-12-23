@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 html = here/'Station.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'link':(390,614),'home':(390,660),'case':(1024,768),'travel':(768,1024),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
+                 'link':(390,614),'home':(390,660),'paths':(1024,768),'old':(390,660),'case':(1024,768),'travel':(768,1024),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/fg/index.html'
@@ -124,6 +124,28 @@ with sync_playwright() as pw:
             delay(115)
         raise AssertionError('Reveal did not close')
     try:
+        if mode=='old':
+            assert local
+            p.goto('http://127.0.0.1:4188/v5.html',timeout=120000)
+            delay(1150)
+            check('S.tally.layout===5')
+            tap('cap')
+            choose('Take')
+            read()
+            before=e('[rehearsal.story.pipNumber,S.secrets]')
+            # Walk right against the old wall where boots could overlap a box.
+            e('rehearsal.engine.walkTo(740,452,()=>save())')
+            wait()
+            print('Before',e('[S.tally.x,S.tally.y]'))
+            save('behind')
+            p.goto(url,timeout=120000)
+            delay(1300)
+            check('S.tally.layout===6 && S.tally.y>535 && rehearsal.story.taken.cap')
+            assert before==e('[rehearsal.story.pipNumber,S.secrets]')
+            save('clear')
+            reload()
+            print('PASS old save on new floor')
+            sys.exit(0)
         if mode=='resume':
             assert local
             p.goto('http://127.0.0.1:4188/before.html',timeout=120000)
@@ -141,7 +163,7 @@ with sync_playwright() as pw:
             print('Original guest',before[:2])
             p.goto(url,timeout=120000)
             delay(1300)
-            check('S.tally.layout===5 && rehearsal.story.moved && rehearsal.story.taken.cap')
+            check('S.tally.layout===6 && rehearsal.story.moved && rehearsal.story.taken.cap')
             assert before[2:]==e('[rehearsal.story.pipNumber,S.secrets]')
             check('rehearsal.story.pocket.includes("cap") && S.tally.x<1050')
             save('restored')
@@ -159,6 +181,40 @@ with sync_playwright() as pw:
         save('arrival')
         def menu():
             choices('Push','Open','Take','Leave')
+        if mode=='paths':
+            for moved in (False,True):
+                check("""(()=>{
+                    const engine=rehearsal.engine,room=engine.ROOMS.ks_dock;
+                    for(let x=460;x<824;x+=4)for(let y=450;y<530;y+=4)
+                      if(engine.walkable(room,x,y))return false;
+                    for(let x=rehearsal.story.moved?202:342;x<900;x+=4)for(let y=820;y<997;y+=4)
+                      if(engine.walkable(room,x,y))return false;
+                    return true;
+                })()""")
+                print('Both footprints kept clear, moved',moved)
+                if not moved:
+                    tap('supply_a')
+                    save('back')
+                    choose('Leave')
+                    tap('supply_g')
+                    save('front')
+                    choose('Leave')
+                    tap('dock_tunnel')
+                    choose('Push')
+                    choose('Leave')
+                    reload()
+            exits('shield')
+            choose('Zoom +')
+            delay(700)
+            for key in ('battle','grid','poster'):
+                # Pan with the avatar, then inspect from the ordinary walk-up point.
+                e("act("+repr('look at '+e("rehearsal.world.here('"+key+"').name"))+")")
+                wait()
+                print(key,line())
+                assert line()
+                save(key)
+                choose('Leave')
+            print('PASS approaches')
         if mode in ('home','case','travel'):
             def closeup():
                 p.locator('dialog[open] [role=img]').wait_for(state='visible',timeout=4000)
@@ -175,6 +231,7 @@ with sync_playwright() as pw:
                 tap('cap')
                 print(line())
                 assert 'woolly hat' in line()
+                check('document.querySelector(".pocketPicture").naturalWidth>0')
                 save('hat')
                 choose('Take')
                 read()
@@ -189,6 +246,7 @@ with sync_playwright() as pw:
             tap('button')
             print(line())
             assert 'green button' in line()
+            check('document.querySelector(".pocketPicture").naturalWidth>0')
             save('button')
             choose('Take')
             read()
@@ -212,6 +270,7 @@ with sync_playwright() as pw:
             reload()
             tap('display_shield')
             save('exhibit')
+            assert p.get_by_role('button',name='Back to bay',exact=True).is_visible()
             print('PASS illustrations, fitting, switch and names')
         if mode=='fittings':
             for command,phrase in [('look behind lower left crate','cheek'),('look behind first floor crate','cheek'),('look under upper right crate','underneath'),('look under third floor crate','knees')]:
