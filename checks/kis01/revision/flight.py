@@ -29,7 +29,7 @@ if (S.mode === 'star')""")
   if(!S.kisHome||!kisTab.current())return;
   tidy();flyStop();
   // Write one complete return checkpoint. Keep flight saves guarded until navigation.
-  const home={...S,mode:'tally',tally:S.kisHome,kisAway:S.tally,at:'station',t:Date.now()};
+  const home={...S,kisDocked:true,mode:'tally',tally:S.kisHome,kisAway:S.tally,at:'station',t:Date.now()};
   delete home.kisHome;
   delete home.fly;
   const raw=JSON.stringify(home);

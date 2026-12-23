@@ -1,6 +1,8 @@
 # Private KIS development
 
-**Dialogue awaiting Marc’s review** · [Original and private wording by scene](dialogue/README.md) · [Phone PDF](dialogue/Dialogue.pdf). This comparison covers F/G through 5712cb22. Preserve the dialogue while technical fixes continue. Show Marc any proposed wording and timing changes first.
+**[Six approved changes and classroom comparisons](review/README.md)** · [Phone PDF](review/KIS.pdf). The first backup, Jo’s explanation, practice crew, classroom Firefly call, return to KIS and Rae’s opening are in this private build. Keep the returning pilot, rusty drone, Pip’s engine offer, cargo directions and word book as they are. Star Map, Target Practice and Power Allocation are unchanged. Wait for Marc’s words for both rescued pilots before changing the sequence. Each pilot will speak before the task count and card.
+
+[Previous full dialogue list](dialogue/README.md) · [Previous PDF](dialogue/Dialogue.pdf). This covers F/G through 5712cb22. The remaining dialogue awaits Marc’s playthrough. Show him the old and proposed words first.
 
 **23 December 2026.** Marc authorised fixing the audit findings and restoring features used by his class. The [student client](../../../docs/index.html) defines how the features work. The [F/G comparison](../archive/2026-12-23-student/README.md) shows what was missing. Work in this directory. Keep the [regression checklist](../ROADMAP.md#keep-the-class-game-working) with each change. The student game, accounts and published test stay untouched.
 
@@ -38,7 +40,7 @@ Open the local server on port 3000. Use two separate browser profiles for two an
 | Find a card again | [My cards and dot](evidence/phone-new.jpg) · [book](evidence/tablet-book.jpg) · [what it does and why it was earned](evidence/phone-detail.jpg) · [rotating a phone and returning](evidence/phone.txt). |
 | Play the computer | [Training screen](evidence/battle-bay.jpg) or the flight desk in Launch Bay, typing `battle` or following the link from My cards. [Resume](evidence/battle-resume.jpg) and [finish](evidence/battle-result.jpg). [One debit, no free collection cards](evidence/battle.txt). [14 jobs](evidence/qualified-fourteen.jpg) and [15 jobs](evidence/qualified-fifteen.jpg) tested with synthetic past work. [Cards and part stats](evidence/qualified.txt). |
 | Battle another player | [Two separate browsers](classmates-tests/README.md) completed a practice match, then tested a friendly between a fitted ship and a beginner. Rejoined the same match, then left for computer takeover. [Extra cases](evidence/protocol.txt) include both personal decks, cancellations, refunds and earning more battles. |
-| Leave and return | [Stay or launch](evidence/flight-warning.jpg), resume the flight, [start the timed belt](evidence/flight-belt.jpg), earn a card, [land on Voltara](evidence/flight-voltara.jpg), [return to KIS](evidence/flight-returned.jpg) with ship, discoveries, Bag and collection [checked](evidence/flight.txt). |
+| Leave and return | [Stay or launch](evidence/flight-warning.jpg), resume the flight, [start the timed belt](evidence/flight-belt.jpg), earn a card, [land on Voltara](evidence/flight-voltara.jpg), [return to KIS](review/flight-returned.jpg) or [return after all 18 finds](review/complete-returned.jpg) with ship, discoveries, Bag and collection [checked](evidence/flight.txt). |
 | Classroom alternatives | The four [optional activities](hands-on.js) use the existing `?real` switch. Screen work is the default. [Synthetic confirmations](evidence/classroom.txt) checked rejected input, leaving, credit, cards and reload. The test sets prior access to the lift. The revised lift also tolerates a cleared gate without an old list of crates. |
 | Reading and controls | [Word book](evidence/reading-words.jpg) · [actions](evidence/reading-actions.jpg) · [zoom, music and sound switches](evidence/reading.txt). Carry over the student vocabulary and use the current job descriptions. |
 
@@ -55,7 +57,7 @@ Run the server above and use a second terminal with Python Playwright and Chromi
 
 ```sh
 out=$(mktemp -d)
-for route in intro phone book tablet reading classroom battle qualified flight
+for route in intro phone book tablet reading classroom battle qualified flight complete rae mechanic practice stories
 do
   python3 -B verify.py "$route" --port 3000 --out "$out" || exit 1
 done

@@ -61,7 +61,6 @@ def restore(html):
    'All five parts are fitted! You can stay here or fly from Launch Bay.';""")
     patch('function save() { if(!kisTab.current())return;', 'function save() { if(S?.kisHome||!kisTab.current())return;')
     patch('<p class="eyebrow">Launch Bay · training screen</p><h3>Practice battles</h3>', '<p class="eyebrow" id="trainingChoices" data-top>Launch Bay · training screen</p><h3>Practice battles</h3>')
-    patch("The station's training crew flies a practice ship against you.", "Play against the computer. It flies a practice ship.")
     patch('  if (half) h += `<p>Your last battle', '''  if (own) h += batShip() ? '<p class="note">With your own cards, you fly ' + esc(S.ship || 'your ship') + ' with all five fitted parts.</p>' :
     '<p class="note">Finish fitting all five parts at the Dock to fly your ship in battle.</p>';
   if (half) h += `<p>Your last battle''')
@@ -106,7 +105,18 @@ const trainingPack={
 if(S.kisHome)location.replace('flight.html'+(REALON.on?'?real':''));
 if (S.mode === 'star')""")
     patch('const rehearsal=(function(giveCard,storeShip){','const rehearsal=S.kisHome?null:(function(giveCard,storeShip){')
-    patch('})(card,save);kisBegin();', '})(card,save);if(rehearsal)kisBegin();')
+    patch('})(card,save);kisBegin();', '''})(card,save);
+if(rehearsal){
+  kisBegin();
+  // The flight client sets this flag only on a completed return. Consume it
+  // after reconciling the station finds, without repeating on normal loads.
+  if(S.kisDocked && kisTab.current()){
+    delete S.kisDocked;
+    save();
+    tSay('You dock at the KIS Station. Everything is as you left it.'+
+      (stationLeft()?' Some secrets may still be hidden here.':''),[['OK',()=>{}]]);
+  }
+}''')
     patch("  { const cb = $('cardbook'); if (cb) cb.onclick = cardsBook; }", """  { const cb = $('cardbook'); if (cb) cb.onclick = cardsBook; }
   const train=document.createElement('button');
   train.type='button';train.className='btn quiet';train.id='walkBattle';

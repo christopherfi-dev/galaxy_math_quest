@@ -1,0 +1,110 @@
+stories 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+starmap Pip calls on the radio. “Each star adds heat to the engine. Let’s test the cooling pipes on three practice flights. Stay at 40 heat points or less.”
+target Nia says, “My model turns if one cannon pushes harder. Can you hit the lights and share 32 to 40 power points equally?”
+alloc The big batteries won’t fit these robots. Can you swap them for smaller ones with the same power?
+PASS stories
+classroom 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+Classroom confirmation calib
+Classroom confirmation starmap
+Classroom confirmation target
+Classroom confirmation alloc
+PASS classroom
+practice 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+The station's training crew flies a practice ship against you.
+PASS practice
+flight 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+You dock at the KIS Station. Everything is as you left it. Some secrets may still be hidden here.
+Stay, flight, resumed flight, ten correct sums, new card, Voltara, return and saved pilot passed
+PASS flight
+complete 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+You dock at the KIS Station. Everything is as you left it.
+Stay, flight, resumed flight, ten correct sums, new card, Voltara, return and saved pilot passed
+PASS complete
+rae 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+first Coach Rae says, “A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?” ['The little ship', 'The mechanic', 'What are those pictures?', 'Leave']
+rocks Coach Rae says, “You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?” ['The mechanic', 'What are those pictures?', 'Leave']
+both Coach Rae says, “You helped both crews here! A pilot just called Jo. Go through the door on the right and ask her about the Firefly.” ['What are those pictures?', 'Leave']
+started Coach Rae says, “Both ships here are safe. The Firefly still needs you! You can finish that repair on Jo’s monitor in the Arrival Dock.” ['What are those pictures?', 'Leave']
+PASS rae
+mechanic 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+grid Coach Rae says, “The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?” ['The little ship', 'What are those pictures?', 'Leave']
+PASS mechanic
+reading 1024 768 76a5fc49db7fe638dae86d533e6284f13f506c545a5df6214476e4991a01278e
+Word book My word book
+equal groups
+You shared cells into equal groups, at the energy grid.
+count
+You counted sockets by shape to fit the engine plugs.
+bar graph
+You made a bar graph to find the hottest pipe.
+odd and even
+You used odd and even numbers to aim the practice cannons.
++
+sum
+You found the sum, at the cargo scale.
+coordinates
+You used coordinates to follow Scout’s photos.
+difference
+You found the difference, at the fuel gauge.
+place value
+You used place value, at the circuit board.
+regroup
+You regrouped hundreds, tens and ones to keep the air moving.
+Close
+Zoom, sound and music switches, word book and action tray checked
+PASS reading
+Checking jo
+tap jo
+button How can I help?
+“You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.”
+button Help the Firefly
+Jo says, “See the glowing screen beside me? When you’re ready, tap the little spaceship to talk to the pilot.”
+The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”
+PASS jo
+Checking resume
+tap rescue_monitor
+“You fixed the shield! How much more energy do we need for full power?”
+button Continue repair
+PASS resume
+Checking labels
+Cadet Sam says, “I still feel like I’m flying!”
+button Leave
+tap dock_shield
+Coach Rae says, “A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?”
+button The little ship
+“See the rocks on the left screen? The pilot can see them coming. Can you get the shield ready in time?”
+PASS labels
+Checking pip
+tap dock_mess
+tap mess_engine
+Pip says, “Three jobs done! You earned your Engine Core!”
+button Need a hand?
+Pip says, “I have to watch the engines. My key card for the tool cupboard is in the moon locker at the Arrival Dock. Can you get it for me?”
+button Leave
+Pip says, “Three jobs done! You earned your Engine Core!”
+button About your key card…
+Pip says, “You’ve already opened my moon locker! My key card is still on the shelf at the Arrival Dock. Can you bring it to me?”
+button Leave
+Pip says, “Three jobs done! You earned your Engine Core!”
+button I found your key card
+Pip says, “That’s my key card! Can I have it back? I need to open the tool cupboard.”
+button Leave
+Pip says, “Three jobs done! You earned your Engine Core!”
+button Leave
+PASS pip
+Checking grid
+tap dock_shield
+tap grid
+button Try it
+button 2
+button 4
+button Check total
+button Enter a number
+button 8
+button Check plan
+button 2
+button Start backup
+button Back to Shield Bay
+PASS grid

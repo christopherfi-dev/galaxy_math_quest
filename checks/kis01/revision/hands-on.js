@@ -9,7 +9,7 @@ function classroomWork(spot){
    return true;
  }
  const course=({calib:shieldCourse,starmap:engineCourse,target:weaponsCourse,alloc:powerCourse})[id];
- startSlip(id,()=>{
+ const showInstructions=()=>startSlip(id,()=>{
    if(!kisTab.current()||widget?.id!==id||S.done[id])return;
    closeToy();
    (S.kisClasswork??={})[id]=true;
@@ -18,5 +18,7 @@ function classroomWork(spot){
    drawStatus();
    announceAward();
  });
+ if(id==='calib')tSay(fireflyCall,[['OK',showInstructions]]);
+ else showInstructions();
  return true;
 }

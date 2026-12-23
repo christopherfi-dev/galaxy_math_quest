@@ -125,7 +125,7 @@ class Visit:
         self.choose("Leave")
         self.go("shield")
         self.body(tag)
-        self.choose("Can I help?")
+        self.read("Coach Rae says, “A little ship")
         self.choose("The little ship")
         self.read("shield ready")
 
@@ -153,7 +153,7 @@ class Visit:
     def jo(self):
         self.tap("jo")
         self.choose("How can I help?")
-        self.read("home")
+        self.read("“You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.”")
         self.choose("Help the Firefly")
         self.read("spaceship")
         assert self.e("READ.open && document.querySelector('#cardok').disabled")
@@ -226,7 +226,8 @@ class Visit:
         self.choose("Take")
         if self.e("READ.open"): self.p.tap("#cardok")
         self.gift("string")
-        self.use("magnet")
+        self.p.tap("#packBtn")
+        self.p.tap('[data-inv="kis:magnet"]')
         self.choose("Join with…")
         self.choose("String")
         self.choose("Use")
@@ -291,7 +292,7 @@ class Visit:
         self.choose("Start backup")
         self.photo("credit")
         assert self.e("S.done.grid&&rehearsal.story.shieldPractice.grid.step===3&&rehearsal.story.shieldPractice.grid.job===0")
-        assert "Energy Grid complete" in self.p.locator(".eg").inner_text()
+        assert "“The shield held! I can fix D now.”" in self.p.locator(".eg").inner_text()
         self.choose("Back to Shield Bay")
         assert self.e("S.done.grid && S.cards.filter(c=>c.task==='grid').length===1")
 

@@ -10337,7 +10337,7 @@ function batNeed(q4) { const need = BAT_COST - q4, qs = k => `${k} quarter${k ==
 function batPanel(note) { const left = batLeft(), half = batHalf(), hOwn = batHalf('own'), hPr = batHalf('practice'), q4 = S.q4 || 0, cost = `${fmtQ(BAT_COST)} ${qWord(BAT_COST)}`, out = '<button class="btn quiet" type="button" id="leave">Leave</button>';
   widget = { kind: 'trainer' };
   const own = batOwnOk(), n15 = 15 - tasksDone();
-  let h = `<p class="eyebrow" id="trainingChoices" data-top>Launch Bay · training screen</p><h3>Practice battles</h3><p class="story">Play against the computer. It flies a practice ship. ${own ? 'Battle with the practice deck, the same 20 cards for everyone, or with your own cards.' : 'Battle with the practice deck: the same 20 cards for everyone.'}</p><p class="q">${batWords(left)}</p>`;
+  let h = `<p class="eyebrow" id="trainingChoices" data-top>Launch Bay · training screen</p><h3>Practice battles</h3><p class="story">The station's training crew flies a practice ship against you. ${own ? 'Battle with the practice deck, the same 20 cards for everyone, or with your own cards.' : 'Battle with the practice deck: the same 20 cards for everyone.'}</p><p class="q">${batWords(left)}</p>`;
   if (own) h += batShip() ? '<p class="note">With your own cards, you fly ' + esc(S.ship || 'your ship') + ' with all five fitted parts.</p>' :
     '<p class="note">Finish fitting all five parts at the Dock to fly your ship in battle.</p>';
   if (half) h += `<p>Your last battle is not finished. It waits for you on round ${half.round}.${left > 0 ? ' A battle counts when it ends.' : ''}</p><div class="field">${hPr ? '<button class="btn" type="button" id="trypr">Finish my battle' + (hOwn ? ' (practice deck)' : '') + '</button>' : ''}${hOwn ? '<button class="btn" type="button" id="try">Finish my battle' + (hPr ? ' (my own cards)' : '') + '</button>' : ''}${out}</div>`;
@@ -29475,7 +29475,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
      mode==='number'?['Share all '+total+' cells equally across A, B and C.','How many cells in each row?']:
      ['D is off. Its '+base+' cells still work.','Share all '+total+' cells equally across A, B and C.'],
      ['Each row will have '+each+' cells. Look at row A.','How many extra cells for A? Set the dial.'],
-     ['Each row has '+gain+' more '+(gain===1?'cell':'cells')+'. All '+total+' are working.','Shield held! Energy Grid complete.']
+     ['Each row has '+gain+' more '+(gain===1?'cell':'cells')+'. All '+total+' are working.','“The shield held! I can fix D now.”']
    ];
    const hints=[
      ['Each blue block is one cell.','Count one row at a time. Include D.'],
@@ -31182,7 +31182,7 @@ function talkToJo(){
    ['How can I help?',offerRescue,true],['Other questions',meetJo],leave]);
 }
 function offerRescue(){
- say('“You can fix the shield from my computer. You’ll need a shield too. Your ship will help us look for a new home.”',[
+ say('“You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.”',[
    ['Help the Firefly',()=>{
       s.joRescue=true;save();drawStatus();
       pointToMonitor();
@@ -31255,6 +31255,7 @@ function meetJo(showCheck=true){
  const greeting=card?.line||progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
  say('Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
+const fireflyCall='The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”';
 function inspectPad(){
  if(!rescueStarted())return say('The monitor is off. Talk to Jo beside it to find out who called for help.',[leave]);
  const full=ShuttleRepair.complete(repair);
@@ -31267,7 +31268,7 @@ function inspectPad(){
    share:'“The extra energy is here. Can you share it equally between the five sections?”'
  }[repair.phase];
  const message=full?'The Firefly is safe. All five sections of its shield are full.':
-   'The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”';
+   fireflyCall;
  say(resume||message,[[action,repairShuttle,true],['Practise sharing',inspectSharing],leave]);
 }
 function inspectSharing(){
@@ -33840,7 +33841,7 @@ function classroomWork(spot){
    return true;
  }
  const course=({calib:shieldCourse,starmap:engineCourse,target:weaponsCourse,alloc:powerCourse})[id];
- startSlip(id,()=>{
+ const showInstructions=()=>startSlip(id,()=>{
    if(!kisTab.current()||widget?.id!==id||S.done[id])return;
    closeToy();
    (S.kisClasswork??={})[id]=true;
@@ -33849,6 +33850,8 @@ function classroomWork(spot){
    drawStatus();
    announceAward();
  });
+ if(id==='calib')tSay(fireflyCall,[['OK',showInstructions]]);
+ else showInstructions();
  return true;
 }
 
@@ -34147,8 +34150,9 @@ function helpRae(){
  const replies=[];
  if(!S.done.battle)replies.push(['The little ship',()=>tSay('“See the rocks on the left screen? The pilot can see them coming. Can you get the shield ready in time?”')]);
  if(!S.done.grid)replies.push(['The mechanic',()=>tSay('“See those blue lights on the right? Each one powers part of the shield. Tap that screen to talk to the mechanic.”')]);
- if(replies.length)replies.push(['Leave',()=>{}]);
- tSay(raeRequest(),replies);
+ replies.push(['What are those pictures?',()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”')],
+   ['Leave',()=>{}]);
+ tSay('Coach Rae says, '+raeRequest(),replies);
 }
 function showSam(item){
  selected=null;
@@ -34179,11 +34183,7 @@ function visitRae(){
    offerPart(shieldCourse,coachPortrait(),shieldReport);
    return;
  }
- tSay('Coach Rae says, “A shield stops rocks from hitting your ship.” '+shieldReport(),[
-   ['Can I help?',helpRae],
-   ['What are those pictures?',()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”')],
-   ['Leave',()=>{}]
- ]);
+ helpRae();
 }
 function courseEntry(box){
  const list=window.document.createElement('section');
@@ -35740,6 +35740,17 @@ return {...rehearsal,story:s,repaint:refresh,shipDecals,afterCard(c){
  if(topic==='hill'||topic==='water'){s.kisQuestion=topic;save()}
 }};
 
-})(card,save);if(rehearsal)kisBegin();
+})(card,save);
+if(rehearsal){
+  kisBegin();
+  // The flight client sets this flag only on a completed return. Consume it
+  // after reconciling the station finds, without repeating on normal loads.
+  if(S.kisDocked && kisTab.current()){
+    delete S.kisDocked;
+    save();
+    tSay('You dock at the KIS Station. Everything is as you left it.'+
+      (stationLeft()?' Some secrets may still be hidden here.':''),[['OK',()=>{}]]);
+  }
+}
 requestAnimationFrame(frame);
 </script>

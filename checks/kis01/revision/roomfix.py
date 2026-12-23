@@ -29,7 +29,6 @@ def apply(html: str) -> str:
 #closeLook .eg[data-job="0"][data-stage="3"] .sr-main{
  background:#183750;color:white;border-color:#6795b3;box-shadow:none
 }""")
-    patch("“The shield held! I can fix D now.”", "Shield held! Energy Grid complete.")
     patch("['Cargo ship practice',()=>{BackupGrid.next(j);save();openBackup()},true]",
           "['Cargo ship practice',()=>{BackupGrid.next(j);save();openBackup()}]")
 
@@ -48,8 +47,22 @@ def apply(html: str) -> str:
           """circle(35,21,6,'#697c8e',ink,2)+path('M35 20V33Q35 41 42 37L44 31','none','#e6eef4',4)+""")
     patch("Tap that screen to see how close they are. The pilot is counting on you!",
           "The pilot can see them coming. Can you get the shield ready in time?")
-    patch("You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.",
-          "You can fix the shield from my computer. You’ll need a shield too. Your ship will help us look for a new home.")
+    # Begin with Rae's own stage question. Only the crews still waiting
+    # for help precede the pictures and Leave. Completed trainees still fit parts.
+    patch(""" if(replies.length)replies.push(['Leave',()=>{}]);
+ tSay(raeRequest(),replies);""", """ replies.push(['What are those pictures?',()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”')],
+   ['Leave',()=>{}]);
+ tSay('Coach Rae says, '+raeRequest(),replies);""")
+    patch(""" tSay('Coach Rae says, “A shield stops rocks from hitting your ship.” '+shieldReport(),[
+   ['Can I help?',helpRae],
+   ['What are those pictures?',()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”')],
+   ['Leave',()=>{}]
+ ]);""", " helpRae();")
+    # Share the exact first call with the classroom mat. Preserve each saved
+    # repair's own progress line on the screen route.
+    call = "The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”"
+    patch("   '"+call+"';", "   fireflyCall;")
+    patch("function inspectPad(){", "const fireflyCall='"+call+"';\nfunction inspectPad(){")
     # Let a tap on the lit screen finish this particular handover after the
     # reading delay. The usual Got it, then tap path also stays available.
     patch("""function pointToMonitor(){

@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [Six private changes and three unchanged classroom comparisons](../revision/review/README.md) · [Phone screenshots](../revision/review/KIS.pdf). Marc specified the dialogue and when it appears. The two post-rescue speeches await his words. No release.
+
 23 December 2026 · [What changed in the private beta’s dialogue](../revision/dialogue/README.md) · [Phone PDF](../revision/dialogue/Dialogue.pdf). Marc asked for the original and new lines after the playthrough repairs. The private text at 5712cb22 awaits his review. The comparison changes no game files.
 
 23 December 2026 · [Private implementation after the F/G audit](../revision/README.md). Marc asked for the actual student features to carry over. Use the [private export and tests](../revision/README.md#evidence) for current work. Both branches start with [the full list of student features](../../../README.md#what-every-contributor-must-preserve). The public guest is the earlier comparison.

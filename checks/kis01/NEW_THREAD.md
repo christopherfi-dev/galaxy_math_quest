@@ -1,5 +1,7 @@
 # Galaxy Math Quest Conductor handoff
 
+**Latest dialogue decisions** · [Private playthrough and remaining decisions](revision/review/README.md). Only the six requested changes are in this update. Wait for Marc to supply the two pilots’ rescue lines. Follow the [review order](../../AGENTS.md) before further dialogue changes.
+
 Take over on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Record the current remote head. Use the same revision for the instructions and evidence. If a sparse checkout omits a file, read it with `git show HEAD:path`.
 
 **Start with the [private development copy](revision/README.md) and [carryover checks](ROADMAP.md#keep-the-class-game-working).** After the [audit](archive/2026-12-23-fg-audit/README.md), Marc instructed us to implement the fixes in the private copy. This supersedes the earlier stop. Keep all 15 approved jobs, Pip’s adventure and reading time. No publication, class changes or migration. Marc retains the room verdict and crate grouping decision.

@@ -1,5 +1,7 @@
 # KIS Conductor · 23 December 2026
 
+**Dialogue** · [Six approved changes, classroom comparisons and screenshots](revision/review/README.md). Marc will play before deciding the remaining wording. Wait for his exact lines for the rescued Firefly and little ship pilots. Each will speak before the task count and card. Keep the other three classroom activities unchanged.
+
 **Current work** · [Private KIS development](revision/README.md). Marc authorised the fixes and restoring working student features following the [F/G audit](archive/2026-12-23-fg-audit/README.md). Use the [same checks](ROADMAP.md#keep-the-class-game-working) every time. Preserve the approved maths, Pip’s story, reading delay and optional discoveries. Marc still decides grouping, the room verdict and any release.
 
 **What is already in the code** · [Screenshots, test results and remaining checks](revision/README.md#evidence) follow the [whole project checklist](../../README.md#what-every-contributor-must-preserve). Replay the private copy from the opening or from a saved cadet. Verify classroom compatibility with isolated data before proposing any release.

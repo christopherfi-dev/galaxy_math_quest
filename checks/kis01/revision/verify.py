@@ -8,7 +8,7 @@ from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("route", choices=["reading","classroom","intro","book","battle","qualified","flight","tablet","phone"])
+parser.add_argument("route", choices=["rae","mechanic","practice","stories","reading","classroom","intro","book","battle","qualified","flight","complete","tablet","phone"])
 parser.add_argument("--port", type=int, default=3000)
 parser.add_argument("--out", type=Path, required=True)
 args = parser.parse_args()
@@ -80,19 +80,36 @@ def reopen():
     wait(1300)
     assert not errors,errors
 
+def call_before_mat():
+    assert not ev("widget") and ev("READ.open")
+    line="The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”"
+    assert p.inner_text("#cardtext").strip()==line
+    until("!!document.querySelector('#cardrow [data-tb]:enabled')")
+    picture("call")
+    tap('#cardrow [data-tb]:enabled')
+    assert "power tokens" in p.inner_text("#toy")
+    print(line)
+
 def classroom():
     # Use invented confirmation values only inside a disposable test page.
     # No teacher credential is looked up, tested or written into a save.
     assert ev('REALON.on && !NET.on')
     ev("""()=>{
-      rehearsal.story.joRescue=true;
       for(const id of Object.keys(SLIPS))SLIPS[id]={...SLIPS[id],code:scramble(2468)};
     }""")
+    point('jo')
+    choose('How can I help?')
+    assert p.inner_text('#cardtext').strip()=='“You can fix the shield from here using my computer. It’s part of your pilot training. One day you may need to fix your own shield.”'
+    until("!!document.querySelector('#cardrow [data-tb]:enabled')")
+    picture('jo')
+    choose('Help the Firefly')
+    choose('Got it')
     for job,route in [('calib',['rescue_monitor']),('starmap',['dock_mess','mess_survey','starmap']),
                       ('target',['survey_mess','mess_dock','dock_shield','shield_weapons','target']),
                       ('alloc',['weapons_shield','shield_dock','dock_nav','nav_power','alloc'])]:
         if job=='alloc': ev('rehearsal.story.loaded=true')
         for k in route:point(k)
+        if job=='calib':call_before_mat()
         assert ev("widget?.kind==='slip' && widget.id") == job
         assert 'undefined' not in p.inner_text('#toy')
         picture(job)
@@ -103,6 +120,7 @@ def classroom():
             assert not ev('S.done.calib')
             tap('#leave');read()
             point('rescue_monitor')
+            call_before_mat()
         p.fill('#ans','2468');tap('#try');read()
         tap('#gmqc-add:enabled')
         until('!widget')
@@ -113,6 +131,119 @@ def classroom():
     assert ev('tasksDone()===4 && S.cards.length===4 && S.log.filter(l=>l.classroom).length===4')
     point('alloc')
     assert ev("READ.open && !widget && S.cards.length===4")
+
+def stories():
+    for task, route in [
+      ('starmap',['dock_mess','mess_survey','starmap']),
+      ('target',['survey_mess','mess_dock','dock_shield','shield_weapons','target']),
+      ('alloc',['weapons_shield','shield_dock','dock_nav','nav_power','alloc'])]:
+        # Isolate the Power conversation from the separate cargo test.
+        if task=='alloc':ev('rehearsal.story.loaded=true')
+        for spot in route:point(spot)
+        until("!!document.querySelector('#cardrow [data-tb]:enabled')")
+        print(task,p.inner_text('#cardtext'),flush=True)
+        picture(task)
+        choose('Leave')
+
+def practice():
+    point('dock_nav')
+    point('nav_launch')
+    point('console')
+    choose('Practice battles')
+    line="The station's training crew flies a practice ship against you."
+    assert line in p.inner_text('#toy')
+    assert visible('#trypr') and visible('#trylive')
+    picture('crew')
+    print(line)
+    tap('#leave')
+    read()
+    point('trainer')
+    assert line in p.inner_text('#toy')
+
+def rae_run():
+    def talk(name, words, choices):
+        x,y=ev("""()=>{
+          const r=rehearsal.engine.roomEls.ks_shield.querySelector('.mate img').getBoundingClientRect();
+          return [r.x+r.width/2,r.y+r.height*.48];
+        }""")
+        p.touchscreen.tap(x,y)
+        until("!!document.querySelector('#cardrow [data-tb]:enabled')")
+        actual=p.inner_text('#cardtext').strip()
+        shown=p.locator('#cardrow [data-tb]').all_text_contents()
+        print(name,actual,shown,flush=True)
+        assert actual=='Coach Rae says, “'+words+'”'
+        assert shown==choices+['What are those pictures?','Leave']
+        picture(name)
+        if name=='first':
+            choose('What are those pictures?')
+            assert 'four kinds of shields' in p.inner_text('#cardtext')
+            read()
+        else:choose('Leave')
+
+    def accept(job):
+        choose('Back to Shield Bay')
+        until("READ.open")
+        assert "of 3" in p.inner_text('#cardtext')
+        read()
+        tap('#gmqc-add:enabled')
+        until("!widget")
+        assert ev("id=>S.done[id] && S.cards.filter(c=>c.task===id).length===1",job)
+
+    def grid():
+        point('grid')
+        choose('Try it')
+        gain=1+ev('rehearsal.story.shieldPractice.grid.variant||0')
+        for d in str(12*gain):choose(d)
+        choose('Check total')
+        choose('Enter a number')
+        for d in str(4*gain):choose(d)
+        choose('Check plan')
+        choose(str(gain))
+        choose('Start backup')
+        until("!!document.querySelector('.eg[data-stage=\"3\"]')")
+        wait(1100)
+        assert '“The shield held! I can fix D now.”' in p.inner_text('.eg')
+        assert ev("""getComputedStyle(document.querySelector('.eg .sr-exit')).backgroundImage.includes('gradient') &&
+          !getComputedStyle(document.querySelector('.eg .sr-main')).backgroundImage.includes('gradient')""")
+        picture('success')
+        accept('grid')
+
+    def rocks():
+        point('battle')
+        choose('Try it')
+        def key(name):
+            p.locator('#shieldDesk').get_by_role('button',name=name,exact=True).tap()
+        for _ in range(3):
+            for d in str(p.locator('.af-rock').count()): key(d)
+            key('Charge')
+            key('Next wave')
+        rows,n=p.locator('.af-rock').evaluate_all(
+            'els=>[new Set(els.map(el=>el.transform.baseVal.getItem(0).matrix.f)).size,els.length]')
+        shield=ev('rehearsal.story.shieldPractice.battle')
+        for _ in range(shield['rows']-rows):key('Decrease rows')
+        for _ in range(n//rows-shield['width']):key('Increase cells in each row')
+        key('Test shield')
+        until('rehearsal.story.shieldPractice.battle.step===4')
+        accept('battle')
+
+    point('dock_shield')
+    if args.route=='mechanic':
+        grid()
+        talk('grid','The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?',['The little ship'])
+        return
+    talk('first','A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?',['The little ship','The mechanic'])
+    rocks()
+    talk('rocks','You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?',['The mechanic'])
+    grid()
+    talk('both','You helped both crews here! A pilot just called Jo. Go through the door on the right and ask her about the Firefly.',[])
+    point('shield_dock')
+    point('jo')
+    choose('How can I help?')
+    choose('Help the Firefly')
+    choose('Got it')
+    point('dock_shield')
+    talk('started','Both ships here are safe. The Firefly still needs you! You can finish that repair on Jo’s monitor in the Arrival Dock.',[])
+
 
 def opening():
     assert p.locator('#cadpick [data-cad]').count()==8
@@ -261,6 +392,10 @@ def qualified():
 
 def flight():
     seed(15)
+    complete=args.route=='complete'
+    if complete:
+        ev("()=>{S.secrets=Object.keys(SEC_ROOM);save()}")
+        assert ev("S.secrets.length===18 && stationLeft()===0")
     before=ev('[S.cards,S.ship,S.pv,S.secrets,S.tally.pocket]')
     tap('#acts');tap('#writeBtn');command('launch')
     until("READ.open")
@@ -312,7 +447,16 @@ def flight():
     wait(1300)
     assert ev('[S.cards.slice(0,15),S.ship,S.pv,S.secrets,S.tally.pocket]')==before
     assert ev('[S.cards.length,!!S.kisHome,TS().room,NET.on]')==[16,False,'ks_launch',False]
+    expected="You dock at the KIS Station. Everything is as you left it."
+    if not complete:expected+=" Some secrets may still be hidden here."
+    assert ev('READ.open && !S.kisDocked')
+    assert p.inner_text('#cardtext').strip()==expected
+    print(expected,flush=True)
+    until("!!document.querySelector('#cardrow [data-tb]:enabled')")
     picture('returned')
+    tap('#cardrow [data-tb]:enabled')
+    reopen()
+    assert not ev('READ.open || S.kisDocked')
     print('Stay, flight, resumed flight, ten correct sums, new card, Voltara, return and saved pilot passed')
 
 def battle():
@@ -377,7 +521,8 @@ with sync_playwright() as pw:
     print(args.route,w,h,hashlib.sha256(urlopen(url).read()).hexdigest(),flush=True)
     visit()
     try:
-        {'reading':reading,'classroom':classroom,'intro':opening,'battle':battle,'flight':flight,'qualified':qualified}.get(args.route,book)()
+        {'rae':rae_run,'mechanic':rae_run,'practice':practice,'stories':stories,
+         'reading':reading,'classroom':classroom,'intro':opening,'battle':battle,'flight':flight,'complete':flight,'qualified':qualified}.get(args.route,book)()
         assert not errors,errors
         print("PASS",args.route)
     except Exception:
