@@ -1,0 +1,24 @@
+001	tap 631 243;wait 1400
+002	tap 470 717;wait 800
+003	tap 556 665;wait 600
+004	tap 266 717;wait 1500;tap 314 662;wait 650
+005	tap 393 718;wait 850
+006	tap 334 714;wait 250;tap 748 135;wait 1600
+007	tap 368 714;wait 1000
+008	tap 273 710;wait 850
+009	tap 411 473;wait 250;tap 237 214;wait 2800
+010	wait 350
+011	tap 390 714;wait 650
+012	type 9;wait 300;tap 446 412;wait 650
+013	tap 243 497;wait 900;tap 263 122;wait 1200
+014	tap 739 706;wait 250;tap 254 117;wait 850
+015	tap 272 710;wait 1200
+016	tap 662 714;wait 280;tap 640 721;wait 600
+017	tap 118 164;wait 400
+018	tap 785 122;wait 650;tap 257 118;wait 1300
+019	tap 743 712;wait 260;tap 370 480;wait 1640
+020	tap 564 716;wait 1300
+021	tap 283 715;wait 2000
+022	tap 732 712;wait 390;tap 950 43;wait 640
+023	tap 907 131;wait 300;tap 119 269;wait 3610
+024	finish

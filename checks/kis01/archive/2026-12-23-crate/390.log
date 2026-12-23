@@ -1,0 +1,15 @@
+Chromium 390 664 basic mobile True
+tap dock_tunnel
+choose Open
+choose Take
+choose Leave
+tap stack
+choose Push
+choose Leave
+tap dock_tunnel
+choose Push
+choose Go down
+tap pushed
+choose Push
+choose Leave
+PASS basic 390 664 ['gap']

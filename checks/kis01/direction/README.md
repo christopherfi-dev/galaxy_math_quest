@@ -4,6 +4,14 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## A choice of actions · 23 December 2026
+
+“You cannot see a passageway behind it.” “Anything you touch you have a choice like four or five things you could do to that item.”
+
+The crate belonged against the low wall at the front. A child could try opening it or taking it, go somewhere else and come back with a different idea. Trying Push was a discovery worth telling a friend. A draft is enough of a clue. Marc wants choices without typing or a list that gives away things the child has yet to inspect. A usable object must stand out from the surface behind it. Don't make children hunt for a patch of blank wall.
+
+[Isolated object trial](../archive/2026-12-23-crate/README.md). Try a few familiar actions with an easy way to leave. Keep the older controls available during the trial. No decision yet to change the whole station.
+
 ## Depth and discovery · 23 December 2026
 
 “We have finalized the tasks.” “We must utilize the three dimensions of the room.” “The answers and the clue should not be all on the same room.”

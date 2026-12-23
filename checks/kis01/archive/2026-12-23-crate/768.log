@@ -1,0 +1,17 @@
+Chromium 768 1024 switch mobile True
+tap dock_shield
+tap poster
+choose Leave
+choose Leave
+tap poster
+choose Press
+tap shield_dock
+tap dock_tunnel
+choose Open
+choose Take
+choose Leave
+tap stack
+choose Push
+choose Leave
+choose Go down
+PASS switch 768 1024 ['poster', 'gap']

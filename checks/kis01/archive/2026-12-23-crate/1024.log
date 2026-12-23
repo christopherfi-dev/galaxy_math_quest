@@ -1,0 +1,47 @@
+Chromium 1024 768 journey mobile True
+tap dock_tunnel
+choose Open
+choose Take
+choose Leave
+tap stack
+choose Push
+choose Leave
+tap dock_mess
+tap mess_dock
+tap dock_tunnel
+choose Push
+choose Go down
+tap pushed
+choose Push
+choose Leave
+tap dock_mess
+tap mess_survey
+tap survey_grille
+choose Lift
+choose Leave
+tap survey_mess
+tap mess_dock
+tap dock_shield
+tap poster
+choose Look behind
+choose Leave
+tap poster
+choose Press
+tap shield_dock
+tap dock_tunnel
+choose Go down
+tap tunnel_store
+choose Follow the tracks
+tap chest
+choose Open
+choose Leave
+tap chest
+choose Take
+tap store_grille
+choose Lift the yellow handle
+choose Climb up
+tap survey_grille
+choose Climb down
+tap chest
+PASS chest award, badge independent, both ladder directions, reload
+PASS journey 1024 768 ['gap', 'poster', 'store', 'chest']

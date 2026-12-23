@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · Trying things at the Arrival Dock
+
+[Object choices](2026-12-23-crate/README.md) · [Fresh player](2026-12-23-crate/player/README.md) · [Marc’s reasons](../direction/README.md#a-choice-of-actions--23-december-2026). Isolated guest. Compare the front crate with the stack. The first player found the stairs and wanted to find a light. Awaiting Marc’s play.
+
 ## 23 December 2026 · Discovering a route
 
 [Controls and room recommendations](2026-12-23-discovery/README.md) · [Tally fixture](2026-12-23-discovery/tally.txt) · [KIS touch check](2026-12-23-discovery/kis.txt). The same poster hid a switch from one control and revealed it through another. KIS-14 open. No client changes.
