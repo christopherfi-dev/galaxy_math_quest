@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [Conductor handoff for the remaining rooms](../CONDUCTOR.md). [Previous handoff](https://github.com/christopherfi-dev/galaxy_math_quest/blob/51bfa38886e5b5dfccde1cca79a08016c26c845a/checks/kis01/CONDUCTOR.md). Documentation only. The private game remains at `51bfa388`.
+
 23 December 2026 · [Six private changes and three unchanged classroom comparisons](../revision/review/README.md) · [Phone screenshots](../revision/review/KIS.pdf). Marc specified the dialogue and when it appears. The two post-rescue speeches await his words. No release.
 
 23 December 2026 · [What changed in the private beta’s dialogue](../revision/dialogue/README.md) · [Phone PDF](../revision/dialogue/Dialogue.pdf). Marc asked for the original and new lines after the playthrough repairs. The private text at 5712cb22 awaits his review. The comparison changes no game files.

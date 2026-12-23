@@ -6,9 +6,11 @@
 
 ## Private development
 
+**Next room work** · [Conductor handoff](CONDUCTOR.md). Start by walking from Dining to Survey. The recommended art order is H, J, K. Play the current rooms and record the fit of doors, props and walking paths while checking which finished art is available. The F/G audit below is complete.
+
 **Now** · [Private copy, build and checks](revision/README.md). Marc authorised fixing the problems and bringing over student features. [F/G audit](archive/2026-12-23-fg-audit/README.md) · [Four visits](archive/2026-12-23-fg-audit/PLAYERS.md) · [Marc’s replay](NEW_THREAD.md#what-is-waiting-for-marc). Keep both published versions untouched.
 
-**Dock and Shield Bay follow-up · grouping still open** · [F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) starts in the Arrival Dock. Progress stays saved. Use a private tab for a fresh visit. [Test record](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) includes spoilers. This is the only new Pages route. Keep [batches H, J and K](archive/2026-12-23-room-art/README.md) for later.
+**Dock and Shield Bay follow-up · grouping still open** · [F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) starts in the Arrival Dock. Progress stays saved. Use a private tab for a fresh visit. [Test record](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) includes spoilers. This is the only new Pages route. See the [art kit and room plans](archive/2026-12-23-room-art/README.md).
 
 **Earlier ordinary guest · [Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · In F/G the two poster routes now agree and the grille keeps its secret. The following concern applies to the comparison guest. Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
 

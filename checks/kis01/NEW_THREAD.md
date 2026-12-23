@@ -1,5 +1,7 @@
 # Galaxy Math Quest Conductor handoff
 
+**Current assignment** · [Finish the remaining rooms in the private build](CONDUCTOR.md). Follow the reading order below. The F/G audit farther down is a completed assignment.
+
 **Latest dialogue decisions** · [Private playthrough and remaining decisions](revision/review/README.md). Only the six requested changes are in this update. Wait for Marc to supply the two pilots’ rescue lines. Follow the [review order](../../AGENTS.md) before further dialogue changes.
 
 Take over on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Record the current remote head. Use the same revision for the instructions and evidence. If a sparse checkout omits a file, read it with `git show HEAD:path`.
@@ -38,12 +40,13 @@ Read the actual words aloud in context. Check the 15 approved jobs for regressio
 
 ## After the audit
 
-Discuss the original tightly stacked supplies and single loose wall crate against the current trial with Marc. Preserve equal commands and ordinary outcomes. Keep the Energy Grid cargo ship decision open. Finished H1–H5 art is still outstanding. H, J and K, larger stories, launch and battle changes can wait. The process below applies when Marc authorises development.
+Discuss the original tightly stacked supplies and single loose wall crate against the current trial with Marc. Preserve equal commands and ordinary outcomes. Keep the Energy Grid cargo ship decision open. See the [current room priority and art status](CONDUCTOR.md). Defer expanded stories and battle rule changes. Private implementation was authorised after the audit.
 
 **Comparison builds**
 
 
-- KIS we are building: https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/
+- [Current private KIS and how to run it](revision/README.md)
+- Earlier public guest for comparison: https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/
 - Tally, our standard: https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/
 - Older KIS, to compare: https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/
 
@@ -122,7 +125,7 @@ Make checks/kis01/CONDUCTOR.md one short page that links to those three. Do not 
 
 **Rules**
 
-- Changes to kis-dev require the agreed scope. The current audit authorises documentation and evidence only. Never change the class game, Tally, the older KIS, accounts or real saves.
+- Changes to kis-dev require the agreed scope. The completed F/G audit authorised documentation and evidence only. Later implementation approval covers the private build. Never change the class game, Tally, the older KIS, accounts or real saves.
 - The repository is public. No student names, stories about a student, passwords or private links.
 - Battle rules are mine. If something is my decision, give me choices and your recommendation.
 - Write for children who read at Grade 3 level. Use full sentences, longer stories, jokes and interesting words. Follow [my latest reading guidance](direction/README.md#writing-for-grade-3-readers).

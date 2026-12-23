@@ -1,5 +1,7 @@
 # CLAUDE.md — Galaxy Math Quest world (standing rules)
 
+**KIS · Start here on `codex/tally-build-07`.** [Current Conductor handoff](checks/kis01/CONDUCTOR.md) · [Reading order](checks/kis01/NEW_THREAD.md#read-first). The private game is in `checks/kis01/revision/`. The older main-thread and published builds below are historical references for this assignment.
+
 **Start with [the student game and what must carry over](README.md#keep-what-students-already-use).** Follow [AGENTS.md](AGENTS.md) and the current assignment. Compare the same action in the class client and the trial before recommending changes. The older thread references below describe their own revisions.
 
 For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Verify mechanics with the two-room example before starting world or character production. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.

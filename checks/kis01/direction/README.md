@@ -4,6 +4,10 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## Room finish · 23 December 2026
+
+“We still need to finish the remaining rooms. Make sure it all looks good.” Marc asked for a temporary handoff. [Recommended order and checks](../CONDUCTOR.md). No new room verdict, dialogue approval or release decision. Keep the [six approved changes](../revision/review/README.md).
+
 ## F and G · 23 December 2026
 
 **Private implementation authorised after the audit.** Marc asked whether the code actually preserves what the class uses, then confirmed “Yes. I said do them. The previous message was from the previous conductor. Anything that I say right now overrides it.” This covers fixes in the private copy. The student game and public test stay untouched. [Implementation and tests](../revision/README.md).

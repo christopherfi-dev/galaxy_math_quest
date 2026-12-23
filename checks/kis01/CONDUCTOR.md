@@ -1,4 +1,29 @@
-# KIS Conductor · 23 December 2026
+# KIS Station · Finish the rooms
+
+**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was [51bfa388](https://github.com/christopherfi-dev/galaxy_math_quest/commit/51bfa38886e5b5dfccde1cca79a08016c26c845a). Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
+
+## First walk
+
+All nine public rooms and three hidden places are playable. [Marc’s priority](direction/README.md) is how the remaining rooms look and feel. Compare the same action in an isolated [student copy](../../README.md#keep-what-students-already-use), [Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and the private build. Walk from the painted Dining Hall into Survey and back. Look at the change in depth, lighting, outlines and scale. Can a child tell where to walk, what to try and what changed? The [F/G audit](archive/2026-12-23-fg-audit/README.md) is complete. Recheck its observations against the current build.
+
+## Recommended room order
+
+1. **H · Survey, Launch and Trophy.** Start with Survey. Check the grille before discovery, the trophy doorway from both sides, the photo, console and battle screen. The [Gemini kit](archive/2026-12-23-room-art/README.md) contains prompts and floor plans. Finished H1–H5 paintings and equipment sheets were not located in the development branch or the Drive art kit. Check for later returns before requesting art. Meanwhile check movement, object placement and both states of each fitting.
+2. **J · Engine and Weapons.** Check Pip’s cupboard, workbenches, Nia’s model, racks and thresholds against the neighbouring rooms.
+3. **K · Navigation and Power.** Check floor cargo, chair, lift, robots and fan before and after the child acts. Verify that the room shows the result of the maths.
+
+Work one room at a time. Keep usable objects separate from the painting. Walk through each door both ways. Check tap areas, pace, feet, shadows, what the cadet blocks, labels and reach at both zoom levels on phone and tablet. Try a plausible mistake. Leave, return and reload. Compare before and after screenshots. Get fresh eyes without hints and keep guided tests separate. Finish with a walk through all 12 spaces, including the earlier Dock, Shield Bay, tunnel, store and Dining Hall. Keep discoveries optional.
+
+## Preserve and check
+
+Use the [whole student checklist](../../README.md#what-every-contributor-must-preserve). Keep all 15 approved tasks, Pip’s adventure, reading time, 18 finds, card awards, visible **My cards**, computer and classmate practice from Launch, personal battles, five fitted parts, saves, flight and return. These have [private implementation and test records](revision/README.md#evidence). Before release, check a new cadet’s uninterrupted journey through reporting home, physical iPads and authorised classroom workflows.
+
+**Marc still decides** the room verdict, Dock crate grouping, whether harder Energy Grid cargo practice stays optional, and remaining dialogue. Keep it optional meanwhile. Leave Star Map, Target Practice and Power Allocation classroom activities unchanged. Keep the [six approved changes](revision/review/README.md). Wait for Marc’s exact Firefly and little ship rescue lines, which go before the count and card. For other dialogue, lead with decisions and one reason each, then show the full old and proposed words and timing for approval before editing.
+
+Keep messages short. Record evidence under the [existing issues](../tally07/REVIEW_LOG.md#open-kis-problems), update the [roadmap](ROADMAP.md) and [history](archive/README.md), commit and verify the development push. No publication.
+
+<details>
+<summary>Earlier trials and instructions for reference</summary>
 
 **Dialogue** · [Six approved changes, classroom comparisons and screenshots](revision/review/README.md). Marc will play before deciding the remaining wording. Wait for his exact lines for the rescued Firefly and little ship pilots. Each will speak before the task count and card. Keep the other three classroom activities unchanged.
 
@@ -29,3 +54,5 @@ Use `codex/tally-build-07` under [checks/kis01/revision](revision/). Keep the pu
 Start with Marc’s changes. Explain why the child is there, what they see, what they decide and what changes. Build, check the words and try mistakes, guesses, help, leaving and returning. Watch a fresh AI player with no answers or code. Fix what they found. Send Marc the phone link and walking directions. Stop for his reply.
 
 Record his words the same day. Only Marc can mark a task OK. If he says “continue” without that, ask if he played it. For a new idea ask “Change this now, or save it for later?” Keep later ideas on the roadmap. Archive replaced work, push and verify.
+
+</details>

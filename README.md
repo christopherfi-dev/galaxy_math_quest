@@ -2,7 +2,7 @@
 
 ## Keep what students already use
 
-**Current KIS work · 23 December** · [Private development copy and checks](checks/kis01/revision/README.md). Marc authorised implementation after the audit. Work from this copy on `codex/tally-build-07`. The public F/G guest and student game remain unchanged. Check the full list below on every revision.
+**[Current KIS handoff · Finish the rooms](checks/kis01/CONDUCTOR.md)** · [Private development copy and checks](checks/kis01/revision/README.md). Marc authorised implementation after the audit. Work from this copy on `codex/tally-build-07`. The public F/G guest and student game remain unchanged. Check the full list below on every revision.
 
 **Play the [student game](https://christopherfi-dev.github.io/galaxy_math_quest/) first.** Use an isolated copy of [docs/index.html](docs/index.html) and a test save. Marc’s class already plays this game. The aim is to make the rooms feel like [Tally Station](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and make the purpose and outcome of each maths task clearer.
 
