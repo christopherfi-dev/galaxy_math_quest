@@ -1,5 +1,7 @@
 # Private KIS development
 
+**Dialogue awaiting Marc’s review** · [Original and private wording by scene](dialogue/README.md) · [Phone PDF](dialogue/Dialogue.pdf). This comparison covers F/G through 5712cb22. Preserve the dialogue while technical fixes continue. Show Marc any proposed wording and timing changes first.
+
 **23 December 2026.** Marc authorised fixing the audit findings and restoring features used by his class. The [student client](../../../docs/index.html) defines how the features work. The [F/G comparison](../archive/2026-12-23-student/README.md) shows what was missing. Work in this directory. Keep the [regression checklist](../ROADMAP.md#keep-the-class-game-working) with each change. The student game, accounts and published test stay untouched.
 
 ## Build and run
