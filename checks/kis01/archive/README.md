@@ -4,6 +4,14 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · Tess remembers each story
+
+[Marc’s direction](../direction/README.md#tess-remembers-each-story--23-december-2026) · [Review](../../tally07/REVIEW_LOG.md#tess-remembers-each-story) · [v3 scripts and chart](2026-12-23-tess-memory/Tess_Handoff_v3_2026-12-23.zip) · [Old guest](2026-12-22-tess/Tess.html) · [Trial](2026-12-23-tess-memory/Tess.html) at [35d4dbdf](https://github.com/christopherfi-dev/galaxy_math_quest/commit/35d4dbdf55ca85f54a9e5996db4c9ed0abdd09d3).
+
+- Started from b17a5924. [First trial](https://github.com/christopherfi-dev/galaxy_math_quest/commit/a6c7e68a63cd3a66875b08722243a096de9e6935) · [Fresh AI play](2026-12-23-tess-memory/visit/observations.md) · [Return question](2026-12-23-tess-memory/checked/phone-return.jpg). The earlier guest has its own unchanged build command. The new [builder](2026-12-23-tess-memory/build.py) uses the [script importer](../connected/tess_script.py), [memory](../connected/tess-memory.js) and [room interactions](../connected/tess-visit.js). The trial reuses v3 speech and changes where the choices lead on return. The actors and artwork are provisional.
+- [79 checks](2026-12-23-tess-memory/unit.log) · [First test missed the door prompt](2026-12-23-tess-memory/first.log) · [Final tablet walk](2026-12-23-tess-memory/checked.log) · [Chosen role](2026-12-23-tess-memory/checked/remember.jpg) · [Both stories waiting](2026-12-23-tess-memory/checked/pending.jpg) · [Old and new ships](2026-12-23-tess-memory/saves.log). Run `python -B build.py`, `python -B test.py --final` and `python -B saves.py` from this trial folder. Synthetic local profiles only.
+- [Pages revision](https://github.com/christopherfi-dev/galaxy_math_quest/commit/bb59f3574b673799dc207798e59fab906b22fd36) · [Deployment](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51214529189) · [Offline phone verification with normal waits](2026-12-23-tess-memory/phone.log). Only `docs/kis-dev/tess/index.html` changed on Pages. The main guest stays at the approved build.
+
 ## 22 December 2026 · Grade 3 reading level
 
 [Marc’s reading guidance](../direction/README.md#writing-for-grade-3-readers) supersedes the earlier advice to lower the reading level. Updated [line 103 of the thread instructions](../NEW_THREAD.md#rules) and [the storytelling audit](../../../proposals/GMQ_Storytelling_Audit_v1_2026-12-08.md#6e-ten-writing-rules-from-the-research-proposal). Game text and published builds stayed unchanged.

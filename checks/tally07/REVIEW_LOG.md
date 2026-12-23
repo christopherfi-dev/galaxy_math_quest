@@ -2,14 +2,14 @@
 
 ## Open KIS problems
 
-22 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
+23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
 - [KIS-01 · Finding the Firefly monitor](#the-firefly-monitor), KIS-02 return after interruption, [KIS-03 sharing extra energy](#kis-03--when-the-repair-energy-arrives), KIS-04 My Ship rotation remain under observation.
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next decision** · Marc played [Tess in the Old Store](#tess-in-the-old-store). Discuss the [proposed process](../kis01/ROADMAP.md#proposed-conversation-process) before revising. [All 15 tasks approved](#all-15-kis-tasks-approved).
+- **Next decision** · [Tess remembers each story](#tess-remembers-each-story). Marc asked for the memory code. Wait for his try of the isolated guest. [All 15 training tasks approved](#all-15-kis-tasks-approved).
 
 ## Earlier Tally record
 
@@ -1570,3 +1570,11 @@ KIS-02 and KIS-08 · Before changing the optional stories, check existing saves 
 22 December 2026 · KIS-01, KIS-02, KIS-08, KIS-09. [Guest, tests and fresh AI observations](../kis01/archive/2026-12-22-tess/README.md). A detached room on the first map and the Jo reminder obscured the way to Lou. The separate trial now shows the tunnel and remembers the promise. Both successful fresh AI conversations started with the noise. The other routes have automated checks only. Real tablet and pupil evidence remain open. No reward decision. Await Marc.
 
 KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repeated. The [model check](../kis01/archive/2026-12-22-tess/branches.test.js) required waiting to lead back to the countdown. The [scripted walk](../kis01/archive/2026-12-22-tess/final.log#L21-L24) followed that loop and passed. It did not establish that waiting advanced the story. The readers also flagged answers to the wrong questions, forgotten promises and absent props. [Full reports](../kis01/ROADMAP.md#proposed-conversation-process). No revision pending discussion.
+
+### Tess remembers each story
+
+23 December 2026 · [Marc’s words](../kis01/direction/README.md#tess-remembers-each-story--23-december-2026) · [Build and checks](../kis01/archive/README.md#23-december-2026--tess-remembers-each-story).
+
+- KIS-02 · A single saved page could lose the earlier conversation. The Tess trial now saves separate places for Milo, the pipe, the gift and the repeat trip. It preserves the chosen role, the unfinished letter, who has spoken to Lou and the last boot news. The independent [AI player](../kis01/archive/2026-12-23-tess-memory/visit/observations.md) returned to both conversations but lost sight of “So what happens at one?” The return menu now keeps that exact question.
+- KIS-02, 08 · [Synthetic upgrade](../kis01/archive/2026-12-23-tess-memory/saves.log) retained a named ship with its tail light when the old page was “seats”. The new story starts at Tess’s introduction for those earlier saves. The test also covered the boot changing while away, naming after an interruption, an existing card, a task mark and separate storage. No new battle reward.
+- KIS-03, 09 · [Model checks](../kis01/archive/2026-12-23-tess-memory/model.log) include one Goodbye at all 124 pages, both boot states and interruptions on all 14 flight routes. [Touch walk](../kis01/archive/2026-12-23-tess-memory/checked.log) includes Lou in the Dining Hall and a return with two news items. The first test left the cadet at the dock because it missed Go down and Follow the tracks. The test now uses both actions. Tablet and phone sizes simulated in Chromium. No full replay of the 15 tasks, physical device or pupil verdict. The writing and movements remain open.

@@ -308,3 +308,15 @@ Marc wants a person worth visiting for more than one reason. The earlier Tess dr
 “This is for third grade. Not first grade.” Marc played the countdown, questioned who laughed, wanted the pretend ship explained and found that after giving Tess time the countdown “just loops in a circle.” He wants different readers to hear each branch as ordinary speech and judge whether it makes sense and is enjoyable.
 
 “Don’t revise until you share their feedback and discuss with me” and “Clearly we need a new process”. [Report Marc supplied](../archive/2026-12-22-tess-voices/GMQ_Tess_Conversation_Feedback_2026-12-22.md) · [Proposal for discussion](../ROADMAP.md#proposed-conversation-process). No dialogue has been approved or changed.
+
+## Tess remembers each story · 23 December 2026
+
+“But there should always be a goodbye option each time?”
+
+“You Need to work on it remembering the progress. That’s the coding side. Can you work at this?”
+
+Marc supplied [Tess v3](../archive/2026-12-23-tess-memory/Tess_Handoff_v3_2026-12-23.zip) after two earlier discussions about returning to the countdown and the pipe. The current request is for the code that remembers the child’s progress. Keep the words from the scripts in this separate trial. Approval of the dialogue, additional characters and a card reward remains with Marc.
+
+“We need to build a number of items for this? Some? Would Tess move around at all during this conversation? Or does that not work?”
+
+The current trial has a curtain, two chairs, a plate, a pipe, a paper ship in the Bag and stars. Tess has a single standing image in the painted Old Store. The proposed next art includes a one-boot walk, sitting at the plate and offering a folded ship. Keep the buttons steady while the child reads. This is a question about what is possible. No character animation or art batch was commissioned.

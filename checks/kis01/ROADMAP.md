@@ -1,4 +1,4 @@
-# KIS Station · 22 December 2026
+# KIS Station · 23 December 2026
 
 [Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
@@ -11,7 +11,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
 2. Marc approved all 15 tasks across Shield, Engine Core, Weapons, Navigation and Power. See [his try list](#marcs-try-list).
 3. Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
-4. [Tess](#now-playing) is the first trial of [Secret people and side quests](#secret-people-and-side-quests). Marc played. Discuss the process and first branch before revising.
+4. [Tess](#now-playing) is the first trial of [Secret people and side quests](#secret-people-and-side-quests). Check her memory with Marc before any further changes.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
 6. Watch pupils play and use what they actually do to guide changes.
 
@@ -21,7 +21,7 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**Marc played Tess. Discuss the [proposed process](ROADMAP.md#proposed-conversation-process) before revising any dialogue or code.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict. [Checks and observations](archive/2026-12-22-tess/README.md).
+**Wait for Marc to try Tess’s memory.** [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](archive/README.md#23-december-2026--tess-remembers-each-story).
 
 **All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) includes the [earlier linear draft](#tess-in-the-old-store) for comparison.
 
@@ -99,13 +99,13 @@ All 15 approved on 22 December. The harder cargo ship in Energy Grid remains opt
 4. **Show Marc the writing.** Share one branch at a time, including alternate replies and consequences. Wait for his decision before building. Use the reviewed text as the source for the game and compare the resulting on-screen conversation with it.
 5. **Test the experience.** Derive checks from the intended outcome. Try pauses, privacy, topic changes, old saves, repeated visits and a different discovery order. Confirm named props are visible when needed. Check reading time, message splits and all choices on iPad in both orientations, then phones. Use fresh AI players without hints, answers or code. Record the paths they actually tried. For missed branches use new players starting at that scene with no directions. Fix, retest and stop for Marc to play.
 
-**First branch to discuss — why Tess stops at two.** What happened the last time she tried? The child should be able to listen, joke with her or offer help. Each response should change how she feels about trying again. A child can stay and talk without flying. The connected countdown must eventually answer the worry about her voice. The Conductor recommends letting it squeak and letting her finish. Marc has not decided.
+**Earlier countdown proposal** · V3 now uses Milo’s early shout. [Marc’s handoff](archive/2026-12-23-tess-memory/Tess_Handoff_v3_2026-12-23.zip) supplies the dialogue and [his current question](direction/README.md#tess-remembers-each-story--23-december-2026) concerns movement and props.
 
-Keep a record of the shared decisions for the later flight. Who is listening? Who speaks? Which signal did the child choose? Waiting should give Tess time, keep the signal and continue from one. Changing the subject should leave the room and its people where they are. A private flight stays private. No change to the current guest.
+**Possible next art** · Reuse the working curtain, two seats, plate, pipe and paper ship. Consider a short walk to the curtain, a one-boot walk and a seated pose. Let Marc decide before building.
 
 ### Tess playtest
 
-**Marc played Tess. Discuss the [proposed process](ROADMAP.md#proposed-conversation-process) before revising any dialogue or code.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict.
+**Earlier trial** · [Previous build and checks](archive/2026-12-22-tess/README.md). [Marc’s feedback](direction/README.md#reading-tess-as-a-conversation) led to the v3 writing and [memory trial](#now-playing).
 
 Marc found the earlier countdown too linear. The trial gives Tess other things to do. A child can make a named paper ship, investigate a noise or get to know Tess before a pretend flight. The code can travel to Lou, independently of who heard the flight. Lou uses the radio for the crew version. The paper note in the boot is a story detail here. The child can still discover the existing photograph independently. Only the dedicated guest starts by the chairs. [What Marc asked for](direction/README.md#one-person-to-visit-again) · [Trial and checks](archive/2026-12-22-tess/README.md)
 

@@ -1,4 +1,4 @@
-# KIS Conductor · 22 December 2026
+# KIS Conductor · 23 December 2026
 
 Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) may change. Keep the class game, both comparisons, accounts and real saves untouched.
 
@@ -8,7 +8,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 
 [Chat total · Tally](../tally07/CONVERSATION.md) · [Chat total 3 · KIS](direction/CONVERSATION.md) · [Conductor decision on side quests](ROADMAP.md#conductor-decision-for-discussion)
 
-**Marc played Tess. Discuss the [proposed process](ROADMAP.md#proposed-conversation-process) before revising any dialogue or code.** [Play Tess](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=0bb7cefe) · A separate save opens in the Old Store beside Tess. Tap her, leave and come back. Other characters and any new card reward wait for Marc’s verdict. [Evidence](archive/2026-12-22-tess/README.md).
+**Wait for Marc to try Tess’s memory.** [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions.
 
 **All 15 tasks approved.** Marc’s last verdict was “Ok. It works” for Emergency Power. [The Flying Pan](ROADMAP.md#secret-people-and-side-quests) is a proposal. Only the Tess trial has been built. Keep all stories optional. Cargo ship practice in Energy Grid stays optional until he decides. Keep iPad first in both orientations and give him the phone link.
 
