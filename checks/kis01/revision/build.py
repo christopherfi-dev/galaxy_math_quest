@@ -21,7 +21,7 @@ def build(target, omit=()):
         art[marker] = html[start:end]
         html = html[:start] + marker + html[end:]
 
-    for name in ("roomfix", "discoveries", "classmates"):
+    for name in ("roomfix", "discoveries", "survey", "classmates"):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
@@ -40,7 +40,7 @@ def build(target, omit=()):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path,default=HERE)
-    parser.add_argument("--omit",action="append",choices=["roomfix","discoveries","classmates"],default=[],help="for isolated tests only")
+    parser.add_argument("--omit",action="append",choices=["roomfix","discoveries","survey","classmates"],default=[],help="for isolated tests only")
     args=parser.parse_args()
     if args.omit and args.out.resolve()==HERE:
         parser.error("use a scratch --out for partial builds")
