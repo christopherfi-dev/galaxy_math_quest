@@ -16,7 +16,7 @@ Marc wants the choices to make sense for each object. If every lid stays shut, c
 
 “I can’t tell we’re discussing these things or you’re just going ahead and doing them? Like planning out exactly how they’re going to work?” “Explain to me the plan and the design of what you’ve done”
 
-The Conductor built an isolated example while Marc was discussing a possible control. Explain the distinction up front. The [object trial](../archive/2026-12-23-crate/README.md) is saved for comparison. It has no play link and no approval. Pause here for discussion. No change to the version Marc plays.
+The Conductor built an isolated example while Marc was discussing a possible control. Explain the distinction up front. The [first object trial](../archive/2026-12-23-crate/README.md) was saved for comparison. Work paused until Marc requested the [separate sample test](../ROADMAP.md#free-samples). No decision to change the main game.
 
 ## A choice of actions · 23 December 2026
 

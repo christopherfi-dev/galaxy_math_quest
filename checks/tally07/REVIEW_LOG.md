@@ -1600,7 +1600,7 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 ## KIS-12 · Physical tasks and hidden discoveries
 
-23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the first experiment, Open failed on both the crate and the stack. The separate Dining Hall test has a labelled crate with a working lid. Taking one packet awards a rare card once per test save. This is separate from the original discovery rewards in KIS-13. Await Marc’s verdict.
+23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the first experiment, Open failed on both the crate and the stack. The separate Dining Hall test has a labelled crate with a working lid. Taking one packet awards a rare card once per test save. This is separate from the original discovery rewards in KIS-13. The [AI visitor](../kis01/archive/2026-12-23-samples/player/README.md) spotted the crate, tried Shake then Open, took a card and used the map to identify the bottom exit. The sample now says “Cards found” during the reveal. The full command “take one” works on return. The visibility of the Dining Hall exit is worth watching. Await Marc’s verdict.
 
 23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). The crate hides the opening against the front wall. A fresh AI visitor tried the magnet, pushed the crate and went looking for a light. The floor cargo and disguised drains are still proposals.
 

@@ -1,5 +1,7 @@
 # Free samples in the Dining Hall
 
+[Try the sample crate](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Open the crate on the left. Go through the bottom opening to compare it with the Dock crate.
+
 23 December 2026 · “Try it now in the separate test copy.” Only this experiment was requested. [Marc’s reason](../../direction/README.md#different-crates--23-december-2026) · [Try list](../../ROADMAP.md#free-samples)
 
 ## A crate that opens
@@ -21,3 +23,15 @@ Run `python -B build.py` here to build on the [archived object trial](../2026-12
 [Fresh player](player/README.md) · [First build](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8f07debd1f34143485efd877dfae7a339c14f8c6). The visitor shook the crate and expected food. One packet disappearing made the choice clear. We changed the line above the collection button to “Cards found” for this sample. The count includes the new card while the child is still looking at it. The player used the map to find the exit to the Dock. That observation stays on the room review list.
 
 The [first portrait check](first/walk.log) found a separate issue. The command parser split “take one” into “take” and the name of an object. A request after collection produced “Which thing?” The test now tries the full phrase both before and after collecting. Existing buttons still work without typing.
+
+## Checks
+
+| Touch screen in Chromium | What the child can do |
+| --- | --- |
+| [1024 × 768](interrupt.log) | Shake, inspect, leave, open and return after a reload. Reload again during the [card reveal](interrupt-rare.jpg). The same rare card returns. |
+| [768 × 1024](walk.log) | Investigate the toast, cross the Engine doorway, try a wrong Bag item, open through Actions and compare the [other crate](../2026-12-23-crate/1024-choices.jpg). Return and use “take one” twice, with a reload in between. |
+| [390 × 614](phone.log) | Check the [label and buttons](phone-label.jpg), [packets](phone-inside.jpg), [card](phone-rare.jpg) and [return visit](phone-return.jpg). |
+
+[Publication check](publish.log) · [Verification script](verify.py) · [Only the test page changed](https://github.com/christopherfi-dev/galaxy_math_quest/commit/65ea38148196b38d99485e413cd48f77cea01084). Browser checks replay the exact exported file offline at the target path. These are simulations. A physical iPad, phone, class and owner verdict remain untested.
+
+[GitHub Pages run 51232974533](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51232974533) succeeded. The workspace proxy blocked direct requests before connecting to the hosted page. The versioned phone check used the exact bytes from the deployed revision.

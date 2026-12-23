@@ -1,0 +1,23 @@
+Chromium offline 768 1024 walk https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=local
+Touch breakfast
+Choose Look under the table
+Touch mess_engine
+Touch engine_mess
+Touch fridge
+Choose Yes, take it
+Touch samples
+PASS toast, Engine doorway, wrong tool, no loss
+Touch samples
+Choose Leave
+Choose Leave
+Touch mess_dock
+Touch dock_tunnel
+Choose Open
+Choose Leave
+Touch dock_mess
+Touch samples
+PASS open crate remembered before pickup
+Choose Leave
+Rare card Quarter Wall
+Choose Leave
+PASS one rare card retained, separate save, no training or find credit

@@ -14,6 +14,8 @@ Codex coordinates design, code, testing and records. An independent designer can
 
 ### Free samples
 
+[Try the sample crate](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Start in the Dining Hall and tap the labelled crate on the left. This is a new test save. Go down for the Dock. The original KIS and Tess links are unchanged.
+
 Marc said “Try it now in the separate test copy.” [His reasoning](direction/README.md#different-crates--23-december-2026) · [Test and evidence](archive/2026-12-23-samples/README.md). This trial starts in the Dining Hall. Look on the left. The sample crate can be opened even if the child never tries Shake or Look closer. The Dock crate and stack still behave differently.
 
 Take one packet to reveal a rare card, or leave and come back. One per saved test cadet. Marc’s verdict is pending. No decision about the main game, other rooms or battle rules.

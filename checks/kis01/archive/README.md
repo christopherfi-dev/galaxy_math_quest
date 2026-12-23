@@ -6,7 +6,7 @@ Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`.
 
 ## 23 December 2026 · A crate that opens
 
-[Dining Hall sample](2026-12-23-samples/README.md) · Marc requested a separate test after [discussing the label](../direction/README.md#different-crates--23-december-2026). There is one optional rare card for the test cadet. No change to the usual game.
+[Try the sample crate](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · [Dining Hall evidence](2026-12-23-samples/README.md) · Marc requested a separate test after [discussing the label](../direction/README.md#different-crates--23-december-2026). There is one optional rare card for the test cadet. No change to the usual game.
 
 ## 23 December 2026 · Trying things at the Arrival Dock
 
