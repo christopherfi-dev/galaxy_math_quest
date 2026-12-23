@@ -12,6 +12,12 @@
 
 Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
 
+### Free samples
+
+[Marc’s idea](direction/README.md#different-crates--23-december-2026) · Discussion only. A crate in another room could have a small paper label. Tap to read “FREE SAMPLES. One per cadet.” Open lifts the lid. The child can try it straight away. Other crates might move, stay sealed or hold ordinary supplies. Choose actions to fit each object. Keep the locker count and the cargo load unchanged.
+
+Marc suggested a rare battle card inside. If he chooses that reward, use the existing reveal and remember collection across visits and reloads. No reward or change to battle rules agreed.
+
 ## Keep the class game working
 
 **[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The floor cargo and the rolling chair remain proposals.

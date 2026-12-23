@@ -1600,6 +1600,8 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 ## KIS-12 · Physical tasks and hidden discoveries
 
+23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the isolated example, Open fails on both the crate and the stack. Repeating that everywhere could teach children to skip Open. Marc suggested a crate with a readable label and a lid that opens. The possible reward is still under discussion.
+
 23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). The crate hides the opening against the front wall. A fresh AI visitor tried the magnet, pushed the crate and went looking for a light. The floor cargo and disguised drains are still proposals.
 
 23 December 2026 · Open. [Comparison and screenshots](../kis01/archive/2026-12-23-keep/README.md). Two independent AI players followed the original sign, moved the crate and tried the magnet at the grate without a solution from the Conductor. Both noticed the original typing example. Neither found the switch during the session. The guest [initial map](../kis01/archive/2026-12-23-keep/guest/initial-map.jpg) hides the three secret rooms. The actual switch gives away the destination. The key and card are visible at room scale and the Bag changes when the matching pair is held. Keep object selection accessible and allow safe failed experiments. Check both orders of opening the passage and switching the light on. Check with fresh players before and after any change.

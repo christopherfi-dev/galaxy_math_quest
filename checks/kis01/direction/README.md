@@ -4,6 +4,12 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## Different crates · 23 December 2026
+
+“You can’t just pattern match every single thing…” “Like..free samples.” “And inside is a rare card or something. That is a crate they could Open”
+
+Marc wants the choices to make sense for each object. If every lid stays shut, children learn to ignore Open. One crate could actually open and reward a child who reads its label or simply tries the lid. The rare card is a suggestion. [Design idea only](../ROADMAP.md#free-samples).
+
 ## Discussion and building · 23 December 2026
 
 “I can’t tell we’re discussing these things or you’re just going ahead and doing them? Like planning out exactly how they’re going to work?” “Explain to me the plan and the design of what you’ve done”
