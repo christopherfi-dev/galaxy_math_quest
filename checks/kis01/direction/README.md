@@ -10,7 +10,9 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 Marc wants the locker to hold the magnet and a crew member’s key card. Return the key card to its owner, who tells the cadet to keep the magnet. He suggested a paper clue in another room, a number in a picture and a battle card as a thank-you. The existing magnet is for optional discoveries. None of the 15 training tasks requires it.
 
-“Yes” to [trying Pip’s errand](../ROADMAP.md#the-moon-locker) in a separate test copy. Waiting for Marc to play.
+“Yes” to [trying Pip’s errand](../ROADMAP.md#the-moon-locker) in a separate test copy. Marc’s verdict on 23 December was “Pip is good.”
+
+**Note wording for discussion.** “The note should Be addressed to himself?” Marc suggested “hi pip! Remember - the code is…. From Pip!” The idea is a reminder Pip wrote to himself. Keep the photo useful and let children work out what the number opens. No wording change authorised.
 
 “What if a player finds the folded first?” “Default note should not say the password to the locker is this. You should say a reminder look at this picture for the number.” “But if they find the photo note where they opened the locker before, PIP tells them to, pip must recognize this”
 

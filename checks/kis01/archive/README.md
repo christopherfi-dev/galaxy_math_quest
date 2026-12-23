@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [Pip’s locker](2026-12-23-locker/README.md) · Marc said “Pip is good.” The [note idea](../direction/README.md#the-moon-locker--23-december-2026) remains open. No change to the playable trial.
+
 [Current work](../CONDUCTOR.md) · [Design process](../../../WORLD_DESIGN.md) · [Permanent review register](../../tally07/REVIEW_LOG.md) · [Tally reference](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [KIS 07 reference](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.

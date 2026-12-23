@@ -8,7 +8,7 @@
 
 **New feedback · Discussion only.** Marc rejected the [separate Free Samples design](#free-samples). No rebuild authorised.
 
-1. **For Marc to try** · [Pip’s moon locker](#the-moon-locker) in a separate copy. Stop for his verdict. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
+1. **Marc approved [Pip’s moon locker](#the-moon-locker)** in the separate copy. Discuss the reminder before editing it. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
 2. Later, disguise the drains. Keep direct taps, optional object names, directions and typing consistent.
 3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
 
@@ -123,7 +123,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 
 **Free Samples · Design feedback only** · “I was thinking more like 5-6 identical crates.” [Design feedback](#free-samples). No implementation requested.
 
-**Separate discovery trial · Waiting for Marc** · [Pip’s locker](#the-moon-locker) · “What if a player finds the folded first?” Try exploring before speaking to Pip. Check his reply when you return. This sits outside the 15 approved tasks.
+**Separate discovery trial · Marc says OK** · [Pip’s locker](#the-moon-locker) · “Pip is good.” 23 December 2026. [A reminder addressed to himself](direction/README.md#the-moon-locker--23-december-2026) is for discussion only. This sits outside the 15 approved tasks.
 
 | Part | Task | Where | Marc's comments so far | Marc says OK |
 |---|---|---|---|---|
