@@ -2,6 +2,8 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
+**23 December 2026 · [KIS-12 and KIS-13](../../kis01/archive/2026-12-23-keep/README.md)** · Two blind AI walks through the original and a scripted guest comparison. Cargo placement, disguised clues and missing rewards need attention. No build authorised.
+
 **23 December 2026 · [KIS-11](../REVIEW_LOG.md#kis-11--keep-the-existing-battles)** · [Carry forward the existing class features](../../kis01/ROADMAP.md#keep-the-class-game-working). The class client lets a new cadet use a standard practice deck. The guest Launch Bay still needs battle access. Jo and the desk are proposals.
 
 **Marc on Tess’s memory trial** · “Seems good.” Discuss [the cast and Lou as a possible next conversation](../../kis01/ROADMAP.md#who-needs-a-story). [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](../REVIEW_LOG.md#tess-remembers-each-story).

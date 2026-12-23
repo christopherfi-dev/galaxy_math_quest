@@ -1,0 +1,155 @@
+room dock
+room nav
+cargo-room ★
+★
+Sal
+Zoom +
+Map
+Navigation Bay
+KIS Station
+Scout’s map is on the left. The fuel gauge and cargo trolley are on the right.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+load p
+Navigation Bay
+KIS Station
+Scout’s map is on the left. The fuel gauge and cargo trolley are on the right.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Sal says, “Voltara’s power tower broke. Spare parts fix it. Power cells restart it. Both starred crates must go. Load 7 crates weighing exactly 30 tons.”
+
+Load the lift
+Why 30 tons?
+Leave
+Route complete at width 768
+room dock
+crate Cadet Sam
+Jo
+Zoom +
+Map
+Arrival Dock
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Two scratches lead up to this crate.
+
+Push the crate
+Leave
+steps Cadet Sam
+Jo
+Zoom +
+Map
+Arrival Dock
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Steps go down through the floor.
+
+Go down
+Leave
+room dock
+dark Cadet Sam
+Jo
+Zoom +
+Map
+Arrival Dock
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+It’s too dark to see the next step. There’s a lamp down there, but it’s off.
+
+Get ready…
+room shield
+corner Coach Rae
+Zoom +
+Map
+Shield Bay
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+One corner lifts in the breeze.
+
+Look behind it
+Leave
+switch Coach Rae
+Zoom +
+Map
+Shield Bay
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+There’s a switch behind the poster. A little lamp above it says “Arrival Dock”.
+
+Press
+Leave
+lit Coach Rae
+Zoom +
+Map
+Shield Bay
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Click! The little lamp lights up. Could it be for the steps at the Arrival Dock?
+
+Get ready…
+room dock
+room tunnel
+room store
+chest ★
+Zoom +
+Map
+Old Store
+KIS Station
+Tap Jo by the back door at the Arrival Dock. A pilot has called for help!
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+A dusty badge lies inside the chest.
+
+Take
+Leave
+Opening chest [cards, secrets, credited finds, calculated battles] [0, [], 0, 3]
+Taking badge [0, [], 0, 3]
+room store
+After reload [steps, light, badge] [True, True, True] [0, [], 0, 3]
+Route complete at width 1024

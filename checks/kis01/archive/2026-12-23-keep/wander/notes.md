@@ -1,0 +1,7 @@
+Fresh AI player, landscape 1180 × 820 Chromium touch emulation, offline. Screenshots and taps only. Skipped story. Cadet art absent in this offline setup.
+- Asked for more names, chose Jolly Asteroid, loved seeing it on the dock. Text said the hull.
+- Yellow LOCKER CODE sign caught my eye before the suggested LOOK SHIP. COUNT THE STACKED CRATES distinguished 4×4 from the odd loose one. Tapped locker, Try the lock, 16 on keypad. Magnet! Secret 1 of 24 gave me my own goal.
+- Magnet then USE unexpectedly targeted the nearby open locker. LOOK VENT then magnet + USE failed on the shiny thing behind four screws. Map overlaps vent label.
+- “like: push crate” and PUSH + tapping the loose crate led to Secret 2. Message hid the gap but Actions listed “gap.” GO's prompt only mentioned directions and floor, yet GO + gap worked after dismissing it and tapping gap again. Loved seeing the dock recede into darkness. West failed helpfully, directing me north. I wanted a light.
+- West to Shield Bay. Cleared 4 waves (25, 25, 15, 16). First two identical arrays made me check progress. Keep countable rocks outside windows and Dozen Darts card with why I earned it.
+- Saw a glint under a grate during the battle. Tapping it afterward walked onto it. Tapping again did nothing. Actions LOOK + grate said my fingers couldn't fit, so magnet + USE. It pulled out a key card, Secret 3 of 24! Favorite moment. Keep the cross-room connections and the freedom to follow a hunch. Magnet did not repair sleeping robot. Would look for tools and light next.

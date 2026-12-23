@@ -4,6 +4,11 @@
 
 ## Keep the class game working
 
+**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Compare floor space, walking and what changes in the room before painting. I recommend Cargo Load first. The crates should visibly block the route, then move clear as the lift takes seven. Marc has not requested a build.
+
+- **KIS-12** · Preserve discovery by experiment. The Dock steps and Shield switch already work. Keep the effect distant, disguise the drain items, leave the tool choice open and preserve accessible actions. Keep all secrets optional.
+- **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). Restore missing interactions, protect the six existing card awards and prove find credit survives reload before KIS-11. In the trial the chest, bolt, rusty drone and Power plate lack their original card rewards.
+
 **Standing priority, including before writing Jo’s welcome.** Compare the feature being worked on with the student game first. Record what works there, what the trial can do and what still needs checking. Reuse working systems. Flag any proposed loss or rule change for Marc. [His direction](direction/README.md#preserve-the-class-game--23-december-2026) · [Original checks](archive/2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) · [Evidence and remaining work](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles).
 
 | What to keep | What to prove in the new KIS before calling it ready |

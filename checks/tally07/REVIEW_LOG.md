@@ -4,6 +4,9 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
+- [KIS-12 · Physical tasks and hidden discoveries](#kis-12--physical-tasks-and-hidden-discoveries) · Cargo blocks the route in the original. The guest switch names the Dock. Marc wants children to work out which object to use.
+- [KIS-13 · Missing finds and awards](#kis-13--missing-finds-and-awards) · The guest remembers the visit but the shared battle counter credits no discoveries on the chest route. Four original secret card sources are missing.
+
 - **[KIS-11 · Keep the existing battles](#kis-11--keep-the-existing-battles)** · New KIS lacks the Launch Bay training screen. Preserve the practice deck, personal deck, fitted ship stats and live classmates. Verify before promising access in Jo’s welcome.
 
 - KIS-05, KIS-06, KIS-07 and KIS-09 have [development repairs](#22-december-2026--kis-repairs). Marc played the three Shield tasks. The individual repairs still need confirmation where he gave no specific verdict.
@@ -11,7 +14,7 @@
 - KIS-08 Marc decides what earns credit. KIS-10 Check each job’s purpose and ending. The single mystery proposal was withdrawn.
 - [Energy Grid and the cargo ship](#energy-grid-and-the-cargo-ship) · KIS-08 and KIS-10. The first success leaves the next step unclear.
 - KIS-03 · Marc asked whether every message has a reading pause. [The radio messages and sharing choice](#kis-03--when-the-repair-energy-arrives) have one. Coverage across the whole station is unconfirmed.
-- **Next decision** · [Tess remembers each story](#tess-remembers-each-story). Marc said “Seems good.” Discuss [the cast and Lou](../kis01/ROADMAP.md#who-needs-a-story). KIS-02 still needs a check of both meeting orders if Lou’s dialogue expands. [All 15 training tasks approved](#all-15-kis-tasks-approved).
+- **Story work on hold** · [Tess remembers each story](#tess-remembers-each-story). Marc said “Seems good.” Discuss [the cast and Lou](../kis01/ROADMAP.md#who-needs-a-story). KIS-02 still needs a check of both meeting orders if Lou’s dialogue expands. [All 15 training tasks approved](#all-15-kis-tasks-approved).
 
 ## Earlier Tally record
 
@@ -1590,3 +1593,13 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 **Rules to preserve.** The [counter](../../engines/gmq-world/server/battle-count.js) starts at three. Add one per three distinct logged jobs or tracked finds combined, one per completed quest and one per two belt passes. Subtract computer and live use together. A computer battle counts on completion and can resume. The [server code](../../engines/gmq-world/server/api/gmq-world-live.php#L190-L234) counts a live battle for each cadet when the match is made. Both need a battle available. Live practice can use two beginners. A friendly needs at least one cadet with 15 tasks done. An unfinished cadet uses the practice setup. Check the existing saved task IDs against the server before connecting the new KIS. Keep the battle count separate from the three tasks for each particular ship part.
 
 **Limits.** This was a client test and server code inspection. No real login, deployed server settings, physical iPad or two-player session tested. In the [guest room](../kis01/connected/layout.js#L13-L14) the desk reads a chart. There is no connected training screen. Computer practice can work offline once connected. Classmates need the class server, logins and live play enabled. Verify all four checks in the new KIS, including real play with isolated test accounts, before closing. No approval to change Jo, the desk or any rules.
+
+## KIS-12 · Physical tasks and hidden discoveries
+
+23 December 2026 · Open. [Comparison and screenshots](../kis01/archive/2026-12-23-keep/README.md). Two independent AI players followed the original sign, moved the crate and tried the magnet at the grate without a solution from the Conductor. Both noticed the original typing example. Neither found the switch during the session. The guest [initial map](../kis01/archive/2026-12-23-keep/guest/initial-map.jpg) hides the three secret rooms. The actual switch gives away the destination. The key and card are visible at room scale and the Bag changes when the matching pair is held. Keep object selection accessible and allow safe failed experiments. Check both orders of opening the passage and switching the light on. Check with fresh players before and after any change.
+
+The new Navigation room shows four crates for a seven-crate job. Keep all eleven visible as physical obstacles and show what the lift removes. Preserve the approved task, seven-crate load, mandatory pair, exact mass, door, card and safe walking. This is a recommendation for Marc.
+
+## KIS-13 · Missing finds and awards
+
+23 December 2026 · Open. [Find list](../kis01/archive/2026-12-23-keep/README.md#all-18-original-station-discoveries) · [Saved route](../kis01/archive/2026-12-23-keep/guest.txt). Four original events on the same route would earn one extra battle, plus one card at the chest. The guest kept the steps, light and badge after reload. Its shared counter read zero finds, and no chest card appeared. Check all 18 original find IDs and the six original card awards including already earned progress, re-entry and deferred pickups. Require exactly one award per source. Keep this linked to KIS-11. The trial remains isolated from real saves.

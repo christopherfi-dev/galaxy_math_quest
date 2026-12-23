@@ -1,0 +1,5 @@
+Student client matches try.html except for the class server setting.
+Tracked station finds: ['wrench', 'locker', 'gap', 'vent', 'keycard', 'bot', 'poster', 'drawer', 'bolt', 'course', 'valve', 'toolbox', 'junk', 'ammo', 'fusebox', 'plate', 'chest', 'store']
+go navigation ['nav', [], 0]
+push chair ['nav', [], 0]
+take bolt ['nav', ['bolt'], 1]

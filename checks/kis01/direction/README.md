@@ -4,6 +4,12 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## Let children discover things · 23 December 2026
+
+“And how they weren’t told what to use. Or where secrets were” · “Ours isn’t hiding secrets well yet.”
+
+Marc remembers children loving the passage behind the crate and finding the light switch. He wants physical tasks in the room, especially Cargo Load. Give children a reason for the required job. Let optional discoveries come from noticing something, experimenting, remembering another room and returning. Keep the controls understandable. Leave the child to choose the object and where to try it. [Two independent players and the comparison](../archive/2026-12-23-keep/README.md). This request authorised comparison only.
+
 ## Preserve the class game · 23 December 2026
 
 “There is a standard deck that people can use that are not their own cards when they do the practice battles. It already exists.”
