@@ -1,0 +1,26 @@
+Chromium 1024 768 fittings http://127.0.0.1:4188/kis-dev/fg/
+look behind lower left crate You press your cheek against the crate. It’s too close to the wall to see behind it.
+Choose Leave
+look behind first floor crate You press your cheek against the crate. It’s too close to the wall to see behind it.
+Choose Leave
+look under upper right crate There’s another crate underneath.
+Choose Leave
+look under third floor crate You get down on your knees. The crate sits flat on the floor.
+Choose Leave
+Touch locker
+Choose Knock
+Choose Enter passcode
+Choose Take both
+Touch calib
+Choose Look under the wing
+Choose Open the small door
+Choose Take the wrench
+PASS room, number, bag and finds retained
+Touch dock_nav
+Touch nav_dock
+Touch dock_mess
+Touch mess_dock
+Touch dock_shield
+Touch shield_dock
+PASS locker, hatch and all three doorways, both directions
+PASS fittings

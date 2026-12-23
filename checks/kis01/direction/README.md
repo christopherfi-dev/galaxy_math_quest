@@ -14,6 +14,16 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 The room gives away the movement before the child tries it. After the child earns the surprise, the writing skips it. Check both moments through a child’s eyes. A working route alone was a poor test of discovery.
 
+“The door doesn’t align. The moon is hanging somewhere.” “Tell them to find anything that looks wrong.” “We are supposed to be using TALLY STATION as the guide for mechanics.”
+
+Tally already established how to walk, inspect, move objects and use doors. Keep it as the reference. An unchanged movement test missed the mismatch between new room art and old object positions. The first visitor followed the mission and never tried the crates. After a change, walk both ways through each affected door, inspect fittings in both states and compare the room at full size and zoom on iPad and phone. Get fresh players to report anything that looks wrong, including a free exploration visit. Give them no code, hints or answers. Record any later help separately. Check what the player sees before a discovery and what they understand afterwards.
+
+[Corrected Dock and four visits](../archive/2026-12-23-fg/README.md#dock-correction) · Grouping under discussion. H is waiting for finished art.
+
+“I was thinking the crates would be smaller and stacked or grouped near each other.” “That’s not how the current live version had the crates in that room”
+
+[Live KIS reference](../archive/2026-12-23-keep/wall/before.jpg) · The upper-left store is a compact stack. Its size varies. One loose crate sits against the bottom wall. The repaired guest’s four plus four arrangement differs. Discuss the grouping before another edit. Keep Pip’s approved locker and the four equal commands.
+
 ## The moon locker · 23 December 2026
 
 “The passcode should be somewhere else.” “And the key card. And the person says that the cadet can keep the magnet.”

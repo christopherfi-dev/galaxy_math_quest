@@ -1,8 +1,29 @@
 # Gemini F and G · 23 December 2026
 
-[Play the Dock trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=45c17aca) · [Marc’s direction](../../direction/README.md#f-and-g--23-december-2026) · [Original prompt kit](../2026-12-23-room-art/README.md)
+[Play the Dock trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=4d0fd7db) · [Marc’s direction](../../direction/README.md#f-and-g--23-december-2026) · [Original prompt kit](../2026-12-23-room-art/README.md)
 
-Start in the Arrival Dock. This trial has its own local cadet. Older tests and their saves stay separate. Marc approved trying the matching crates in this copy and publishing this copy only. Marc played and reported [three issues in the Dock](../../direction/README.md#f-and-g--23-december-2026).
+Start in the Arrival Dock. This trial has its own local cadet. Older tests and their saves stay separate. Marc approved trying the matching crates in this copy and publishing this copy only. Marc played and reported [issues in the Dock](../../direction/README.md#f-and-g--23-december-2026).
+
+## Dock correction
+
+[Play the repaired trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=4d0fd7db) · [Development build](https://github.com/christopherfi-dev/galaxy_math_quest/commit/bc07b8bb253fee5882c6ea496f6f8ef8e123edf5) · [Pages file](https://github.com/christopherfi-dev/galaxy_math_quest/commit/4d0fd7db380fcba4b1eaf5d2b19eb23954efaddc) · [Deployment](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51302306417) · [Only path changed](refit/publish.log) · [Phone check against the exact published file](refit/link.log). The workspace received HTTP 403 requesting the public URL. The phone check used the Pages commit offline.
+
+Marc questioned the grouping. The [student Dock](../2026-12-23-keep/wall/before.jpg) has a compact crate store in the upper left and one loose crate against the lower wall. The screenshot shows two rows of three. The live game varies the stack with the cadet. The student index and offline guest are unchanged between aedfce97 and 4d0fd7db. The [student guest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d0fd7db/docs/try.html) picks two to four rows and three or four columns on a new save. The [F/G trial](refit/phone-arrival.jpg) has four at the back and four together at the front. This was a design choice, still under discussion. No further layout change authorised. The current guest retains progress. A private tab allows a fresh visit.
+
+The ship is larger, the front row has no puzzle-sized gap and the first crate can slide clear. [The reveal](refit/zoom-discovery.jpg) names the secret staircase after a push. The moon sits on the locker. The wing hatch and [open locker](refit/fittings-shelf.jpg) fit their objects. Dock exits follow the painted openings. [Door, locker and crate checks](refit/fittings.log) include all three exits both ways. [Old save](refit/resume.log) keeps the hat, stairs and passcode and moves feet clear of the new ship. [Landscape](refit/landscape.log) checks all eight menus and the one-time card. [Portrait](refit/portrait.log) covers the switch, drains and hidden rooms. [Phone](refit/phone.log) checks Pip. [Zoom](refit/zoom.log) keeps the staircase visible.
+
+### Fresh visits during the correction
+
+Four fresh AI visitors used only the visible game and touch input. They had no code or solutions. Their reports and screenshots show successive stages before fixes.
+
+- [iPad](refit/ipad/notes.md) completed the repair and tried the wrong exit. Clarified the onward direction and adjusted card alignment.
+- [Phone](refit/phone/notes.md) found a moving shield target and confusing text about Jo’s position. Checked [rotation, stationary targets and resume](refit/shield.log). Fast taps still need device testing.
+- [Explorer](refit/curious/notes.md) found the samples unaided. After being asked to try more actions on the crates, the player found the stairs. Count that separately. Corrected [Bag text](refit/bagfit.log) and the message for leaving an item.
+- [Second phone](refit/last/notes.md) found the hat, wrench and Pip clue. Fixed repeated ship text, visible message fragments and Look behind or under returning just a label. Small objects still need precision in full room. Zoom can crop names at the edge. Check reward spacing on real iPads.
+
+The [Tally movement comparison](refit/motion.log) matched 204 timed samples. [World tests](refit/world.log) · [Walk and menus](refit/smoke.log) · [Items](refit/items.log) · [Storage](refit/storage.log). These tests cannot judge how new art fits. Chromium touch viewports only. No pupil or hardware test.
+
+Run the build below and use the modes in check.py. For resume serve the original Pages file as /before.html and this export as /kis-dev/fg/ on loopback port 4188 with FG_LOCAL=1. Run the link check with revision 4d0fd7db. The original evidence and publication instructions below describe [the earlier revision](https://github.com/christopherfi-dev/galaxy_math_quest/tree/805a9cca/checks/kis01/archive/2026-12-23-fg).
 
 ## What changed
 
