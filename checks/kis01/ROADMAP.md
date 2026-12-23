@@ -6,7 +6,7 @@
 
 ## Private development
 
-**Next room work** · [Conductor handoff](CONDUCTOR.md). [Survey is fitted](archive/2026-12-23-h/README.md) and waits for Marc. [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=1b68971c). Then Launch, Trophy, Engine, Weapons, Navigation and Power, one at a time.
+**Next room work** · [Conductor handoff](CONDUCTOR.md). [Survey is fitted](archive/2026-12-23-h/README.md) and waits for Marc. [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=839cc493). Then Launch, Trophy, Engine, Weapons, Navigation and Power, one at a time.
 
 <a id="noticed-while-fitting-survey"></a>
 
