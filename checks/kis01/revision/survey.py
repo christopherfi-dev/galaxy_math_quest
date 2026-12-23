@@ -30,12 +30,24 @@ def apply(html: str) -> str:
 
     # Kit's boots stay on the floor. The lunch and the jar are closer to the
     # size of a real lunch and jar beside him. Each keeps a finger-sized target.
+    # The cadet stops beside them, so a child can see them change.
     patch("""   kit:[415,220,205,246,614,552],parcel:[707,230,145,127,777,553],sample:[998,222,100,136,1050,548]
- });""", """   kit:[452,212,205,246,672,556],parcel:[716,262,118,102,777,553],sample:[1002,262,74,102,1050,548],
+ });""", """   kit:[452,212,205,246,672,556],parcel:[716,262,118,102,892,553],sample:[1002,262,74,102,1130,548],
    starmap:[1222,250,285,218,1372,640]
  });""")
+    patch("if(spot.id==='sample')spot.box=[907,220,1200,456];", """if(spot.id==='sample'){
+       spot.box=[907,220,1200,456];
+       spot.words=[...(spot.words||[]),'photo','photos'];
+     }""")
     patch("if(spot.id==='parcel')spot.box=[626,228,906,456];", "if(spot.id==='parcel')spot.box=[660,228,906,456];")
     patch("place('survey-counter',623,342,580,114,445,", "place('survey-counter',668,350,530,106,445,")
+
+    # Sal's words mention two photos, so stand the same two prints by the jar.
+    patch("""'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
+ }""", """'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
+   for(const [i,[photo,x,y]] of [['photo',898,312],['shore',936,322]].entries())
+     place('survey-print-'+i,x,y,63,42,446+i,'<ellipse cx="50" cy="99" rx="48" ry="7" fill="#10233d" opacity=".38"/>'+art(photo,s));
+ }""")
 
     patch("if(key==='poster')p.face='left';", "if(key==='poster'||key==='kit')p.face='left';")
 
