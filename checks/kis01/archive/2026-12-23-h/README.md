@@ -38,11 +38,22 @@ The painted floor is narrower at the back. A cadet or dropped item from an older
 
 ## Phone copy
 
-[page.py](page.py) makes the copy for `docs/kis-dev/rooms/`. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
+[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=1b68971c), Pages commit `1b68971c`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
 
 ## Checks
 
-RESULTS
+All on Station.html `4b0caacb…`, listed in [the export record](../../revision/evidence/build.txt).
+
+| Check | Sizes | Result |
+| --- | --- | --- |
+| Doors filmed both ways: Dining and Survey, Survey and Launch | iPad sideways, iPad upright, phone | Passed |
+| Lunch, string, mustard, jar, pencil and grille before and after use, then reload | All three | Passed |
+| Star Map with a wrong total, a path that is too hot, leaving halfway, three flights, card and reload | All three | Passed |
+| Hidden ladder up, down, up again and reload | All three | Passed |
+| Older save at four edges of the old floor. Every old floor point by calculation (7,175) | iPad sideways | Passed. None left inside a wall |
+| The 14 routes in [verify.py](../../revision/verify.py), room fixes, five discovery walks, classmate rules, world rules | As written | Passed |
+| Phone copy: walk, saves, flight to Voltara and back | Phone and iPad | Passed |
+| Phone copy: computer battle | iPad | Passed |
 
 Limits: this was a Chromium browser set to iPad and phone sizes, not a real iPad. No fresh AI player has walked Survey. No real class account, save or student data was used.
 
