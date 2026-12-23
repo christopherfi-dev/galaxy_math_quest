@@ -46,7 +46,7 @@ function supplyOptions(id){
 // A small collection of ordinary objects. They are not clues or card sources.
 const belongings={
   pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
-  button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1037,837,72,51,1000,747],
+  button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1134,708,72,51,1040,677],
   cap:['dock','Woolly hat','It’s an orange woolly hat. It feels soft, and the brim is still folded up.',3,615,202,86,76,635,665],
   ball:['tunnel','Blue ball','A cream stripe runs around a blue ball. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
   spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,712,724,116,102,849,802],

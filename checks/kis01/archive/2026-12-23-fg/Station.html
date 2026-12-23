@@ -3374,7 +3374,7 @@ body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
 #stageview .invcard {min-width:0}
 #stageview .invn {overflow-wrap:anywhere}
 /* The paper's far edge recedes with the wall above the blue skirting. */
-.fixture[data-prop="poster"]:has([data-tile="G4_1"]) {
+.fixture[data-prop="poster"] {
   transform-origin:0 0;
   transform:matrix3d(1.25,.165,0,.0032, .04,1,0,0, 0,0,1,0, 0,0,0,1);
 }
@@ -3385,6 +3385,24 @@ body:has(#closeLook[open] [role="img"]) .console>.log > * {visibility:hidden}
 }
 #cardtext:has(.pocketPicture) {display:flow-root}
 body:has(#roomReading[open] .pocketPicture) #side {visibility:hidden}
+#cardtext:has(.padDetail) {display:flow-root}
+@media (orientation:portrait) {
+ body.onCase:not(.task):not(.tpicking) .wrap {width:100%;gap:6px;padding:3px max(3px,env(safe-area-inset-right)) 5px max(3px,env(safe-area-inset-left))}
+ body.onCase:not(.task):not(.tpicking) .console:has(#tallyview[data-framed="near"]) {
+   height:min(100dvh - 174px, calc(69vw + 153px))!important;
+   grid-template-rows:minmax(0,1fr) 90px;
+ }
+ body.onCase:not(.task):not(.tpicking) #tallyview[data-framed="near"] .rm-wrap {top:52px!important}
+ body.onCase:not(.task):not(.tpicking) #side {padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ body.onCase:not(.task) .console>.log:has(#logmore:not([hidden])) {justify-content:flex-start}
+}
+/* Leave the current task in view without showing old directions underneath. */
+body:has(#closeLook[open] .sr) #side,
+.console:has(#tallyview .rm-stage > [style*="transform: translate("]) > .log {visibility:hidden}
+/* Reserve the same two lines for a retry as for feedback on upright iPad. */
+@media (orientation:portrait) and (min-height:940px) and (min-width:700px) {
+ #closeLook .af .sr-feedback:empty {display:flex}
+}
 </style><div id="kb" hidden role="group" aria-label="Small keyboard"><div id="kbbar"><span id="kbgrip">⠿ move me</span><span><button type="button" id="kbbig" aria-label="Use the big keyboard">Big keys</button> <button type="button" id="kbx" aria-label="Hide the keyboard">✕</button></span></div><div id="kbkeys"></div></div>
 <div id="pad" hidden role="group" aria-label="Number pad"><div id="padbar"><span id="padgrip">⠿ move me</span><button type="button" id="padkb" aria-label="Use the full keyboard">iPad keys</button></div>
   <div id="padkeys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="x" id="padx" disabled></button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="rub out">⌫</button><button type="button" class="wide" data-k="next" id="padnext">Next box →</button><button type="button" class="wide ok" data-k="ok">Check</button></div></div>
@@ -19591,14 +19609,19 @@ function kisPassage(ex,slide,arrive){
     els.zoom.hidden=zoom<fit*1.08;
     els.zoom.textContent=lens.zoom?'Full room':'Zoom +';
     els.zoom.setAttribute('aria-pressed',String(lens.zoom));
-    view.scale=lens.zoom?zoom:fit;
+    const portrait=window.innerHeight>window.innerWidth;
+    const near=portrait&&!lens.zoom&&!lens.full&&/^(ks_dock|ks_shield)$/.test(S.room);
+    const amount=1.16;
+    HOST.el.dataset.framed=near?'near':'normal';
+    view.scale=lens.zoom?zoom:near?Math.min(fit*amount,(h-45)/1070):fit;
     var ww=W*view.scale, wh=H*view.scale;
     lens.limit=Math.max(0,ww-w);
     var style=els.wrap.style;
     style.width=ww+'px'; style.height=wh+'px';
     style.top=Math.round(Math.max(0,(h-wh)*.38))+'px';
-    style.touchAction=lens.zoom?'none':'manipulation';
+    style.touchAction=lens.zoom||near?'none':'manipulation';
     if(lens.zoom) moveLens(w/2-S.x*view.scale);
+    else if(near)moveLens((w-ww)*.4);
     else style.left=Math.round((w-ww)/2)+'px';
     els.stage.style.transform='scale('+view.scale+')';
   }
@@ -19608,13 +19631,13 @@ function kisPassage(ex,slide,arrive){
     v.insertBefore(els.glow,els.wrap);
     els.zoom=document.createElement('button'); els.zoom.type='button'; els.zoom.className='deck-zoom';
     v.appendChild(els.zoom); installDeck(v);
-    els.zoom.onclick=function(){lens.zoom=!lens.zoom;layout();};
+    els.zoom.onclick=function(){lens.zoom=!lens.zoom;lens.full=!lens.zoom;layout();};
     els.landing=document.createElement('div'); els.landing.className='deck-destination'; els.landing.hidden=true;
     els.stage.appendChild(els.landing);
     var wrap=els.wrap;
     wrap.addEventListener('pointerdown',function(e){
       lens.moved=false;
-      if(lens.zoom && !busy && !els.close.classList.contains('show')) lens.drag={x:e.clientX,at:lens.x,id:e.pointerId};
+      if((lens.zoom||HOST.el.dataset.framed==='near') && !busy && !els.close.classList.contains('show')) lens.drag={x:e.clientX,at:lens.x,id:e.pointerId};
     });
     wrap.addEventListener('pointermove',function(e){
       if(!lens.drag || lens.drag.id!==e.pointerId)return;
@@ -29417,7 +29440,7 @@ function supplyOptions(id){
 // A small collection of ordinary objects. They are not clues or card sources.
 const belongings={
   pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
-  button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1037,837,72,51,1000,747],
+  button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1134,708,72,51,1040,677],
   cap:['dock','Woolly hat','It’s an orange woolly hat. It feels soft, and the brim is still folded up.',3,615,202,86,76,635,665],
   ball:['tunnel','Blue ball','A cream stripe runs around a blue ball. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
   spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,712,724,116,102,849,802],
@@ -30558,7 +30581,7 @@ function paintFG(id,key,place,x,y,w,h){
      // to the solid lower panel, clear of the vents, lock and handle.
      const badge='<g transform="translate(50,79) scale(1,.625)">'+
        path('M-4 -14 A15 15 0 1 0 14 4 A14 14 0 0 1 -4 -14Z','#ffdb61','#493b20',1.6)+'</g>';
-     return image(s.open?'C5_6':'C5_5',x,y,w,h,y+h,true,!s.open?badge:
+     return image(s.open?'C5_6':'C5_5',x,y,w,h,y+h,true,!s.open?badge+pipPad():
        (!s.taken.magnet?stamp('A2_1',33,34,34,23,w/h):'')+
        (!s.taken.pippass?'<g transform="translate(25 68) scale(.50 .22)">'+passArt()+'</g>':''));
    }
@@ -30568,9 +30591,13 @@ function paintFG(id,key,place,x,y,w,h){
        place(key,x,y,w,h,420,stamp('G4_1',0,0,100,100,w/h));
        return true;
      }
-     place('poster-fold',x,y,w,42,420,'<svg width="100" height="100" viewBox="0 0 100 30" preserveAspectRatio="none" overflow="hidden">'+stamp('G4_1',0,0,100,132,1)+'</svg>'+path('M1 90L95 85L94 98L2 100Z','#f4eedc','#423956',1));
-     const rocker=stamp('G4_2',0,0,100,100);
-     place('poster',x+22,y+42,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
+     // One continuous wall plane in both states, including paper and switch.
+     const fold='<svg width="100" height="23" viewBox="0 0 100 23" overflow="hidden" preserveAspectRatio="none">'+
+       stamp('G4_1',0,0,100,100,w/h)+'</svg>'+
+       path('M1 19L98 21L95 27L5 26Z','#ece5d0','#423956',1);
+     const rocker=stamp('G4_2',13,34,74,53,w/h);
+     place('poster',x,y,w,h,421,fold+(s.light?
+       '<g transform="rotate(180 50 60.5)">'+rocker+'</g>'+circle(50,50,4,'#50edc1',ink,1):rocker));
      return true;
    }
    case 'grate':return image('G4_3',x,y,w,h,2,false,s.up&&!s.taken.card?stamp('A2_2',20,0,64,90,w/h):'');
@@ -30693,7 +30720,7 @@ function drawFurniture(id,host) {
          path('M14 27L80 86M14 86L80 27','none','#ffdd99',8);
        const shade='<ellipse cx="50" cy="94" rx="51" ry="7" fill="#081522" opacity=".7"/>';
        place('crate',s.moved?left:x,y,w,h,y+h,roomArt.sizes?'<ellipse cx="50" cy="99" rx="48" ry="5" fill="#081522" opacity=".76"/>'+stamp('C5_4',0,0,100,100,w/h):shade+crate);
-       if(s.moved)place('steps',x-2,y-9,w+4,h+44,2,stairArt());
+       if(s.moved)place('steps',x-6,y+30,w+10,h-35,2,stairArt());
        continue;
      }
    }
@@ -30882,6 +30909,7 @@ function greet(){
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
    if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
+   if(mouth()==='dock'&&selected&&belongings[selected])return showSam(selected);
    if(selected==='pippass'||(selected&&mouth()==='engine')){
      const gift=selected;
      selected=null;clearPick();
@@ -30978,7 +31006,8 @@ function meetJo(showCheck=true){
  const lesson=['How can I fly my ship?',()=>say('“You need five parts to fly. Finish three tasks to earn each part.”',[
    ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
    ['How do I earn an engine?',()=>say(engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in Survey. Those are your three tasks.”',[['Back',meetJo],leave])],
-   ['What about my shield?',()=>say(shieldClue(),[['Back',meetJo],leave])],
+   ['What about my shield?',()=>say(joShieldAnswer(),[
+     ...(!S.done.calib&&!rescueStarted()?[['How can I help?',offerRescue]]:[]),['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
  const knock=['Why two taps?',()=>{
    s.knowsKnock=true;save();
@@ -31451,7 +31480,7 @@ function shieldFace(id){
    const r=Math.min(7.5,35/width,32/rows);
    return frame+many(rows,y=>many(width,x=>{
      const u=6+88*(x+.5)/width,v=6+88*(y+.5)/rows;
-     return circle(u,v,r,'#db8952',paper,1)+circle(u-r*.27,v-r*.33,r*.24,paper,'none');
+     return '<g transform="translate('+u+' '+v+') scale('+(r/15)+') rotate('+((x*41+y*73)%360)+')">'+asteroidRock()+'</g>';
    }));
  }
  return frame+many(4,i=>{
@@ -31481,7 +31510,7 @@ function inspectShield(id){
    done?'The ship made it through all four waves.':
    j.review?'Your shield stopped wave '+j.step+'! Ready to see what’s coming next?':
    j.step||j.digits?'You’re on wave '+(j.step+1)+'. Can you keep the little ship safe?':
-   'Each orange dot is a rock heading for a little ship. Can you protect it?':
+   'A shower of rocks is heading for a little ship. Can you shield it?':
    j.step===2?'“Your plan is ready. Can you set the dial to start the backup?”':
    j.step===1?'“D is off. Can you share its cells across the three rows that still work?”':
    j.digits?'“You started counting our shield cells. Shall we check how many we have?”':
@@ -33785,7 +33814,7 @@ function shieldClue(){
  if(shieldCourse.count()===3)return shieldReport();
  if(s.room==='dock'&&S.done.calib)return 'Take the left door to Shield Bay. Coach Rae is waiting for you.';
  if(!S.done.calib)return rescueClue();
- if(!S.done.battle&&!S.done.grid)return 'In Shield Bay, look for the screen with rocks and the grid of lights.';
+ if(!S.done.battle&&!S.done.grid)return 'In Shield Bay, try either screen first. The rocks are on the left. The blue lights are on the right.';
  if(!S.done.battle)return 'Can you stop the rocks? Look for the rock screen in Shield Bay.';
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
 }
@@ -33836,6 +33865,48 @@ function offerPart(course,portrait,report,replay=false){
    lines=[...lines.slice(-3),{text:report()}];drawLog();
  }});
 }
+// Speak as the person standing here. Keep the objective strip separate.
+function joShieldAnswer(){
+ const a=shieldCourse.state();
+ if(a.added)return '“Your '+PVER.Shield[a.choice.i][0]+' is in place. If a rock comes your way, it’ll hit your shield first.”';
+ if(a.choice)return '“Your shield is ready. Tap your ship here on the pad and we’ll fit it together.”';
+ if(shieldCourse.count()===3)return '“You’ve earned it! Coach Rae has four shields to show you. Go through the door on the left.”';
+ if(!S.done.calib){
+   const rescue=rescueStarted()?'Use the glowing monitor beside me to help the pilot.':'I can show you how to fix it from here.';
+   return '“The Firefly needs a shield too. A rock just damaged it. '+rescue+' That repair counts towards your own shield.”';
+ }
+ if(!S.done.battle&&!S.done.grid)return '“You saved the Firefly! Now you need to stop a shower of rocks and keep a shield running during repairs. Coach Rae is through the left door.”';
+ return '“You’ve got one job left. '+(!S.done.battle?'Stop the rocks before they hit the ship.':'Help the mechanic keep the shield on during repairs.')+' Take the left door to Shield Bay.”';
+}
+function raeRequest(){
+ const left=!S.done.battle, right=!S.done.grid;
+ if(left&&right)return '“A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?”';
+ if(left)return '“The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?”';
+ if(right)return '“You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?”';
+ return rescueStarted()?'“Both ships here are safe. The Firefly still needs you! You can finish that repair on Jo’s monitor in the Arrival Dock.”':
+    '“You helped both crews here! A pilot just called Jo. Go through the door on the right and ask her about the Firefly.”';
+}
+function helpRae(){
+ const replies=[];
+ if(!S.done.battle)replies.push(['The little ship',()=>tSay('“See the rocks on the left screen? Tap that screen to see how close they are. The pilot is counting on you!”')]);
+ if(!S.done.grid)replies.push(['The mechanic',()=>tSay('“See those blue lights on the right? Each one powers part of the shield. Tap that screen to talk to the mechanic.”')]);
+ if(replies.length)replies.push(['Leave',()=>{}]);
+ tSay(raeRequest(),replies);
+}
+function showSam(item){
+ selected=null;
+ clearPick();
+ const answers={
+   cap:'Sam tries on the woolly hat. It slips right over Sam’s eyes. “Who turned out the lights?” Sam hands it back with a grin.',
+   button:'Sam checks each shirt button. “All mine are here. Have you checked yours?”',
+   spoon:'“That spoon would be great for eating soup around corners!” Sam laughs.',
+   bird:'“A paper bird! I wonder how far it could fly without gravity.”',
+   ball:'Sam eyes the ball. “Last time I bounced one in here, it landed in a pilot’s lunch.”',
+   pencil:'“I wore out my last pencil drawing spaceships,” says Sam. “Mostly the eraser.”'
+ };
+ tSay(answers[item]||'Sam shakes his head. “You hang on to that.”');
+}
+
 function visitRae(){
  const a=shieldCourse.state();
  if(a.added){
@@ -33852,7 +33923,7 @@ function visitRae(){
    return;
  }
  tSay('Coach Rae says, “A shield stops rocks from hitting your ship.” '+shieldReport(),[
-   ['Can I help?',()=>tSay(shieldClue())],
+   ['Can I help?',helpRae],
    ['What are those pictures?',()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”')],
    ['Leave',()=>{}]
  ]);
@@ -34166,7 +34237,7 @@ function takeFromShelf(pass,mag){
 function lockerChoices(){
  const look=text=>tryObject({id:'locker'},'',text);
  if(!s.open)return ['A yellow moon marks the locker door.',{
-   'Look closer':()=>look('Someone scratched “Pip” above the number pad.'),
+   'Look closer':inspectPipPad,
    'Enter passcode':keypad,
    Knock:()=>look('Tap, tap! No one knocks back.'),
    Push:()=>look('The door rattles. The lock holds tight.')
@@ -34483,7 +34554,7 @@ const connection={
    // or discarding a message that has another page.
    if(roomArt.sizes && !READ.open && !SAYQ.length){
      lines.length=0;
-     if(local(rid)==='shield')lines.push({text:'Orange dots glow on one screen. Rows of blue lights shine on the other.'});
+     if(local(rid)==='shield')lines.push({text:'One screen shows a shower of space rocks. Rows of blue lights glow on the other.'});
      drawLog();
    }
    s.room=local(rid);
@@ -34621,12 +34692,48 @@ function recordFind(id){
  storeShip();
  drawStatus();
 }
+// The rim follows the ground plane. The treads get narrower and darker
+// towards the far end. The last step disappears into the shaft.
 function stairArt(){
- const tread=s.light?'#ffd890':'#53657e';
- return path('M9 22H91L100 98H0Z','#081223','#304359',3)+
-   path('M11 25V93L1 96ZM89 25V93L99 96Z','#273955')+
-   many(4,i=>rect(11+5*i,26+17*i,78-10*i,10,tread,1)+rect(11+5*i,34+17*i,78-10*i,4,s.light?'#b98550':'#344357',1))+
-   (s.light?path('M14 23H86L69 97H31Z','#fff1a6','none',0).replace('<path ','<path opacity=".2" '):'');
+ const lit=s.light;
+ const rim=path('M16 5H93L97 94H3Z','#4c5a62','#394657',2)+
+    path('M16 5H93L92 10H19L8 90H94L96 94H3Z','#b8c5cc','none')+
+    path('M20 10H89L93 88H9Z','#050912','#182232',2);
+ const walls=path('M20 11L29 34L18 86H10Z',lit?'#835431':'#28354a','none')+
+    path('M89 11L78 34L83 86H93Z',lit?'#533820':'#172437','none');
+ const faces=lit?['#93582b','#be7437','#e89848','#ffc974']:['#1a2638','#2c4058','#455e77','#6e8496'];
+ const edges=lit?['#f7a94a','#ffbf5f','#ffde92','#fff3c2']:['#3c5267','#58748b','#859eb3','#c7dae4'];
+ return rim+walls+many(4,i=>{
+    const y=[29,39,52,69][i],d=[5,7,10,15][i],l=[29,26,23,19][i],r=77+i*2;
+    return path('M'+l+' '+y+'H'+r+'l2 '+d+'H'+(l-3)+'Z',faces[i],'none')+
+       path('M'+(l-3)+' '+(y+d)+'H'+(r+2),'none',edges[i],2);
+ });
+}
+// The inspection enlarges the hardware the child sees on the locker.
+// Scratched strokes rather than a printed label. Never draw the passcode.
+function pipPad(){
+ const scratches='M3 12L6 1Q19 2 6 7M13 12L15 6M16 2l-.3 .6M19 15L22 5Q33 5 21 11';
+ const labels=['1','2','3','4','5','6','7','8','9','×','0','‹'];
+ return '<svg x="46" y="20" width="35" height="48" viewBox="0 0 36 78" preserveAspectRatio="none">'+
+    '<g transform="translate(6 5) scale(.9 .8) rotate(-5 10 8)">'+path(scratches,'none','#354658',2.3)+
+      '<g transform="translate(-.5 -.8)">'+path(scratches,'none','#f7ead4',1.1)+'</g></g>'+
+    rect(1,18,34,59,'#1a283a',3,'#8d9cac',1)+rect(4,21,28,8,'#6badaf',1,'#101b2b',1)+
+    many(3,i=>rect(9+i*7,26,4,1,'#daffff',0,'none'))+
+    many(12,i=>{
+       const x=4+10*(i%3),y=32+11*Math.floor(i/3);
+       return rect(x,y,8,9,'#dce2e3',1,'#647788',.6)+
+         '<text x="'+(x+4)+'" y="'+(y+7)+'" font-family="sans-serif" font-weight="bold" font-size="7" text-anchor="middle" fill="#142335">'+labels[i]+'</text>';
+    })+'</svg>';
+}
+function inspectPipPad(){
+ const art=host.engine.roomEls.ks_dock.querySelector('[data-prop="locker"] svg').cloneNode(true);
+ art.setAttribute('viewBox','37 17 50 54');
+ art.setAttribute('aria-label','Pip scratched above the number pad');
+ art.setAttribute('role','img');
+ art.classList.add('padDetail');
+ art.style.cssText='float:right;width:clamp(92px,27vw,146px);height:auto;overflow:hidden;border-radius:10px;margin:0 0 6px 12px';
+ tryObject({id:'locker'},'','Someone scratched “Pip” above the number pad.');
+ window.document.getElementById('cardtext').prepend(art);
 }
 function switchArt(){
  return rect(4,5,92,90,'#10273c',8,'#b4ced6',4)+rect(24,19,52,64,'#051229',6)+

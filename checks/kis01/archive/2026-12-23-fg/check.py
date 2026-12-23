@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 html = here/'Station.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'link':(390,614),'home':(390,660),'paths':(1024,768),'old':(390,660),'case':(1024,768),'travel':(768,1024),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
+                 'link':(390,614),'home':(390,660),'sight':(1024,768),'small':(390,660),'upright':(768,1024),'talk':(390,660),'cells':(768,1024),'returning':(1024,768),'paths':(1024,768),'old':(390,660),'case':(1024,768),'travel':(768,1024),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/fg/index.html'
@@ -24,15 +24,16 @@ if local:
 print('Chromium',width,height,mode,url)
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
-    p=browser.new_page(viewport={'width':width,'height':height},has_touch=True,is_mobile=True,offline=not local)
-    if not local:p.route('**/*',lambda r:r.fulfill(path=html,content_type='text/html') if r.request.url==url else r.abort())
+    ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=True,is_mobile=True,offline=not local)
+    p=ctx.new_page()
+    if not local:ctx.route('**/*',lambda r:r.fulfill(path=html,content_type='text/html') if r.request.url==url else r.abort())
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.set_default_timeout(24000)
     e=p.evaluate
     delay=p.wait_for_timeout
     def save(name):
-        p.screenshot(path=here/"windows"/f'{mode}-{name}.jpg',quality=88)
+        p.screenshot(path=here/"polish"/f'{mode}-{name}.jpg',quality=88)
     def check(condition):
         assert not errors,errors
         assert e(condition),condition
@@ -181,6 +182,113 @@ with sync_playwright() as pw:
         save('arrival')
         def menu():
             choices('Push','Open','Take','Leave')
+        def crew():
+            read()
+            pos=e("""()=>{const el=rehearsal.engine.roomEls[S.tally.room].querySelector('.mate img'),b=el.getBoundingClientRect();
+               return [b.x+b.width/2,b.y+b.height*.53]}""")
+            p.touchscreen.tap(*pos)
+            wait()
+            print(line())
+        if mode in ('talk','returning'):
+            if mode=='returning':
+                for phase in ('new','again','reopened'):
+                    if phase=='reopened':
+                        p.close()
+                        p=ctx.new_page()
+                        p.on('pageerror',lambda err:errors.append(str(err)))
+                        e=p.evaluate
+                        delay=p.wait_for_timeout
+                        p.goto(url,timeout=120000)
+                        delay(1300)
+                    for target in ('jo','supply_d','cap'):
+                        tap(target)
+                        stats=e("""()=>[READ.wait,document.querySelector('#cardok').disabled,
+                         document.querySelector('#roomReading [data-tb]').disabled,
+                         document.querySelector('#cardrow').dataset.wait]""")
+                        print(phase,target,stats,line())
+                        assert line()
+                        if phase=='new':
+                            assert stats[0]=={'jo':3500,'supply_d':1300,'cap':2900}[target],stats
+                        else:
+                            assert stats[1:]==[False,False,''],stats
+                        choose('Leave')
+                print('PASS original timer durations. Disabled state recorded after the approach.')
+            if mode=='talk':
+                tap('jo')
+                choose('Other questions')
+                choose('How can I fly my ship?')
+                choose('What about my shield?')
+                print(line())
+                assert 'Firefly' in line() and 'Ask Jo' not in line()
+                save('jo')
+                choose('Leave')
+                tap('cap')
+                choose('Take')
+                read()
+                bag('cap')
+                crew()
+                assert 'woolly hat' in line()
+                save('sam')
+                read()
+                check('rehearsal.story.pocket.includes("cap") && document.querySelector("#aim").hidden')
+                crew()
+                assert 'flying' in line()
+                choose('Leave')
+                exits('shield')
+                save('bay')
+                crew()
+                choose('Can I help?')
+                print(line())
+                assert 'Which crew' in line()
+                save('help')
+                choose('The mechanic')
+                print(line())
+                save('mechanic')
+                read()
+                crew()
+                choose('Can I help?')
+                choose('The little ship')
+                print(line())
+                save('rocks')
+                read()
+        if mode in ('sight','upright','small'):
+            tap('locker')
+            choose('Look closer')
+            delay(450)
+            assert 'Pip' in line()
+            save('pip')
+            choices('Look closer','Enter passcode','Knock','Push','Leave')
+            check("""document.querySelector('.padDetail')&&document.querySelector('#cardtext').scrollHeight<=document.querySelector('#cardtext').clientHeight+1""")
+            choose('Leave')
+            tap('dock_tunnel')
+            choose('Push')
+            delay(1200)
+            save('hole')
+            check("""document.querySelector('[data-prop=steps]').getBoundingClientRect().bottom <
+                document.querySelector('#cardbox').getBoundingClientRect().top""")
+            choose('Leave')
+            exits('shield')
+            save('room')
+            tap('button')
+            assert 'green button' in line(),line()
+            save('button')
+            choose('Leave')
+            tap('poster')
+            choose('Look behind')
+            save('paper')
+            choose('Press')
+            read()
+            save('light')
+            tap('battle')
+            save('field')
+            choose('Leave')
+            exits('dock')
+            tap('dock_tunnel')
+            save('lit')
+            choose('Go down')
+            wait()
+            check("rehearsal.story.room==='tunnel'")
+            print('PASS sight lines, locker, stairs, switch and rock screen')
         if mode=='paths':
             for moved in (False,True):
                 check("""(()=>{
@@ -281,6 +389,21 @@ with sync_playwright() as pw:
                 print(command,line())
                 choose('Leave')
             check('!rehearsal.story.moved && !S.kisSample')
+        if mode=='cells':
+            exits('shield')
+            tap('battle')
+            choose('Try it')
+            delay(700)
+            save('before')
+            def keys():
+                return [p.get_by_role('button',name=k,exact=True).bounding_box()['y'] for k in ('1','Charge')]
+            start=keys()
+            choose('1')
+            choose('Charge')
+            delay(900)
+            save('retry')
+            print('Key and Charge Y coordinates',start,keys())
+            assert keys()==start
         if mode=='shield':
             tap('jo')
             choose('How can I help?')
@@ -295,6 +418,7 @@ with sync_playwright() as pw:
             tap('rescue_monitor')
             choose('Repair shield')
             delay(600)
+            check("getComputedStyle(document.getElementById('side')).visibility==='hidden'")
             def levels():
                 return list(map(int,p.locator('.sr-level').all_text_contents()))
             def point(n):

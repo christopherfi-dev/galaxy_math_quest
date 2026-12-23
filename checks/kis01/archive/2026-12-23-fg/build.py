@@ -60,7 +60,7 @@ once("name:'crate on the floor',words:['crate']","name:'first floor crate',words
 once("loose:[610,745,232,210,954,831]","loose:[342,836,130,119,422,761]")
 once("stand:[470,617],face:'front'","stand:[360,750],face:'front'")
 once("tSay('The crate slides along the wall. Steps lead down behind it!',","tSay('SCRAAAPE! A cool breeze tickles your ankles. You’ve uncovered a secret staircase! '+(s.light?'Light spills down the steps.':'The steps disappear into the dark.'),")
-once("if(s.moved)place('steps',x,y,w,h,2,stairArt());","if(s.moved)place('steps',x-2,y-9,w+4,h+44,2,stairArt());")
+once("if(s.moved)place('steps',x,y,w,h,2,stairArt());","if(s.moved)place('steps',x-6,y+30,w+10,h-35,2,stairArt());")
 once("function roomDrawing(id,r) {if(id==='mess')return roomArt.breakfast;","""function roomDrawing(id,r) {if(id==='mess')return roomArt.breakfast;
  const painting={dock:'F1',shield:'G1',tunnel:'G2',store:'G3'}[id];
  if(painting)return roomArt[painting];""")
@@ -205,6 +205,34 @@ once("say('You leave it here. You can come back for it.')","say('You leave the '
 # Identify the ship once. Let the inspection continue under the wing.
 assert html.count("shipIdentity()+")==3
 html=html.replace("shipIdentity()+",'')
+between('function stairArt(){','function switchArt(){',source('polish/details.js'))
+once("'Look closer':()=>look('Someone scratched “Pip” above the number pad.'),","'Look closer':inspectPipPad,")
+once("return circle(u,v,r,'#db8952',paper,1)+circle(u-r*.27,v-r*.33,r*.24,paper,'none');",
+     """return '<g transform="translate('+u+' '+v+') scale('+(r/15)+') rotate('+((x*41+y*73)%360)+')">'+asteroidRock()+'</g>';""")
+once("Each orange dot is a rock heading for a little ship. Can you protect it?", "A shower of rocks is heading for a little ship. Can you shield it?")
+once('Orange dots glow on one screen. Rows of blue lights shine on the other.', 'One screen shows a shower of space rocks. Rows of blue lights glow on the other.')
+once('In Shield Bay, look for the screen with rocks and the grid of lights.', 'In Shield Bay, try either screen first. The rocks are on the left. The blue lights are on the right.')
+before("function visitRae(){",source("polish/crew.js"))
+once("['Can I help?',()=>tSay(shieldClue())]", "['Can I help?',helpRae]")
+once("['What about my shield?',()=>say(shieldClue(),[['Back',meetJo],leave])]", """['What about my shield?',()=>say(joShieldAnswer(),[
+     ...(!S.done.calib&&!rescueStarted()?[['How can I help?',offerRescue]]:[]),['Back',meetJo],leave])]""")
+before("   if(selected==='pippass'||(selected&&mouth()==='engine')){",
+       "   if(mouth()==='dock'&&selected&&belongings[selected])return showSam(selected);")
+head,html=html,head
+# In the two repainted rooms, use a closer first view in portrait.
+# Both doors remain visible. Zoom + and Full room keep Tally's meanings.
+once('    view.scale=lens.zoom?zoom:fit;',"""    const portrait=window.innerHeight>window.innerWidth;
+    const near=portrait&&!lens.zoom&&!lens.full&&/^(ks_dock|ks_shield)$/.test(S.room);
+    const amount=1.16;
+    HOST.el.dataset.framed=near?'near':'normal';
+    view.scale=lens.zoom?zoom:near?Math.min(fit*amount,(h-45)/1070):fit;""")
+once('    else style.left=Math.round((w-ww)/2)',"""    else if(near)moveLens((w-ww)*.4);
+    else style.left=Math.round((w-ww)/2)""")
+once('    els.zoom.onclick=function(){lens.zoom=!lens.zoom;layout();};',
+     '    els.zoom.onclick=function(){lens.zoom=!lens.zoom;lens.full=!lens.zoom;layout();};')
+once("if(lens.zoom && !busy && !els.close.classList.contains('show')) lens.drag=", "if((lens.zoom||HOST.el.dataset.framed==='near') && !busy && !els.close.classList.contains('show')) lens.drag=")
+once("style.touchAction=lens.zoom?'none':'manipulation';","style.touchAction=lens.zoom||near?'none':'manipulation';")
+head,html=html,head
 head=head.replace('Different cards saved · ', 'Cards found · ')
 html=head.replace("A free sample from the Dining Hall.","A free sample from the Arrival Dock.")+html
 # The same portrait layout is used through zoom and rotation.

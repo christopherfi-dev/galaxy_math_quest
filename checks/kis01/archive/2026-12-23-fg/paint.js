@@ -13,7 +13,7 @@ function paintFG(id,key,place,x,y,w,h){
      // to the solid lower panel, clear of the vents, lock and handle.
      const badge='<g transform="translate(50,79) scale(1,.625)">'+
        path('M-4 -14 A15 15 0 1 0 14 4 A14 14 0 0 1 -4 -14Z','#ffdb61','#493b20',1.6)+'</g>';
-     return image(s.open?'C5_6':'C5_5',x,y,w,h,y+h,true,!s.open?badge:
+     return image(s.open?'C5_6':'C5_5',x,y,w,h,y+h,true,!s.open?badge+pipPad():
        (!s.taken.magnet?stamp('A2_1',33,34,34,23,w/h):'')+
        (!s.taken.pippass?'<g transform="translate(25 68) scale(.50 .22)">'+passArt()+'</g>':''));
    }
@@ -23,9 +23,13 @@ function paintFG(id,key,place,x,y,w,h){
        place(key,x,y,w,h,420,stamp('G4_1',0,0,100,100,w/h));
        return true;
      }
-     place('poster-fold',x,y,w,42,420,'<svg width="100" height="100" viewBox="0 0 100 30" preserveAspectRatio="none" overflow="hidden">'+stamp('G4_1',0,0,100,132,1)+'</svg>'+path('M1 90L95 85L94 98L2 100Z','#f4eedc','#423956',1));
-     const rocker=stamp('G4_2',0,0,100,100);
-     place('poster',x+22,y+42,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
+     // One continuous wall plane in both states, including paper and switch.
+     const fold='<svg width="100" height="23" viewBox="0 0 100 23" overflow="hidden" preserveAspectRatio="none">'+
+       stamp('G4_1',0,0,100,100,w/h)+'</svg>'+
+       path('M1 19L98 21L95 27L5 26Z','#ece5d0','#423956',1);
+     const rocker=stamp('G4_2',13,34,74,53,w/h);
+     place('poster',x,y,w,h,421,fold+(s.light?
+       '<g transform="rotate(180 50 60.5)">'+rocker+'</g>'+circle(50,50,4,'#50edc1',ink,1):rocker));
      return true;
    }
    case 'grate':return image('G4_3',x,y,w,h,2,false,s.up&&!s.taken.card?stamp('A2_2',20,0,64,90,w/h):'');

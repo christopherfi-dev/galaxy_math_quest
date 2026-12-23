@@ -51,7 +51,7 @@ body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
 #stageview .invcard {min-width:0}
 #stageview .invn {overflow-wrap:anywhere}
 /* The paper's far edge recedes with the wall above the blue skirting. */
-.fixture[data-prop="poster"]:has([data-tile="G4_1"]) {
+.fixture[data-prop="poster"] {
   transform-origin:0 0;
   transform:matrix3d(1.25,.165,0,.0032, .04,1,0,0, 0,0,1,0, 0,0,0,1);
 }
@@ -62,3 +62,21 @@ body:has(#closeLook[open] [role="img"]) .console>.log > * {visibility:hidden}
 }
 #cardtext:has(.pocketPicture) {display:flow-root}
 body:has(#roomReading[open] .pocketPicture) #side {visibility:hidden}
+#cardtext:has(.padDetail) {display:flow-root}
+@media (orientation:portrait) {
+ body.onCase:not(.task):not(.tpicking) .wrap {width:100%;gap:6px;padding:3px max(3px,env(safe-area-inset-right)) 5px max(3px,env(safe-area-inset-left))}
+ body.onCase:not(.task):not(.tpicking) .console:has(#tallyview[data-framed="near"]) {
+   height:min(100dvh - 174px, calc(69vw + 153px))!important;
+   grid-template-rows:minmax(0,1fr) 90px;
+ }
+ body.onCase:not(.task):not(.tpicking) #tallyview[data-framed="near"] .rm-wrap {top:52px!important}
+ body.onCase:not(.task):not(.tpicking) #side {padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ body.onCase:not(.task) .console>.log:has(#logmore:not([hidden])) {justify-content:flex-start}
+}
+/* Leave the current task in view without showing old directions underneath. */
+body:has(#closeLook[open] .sr) #side,
+.console:has(#tallyview .rm-stage > [style*="transform: translate("]) > .log {visibility:hidden}
+/* Reserve the same two lines for a retry as for feedback on upright iPad. */
+@media (orientation:portrait) and (min-height:940px) and (min-width:700px) {
+ #closeLook .af .sr-feedback:empty {display:flex}
+}
