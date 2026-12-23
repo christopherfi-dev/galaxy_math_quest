@@ -45,12 +45,12 @@ function supplyOptions(id){
 }
 // A small collection of ordinary objects. They are not clues or card sources.
 const belongings={
-  pencil:['survey','Striped pencil','The tip is blunt. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
-  button:['shield','Green button','A little chip is missing from the rim. It still has all four holes.',2,1037,837,72,51,1000,747],
-  cap:['dock','Woolly hat','The orange wool feels soft. The brim still has a crease in it.',3,615,202,86,76,635,665],
-  ball:['tunnel','Blue ball','A cream stripe runs around it. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
-  spoon:['mess','Bent spoon','One end bends up. It would be hard to eat soup with this.',5,712,724,116,102,849,802],
-  bird:['store','Paper bird','One wing is a little bent. Someone folded it from a single sheet of yellow paper.',6,797,746,129,108,730,679]
+  pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,591,764,113,95,756,769],
+  button:['shield','Green button','It’s a green button. A tiny chip is missing from the rim, but all four holes are still there.',2,1037,837,72,51,1000,747],
+  cap:['dock','Woolly hat','It’s an orange woolly hat. It feels soft, and the brim is still folded up.',3,615,202,86,76,635,665],
+  ball:['tunnel','Blue ball','A cream stripe runs around a blue ball. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
+  spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,712,724,116,102,849,802],
+  bird:['store','Paper bird','Someone folded a yellow paper bird. One wing is a little bent.',6,797,746,129,108,730,679]
 };
 const fixtures={
   shelf:['tunnel','work shelf','The shelf is low enough to sit on. The steel feels cold.',4,1197,293,314,201,1316,580],
@@ -59,6 +59,9 @@ const fixtures={
 };
 function placeObjects(plan){
  const dock=plan.rooms.ks_dock;
+ // The view ends at the railing. The passage below it still goes to the Dining Hall.
+ dock.spots.push({id:'earth',name:'Earth',words:['earth','window','home'],text:'Earth beyond the glass.',
+   box:[843,114,1156,293],stand:[997,538],face:'back'});
  const block=(r,x,y,w,h)=>{
    r.blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
    r.furniture.push([x,y,x+w,y+h]);
@@ -100,12 +103,49 @@ function drawLoose(id,place){
    }
  }
 }
+// Reuse the sky through the painted opening, without the floor or door frame.
+function lookHome(){
+ present(()=>{
+   say('Home. You could cover your whole town with the tip of your finger. Everyone you know is down there. That’s why you’re here, looking for a new home for them all.',[leave]);
+   const view=document.createElement('div');
+   view.style.cssText='width:100%;display:flex;justify-content:center';
+   view.innerHTML='<svg role="img" aria-label="Clouds over the blue curve of Earth" viewBox="0 0 276 135" style="width:min(100%,420px);max-height:30dvh">'+
+     rect(1,1,274,133,'#40536a',15,'#92abbf',2)+
+     '<defs><clipPath id="earthGlass"><rect x="6" y="6" width="264" height="123" rx="10"/></clipPath></defs>'+
+     '<g clip-path="url(#earthGlass)"><image href="'+roomArt.F1+'" width="2000" height="1125" x="-862" y="-118"/></g>'+
+     rect(6,6,264,123,'none',10,'#162537',2)+'</svg>';
+   $('actions').prepend(view);
+ });
+}
+// The key and card sit inside the shaft, below its metal cover. Keep that
+// cover in front of them even when the player leans in for a second look.
+function drainView(deep,closer){
+ const base=deep?'G4_6':'G4_5';
+ const h=100*roomArt.sizes[base][1]/roomArt.sizes[base][0];
+ const item=deep?stamp('A2_3',39,38,24,23):stamp('A2_2',27,13,46,35);
+ const bars=deep?[10,18,27,36,50,61]:[8,13,22,29,36,43,50];
+ const cover=bars.map(y=>{
+   const edge=deep?15-y*.134:16.4-y*.151;
+   const bar='M'+edge+' '+y+'H'+(100-edge);
+   return '<g transform="translate(0 1.35)">'+path(bar,'none','#121c29',3.6)+'</g>'+
+     path(bar,'none','#29384a',3.6)+path(bar,'none','#738292',2.6)+
+     '<g transform="translate(0 -.9)">'+path(bar,'none','#c1cbd6',.52)+'</g>';
+ }).join('');
+ const panel=document.createElement('div');
+ panel.style.cssText='width:100%;display:flex;justify-content:center';
+ panel.innerHTML='<svg role="img" aria-label="'+(deep?'Steel key below the grate':'Clipped card below the grate')+'" viewBox="'+
+   (closer?(deep?'24 30 54 37':'15 2 70 49'):'0 0 100 '+h)+'" style="width:min(100%,292px);max-height:31dvh;overflow:hidden">'+
+   stamp(base,0,0,100,h)+item+'<g data-bars="closed">'+cover+'</g></svg>';
+ $('actions').prepend(panel);
+}
 function inspectDrain(id){
  const deep=id==='well', lifted=deep?s.raised:s.up;
  if(lifted)return present(()=>touch(id));
- present(()=>{
-   say(deep?'A little steel key lies far below the bars. Your hand won’t reach it.':'A steel clip holds a plastic card just under the bars.',
-     deep?[['Look closer',()=>say('There’s a tiny cup cut into the top of the key.')],leave]:[leave]);
-   picture(stamp(deep?'G4_6':'G4_5',0,0,100,90)+stamp(deep?'A2_3':'A2_2',deep?37:27,deep?56:33,deep?26:48,deep?25:40));
- });
+ const look=closer=>{
+   say(closer?(deep?'There’s a tiny cup cut into the top of the steel key.':'The card is plastic. The clip holding it is made of steel.'):
+     (deep?'You peer through the grate. A little steel key lies at the bottom, far beyond your reach.':'You crouch beside the grate. A plastic card hangs from a clip just under the bars.'),
+     closer?[leave]:[['Look closer',()=>look(true)],leave]);
+   drainView(deep,closer);
+ };
+ present(()=>look(false));
 }

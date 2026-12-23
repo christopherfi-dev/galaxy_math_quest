@@ -106,7 +106,7 @@ once("return [[x,y,x+w,y+h],[sx,sy],[990,656],'left']","return [[x,y,x+w,y+h+42]
 once("if(dx && spot.exit.passage && id!=='mess')","if(dx && spot.exit.passage && id!=='mess' && id!=='dock')")
 once("if(dir==='north'){\n       r.doors","if(dir==='north'&&id!=='dock'){\n       r.doors")
 before("     if(dir==='south'&&!gates[edge.id])","""     if(id==='dock'){
-       if(dir==='north')spot.box=[840,104,1158,480];
+       if(dir==='north')spot.box=[840,294,1158,480];
        if(dx){
          const east=dx>0;
          spot.box=east?[1610,202,1940,835]:[60,202,390,835];
@@ -116,6 +116,14 @@ before("     if(dir==='south'&&!gates[edge.id])","""     if(id==='dock'){
          };
        }
      }""")
+# Match G1's two recessed back panels. Leave the doorway clear.
+once('battle:[391,178,257,219,570,554],poster:[676,177,146,216,739,530]', 'battle:[535,179,234,208,570,554],poster:[299,206,106,148,584,530]')
+once('grid:[1172,168,379,231,1380,550]', 'grid:[1230,179,234,208,1380,550]')
+once('box:right?[1668,186,1984,608]:[16,186,332,608]',"box:room==='shield'?[30,161,290,624]:right?[1668,186,1984,608]:[16,186,332,608]")
+once(" if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);", """ if(id==='earth')return ['That blue curve beyond the glass is Earth. You can see the clouds from here.',{'Look closer':lookHome}];
+ if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);""")
+once('||belongings[p.id]||fixtures[p.id]',"||belongings[p.id]||fixtures[p.id]||p.id==='earth'")
+once("id==='shield'?640:id==='power'", "id==='shield'?716:id==='power'")
 once("wing:[1331,759,120,91,1040,819],dockvent:[389,90,160,122,525,532]","wing:[1357,757,101,76,985,808],dockvent:[451,94,155,110,529,621]")
 once("locker:[386,218,155,214,585,550]","locker:[454,221,146,235,531,645]")
 once("calib:[1160,597,456,308,1040,819]","calib:[1062,549,676,396,985,808]")

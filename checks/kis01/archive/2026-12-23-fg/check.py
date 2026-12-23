@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 html = here/'Station.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'link':(390,614),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
+                 'link':(390,614),'home':(390,660),'case':(1024,768),'travel':(768,1024),'fittings':(1024,768),'resume':(390,660),'zoom':(393,694),'shield':(1024,768),'bagfit':(900,720)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/fg/index.html'
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     e=p.evaluate
     delay=p.wait_for_timeout
     def save(name):
-        p.screenshot(path=here/"refit"/f'{mode}-{name}.jpg',quality=88)
+        p.screenshot(path=here/"windows"/f'{mode}-{name}.jpg',quality=88)
     def check(condition):
         assert not errors,errors
         assert e(condition),condition
@@ -159,6 +159,60 @@ with sync_playwright() as pw:
         save('arrival')
         def menu():
             choices('Push','Open','Take','Leave')
+        if mode in ('home','case','travel'):
+            def closeup():
+                p.locator('dialog[open] [role=img]').wait_for(state='visible',timeout=4000)
+                check("""[...document.querySelectorAll('dialog[open] button:not([hidden]),dialog[open] [role=img]')].filter(b=>b.offsetWidth).every(b=>{
+                    const r=b.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth})""")
+            if mode!='case':
+                tap('earth')
+                print(line())
+                assert 'Earth' in line()
+                choose('Look closer')
+                closeup()
+                save('earth')
+                choose('Leave')
+                tap('cap')
+                print(line())
+                assert 'woolly hat' in line()
+                save('hat')
+                choose('Take')
+                read()
+                check('rehearsal.story.pocket.includes("cap")')
+                exits('mess')
+                tap('spoon')
+                assert 'spoon' in line()
+                choose('Leave')
+                exits('dock')
+            exits('shield')
+            save('bay')
+            tap('button')
+            print(line())
+            assert 'green button' in line()
+            save('button')
+            choose('Take')
+            read()
+            check('rehearsal.story.pocket.includes("button")')
+            for key in ('grate','well'):
+                tap(key)
+                closeup()
+                save(key)
+                check('document.querySelector("dialog[open] [data-bars]")!==null')
+                choose('Look closer')
+                closeup()
+                save(key+'-detail')
+                choose('Leave')
+            tap('poster')
+            print(line())
+            choose('Look behind')
+            choose('Press')
+            read()
+            check("rehearsal.story.light")
+            save('switch')
+            reload()
+            tap('display_shield')
+            save('exhibit')
+            print('PASS illustrations, fitting, switch and names')
         if mode=='fittings':
             for command,phrase in [('look behind lower left crate','cheek'),('look behind first floor crate','cheek'),('look under upper right crate','underneath'),('look under third floor crate','knees')]:
                 e('act('+repr(command)+')')

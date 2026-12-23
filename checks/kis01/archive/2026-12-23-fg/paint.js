@@ -18,9 +18,13 @@ function paintFG(id,key,place,x,y,w,h){
        (!s.taken.pippass?'<g transform="translate(25 68) scale(.50 .22)">'+passArt()+'</g>':''));
    }
    case 'poster':{
-     if(!s.turned&&!s.light)return image('G4_1');
+     if(!s.turned&&!s.light){
+       // Tuck the whole sheet onto the left wall, short of the corner.
+       place(key,x,y,w,h,420,'<g transform="matrix(.93 -.14 .045 1 0 6)">'+stamp('G4_1',0,0,100,100,w/h)+'</g>');
+       return true;
+     }
      const rocker=stamp('G4_2',0,0,100,100);
-     place('poster',x+22,y+70,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
+     place('poster',x+22,y+42,w-44,w-44,421,s.light?'<g transform="rotate(180 50 50)">'+rocker+'</g>'+circle(50,36,4,'#50edc1',ink,1):rocker);
      return true;
    }
    case 'grate':return image('G4_3',x,y,w,h,2,false,s.up&&!s.taken.card?stamp('A2_2',20,0,64,90,w/h):'');
@@ -52,7 +56,7 @@ function paintFG(id,key,place,x,y,w,h){
 }
 function drawFittings(id,place){
  if(id==='shield'){
-   const panel=displayWall(id).replaceAll('url(#rim)','#425d71').replaceAll('url(#window)','#102539');
+   const panel='<g transform="scale(.89 1)">'+shieldCase()+'</g>';
    place('shield-display',0,0,2000,1125,392,'<svg viewBox="0 0 2000 1125" width="100" height="100" preserveAspectRatio="none">'+panel+'</svg>');
  }
  if(id!=='dock')return;
@@ -60,4 +64,25 @@ function drawFittings(id,place){
     (s.wingOpen&&!s.taken.wrench?stamp('C5_3',15,10,70,77,124/91):'')+'</g>');
  place('dockvent',458,104,142,88,406,stamp(s.ventOpen?'F3_2':'F3_1',0,0,100,100,157/98)+
     (s.ventOpen&&!s.taken.ventchip?stamp('F3_3',16,10,68,70,157/98):''));
+}
+// On G1 the left wall recedes downwards at the ceiling and upwards
+// at the bottom rail. Fit the case inside both seams. Keep the four
+// existing exhibit models and their reading order.
+function shieldCase(){
+ const frame='M54 173L292 230Q303 233 304 245L315 389Q316 400 306 410L69 637Q47 657 46 630L36 194Q35 168 54 173Z';
+ const glass='M55 198L287 249L297 399L65 603Z';
+ let casework=path(frame,'#49657d','#12253a',8)+
+    path('M41 195Q40 174 55 179L293 236','none','#c6d8e3',6)+
+    path(glass,'#112841','#0c1a2a',8)+
+    path('M61 423L292 322M197 231L207 479','none','#05172c',9)+
+    path('M62 426L293 325M201 232L211 475','none','#5b7186',3);
+ const corners=[[51,188],[292,241],[304,397],[59,621]];
+ for(const [x,y] of corners)casework+=circle(x,y,5,'#a3b6c4','#223849',2);
+ const slots=[[125,303,126,-.09],[247,276,90,-.09],[132,464,119,-.64],[255,388,84,-.64]];
+ for(const [i,[x,y,n,slope]] of slots.entries()){
+   const picture=exhibitIcon(displaySystems.shield,i).replace('<svg ','<svg x="-50" y="-50" width="100" height="100" ');
+   casework+='<g transform="translate('+x+' '+y+') scale('+n/100+') matrix(1 '+slope+' 0 1 0 0)">'+
+      path('M-26 44H26','none',PTIER[i][1],4)+picture+'</g>';
+ }
+ return casework;
 }
