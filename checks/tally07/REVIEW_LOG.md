@@ -4,7 +4,7 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-**KIS-12 to KIS-14** · [Isolated object experiment](../kis01/archive/2026-12-23-crate/README.md). The following findings refer to the ordinary guest. The experiment has no play verdict and no release.
+**KIS-12 to KIS-14** · [Free samples](../kis01/archive/2026-12-23-samples/README.md) extends the [isolated object experiment](../kis01/archive/2026-12-23-crate/README.md). Marc asked for this test only. The following findings refer to the ordinary guest.
 
 - [KIS-14 · Two answers behind the poster](#kis-14--two-answers-behind-the-poster) · Actions denies the switch. Tapping reveals it. Check both before simplifying controls.
 
@@ -1600,7 +1600,7 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 ## KIS-12 · Physical tasks and hidden discoveries
 
-23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the isolated example, Open fails on both the crate and the stack. Repeating that everywhere could teach children to skip Open. Marc suggested a crate with a readable label and a lid that opens. The possible reward is still under discussion.
+23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the first experiment, Open failed on both the crate and the stack. The separate Dining Hall test has a labelled crate with a working lid. Taking one packet awards a rare card once per test save. This is separate from the original discovery rewards in KIS-13. Await Marc’s verdict.
 
 23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). The crate hides the opening against the front wall. A fresh AI visitor tried the magnet, pushed the crate and went looking for a light. The floor cargo and disguised drains are still proposals.
 

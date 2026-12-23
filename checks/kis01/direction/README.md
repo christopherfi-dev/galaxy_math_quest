@@ -8,7 +8,9 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 “You can’t just pattern match every single thing…” “Like..free samples.” “And inside is a rare card or something. That is a crate they could Open”
 
-Marc wants the choices to make sense for each object. If every lid stays shut, children learn to ignore Open. One crate could actually open and reward a child who reads its label or simply tries the lid. The rare card is a suggestion. [Design idea only](../ROADMAP.md#free-samples).
+Marc wants the choices to make sense for each object. If every lid stays shut, children learn to ignore Open. One crate could actually open and reward a child who reads its label or simply tries the lid.
+
+“Try it now in the separate test copy.” [One Dining Hall trial](../ROADMAP.md#free-samples) with a rare card. Marc has yet to play it. The reward and control choices apply to that test only.
 
 ## Discussion and building · 23 December 2026
 

@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · A crate that opens
+
+[Dining Hall sample](2026-12-23-samples/README.md) · Marc requested a separate test after [discussing the label](../direction/README.md#different-crates--23-december-2026). There is one optional rare card for the test cadet. No change to the usual game.
+
 ## 23 December 2026 · Trying things at the Arrival Dock
 
 [Free samples](../ROADMAP.md#free-samples) · Marc suggested a crate that opens. Discuss what makes each action worth trying before extending the controls. No game or reward change.

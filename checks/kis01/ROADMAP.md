@@ -6,7 +6,7 @@
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
 
-1. **Paused for discussion.** [One separate example](archive/2026-12-23-crate/README.md) of the Dock crate, Shield poster and exit in Survey exists in GitHub. Marc asked for an explanation of what is built and what is proposed. No Pages change, play verdict or decision to use these controls across KIS. Leave the following proposals for later.
+1. **For Marc to try** · [Free samples](#free-samples) in a separate copy. The [original object trial](archive/2026-12-23-crate/README.md) stays available for comparison. Stop for Marc after the link. Wider changes remain proposals.
 2. Then separate the moon locker clue from the lock, disguise the drains and try the Bag with the wrong tools. Keep direct taps, optional object names, directions and typing consistent.
 3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
 
@@ -14,9 +14,9 @@ Codex coordinates design, code, testing and records. An independent designer can
 
 ### Free samples
 
-[Marc’s idea](direction/README.md#different-crates--23-december-2026) · Discussion only. A crate in another room could have a small paper label. Tap to read “FREE SAMPLES. One per cadet.” Open lifts the lid. The child can try it straight away. Other crates might move, stay sealed or hold ordinary supplies. Choose actions to fit each object. Keep the locker count and the cargo load unchanged.
+Marc said “Try it now in the separate test copy.” [His reasoning](direction/README.md#different-crates--23-december-2026) · [Test and evidence](archive/2026-12-23-samples/README.md). This trial starts in the Dining Hall. Look on the left. The sample crate can be opened even if the child never tries Shake or Look closer. The Dock crate and stack still behave differently.
 
-Marc suggested a rare battle card inside. If he chooses that reward, use the existing reveal and remember collection across visits and reloads. No reward or change to battle rules agreed.
+Take one packet to reveal a rare card, or leave and come back. One per saved test cadet. Marc’s verdict is pending. No decision about the main game, other rooms or battle rules.
 
 ## Keep the class game working
 

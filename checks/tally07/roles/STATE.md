@@ -2,7 +2,9 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**23 December 2026 · [Discussion, no release](../../kis01/archive/2026-12-23-crate/README.md)** · Archived a separate test of touching an object and choosing a verb. The shared game is unchanged. Marc asked for the plan and a clear account of what was built. Hold further work on it for his direction.
+**23 December 2026 · [Free samples in a separate copy](../../kis01/ROADMAP.md#free-samples)** · Marc asked to try one labelled crate. The original guest, training and battles stay unchanged. Wait for his play verdict.
+
+**23 December 2026 · [Earlier discussion](../../kis01/archive/2026-12-23-crate/README.md)** · The first object experiment was archived for discussion.
 
 **23 December 2026 · [KIS-14 and exploration](../../kis01/ROADMAP.md#exploration-comes-next)** · The Conductor recommends starting with the passage and consistent controls. Pause additional character work. The order is proposed. No build or control removal approved.
 
