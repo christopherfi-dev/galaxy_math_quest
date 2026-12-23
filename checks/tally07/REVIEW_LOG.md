@@ -4,6 +4,8 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
+**KIS-12 · Free Samples trial** · Marc rejected the isolated crate and its unique Shake action. [Discuss the crate group](../kis01/ROADMAP.md#free-samples) before building. His verdict on Pip’s locker is separate.
+
 **KIS-12 to KIS-14** · [Pip’s locker](../kis01/archive/2026-12-23-locker/README.md) follows [Free samples](../kis01/archive/2026-12-23-samples/README.md) and the [object experiment](../kis01/archive/2026-12-23-crate/README.md). These are separate tests. The following findings refer to the ordinary guest.
 
 - [KIS-14 · Two answers behind the poster](#kis-14--two-answers-behind-the-poster) · Actions denies the switch. Tapping reveals it. Check both before simplifying controls.
@@ -1604,7 +1606,9 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 23 December · [Moon locker discussion](../kis01/ROADMAP.md#the-moon-locker). In the [tested guest](../kis01/archive/2026-12-23-samples/Samples.html) the same room contains the locker, note and counted boxes. Keep the magnet. It can retrieve the clipped card for the Navigation drawer and, with string, the key for the Trophy Room. Both are optional. A returned crew pass must leave those discoveries intact. No new task or reward has been implemented.
 
-23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the first experiment, Open failed on both the crate and the stack. The separate Dining Hall test has a labelled crate with a working lid. Taking one packet awards a rare card once per test save. This is separate from the original discovery rewards in KIS-13. The [AI visitor](../kis01/archive/2026-12-23-samples/player/README.md) spotted the crate, tried Shake then Open, took a card and used the map to identify the bottom exit. The sample now says “Cards found” during the reveal. The full command “take one” works on return. The visibility of the Dining Hall exit is worth watching. Await Marc’s verdict.
+23 December · [Different crates](../kis01/ROADMAP.md#free-samples). In the first experiment, Open failed on both the crate and the stack. The separate Dining Hall test has a labelled crate with a working lid. Taking one packet awards a rare card once per test save. This is separate from the original discovery rewards in KIS-13. The [AI visitor](../kis01/archive/2026-12-23-samples/player/README.md) spotted the crate, tried Shake then Open, took a card and used the map to identify the bottom exit. The sample now says “Cards found” during the reveal. The full command “take one” works on return. The visibility of the Dining Hall exit is worth watching.
+
+23 December · [Marc’s verdict](../kis01/direction/README.md#different-crates--23-december-2026). The [first player](../kis01/archive/2026-12-23-samples/player/README.md) went straight to the crate. The [trial checks](../kis01/archive/2026-12-23-samples/check.py#L113-L140) verified two different menus. They missed that changing the commands itself signals a secret. The child should have to inspect the crates to tell them apart. Keep the commands identical across closed crates. Analysis and handoff only.
 
 23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). The crate hides the opening against the front wall. A fresh AI visitor tried the magnet, pushed the crate and went looking for a light. The floor cargo and disguised drains are still proposals.
 

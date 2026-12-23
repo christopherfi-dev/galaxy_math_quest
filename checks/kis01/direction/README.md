@@ -22,7 +22,11 @@ The number has a purpose that becomes clear when the child connects the clues. P
 
 Marc wants the choices to make sense for each object. If every lid stays shut, children learn to ignore Open. One crate could actually open and reward a child who reads its label or simply tries the lid.
 
-“Try it now in the separate test copy.” [One Dining Hall trial](../ROADMAP.md#free-samples) with a rare card. Marc has yet to play it. The reward and control choices apply to that test only.
+“Try it now in the separate test copy.” This covered the [first Dining Hall trial](../ROADMAP.md#free-samples) with a rare card.
+
+**After seeing it** · “The free samples is not what I wanted.” “I was thinking more like 5-6 identical crates.  And you touch each one.” “You can push. Open. Take.” “I thought you said all possible command buttons would be the same?”
+
+The child should discover a different contents label by touching each crate. The lone labelled box and its special Shake button gave away which crate mattered. Keep the commands consistent across crates and leave the discovery to the child. Marc requested analysis and a handoff only.
 
 ## Discussion and building · 23 December 2026
 

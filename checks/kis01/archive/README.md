@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · Free Samples feedback
+
+[Marc’s verdict](../ROADMAP.md#free-samples) · The lone labelled crate and different buttons made it stand out. Marc wants children to inspect a group of matching crates. Handoff only. The playable trials are unchanged.
+
 ## 23 December 2026 · The moon locker
 
 [Pip’s locker trial](2026-12-23-locker/README.md) · Marc agreed to [the separate experiment](../ROADMAP.md#the-moon-locker). He asked for a reminder that leaves the purpose of the number open and for Pip to recognise earlier discoveries. The earlier clues remain in the [samples copy](2026-12-23-samples/README.md).

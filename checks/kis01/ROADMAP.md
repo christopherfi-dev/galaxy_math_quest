@@ -6,6 +6,8 @@
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
 
+**New feedback · Discussion only.** Marc rejected the [separate Free Samples design](#free-samples). No rebuild authorised.
+
 1. **For Marc to try** · [Pip’s moon locker](#the-moon-locker) in a separate copy. Stop for his verdict. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
 2. Later, disguise the drains. Keep direct taps, optional object names, directions and typing consistent.
 3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
@@ -22,11 +24,15 @@ Pip remembers the paper, the photo or both. If the locker is already open he che
 
 ### Free samples
 
-[Try the sample crate](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Start in the Dining Hall and tap the labelled crate on the left. This is a new test save. Go down for the Dock. The original KIS and Tess links are unchanged.
+**Marc rejected the stand-alone crate.** He wants five or six crates that look alike. Tapping one reveals its own contents label. One reads “FREE SAMPLES”. Give all closed crates the same **Push**, **Open**, **Take** and **Leave** buttons in the same positions. No **Shake**. The [Dock trial](archive/2026-12-23-crate/README.md) already kept its crate and stack consistent.
+
+**For discussion in the next thread.** Could a child identify the rewarding crate from the room view or the buttons alone? If so, the design gives too much away. Let a child read, experiment, leave and come back. Keep the passage a separate discovery. Wait for Marc to request a build.
+
+[First test for comparison](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Start in the Dining Hall and tap the labelled crate on the left. This is a new test save. Go down for the Dock. The original KIS and Tess links are unchanged.
 
 Marc said “Try it now in the separate test copy.” [His reasoning](direction/README.md#different-crates--23-december-2026) · [Test and evidence](archive/2026-12-23-samples/README.md). This trial starts in the Dining Hall. Look on the left. The sample crate can be opened even if the child never tries Shake or Look closer. The Dock crate and stack still behave differently.
 
-Take one packet to reveal a rare card, or leave and come back. One per saved test cadet. Marc’s verdict is pending. No decision about the main game, other rooms or battle rules.
+Take one packet to reveal a rare card, or leave and come back. One per saved test cadet in that first test. No decision about the main game, other rooms or battle rules.
 
 ## Keep the class game working
 
@@ -114,6 +120,8 @@ Earlier [Pip and Heat Scan follow-up](../tally07/REVIEW_LOG.md#pip-and-heat-scan
 ## Marc's try list
 
 Marc, 22 December: "I need to make sure I actually try every task it builds." Work on one task at a time. **Only Marc marks a task OK.** A passed test, an AI player or the word "continue" does not count. The Shield comments below include the play after the rewrite. Earlier comments alone do not count as a new try.
+
+**Free Samples · Design feedback only** · “I was thinking more like 5-6 identical crates.” [Design feedback](#free-samples). No implementation requested.
 
 **Separate discovery trial · Waiting for Marc** · [Pip’s locker](#the-moon-locker) · “What if a player finds the folded first?” Try exploring before speaking to Pip. Check his reply when you return. This sits outside the 15 approved tasks.
 
