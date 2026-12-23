@@ -100,6 +100,10 @@ Marc remembers children loving the passage behind the crate and finding the ligh
 
 ## Preserve the class game · 23 December 2026
 
+**Marc’s clarification after the audit.** “I’m just trying to make it look more like tally station and make the actual tasks a bit more clear.” Students already enjoy the class game. Marc says they have no difficulty finding collected cards and use practice battles against the computer or another student in the room. Check the student version first. Keep its working features.
+
+**Where this belongs.** “Anyone would see whoever is going in there to work on it.” Marc approved the root README and agent instructions on both branches. [Standing rule](../../../README.md#keep-what-students-already-use) · [Student and F/G comparison](../archive/2026-12-23-student/README.md). This permission concerns documentation only.
+
 “There is a standard deck that people can use that are not their own cards when they do the practice battles. It already exists.”
 
 Marc wants the working parts of the current KIS sketch carried forward. The [earlier plan](../archive/2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) separated practice, personal cards, ship stats and classmate battles. The shorter roadmap lost that detail. Keep all four visible [in the current plan](../ROADMAP.md#keep-the-class-game-working). Check the class game before describing a feature to children or proposing a replacement. Only Marc decides changes to battle rules. Jo introducing battles on the shuttle and sharing the Launch desk with the star chart are suggestions awaiting his decision.

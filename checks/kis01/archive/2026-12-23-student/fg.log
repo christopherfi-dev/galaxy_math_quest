@@ -1,0 +1,19 @@
+973a4518a321164053a1dd65be8b3d02d05326f5 docs/kis-dev/fg/index.html 0d2fa7add2c6de69197ed087d0c0ec11b99688cb1bbbc507f71a9ca06d1d2cdf
+fg-1180- arrival {'visible': False, 'marked': False, 'x': 0, 'y': 0}
+fg-1180- after award {'visible': False, 'marked': True, 'x': 0, 'y': 0} More {'visible': True, 'marked': False, 'x': 1116, 'y': 752}
+fg-1180- after More {'visible': True, 'marked': True, 'x': 1006, 'y': 700}
+fg-1180- book button {'visible': True, 'marked': False, 'x': 779, 'y': 583}
+fg-1180- after reload [['A13', None]] {'visible': False, 'marked': False, 'x': 0, 'y': 0}
+fg-1180- PASS preview stayed closed, book opened, card kept after reload
+fg-768- arrival {'visible': False, 'marked': False, 'x': 0, 'y': 0}
+fg-768- after award {'visible': False, 'marked': True, 'x': 0, 'y': 0} More {'visible': True, 'marked': False, 'x': 639, 'y': 762}
+fg-768- after More {'visible': True, 'marked': True, 'x': 262, 'y': 818}
+fg-768- book button {'visible': True, 'marked': False, 'x': 35, 'y': 827}
+fg-768- after reload [['A13', None]] {'visible': False, 'marked': False, 'x': 0, 'y': 0}
+fg-768- PASS preview stayed closed, book opened, card kept after reload
+fg-390- arrival {'visible': False, 'marked': False, 'x': 0, 'y': 0}
+fg-390- after award {'visible': False, 'marked': True, 'x': 0, 'y': 0} More {'visible': True, 'marked': False, 'x': 332, 'y': 514}
+fg-390- after More {'visible': True, 'marked': True, 'x': 20, 'y': 620}
+fg-390- book button {'visible': True, 'marked': False, 'x': 35, 'y': 542}
+fg-390- after reload [['A13', None]] {'visible': False, 'marked': False, 'x': 0, 'y': 0}
+fg-390- PASS preview stayed closed, book opened, card kept after reload

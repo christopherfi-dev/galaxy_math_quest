@@ -6,7 +6,7 @@ Take over on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07
 
 ## Read first
 
-1. [AGENTS.md](../../AGENTS.md), then this page.
+1. [AGENTS.md](../../AGENTS.md) and [what students already use](../../README.md#keep-what-students-already-use), then this page. Start comparisons with the class client. The [card and battle checks](archive/2026-12-23-student/README.md) show why.
 2. [Marc’s decisions](direction/README.md), [current Conductor status](CONDUCTOR.md) and [KIS history](TAKEOVER.md). The older guest links in the history are comparisons.
 3. Read Marc’s **Chat total** Google Doc from his opening message for the mindset behind Tally Station. Its [public GitHub copy](../tally07/CONVERSATION.md) omits private material. Use that copy if Drive is unavailable. Keep the original link and personal details out of public records. Use the [KIS conversation](direction/CONVERSATION.md) for later decisions. Historical proposals and claimed test results need checking against Marc’s latest words and the actual game.
 4. [World design](../../WORLD_DESIGN.md), [Tally mechanics](../../WORLD_MECHANICS.md), [comparison checklist](TALLY_PARITY.md) and [roadmap](ROADMAP.md).

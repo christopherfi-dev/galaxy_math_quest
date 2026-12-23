@@ -1,10 +1,12 @@
 # CLAUDE.md — Galaxy Math Quest world (standing rules)
 
+**Start with [the student game and what must carry over](README.md#keep-what-students-already-use).** Follow [AGENTS.md](AGENTS.md) and the current assignment. Compare the same action in the class client and the trial before recommending changes. The older thread references below describe their own revisions.
+
 For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Verify mechanics with the two-room example before starting world or character production. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
 
 These rules apply to every Claude Code session in this folder.
 
-**Where to start** [Marc, 28 November: "It doesn't help if we are pushing these documents and then these new threads don't know how to see them or find them"]:
+**Earlier thread directions** [Marc, 28 November: "It doesn't help if we are pushing these documents and then these new threads don't know how to see them or find them"]:
 - **The main thread:** start with `HANDOFF_Main_Thread_2026-12-10.md` (it replaces the one of 3 December and the earlier ones). Its section 3 is the work in flight; its section 4 lists the questions waiting on Marc.
 - **Any other thread:** start with your own `HANDOFF_*.md` (the start line Marc gave you names it).
 - **Everyone:** `HANDOFF_2026-11-20.md`, section 1, lists every version of the game and what it changed. The end of `INFO_FROM_MARC.md` holds Marc's newest words and decisions.
@@ -22,7 +24,7 @@ Open other files only when the task needs them. (`TASK_Quest_Review.md` was the 
   - Students repair their ship on the KIS Station (15 tasks, three for each of five ship parts).
   - Then they take quests on planets in five galaxies.
   - Finished tasks earn collectible cards.
-- **The project:** rebuild GMQ as a persistent, typed text world (a MUD). An AI runs the world inside a constraint file, and a small PHP server keeps the facts. The first design is in `design/`. **The game is built as one file** (`prototypes/kis_station_sketch.html`), and Marc's class of 14 plays it on GitHub Pages: the station, Planet Voltara, Galactic Trade, 20 small worlds, Planet Chronosia, Planet Xylophora and Operation Stardust. A first server exists in `engines/gmq-world/server/`. It has never run on Marc's site, and the AI has never answered a child.
+- **Earlier project description.** For the current class game use [docs/index.html](docs/index.html). The earlier brief was to rebuild GMQ as a persistent, typed text world (a MUD). An AI runs the world inside a constraint file, and a small PHP server keeps the facts. The first design is in `design/`. **The game is built as one file** (`prototypes/kis_station_sketch.html`), and Marc's class of 14 plays it on GitHub Pages: the station, Planet Voltara, Galactic Trade, 20 small worlds, Planet Chronosia, Planet Xylophora and Operation Stardust. A first server exists in `engines/gmq-world/server/`. It has never run on Marc's site, and the AI has never answered a child.
 
 ## How Marc works
 
@@ -92,7 +94,8 @@ Every item below was missed at least once. Find the faults yourself; Marc should
 | `proposals/GMQ_Master_Plan_v1_2026-11-23.md` | **Read second.** The whole plan: what is built, who is doing what, the order of work, every decision waiting on Marc |
 | `HANDOFF_2026-11-17.md` | The long record of every version, with function names. Search it; do not read it all. |
 | `proposals/GMQ_Roadmap_v1_2026-11-17.md` | The whole game outlined: twelve parts, what is built, what is next |
-| `prototypes/kis_station_sketch.html` | The game itself, one file |
+| `docs/index.html` | Class client. Verify its revision before comparing a feature. |
+| `prototypes/kis_station_sketch.html` | Historical sketch reference. |
 | `checks/RUN_ALL.md` | Every test and number check, and how to run them |
 | `design/GMQ_World_Handoff_2026-11-16_v8.md` | Master design record: decisions, open questions, known errors |
 | `design/GMQ_World_Map_v1_2026-11-16.md` | Every place, how places connect, what unlocks what |

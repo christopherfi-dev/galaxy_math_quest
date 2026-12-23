@@ -1,6 +1,6 @@
 # KIS Station · 23 December 2026
 
-[Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
+[Student game](https://christopherfi-dev.github.io/galaxy_math_quest/) · [F/G trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) · [Ordinary guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 ## Exploration comes next
 
@@ -40,15 +40,19 @@ Take one packet to reveal a rare card, or leave and come back. One per saved tes
 
 ## Keep the class game working
 
+[Repository starting point](../../README.md#keep-what-students-already-use) · [Student and F/G side by side](archive/2026-12-23-student/README.md). KIS-09 and KIS-11 remain open. Restore direct access, keep the working card book and retain both ways into battles. This records what the trial still lacks. No implementation approved.
+
 **[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The floor cargo and the rolling chair remain proposals.
 
 - **KIS-12** · Preserve discovery by experiment. The Dock steps and Shield switch already work. Keep the effect distant, disguise the drain items, leave the tool choice open and preserve accessible actions. Keep all secrets optional.
-- **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). Restore missing interactions, protect the six existing card awards and prove find credit survives reload before KIS-11. In the trial the chest, bolt, rusty drone and Power plate lack their original card rewards.
+- **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). Restore missing interactions, protect the six existing card awards and prove find credit survives reload before KIS-11. In [F/G](archive/2026-12-23-fg-audit/TRAINING.md#finds-and-battles) the chest pays again. The bolt, rusty drone and Power plate still lack their original card rewards. Four more interactions work without updating the shared discovery count.
 
 **Standing priority, including before writing Jo’s welcome.** Compare the feature being worked on with the student game first. Record what works there, what the trial can do and what still needs checking. Reuse working systems. Flag any proposed loss or rule change for Marc. [His direction](direction/README.md#preserve-the-class-game--23-december-2026) · [Original checks](archive/2026-12-22-repairs/ROADMAP.md#4-make-the-ship-fly-and-battle) · [Evidence and remaining work](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles).
 
 | What to keep | What to prove in the new KIS before calling it ready |
 | --- | --- |
+| Finding a card | After Add to my cards, check My cards and its new-card dot are visible beside My ship in both iPad orientations. Open my card book, read a card and its reason, close and reopen after reload. Keep the Bag separate. |
+| Launch Bay entry | Tap the training screen beside the flight console and try typing `battle`. Both should reach the same choices. Keep flight, chart, radio and coding accessible. |
 | Practice from arrival | With zero tasks and zero owned cards, play with the existing 20-card practice deck and standard ship. Both sides use them. Keep these cards out of the child’s collection. |
 | Personal cards | Keep every award, animation, card and save. Check the personal deck stays locked through 14 tasks and opens at 15. Keep practice available. |
 | Ship | Check the name and all five fitted versions supply the right health and attack values. Keep the equipment and deck separate. |

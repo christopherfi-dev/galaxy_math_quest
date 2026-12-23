@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [How students find cards and start battles](2026-12-23-student/README.md). Compared the class client and F/G at `973a4518`. [Repository instructions](../../../README.md#keep-what-students-already-use) now identify the student game, Tally and the trial. Documentation and comparison tests only.
+
 23 December 2026 · [Fresh Conductor audit of F/G](2026-12-23-fg-audit/README.md) · [Players](2026-12-23-fg-audit/PLAYERS.md) · [Rooms](2026-12-23-fg-audit/ROOMS.md) · [Training and cards](2026-12-23-fg-audit/TRAINING.md) · [Test limits](2026-12-23-fg-audit/METHOD.md). Publication `973a4518` played from the byte-matched copy. Evidence only. Waiting for Marc.
 
 23 December 2026 · [New Conductor assignment](../NEW_THREAD.md) · [Previous instructions](https://github.com/christopherfi-dev/galaxy_math_quest/blob/2c8ba850a3f770fc807cda3b6e890ce95473c1da/checks/kis01/NEW_THREAD.md). The next Conductor will audit the published F/G guest. No change to the game.

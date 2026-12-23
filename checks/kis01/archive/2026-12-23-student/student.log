@@ -1,0 +1,16 @@
+973a4518a321164053a1dd65be8b3d02d05326f5 docs/index.html 04da1a3af595dae05c2e4e62ba3ce66dbedf28f9ecda111ebcbb1a4af5e6875d
+student-1180- arrival {'visible': True, 'marked': False, 'x': 939, 'y': 226}
+student-1180- after award {'visible': True, 'marked': True, 'x': 939, 'y': 226} More {'present': False}
+student-1180- book button {'visible': True, 'marked': False, 'x': 807, 'y': 428}
+student-1180- after reload [['A13', None]] {'visible': True, 'marked': False, 'x': 939, 'y': 226}
+student-1180- PASS preview stayed closed, book opened, card kept after reload
+student-768- arrival {'visible': True, 'marked': False, 'x': 171, 'y': 804}
+student-768- after award {'visible': True, 'marked': True, 'x': 171, 'y': 804} More {'present': False}
+student-768- book button {'visible': True, 'marked': False, 'x': 39, 'y': 808}
+student-768- after reload [['A13', None]] {'visible': True, 'marked': False, 'x': 171, 'y': 804}
+student-768- PASS preview stayed closed, book opened, card kept after reload
+student-390- arrival {'visible': False, 'marked': False, 'x': 171, 'y': 769}
+student-390- after award {'visible': False, 'marked': True, 'x': 171, 'y': 769} More {'present': False}
+student-390- book button {'visible': True, 'marked': False, 'x': 39, 'y': 540}
+student-390- after reload [['A13', None]] {'visible': True, 'marked': False, 'x': 171, 'y': 656}
+student-390- PASS preview stayed closed, book opened, card kept after reload
