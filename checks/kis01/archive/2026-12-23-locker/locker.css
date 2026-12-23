@@ -1,0 +1,30 @@
+dialog#moonView {
+  box-sizing:border-box;width:min(92vw,450px);max-width:96vw;max-height:96dvh;overflow:auto;
+  margin:auto;padding:clamp(12px,2.5vmin,22px);border:2px solid #83c5d8;border-radius:22px;
+  background:linear-gradient(145deg,#123b59,#091b31);color:#f6fbff;
+  font:650 clamp(17px,2.8vmin,21px)/1.24 system-ui;text-align:center;
+  box-shadow:0 16px 48px #030b1fb5;
+}
+#moonView::backdrop {background:#040f24b8}
+#moonView h2 {font:800 1.34em/1.2 system-ui;color:#ffe197;margin:0 0 .48em;outline:0}
+#moonView svg {display:block;width:100%;max-height:47dvh}
+#moonView p {margin:.55em 0 .72em;min-height:1.24em}
+#moonView .wrong {color:#ffd294}
+#moonView output {display:block;font:800 1.7em/1.25 system-ui;font-variant-numeric:tabular-nums;
+  padding:6px;border:2px solid #64d8c3;border-radius:12px;background:#071c31;color:#92f2da}
+#moonView .moonKeys,#moonView .moonRow {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#moonView .moonRow {margin-top:12px;grid-template-columns:1fr 1.35fr}
+#moonView button {min-width:0;width:100%;min-height:clamp(46px,8.1dvh,62px);margin:0;padding:4px 2px;
+  font:750 1.08em/1.1 system-ui;color:#f5fbff;touch-action:manipulation;cursor:pointer;
+  border-radius:14px;border:1.5px solid #83a8c9;background:linear-gradient(#285574,#193b57)}
+#moonView .moonKeys button {font-size:1.32em}
+#moonView .moonKeys button:nth-child(10){font-size:1em}
+#moonView button.unlock{background:#ffdb7d;color:#132840;border-color:#fff0b2}
+#moonView button:active{filter:brightness(1.4)}
+#moonView button:focus-visible{outline:3px solid #ffe693;outline-offset:1px}
+@media(max-height:480px) and (min-width:550px) {
+ dialog#moonView:has(output){width:min(660px,96vw)}
+ #moonView[open]:has(output){display:grid;grid-template-columns: .92fr 1fr;column-gap:16px;align-items:center}
+ #moonView .moonKeys {grid-column:2;grid-row:1 / 5}
+ #moonView .moonRow{margin:0}
+}
