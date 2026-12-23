@@ -12,13 +12,17 @@ Marc wants the locker to hold the magnet and a crew member’s key card. Return 
 
 “Yes” to [trying Pip’s errand](../ROADMAP.md#the-moon-locker) in a separate test copy. Marc’s verdict on 23 December was “Pip is good.”
 
-**Note wording for discussion.** “The note should Be addressed to himself?” Marc suggested “hi pip! Remember - the code is…. From Pip!” The idea is a reminder Pip wrote to himself. Keep the photo useful and let children work out what the number opens. No wording change authorised.
+**Pip’s reminder.** “The note should Be addressed to himself?” Marc suggested “hi pip! Remember - the code is…. From Pip!” The idea is a reminder Pip wrote to himself. Keep the photo useful and let children work out what the number opens. Marc then said “P.S. We need to stop forgetting things.” and “Change now”. Use his exact P.S. in the locker trial. The note can mention a code but should give neither the digits nor what it opens.
 
 “What if a player finds the folded first?” “Default note should not say the password to the locker is this. You should say a reminder look at this picture for the number.” “But if they find the photo note where they opened the locker before, PIP tells them to, pip must recognize this”
 
 The number has a purpose that becomes clear when the child connects the clues. Pip should recognise what they found first. He can simply notice their find. “We don’t need to say that, but we can just assume that’s what he does.”
 
 ## Different crates · 23 December 2026
+
+**Clarification for discussion.** “It’s like flush against the bottom wall.” “There should be like eight crates. And that’s just a random number I just said, and only two of them give you the actual secrets.” “Not every student will see them or find them right away the first time.”
+
+Most crates are ordinary supplies. They can be together or around the room. Tap to discover the label. Keep Push, Open, Take and Leave in the same order on every closed crate. One can slide sideways to reveal the black tunnel entrance in the bottom wall, as in the [original sketch](../archive/2026-12-23-keep/wall/push.jpg). Open a different crate labelled FREE SAMPLES to find a battle card the child can choose to take. No crate build requested.
 
 “You can’t just pattern match every single thing…” “Like..free samples.” “And inside is a rare card or something. That is a crate they could Open”
 

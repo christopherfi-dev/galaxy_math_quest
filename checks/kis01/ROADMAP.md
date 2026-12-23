@@ -8,7 +8,7 @@
 
 **New feedback · Discussion only.** Marc rejected the [separate Free Samples design](#free-samples). No rebuild authorised.
 
-1. **Marc approved [Pip’s moon locker](#the-moon-locker)** in the separate copy. Discuss the reminder before editing it. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
+1. **Marc approved [Pip’s moon locker](#the-moon-locker)** in the separate copy. He requested the [new reminder](archive/2026-12-23-locker/reminder-390.jpg) for that copy. Keep [Free samples](#free-samples) and [the original object trial](archive/2026-12-23-crate/README.md) for comparison.
 2. Later, disguise the drains. Keep direct taps, optional object names, directions and typing consistent.
 3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
 
@@ -18,15 +18,17 @@ Codex coordinates design, code, testing and records. An independent designer can
 
 [Try Pip’s locker](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/locker/?v=aeda1248) · Start in Engine Bay. Tap Pip or explore before talking to him. [Marc’s direction](direction/README.md#the-moon-locker--23-december-2026) · [Test and evidence](archive/2026-12-23-locker/README.md)
 
-Pip needs his key card to get his tools while he watches the engines. His folded reminder in the Dining Hall points to a photo. It never mentions a lock or a code. The ship number on the Launch Bay easel stays the same for this cadet. Enter it at the moon locker in the Arrival Dock. A child who guesses it early can open the door too.
+Pip needs his key card to get his tools while he watches the engines. His folded reminder in the Dining Hall points to a photo. It mentions a code without giving the digits or naming the lock. The ship number on the Launch Bay easel stays the same for this cadet. Enter it at the moon locker in the Arrival Dock. A child who guesses it early can open the door too.
 
 Pip remembers the paper, the photo or both. If the locker is already open he checks whether the key card is still on the shelf. Returning his pass opens the cupboard and earns one battle card. Pip lets the cadet keep the magnet. Its uses, the original key card with a steel clip and the steel key stay separate. This favour is optional. No maths task or battle rule changed.
 
 ### Free samples
 
-**Marc rejected the stand-alone crate.** He wants five or six crates that look alike. Tapping one reveals its own contents label. One reads “FREE SAMPLES”. Give all closed crates the same **Push**, **Open**, **Take** and **Leave** buttons in the same positions. No **Shake**. The [Dock trial](archive/2026-12-23-crate/README.md) already kept its crate and stack consistent.
+**Marc rejected the stand-alone crate.** He wants enough identical crates for most to be ordinary supplies. Five or six, then eight, were examples. They may be grouped or spread around the room. Tapping one reveals its own contents label. One reads “FREE SAMPLES”. Give all closed crates the same **Push**, **Open**, **Take** and **Leave** buttons in the same positions. No **Shake**. The [Dock trial](archive/2026-12-23-crate/README.md) already kept its crate and stack consistent.
 
-**For discussion in the next thread.** Could a child identify the rewarding crate from the room view or the buttons alone? If so, the design gives too much away. Let a child read, experiment, leave and come back. Keep the passage a separate discovery. Wait for Marc to request a build.
+**Discussion only.** Most crates stay put, sealed and too heavy to lift. The wall crate slides to expose a black opening in the bottom wall. The samples crate opens and the child can take or leave a battle card. A child may miss both on a first visit. [Before](archive/2026-12-23-keep/wall/before.jpg) · [After Push](archive/2026-12-23-keep/wall/push.jpg)
+
+**Test the discovery.** Could a child identify the rewarding crate from the room view or the buttons alone? If so, the design gives too much away. Let a child read, experiment, leave and come back. Keep the passage a separate discovery. Wait for Marc to request a build.
 
 [First test for comparison](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/samples/?v=65ea3814) · Start in the Dining Hall and tap the labelled crate on the left. This is a new test save. Go down for the Dock. The original KIS and Tess links are unchanged.
 
@@ -123,7 +125,7 @@ Marc, 22 December: "I need to make sure I actually try every task it builds." Wo
 
 **Free Samples · Design feedback only** · “I was thinking more like 5-6 identical crates.” [Design feedback](#free-samples). No implementation requested.
 
-**Separate discovery trial · Marc says OK** · [Pip’s locker](#the-moon-locker) · “Pip is good.” 23 December 2026. [A reminder addressed to himself](direction/README.md#the-moon-locker--23-december-2026) is for discussion only. This sits outside the 15 approved tasks.
+**Separate discovery trial · Marc says OK** · [Pip’s locker](#the-moon-locker) · “Pip is good.” 23 December 2026. [A reminder addressed to himself](direction/README.md#the-moon-locker--23-december-2026) was requested after approval and added to the development copy. This sits outside the 15 approved tasks.
 
 | Part | Task | Where | Marc's comments so far | Marc says OK |
 |---|---|---|---|---|

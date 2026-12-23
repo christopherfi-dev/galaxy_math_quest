@@ -113,7 +113,7 @@ function lockerChoices(){
 }
 function reminderChoices(){
  return ['A folded note with a yellow moon is pinned below the mugs.',{
-   Read:()=>tSay('“Need the number? Look at the photo of the first ship I fixed.” Signed, Pip.',[
+   Read:()=>tSay('Hi Pip!\nForgotten the code again? Look at the photo of the first ship I fixed.\nFrom Pip!\nP.S. We need to stop forgetting things.',[
      ['Turn over',turnNote],['Leave',()=>{}]
    ]),
    'Turn over':turnNote,

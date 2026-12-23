@@ -9,7 +9,7 @@ here = Path(__file__).resolve().parent
 html = here/'Locker.html'
 mode = sys.argv[1]
 width, height = {'landscape':(1024,768),'portrait':(768,1024),'phone':(390,614),
-                 'link':(390,614),'photo':(1024,768),'shelf':(768,1024),'early':(1024,768)}[mode]
+                 'reminder':(1024,768),'link':(390,614),'photo':(1024,768),'shelf':(768,1024),'early':(1024,768)}[mode]
 rev = sys.argv[2] if len(sys.argv)>2 else ''
 if rev:
     path = 'docs/kis-dev/locker/index.html'
@@ -64,6 +64,19 @@ with sync_playwright() as pw:
           const r=b.getBoundingClientRect();return r.height>=44 && r.width>=44 && r.y>=0 && r.bottom<=innerHeight && r.x>=0 && r.right<=innerWidth})""")
     def line():
         return ' '.join(p.locator('#cardtext').inner_text().split())
+    def check_reminder():
+        assert line() == ('Hi Pip! Forgotten the code again? Look at the photo of the first ship I fixed. '
+                          'From Pip! P.S. We need to stop forgetting things.'), line()
+        lines=p.locator('#cardtext').inner_text().strip().splitlines()
+        assert lines[0]=='Hi Pip!' and lines[-2:]==['From Pip!', 'P.S. We need to stop forgetting things.'],lines
+        choices('Turn over', 'Leave')
+        check("""['cardtext','cardbox'].every(id=>{
+          const el=document.getElementById(id), r=el.getBoundingClientRect();
+          return r.top>=0 && r.bottom<=innerHeight && el.scrollHeight<=el.clientHeight+1 &&
+            el.scrollWidth<=el.clientWidth+1
+        })""")
+        save('note')
+        print('PASS full reminder, both controls visible, no digits or destination')
     def reload():
         before=e('[rehearsal.story.room,rehearsal.story.pipNumber,rehearsal.story.pocket, S.secrets]')
         p.reload(timeout=120000)
@@ -125,6 +138,26 @@ with sync_playwright() as pw:
         check("S.tally.room==='ks_engine' && rehearsal.story.room==='engine' && !S.cards.length")
         check("KEY.includes('kis-locker-01-')&&!!localStorage['kis-locker-story-01']")
         check("!hereWords().some(x=>/locker|note|key card/.test(x[0]))")
+        if mode=='reminder':
+            exits('mess')
+            tap('note')
+            choose('Read')
+            for w,h in [(1024,768),(768,1024),(390,614),(375,667)]:
+                p.set_viewport_size(dict(width=w,height=h))
+                delay(400)
+                check_reminder()
+                save(str(w))
+            choose('Turn over')
+            assert 'Launch Bay' in line()
+            choose('Read the front')
+            check_reminder()
+            choose('Leave')
+            reload()
+            exits('engine')
+            pip()
+            assert 'Hey, you found my note!' in line()
+            print('PASS both sides, rereading, reload and Pip recognition')
+            sys.exit(0)
         if mode=='link':
             assert rev
             pip()
@@ -136,8 +169,7 @@ with sync_playwright() as pw:
             exits('mess')
             tap('note')
             choose('Read')
-            assert 'photo' in line() and 'locker' not in line() and 'code' not in line()
-            save('note')
+            check_reminder()
             choose('Leave')
             print('PASS versioned phone path with the checked Pages file')
             sys.exit(0)
@@ -226,11 +258,11 @@ with sync_playwright() as pw:
             tap('note')
             choices('Read','Turn over','Take','Leave')
             choose('Read')
-            assert 'first ship I fixed' in line(),line()
-            assert 'photo' in line() and not any(word in line().lower() for word in ['code','locker'])
-            save('note')
+            check_reminder()
             choose('Turn over')
             assert 'Launch Bay' in line()
+            choose('Read the front')
+            check_reminder()
             choose('Leave')
         if mode=='phone':
             reload()
@@ -259,7 +291,7 @@ with sync_playwright() as pw:
         exits('survey','mess')
         if mode=='portrait':
             command('read note')
-            assert 'first ship I fixed' in line()
+            check_reminder()
             choose('Leave')
         if mode=='phone':
             exits('engine')

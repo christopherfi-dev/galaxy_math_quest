@@ -28,3 +28,6 @@ dialog#moonView {
  #moonView .moonKeys {grid-column:2;grid-row:1 / 5}
  #moonView .moonRow{margin:0}
 }
+
+/* Preserve the line breaks in Pip’s handwritten reminder. */
+#roomReading #cardtext p { white-space: pre-line }

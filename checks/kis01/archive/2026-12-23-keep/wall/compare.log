@@ -1,0 +1,6 @@
+Student client matches try.html except for the class server setting.
+Tracked station finds: ['wrench', 'locker', 'gap', 'vent', 'keycard', 'bot', 'poster', 'drawer', 'bolt', 'course', 'valve', 'toolbox', 'junk', 'ammo', 'fusebox', 'plate', 'chest', 'store']
+take crate Too heavy to carry. Maybe you can push it. [False, False]
+open crate It is nailed shut. [False, False]
+push crate The crate slides. There is a gap in the wall! Secret 1 of 24. [True, True]
+go gap You crawl one step into the gap. It is pitch dark. You cannot see a thing, so you go no further. [True, True]

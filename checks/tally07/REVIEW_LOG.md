@@ -1602,7 +1602,9 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 ## KIS-12 · Physical tasks and hidden discoveries
 
-23 December 2026 · Marc approved the separate locker trial at aeda1248. “Pip is good.” His [suggestion about the note](../kis01/direction/README.md#the-moon-locker--23-december-2026) is for discussion. Keep recognition of the note, photo, locker and key card in any discovery order. The ordinary guest findings remain open.
+23 December 2026 · [Original sketch check](../kis01/archive/2026-12-23-keep/wall/compare.py), offline synthetic save at aedfce97, Chromium 768 × 1024. [Take and Open](../kis01/archive/2026-12-23-keep/wall/compare.log) leave the wall intact. [Push](../kis01/archive/2026-12-23-keep/wall/push.jpg) slides the crate right and exposes the black entrance. The original suggests pushing after Take and in the typing example. Recommendation for discussion only · Leave the action for children to choose. Most crates hold ordinary supplies and both secrets can be missed. No change to crates.
+
+23 December 2026 · Marc approved the separate locker trial at aeda1248. “Pip is good.” He then requested the [reminder from Pip to himself](../kis01/archive/2026-12-23-locker/reminder-390.jpg). Keep recognition of the note, photo, locker and key card in any discovery order. The ordinary guest findings remain open.
 
 23 December · [Separate locker guest](../kis01/archive/2026-12-23-locker/README.md). The [blind AI visitor](../kis01/archive/2026-12-23-locker/player/README.md) completed the favour, tried the magnet elsewhere and saw the reward. Other jobs replaced Pip’s request and the room title lagged in the doorway. Keep the errand in view until the cadet chooses training or returns the pass. Update the title with the sliding room. Marc’s new [note-first request](../kis01/direction/README.md#the-moon-locker--23-december-2026) also applies after reload. Check an early unlock with the key card still on the shelf as well as in the Bag. Only one handover pays. KIS-12 to KIS-14 stay open in the ordinary guest.
 
