@@ -1602,6 +1602,8 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 ## KIS-12 · Physical tasks and hidden discoveries
 
+23 December 2026 · [Room direction](../kis01/direction/README.md#depth-and-discovery--23-december-2026). In the 0e31f128 locker guest, deck() omits the Crawl Tunnel, Old Store and Trophy Room and their links until each room is entered. Source check only. Check entry, return and reload during the next approved walk. Distinguish keepsakes with no use from clues when planning objects, without telling the child which is which.
+
 23 December 2026 · Marc clarified “Hidden until we examine it.” Source check at 94cfdb2a, locker trial. Kit offers the string for mustard or when asked about the knot. In the Bag, only holding both string and magnet reveals Join with when using one. Keep this clue from solving the combination for the child. [Discussion](../kis01/ROADMAP.md#collecting-and-exploring) only. No new playtest.
 
 23 December 2026 · [Original sketch check](../kis01/archive/2026-12-23-keep/wall/compare.py), offline synthetic save at aedfce97, Chromium 768 × 1024. [Take and Open](../kis01/archive/2026-12-23-keep/wall/compare.log) leave the wall intact. [Push](../kis01/archive/2026-12-23-keep/wall/push.jpg) slides the crate right and exposes the black entrance. The original suggests pushing after Take and in the typing example. Recommendation for discussion only · Leave the action for children to choose. Most crates hold ordinary supplies and both secrets can be missed. No change to crates.

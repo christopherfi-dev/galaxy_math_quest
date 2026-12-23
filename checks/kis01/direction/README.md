@@ -50,6 +50,8 @@ The crate belonged against the low wall at the front. A child could try opening 
 
 ## Depth and discovery · 23 December 2026
 
+“They can be on the floor. They can be different walls, but we must have a description.” Use each room’s depth, including its foreground, and describe what the child examines. Some loose objects can be picked up and kept simply because the child likes them. “They won’t ever mean anything.” They need no later puzzle, prize or task. Keep secret rooms off the map until discovered and give the child something to do inside.
+
 “We have finalized the tasks.” “We must utilize the three dimensions of the room.” “The answers and the clue should not be all on the same room.”
 
 Marc wants children to discover something worth telling a friend. Use the floor, depth and objects they can get behind or underneath. He found the blowing vent gave the other side away. Spread clues across rooms. Let a child try the wrong thing even when the object they need is still elsewhere. He asked for analysis of simpler controls, the toast, further conversation work and who should lead. [Recommendation and checks](../archive/2026-12-23-discovery/README.md). No approval to remove controls, change tasks or build a new story.
