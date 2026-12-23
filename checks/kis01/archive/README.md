@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [Gemini returns H, and Survey is fitted](2026-12-23-h/README.md) · Marc’s original ZIP saved first. One room at a time. Waiting for Marc to play Survey.
+
 23 December 2026 · [Conductor handoff for the remaining rooms](../CONDUCTOR.md). [Previous handoff](https://github.com/christopherfi-dev/galaxy_math_quest/blob/51bfa38886e5b5dfccde1cca79a08016c26c845a/checks/kis01/CONDUCTOR.md). Documentation only. The private game remains at `51bfa388`.
 
 23 December 2026 · [Six private changes and three unchanged classroom comparisons](../revision/review/README.md) · [Phone screenshots](../revision/review/KIS.pdf). Marc specified the dialogue and when it appears. The two post-rescue speeches await his words. No release.

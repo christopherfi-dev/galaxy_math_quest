@@ -6,7 +6,11 @@
 
 ## Private development
 
-**Next room work** · [Conductor handoff](CONDUCTOR.md). Start by walking from Dining to Survey. The recommended art order is H, J, K. Play the current rooms and record the fit of doors, props and walking paths while checking which finished art is available. The F/G audit below is complete.
+**Next room work** · [Conductor handoff](CONDUCTOR.md). [Survey is fitted](archive/2026-12-23-h/README.md) and waits for Marc. Then Launch, Trophy, Engine, Weapons, Navigation and Power, one at a time.
+
+<a id="noticed-while-fitting-survey"></a>
+
+**Noticed while fitting Survey. Ideas for later, nothing built.** Tapping Survey’s big window, or typing `look at window`, gets no answer. Earth in the Dining Hall does answer. Typing `talk to kit` isn’t understood, though tapping him and `look at kit` work. The Dining Hall spoon is still large beside the cadet. On an iPad held upright, the lower part of the screen is empty in every room.
 
 **Now** · [Private copy, build and checks](revision/README.md). Marc authorised fixing the problems and bringing over student features. [F/G audit](archive/2026-12-23-fg-audit/README.md) · [Four visits](archive/2026-12-23-fg-audit/PLAYERS.md) · [Marc’s replay](NEW_THREAD.md#what-is-waiting-for-marc). Keep both published versions untouched.
 

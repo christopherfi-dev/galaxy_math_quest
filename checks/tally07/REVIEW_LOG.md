@@ -2,6 +2,8 @@
 
 ## Open KIS problems
 
+**23 December 2026 · Survey fitted · KIS-01, KIS-12 · open for Marc.** [Changes, checks and limits](../kis01/archive/2026-12-23-h/README.md). Doors, floor, objects, hidden ladder, Star Map and older saves were played on three screen sizes. The words mentioned two photos that were not in the room. They are there now. KIS-07, KIS-09, KIS-13 and KIS-14 were not reopened by this work. KIS-11 is unchanged. This closes no findings.
+
 **23 December 2026 · Room follow-up** · [Current handoff](../kis01/CONDUCTOR.md). Recheck KIS-01, KIS-07, KIS-09 and KIS-12 to KIS-14 against the private rooms. Protect KIS-11 in Launch Bay. This handoff closes no findings.
 
 **23 December 2026 · After the audit** · Marc authorised [private development and verification](../kis01/revision/README.md). Check the [results by feature and remaining tests](../kis01/revision/README.md#evidence) for these IDs. KIS-11 has working private computer and two-browser play. KIS-13 has all 18 finds and six associated card awards. Keep classroom verification open. The findings on the public F/G publication still describe that older build. No change to Marc’s approvals or the class game.

@@ -2,13 +2,17 @@
 
 **Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was [51bfa388](https://github.com/christopherfi-dev/galaxy_math_quest/commit/51bfa38886e5b5dfccde1cca79a08016c26c845a). Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
 
+**Now · Survey is fitted and waiting for Marc.** [Pictures, changes and checks](archive/2026-12-23-h/README.md). Marc’s H pictures arrived on 23 December and all three rooms match their plans. Don’t start Launch until he replies. J and K have not arrived. Marc allowed one new test page, `docs/kis-dev/rooms/`, with its own saves. Change nothing else on the Pages branch.
+
+**For Launch** · Use H2. Tilt the flat trophy door (H5_1 closed, H5_2 open) onto the right wall in code. Its frame corners go to (1640,215), (1880,335), (1880,868) and (1640,560) in the 2000 × 1125 room. **For Trophy** · Use H3.
+
 ## First walk
 
 All nine public rooms and three hidden places are playable. [Marc’s priority](direction/README.md) is how the remaining rooms look and feel. Compare the same action in an isolated [student copy](../../README.md#keep-what-students-already-use), [Tally](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) and the private build. Walk from the painted Dining Hall into Survey and back. Look at the change in depth, lighting, outlines and scale. Can a child tell where to walk, what to try and what changed? The [F/G audit](archive/2026-12-23-fg-audit/README.md) is complete. Recheck its observations against the current build.
 
 ## Recommended room order
 
-1. **H · Survey, Launch and Trophy.** Start with Survey. Check the grille before discovery, the trophy doorway from both sides, the photo, console and battle screen. The [Gemini kit](archive/2026-12-23-room-art/README.md) contains prompts and floor plans. Finished H1–H5 paintings and equipment sheets were not located in the development branch or the Drive art kit. Check for later returns before requesting art. Meanwhile check movement, object placement and both states of each fitting.
+1. **H · Survey, Launch and Trophy.** Start with Survey. Check the grille before discovery, the trophy doorway from both sides, the photo, console and battle screen. The [Gemini kit](archive/2026-12-23-room-art/README.md) contains prompts and floor plans. H1–H5 arrived on 23 December and are [saved here](archive/2026-12-23-h/README.md).
 2. **J · Engine and Weapons.** Check Pip’s cupboard, workbenches, Nia’s model, racks and thresholds against the neighbouring rooms.
 3. **K · Navigation and Power.** Check floor cargo, chair, lift, robots and fan before and after the child acts. Verify that the room shows the result of the maths.
 

@@ -1,5 +1,51 @@
 # Gemini H · Survey, Launch and Trophy · 23 December 2026
 
-Marc’s original return is [KIS-H.zip](originals/KIS-H.zip). It holds H1 to H5. SHA-256 `e2b02bbd71c81efd0e3688ac8e06aaa563c0234bd43ed62309a1d5aa4ba95376`.
+Marc’s original return is [KIS-H.zip](originals/KIS-H.zip), saved before anything was opened. It holds H1 to H5. SHA-256 `e2b02bbd71c81efd0e3688ac8e06aaa563c0234bd43ed62309a1d5aa4ba95376`.
 
-Saved unopened first. Survey (H1) goes in first. Launch (H2) and Trophy (H3) wait until Marc has played Survey.
+**Survey is ready for Marc to play. Only he can mark it finished.** Launch (H2) and Trophy (H3) wait for his reply.
+
+![Before and after on an iPad](evidence/survey-ipad.jpg)
+
+[Before and after on a phone](evidence/survey-phone.jpg)
+
+## The pictures against the floor plans
+
+H1, H2 and H3 match their plans. Doors, back wall, floor and front edge are where the kit asked. No retry message was needed. Marc asked “any feedback or edits needed from Gemini or can you tweak them? It’s your call.” The Conductor chose no new Gemini art for H:
+
+- The new counter is drawn at an angle. Survey keeps the counter it had, which faces the right way.
+- The trophy door is drawn flat. It can be tilted onto the Launch Bay wall in code. This is for Launch.
+- The curved screen frame from H4 now holds the Star Map.
+
+[textures.py](textures.py) cuts the sheets. [survey.py](../../revision/survey.py) fits the room.
+
+## What was wrong in Survey, and what changed
+
+| Before | Now |
+| --- | --- |
+| Flat teal drawing next to the painted Dining Hall | H1 painting, with the same arches, floor and light |
+| Two shut doors that slid open, with arrows | Two open archways. The cadet walks along the middle of each |
+| Lunch bag, jar and pencil too big beside the cadet | Smaller. The finger targets stay large |
+| The cadet stopped in front of the lunch and hid it | The cadet stops beside the lunch and the jar, so the child sees them change |
+| Kit’s boots nearly touched the wall, and the cadet looked away when they talked | Kit stands clear of the wall, and the cadet turns to him |
+| Sal’s words mention two photos. None were in the room | The same two prints from **See the shore** stand by the jar. Tap them or type `look at photos` |
+| Star Map in a boxy frame | Curved screen. Same stars, path, ship and three lights |
+
+No dialogue, maths, reward, card or secret changed.
+
+## Older saves
+
+The painted floor is narrower at the back. A cadet or dropped item from an older save that would now be inside a wall steps straight in. Tested from the build before Survey, and by calculation for every old floor point.
+
+## Phone copy
+
+[page.py](page.py) makes the copy for `docs/kis-dev/rooms/`. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
+
+## Checks
+
+RESULTS
+
+Limits: this was a Chromium browser set to iPad and phone sizes, not a real iPad. No fresh AI player has walked Survey. No real class account, save or student data was used.
+
+## Noticed and saved for later
+
+On the [roadmap](../../ROADMAP.md#noticed-while-fitting-survey). None is new work until Marc says so.
