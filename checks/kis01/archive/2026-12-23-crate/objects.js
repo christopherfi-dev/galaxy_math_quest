@@ -51,7 +51,7 @@ function moveCrate(){
       {duration:680,easing:'ease-in-out'});
  }
  // Let the child see the opening and choose whether to investigate.
- tSay('The crate slides along the wall. You find steps behind it!',[
+ tSay('The crate slides along the wall. Steps lead down behind it!',[
    ['Go down',()=>present(()=>go(world.here('dock_tunnel')))],['Leave',()=>{}]]);
 }
 function lookBehind(){
@@ -96,7 +96,7 @@ function objectChoices(id){
    if(s.wingOpen)return null;
    return ['A small door fits under the wing.',{
      'Look closer':()=>again('There’s a little yellow handle on the door.'),
-     Open:()=>{s.wingOpen=true;save();present(wingDoor)},
+     Open:()=>{s.wingOpen=true;save();recordFind('wrench');present(wingDoor)},
      'Look behind':()=>again('You can’t see through the metal.'),
      Push:()=>again('You press on the door. It stays shut.')
    }];

@@ -10,11 +10,11 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 
 **Standing priority** · [Keep the class game working](ROADMAP.md#keep-the-class-game-working). Before changing a feature or writing about it, check the student version. Preserve day-one practice with the standard deck, personal cards after 15 tasks, fitted ship stats and live classmates. [KIS-11](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles) stays open. No battle build or Jo rewrite approved.
 
-**Current decision** · [Exploration first](ROADMAP.md#exploration-comes-next). Recommend the passage, then the locker and Bag, then physical cargo. KIS-12 to KIS-14 remain open. Look behind the poster must agree with tapping it. Leave longer stories for later. Analysis only.
+**Current discussion** · Marc wants to know what exists and what is proposed. [One archived object trial](archive/2026-12-23-crate/README.md) is separate from the playable guest. The player can inspect a crate and choose an action. Pause here. No release or wider control change agreed. The locker clue, drain disguises, floor cargo and expanded dialogue remain for later. KIS-12 to KIS-14 stay open.
 
 **Marc on Tess’s memory trial** · “Seems good.” Keep [the cast and Lou](ROADMAP.md#who-needs-a-story) for later. [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions.
 
-**All 15 tasks approved.** Marc’s last verdict was “Ok. It works” for Emergency Power. [The Flying Pan](ROADMAP.md#secret-people-and-side-quests) is a proposal. Only the Tess trial has been built. Keep all stories optional. Cargo ship practice in Energy Grid stays optional until he decides. Keep iPad first in both orientations and give him the phone link.
+**All 15 tasks approved.** Marc’s last verdict was “Ok. It works” for Emergency Power. [The Flying Pan](ROADMAP.md#secret-people-and-side-quests) remains a proposal. Keep stories optional. Cargo ship practice in Energy Grid stays optional until he decides. Prioritise both iPad orientations, then phone.
 
 Start with Marc’s changes. Explain why the child is there, what they see, what they decide and what changes. Build, check the words and try mistakes, guesses, help, leaving and returning. Watch a fresh AI player with no answers or code. Fix what they found. Send Marc the phone link and walking directions. Stop for his reply.
 

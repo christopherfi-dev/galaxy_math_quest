@@ -6,7 +6,7 @@ Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`.
 
 ## 23 December 2026 · Trying things at the Arrival Dock
 
-[Object choices](2026-12-23-crate/README.md) · [Fresh player](2026-12-23-crate/player/README.md) · [Marc’s reasons](../direction/README.md#a-choice-of-actions--23-december-2026). Isolated guest. Compare the front crate with the stack. The first player found the stairs and wanted to find a light. Awaiting Marc’s play.
+[Object choices](2026-12-23-crate/README.md) · [Fresh player](2026-12-23-crate/player/README.md) · [Marc’s reasons](../direction/README.md#a-choice-of-actions--23-december-2026). Isolated comparison only. The visitor found the stairs and wanted a light. Discussion paused at Marc’s request for an explanation. No release or approval.
 
 ## 23 December 2026 · Discovering a route
 

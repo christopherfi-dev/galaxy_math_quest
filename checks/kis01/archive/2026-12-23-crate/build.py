@@ -19,8 +19,41 @@ def build():
         assert old in html
         html = html.replace(old, new)
     patch('const kisReturning=', "if(!S.kisOpening){S.cadet=1;S.kisOpening='done'}\nconst kisReturning=")
-    patch("ok.disabled?'Get ready…'", "ok.disabled?'Read first…'")
-    patch('content:"Get ready…";','content:"Read first…";')
+    # Same reading time and tap guard. The fill shows when the buttons unlock.
+    patch("row.dataset.wait=ok.disabled?'Get ready…':'';",
+          """row.style.setProperty('--reading-time',READ.wait+'ms');
+    row.dataset.wait=ok.disabled?'waiting':'';""")
+    patch("    #roomReading #cardrow:has([data-tb])::after { content:attr(data-wait); font-size:1rem; color:#42536c }",
+          """    #roomReading #cardrow:has([data-tb]) {position:relative;padding-bottom:9px}
+    #roomReading #cardrow[data-wait]:has([data-tb])::after {
+      position:absolute; left:0; bottom:0; height:4px; border-radius:4px; content:""; background:#23799f;
+    }
+    #roomReading #cardrow[data-wait="waiting"]::after {width:100%}
+    @media(prefers-reduced-motion:no-preference) {
+      #roomReading #cardrow[data-wait="waiting"]::after {animation:cardfill var(--reading-time) linear both}
+    }""")
+    patch('content:"Get ready…";','content:"";')
+    patch("$('cardlab').textContent = 'Get ready…';","$('cardlab').textContent = READ.i < n-1 ? 'Next' : 'OK';")
+    patch('id="cardlab">Get ready…', 'id="cardlab">OK')
+    patch('Tap Jo by the back door at the Arrival Dock. A pilot has called for help!',
+          'A pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.')
+    patch("if(!tool)return action();", """if(!tool)return action();
+   if(tool==='magnet'&&id==='dockvent'&&!s.ventOpen){
+     return say('Clink! The magnet sticks to the bars. You pull it free.');
+   }""")
+    patch("if(k==='copy'&&id==='bea')return camera();",
+          """if(k==='wrench'&&id==='loose'&&!s.moved)return say('The wrench slips off the smooth clips. You put it back in your bag.');
+ if(k==='copy'&&id==='bea')return camera();""")
+    # Keep the original find IDs at the moment the child opens the object.
+    patch('s.wingOpen=true;save();wingDoor()', "s.wingOpen=true;save();recordFind('wrench');wingDoor()")
+    patch('s.ventOpen=true;save();inspectVent();',"s.ventOpen=true;save();recordFind('vent');inspectVent();")
+    patch('   s.open=true;\n   lines=',"   s.open=true;recordFind('locker');\n   lines=")
+    patch("if(p.exit?.shortcut){present(grille);return true}",
+          """if(p.exit?.shortcut){
+     if(selected){const tool=selected;clearPick();present(()=>use(tool,p.id))}
+     else present(grille);
+     return true
+   }""")
     # The top of the near wall is at y=954. Match the floor block, hit target,
     # landing point and sprite. Both the crate and the revealed steps use it.
     patch('loose:[574,670,182,158,840,795]', 'loose:[610,745,232,210,954,831]')

@@ -4,6 +4,8 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
+**KIS-12 to KIS-14** · [Isolated object experiment](../kis01/archive/2026-12-23-crate/README.md). The following findings refer to the ordinary guest. The experiment has no play verdict and no release.
+
 - [KIS-14 · Two answers behind the poster](#kis-14--two-answers-behind-the-poster) · Actions denies the switch. Tapping reveals it. Check both before simplifying controls.
 
 - [KIS-12 · Physical tasks and hidden discoveries](#kis-12--physical-tasks-and-hidden-discoveries) · Cargo blocks the route in the original. The guest switch names the Dock. Marc wants children to work out which object to use.
@@ -1598,15 +1600,21 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 
 ## KIS-12 · Physical tasks and hidden discoveries
 
+23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). The crate hides the opening against the front wall. A fresh AI visitor tried the magnet, pushed the crate and went looking for a light. The floor cargo and disguised drains are still proposals.
+
 23 December 2026 · Open. [Comparison and screenshots](../kis01/archive/2026-12-23-keep/README.md). Two independent AI players followed the original sign, moved the crate and tried the magnet at the grate without a solution from the Conductor. Both noticed the original typing example. Neither found the switch during the session. The guest [initial map](../kis01/archive/2026-12-23-keep/guest/initial-map.jpg) hides the three secret rooms. The actual switch gives away the destination. The key and card are visible at room scale and the Bag changes when the matching pair is held. Keep object selection accessible and allow safe failed experiments. Check both orders of opening the passage and switching the light on. Check with fresh players before and after any change.
 
 The new Navigation room shows four crates for a seven-crate job. Keep all eleven visible as physical obstacles and show what the lift removes. Preserve the approved task, seven-crate load, mandatory pair, exact mass, door, card and safe walking. This is a recommendation for Marc.
 
 ## KIS-13 · Missing finds and awards
 
+23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). The chest route in the separate guest recorded gap, poster, store and chest. The chest gave one card even when the badge was left inside. No class battle or account changes. Other finds still need work.
+
 23 December 2026 · Open. [Find list](../kis01/archive/2026-12-23-keep/README.md#all-18-original-station-discoveries) · [Saved route](../kis01/archive/2026-12-23-keep/guest.txt). Four original events on the same route would earn one extra battle, plus one card at the chest. The guest kept the steps, light and badge after reload. Its shared counter read zero finds, and no chest card appeared. Check all 18 original find IDs and the six original card awards including already earned progress, re-entry and deferred pickups. Require exactly one award per source. Keep this linked to KIS-11. The trial remains isolated from real saves.
 
 ## KIS-14 · Two answers behind the poster
+
+23 December · [Test copy only](../kis01/archive/2026-12-23-crate/README.md). In the separate guest, tapping Look behind and choosing it through Actions both reveal the switch. Leave keeps the switch off. The ordinary guest still has the two different replies.
 
 23 December 2026 · Open. Offline kis-dev from bb59f357, Chromium touch 1024 × 768. With the light off, enter Shield Bay. Actions → Look behind → poster says [“You find nothing behind the poster.”](../kis01/archive/2026-12-23-discovery/actions.jpg) Dismiss and tap the same poster. [Look behind it](../kis01/archive/2026-12-23-discovery/tap.jpg) now [reveals a switch](../kis01/archive/2026-12-23-discovery/behind.jpg). Check the object list, commands and direct taps before and after pressing, choosing Leave, and reloading. Searching alone must never press the switch.
 

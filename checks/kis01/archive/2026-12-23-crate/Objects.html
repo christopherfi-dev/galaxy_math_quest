@@ -2308,7 +2308,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 
 /* Reserve the reading cue's space so the choices don't move under a finger. */
 #roomReading #cardrow[data-wait=""]:has([data-tb])::after {
-  content:"Read first…";
+  content:"";
   visibility:hidden;
 }
 @media(max-width:700px){
@@ -3303,7 +3303,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
         <h1 class="place" id="place">Arrival Dock</h1>
       </div>
       <div id="netveil" aria-hidden="true"></div>
-      <div id="card" hidden role="dialog" aria-live="polite" aria-label="Read this, then tap OK"><div id="cardbox"><div id="cardtext"></div><div id="cardrow"><button class="btn" type="button" id="cardok" disabled><span id="cardfill"></span><b id="cardlab">Get ready…</b></button></div></div></div>
+      <div id="card" hidden role="dialog" aria-live="polite" aria-label="Read this, then tap OK"><div id="cardbox"><div id="cardtext"></div><div id="cardrow"><button class="btn" type="button" id="cardok" disabled><span id="cardfill"></span><b id="cardlab">OK</b></button></div></div></div>
     </div>
     <section id="toy" class="toy" hidden></section>
     <div class="log" role="log" aria-live="polite"><div id="log"></div><button type="button" id="logmore" class="logmore" hidden aria-label="More words. Tap to read the rest.">▼ more</button></div>
@@ -4213,7 +4213,7 @@ function readShow(text) { try { sawWords(text); } catch (e) {} const pg = readPa
 function readKeep() { if (!S || READNOKEEP) return;      /* [143.2.1] a line said once on purpose (the Commander's note, version 109) is never kept to come back */
   if (READ.open && READ.q.length) S.card = { q: READ.q.map(x => x.slice()), i: READ.i }; else delete S.card; try { save(); } catch (e) {} }
 function readPage() { const paras = READ.q[READ.i] || [''], n = READ.q.length, words = READW(paras.join(' ')); $('cardtext').innerHTML = paras.map(t => `<p>${esc(t)}</p>`).join('') + (n > 1 ? `<p class="note" id="cardn">${READ.i + 1} of ${n}</p>` : ''); READ.wait = Math.min(3500, 500 + words * 160);
-  const c = $('card'), b = $('cardok'), fl = $('cardfill'); c.hidden = false; c.classList.remove('drop'); b.disabled = true; $('cardlab').textContent = 'Get ready…'; fl.style.animation = 'none'; void fl.offsetWidth; fl.style.animation = `cardfill ${READ.wait}ms linear forwards`;
+  const c = $('card'), b = $('cardok'), fl = $('cardfill'); c.hidden = false; c.classList.remove('drop'); b.disabled = true; $('cardlab').textContent = READ.i < n-1 ? 'Next' : 'OK'; fl.style.animation = 'none'; void fl.offsetWidth; fl.style.animation = `cardfill ${READ.wait}ms linear forwards`;
   clearTimeout(READ.tm); READ.tm = setTimeout(() => { b.disabled = false; $('cardlab').textContent = READ.i < READ.q.length - 1 ? 'Next' : 'OK'; fl.style.animation = 'none'; }, READ.wait); }
 function readMark() { const n = READ.q.length, e = $('cardn'); if (e) e.textContent = `${READ.i + 1} of ${n}`; else if (n > 1) $('cardtext').insertAdjacentHTML('beforeend', `<p class="note" id="cardn">${READ.i + 1} of ${n}</p>`); if (!$('cardok').disabled) $('cardlab').textContent = READ.i < n - 1 ? 'Next' : 'OK'; }
 function readOk(quiet) { if (!READ.open) return; if (!quiet && READ.i < READ.q.length - 1) { READ.i++; beep(520, .05); readKeep(); return readPage(); }
@@ -23929,7 +23929,14 @@ function roomControls() {
     #roomReading [data-tb]:disabled { background:#495c71; border-color:#495c71; opacity:1 }
     #roomReading [data-tb]:focus-visible { outline:3px solid #9f5100; outline-offset:2px }
     #roomReading #cardok[hidden] { display:none }
-    #roomReading #cardrow:has([data-tb])::after { content:attr(data-wait); font-size:1rem; color:#42536c }
+    #roomReading #cardrow:has([data-tb]) {position:relative;padding-bottom:9px}
+    #roomReading #cardrow[data-wait]:has([data-tb])::after {
+      position:absolute; left:0; bottom:0; height:4px; border-radius:4px; content:""; background:#23799f;
+    }
+    #roomReading #cardrow[data-wait="waiting"]::after {width:100%}
+    @media(prefers-reduced-motion:no-preference) {
+      #roomReading #cardrow[data-wait="waiting"]::after {animation:cardfill var(--reading-time) linear both}
+    }
     #roomReading #cardtext p { font-size:clamp(1.05rem,2.1vw,1.25rem) }
 
   `;
@@ -23965,7 +23972,8 @@ function roomControls() {
         row.append(b);
       });
     }
-    row.dataset.wait=ok.disabled?'Read first…':'';
+    row.style.setProperty('--reading-time',READ.wait+'ms');
+    row.dataset.wait=ok.disabled?'waiting':'';
     for(const b of row.querySelectorAll('[data-tb]')) b.disabled=ok.disabled;
   }
   // Tally's global Enter/Space shortcut must never dismiss an unanswered choice.
@@ -24657,7 +24665,7 @@ function moonLocker(){
    const digits=field.value.trim();
    if(!/^[0-9]{1,2}$/.test(digits))return say('The lock needs one or two digits.',[['Try again',moonLocker],leave]);
    if(Number(digits)!==s.stackRows*s.stackAcross)return say('The door stays shut. A yellow moon shines above the lock.',[['Try again',moonLocker],leave]);
-   s.open=true;
+   s.open=true;recordFind('locker');
    lines=[...lines.slice(-3),{text:'Click! The moon locker opens.'}];drawLog();
    show();touch('locker');
  };
@@ -29635,6 +29643,7 @@ function memory(){
 function use(k,id){
  selected=null;
  if(!held(k))return idle();
+ if(k==='wrench'&&id==='loose'&&!s.moved)return say('The wrench slips off the smooth clips. You put it back in your bag.');
  if(k==='copy'&&id==='bea')return camera();
  if(k==='copy'&&id==='jo')return joPhoto();
  if(k==='mustard'&&['kit','parcel'].includes(id))return give('kit',k);
@@ -30630,7 +30639,7 @@ function rescueStarted(){
 }
 function rescueClue(){
  return rescueStarted()?'Tap the glowing monitor behind Jo at the Arrival Dock to help the Firefly.':
-   'Tap Jo by the back door at the Arrival Dock. A pilot has called for help!';
+   'A pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.';
 }
 function talkToJo(){
  if(S.done.calib)return meetJo();
@@ -30979,7 +30988,7 @@ function findTool(id,line){
 function wingDoor(){
  if(!s.wingOpen){
    say(shipIdentity()+'A small door is under the wing.',[
-     ['Open the small door',()=>{s.wingOpen=true;save();wingDoor()}],leave]);
+     ['Open the small door',()=>{s.wingOpen=true;save();recordFind('wrench');wingDoor()}],leave]);
    return;
  }
  if(s.taken.wrench)return say(shipIdentity()+'The little space under the wing is empty.');
@@ -31008,6 +31017,9 @@ function workshopAction(id){
  clearPick();
  present(()=>{
    if(!tool)return action();
+   if(tool==='magnet'&&id==='dockvent'&&!s.ventOpen){
+     return say('Clink! The magnet sticks to the bars. You pull it free.');
+   }
    if(tool!=='wrench'||id==='wing')return use(tool,id);
    if(!held(tool))return idle();
    if(id==='robot'){
@@ -31023,7 +31035,7 @@ function workshopAction(id){
      return;
    }
    if(s.ventOpen)return inspectVent();
-   s.ventOpen=true;save();inspectVent();
+   s.ventOpen=true;save();recordFind('vent');inspectVent();
    awardOnce(ventReason);
  });
  return true;
@@ -33982,7 +33994,11 @@ const connection={
      if(action){present(action);return true}
    }
    if(p.id==='nav_power'){tSay('Load the trolley on the right to clear the lift. Both starred crates must go to Voltara.');return true}
-   if(p.exit?.shortcut){present(grille);return true}
+   if(p.exit?.shortcut){
+     if(selected){const tool=selected;clearPick();present(()=>use(tool,p.id))}
+     else present(grille);
+     return true
+   }
    const id=gates[p.id]||p.id;
    if(!world.here(id))return false;
    const aim=selected;clearPick();
@@ -34044,7 +34060,7 @@ function moveCrate(){
       {duration:680,easing:'ease-in-out'});
  }
  // Let the child see the opening and choose whether to investigate.
- tSay('The crate slides along the wall. You find steps behind it!',[
+ tSay('The crate slides along the wall. Steps lead down behind it!',[
    ['Go down',()=>present(()=>go(world.here('dock_tunnel')))],['Leave',()=>{}]]);
 }
 function lookBehind(){
@@ -34089,7 +34105,7 @@ function objectChoices(id){
    if(s.wingOpen)return null;
    return ['A small door fits under the wing.',{
      'Look closer':()=>again('There’s a little yellow handle on the door.'),
-     Open:()=>{s.wingOpen=true;save();present(wingDoor)},
+     Open:()=>{s.wingOpen=true;save();recordFind('wrench');present(wingDoor)},
      'Look behind':()=>again('You can’t see through the metal.'),
      Push:()=>again('You press on the door. It stays shut.')
    }];

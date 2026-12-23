@@ -1,0 +1,30 @@
+Chromium 1180 820 tools mobile True
+tap note
+choose Read
+choose Back to the room
+tap locker
+choose Open
+choose Open
+choose Try again
+choose Open
+choose Take
+tap dockvent
+tap wing
+choose Open
+choose Take the wrench
+tap dock_tunnel
+tap dockvent
+choose Open
+choose Leave
+tap dockvent
+choose Leave it here
+tap dockvent
+choose Take the dock star chip
+choose Leave
+choose Leave
+tap dock_shield
+choose Leave
+tap shield_dock
+tap dock_tunnel
+choose Leave
+PASS prior award, typed commands, switch left unpressed at reload, unseen objects hidden, wrong tool safe

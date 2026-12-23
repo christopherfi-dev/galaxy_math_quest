@@ -6,15 +6,15 @@
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
 
-1. First trial proposed for the Dock crate, Shield poster and Old Store exit in Survey. Resolve KIS-14. Preserve both discovery orders and restore find and chest credit exactly once. Keep the public route open.
+1. **Paused for discussion.** [One separate example](archive/2026-12-23-crate/README.md) of the Dock crate, Shield poster and exit in Survey exists in GitHub. Marc asked for an explanation of what is built and what is proposed. No Pages change, play verdict or decision to use these controls across KIS. Leave the following proposals for later.
 2. Then separate the moon locker clue from the lock, disguise the drains and try the Bag with the wrong tools. Keep direct taps, optional object names, directions and typing consistent.
 3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
 
-Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. A separate fresh player should try each build without hints. No Claude handoff needed. This is analysis only.
+Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
 
 ## Keep the class game working
 
-**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Compare floor space, walking and what changes in the room before painting. The earlier recommendation put Cargo Load first. The crates should visibly block the route, then move clear as the lift takes seven. Marc has not requested a build.
+**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The floor cargo and the rolling chair remain proposals.
 
 - **KIS-12** · Preserve discovery by experiment. The Dock steps and Shield switch already work. Keep the effect distant, disguise the drain items, leave the tool choice open and preserve accessible actions. Keep all secrets optional.
 - **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). Restore missing interactions, protect the six existing card awards and prove find credit survives reload before KIS-11. In the trial the chest, bolt, rusty drone and Power plate lack their original card rewards.
@@ -48,6 +48,8 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 **While building each room**, keep adding things to pick up and discover. Before Marc approves a task, check that the person explains what’s wrong, why it matters and what the child can do. The child can ask more than one question without having to leave and start again.
 
 Give each room a distinct painting and more objects to discover. Keep usable props such as the crates separate from the painting. [Room art question](direction/README.md#cargo-load-and-room-art--22-december-2026). Other room paintings can run alongside this work. Keep one Gemini ZIP per batch in Drive and GitHub.
+
+**Control idea under discussion** · [Four actions and Leave](archive/2026-12-23-crate/1024-choices.jpg). “Anything you touch you have a choice like four or five things you could do to that item.” No change to the approved task list. No verdict yet.
 
 ## Now playing
 
