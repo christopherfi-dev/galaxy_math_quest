@@ -1,12 +1,36 @@
 # Gemini F and G · 23 December 2026
 
-[Play the Dock trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=4d0fd7db) · [Marc’s direction](../../direction/README.md#f-and-g--23-december-2026) · [Original prompt kit](../2026-12-23-room-art/README.md)
+[Play the Dock trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=65efc3db) · [Marc’s direction](../../direction/README.md#f-and-g--23-december-2026) · [Original prompt kit](../2026-12-23-room-art/README.md)
 
 Start in the Arrival Dock. This trial has its own local cadet. Older tests and their saves stay separate. Marc approved trying the matching crates in this copy and publishing this copy only. Marc played and reported [issues in the Dock](../../direction/README.md#f-and-g--23-december-2026).
 
+## Earth and Shield Bay
+
+[Play the isolated guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=65efc3db) · [Source and export](https://github.com/christopherfi-dev/galaxy_math_quest/commit/c123dfc4ad5cad6c219db567dc6c439215174769) · [Single Pages path](https://github.com/christopherfi-dev/galaxy_math_quest/commit/65efc3db1ea4c2cec787a87e5b927ad472b4803f) · [Deployment](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51311295060) · [Digest](windows/publish.log) · [Published file check](windows/link.log). The Pages check uses the exact committed bytes at the versioned URL offline. This environment received HTTP 403 requesting the public site directly.
+
+Marc played the earlier correction. He authorised the fixes and Earth. The existing save, crate grouping, rewards, Pip, maths and shared Tally controls stay in place. No approval of this revision yet. The original student game, ordinary guest and other trials remain separate.
+
+- [Earth](windows/home-earth.jpg) is visible above the rail. The lower doorway still leads to the Dining Hall. The optional close-up uses the sky from F1 and gives a child a reason to think about the flight.
+- The [hat](windows/home-hat.jpg) and [button](windows/home-button.jpg) were named only after choosing Take. Each of the six small finds now has a name and picture before the choice. The button lies flat. The first attempt to add its picture used a story panel that could not see the station reading card. The phone rerun checks that the actual picture loaded.
+- [The card](windows/home-grate.jpg) and [key](windows/home-well.jpg) are still behind bars. Look closer keeps the [clip](windows/home-grate-detail.jpg) and [trophy](windows/home-well-detail.jpg) in view. Neither tool nor destination is named.
+- [Shield Bay](windows/home-bay.jpg) has a fitted display, screens and poster. In Zoom, check the [rocks](windows/paths-battle.jpg), [energy cells](windows/paths-grid.jpg) and [poster](windows/paths-poster.jpg). Check the [switch](windows/home-switch.jpg) after the paper folds up. Coach Rae and the helmet leave the rows visible.
+- [Reproduced on the previous file](windows/old-behind.jpg) at 740,452. [Restored](windows/old-clear.jpg) with the hat, discoveries and passcode retained. Floor 6 closes the paths beneath the back stack and along the foreground sill before and after the slide. [Stack](windows/paths-back.jpg) · [Front](windows/paths-front.jpg) · [Walking](windows/paths.log) · [Save](windows/old.log).
+
+### What the visitors understood
+
+Three independent AI visitors played builds during the work from screenshots alone, with no answers or code. These are their observations before fixes. Visits were partial. The separate scene checks below cover things the visitors did not find.
+
+- [Phone](windows/reader/notes.md) followed the rescue and made the connection between the wrench and a broken arm. The button looked like a ball. The player expected to use the monitor while Jo’s message was open. The conversation still needs to be dismissed first.
+- [Shield Bay](windows/bay/notes.md) found the switch and recognised the shields from the comparison cards. The helmet hid cells and the arm seemed attached to the robot’s mouth. Moved those approaches and the mounting point. I moved a bar off the trophy shape. In a separate picture review the same visitor found the button holes indistinct at phone scale and could not tell whether the key was stamped or cut through. Added a large image beside the item description and described the trophy shape without claiming it was cut through. The close-ups above show the final inspection. Keypad consistency, dial labels and reward layout remain separate observations about approved activities.
+- [Sightseer](windows/sightseer/notes.md) imagined the hat and button belonged to one person. They saw Earth, wondered whether the opening was safe and used the map to find the exit. Added a reflection on the glass. The cadet now turns towards the poster. Door destinations still rely on the map.
+
+[Phone](windows/home.log) · [Landscape](windows/case.log) · [Portrait](windows/travel.log). The portrait tablet check was during the work. The final landscape tablet check includes Shield Bay. The final phone check includes both items, Earth and the door, drains, switch, reload and shield display. Use check.py modes home, case, travel, paths and link. Mode old uses FG_LOCAL=1 and the 4d0fd7db guest at /v5.html on the same test server. The reports and images are from Chromium touch simulations. They do not establish pupil understanding or physical iPad behaviour.
+
+Earlier entries describe the prior builds. The shared test path always serves the latest one.
+
 ## Dock correction
 
-[Play the repaired trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=4d0fd7db) · [Development build](https://github.com/christopherfi-dev/galaxy_math_quest/commit/bc07b8bb253fee5882c6ea496f6f8ef8e123edf5) · [Pages file](https://github.com/christopherfi-dev/galaxy_math_quest/commit/4d0fd7db380fcba4b1eaf5d2b19eb23954efaddc) · [Deployment](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51302306417) · [Only path changed](refit/publish.log) · [Phone check against the exact published file](refit/link.log). The workspace received HTTP 403 requesting the public URL. The phone check used the Pages commit offline.
+[Play the repaired trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=65efc3db) · [Development build](https://github.com/christopherfi-dev/galaxy_math_quest/commit/bc07b8bb253fee5882c6ea496f6f8ef8e123edf5) · [Pages file](https://github.com/christopherfi-dev/galaxy_math_quest/commit/4d0fd7db380fcba4b1eaf5d2b19eb23954efaddc) · [Deployment](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51302306417) · [Only path changed](refit/publish.log) · [Phone check against the exact published file](refit/link.log). The workspace received HTTP 403 requesting the public URL. The phone check used the Pages commit offline.
 
 Marc questioned the grouping. The [student Dock](../2026-12-23-keep/wall/before.jpg) has a compact crate store in the upper left and one loose crate against the lower wall. The screenshot shows two rows of three. The live game varies the stack with the cadet. The student index and offline guest are unchanged between aedfce97 and 4d0fd7db. The [student guest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/4d0fd7db/docs/try.html) picks two to four rows and three or four columns on a new save. The [F/G trial](refit/phone-arrival.jpg) has four at the back and four together at the front. This was a design choice, still under discussion. No further layout change authorised. The current guest retains progress. A private tab allows a fresh visit.
 

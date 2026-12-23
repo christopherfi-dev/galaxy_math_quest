@@ -4,7 +4,7 @@
 
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
-**KIS-12 · [F and G Dock trial](../kis01/archive/2026-12-23-fg/README.md)** · Marc authorised this test only. The isolated Dining Hall crate was rejected. Marc played the first version. [Corrections and four new visits](../kis01/archive/2026-12-23-fg/README.md#dock-correction) await his replay.
+**KIS-12 · [F and G Dock trial](../kis01/archive/2026-12-23-fg/README.md)** · Marc authorised this test only. The isolated Dining Hall crate was rejected. Marc played both earlier builds. [Earth and Shield Bay](../kis01/archive/2026-12-23-fg/README.md#earth-and-shield-bay) await his replay. Crate grouping is open.
 
 **KIS-12 to KIS-14** · [Pip’s locker](../kis01/archive/2026-12-23-locker/README.md) follows [Free samples](../kis01/archive/2026-12-23-samples/README.md) and the [object experiment](../kis01/archive/2026-12-23-crate/README.md). These are separate tests. The following findings refer to the ordinary guest.
 
@@ -1601,6 +1601,8 @@ KIS-01, KIS-02, KIS-03 and KIS-09 · Marc’s play confirmed the countdown repea
 **Limits.** This was a client test and server code inspection. No real login, deployed server settings, physical iPad or two-player session tested. In the [guest room](../kis01/connected/layout.js#L13-L14) the desk reads a chart. There is no connected training screen. Computer practice can work offline once connected. Classmates need the class server, logins and live play enabled. Verify all four checks in the new KIS, including real play with isolated test accounts, before closing. No approval to change Jo, the desk or any rules.
 
 ## KIS-12 · Physical tasks and hidden discoveries
+
+23 December 2026 · **Open, F/G only** · [Scenes and player reports](../kis01/archive/2026-12-23-fg/README.md#earth-and-shield-bay). Marc found unnamed items, missing grate covers, a wall picture at the wrong angle and a cadet walking behind cargo. The earlier review let successful interactions stand in for understanding. Check the walk up, the picture and the words as one scene. Shield Bay now has a fitted display, poster and monitors. A clear view of the cells matters while children count. The approved task screens still have different keypad arrangements and the dial mentions row A where the summary uses Before and Backup. Log those for the owner. Avoid changing the approved maths here.
 
 23 December 2026 · **Corrected F/G guest only, still open** · [Before the push](../kis01/archive/2026-12-23-fg/refit/phone-arrival.jpg) and [the discovery](../kis01/archive/2026-12-23-fg/refit/zoom-discovery.jpg). Refit the ship, cargo, locker, moon and doorways. The unchanged Tally walk had missed a visual failure. [Four fresh visits](../kis01/archive/2026-12-23-fg/README.md#dock-correction) exposed small targets, unclear crate inspections, duplicate messages, clipped Bag text, room directions and shield controls that moved. The explorer found the sample alone and tried more crate actions after a prompt. Check small targets in full room, zoom edges, reward spacing and fast taps on real devices. Waiting for Marc.
 

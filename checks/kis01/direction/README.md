@@ -24,6 +24,12 @@ Tally already established how to walk, inspect, move objects and use doors. Keep
 
 [Live KIS reference](../archive/2026-12-23-keep/wall/before.jpg) · The upper-left store is a compact stack. Its size varies. One loose crate sits against the bottom wall. The repaired guest’s four plus four arrangement differs. Discuss the grouping before another edit. Keep Pip’s approved locker and the four equal commands.
 
+**After the second Dock visit** · “The button and hat are never named?” “The images of the grates don’t show the grates!” “The shield room picture on the wall. It’s…not aligned with the wall.” “Fix the issues and add Earth now” · “The cadet walks behind the crates.”
+
+“Why are you counting taps?? That’s what Claude did wrong. It’s not a game of code and taps.” Start with the experience. What does the child think this object is? What can they see, why can’t they reach it and what do they want to try? Does the picture support the words? Look at how the cadet walks up, what their body covers and what stays in the room after they leave. Keep the original KIS scene and Tally’s behaviour in view. Run fresh visits without solutions or code, record what each visitor actually saw and check the remaining scenes separately. A visitor who explored the ship gives no evidence about the drains.
+
+[Earth and Shield Bay](../archive/2026-12-23-fg/README.md#earth-and-shield-bay) · Marc has yet to try this revision. Leave crate grouping open.
+
 ## The moon locker · 23 December 2026
 
 “The passcode should be somewhere else.” “And the key card. And the person says that the cadet can keep the magnet.”
