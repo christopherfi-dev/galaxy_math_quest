@@ -1,0 +1,22 @@
+Chromium 1024 768 sight local pinned copy
+PASS room, number, bag and finds retained
+Touch dock_shield
+Touch shield_weapons
+coach [[], 3, ', “You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.”\n\nChoose my Weapons\nWhy did I earn them?\nOther questions\nLeave']
+Choose Choose my Weapons
+options [[], 3, 'hit harder.\nTap a weapon to compare. Choose once using the buttons below.\nTake Standard or draw once. Your weapon could be weaker, the same or stronger. Gold wins the Supernova Arsenal.\nTake Standard\nLucky Draw']
+Choose Take Standard
+safe [[], 3, 'hoose your Weapons.\nBag\nCall Control\nHint\nActions ▾\n☰\n?\n?\n?\n?\nLUCKY DRAW!\nStandard Arsenal\nIn a card battle · 10 HP · 10 AP\nSaved for Skipper.\nTap your ship at the Arrival Dock to add this part.\nBack to the bay']
+Choose Back to the bay
+Touch weapons_shield
+Touch shield_dock
+Touch calib
+ship [[], 3, ' by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nThis is your ship, Skipper. Nia sent the Standard Arsenal. Fit both cannons to Skipper?\n\nAdd Weapons\nMore options\nLeave']
+Choose Add Weapons
+installed [[], 3, 'val Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nYou added the Standard Arsenal to Skipper!\n\nSkipper\n1 of 5 parts added\nFire both cannons together so your ship stays straight.\nTest my Weapons\nLeave']
+Choose Test my Weapons
+test [[], 3, 'how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nBoth practice lights are on! Your ship stayed straight.\n\nSkipper\n1 of 5 parts added\nIn card battles, your Weapons give you 10 attack points.\nTest again\nLeave']
+Choose Leave
+PASS room, number, bag and finds retained
+back [[], 3, 'e glass, Earth is a long way down.\nKIS Station\nShield 0 of 3 · Engine 0 of 3 · Weapons fitted. A pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+PASS weap

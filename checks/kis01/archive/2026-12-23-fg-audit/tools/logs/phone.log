@@ -1,0 +1,13 @@
+Chromium 390 614 phone local pinned copy
+Touch supply_b
+Choose Leave
+Touch dock_mess
+Touch note
+Choose Read
+PASS full reminder, both controls visible, no digits or destination
+Choose Leave
+PASS room, number, bag and finds retained
+Touch mess_engine
+Tap Pip
+PASS Pip recognises earlier find
+PASS phone

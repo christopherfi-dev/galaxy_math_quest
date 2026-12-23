@@ -1,0 +1,20 @@
+Chromium 1024 768 sight local pinned copy
+top [[], 0, 'om +\nMap\nInventory\n\nINVENTORY\n\nYour things\n\nTap an item to see what you can do with it.\n\nBack\nPage 1 of 3\nNext\nClose\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+Before {'x': 44, 'y': 354.34375, 'width': 302, 'height': 78.28125}
+After {'x': 44, 'y': 213.34375, 'width': 302, 'height': 78.28125}
+bottom [[], 0, 'om +\nMap\nInventory\n\nINVENTORY\n\nYour things\n\nTap an item to see what you can do with it.\n\nBack\nPage 1 of 3\nNext\nClose\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+last [[], 0, 'p\nInventory\n\nINVENTORY\n\nYour things\n\nWhat will you do with the striped pencil?\n\nLook\nUse\nBack\nPage 1 of 3\nNext\nClose\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+turned [[], 0, 'Sam\nZoom +\nMap\nInventory\nYour boots clank on the metal floor. Beyond the glass, Earth is a long way down.\n\nINVENTORY\n\nYour things\n\nWhat will you do with the striped pencil?\n\nLook\nUse\nBack\nPage 1 of 3\nNext\nClose']
+Choose Close
+ship [[], 0, 'lete\nFind the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.\nShield Generator · 0 of 3 tasks complete\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+ship1024 [[], 0, 'lete\nFind the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.\nShield Generator · 0 of 3 tasks complete\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+Ship shown 1
+ship768 [[], 0, 'lete\nFind the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.\nShield Generator · 0 of 3 tasks complete\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+Ship shown 1
+ship390 [[], 0, 'lete\nFind the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.\nShield Generator · 0 of 3 tasks complete\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+Ship shown 1
+ship760 [[], 0, 'lete\nFind the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.\nShield Generator · 0 of 3 tasks complete\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+Ship shown 1
+ship390 [[], 0, 'lete\nFind the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.\nShield Generator · 0 of 3 tasks complete\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.']
+Ship shown 1
+PASS swipe

@@ -1,0 +1,47 @@
+room dock
+Observed {'jobIds': [], 'cards': 0, 'jobCards': 0, 'logEntries': 0}
+PASS Mission closed on room tap before training
+ship
+tap How can I help?
+tap Help the Firefly
+tap Got it
+monitor [1464, 589]
+tap Repair shield
+tap Call the pilot
+tap Check power
+tap Get energy
+tap Enter a number
+tap Send energy
+tap Test shield
+tap Back to dock
+PASS Shield Generator · 1 of 3 tasks complete. Two more tasks to earn this part.
+Observed {'jobIds': ['calib'], 'cards': 1, 'jobCards': 1, 'logEntries': 1}
+PASS card accepted, saved evidence {'task': 'calib', 'what': 'Shield Calibration', 'room': 'Arrival Dock', 'skill': 'Balance and share energy equally', 'result': 'Completed', 'tries': 3, 'misses': 0, 'help': False, 'sections': [17, 17, 17, 17, 17]}
+PASS real card book explains the repair at Arrival Dock
+room shield
+tap Try it
+tap Back to Shield Bay
+PASS Shield Generator · 2 of 3 tasks complete. One more task to earn this part.
+Observed {'jobIds': ['calib', 'battle'], 'cards': 2, 'jobCards': 2, 'logEntries': 2}
+PASS card accepted, saved evidence {'task': 'battle', 'what': 'Asteroid Field', 'room': 'Shield Bay', 'skill': 'Count cells and match rows and columns', 'result': 'Completed', 'tries': 4, 'misses': 0, 'help': False, 'waves': 4}
+tap Try it
+tap Check total
+tap Enter a number
+tap Check plan
+tap 1
+tap Start backup
+tap Back to Shield Bay
+PASS Shield Generator · 3 of 3 tasks complete. Congratulations! You earned your Shield Generator. See Coach Rae in Shield Bay.
+Observed {'jobIds': ['calib', 'battle', 'grid'], 'cards': 3, 'jobCards': 3, 'logEntries': 3}
+PASS card accepted, saved evidence {'task': 'grid', 'what': 'Energy Grid', 'room': 'Shield Bay', 'skill': 'Share cells equally and compare the change', 'result': 'Completed', 'tries': 3, 'misses': 0, 'help': False, 'steps': 3}
+room shield
+PASS Firefly repair, four waves and first grid with all three notices
+room shield
+room dock
+tap Add to my ship
+tap Test my shield
+tap Leave
+room dock
+PASS full reload before and after installation and My ship
+PASS Rae, four previews, 2/10, 20%, 40%, saved draw on return, add, dock shield
+PASS qualify

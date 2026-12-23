@@ -1,0 +1,20 @@
+Chromium 768 1024 cells local pinned copy
+Touch dock_shield
+Touch battle
+Choose Try it
+first 1024 768 [341.2, 587.4]
+first 1180 820 [363.3, 623.1]
+first 768 1024 [666.3, 858.3]
+first 820 1180 [744.5, 936.5]
+first 390 660 [428.1, 528.1]
+first 390 760 [498.0, 602.0]
+first 844 390 [174.5, 308.9]
+Choose 1
+Choose Charge
+wrong 1024 768 [317.6, 611.1]
+wrong 1180 820 [338.3, 648.1]
+wrong 768 1024 [666.3, 858.3]
+wrong 820 1180 [744.5, 936.5]
+wrong 390 660 [418.5, 537.7]
+wrong 390 760 [477.6, 622.5]
+wrong 844 390 [174.5, 308.9]

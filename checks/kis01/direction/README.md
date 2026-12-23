@@ -6,7 +6,9 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 ## F and G · 23 December 2026
 
-**Conductor change** · “It’s also in the GitHub to understand the correct mindset and design.” Marc means [Chat total](../../tally07/CONVERSATION.md). “And tell it to run a full fresh audit of the one thwt you just published”. The [next assignment](../NEW_THREAD.md#fresh-audit-brief) covers the whole published F/G guest at `973a4518`. The replay verdict is outstanding.
+**Latest instruction** · “Secrets should remain secret.” “I have approved all 15 mathematical tasks and Pip’s adventure. I have NOT approved this latest revision.” “Audit first. Report your findings and recommendations. Do not build or publish changes yet.” [Audit and evidence](../archive/2026-12-23-fg-audit/README.md). Marc’s replay and the grouping discussion are still open.
+
+**Conductor change** · “It’s also in the GitHub to understand the correct mindset and design.” Marc means [Chat total](../../tally07/CONVERSATION.md). “And tell it to run a full fresh audit of the one thwt you just published”. The [audit brief](../NEW_THREAD.md#fresh-audit-brief) covers the whole published F/G guest at `973a4518`. The replay verdict is outstanding.
 
 “First two batches. Incorporate them” · “Yes, try the matching crates in the Dock” · “Yes, publish only this test copy”.
 

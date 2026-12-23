@@ -1,0 +1,30 @@
+Chromium 1024 768 returning local pinned copy
+Touch jo
+new jo [3500, True, True, 'waiting'] Jo says, “A rock hit the shield on a little spaceship called the Firefly. It’s still out in space. The pilot needs our help!”
+Choose Leave
+Touch supply_d
+new supply_d [1300, True, True, 'waiting'] The label says “BATH TOWELS”.
+Choose Leave
+Touch cap
+new cap [2900, True, True, 'waiting'] It’s an orange woolly hat. It feels soft, and the brim is still folded up.
+Choose Leave
+Touch jo
+again jo [3500, False, False, ''] Jo says, “A rock hit the shield on a little spaceship called the Firefly. It’s still out in space. The pilot needs our help!”
+Choose Leave
+Touch supply_d
+again supply_d [1300, False, False, ''] The label says “BATH TOWELS”.
+Choose Leave
+Touch cap
+again cap [2900, False, False, ''] It’s an orange woolly hat. It feels soft, and the brim is still folded up.
+Choose Leave
+Touch jo
+reopened jo [3500, False, False, ''] Jo says, “A rock hit the shield on a little spaceship called the Firefly. It’s still out in space. The pilot needs our help!”
+Choose Leave
+Touch supply_d
+reopened supply_d [1300, False, False, ''] The label says “BATH TOWELS”.
+Choose Leave
+Touch cap
+reopened cap [2900, False, False, ''] It’s an orange woolly hat. It feels soft, and the brim is still folded up.
+Choose Leave
+PASS original timer durations. Disabled state recorded after the approach.
+PASS returning

@@ -1,0 +1,11 @@
+Chromium 1024 768 sight local pinned copy
+Touch dock_shield
+Touch poster
+Choose Leave
+seen [None, None, 'he back door at the Arrival Dock how you can help.\nlook behind · Choose a word or tap the picture ×\nBag\nCall Control\nHint\nClose ▴\n☰\nType an action\nDO\nLOOK\nLOOK IN\nLOOK UNDER\nLOOK BEHIND\nTAKE\nOPEN\nPUSH\nSIT\nPUT\nGIVE\nUSE\nGO\nHINT\nGO\nEAST\nNORTH\nSOUTH\nHERE\nposter\nBAG\nYour bag is empty.']
+action [True, None, 'Coach Rae\nZoom +\nMap\nShield Bay\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nYou fold up the poster. There’s a switch underneath!\n\nPress\nLeave']
+Choose Leave
+typed [True, None, 'Coach Rae\nZoom +\nMap\nShield Bay\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nThe switch is off.\n\nPress\nLeave']
+Choose Press
+PASS room, number, bag and finds retained
+again [True, True, 'Coach Rae\nZoom +\nMap\nShield Bay\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nThe switch is on. You can still hear a faint hum.\n\nOK']

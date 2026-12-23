@@ -1,0 +1,39 @@
+room dock
+room shield
+room engine
+tap Look inside
+tap Test plugs
+tap Help
+tap Test plugs
+tap Back to the room
+Notice Engine Core · 1 of 3 tasks complete. You earned a battle card for turning on the test light!
+tap Scan pipes
+tap Back to the room
+Notice Engine Core · 2 of 3 tasks complete. You earned a battle card!
+tap Where’s the Star Map?
+tap Leave
+room mess
+room survey
+tap Try a flight
+tap Back to the room
+Notice Engine Core · 3 of 3 tasks complete. Congratulations! You earned your Engine Core. See Pip in Engine Bay.
+room mess
+room engine
+tap Engine training
+tap Choose my engine
+tap Later
+tap Engine training
+tap Choose my engine
+tap Take Standard
+room engine
+tap Engine training
+tap See my engine
+tap Back to the bay
+room shield
+room dock
+tap Add Engine Core
+tap Test my engine
+tap Leave
+room dock
+PASS ['core', 'species', 'starmap'] {'i': 1, 'how': 'safe'} [{'task': 'core', 'what': 'Engine Plugs', 'room': 'Engine Bay', 'skill': 'Count sockets by shape', 'result': 'Completed after 1 correction · help opened', 'plugs': [3, 2, 4, 5], 'tries': 2, 'misses': 1, 'help': True}, {'task': 'species', 'what': 'Heat Scan', 'room': 'Engine Bay', 'skill': 'Make a bar graph and compare two quantities', 'result': 'Completed', 'bars': [5, 8, 2, 3], 'comparedPipe': 0, 'difference': 3, 'tries': 3, 'misses': 0, 'help': False}, {'task': 'starmap', 'what': 'Star Map', 'room': 'Survey Room', 'skill': 'Predict engine heat and choose a safe route', 'result': 'Completed after 1 correction', 'flights': 3, 'paths': [0, 0, 0], 'overLimitWithCorrectSum': 1, 'tries': 4, 'misses': 1, 'help': False}]
+PASS engine

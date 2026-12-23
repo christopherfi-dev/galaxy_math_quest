@@ -1,0 +1,18 @@
+Chromium 1024 768 sight local pinned copy
+behind [[], 0, 'k\nYour boots clank on the metal floor. Beyond the glass, Earth is a long way down.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch cap
+Choose Take
+Use cap
+self [[], 0, '\nYou put the woolly hat in your bag.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nWoolly hat · Tap a person or thing · Cancel ×\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch wing
+Choose Look closer
+handle [[], 0, ' Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nThere’s a little yellow handle on the door.\n\nLook closer\nOpen\nLook behind\nPush\nLeave']
+Choose Open
+Choose Take the wrench
+Use wrench
+Touch locker
+wrong [['wrench'], 0, '2\n3\n4\n5\n6\n7\n8\n9\n×\n0\n‹\nJo\nZoom +\nMap\nArrival Dock\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nYou put it back in your bag.\n\nOK']
+Touch earth
+Choose Look closer
+earth [['wrench'], 0, 'n help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nHome. You could cover your whole town with the tip of your finger. Everyone you know is down there. That’s why you’re here, looking for a new home for them all.\n\nLeave']
+PASS label

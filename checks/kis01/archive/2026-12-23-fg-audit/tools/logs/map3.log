@@ -1,0 +1,73 @@
+Chromium 1024 768 sight local pinned copy
+first ['dock', [], 0, 'Call Control\nHint\nActions ▾\n☰\nKIS STATION\nStation map\n1 of 9 rooms visited\nYou are in the Arrival Dock\nClose the map. Walk through a door.\nArrival Dock\nShield Bay\nNavigation Bay\nDining Hall\nEngine Bay\nWeapons Bay\nLaunch Bay\nPower Bay\nSurvey Room\nVisited\nUnvisited\nDoor\nLocked']
+Touch dock_nav
+nav ['nav', [], 0, '★\n★\nSal\nZoom +\nMap\nNavigation Bay\nKIS Station\nScout’s map is on the left. The fuel gauge and cargo trolley are on the right.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch nav_power
+blocked ['nav', [], 0, '★\n★\nSal\nZoom +\nMap\nNavigation Bay\nKIS Station\nScout’s map is on the left. The fuel gauge and cargo trolley are on the right.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nLoad the trolley on the right to clear the lift. Both starred crates must go to Voltara.\n\nOK']
+Touch nav_launch
+launch ['launch', [], 0, '315\n★\nZoom +\nMap\nLaunch Bay\nKIS Station\nTap the yellow play button by the targets on the right to start Nia’s safety test.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch launch_club
+locked ['launch', [], 0, '315\n★\nZoom +\nMap\nLaunch Bay\nKIS Station\nTap the yellow play button by the targets on the right to start Nia’s safety test.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nA small cup is carved above the keyhole.\n\nOK']
+Touch launch_survey
+survey ['survey', [], 0, 'Zoom +\nMap\nSurvey Room\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch survey_grille
+grille ['survey', [], 0, 'Zoom +\nMap\nSurvey Room\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nA metal grille sits in the floor.\n\nLook closer\nListen\nLift\nPush\nLeave']
+Choose Leave
+Touch survey_mess
+mess ['mess', [], 0, 'Cadet Lou\nZoom +\nMap\nDining Hall\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch mess_engine
+engine ['engine', [], 0, 'Pip\nZoom +\nMap\nEngine Bay\nKIS Station\nPip is watching the engines. Tap him to say hello.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch engine_shield
+shield ['shield', [], 0, 'Coach Rae\nZoom +\nMap\nShield Bay\nOne screen shows a shower of space rocks. Rows of blue lights glow on the other.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch shield_weapons
+weapons ['weapons', [], 0, 'Nia\nZoom +\nMap\nWeapons Bay\nKIS Station\nMeet Nia for Ammo Count. Tap the lights on the right for Target Practice.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch weapons_shield
+shield ['shield', [], 0, 'Coach Rae\nZoom +\nMap\nShield Bay\nOne screen shows a shower of space rocks. Rows of blue lights glow on the other.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch shield_engine
+engine ['engine', [], 0, 'Pip\nZoom +\nMap\nEngine Bay\nKIS Station\nPip is watching the engines. Tap him to say hello.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch engine_mess
+mess ['mess', [], 0, 'Cadet Lou\nZoom +\nMap\nDining Hall\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch mess_survey
+survey ['survey', [], 0, 'Zoom +\nMap\nSurvey Room\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch survey_launch
+launch ['launch', [], 0, '315\n★\nZoom +\nMap\nLaunch Bay\nKIS Station\nTap the yellow play button by the targets on the right to start Nia’s safety test.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch launch_nav
+nav ['nav', [], 0, '★\n★\nSal\nZoom +\nMap\nNavigation Bay\nKIS Station\nScout’s map is on the left. The fuel gauge and cargo trolley are on the right.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch nav_dock
+dock ['dock', [], 0, '1\n2\n3\n4\n5\n6\n7\n8\n9\n×\n0\n‹\nJo\nCadet Sam\nZoom +\nMap\nArrival Dock\nYour boots clank on the metal floor. Beyond the glass, Earth is a long way down.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch dock_mess
+mess ['mess', [], 0, 'Cadet Lou\nZoom +\nMap\nDining Hall\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch mess_dock
+dock ['dock', [], 0, '1\n2\n3\n4\n5\n6\n7\n8\n9\n×\n0\n‹\nJo\nCadet Sam\nZoom +\nMap\nArrival Dock\nYour boots clank on the metal floor. Beyond the glass, Earth is a long way down.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch dock_shield
+shield ['shield', [], 0, 'Coach Rae\nZoom +\nMap\nShield Bay\nOne screen shows a shower of space rocks. Rows of blue lights glow on the other.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+choices ['shield', [], 0, 'Jo by the back door at the Arrival Dock how you can help.\nlook behind · Choose a word or tap the picture ×\nBag\nCall Control\nHint\nClose ▴\n☰\nType an action\nDO\nLOOK\nLOOK IN\nLOOK UNDER\nLOOK BEHIND\nTAKE\nOPEN\nPUSH\nSIT\nPUT\nGIVE\nUSE\nGO\nHINT\nGO\nEAST\nNORTH\nSOUTH\nBAG\nYour bag is empty.']
+Touch poster
+Choose Look behind
+direct ['shield', [], 0, 'Coach Rae\nZoom +\nMap\nShield Bay\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nYou fold up the poster. There’s a switch underneath!\n\nPress\nLeave']
+Choose Leave
+PASS room, number, bag and finds retained
+Touch poster
+left ['shield', [], 0, 'Coach Rae\nZoom +\nMap\nShield Bay\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nThe switch is off.\n\nPress\nLeave']
+Choose Press
+Touch poster
+again ['shield', ['poster'], 0, 'Coach Rae\nZoom +\nMap\nShield Bay\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nThe switch is on. You can still hear a faint hum.\n\nOK']
+Touch shield_dock
+dock ['dock', ['poster'], 0, '1\n2\n3\n4\n5\n6\n7\n8\n9\n×\n0\n‹\nJo\nCadet Sam\nZoom +\nMap\nArrival Dock\nYour boots clank on the metal floor. Beyond the glass, Earth is a long way down.\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch dock_tunnel
+Choose Push
+lit-first ['dock', ['poster', 'gap'], 0, 'm +\nMap\nArrival Dock\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nSCRAAAPE! A cool breeze tickles your ankles. You’ve uncovered a secret staircase! Light spills down the steps.\n\nGo down\nLeave']
+Choose Go down
+tunnel ['tunnel', ['poster', 'gap'], 0, 'Zoom +\nMap\nCrawl Tunnel\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch tunnel_store
+Choose Follow the tracks
+store ['store', ['poster', 'gap', 'store'], 0, 'Zoom +\nMap\nOld Store\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰']
+Touch chest
+chest ['store', ['poster', 'gap', 'store'], 0, 'Zoom +\nMap\nOld Store\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nDust covers an old wooden chest.\n\nLook closer\nOpen\nTake\nPush\nLeave']
+Choose Open
+chestopen ['store', ['poster', 'gap', 'store', 'chest'], 1, 'Zoom +\nMap\nOld Store\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nA dusty badge lies inside the chest.\n\nTake\nLeave']
+Choose Leave
+PASS room, number, bag and finds retained
+Touch chest
+reopen ['store', ['poster', 'gap', 'store', 'chest'], 1, 'Zoom +\nMap\nOld Store\nKIS Station\nA pilot needs help! Ask Jo by the back door at the Arrival Dock how you can help.\nBag\nCall Control\nHint\nActions ▾\n☰\n\nA dusty badge lies inside the chest.\n\nTake\nLeave']
+PASS map

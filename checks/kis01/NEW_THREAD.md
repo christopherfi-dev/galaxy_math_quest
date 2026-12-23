@@ -2,7 +2,7 @@
 
 Take over on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Record the current remote head. Use the same revision for the instructions and evidence. If a sparse checkout omits a file, read it with `git show HEAD:path`.
 
-**Start now with a full fresh audit of the [published F/G guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518).** Marc asked for this audit before the next build. Start while his replay is pending. Keep the game unchanged. Save the audit and report back. Wait for his feedback before implementing anything.
+**The [fresh audit](archive/2026-12-23-fg-audit/README.md) is complete. Wait for Marc’s replay of the [published F/G guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518).** His approval covers all 15 jobs and Pip’s adventure. The latest room revision, grouping and future work remain his decisions. No new build or publication. Keep the task below as a record of what was requested.
 
 ## Read first
 
@@ -19,6 +19,8 @@ All 15 maths tasks and Pip’s locker adventure have his approval. **The latest 
 Marc’s replay starts in the Arrival Dock. He can judge the scale and grouping of the crates, the feeling of finding the stairs, Earth, Pip’s locker and the crew’s reactions. The left door goes to Shield Bay for the grates, wall fittings, screens and Rae. Does the place make him want to poke around again? His verdict on the grouping is still open. Only real student play can establish whether one discovery leads to further searching over time.
 
 ## Fresh audit brief
+
+**Completed 23 December 2026.** The following is the original brief. See [four visits and returns](archive/2026-12-23-fg-audit/PLAYERS.md) and [what remains untested](archive/2026-12-23-fg-audit/METHOD.md#limits-and-reruns). Do not repeat the assignment unless requested.
 
 **Pin the version.** Pages commit [973a4518](https://github.com/christopherfi-dev/galaxy_math_quest/commit/973a4518a321164053a1dd65be8b3d02d05326f5) changed only `docs/kis-dev/fg/index.html`. The [deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51318236444). A query string alone cannot freeze a live page. Check the served bytes when possible. If access is blocked or the page has moved, serve the matching [Station.html](archive/2026-12-23-fg/Station.html) unchanged on an isolated origin and state the limitation. Both files have SHA-256 `0d2fa7add2c6de69197ed087d0c0ec11b99688cb1bbbc507f71a9ca06d1d2cdf`. The previous environment got HTTP 403 on direct access. The four earlier visits were during development.
 

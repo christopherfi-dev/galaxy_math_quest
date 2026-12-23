@@ -1,0 +1,16 @@
+Chromium 1024 768 sight local pinned copy
+Touch wing
+Choose Open
+Choose Take the wrench
+Touch dock_shield
+Use wrench
+repair You tighten the bolt. The robot lifts its arm. “Thanks! I’ll come with you.”
+Touch shield_dock
+PASS room, number, bag and finds retained
+after repair [['wrench'], ['For repairing the robot’s arm.'], True]
+Use wrench
+Touch dockvent
+Choose Leave it here
+PASS room, number, bag and finds retained
+after vent [['wrench', 'vent'], ['For repairing the robot’s arm.', 'For opening the vent with the wrench.'], True]
+Touch dockvent

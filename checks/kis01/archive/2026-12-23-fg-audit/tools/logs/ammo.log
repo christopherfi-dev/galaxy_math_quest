@@ -1,0 +1,427 @@
+nia Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+Why 32 to 40 points?
+What should I watch?
+Leave
+reply0 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“One cannon pushes the ship sideways. Fire both together and it stays straight. Try it on my model by the door.”
+
+Ask Nia again
+Leave
+reply1 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“We can try things here without hurting a real ship. Each dot on the racks stands for one practice shot. The target wall powers the model.”
+
+Ask Nia again
+Leave
+reply2 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Watch which way the ship turns when one cannon fires.”
+
+Ask Nia again
+Leave
+reply3 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“Our ships have EVEN codes. Practice targets have ODD codes. Try Weapons Coding in Launch Bay. Can you keep our ships safe?”
+
+Ask Nia again
+Leave
+reply4 Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+“See the coloured racks left of the door? Each dot is a practice shot. Each colour needs an EVEN number of shots. Each row feeds both cannons.”
+
+Ask Nia again
+Leave
+after-nia Nia
+Zoom +
+Map
+Weapons Bay
+Nia says, “Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+first Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “One cannon alone makes the ship turn. For Ammo Count, give each colour an EVEN number of shots so both cannons can fire together.”
+
+Try it
+Leave
+open Nia
+Zoom +
+Map
+Weapons Bay
+Nia says, “One cannon alone makes the ship turn. For Ammo Count, give each colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Help
+Lock the racks
+Back to the room
+guess  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+768 1024 [0, 0]
+help768x1024  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+810 1080 [0, 0]
+help810x1080  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+820 1180 [0, 0]
+help820x1180  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+1024 704 [0, 0]
+help1024x704  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+1024 768 [0, 0]
+help1024x768  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+1080 810 [0, 0]
+help1080x810  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+1180 820 [0, 0]
+help1180x820  colour an EVEN number of shots so both cannons can fire together.”
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Each colour needs an EVEN number of shots. Tap a rack to add a spare. Tap again to take it back.
+
+Red
+Blue
+Green
+Gold
+White
+Hide help
+Lock the racks
+Did a spare start a new row? Tap its rack to take it back.
+An odd number leaves one shot alone. The + is a spare.
+Back to the room
+success Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+All five racks are locked. Every colour has an EVEN number of shots. Both cannons have a shot in every row!
+
+Red
+Blue
+Green
+Gold
+White
+Ammo Count complete! Power the model ship next. Hit the lights on the right and stop on an even total from 32 to 40.
+Back to the room
+progress Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Weapons · 1 of 3 tasks complete. You earned a battle card for packing the ammo!
+
+OK
+card dge and still fire.
+Rare and epic attack
+cards can still hit you.
+COMMON
+D11
+
+A NEW CARD!
+
+Wormhole Zip
+
+Common card
+
+WHAT IT DOES
+
+You dodge and still fire. Rare and epic attack cards can still hit you.
+
+In battle, a dodge card can make a shot miss you.
+
+WHY YOU GOT IT
+
+For packing one shot for each cannon in every row.
+
+Cards found · 1 of 95
+
+Nia
+Zoom +
+Map
+Weapons Bay
+Weapons · 1 of 3 tasks complete. You earned a battle card for packing the ammo!
+Add to my cards
+Read to me
+returned Nia
+Zoom +
+Map
+Weapons Bay
+Weapons · 1 of 3 tasks complete. You earned a battle card for packing the ammo!
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+thanks Nia
+Zoom +
+Map
+Weapons Bay
+KIS Station
+Shield 0 of 3 · Engine 0 of 3 · Weapons 1 of 3. The ammo is packed. Tap the target wall on the right to power both cannons.
+Bag
+Call Control
+Hint
+Actions ▾
+☰
+
+Nia says, “Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.”
+
+Where’s the ammo?
+Why fire together?
+Why a model?
+What else needs testing?
+Why 32 to 40 points?
+What should I watch?
+Leave

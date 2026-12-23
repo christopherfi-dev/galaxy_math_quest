@@ -2,7 +2,7 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
-**Next assignment** · [Full fresh audit](../../kis01/NEW_THREAD.md) of F/G at `973a4518`. Marc has yet to judge this revision. Read Chat total first. No rebuild or publication.
+**23 December 2026 · Conductor · Waiting for Marc** · [Fresh F/G audit](../../kis01/archive/2026-12-23-fg-audit/README.md) and [open IDs](../REVIEW_LOG.md#open-kis-problems). Read the handoff, direction, full Chat total, current roles and evidence at `864345b4`. Reviewed the unchanged publication file `973a4518` after Pages returned 403. Four independent AI players returned to separate synthetic saves. All rooms, job paths and carryover sampled. [Limits](../../kis01/archive/2026-12-23-fg-audit/METHOD.md#limits-and-reruns). Records only. Next, Marc judges the Dock and grouping. A simple replay is to walk through the back door on a phone and compare that with looking at Earth. Keep all 15 approvals, Pip and the reading time. No implementation or publication authorised.
 
 **23 December 2026 · [Pip’s moon locker](../../kis01/ROADMAP.md#the-moon-locker)** · Separate guest. Pip remembers earlier discoveries, opens his cupboard and gives the cadet one card for the return of his pass. Marc said “Pip is good.” Marc then requested the new reminder from Pip to himself in the locker trial. Keep the 15 approvals and the class game unchanged.
 

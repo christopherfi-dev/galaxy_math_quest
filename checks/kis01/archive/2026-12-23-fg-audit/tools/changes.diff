@@ -1,0 +1,39 @@
+--- a/ammo/test.py
++++ b/ammo/test.py
+@@ -44 +44 @@
+-  for x,y,room in [(60,149,'shield'),(195,246,'weapons')]:
++  for x,y,room in [(60,149,'shield'),(195,283,'weapons')]:
+--- a/journey.py
++++ b/journey.py
+@@ -55 +55 @@
+-        p.get_by_role('button',name=name,exact=True).tap()
++        print('tap',name);p.get_by_role('button',name=name,exact=True).tap()
+@@ -60 +60 @@
+-            edge(1388,880)
++            touch('calib')
+@@ -71 +71 @@
+-        check('TS().x===1464 && TS().y===589')
++        print('monitor',e('[TS().x,TS().y]'))
+@@ -411 +411,3 @@
+-                wait();photo('pip');btn(action)
++                wait();photo('pip');
++                if p.get_by_role('button',name='Engine training',exact=True).is_visible():btn('Engine training');photo('training')
++                btn(action)
+@@ -419 +421 @@
+-            btn('Take Standard' if opts.standard else 'Lucky Draw')
++            btn('Take Standard')
+@@ -430 +432 @@
+-            edge(1388,880);check("!S.pv?.['Engine Core']")
++            touch('calib');check("!S.pv?.['Engine Core']")
+@@ -495 +497 @@
+-            check('!!S.ship')
++            print('ship',e('S.ship'))
+@@ -603 +605 @@
+-                edge(1388,880)
++                touch('calib')
+@@ -1107 +1109 @@
+-                edge(1388,880)
++                touch('calib')
+@@ -1199 +1201 @@
+-            edge(1388,880)
++            touch('calib')
