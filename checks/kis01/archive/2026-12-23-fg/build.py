@@ -133,7 +133,7 @@ once(" else tSay(reply||line,[...buttons,['Leave',()=>{}]]);", """ else {
      still.src=roomArt['F4_'+item[3]];
      still.className='pocketPicture';
      still.alt=item[1];
-     document.getElementById('cardtext').prepend(still);
+     window.document.getElementById('cardtext').prepend(still);
    }
  }""")
 once("id==='shield'?640:id==='power'", "id==='shield'?716:id==='power'")
