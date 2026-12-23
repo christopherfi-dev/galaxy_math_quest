@@ -10,7 +10,7 @@
 
 <a id="noticed-while-fitting-survey"></a>
 
-**Noticed while fitting Survey. Ideas for later, nothing built.** Tapping Survey’s big window, or typing `look at window`, gets no answer. Earth in the Dining Hall does answer. Typing `talk to kit` isn’t understood, though tapping him and `look at kit` work. The Dining Hall spoon is still large beside the cadet. On an iPad held upright, the lower part of the screen is empty in every room.
+**Noticed while fitting Survey. Ideas for later, nothing built.** Tapping Survey’s big window, or typing `look at window`, gets no answer. It would need new words. Typing `talk to kit` isn’t understood, though tapping him and `look at kit` work. Marc may want [a new name for the Survey Room](direction/README.md#playing-survey--23-december-2026). On an iPad held upright, the lower part of the screen is empty in every room.
 
 **Now** · [Private copy, build and checks](revision/README.md). Marc authorised fixing the problems and bringing over student features. [F/G audit](archive/2026-12-23-fg-audit/README.md) · [Four visits](archive/2026-12-23-fg-audit/PLAYERS.md) · [Marc’s replay](NEW_THREAD.md#what-is-waiting-for-marc). Keep both published versions untouched.
 

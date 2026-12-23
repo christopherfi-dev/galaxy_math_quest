@@ -45,8 +45,9 @@ def apply(html: str) -> str:
     # Sal's words mention two photos, so stand the same two prints by the jar.
     patch("""'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
  }""", """'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
-   for(const [i,[photo,x,y]] of [['photo',898,312],['shore',936,322]].entries())
-     place('survey-print-'+i,x,y,63,42,446+i,'<ellipse cx="50" cy="99" rx="48" ry="7" fill="#10233d" opacity=".38"/>'+art(photo,s));
+   // Both stand on the counter top and lean back against the wall.
+   for(const [i,[photo,x]] of [['photo',868],['shore',933]].entries())
+     place('survey-print-'+i,x,312,62,42,446+i,'<ellipse cx="50" cy="100" rx="51" ry="4" fill="#10233d" opacity=".45"/>'+art(photo,s));
  }""")
 
     patch("if(key==='poster')p.face='left';", "if(key==='poster'||key==='kit')p.face='left';")

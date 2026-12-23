@@ -438,3 +438,11 @@ The current trial has a curtain, two chairs, a plate, a pipe, a paper ship in th
 “Seems good. What’s next? How many different characters do we need conversations for background for?”
 
 This is positive feedback on the Tess memory trial and a question about the cast. [The suggested scope](../ROADMAP.md#who-needs-a-story) is for discussion. No further build, new character or reward was requested.
+
+## Playing Survey · 23 December 2026
+
+“Shoud the dining hall still work? Or only survey? Touching the earth image in the window didn't do anything. I thought it was supposed to.” The Dining Hall should work in full. Its window had never been given an answer. Only the Dock window had one. Now both use the Dock’s words.
+
+“Also we may need to change survey room title. Think abt that.” Open. Names go to Marc as choices. Nothing is renamed.
+
+“Items should not be lying at an angle and "floating". That's not physical realitieitc” The pencil and spoon balanced on one tip above their shadows. Check every loose item in every room: it rests on something, and its shadow touches it.

@@ -29612,11 +29612,11 @@ function supplyOptions(id){
 }
 // A small collection of ordinary objects. They are not clues or card sources.
 const belongings={
-  pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,612,790,72,61,748,790],
+  pencil:['survey','Striped pencil','You find a striped pencil with a blunt tip. Someone has used up almost all the eraser.',1,618,816,62,24,748,800],
   button:['shield','Green button','It’s a green button with four holes. Somewhere on this station, someone’s shirt won’t stay buttoned up.',2,1134,708,72,51,1040,677],
   cap:['dock','Woolly hat','It’s an orange woolly hat. It feels soft, and the brim is still folded up.',3,615,202,86,76,635,665],
   ball:['tunnel','Blue ball','A cream stripe runs around a blue ball. The rubber has gone a bit soft.',4,443,765,109,103,639,803],
-  spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,712,724,116,102,849,802],
+  spoon:['mess','Bent spoon','The spoon is bent at one end. You’d spill your soup before it reached your mouth.',5,728,768,80,30,849,802],
   bird:['store','Paper bird','Someone folded a yellow paper bird. One wing is a little bent.',6,797,746,129,108,730,679]
 };
 const fixtures={
@@ -29629,6 +29629,8 @@ function placeObjects(plan){
  // The whole centre arch leads to Dining. The window sits above Jo’s monitor.
  dock.spots.push({id:'earth',name:'Earth',words:['earth','window','home'],text:'Earth beyond the glass.',
    box:[1330,72,1576,243],stand:[1440,550],face:'back'});
+ plan.rooms.ks_mess.spots.push({id:'skyline',name:'Earth',words:['earth','window','home'],text:'Earth beyond the glass.',
+   box:[646,84,1374,336],stand:[925,560],face:'back'});
  const block=(r,x,y,w,h)=>{
    r.blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
    r.furniture.push([x,y,x+w,y+h]);
@@ -29640,7 +29642,7 @@ function placeObjects(plan){
  }
  for(const [id,[rid,title,text,i,x,y,w,h,a,b]] of Object.entries({...belongings,...fixtures})){
    const r=plan.rooms[destination(rid)];
-   const small=!!belongings[id],pad=id==='pencil'?38:small?18:0;
+   const small=!!belongings[id],pad=['pencil','spoon'].includes(id)?48:small?18:0;
    r.spots.unshift({id,name:title.toLowerCase(),words:[id],text,box:[x-pad,y-pad,x+w+pad,y+h+pad],
      stand:[a,b],face:y<500?'back':'front',when:()=>!small||!s.taken[id]});
    if(small)things[id]=text;
@@ -29654,13 +29656,21 @@ function collectOptions(id){
    save();refresh();tSay('You put the '+name.toLowerCase()+' in your bag.');
  }}];
 }
+function lyingDown(tile,w,h){
+ // Turn the drawing until it rests along the floor, then flatten it a little.
+ const [pw,ph]=roomArt.sizes[tile],k=w/Math.hypot(pw,ph)/.94;
+ return '<svg width="100" height="100" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="overflow:visible">'+
+   '<ellipse cx="'+w*.51+'" cy="'+h*.68+'" rx="'+w*.48+'" ry="'+h*.17+'" fill="#0e1c2d" opacity=".42"/>'+
+   '<g transform="translate('+w/2+' '+h/2+') scale(1 .8) rotate(39) scale('+k+')">'+
+   '<image data-tile="'+tile+'" x="'+-pw/2+'" y="'+-ph/2+'" width="'+pw+'" height="'+ph+'" href="'+roomArt[tile]+'"/></g></svg>';
+}
 function drawLoose(id,place){
  const shade='<ellipse cx="50" cy="96" rx="47" ry="5" fill="#0e1c2d" opacity=".36"/>';
  for(const [key,[rid,,,i,x,y,w,h]] of Object.entries({...fixtures,...belongings})){
    if(rid!==id||s.taken[key])continue;
    const tile=(belongings[key]?'F4_':'F3_')+i;
    place(key,x,y,w,h,key==='shelf'?409:key==='cap'?457:y+h,
-      key==='button'?'<g transform="translate(0 33) scale(1 .65)">'+
+      ['pencil','spoon'].includes(key)?lyingDown(tile,w,h):key==='button'?'<g transform="translate(0 33) scale(1 .65)">'+
         '<ellipse cx="50" cy="57" rx="37" ry="49" fill="#172f29" opacity=".62"/>'+stamp(tile,0,0,100,100,w/h)+'</g>':
         (key==='hooks'?'':shade)+stamp(tile,0,0,100,100,w/h));
  }
@@ -30871,8 +30881,9 @@ function drawFurniture(id,host) {
    place('survey-counter',668,350,530,106,445,
      '<ellipse cx="50" cy="98" rx="49" ry="4" fill="#10233d" opacity=".34"/>'+
      '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Counter+'"/>');
-   for(const [i,[photo,x,y]] of [['photo',898,312],['shore',936,322]].entries())
-     place('survey-print-'+i,x,y,63,42,446+i,'<ellipse cx="50" cy="99" rx="48" ry="7" fill="#10233d" opacity=".38"/>'+art(photo,s));
+   // Both stand on the counter top and lean back against the wall.
+   for(const [i,[photo,x]] of [['photo',868],['shore',933]].entries())
+     place('survey-print-'+i,x,312,62,42,446+i,'<ellipse cx="50" cy="100" rx="51" ry="4" fill="#10233d" opacity=".45"/>'+art(photo,s));
  }
  for(const [key,,type] of views[id]){
    const [x,y,w,h]=layout[id][key];
@@ -35455,7 +35466,7 @@ const connection={
    if(selected&&findProps[p.id]){
      const k=selected;clearPick();present(()=>use(k,p.id));return true;
    }
-   if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id]||p.id==='earth')){
+   if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id]||p.id==='earth'||p.id==='skyline')){
      const tool=selected;
      selected=null;clearPick();
      tSay(tool==='wrench'?wrenchReply(p.id):'You put it back in your bag.');
@@ -35634,7 +35645,7 @@ function openOldChest(){
 }
 function objectChoices(id){
  if(findProps[id])return findOptions(id);
- if(id==='earth')return ['That blue curve beyond the glass is Earth. You can see the clouds from here.',{'Look closer':lookHome}];
+ if(id==='earth'||id==='skyline')return ['That blue curve beyond the glass is Earth. You can see the clouds from here.',{'Look closer':lookHome}];
  if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);
  if(Object.hasOwn(belongings,id)&&!s.taken[id])return collectOptions(id);
  if(Object.hasOwn(fixtures,id))return [fixtures[id][2],{}];

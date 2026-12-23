@@ -32,6 +32,10 @@ H1, H2 and H3 match their plans. Doors, back wall, floor and front edge are wher
 
 No dialogue, maths, reward, card or secret changed.
 
+### After Marc’s first look
+
+He tapped Earth in the Dining Hall and nothing happened, and saw the pencil floating. [loose.py](../../revision/loose.py) lays the pencil and the Dining Hall spoon flat on the floor at a smaller size, and the Dining Hall window now answers with the Dock’s words. The two photos stand on the counter against the wall. The other finds in the painted rooms were looked at and rest on the floor, a shelf or crates.
+
 ## Older saves
 
 The painted floor is narrower at the back. A cadet or dropped item from an older save that would now be inside a wall steps straight in. Tested from the build before Survey, and by calculation for every old floor point.
