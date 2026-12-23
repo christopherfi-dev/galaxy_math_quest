@@ -1,0 +1,47 @@
+{ calib: false, battle: false, grid: false } { rescued: false }
+“The Firefly needs a shield too. A rock just damaged it. I can show you how to fix it from here. That repair counts towards your own shield.”
+“A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?” [ 'The little ship', 'The mechanic', 'Leave' ]
+{ calib: false, battle: false, grid: false } { rescued: true }
+“The Firefly needs a shield too. A rock just damaged it. Use the glowing monitor beside me to help the pilot. That repair counts towards your own shield.”
+“A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?” [ 'The little ship', 'The mechanic', 'Leave' ]
+{ calib: true, battle: false, grid: false } { rescued: false }
+“You saved the Firefly! Now you need to stop a shower of rocks and keep a shield running during repairs. Coach Rae is through the left door.”
+“A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?” [ 'The little ship', 'The mechanic', 'Leave' ]
+{ calib: true, battle: false, grid: false } { rescued: true }
+“You saved the Firefly! Now you need to stop a shower of rocks and keep a shield running during repairs. Coach Rae is through the left door.”
+“A little ship is in a shower of rocks! A mechanic needs help fixing a shield, too. Which crew will you help first?” [ 'The little ship', 'The mechanic', 'Leave' ]
+{ calib: false, battle: true, grid: false } { rescued: false }
+“The Firefly needs a shield too. A rock just damaged it. I can show you how to fix it from here. That repair counts towards your own shield.”
+“You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?” [ 'The mechanic', 'Leave' ]
+{ calib: false, battle: true, grid: false } { rescued: true }
+“The Firefly needs a shield too. A rock just damaged it. Use the glowing monitor beside me to help the pilot. That repair counts towards your own shield.”
+“You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?” [ 'The mechanic', 'Leave' ]
+{ calib: true, battle: true, grid: false } { rescued: false }
+“You’ve got one job left. Help the mechanic keep the shield on during repairs. Take the left door to Shield Bay.”
+“You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?” [ 'The mechanic', 'Leave' ]
+{ calib: true, battle: true, grid: false } { rescued: true }
+“You’ve got one job left. Help the mechanic keep the shield on during repairs. Take the left door to Shield Bay.”
+“You stopped the rocks! Now the mechanic needs to turn off part of a shield. Can you keep the rest of it working?” [ 'The mechanic', 'Leave' ]
+{ calib: false, battle: false, grid: true } { rescued: false }
+“The Firefly needs a shield too. A rock just damaged it. I can show you how to fix it from here. That repair counts towards your own shield.”
+“The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?” [ 'The little ship', 'Leave' ]
+{ calib: false, battle: false, grid: true } { rescued: true }
+“The Firefly needs a shield too. A rock just damaged it. Use the glowing monitor beside me to help the pilot. That repair counts towards your own shield.”
+“The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?” [ 'The little ship', 'Leave' ]
+{ calib: true, battle: false, grid: true } { rescued: false }
+“You’ve got one job left. Stop the rocks before they hit the ship. Take the left door to Shield Bay.”
+“The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?” [ 'The little ship', 'Leave' ]
+{ calib: true, battle: false, grid: true } { rescued: true }
+“You’ve got one job left. Stop the rocks before they hit the ship. Take the left door to Shield Bay.”
+“The backup is running. Now look at those rocks! Can you protect the little ship before the next wave hits?” [ 'The little ship', 'Leave' ]
+{ calib: false, battle: true, grid: true } { rescued: false }
+“The Firefly needs a shield too. A rock just damaged it. I can show you how to fix it from here. That repair counts towards your own shield.”
+“You helped both crews here! A pilot just called Jo. Go through the door on the right and ask her about the Firefly.” []
+{ calib: false, battle: true, grid: true } { rescued: true }
+“The Firefly needs a shield too. A rock just damaged it. Use the glowing monitor beside me to help the pilot. That repair counts towards your own shield.”
+“Both ships here are safe. The Firefly still needs you! You can finish that repair on Jo’s monitor in the Arrival Dock.” []
+{ calib: true, battle: true, grid: true } { rescued: false }
+“You’ve earned it! Coach Rae has four shields to show you. Go through the door on the left.”
+{ calib: true, battle: true, grid: true } { rescued: true }
+“You’ve earned it! Coach Rae has four shields to show you. Go through the door on the left.”
+PASS Jo and Rae before and after rescue, remaining jobs, chosen and fitted shield

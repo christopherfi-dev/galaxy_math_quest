@@ -1,0 +1,9 @@
+tally across ['dock', 147984, 76008, 'right', False, False, None, 123]
+tally back ['dock', 100000, 76008, 'left', False, False, None, 123]
+tally north ['hall', 100000, 86500, 'back', False, False, None, 135]
+tally south ['dock', 102000, 60000, 'front', False, False, None, 106]
+starter across ['dock', 147984, 76008, 'right', False, False, None, 123]
+starter back ['dock', 100000, 76008, 'left', False, False, None, 123]
+starter north ['hall', 100000, 86500, 'back', False, False, None, 135]
+starter south ['dock', 102000, 60000, 'front', False, False, None, 106]
+204 matching samples at 50 ms intervals

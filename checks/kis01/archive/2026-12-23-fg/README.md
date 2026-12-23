@@ -1,8 +1,34 @@
 # Gemini F and G · 23 December 2026
 
-[Play the Dock trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=65efc3db) · [Marc’s direction](../../direction/README.md#f-and-g--23-december-2026) · [Original prompt kit](../2026-12-23-room-art/README.md)
+[Play the Dock trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) · [Marc’s direction](../../direction/README.md#f-and-g--23-december-2026) · [Original prompt kit](../2026-12-23-room-art/README.md)
 
 Start in the Arrival Dock. This trial has its own local cadet. Older tests and their saves stay separate. Marc approved trying the matching crates in this copy and publishing this copy only. Marc played and reported [issues in the Dock](../../direction/README.md#f-and-g--23-december-2026).
+
+## Dock and Shield Bay follow-up
+
+[Play F/G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) · [Source and export](https://github.com/christopherfi-dev/galaxy_math_quest/commit/8e8f3abbcad505577890fba35cc5b306e07ad8e1) · [Pages change](https://github.com/christopherfi-dev/galaxy_math_quest/commit/973a4518a321164053a1dd65be8b3d02d05326f5) · [Deployment](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51318236444) · [Digest](polish/publish.log) · [Exact file check](polish/link.log).
+
+Start in the Dock. Talk to Jo and Sam or explore the room. Take the left door to meet Rae. Marc asked for the picture to make sense when a child uncovers something. He wants a child who spends the first visit helping the crew to have more to discover later. The trial still uses the same crates, actions, rewards and local progress. Marc has yet to try this revision.
+
+### What a child sees
+
+- [Dock](polish/small-arrival.jpg) · [Pip’s number pad](polish/small-pip.jpg) · [After the push](polish/sight-hole.jpg) · [At phone zoom](polish/link-discovery.jpg) · [With the light on](polish/small-lit.jpg). The paper and the photo keep their purpose. The locker drawing gives away no digits. The shaft ends inside the floor, above the sill. The treads narrow into the dark.
+- [Shield Bay](polish/upright-room.jpg) · [Folded paper](polish/sight-paper.jpg) · [Light on](polish/upright-light.jpg). The paper and switch share the wall angle. The screen uses the rocks from the task in the original rows. The portrait view brings the rooms closer and keeps the same scale between them. Zoom and Full room remain available.
+- [Jo](polish/talk-jo.jpg) answers the question about earning a shield. [Sam](polish/talk-sam.jpg) tries the hat and hands it back. [Rae](polish/talk-help.jpg) introduces the [pilot](polish/talk-rocks.jpg) and [mechanic](polish/talk-mechanic.jpg) and offers the remaining jobs. [Phone dialogue](polish/talk.log) · [Reply checks by progress](polish/crew.log).
+- [Reading functions](polish/timer.log) match the previous Pages copy. [Revisit](polish/returning.log) checks the buttons as well as the configured wait. Jo, the towel crate and the hat took 3.5, 1.3 and 2.9 seconds on first reading. All three were immediately available on repeat and in a reopened tab in the same browser context. No full device restart tested.
+
+### Independent visits during development
+
+Four fresh AI players saw the room on screen and chose where to go. Separate touch sessions, screenshots only, no solutions, source, conversation or hints from the Conductor. All wanted to continue. These are first impressions of development builds before the last adjustments. The final guided checks below are separate.
+
+- [Landscape iPad](polish/shoreline/notes.md) found the hatch, [showed Sam the hat](polish/shoreline/13-sam.png) and saved the Firefly. [Old directions](polish/shoreline/29-rocks.png) peeked out from behind the repair panel. The guest hides them during the task. The player also tried putting the hat on their own helmet and wondered why a Probe Drone shows a spy.
+- [Portrait iPad](polish/bayside/notes.md) rescued the pilot and reached the second wave. The keypad shifted on a mistake. Compare the corrected [first try](polish/cells-before.jpg) and [retry](polish/cells-retry.jpg). The [keys stay put](polish/cells.log). The objective now allows either screen first. The reward panel still has extra space.
+- [Phone](polish/cadet/notes.md) opened the hatch and fixed the robot. The player saw it [follow them](polish/cadet/36.png) and wanted to come back for Pip and the clipped card. An attempt to reach the green button crossed the threshold. The [button now sits farther inside](polish/small-button.jpg). The previous room’s words hide during the slide. The [scrolling Bag](polish/cadet/27.png) can show a partial next row.
+- [Second landscape iPad](polish/wonder/notes.md) liked Sam’s story, found the hat and wanted to repair the robot. Jo’s label looks larger than Sam’s. Walking directly behind Sam can [briefly obscure the helmet](polish/wonder/5.png). Keep these observations for the next room check.
+
+**Limits** · These visits cannot show how often pupils will return to explore after a first discovery. Leave the secrets unmarked. Keep battle art, rewards, expanded stories and crate grouping separate. The player reports describe simulated devices. Test on real iPads and phones with Marc.
+
+**Checks** · [World tests](polish/world.log) · [Tally and example movement](polish/motion.log) · [Landscape](polish/sight.log) · [Upright](polish/upright.log) · [Phone](polish/small.log) · [Rotation and repair](polish/shield.log). Run `python3 -B build.py`, `node polish/crew-test.cjs` and `python3 -B check.py MODE` with sight, upright, small, returning, cells, shield or talk. The link check compares the export with the sole changed Pages path and serves those bytes offline to touch Chromium. The network proxy refused direct access to github.io with HTTP 403.
 
 ## Earth and Shield Bay
 

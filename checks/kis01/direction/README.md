@@ -28,7 +28,11 @@ Tally already established how to walk, inspect, move objects and use doors. Keep
 
 “Why are you counting taps?? That’s what Claude did wrong. It’s not a game of code and taps.” Start with the experience. What does the child think this object is? What can they see, why can’t they reach it and what do they want to try? Does the picture support the words? Look at how the cadet walks up, what their body covers and what stays in the room after they leave. Keep the original KIS scene and Tally’s behaviour in view. Run fresh visits without solutions or code, record what each visitor actually saw and check the remaining scenes separately. A visitor who explored the ship gives no evidence about the drains.
 
-[Earth and Shield Bay](../archive/2026-12-23-fg/README.md#earth-and-shield-bay) · Marc has yet to try this revision. Leave crate grouping open.
+[Earth and Shield Bay](../archive/2026-12-23-fg/README.md#earth-and-shield-bay) · Leave crate grouping open.
+
+**After Claude’s play report** · “Fix the visual inconsistencies, then the nonsensical dialogue” and “For the reading timer. It’s necessary.” Marc considered a shorter wait, then said “I agree.” to keeping it as it was. Keep the original first reading time and immediate repeats.
+
+Marc shared Claude’s correction about first visits. Meeting people and taking on a job is a good start. Keep the secrets hard to spot. When a child moves the crate, the hole should belong to the floor and lead down into the dark. Watch whether a child chooses to search again after a discovery. First visits alone cannot answer that question. [What the four visitors chose to do](../archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up).
 
 ## The moon locker · 23 December 2026
 
