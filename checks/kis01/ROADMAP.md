@@ -4,6 +4,8 @@
 
 ## Exploration comes next
 
+**Next** · [Full fresh audit of the published F/G guest](NEW_THREAD.md#fresh-audit-brief). Cover the whole game, including return visits. Marc still needs to [judge the latest trial](NEW_THREAD.md#what-is-waiting-for-marc). Hold the earlier development recommendations below until the audit and his feedback.
+
 **Dock and Shield Bay follow-up · grouping still open** · [F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) starts in the Arrival Dock. Progress stays saved. Use a private tab for a fresh visit. [Test record](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) includes spoilers. This is the only new Pages route. Keep [batches H, J and K](archive/2026-12-23-room-art/README.md) for later.
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).

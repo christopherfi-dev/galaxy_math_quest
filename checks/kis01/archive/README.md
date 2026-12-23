@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [New Conductor assignment](../NEW_THREAD.md) · [Previous instructions](https://github.com/christopherfi-dev/galaxy_math_quest/blob/2c8ba850a3f770fc807cda3b6e890ce95473c1da/checks/kis01/NEW_THREAD.md). The next Conductor will audit the published F/G guest. No change to the game.
+
 23 December 2026 · [Dock and Shield Bay follow-up](2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) · [F/G guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518). Four fresh players, scene corrections and crew replies. Original reading delay retained. Waiting for Marc.
 
 23 December 2026 · [Earth and Shield Bay](2026-12-23-fg/README.md#earth-and-shield-bay) · [F/G guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=65efc3db). Named objects, covered grates, fitted screens, the view home and a safe route around the crates. Three fresh player visits. Follow-up above.

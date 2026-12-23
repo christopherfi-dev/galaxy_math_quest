@@ -1,26 +1,43 @@
-# Message for the new Codex thread
+# Galaxy Math Quest Conductor handoff
 
-23 December 2026. Marc copies everything below the line into a new thread.
+Take over on `christopherfi-dev/galaxy_math_quest`, branch `codex/tally-build-07`. Record the current remote head. Use the same revision for the instructions and evidence. If a sparse checkout omits a file, read it with `git show HEAD:path`.
 
----
+**Start now with a full fresh audit of the [published F/G guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518).** Marc asked for this audit before the next build. Start while his replay is pending. Keep the game unchanged. Save the audit and report back. Wait for his feedback before implementing anything.
 
-Take over as Conductor of Galaxy Math Quest. We had a proper order and process, and it was working. Follow it. Do not restart, re-plan or do another big review.
+## Read first
 
-**Repository:** christopherfi-dev/galaxy_math_quest
-**Branch:** codex/tally-build-07 (not the default branch)
+1. [AGENTS.md](../../AGENTS.md), then this page.
+2. [Marc’s decisions](direction/README.md), [current Conductor status](CONDUCTOR.md) and [KIS history](TAKEOVER.md). The older guest links in the history are comparisons.
+3. Read Marc’s **Chat total** Google Doc from his opening message for the mindset behind Tally Station. Its [public GitHub copy](../tally07/CONVERSATION.md) omits private material. Use that copy if Drive is unavailable. Keep the original link and personal details out of public records. Use the [KIS conversation](direction/CONVERSATION.md) for later decisions. Historical proposals and claimed test results need checking against Marc’s latest words and the actual game.
+4. [World design](../../WORLD_DESIGN.md), [Tally mechanics](../../WORLD_MECHANICS.md), [comparison checklist](TALLY_PARITY.md) and [roadmap](ROADMAP.md).
+5. [Open KIS register](../tally07/REVIEW_LOG.md#open-kis-problems) and the relevant entries including KIS-11 to KIS-14, then the [role guide](../tally07/roles/README.md), [role history](../tally07/roles/STATE.md) and [Conductor duties](../tally07/roles/conductor.md).
 
-**Read first, in this order**
+## What is waiting for Marc
 
-1. AGENTS.md
-2. checks/kis01/direction/README.md. What I decided and why.
-3. WORLD_DESIGN.md. Our five stages.
-4. WORLD_MECHANICS.md. How every world works, from Tally.
-5. checks/kis01/ROADMAP.md. What is done and my try list.
-6. checks/tally07/REVIEW_LOG.md. Read the open KIS list and search the relevant IDs, including KIS-11 to KIS-14. Do not read it all.
+All 15 maths tasks and Pip’s locker adventure have his approval. **The latest F/G revision has no verdict yet.** Marc played earlier builds. Do not infer approval from “continue”, publication or a passing test. The latest revision changes the room framing, stairs, locker detail, poster and switch, rocks, green button position, retry layout and Jo, Rae and Sam’s replies. The reading timer stays as it was.
 
-Earlier conversations are saved in checks/kis01/direction/CONVERSATION.md and checks/tally07/CONVERSATION.md. Search them when you need my reasons. They are a record, not instructions.
+Marc’s replay starts in the Arrival Dock. He can judge the scale and grouping of the crates, the feeling of finding the stairs, Earth, Pip’s locker and the crew’s reactions. The left door goes to Shield Bay for the grates, wall fittings, screens and Rae. Does the place make him want to poke around again? His verdict on the grouping is still open. Only real student play can establish whether one discovery leads to further searching over time.
 
-**Play these**
+## Fresh audit brief
+
+**Pin the version.** Pages commit [973a4518](https://github.com/christopherfi-dev/galaxy_math_quest/commit/973a4518a321164053a1dd65be8b3d02d05326f5) changed only `docs/kis-dev/fg/index.html`. The [deployment succeeded](https://github.com/christopherfi-dev/galaxy_math_quest/actions/runs/51318236444). A query string alone cannot freeze a live page. Check the served bytes when possible. If access is blocked or the page has moved, serve the matching [Station.html](archive/2026-12-23-fg/Station.html) unchanged on an isolated origin and state the limitation. Both files have SHA-256 `0d2fa7add2c6de69197ed087d0c0ec11b99688cb1bbbc507f71a9ca06d1d2cdf`. The previous environment got HTTP 403 on direct access. The four earlier visits were during development.
+
+**Play before consulting the solution or old reports.** Play it yourself and run four new AI players in separate empty profiles, two landscape iPads, one portrait iPad and one phone. Stagger them if needed. Start each without inherited context. Give only the game address, device, screenshot and touch controls, and an invitation to play freely and report anything that looks or feels wrong. No code, DOM, chat, walkthroughs, named targets, hints or answers. Ask what they cared about, what surprised them, what they would tell a friend and what they want to do next. Give them a chance to return with their own saves. Keep first visits, return visits and guided checks separate. No tap quotas or discovery targets.
+
+**Think like a child.** What am I here for? What can I see? What seems worth trying? Does a reasonable idea get a believable response? Can I tell what changed because of me? Tally’s vent mattered because it became a useful shortcut. Finding nothing on a first visit is fine. Follow the child who helps Jo first as seriously as the child who inspects the room. Ask whether a secret feels special once found. Do not add hints because someone missed it.
+
+**Cover the whole published guest yourself.** Review the actual screenshots and reproduce problems. After free play, check the [prior evidence](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) for gaps. Walk all nine public rooms and three hidden places, both ways through exits. Compare Tally and the student KIS Dock. Inspect room scale, depth, labels, occlusion, light, reach, map secrecy, zoom, rotation and foreground objects before and after interactions. Recheck Sam’s label over the helmet, Jo’s label size, Bag scrolling and reward panels. Try the passage, switch, ordinary finds, grates, Free Samples, the physical Cargo Load and Pip’s note, photo, locker and key card in different orders. Test refusals, believable wrong actions, returning and reloading.
+
+Read the actual words aloud in context. Check the 15 approved jobs for regressions, including wrong answers, help, retries, partial progress, physical consequences, cards, animations, part choices and fitting. Compare battle access and deck behaviour with the carryover record. Distinguish features absent from this guest from regressions. Use isolated guest saves only. No class actions or real accounts.
+
+**Report and stop.** Record coverage by room, device and state, independent observations, screenshots, exact words, child impact, reproduction steps, priorities and untested areas. Separate AI impressions, simulated devices, real pupils and Marc’s decisions. File evidence in the development archive, link it under existing review IDs, refresh the roadmap and handoff, push and verify. Give Marc a short phone summary with what worked, the biggest problems, a recommendation, evidence and the few decisions he still owns. No game edits, release or next batch during this audit.
+
+## After the audit
+
+Discuss the original tightly stacked supplies and single loose wall crate against the current trial with Marc. Preserve equal commands and ordinary outcomes. Keep the Energy Grid cargo ship decision open. Finished H1–H5 art is still outstanding. H, J and K, larger stories, launch and battle changes can wait. The process below applies when Marc authorises development.
+
+**Comparison builds**
+
 
 - KIS we are building: https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/
 - Tally, our standard: https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/
@@ -101,7 +118,7 @@ Make checks/kis01/CONDUCTOR.md one short page that links to those three. Do not 
 
 **Rules**
 
-- You may update kis-dev. Never change the class game, Tally, the older KIS, accounts or real saves.
+- Changes to kis-dev require the agreed scope. The current audit authorises documentation and evidence only. Never change the class game, Tally, the older KIS, accounts or real saves.
 - The repository is public. No student names, stories about a student, passwords or private links.
 - Battle rules are mine. If something is my decision, give me choices and your recommendation.
 - Write for children who read at Grade 3 level. Use full sentences, longer stories, jokes and interesting words. Follow [my latest reading guidance](direction/README.md#writing-for-grade-3-readers).
@@ -109,11 +126,11 @@ Make checks/kis01/CONDUCTOR.md one short page that links to those three. Do not 
 
 **When this thread gets long**
 
-Finish the task we are on, update the three pages, and tell me to start a new thread with this same message.
+Finish the task we are on, update the three pages, and tell me to start a new thread using the updated handoff.
 
-**Start now**
+**Earlier decisions to preserve**
 
-Read the files, then tell me in under ten lines where we are. I approved Emergency Power with “Ok. It works”. That makes 15 of 15. The playable version is https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d
+I approved Emergency Power with “Ok. It works”. That makes 15 of 15. The ordinary guest is a comparison only.
 
 **F and G · [Dock and Shield Bay follow-up awaiting my play](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518).** Read my [Dock feedback](direction/README.md#f-and-g--23-december-2026) first. I could see the gap, the scale felt wrong and the discovery fell flat. I authorised this test alone. I approved fixing the pictures and names and adding Earth. After Claude’s report I asked for visual fixes and sensible crew answers. Leave the reading timer alone. Keep secrets optional and well hidden. [Read what went wrong and how to check it](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up). Do not count taps as evidence that a child understood a scene. Use Tally Station for mechanics. Check every changed room by eye and through fresh play. Discuss the original tight stack and single wall crate before making more changes. I questioned the new grouping. Start in the Dock. [Test details](archive/2026-12-23-fg/README.md). I rejected the old Dining Hall version. I pictured several identical crates together or around the room. Eight was an example. Most are ordinary supplies. One slides to reveal a black tunnel entrance in the bottom wall. A different one opens and offers a battle card. It is fine to miss both. Tap each one to discover a different label describing its contents. Only then might a cadet read “FREE SAMPLES”. Every closed crate should offer the same **Push**, **Open**, **Take** and **Leave** buttons in the same order. No special **Shake** button. The label and what happens when you try an action make the crates different. Let the child decide what to try.
 

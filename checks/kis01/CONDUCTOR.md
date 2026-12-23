@@ -1,5 +1,7 @@
 # KIS Conductor · 23 December 2026
 
+**First assignment** · [Run the full fresh audit](NEW_THREAD.md#fresh-audit-brief) of the published F/G guest at `973a4518` while Marc’s replay is pending. Read [Chat total](../tally07/CONVERSATION.md) for the thinking behind Tally. Report and wait. The development steps below apply after Marc approves work.
+
 **Dock and Shield Bay follow-up · waiting for Marc** · [Play F and G](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) at the Arrival Dock. Existing guest progress carries over. A private tab starts fresh. Marc authorised the matching crates and publication of this test copy alone. [New visit and evidence](archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) · [Remaining Gemini kit](archive/2026-12-23-room-art/README.md).
 
 Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) may change. Keep the class game, both comparisons, accounts and real saves untouched.

@@ -6,6 +6,8 @@ Quotes are Marc's own words, dictated. **Marc's newest words always win over thi
 
 ## F and G · 23 December 2026
 
+**Conductor change** · “It’s also in the GitHub to understand the correct mindset and design.” Marc means [Chat total](../../tally07/CONVERSATION.md). “And tell it to run a full fresh audit of the one thwt you just published”. The [next assignment](../NEW_THREAD.md#fresh-audit-brief) covers the whole published F/G guest at `973a4518`. The replay verdict is outstanding.
+
 “First two batches. Incorporate them” · “Yes, try the matching crates in the Dock” · “Yes, publish only this test copy”.
 
 “That’s the idea behind these secrets. Not every student will see them or find them right away the first time.” A tap reveals the label. The four actions belong to every closed crate. Eight is a trial number. Ordinary objects can be worth keeping even if the child never uses them. [Trial and evidence](../archive/2026-12-23-fg/README.md). Marc played the test. His earlier approval of Pip stands.

@@ -2,6 +2,8 @@
 
 ## Open KIS problems
 
+**Audit pending** · Marc requested a [full fresh review](../kis01/NEW_THREAD.md#fresh-audit-brief) of the F/G publication `973a4518`. Preserve earlier evidence. Record the new players separately and keep untested cases visible. No new verdict yet.
+
 23 December 2026 · [Marc’s try list](../kis01/ROADMAP.md) · [Earlier reports](#21-december-2026--fresh-assessment-of-kis)
 
 **KIS-12 · [F and G Dock trial](../kis01/archive/2026-12-23-fg/README.md)** · Marc authorised this test only. The isolated Dining Hall crate was rejected. Marc played both earlier builds. [Room and dialogue fixes](../kis01/archive/2026-12-23-fg/README.md#dock-and-shield-bay-follow-up) await his replay. Keep Tally’s reading time. Crate grouping is open.

@@ -2,6 +2,8 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
+**Next assignment** · [Full fresh audit](../../kis01/NEW_THREAD.md) of F/G at `973a4518`. Marc has yet to judge this revision. Read Chat total first. No rebuild or publication.
+
 **23 December 2026 · [Pip’s moon locker](../../kis01/ROADMAP.md#the-moon-locker)** · Separate guest. Pip remembers earlier discoveries, opens his cupboard and gives the cadet one card for the return of his pass. Marc said “Pip is good.” Marc then requested the new reminder from Pip to himself in the locker trial. Keep the 15 approvals and the class game unchanged.
 
 **23 December 2026 · [Free samples in a separate copy](../../kis01/ROADMAP.md#free-samples)** · Marc asked to try one labelled crate. The original guest, training and battles stay unchanged. Wait for his play verdict.
