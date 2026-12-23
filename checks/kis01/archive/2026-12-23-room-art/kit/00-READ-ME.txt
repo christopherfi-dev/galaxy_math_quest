@@ -1,0 +1,57 @@
+KIS STATION   /   ROOMS AND DISCOVERIES   /   05
+
+On your Mac, unzip this folder. Open START.html in Safari or Chrome.
+The guide is offline. Send only the indicated pictures and copied text to Gemini.
+
+1. Start with F. Attach ALL the images in F-Attach to ONE Gemini message.
+2. Click Copy message F in the guide. Paste into Gemini and send.
+3. Save each original with its code, like F1.png or F2.jpg. Preserve the
+   extension, full resolution, pink background and margins. No screenshots.
+4. Keep the same conversation. Continue G, H, J and K with the matching folders.
+   Each wave stands alone. No need to wait for feedback between waves.
+5. Zip each batch of new results, such as KIS-F.zip, and put it in the usual
+   “updated images from GEMINI” folder in the Galaxy Math Quest KIS Gemini art kit.
+
+If copying fails, open Messages/F.txt, select all and copy. If Gemini skips or
+merges pictures, keep the good originals. Use the individual buttons or Retry/
+files for only the missing codes. The short list below names their attachments.
+No need to generate the Dining Hall or any previous character or ship again.
+
+
+F   Arrival Dock and everyday finds
+Attach all images in F-Attach and paste Messages/F.txt
+  F1   Arrival Dock   /   Dining.jpeg, F1-floor.png
+  F2   Dock equipment and the open crate   /   Dining.jpeg, C5.jpg
+  F3   Vent and working surfaces   /   Dining.jpeg, C5.jpg
+  F4   Things to keep for fun   /   Dining.jpeg, A1.jpg
+
+G   Shield Bay, Crawl Tunnel and Old Store
+Attach all images in G-Attach and paste Messages/G.txt
+  G1   Shield Bay   /   Dining.jpeg, G1-floor.png
+  G2   Crawl Tunnel   /   Dining.jpeg, G2-floor.png
+  G3   Old Store   /   Dining.jpeg, G3-floor.png
+  G4   Shield Bay and the two drains   /   Dining.jpeg, A2.jpg
+  G5   Tunnel fittings and the shortcut   /   Dining.jpeg, C5.jpg
+  G6   Inside the Old Store   /   Dining.jpeg, A3.jpg
+
+H   Survey, Launch and Trophy Room
+Attach all images in H-Attach and paste Messages/H.txt
+  H1   Survey Room   /   Dining.jpeg, H1-floor.png
+  H2   Launch Bay   /   Dining.jpeg, H2-floor.png
+  H3   Trophy Room   /   Dining.jpeg, H3-floor.png
+  H4   Survey and flight equipment   /   Dining.jpeg, A1.jpg
+  H5   The door and display fittings   /   Dining.jpeg, A2.jpg
+
+J   Engine and Weapons Bays
+Attach all images in J-Attach and paste Messages/J.txt
+  J1   Engine Bay   /   Dining.jpeg, J1-floor.png
+  J2   Weapons Bay   /   Dining.jpeg, J2-floor.png
+  J3   Pip’s workshop   /   Dining.jpeg, C5.jpg
+  J4   Practice equipment   /   Dining.jpeg, C5.jpg
+
+K   Navigation and Power Bays
+Attach all images in K-Attach and paste Messages/K.txt
+  K1   Navigation Bay   /   Dining.jpeg, K1-floor.png
+  K2   Power Bay   /   Dining.jpeg, K2-floor.png
+  K3   Physical cargo and the rolling chair   /   Dining.jpeg, C5.jpg
+  K4   Navigation desk and Power Bay   /   Dining.jpeg, C5.jpg

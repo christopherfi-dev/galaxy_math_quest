@@ -1,0 +1,16 @@
+Return ONE original image for the request below. Write its code only in chat outside the picture.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+G5 — Tunnel fittings and the shortcut
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. Caged amber service lamp, unlit, fixed to a short wall bracket.
+2. A single loose coil of thick blue rubber hose with one metal coupling.
+3. One small dusty brown boot sole print, directly overhead. Simple tread, no shoe.
+Bottom row
+4. A short aluminum service ladder with curved handholds and four evenly spaced rungs, viewed from the front.
+5. A flat steel floor grille with narrow slots and a dull rim, seen slightly from above. No handle, hinges or evidence of a room underneath.
+6. Matching grille raised on its far edge. Frame stays flat, dark empty opening, no visible ladder or signage.

@@ -1,0 +1,16 @@
+Return ONE original image for the request below. Write its code only in chat outside the picture.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+K4 — Navigation desk and Power Bay
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. A shallow blue metal chart drawer fully shut in a compact rectangular housing with a thin card slot.
+2. Same drawer pulled forward, empty tray under the slot. Same housing and position.
+3. Wide landing circuit board, ceramic sides and a single unmarked dark central work area. No wires, points or diagram.
+Bottom row
+4. A small sturdy green robot service bench with a shallow tray and empty charging cradle. No robot.
+5. A broad emergency battery rack with a blank uninterrupted dark interior, no dividers or cells.
+6. One large amber power cell with a broad blue cap and rounded terminals. No power indicator or text.

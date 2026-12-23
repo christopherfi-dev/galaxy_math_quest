@@ -1,0 +1,58 @@
+KIS   /   Reuse and layering notes
+For the game team. Leave this file out of Gemini.
+
+The first three batches were A, B and C. D and E were optional ship studies.
+This kit starts at F. All five waves can use the same Gemini conversation.
+You do not need to send an earlier result before starting another wave.
+
+ROOMS
+F1   Arrival Dock
+G1   Shield Bay      G2   Crawl Tunnel     G3   Old Store
+H1   Survey Room     H2   Launch Bay       H3   Trophy Room
+J1   Engine Bay      J2   Weapons Bay
+K1   Navigation Bay  K2   Power Bay
+Keep the existing Dining Hall. The guide colours describe geometry only.
+
+DOCK
+Use the bottom-left crate from C5 for EVERY ordinary closed supply crate.
+One image, many instances. No printed label, special shimmer or unusual latch.
+F2.1 appears only after opening one. The actual card belongs to the game.
+C5.5 and C5.6 are the locker pair. Keep the moon, keypad and contents separate.
+Use C5.3 for the wrench, A2.1 for the magnet, F2.2 for Pip’s pass.
+Keep the current hull, crew, rescue animation, name and fitted equipment.
+The unbroken low front wall belongs to the room. An opening, darkness and light
+are game layers that appear only after the crate moves. No hole in the painting.
+
+SHIELD AND THE SECRET ROUTE
+The G4 floor covers show nothing underneath. Add the existing clipped card
+(A2.2) or steel key (A2.3) only to an inspection or retrieval view.
+Use the existing repair robot. Keep its arm and movement states independent.
+Place the rocker behind the poster. Supply switch motion and lighting in code.
+G5.3 repeats as a trail. G5.4 goes in the Store, G5.5–6 in Survey.
+For the Store use two copies of chair A3.1, plate A3.3 and the existing pictures.
+The lighting, curtain, badge and chest contents do not belong in the background.
+Use H5.5–6 for Shield screens. Use J4.5 wherever the game draws the part display.
+
+OTHER ROOMS
+Keep A1.2–4 for Kit’s tied lunch, sandwich and loose blue string. The mustard
+jar already exists. Attach the magnet and string in the game when chosen.
+Keep A1.5 for the water sample. Keep the original Dining Hall counter, toast,
+boot detail, fridge states, mugs, paper, note and the existing photo collection.
+Keep the radio C5.2, cup A2.4, moon card A2.5 and reverse C5.1. Code supplies
+Pip’s ship photograph with the saved number. Fit it in H4.3 on the Launch floor.
+The H5.1 door overlays a quiet right wall. It must not show a room behind it.
+Reuse the existing Star Map, robot art, gauges, trial equipment and animated
+training displays. Use the blank monitor frames again for Navigation if needed.
+Cargo Load uses K3, with its own freight case. Its count, markings, two required
+crates, positions and actual lift movement stay separate from the painting.
+
+EVERYDAY FINDS
+The six F4 objects are proposals for ordinary things to keep. Any can be absent.
+No item has to promise a quest. A worn pencil might be under a workbench, a spare
+button at the foot of a chair. Give each an observation, a choice and a saved
+place in the Bag. No star, arrow, quest glow or reward is needed.
+
+After results come back, compare door openings against each floor guide.
+Test touch targets and walking at both iPad orientations, then phones.
+Inspect individual silhouettes before cutting out the pink. Do not cut at grid
+lines automatically. Check openings, hinges, handles and contact points.

@@ -1,0 +1,16 @@
+Return ONE original image for the request below. Write its code only in chat outside the picture.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+H4 — Survey and flight equipment
+Use Dining.jpeg and A1.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use A1.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. Long low survey counter with a thick pale worktop, two navy plinths and a clear top surface. No sample, parcel or people.
+2. Broad curved practice-sky display on two short feet. The entire face is empty dark blue glass.
+3. Small easel for a landscape photograph. Level empty frame facing us, deep blue interior in a 7:4 ratio, two short feet. No photograph.
+Bottom row
+4. A flight desk with an angled dark blank screen and a slim empty horizontal reader slot on its front. Compact enough to walk round.
+5. Practice cannon control with a blunt toy-like twin barrel model above a dark blank control face. No projectile, fire or targets.
+6. A broad landscape wall photo frame, fine brass edges, plain dark 3:2 inner panel. No glass reflections or image.

@@ -1,0 +1,39 @@
+Return 4 SEPARATE original images in this one reply, in order, one downloadable image per code. Make all 4. Never put two codes together on a page. Each six-object sheet is ONE image. Put each code in the chat before its picture, outside the artwork. If limited, stop after the last complete file.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+J1 — Engine Bay
+Use Dining.jpeg and J1-floor.png.
+One full-bleed 16:9 room painting, preferably 2720 × 1530 or larger. Match ONLY the named floor diagram for composition. Preserve its elevated straight-on camera, visible side walls, lower foreground wall and exact openings. Back floor seam near 40% down, spanning roughly 20–80% of the width. Front lip at 85% down. The diagram is a blockout. Replace its flat colours with finished painted architecture. Show floor beyond each opening. Keep the entire walking surface clear, including the near corners. No door leaves, furniture, portable gear, props, collectibles, extra holes, loose panels, floor hatches, painted clues or shadows of absent objects. Keep areas reserved for game layers empty.
+Visible openings only at right side, front centre through the low wall. Engineers keep watch here. Burnished copper conduits pass high behind a curved inspection window and fade into deep navy. A little heat staining near the ceiling. Below them, a quiet equipment wall across the back for plug sockets, tool cupboard and cooling pipes. The left wall is continuous and uncluttered for the part display. No freestanding machinery or steam.
+
+J2 — Weapons Bay
+Use Dining.jpeg and J2-floor.png.
+One full-bleed 16:9 room painting, preferably 2720 × 1530 or larger. Match ONLY the named floor diagram for composition. Preserve its elevated straight-on camera, visible side walls, lower foreground wall and exact openings. Back floor seam near 40% down, spanning roughly 20–80% of the width. Front lip at 85% down. The diagram is a blockout. Replace its flat colours with finished painted architecture. Show floor beyond each opening. Keep the entire walking surface clear, including the near corners. No door leaves, furniture, portable gear, props, collectibles, extra holes, loose panels, floor hatches, painted clues or shadows of absent objects. Keep areas reserved for game layers empty.
+Visible openings only at back centre. A safe indoor practice range for cadets. Soft cranberry trim against dark blue impact padding in the upper side walls. Two restrained lines of recessed ceiling light. Room for the practice counter at back left and target at back right. A solid left wall for the part display. No targets, weapons, scorch marks or painted aiming guides.
+
+J3 — Pip’s workshop
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. Wall-mounted square tool cupboard in deep red enamel. Twin closed sliding leaves with a small horizontal pass slot. No keyhole.
+2. The same cupboard, leaves retracted. A neat row of hand tools on the pegboard with one empty hook. No spanner.
+3. Sturdy ochre engine plug board with a single empty dark recessed work area, no sockets or shapes inside.
+Bottom row
+4. Compact cooling pipe unit. Two thick continuous curved pipes, one blue and one copper, fixed to a navy backing panel. No water spots, dials or readings.
+5. Low workshop bench with a thick cream top and a dark space underneath. Empty worktop.
+6. One squat square cooling fan in a steel casing, stopped, rounded navy blades behind a rim.
+
+J4 — Practice equipment
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. Wide, completely empty steel ammunition rack with a padded blue lip and an open interior. No boxes or dividers.
+2. One single rounded orange practice canister with a soft rubber end and no markings. No sharp point.
+3. A small circular demonstration turntable on a squat pedestal, empty flat top, seen from the room camera.
+Bottom row
+4. Circular practice target with broad red and cream concentric rings, front on, no numbers or holes.
+5. A wide horizontal part-display frame with navy edge and a single blank interior. No symbols, dividers or cards.
+6. A low red rubber catch bin with an open mouth, deep interior and two recessed handles, empty.

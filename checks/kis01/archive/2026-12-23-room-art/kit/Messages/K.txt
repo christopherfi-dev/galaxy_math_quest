@@ -1,0 +1,39 @@
+Return 4 SEPARATE original images in this one reply, in order, one downloadable image per code. Make all 4. Never put two codes together on a page. Each six-object sheet is ONE image. Put each code in the chat before its picture, outside the artwork. If limited, stop after the last complete file.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+K1 — Navigation Bay
+Use Dining.jpeg and K1-floor.png.
+One full-bleed 16:9 room painting, preferably 2720 × 1530 or larger. Match ONLY the named floor diagram for composition. Preserve its elevated straight-on camera, visible side walls, lower foreground wall and exact openings. Back floor seam near 40% down, spanning roughly 20–80% of the width. Front lip at 85% down. The diagram is a blockout. Replace its flat colours with finished painted architecture. Show floor beyond each opening. Keep the entire walking surface clear, including the near corners. No door leaves, furniture, portable gear, props, collectibles, extra holes, loose panels, floor hatches, painted clues or shadows of absent objects. Keep areas reserved for game layers empty.
+Visible openings only at left side, back centre, front centre through the low wall. A freight sorting bay near the route to Power. Muted violet navigation trim, high narrow viewport with a hazy distant planet and recessed cargo rails high overhead. Quiet back wall around the central exit. Keep the entire central and near deck bare for an actual cargo lift, trolley, movable chair and loose boxes. No painted barrier, stacked supplies, arrows, track lines, numbers or scale.
+
+K2 — Power Bay
+Use Dining.jpeg and K2-floor.png.
+One full-bleed 16:9 room painting, preferably 2720 × 1530 or larger. Match ONLY the named floor diagram for composition. Preserve its elevated straight-on camera, visible side walls, lower foreground wall and exact openings. Back floor seam near 40% down, spanning roughly 20–80% of the width. Front lip at 85% down. The diagram is a blockout. Replace its flat colours with finished painted architecture. Show floor beyond each opening. Keep the entire walking surface clear, including the near corners. No door leaves, furniture, portable gear, props, collectibles, extra holes, loose panels, floor hatches, painted clues or shadows of absent objects. Keep areas reserved for game layers empty.
+Visible openings only at back centre. Power station with sage-green ceramic insulators, enclosed cable bundles overhead and diffuse light through upper frosted panels. Keep both rear bays below the trim free for training equipment and the right wall plain for the parts display. Front corners are bare. No loose wires, batteries, status lights, robots or alarms.
+
+K3 — Physical cargo and the rolling chair
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. Broad flat rectangular steel freight scale set low on the floor. Ribbed edge, blank inset readout flush with its near lip. No cargo.
+2. An empty cargo trolley, low platform with a short push rail at its far end and four heavy casters. Flat top wide enough for several copies of the C5 crate. No boxes.
+3. One plain strapped freight case, squat and square, muted yellow shell with dark rubber corners. Blank broad front plate. Distinct from the C5 supply crate. No star, lettering or weight.
+Bottom row
+4. A fully visible blue navigation swivel chair, low back, five small caster wheels and an unbroken seat.
+5. One sturdy silver hex bolt lying on its side with its wide head to the left. No nut or washer.
+6. A vertical fuel gauge with a glassy dark recess in a protective cream surround. No ticks, level, pointer or numbers.
+
+K4 — Navigation desk and Power Bay
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. A shallow blue metal chart drawer fully shut in a compact rectangular housing with a thin card slot.
+2. Same drawer pulled forward, empty tray under the slot. Same housing and position.
+3. Wide landing circuit board, ceramic sides and a single unmarked dark central work area. No wires, points or diagram.
+Bottom row
+4. A small sturdy green robot service bench with a shallow tray and empty charging cradle. No robot.
+5. A broad emergency battery rack with a blank uninterrupted dark interior, no dividers or cells.
+6. One large amber power cell with a broad blue cap and rounded terminals. No power indicator or text.

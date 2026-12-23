@@ -1,5 +1,7 @@
 # KIS Conductor · 23 December 2026
 
+**Gemini 05** · [Prompt ZIP and checks](archive/2026-12-23-room-art/README.md) delivered. No returned art yet. Keep development separate.
+
 Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/) may change. Keep the class game, both comparisons, accounts and real saves untouched.
 
 1. Read [Marc’s decisions and reasons](direction/README.md).
@@ -12,7 +14,7 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 
 **Free Samples · Discuss only.** Marc rejected the isolated labelled crate. He wants mostly ordinary identical crates, with no fixed count, a different contents label after each tap and the same **Push**, **Open**, **Take** and **Leave** choices. No **Shake**. [His feedback](ROADMAP.md#free-samples) is for the next discussion. Wait for his go-ahead before changing anything.
 
-**Recommendation only** · [Describe the Arrival Dock](ROADMAP.md#exploration-comes-next) and the passage first. Include ordinary things to inspect and keep, even if they never solve a puzzle. Wait for Marc before building or requesting art.
+**Recommendation only** · [Describe the Arrival Dock](ROADMAP.md#exploration-comes-next) and the passage first. Include ordinary things to inspect and keep, even if they never solve a puzzle. Marc requested the art kit only. Wait for him before building.
 
 **Separate test approved** · [Pip’s locker](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/locker/?v=aeda1248) · Start in Engine Bay. Tap Pip or explore first. Marc asked Pip to remember finding the paper, seeing the photo or opening the locker before anyone asks. [Details and tests](archive/2026-12-23-locker/README.md). Marc said “Pip is good.” He then requested [this new note](archive/2026-12-23-locker/reminder-390.jpg) in the development copy. The Pages link above is the original. Keep [the samples copy](ROADMAP.md#free-samples) and ordinary guest separate. No wider control change, main game reward or story expansion agreed. KIS-12 to KIS-14 remain open.
 

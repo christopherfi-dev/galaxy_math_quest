@@ -50,6 +50,8 @@ The crate belonged against the low wall at the front. A child could try opening 
 
 ## Depth and discovery · 23 December 2026
 
+Marc asked for a Gemini kit “For everything we need. Done in waves or batches if need be.” He wants several small objects on one magenta background. [The kit](../archive/2026-12-23-room-art/README.md) keeps one conversation and gives him all the attachments for each batch.
+
 “They can be on the floor. They can be different walls, but we must have a description.” Use each room’s depth, including its foreground, and describe what the child examines. Some loose objects can be picked up and kept simply because the child likes them. “They won’t ever mean anything.” They need no later puzzle, prize or task. Keep secret rooms off the map until discovered and give the child something to do inside.
 
 “We have finalized the tasks.” “We must utilize the three dimensions of the room.” “The answers and the clue should not be all on the same room.”

@@ -1,0 +1,16 @@
+Return ONE original image for the request below. Write its code only in chat outside the picture.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+J4 — Practice equipment
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. Wide, completely empty steel ammunition rack with a padded blue lip and an open interior. No boxes or dividers.
+2. One single rounded orange practice canister with a soft rubber end and no markings. No sharp point.
+3. A small circular demonstration turntable on a squat pedestal, empty flat top, seen from the room camera.
+Bottom row
+4. Circular practice target with broad red and cream concentric rings, front on, no numbers or holes.
+5. A wide horizontal part-display frame with navy edge and a single blank interior. No symbols, dividers or cards.
+6. A low red rubber catch bin with an open mouth, deep interior and two recessed handles, empty.

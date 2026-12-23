@@ -1,0 +1,16 @@
+Return ONE original image for the request below. Write its code only in chat outside the picture.
+
+Paint original Galaxy Math Quest art for KIS Station. Use Dining.jpeg for the look and camera only. Pearl metal, broad blue-grey trim, honey light from upper left, cool shadows, rounded engineering and fine dark contours. Friendly painted depth and clear silhouettes for young readers on iPad. Keep the station recognisable but give each space its own purpose. Do not copy food, furniture, windows or exits from the reference. No people, writing, arrows, numbers, interface, guide marks, signatures or watermarks. Maximum resolution, original PNG if possible. Keep all gameplay information out of the paintings.
+
+F2 — Dock equipment and the open crate
+Use Dining.jpeg and C5.jpg.
+One wide 3:2 image, ideally 2496 × 1664 or larger. Six separate cutouts in a strict 3-column by 2-row grid of equal square cells. Read left to right across each row. No visible grid. Each item centred inside the middle 76% of its own cell, leaving at least 12% pure pink on EVERY side, even at the outer edge. Entire background and all through-holes flat opaque magenta #FF00FF. No magenta on objects, pink spill, scenery, floor, shadows outside objects, glow, labels or transparency pattern. Shade on the object only. Front view from slightly above, level bases, unless specified. Matching states must have identical scale, perspective and base alignment. No extra items.
+Use C5.jpg for materials, line weight and view. Draw only the six requested objects.
+Top row
+1. The exact orange crate at bottom left of C5.jpg, now OPEN and EMPTY. Keep the X brace, proportions, corner straps and front face intact. Lid hinged up behind, dark inner tray visible. No emblem, special latch, packet or card.
+2. Pip’s horizontal maize-yellow key pass with a rust stripe and a small navy spanner at left, blank right half. No clip.
+3. Small wall-mounted rescue monitor with a chunky pearl surround and a wide, empty dark glass screen.
+Bottom row
+4. A squat silver rectangular access hatch with rounded corners and one recessed amber grip. Seen straight on.
+5. Same hatch frame, cover removed, showing a recessed empty navy compartment. No tool.
+6. Low oval steel landing mat from above at a shallow angle. Broken ochre rim around an unmarked centre. No feet or ship.

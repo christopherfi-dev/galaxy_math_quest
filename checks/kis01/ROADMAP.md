@@ -4,6 +4,8 @@
 
 ## Exploration comes next
 
+**Gemini art kit delivered** · [Room batches F–K](archive/2026-12-23-room-art/README.md). Start with the Arrival Dock. Check the returned images against the guides and keep usable objects separate. Game design and implementation are still for discussion.
+
 **For discussion · Arrival Dock first.** Describe this room before commissioning Gemini art. Show what sits along the sides and the low front wall, what is on the floor, where a child can walk and what they learn on inspection. Include ordinary items worth keeping just for fun. Trace the existing crate passage through the Crawl Tunnel into the Old Store, keeping the switch independent. Check the map before and after entry, what the child can do inside and what remains on return. No build approved.
 
 **[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).

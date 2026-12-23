@@ -1,5 +1,7 @@
 # KIS development history
 
+23 December 2026 · [Gemini 05](2026-12-23-room-art/README.md) · One verified ZIP for 11 room backgrounds and 12 magenta sheets. Arrival Dock first.
+
 23 December 2026 · [Pip’s locker](2026-12-23-locker/README.md) · Marc said “Pip is good.” He then requested the [new wording](2026-12-23-locker/reminder-390.jpg). The [original crate check](2026-12-23-keep/wall/compare.log) was read-only.
 
 [Current work](../CONDUCTOR.md) · [Design process](../../../WORLD_DESIGN.md) · [Permanent review register](../../tally07/REVIEW_LOG.md) · [Tally reference](https://christopherfi-dev.github.io/galaxy_math_quest/tally-demo/) · [KIS 07 reference](https://christopherfi-dev.github.io/galaxy_math_quest/kis-demo/)

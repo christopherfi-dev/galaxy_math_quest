@@ -1,0 +1,4 @@
+PASS ZIP integrity and file comparison 56 files
+PASS 1280 900 all attachments, tabs, copy, 23 retries, unfinished, persistence, width clipboard shim
+PASS 768 1024 all attachments, tabs, copy, 23 retries, unfinished, persistence, width clipboard shim
+PASS 390 800 all attachments, tabs, copy, 23 retries, unfinished, persistence, width manual selection
