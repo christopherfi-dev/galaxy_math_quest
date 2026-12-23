@@ -1,0 +1,6 @@
+actions Coach Rae Zoom + Map Shield Bay KIS Station Tap Jo by the back door at the Arrival Dock. A pilot has called for help! Bag Call Control Hint Actions ▾ ☰ You find nothing behind the poster. Get ready…
+tap Coach Rae Zoom + Map Shield Bay KIS Station Tap Jo by the back door at the Arrival Dock. A pilot has called for help! Bag Call Control Hint Actions ▾ ☰ One corner lifts in the breeze. Look behind it Leave
+behind Coach Rae Zoom + Map Shield Bay KIS Station Tap Jo by the back door at the Arrival Dock. A pilot has called for help! Bag Call Control Hint Actions ▾ ☰ There’s a switch behind the poster. A little lamp above it says “Arrival Dock”. Press Leave
+note Cadet Sam Jo Zoom + Map Arrival Dock KIS Station Tap Jo by the back door at the Arrival Dock. A pilot has called for help! Bag Call Control Hint Actions ▾ ☰ For the next cadet I left you a surprise in my locker. I used the number of boxes stacked by the wall as my code. Back to the room
+grille Zoom + Map Survey Room KIS Station Tap Jo by the back door at the Arrival Dock. A pilot has called for help! Bag Call Control Hint Actions ▾ ☰ The paper flutters in the breeze. You can’t reach the handle from this side. Get ready…
+Visit before opening ladder ['survey', False]

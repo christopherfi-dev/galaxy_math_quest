@@ -4,6 +4,12 @@
 
 Quotes are Marc's own words, dictated. **Marc's newest words always win over this page.**
 
+## Depth and discovery · 23 December 2026
+
+“We have finalized the tasks.” “We must utilize the three dimensions of the room.” “The answers and the clue should not be all on the same room.”
+
+Marc wants children to discover something worth telling a friend. Use the floor, depth and objects they can get behind or underneath. He found the blowing vent gave the other side away. Spread clues across rooms. Let a child try the wrong thing even when the object they need is still elsewhere. He asked for analysis of simpler controls, the toast, further conversation work and who should lead. [Recommendation and checks](../archive/2026-12-23-discovery/README.md). No approval to remove controls, change tasks or build a new story.
+
 ## Let children discover things · 23 December 2026
 
 “And how they weren’t told what to use. Or where secrets were” · “Ours isn’t hiding secrets well yet.”

@@ -4,6 +4,10 @@
 
 Start on branch `codex/tally-build-07` of `christopherfi-dev/galaxy_math_quest`. This history explains **why** the design changed. The register gives the tests and counterexamples. Use the named Git revisions for the files as they were then. The default branch and Pages can move independently.
 
+## 23 December 2026 · Discovering a route
+
+[Controls and room recommendations](2026-12-23-discovery/README.md) · [Tally fixture](2026-12-23-discovery/tally.txt) · [KIS touch check](2026-12-23-discovery/kis.txt). The same poster hid a switch from one control and revealed it through another. KIS-14 open. No client changes.
+
 ## 23 December 2026 · Cargo and discoveries
 
 [Original and trial side by side](2026-12-23-keep/README.md) · [Independent landscape](2026-12-23-keep/wander/notes.md) · [Independent portrait](2026-12-23-keep/explore/notes.txt) · [Saved visit](2026-12-23-keep/guest.txt). Both players remembered the locker magnet at the grate. The trial remembered the light but gave no find credit. KIS-12 and KIS-13 are open. No game changes.

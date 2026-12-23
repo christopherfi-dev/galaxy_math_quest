@@ -2,6 +2,8 @@
 
 [Current Conductor instructions](../../kis01/CONDUCTOR.md). The records below describe earlier builds.
 
+**23 December 2026 · [KIS-14 and exploration](../../kis01/ROADMAP.md#exploration-comes-next)** · The Conductor recommends starting with the passage and consistent controls. Pause additional character work. The order is proposed. No build or control removal approved.
+
 **23 December 2026 · [KIS-12 and KIS-13](../../kis01/archive/2026-12-23-keep/README.md)** · Two blind AI walks through the original and a scripted guest comparison. Cargo placement, disguised clues and missing rewards need attention. No build authorised.
 
 **23 December 2026 · [KIS-11](../REVIEW_LOG.md#kis-11--keep-the-existing-battles)** · [Carry forward the existing class features](../../kis01/ROADMAP.md#keep-the-class-game-working). The class client lets a new cadet use a standard practice deck. The guest Launch Bay still needs battle access. Jo and the desk are proposals.

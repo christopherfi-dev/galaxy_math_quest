@@ -10,9 +10,9 @@ Use `codex/tally-build-07`. Only [kis-dev](https://christopherfi-dev.github.io/g
 
 **Standing priority** · [Keep the class game working](ROADMAP.md#keep-the-class-game-working). Before changing a feature or writing about it, check the student version. Preserve day-one practice with the standard deck, personal cards after 15 tasks, fitted ship stats and live classmates. [KIS-11](../tally07/REVIEW_LOG.md#kis-11--keep-the-existing-battles) stays open. No battle build or Jo rewrite approved.
 
-**Current decision** · [Cargo Load and discoveries](archive/2026-12-23-keep/README.md). Two fresh AI players explored the original. KIS-12 and KIS-13 are open. Recommend bringing the cargo onto the floor first. Keep the approved maths, protect the existing passage and stop short of naming the solution. Comparison only.
+**Current decision** · [Exploration first](ROADMAP.md#exploration-comes-next). Recommend the passage, then the locker and Bag, then physical cargo. KIS-12 to KIS-14 remain open. Look behind the poster must agree with tapping it. Leave longer stories for later. Analysis only.
 
-**Marc on Tess’s memory trial** · “Seems good.” Discuss [the cast and Lou as a possible next conversation](ROADMAP.md#who-needs-a-story). [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions.
+**Marc on Tess’s memory trial** · “Seems good.” Keep [the cast and Lou](ROADMAP.md#who-needs-a-story) for later. [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions.
 
 **All 15 tasks approved.** Marc’s last verdict was “Ok. It works” for Emergency Power. [The Flying Pan](ROADMAP.md#secret-people-and-side-quests) is a proposal. Only the Tess trial has been built. Keep all stories optional. Cargo ship practice in Energy Grid stays optional until he decides. Keep iPad first in both orientations and give him the phone link.
 

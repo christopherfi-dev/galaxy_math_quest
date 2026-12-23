@@ -1,0 +1,10 @@
+Observatory door locked True
+Map before []
+Map after vent tap ['Vent to Greenhouse']
+Reached ['observatory', False]
+Locker with [] []
+Locker with ['cup'] ['Try something from your Bag', 'Not now']
+Available options ["Nok's cup of cocoa", 'Never mind']
+After trying wrong item [['cup'], False]
+Locker with ['cup', 'keycard'] ['Try something from your Bag', 'Not now']
+Available options ["Nok's cup of cocoa", 'Key card', 'Never mind']

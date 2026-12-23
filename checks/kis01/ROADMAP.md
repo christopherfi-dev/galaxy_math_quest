@@ -2,9 +2,19 @@
 
 [Play KIS](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
+## Exploration comes next
+
+**[Conductor recommendation for Marc](archive/2026-12-23-discovery/README.md)** · Keep the approved task screens and the small toast and boot details. Pause longer conversations. I recommend the passage ahead of Cargo Load now because a reasonable search falsely reports nothing behind the poster, while the Survey grille reveals the shortcut too soon. [Marc’s direction](direction/README.md#depth-and-discovery--23-december-2026).
+
+1. First trial proposed for the Dock crate, Shield poster and Old Store exit in Survey. Resolve KIS-14. Preserve both discovery orders and restore find and chest credit exactly once. Keep the public route open.
+2. Then separate the moon locker clue from the lock, disguise the drains and try the Bag with the wrong tools. Keep direct taps, optional object names, directions and typing consistent.
+3. Bring the cargo and chair onto the floor. Check visible changes and walking before commissioning art. Carry forward the remaining finds and battle checks below.
+
+Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. A separate fresh player should try each build without hints. No Claude handoff needed. This is analysis only.
+
 ## Keep the class game working
 
-**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Compare floor space, walking and what changes in the room before painting. I recommend Cargo Load first. The crates should visibly block the route, then move clear as the lift takes seven. Marc has not requested a build.
+**[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Compare floor space, walking and what changes in the room before painting. The earlier recommendation put Cargo Load first. The crates should visibly block the route, then move clear as the lift takes seven. Marc has not requested a build.
 
 - **KIS-12** · Preserve discovery by experiment. The Dock steps and Shield switch already work. Keep the effect distant, disguise the drain items, leave the tool choice open and preserve accessible actions. Keep all secrets optional.
 - **KIS-13** · [All 18 original finds](archive/2026-12-23-keep/README.md#all-18-original-station-discoveries). Restore missing interactions, protect the six existing card awards and prove find credit survives reload before KIS-11. In the trial the chest, bolt, rusty drone and Power plate lack their original card rewards.
@@ -31,7 +41,7 @@ Tally’s controls, opening, nine rooms, three hidden places, crew and optional 
 1. Notes consolidated. [KIS-05, 06, 07 and 09](../tally07/REVIEW_LOG.md#open-kis-problems) repaired in development. Marc has played all three Shield tasks.
 2. Marc approved all 15 tasks across Shield, Engine Core, Weapons, Navigation and Power. See [his try list](#marcs-try-list).
 3. Power. Each task gives a card and a count. After three, see the instructor, compare four versions, choose Standard or Lucky Draw and fit the part at the ship. Keep the spin and explain the change. Only Shield improves the odds.
-4. [Tess](#now-playing) is the first trial of [Secret people and side quests](#secret-people-and-side-quests). Marc responded positively to her memory trial. Discuss the cast before further changes.
+4. [Exploration and the rooms](#exploration-comes-next) now take priority in the recommendation. Keep the [Tess memory trial](#now-playing) separate. Further [story work](#secret-people-and-side-quests) waits.
 5. Fit all five parts and fly out with cards ready for battles. Marc decides battle rules.
 6. Watch pupils play and use what they actually do to guide changes.
 
@@ -41,7 +51,7 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 ## Now playing
 
-**Marc on Tess’s memory trial** · “Seems good.” Discuss [the cast and Lou as a possible next conversation](ROADMAP.md#who-needs-a-story). [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](archive/README.md#23-december-2026--tess-remembers-each-story).
+**Marc on Tess’s memory trial** · “Seems good.” Keep [the cast and Lou](#who-needs-a-story) for later. [Play the Tess memory trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/tess/?v=bb59f357) · Tap Tess, leave partway, try the other story and reload. The child should keep both places. The v3 words are under review. Movement, new characters and new rewards are separate decisions. [Evidence](archive/README.md#23-december-2026--tess-remembers-each-story).
 
 **All 15 approved.** [Emergency Power](direction/README.md#emergency-power-approval--22-december-2026) was the last one. [The Flying Pan proposal](#secret-people-and-side-quests) includes the [earlier linear draft](#tess-in-the-old-store) for comparison.
 
