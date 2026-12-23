@@ -259,6 +259,7 @@ if __name__=='__main__':
     slot.add_argument('--breakfast',action='store_true',help='Separate private Dining Hall art study')
     opt.add_argument('--painted',action='store_true',help='Include Gemini art and the working Dining Hall in the cadet guest')
     opt.add_argument('out',type=Path)
+    opt.add_argument('--tess-memory',action='store_true',help='Test separate bookmarks in the Tess trial only')
     opt.add_argument('--tess',action='store_true',help='Open a separate Old Store guest')
     args=opt.parse_args()
     guest=build(args.client,args.images,args.arrival,args.fresh,args.breakfast,args.painted)
@@ -274,4 +275,21 @@ if __name__=='__main__':
 }
 plan.tessTrial=true;
 const rehearsal=startWorld(plan,connection);''')
+    if args.tess_memory:
+        assert args.tess
+        from tess_script import read_tess
+        # Keep the earlier build command and the main station reproducible.
+        def replace_guest(old,new):
+            global guest
+            assert guest.count(old)==1,old[:50]
+            guest=guest.replace(old,new)
+        legacy=(here/'tess.js').read_text()
+        ship=legacy[legacy.index('function tessShip('):legacy.index('function tessReminder(')]
+        stars=legacy[legacy.index('function tessStars('):legacy.index('function tessLou(')]
+        pages=json.dumps(read_tess(),ensure_ascii=False).replace('</','<\\/')
+        replace_guest(legacy, 'const tessPages='+pages+';\n'+(here/'tess-memory.js').read_text()+
+                      ship+stars+(here/'tess-visit.js').read_text())
+        replace_guest('   s.room=local(rid);','   tessMove(s.room,local(rid));\n   s.room=local(rid);')
+        replace_guest("look:'A paper ship you made with Tess. '+", "look:m.miloShip?'A paper ship Milo folded for you.':'A paper ship you made with Tess. '+")
+        replace_guest(" drawWorkshop(id,place);"," if(id==='store')drawTessPipe(place);\n drawWorkshop(id,place);")
     args.out.write_text(guest)
