@@ -33,7 +33,7 @@ def planks(picture):
     return done[:, ::-1]
 
 
-def no_sill(data):
+def no_sill(data, soft=12):
     """The floor had the outline of a second door's sill, but this room has one door."""
     wall = lambda y: 1509 + (y - 450) * .782            # the skirting's bronze edge, which stays as painted
     for y in range(556, 896):                           # its long side, joined from clean floor left and right
@@ -50,7 +50,7 @@ def no_sill(data):
         # Its two ends touch the skirting. Slide the clean strip just below up along the wall.
         y, x = np.mgrid[top:low, start:start + 90].astype(float)
         clean = np.stack([ndimage.map_coordinates(own[..., c], [y + move, x + move * .782], order=1) for c in range(3)], -1)
-        share = (np.clip((x - start) / 12, 0, 1) * np.clip(np.minimum(y - top + 1, low - y) / 4, 0, 1))[..., None]
+        share = (np.clip((x - start) / soft, 0, 1) * np.clip(np.minimum(y - top + 1, low - y) / 4, 0, 1))[..., None]
         data[top:low, start:start + 90] = clean * share + own[top:low, start:start + 90] * (1 - share)
     return data
 
