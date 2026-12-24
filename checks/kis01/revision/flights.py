@@ -104,4 +104,7 @@ def apply(html: str) -> str:
     patch("Let’s try three flights on this screen.", "Let’s try five flights on this screen.")
     patch("Let’s try three practice flights on the Star Map.", "Let’s try five practice flights on the Star Map.")
     patch("Help me test three flights on the Star Map.", "Help me test five flights on the Star Map.")
+    # Two finished trips need names that tell them apart.
+    patch("if(GMQRoutes.flown(trip))options.push([trip.phase==='home'?", "if(GMQRoutes.flown(trip))options.push([practice&&GMQRoutes.flown(practice)?'See my first trip':trip.phase==='home'?")
+    patch("options.push(['See practice results',", "options.push(['See my latest trip',")
     return html

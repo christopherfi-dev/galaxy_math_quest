@@ -21,7 +21,7 @@ def build(target, omit=()):
         art[marker] = html[start:end]
         html = html[:start] + marker + html[end:]
 
-    for name in ("roomfix", "discoveries", "survey", "loose", "nametags", "flights", "observatory", "window", "leo", "heatcard", "goodbye", "classmates"):
+    for name in ("roomfix", "discoveries", "survey", "loose", "nametags", "flights", "observatory", "window", "leo", "heatcard", "goodbye", "jar", "classmates"):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)

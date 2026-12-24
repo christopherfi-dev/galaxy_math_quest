@@ -480,3 +480,11 @@ The 10 counts the different epic designs in `docs/battle/cards.json`. A child ca
 “If students get duplicate cards. Should they be allowed to trade with other students for cards of the same value?” [Saved for later](../ROADMAP.md#ideas-saved-for-later).
 
 “No gifting. Kids will have at least one legendary by the time they finish the kis station. Trading is only for kids with duplicates. We don't change that. And kids cannot trade and get a duplicate.” His example: “if I have two dog cards And a Kat card And you have two Kat cards, but you have no dog cards I cannot trade you a dog for a cat”.
+
+## The flight log buttons and the jar · 24 December 2026
+
+“Are these my flight logs?? Or just random ones.” They were from his first trip. With two finished trips, the buttons now say “See my first trip” and “See my latest trip”. He said yes to the change.
+
+“We can’t add motion/animation to this? … I mean when we tilt it...we can see it slosh around?” The water now sloshes when the jar tilts and settles level. Tap the jar to tip it again.
+
+“Does the jar have any purpose? Is there any description for? I don’t know what the jar is? What’s the point of it there?” New words for the jar wait for his answer.

@@ -119,7 +119,7 @@ Give each room a distinct painting and more objects to discover. Keep usable pro
 
 **Star Map · Heat steps and the flight log.** [Marc’s words](direction/README.md#heat-steps-and-the-flight-log--22-december-2026) · [Checks](../tally07/REVIEW_LOG.md#heat-steps-and-the-flight-log). Marc reached home at 40 and checked a total of 71. The log now shows each step and lets the child check Pip’s heat counter.
 
-From the Arrival Dock walk right through the Dining Hall to the Survey Room. Tap the star screen beside the jar. Choose **See my flight log** or **See practice results** for a replay. Tap **Heat steps** on any row. If still on a landing, open **Flight log** there. The third landing earns the card. Checking Pip’s counter is optional.
+From the Arrival Dock walk right through the Dining Hall to the Survey Room. Tap the star screen beside the jar. Choose **See my flight log** for a replay. After two finished trips, the choices are **See my first trip** and **See my latest trip**. Tap **Heat steps** on any row. If still on a landing, open **Flight log** there. The third landing earns the card. Checking Pip’s counter is optional.
 
 Earlier [Pip and Heat Scan follow-up](../tally07/REVIEW_LOG.md#pip-and-heat-scan-on-the-phone). The plugs are on the left and the cooling pipes on the right. All three flights count as one Engine task.
 
