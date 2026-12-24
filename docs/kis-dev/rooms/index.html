@@ -3295,6 +3295,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
  #deckMap svg{width:19px;margin-right:3px}
  #tallyview .deck-zoom:not(#deckMap){right:90px;padding:5px 8px}
  body.onCase .place{max-width:calc(100% - 165px);font-size:16px}
+ @media(max-width:350px){body.onCase .place{max-width:calc(100% - 156px);font-size:14px;padding:5px 7px}}
 }
 @media(max-height:550px){
  #stationMap{width:min(96vw,840px);--gap:17px;font-size:14px}
@@ -24199,6 +24200,23 @@ function stationItems(world,engine,store) {
 
 // Optional small-room presentation for the guest host. Keep Tally's actual
 // reading queue, wait, log, choices and item callbacks. The UI owns no save data.
+// The code keeps 'Leave' as the name of the way out. A child reads words that fit.
+const goodbyes=['Goodbye!','See you later!','Bye for now!','See you soon!'];
+const parting={facing:null,word:goodbyes[0]};
+// One goodbye lasts for the whole chat. The next chat gets a different one.
+function facePart(p){
+  parting.facing=p;
+  const others=goodbyes.filter(w=>w!==parting.word);
+  parting.word=others[Math.floor(Math.random()*others.length)];
+}
+function partingWord(text,labels){
+  const p=parting.facing;
+  if(labels.some(w=>/^(Go down|Go up|Climb (up|down))$/.test(w)))return 'Not now';
+  if(p?.crate)return 'Leave';
+  if(labels.some(w=>/^(Take|Pick up)( |$)/.test(w)))return 'Leave it there';
+  if(p?.person||/^[A-Z][\w ]* (says|asks), “/.test(text))return parting.word;
+  return 'Step back';
+}
 function roomControls() {
   const card=$('card'), row=$('cardrow'), ok=$('cardok');
   const layer=document.createElement('dialog');
@@ -24262,9 +24280,11 @@ function roomControls() {
         b.addEventListener('pointerdown',ev=>ev.stopPropagation());
         b.onclick=()=>{
           if (choices!==active || ok.disabled || !READ.open) return;
+          const asked=lines[lines.length-1];
           readOk(true);
           refresh();
           answer();
+          if(!READ.open&&!SAYQ.length&&lines[lines.length-1]===asked){lines.length=0;drawLog()}
         };
         row.append(b);
       });
@@ -24281,6 +24301,9 @@ function roomControls() {
   observer.observe(card,{attributes:true,attributeFilter:['hidden','class']});
   observer.observe(ok,{attributes:true,attributeFilter:['disabled']});
   const speak=tSay;
+  window.addEventListener('click',e=>{
+    if(!e.target.closest?.('dialog,.rm-stage'))parting.facing=null;
+  },true);
   tSay=(text,buttons)=>{
     if(!buttons?.length || TAUTO || widget || typeof text!=='string') return speak(text,buttons);
     speak(text);
@@ -24292,6 +24315,8 @@ function roomControls() {
       ok.disabled=false;
     }
     choices=buttons.some(([word])=>word==='Leave')?buttons:tOfferChoices(buttons);
+    const out=partingWord(text,choices.map(([word])=>word));
+    choices=choices.map(([word,...rest])=>[word==='Leave'?out:word,...rest]);
     refresh();
   };
 }
@@ -25053,7 +25078,7 @@ function mountCargo(root,m,{write,leave,replay,check,course,manifest: C=CargoLif
  <div class="sr-display"><div class="cl-rack"></div><div class="cl-swap"></div></div>
  <div class="sr-work"><div class="sr-equation"><label for="cl-total">My total</label><output id="cl-total"></output> tons</div><div class="sr-grid"></div></div>
  <p role="status" class="sr-feedback"></p>
- <div class="sr-actions"><button type="button" class="sr-exit">Leave</button><button type="button" class="sr-main">Weigh</button></div>`;
+ <div class="sr-actions"><button type="button" class="sr-exit">Step back</button><button type="button" class="sr-main">Weigh</button></div>`;
  const notice=$('.sr-feedback'),swap=$('.cl-swap'),intro=$('.sr-info p'),prompt=$('h3');
  const hint=$('.cl-help'),voice=$('.sr-voice'),send=$('.sr-main');
  $('.sr-exit').hidden=!leave;
@@ -30260,10 +30285,10 @@ function touch(id){
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
  case 'kit':{
    const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. I wish I could see it from the shore.”',[leave])]]:[];
-   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);
+   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);
    const sketch=s.snackSeat?'Leo points to the seat you suggested. “I hope my lunch likes flying!”':
      s.unwrapped?'Leo smooths out the drawing on the paper beside the sandwich.':'Leo draws a wing on a little ship on the lunch bag. “I think I forgot something.”';
-   return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);
+   return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);
  }
  case 'parcel':
    if(s.unwrapped)return s.taken.string?say(s.shared?'Leo has saved the other half of the sandwich for you.':'Leo’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Leo left the blue string beside the sandwich. You could take it with you.');
@@ -31223,6 +31248,7 @@ function greet(){
  const crew=cast[mouth()],engine=host.engine;
  const person=engine.matesAt().find(m=>m.id==='worker');
  if(!crew||!person||engine.busy||READ.open)return;
+ facePart({person:true});
 
  const x=person.x+(person.x>1000?-168:168);
  paceHeld=true;
@@ -32693,6 +32719,7 @@ function inspectStars(){
    say('Star Map');
    starView=mountStarMap($('actions'),d,roomArt.dockShip,()=>{
      save();
+     if(d.filled)awardOnce('For adding up all the heat in your flight log.');
      if(!extra&&GMQRoutes.flown(d)&&!S.done.starmap)creditEngine();
      drawFurniture('survey',host.engine.roomEls.ks_survey);
    },extra||done?undefined:()=>engineCourse.count());
@@ -34696,14 +34723,14 @@ function showMoon(title,inside){
 }
 function openPortrait(){
  showMoon('Launch Bay photo','<svg role="img" aria-label="Pip beside ship number '+s.pipNumber+'" viewBox="0 0 350 200">'+
-   firstShip()+'</svg><p>“The first ship I fixed!”</p><button class="moonLeave">Leave</button>');
+   firstShip()+'</svg><p>“The first ship I fixed!”</p><button class="moonLeave">Step back</button>');
 }
 function keypad(){
  if(s.open||mouth()!=='dock')return;
  const keys=['1','2','3','4','5','6','7','8','9','Clear','0','⌫'];
  showMoon('Enter passcode','<output aria-label="Passcode"></output><p role="status"></p>'+
   '<div class="moonKeys">'+keys.map(k=>'<button'+(k==='⌫'?' aria-label="Delete digit"':'')+'>'+k+'</button>').join('')+
-  '</div><div class="moonRow"><button class="moonLeave">Leave</button><button class="unlock">Unlock</button></div>');
+  '</div><div class="moonRow"><button class="moonLeave">Step back</button><button class="unlock">Unlock</button></div>');
  const output=passDialog.querySelector('output'), status=passDialog.querySelector('[role=status]');
  let digits='',retry=false;
  const show=(message='Use three digits.')=>{
@@ -35392,6 +35419,8 @@ function present(fn){
  }else{
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
    if(panel().querySelector('.collectCircuit'))closeButton.hidden=true;
+   const exit=children.find(b=>b.tagName==='BUTTON'&&b.textContent==='Leave');
+   if(exit)exit.textContent=partingWord(msg,children.map(b=>b.textContent));
    if(!modal.open)modal.showModal();
    modal.scrollTop=0;
  }
@@ -35566,6 +35595,8 @@ const connection={
  },
  interact(p){
    rememberObject(p);
+   facePart({person:['jo','kit','bea','sal','pip','worker'].includes(p.id),
+     crate:Object.hasOwn(stock,p.id)||p.id==='pushed'});
    if(selected&&(selected==='pippass'||['pipphoto','note','locker','tools'].includes(p.id))){
      const tool=selected;
      selected=null;clearPick();tSay(tool==='wrench'?wrenchReply(p.id):'You put it back in your bag.');return true;
