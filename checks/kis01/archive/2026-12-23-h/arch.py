@@ -66,6 +66,63 @@ def straighten(picture, sides="left"):
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 
 
+def clear_line(picture, side, end=None, over_door=False):
+    """Paint out the thin panel line high on a side wall, and run its uprights up to the ceiling.
+
+    Marc, 24 December: "The 3-D depth perspective seems off with how they're drawing the
+    lines?" This line fell towards the back wall. The door tops, bands and floor all rise.
+    """
+    img = picture.convert("RGB")
+    if side == "right":
+        return ImageOps.mirror(clear_line(ImageOps.mirror(img), "left", end, over_door))
+    k = img.width / 2000
+    data = np.array(img, float)
+    line = lambda x: 138 + .2138 * x
+    ceiling = lambda x: 62 + .183 * x
+    door = (lambda x: 337.5 - .46 * x) if end is None or end < 200 else (lambda x: 2000)
+    def bridge(row, a, b):          # join both sides of a gap in one row or column
+        t = np.linspace(0, 1, b - a + 1)[:, None]
+        row[a:b + 1] = row[max(0, a - 2):a + 1].mean(0) * (1 - t) + row[b:b + 3].mean(0) * t
+    def upright(x_at, sample, top, bottom):     # copy the painter's own upright line higher
+        reach = round(9 * k)
+        off = np.arange(-reach, reach + 1.)
+        cut = []
+        for y in range(round(sample[0] * k), round(sample[1] * k)):
+            x = x_at(y / k) * k
+            strip = np.stack([np.interp(x + off, np.arange(img.width), data[y, :, c]) for c in range(3)], 1)
+            cut.append(strip / ((strip[:2].mean(0) + strip[-2:].mean(0)) / 2))
+        shade = np.mean(cut, 0)
+        for y in range(round(top * k), round(bottom * k)):
+            x = x_at(y / k) * k
+            a, b = int(x) - reach, int(x) + reach + 1
+            bridge(data[y], a, b)
+            here = np.stack([np.interp(np.arange(a, b + 1) - x, off, shade[:, c]) for c in range(3)], 1)
+            data[y, a:b + 1] *= 1 + (here - 1) * min(1, (y - top * k) / (6 * k))
+    # The first upright gets out of the way while the line goes.
+    for y in range(round(134 * k), round(168 * k)):
+        bridge(data[y], round(33 * k), round(53 * k))
+    for px in range(0, round((end or 306) * k)):
+        x = px / k
+        top, bottom = round((line(x) - 8) * k), round(min(line(x) + 8, door(x) - 1.6) * k)
+        if bottom <= top:
+            break
+        if door(x) > line(x) + 14:
+            bridge(data[:, px], top, bottom)
+        else:
+            data[top:bottom + 1, px] = data[top - 2:top + 1, px].mean(0)
+    upright(lambda y: 43, (175, 215), ceiling(43) + 2, 168)
+    if end and end > 200:           # the Shield wall's line turned a corner here
+        for y in range(round(190 * k), round((236 if over_door else 240) * k)):
+            bridge(data[y], round(296 * k), round((340 + .095 * (y / k - 225)) * k))
+        if not over_door:
+            upright(lambda y: 330 + .095 * (y - 225), (250, 330), ceiling(320) + 2, 240)
+    return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
+
+
+# Walls whose panel line goes: (side, where it stops if a doorway doesn't end it, whether it bends down to a door).
+LINES = {"breakfast": [("left", None), ("right", 134)], "F1": [("left", None), ("right", None)],
+         "G1": [("left", 304), ("right", 304, True)], "H1": [("left", None), ("right", None)], "H2": [("left", None)]}
+
 # Which side doorways each finished painting has. J1 (right) and K1 (left) come with their rooms.
 ROOMS = {"breakfast": "both", "F1": "both", "G1": "right", "H1": "both", "H2": "left", "H3": "left"}
 
@@ -80,5 +137,8 @@ if __name__ == "__main__":
         found = re.search(r'["\s,{]' + name + r'"?:\s*"data:image/\w+;base64,([^"]+)"', html)
         source = BytesIO(base64.b64decode(found[1])) if found else here / "textures" / f"{name}.webp"
         out = here / "doorways" / f"{name}.webp"
-        straighten(Image.open(source), side).save(out, quality=88, method=6)
+        done = straighten(Image.open(source), side)
+        for wall in LINES.get(name, []):
+            done = clear_line(done, *wall)
+        done.save(out, quality=88, method=6)
         print(name, side, out.stat().st_size)

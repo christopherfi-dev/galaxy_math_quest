@@ -58,8 +58,9 @@ def on_wall(prop, at, size, wall, left, right, top, bottom):
     return f'.fixture[data-prop="{prop}"] {{transform-origin:0 0; transform:matrix3d({cells})}}'
 
 
-# Shield Bay's left wall: the panel line above, and the top of the green band.
-SHIELD_WALL = ((138, .2138), (720, -.972), (0, .075))
+# Shield Bay's left wall: a line that rises a little, as the wall does between the ceiling
+# and the height of the door tops, and the top of the green band.
+SHIELD_WALL = ((198, -.125), (720, -.972), (0, .075))
 
 
 def apply(html: str) -> str:
@@ -85,7 +86,7 @@ def apply(html: str) -> str:
 
     # Dining Hall: the picture hangs on clear wall. The note is pinned to the counter.
     patch("place('photo',1349,212,158,158,374,shade(85,49,5)+art('photo',s));",
-          "place('photo',1413,232,114,114,374,'<rect x=\"3\" y=\"17\" width=\"98\" height=\"73\" fill=\"#10233d\" opacity=\".3\"/>'+art('photo',s));")
+          "place('photo',1415,238,103,103,374,'<rect x=\"3\" y=\"17\" width=\"98\" height=\"73\" fill=\"#10233d\" opacity=\".3\"/>'+art('photo',s));")
     patch("sprite('tray','Toast',1455,803,78,907,shade(64,48,34,.23));",
           "place('tray',1464,769,60,34,907,shade(66,48,34,.23)+image('Toast'));")
     patch("place('note',1018,350,166,119,465,paper);", "place('note',1043,368,108,78,465,paper);")
@@ -107,8 +108,8 @@ def apply(html: str) -> str:
     start = html.index("function shieldCase(){")
     html = html[:start] + BOARD + html[html.index("function drawFurniture(", start):]
     start = html.index('.fixture[data-prop="poster"] {')
-    html = html[:start] + on_wall("poster", (299, 206), (106, 148), SHIELD_WALL, 294, 388, .06, .72) + "\n" + \
-        on_wall("shield-display", (0, 0), (420, 420), SHIELD_WALL, 22, 266, .1, .86) + html[html.index("}", start) + 1:]
+    html = html[:start] + on_wall("poster", (299, 206), (106, 148), (*SHIELD_WALL[:2], (.06, .075)), 294, 388, .12, .74) + "\n" + \
+        on_wall("shield-display", (0, 0), (420, 420), SHIELD_WALL, 22, 266, 0, .84) + html[html.index("}", start) + 1:]
     # The poster is rolled up above the switch.
     start = html.index("     const fold='<svg width=\"100\" height=\"23\"")
     end = html.index("     const rocker=", start)
@@ -161,20 +162,22 @@ def apply(html: str) -> str:
     # The seats stand there all the time. Closed, the curtain hides all but their feet.
     end = html.index("     place(key,x,y,w,h,y+h,(s.curtain?scene:'')", start)
     patch("(s.curtain?scene:'')+stamp(s.curtain?'G6_5':'G6_4',0,0,100,100,w/h));", "scene+(s.curtain?stamp('G6_5',0,0,100,100,w/h):'<g transform=\"translate(0 9.350) scale(1 .9065)\">'+stamp('G6_4',0,0,100,100,w/h)+'</g>'));")
-    html = html[:start] + """     const scene='<rect x="22" y="22" width="55" height="42" fill="#10233d" opacity=".3"/>'+
-       '<rect x="21" y="20" width="55" height="42" fill="#fff7e2" stroke="#4a3a3c" stroke-width=".8"/>'+
-       '<svg x="23.500" y="22.500" width="50" height="37" viewBox="886 119 142 116" preserveAspectRatio="xMidYMid slice"><image href="'+roomArt.F1+'" width="2000" height="1125"/></svg>'+
+    html = html[:start] + """     const scene='<rect x="22" y="25" width="55" height="39" fill="#10233d" opacity=".3"/>'+
+       '<rect x="21" y="23" width="55" height="39" fill="#fff7e2" stroke="#4a3a3c" stroke-width=".8"/>'+
+       '<svg x="23.500" y="25.500" width="50" height="34" viewBox="886 119 142 116" preserveAspectRatio="xMidYMid slice"><image href="'+roomArt.F1+'" width="2000" height="1125"/></svg>'+
        '<ellipse cx="50" cy="104" rx="37" ry="3" fill="#0a2036" opacity=".4"/>'+
        stamp('A3_1',15,54,34,51,w/h)+stamp('A3_1',50,54,34,51,w/h)+stamp('A3_3',22,69,19,16,w/h);
 """ + html[end:]
 
     # Only the corner of the old photo shows beside the curtain, just as the words say.
     patch("""place(key,x,y,w,h,510,'<g transform="rotate(6 50 50)">'+albumStill('B3')+'</g>');""",
-          """place(key,1420,300,110,80,440,albumStill('B3')+'<path d="M88 4L101 16L96 24L82 11Z" fill="#f6e7a8" opacity=".85"/>');""")
+          """place(key,1410,300,110,80,440,albumStill('B3')+'<path d="M88 4L101 16L96 24L82 11Z" fill="#f6e7a8" opacity=".85"/>');""")
 
     # Observatory: both prints stand on the desk and lean on the wall.
     patch("place('survey-print-'+i,x,312,62,42,446+i,", "place('survey-print-'+i,x,330,62,42,446+i,")
     patch('<ellipse cx="50" cy="100" rx="51" ry="4" fill="#10233d" opacity=".45"/>\'+art(photo,s));', '<ellipse cx="50" cy="84" rx="48" ry="5" fill="#10233d" opacity=".45"/>\'+art(photo,s));')
+    # The Dock's vent stays clear of the corner.
+    patch("place('dockvent',458,104,142,88,406,", "place('dockvent',468,104,142,88,406,")
     # The opened lunch lies on the desk with its string beside it.
     patch("     const person=key==='kit';\n", "     const person=key==='kit';\n     if(key==='parcel'&&s.unwrapped){openLunch(place,x,y,w,h);continue}\n")
     # The hatch keeps its shape when its cover swings up.
@@ -245,8 +248,8 @@ function wallHatch(place){
  }else{
    inside+=quad(.09,.07,.91,.93,'#7f95a7','#3a4a5e',1.6);
    for(let i=0;i<5;++i)inside+=quad(.16,.13+i*.088,.84,.18+i*.088,'#1b2c3f','#3a4a5e',1.2);
-   inside+='<path d="M'+[at(.17,.6),at(.47,.57),at(.5,.84),at(.4,.89),at(.2,.86)].join('L')+'Z" fill="#fff3dc" stroke="#5b4b45" stroke-width="1.500" stroke-linejoin="round"/>'+
-     '<path d="M'+at(.5,.84)+'L'+at(.41,.8)+'L'+at(.4,.89)+'Z" fill="#dcc7a4" stroke="#5b4b45" stroke-width="1.200" stroke-linejoin="round"/>'+
+   inside+='<path d="M'+[at(.17,.6),at(.47,.57),at(.5,.82),at(.4,.87),at(.2,.86)].join('L')+'Z" fill="#fff3dc" stroke="#5b4b45" stroke-width="1.500" stroke-linejoin="round"/>'+
+     '<path d="M'+at(.5,.82)+'L'+at(.41,.78)+'L'+at(.4,.87)+'Z" fill="#dcc7a4" stroke="#5b4b45" stroke-width="1.200" stroke-linejoin="round"/>'+
      quad(.62,.62,.8,.86,'#566c80','#26364b',1.5)+quad(.66,.65,.76,.83,'#f3b93c','#6b4a16',1.6)+
      '<path d="M'+at(.68,.67)+'L'+at(.68,.8)+'" stroke="#ffe28d" stroke-width="2.200" stroke-linecap="round"/>';
  }
