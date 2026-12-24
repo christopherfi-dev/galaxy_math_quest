@@ -508,3 +508,11 @@ On a picture of Launch Bay: “The bottom picture. Left door doesn't align with 
 On the shield pictures and the poster: “The 3-D depth perspective seems off with how they're drawing the lines? And how everything is angled on the wall?” “Check all of the things on the walls”. Then, on the first fix: “should not the bottom lines of these pictures and light switch, be parallel to the lines directly below them that is showing the angle of the wall … And did you not disappear into a single point of the distance, which is also what I learned when I was drawing in grade 4.” Everything on the side walls now aims at one point. Then Kaem said, through Marc: “The problem is the ceiling. It goes zig zag. So the line where the wall meets the ceiling?” and Marc asked: “Arrival bay doors still seem off? Why? The top part.” Both were the same fault, and both are fixed. The checker had missed it. Measuring every wall is now one of its steps.
 
 [The look checker](../../../.claude/agents/look-checker.md) looks at every room before he sees it, before and after things are used. [What it found and what changed](../archive/2026-12-23-h/README.md#how-things-line-up).
+
+## Launch Bay · 24 December 2026
+
+“Do launch bay”.
+
+On a picture of it: “Why is the left door off? Is it not? Is it just me?” “The top left corner of the door looked weird”. It wasn’t just him. [The outer frame was redrawn](../archive/2026-12-23-h/README.md#doorway-frames).
+
+On Pip’s photo: “Is there a way to make the picture smaller and on a wall somewhere. It's dumb to have it in the middle of the room. We shoud be balancing light real life logical with this game.” It’s small enough because “we zoom in on it when we click on it”. Ask this of every object in the rooms still to come: is this where it would really be?

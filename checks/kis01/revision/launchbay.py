@@ -1,10 +1,10 @@
-"""Fit Launch Bay to Marc's H2 painting, with the desk, cannons and easel from H4 and the door from H5."""
+"""Fit Launch Bay to Marc's H2 painting, with the desk and cannons from H4 and the door from H5."""
 from pathlib import Path
 import base64, json
 
 ART = Path(__file__).resolve().parent.parent / "archive/2026-12-23-h/textures"
 ROOM = ART.parent / "doorways/H2.webp"
-USED = ("H2", "H4_3", "H4_4", "H4_5", "H5_5", "Door_shut", "Door_open", "Shelf")
+USED = ("H2", "H4_4", "H4_5", "H5_5", "Door_shut", "Door_open", "Shelf")
 
 
 def pictures():
@@ -44,9 +44,8 @@ def apply(html: str) -> str:
           "   drones:[1186,314,300,220,1112,592],door:[1642,265,235,348,1535,660]},")
     patch("""   box:[463,630,797,880],stand:[926,798],face:'left',text:'A picture on a stand.'});
  launch.blocks.push([[494,801],[774,801],[774,884],[494,884]]);
- launch.furniture.push([494,801,774,884]);""", """   box:[465,640,785,930],stand:[880,806],face:'left',text:'A picture on a stand.'});
- launch.blocks.push([[500,858],[750,858],[750,930],[500,930]]);
- launch.furniture.push([500,858,750,930]);""")
+ launch.furniture.push([494,801,774,884]);""", """   box:[464,86,602,214],stand:[520,540],face:'back',text:'A framed picture on the wall.'});""")
+    patch(" // An easel clear of the landing, desk and Southern doorway.\n", " // Marc, 24 December: \"make the picture smaller and on a wall somewhere\".\n")
     patch("""   box:[1220,573,1610,881],stand:[1158,758],face:'right',text:'Training screen'});
  bay.blocks.push([[1238,785],[1590,785],[1590,882],[1238,882]]);
  bay.furniture.push([1238,785,1590,882]);""", """   box:[1212,632,1524,900],stand:[1140,790],face:'right',text:'Training screen'});
@@ -67,19 +66,19 @@ def apply(html: str) -> str:
    const [c,d]=shape[(i+1)%shape.length];
    return (c-a)*(y-b)>=(d-b)*(x-a);
  });
- const arch=[[48,371],[68,309],[330,158],[395,185],[412,560],[196,891],[50,833]],
+ const arch=[[46,371],[66,305],[335,146],[392,168],[424,540],[412,560],[196,891],[105,951],[50,951]],
    blue=[[1625,186],[1850,325],[1850,891],[1611,586]];
  const west=find('launch_survey');
- west.box=[48,158,412,891];
+ west.box=[46,146,424,951];
  west.hit=(x,y)=>inside(arch,x,y);
  find('launch_club').hit=(x,y)=>inside(blue,x,y);
- // An older save may have boots or a dropped item where a wall, the picture
- // or the battle screen stands now. Step them out, level with where they were.
+ // An older save may have boots or a dropped item where a wall or the
+ // battle screen stands now. Step them out, level with where they were.
  plan.layout=9;
  bay.formerFloor=[1,2,3,4,5,6,7,8].flatMap(from=>{
    const strips=[[770,440,975,552,870,585],[1160,440,1510,560,1330,592],[1510,440,2000,560,1490,588],[0,0,2000,484,1000,560],[0,906,488,1125,400,880],[480,906,860,1125,820,880],
      [1140,906,1226,1125,1150,880],[1226,906,2000,1125,1590,870],
-     [462,832,788,910,440,870],[1192,800,1540,910,1176,870]];
+     [1192,800,1540,910,1176,870]];
    for(let y=484;y<906;y+=30){
      const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(500,y+15));
      strips.push([0,y,edge+34,y+30,edge+80,floor],[1966-edge,y,2000,y+30,1920-edge,floor]);
@@ -121,11 +120,16 @@ function practiceCannons(place,x,y,w,h){
    '<path d="M28 236Q58 222 88 236V244Q58 254 28 244Z" fill="#46658f" stroke="#1d2c44" stroke-width="3"/>'+
    target(40)+target(122)+'</svg>');
 }
-function photoStand(place){
- place('pipphoto',465,640,320,290,929,'<ellipse cx="51" cy="95" rx="38" ry="4" fill="#0a2036" opacity=".4"/>'+stamp('H4_3',0,0,100,100,320/290)+
-   '<svg width="100" height="100" viewBox="0 0 446 448" preserveAspectRatio="none">'+
-   '<defs><clipPath id="shipMount"><path d="M66 101L388 106L379 312L56 296Z"/></clipPath></defs><g clip-path="url(#shipMount)">'+
-   onGlass(3.33,.05,-.1,2.13,66,100,'<svg width="100" height="100" viewBox="10 10 330 180" preserveAspectRatio="none">'+firstShip()+'</svg>')+'</g></svg>');
+function wallPhoto(place){
+ // Pip's framed photo hangs above the radio. A tap opens it big enough to read.
+ place('pipphoto',474,112,118,86,30,'<svg width="100" height="100" viewBox="0 0 354 258" preserveAspectRatio="none" overflow="visible">'+
+   '<rect x="8" y="14" width="346" height="250" rx="12" fill="#5c6470" opacity=".34"/>'+
+   '<rect x="4" y="4" width="346" height="250" rx="11" fill="#c3cbd4" stroke="#1d2c44" stroke-width="8"/>'+
+   '<rect x="24" y="24" width="306" height="210" rx="3" fill="#fff3da" stroke="#1d2c44" stroke-width="5"/>'+
+   '<svg x="40" y="40" width="274" height="178" viewBox="14 24 322 164" preserveAspectRatio="none">'+firstShip()+'</svg>'+
+   '<rect x="40" y="40" width="274" height="178" fill="none" stroke="#1d2c44" stroke-width="4"/>'+
+   [[4,4,0],[350,4,90],[350,254,180],[4,254,270]].map(([x,y,r])=>'<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 52V11Q0 0 11 0H52V22H22V52Z" fill="#d9a64e" stroke="#1d2c44" stroke-width="6" stroke-linejoin="round"/>').join('')+
+   '</svg>');
 }
 function trainingScreen(place){""")
 
@@ -145,7 +149,7 @@ function trainingScreen(place){""")
 
     start = html.index("   const feet='<ellipse cx=\"50\" cy=\"96\" rx=\"55\" ry=\"6\"")
     end = html.index("\n }", start)
-    html = html[:start] + "   photoStand(place);" + html[end:]
+    html = html[:start] + "   wallPhoto(place);" + html[end:]
 
     patch("   case 'stack':return true;", """   case 'radio':radioShelf(place,x,y,w,h);return true;
    case 'console':flightDeskArt(place,x,y,w,h);return true;
