@@ -71,3 +71,21 @@ Limits: this was a Chromium browser set to iPad and phone sizes, not a real iPad
 ## Noticed and saved for later
 
 On the [roadmap](../../ROADMAP.md#noticed-while-fitting-survey). None is new work until Marc says so.
+
+## Launch Bay
+
+Marc said “Ok. Do it” on 24 December: fit the picture now, and keep it off his link until he has played the jar and finished the Observatory. It is in [launchbay.py](../../revision/launchbay.py). The ordinary build leaves it out. Build it with `python3 -B build.py --next launchbay --out FOLDER`.
+
+[door.py](door.py) tilts the flat H5 door onto the right wall, shut and open. Its lower corners stand on the line where the wall meets the floor.
+
+| Before | Now |
+| --- | --- |
+| Flat blue drawing, two shut doors and arrows | H2 painting. The cadet walks through the open arch |
+| Radio nearly as tall as the cadet, over the window | Radio on the end of the station’s counter |
+| Flight desk floating in front of the window | H4 flight desk on the floor. Same star, slot and small light |
+| Cannon screen floating in front of the window | H4 cannon control on the floor. It points at two targets on a post. Same yellow play button, green tick and gold stars |
+| Photo on thin wooden legs | H4 easel. Same photo and number |
+| Flat battle screen | H5 frame on two feet. Same words and cards |
+| Cup drawn on a sliding door | H5 blue door with a cup, handle and keyhole. It opens onto a dark passage and shows no trophies |
+
+No words, maths, card or secret changed. The window has no words yet. Any new ones need Marc’s yes.
