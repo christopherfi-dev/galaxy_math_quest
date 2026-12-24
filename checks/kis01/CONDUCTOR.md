@@ -4,7 +4,7 @@
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). Don’t start one until Marc says so.
 
-**Now · The Observatory (once Survey) is waiting for Marc.** It has [five Star Map flights, a nebula in the window, name tags and Leo, who was Kit](archive/2026-12-23-h/README.md#after-marcs-replies). [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=667a42d3) · [Pictures, changes and checks](archive/2026-12-23-h/README.md). Marc’s H pictures arrived on 23 December and all three rooms match their plans. Don’t start Launch until he replies. J and K have not arrived. Marc allowed one new test page, `docs/kis-dev/rooms/`, with its own saves. Change nothing else on the Pages branch.
+**Now · The Observatory (once Survey) is waiting for Marc.** It has [five Star Map flights, a nebula in the window, name tags and Leo, who was Kit](archive/2026-12-23-h/README.md#after-marcs-replies). [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=27aff9ae) · [Pictures, changes and checks](archive/2026-12-23-h/README.md). Marc’s H pictures arrived on 23 December and all three rooms match their plans. Don’t start Launch until he replies. J and K have not arrived. Marc allowed one new test page, `docs/kis-dev/rooms/`, with its own saves. Change nothing else on the Pages branch.
 
 **For Launch** · Use H2. Tilt the flat trophy door (H5_1 closed, H5_2 open) onto the right wall in code. Its frame corners go to (1640,215), (1880,335), (1880,868) and (1640,560) in the 2000 × 1125 room. **For Trophy** · Use H3.
 
