@@ -6,7 +6,8 @@ and door sills meet near (1000, -200). The Old Store's side window and the Dinin
 plant box didn't. The window is now the Dining Hall's own window frame, seen from the side.
 """
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from scipy import ndimage
 
 FAR = (1000, -200)
 
@@ -37,7 +38,6 @@ def lay(flat, quad, size):
 
 def calm(data, xs, top, bottom, k):
     """The two joined edges, smoothed sideways, so no fine stripes show."""
-    from scipy import ndimage
     rows, cols = {}, range(round(xs[0] * k), round(xs[1] * k))
     for name, edge, step in (("a", top, -1), ("b", bottom, 1)):
         rows[name] = np.array([data[round(edge(px / k) * k) + step * 1, px] for px in cols])
@@ -96,6 +96,41 @@ def hang(img, flat, quad, k):
         img.paste(done, (0, 0), done)
 
 
+def aim_tops(picture, sides="left", framed=True):
+    """Lift the far end of a side doorway's top, so its edges run to the far point.
+
+    Marc, 24 December: "Arrival bay doors still seem off? Why? The top part." The painted
+    tops were 3 to 6 degrees too flat. Everything moves straight up, so the posts stay put.
+    `framed` doors have the second, wider frame round them.
+    """
+    img = picture.convert("RGB")
+    if sides == "both":
+        return aim_tops(aim_tops(img, "left", framed), "right", framed)
+    if sides == "right":
+        return ImageOps.mirror(aim_tops(ImageOps.mirror(img), "left", framed))
+    k = img.width / 2000
+    data = np.array(img, float)
+    end = 323                                       # the far corner of the doorway
+    ys, xs = np.mgrid[round(100 * k):round(560 * k), 0:round(440 * k)] / k
+    # Four painted lines: outer frame, blue panel, door frame, opening. Each is `deep` below the first.
+    deep, near, lift = ([-70, 0, 26, 52, 100, 150, 250], [100, 100, 115, 130, 168, 168, 168], [0, 9.9, 8.5, 10, 15, 13, 0])
+    if not framed:
+        lift = [0, 0, 6, 10, 15, 13, 0]
+        near = [130, 130, 130, 130, 168, 168, 168]
+    first = 303 - .515 * (np.minimum(xs, end) - 100)
+    side = (390 + .09 * (ys - 280)) if framed else (372 + .11 * (ys - 290))      # the far post's outer edge
+    own = np.clip((side + 5 - xs) / 3, 0, 1)
+    src = ys.copy()
+    for _ in range(6):
+        v = src - first
+        x0 = np.interp(v, deep, near)
+        src = ys + np.interp(v, deep, lift) * np.clip((xs - x0) / (end - x0), 0, 1) * own
+    top = round(100 * k)
+    for c in range(3):
+        data[top:top + ys.shape[0], :ys.shape[1], c] = ndimage.map_coordinates(data[..., c], [src * k, xs * k], order=1, mode="nearest")
+    return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
+
+
 def ceiling(x):
     return 62 + .183 * (2000 - x)
 
@@ -110,6 +145,7 @@ def store(picture, dining):
     for y in range(round(245 * k), round(260 * k)):     # the end of the old panel line, by the other post
         data[y, round(1617 * k):round(1626 * k)] = data[y - round(16 * k), round(1624 * k):round(1628 * k)].mean(0)
     img = Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
+    img = raise_walls(img, store=True)
     hang(img, window(dining), corners(1660, 1884, 145, 288, lean=-.06), k)
     return img
 
@@ -154,9 +190,63 @@ def dining_hall(picture):
     arch = lambda x: 183 + .487 * (x - 1672)
     wash(data, (1694, 1876), lambda x: ceiling(x) + 13, lambda x: min(arch(x) - 8, 260), k)
     img = Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
-    # The doorway's top is right below, so this follows the same slope.
-    hang(img, box(k), corners(1738, 1894, 128, 204, far=(1000, -128)), k)
+    img = raise_walls(aim_tops(img, "both"))
+    hang(img, box(k), corners(1738, 1890, 112, 183, lean=-.05), k)
     return img
+
+
+def raise_walls(picture, sides="both", store=False, beam=508):
+    """Carry the side walls straight up past the top of the picture.
+
+    Kaem, 24 December: "The problem is the ceiling. It goes zig zag." The far point is above
+    the picture, so we look down into the room. The painted ceiling was seen from below. Its
+    edge ran down to the back and jumped up at the corner. A wall's top edge would have to run
+    to the far point too, so from here the walls simply leave the picture. The blue beam stays
+    on the back wall and ends at the corner.
+    """
+    img = picture.convert("RGB")
+    if sides == "both":
+        return raise_walls(raise_walls(img, "left", store, beam), "right", store, beam)
+    if sides == "right":
+        return ImageOps.mirror(raise_walls(ImageOps.mirror(img), "left", store, beam))
+    k = img.width / 2000
+    data = np.array(img, float)
+    old = data.copy()
+    edge = lambda x: min(62 + .183 * x, 135 if x < 399 else 135 - .42 * (x - 399))    # the painted ceiling's lower edge
+    corner = lambda y: 455.3 + .083 * (y - 118)                                        # where the two walls meet
+    # The beam (or the Dock's roof window) runs on to the corner. `beam` is where it's plain.
+    for y in range(0, round(168 * k)):
+        c, end = round(corner(y / k) * k), round((beam if y / k < 74 else 508) * k)
+        t = np.clip((168 - y / k) / 44, 0, 1)
+        data[y, c:end] = old[y, end:end + round(12 * k)].mean(0) * t + data[y, c:end] * (1 - t)
+    # Each upright strip of wall carries on up, leaning as the seams lean.
+    # The Store has posts, with a rivet near the top of each, so its strips start lower.
+    skip = 36 if store else 17
+    lean = lambda x: np.interp(x, *(([10, 307, 380, 400, 458], [.07, .074, .055, .063, .083]) if store else
+                                    ([43, 322, 398, 458], [0, .1, .063, .083])))
+    wide = round(470 * k)
+    for y in range(0, round((135 + skip) * k)):
+        c = corner(y / k)
+        for px in range(0, min(wide, round(c * k))):
+            x = px / k
+            low = edge(x) + skip
+            if y / k >= low:
+                continue
+            low = edge(x + lean(x) * (low - y / k)) + skip
+            at = (x + lean(x) * (low - y / k)) * k
+            a = int(at)
+            f = at - a
+            rows = slice(round(low * k), round((low + 5) * k))
+            data[y, px] = (old[rows, a] * (1 - f) + old[rows, min(a + 1, img.width - 1)] * f).mean(0)
+    # A little shade towards the top, and the corner line carried up.
+    for y in range(0, round(168 * k)):
+        c = corner(y / k) * k
+        shade = 1 - .10 * max(0, 1 - y / (121 * k))
+        data[y, :round(c)] *= shade
+        for px in range(round(c - 3 * k), round(c + 3 * k) + 1):
+            t = np.clip(1.6 - abs(px - c) / k, 0, 1) * .95
+            data[y, px] = data[y, px] * (1 - t) + np.array([62, 76, 92.]) * t
+    return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 
 
 if __name__ == "__main__":

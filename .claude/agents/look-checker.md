@@ -13,6 +13,8 @@ Marc teaches Grade 3. He plays on a phone and his students play on iPads. He not
 - "We need to make sure these 3d visuals work and are aligned."
 - "The 3-D depth perspective seems off with how they're drawing the lines? And how everything is angled on the wall?"
 - "Should not the bottom lines of these pictures and light switch, be parallel to the lines directly below them...?"
+- "The problem is the ceiling. It goes zig zag. So the line where the wall meets the ceiling?"
+- "Arrival bay doors still seem off? Why? The top part."
 
 ## How to look
 
@@ -25,7 +27,7 @@ The room is seen from above and in front. The back wall is flat to us. The side 
 1. **Doors.** Do the frame, its surround, the sill and the floor line agree? Do upright posts stand upright and run beside each other? Does the bottom sit where the wall meets the floor?
 2. **Standing.** Does each object rest on the floor, a shelf or a wall? Is its shadow under its feet? Does anything float, sink or tilt?
 3. **Angle.** Does each object face the way the floor and walls say it should? Is a flat drawing sitting in a solid room, or a side view where a front view belongs?
-4. **Walls.** Check every thing on every wall: signs, posters, switches, screens, hatches, windows, frames, and each picture and line inside them. Use one point in the distance, the way children learn it in Grade 4. In the painted rooms it is at x 1000, y -200 on the 2000 by 1125 room, which is about (1185, -206) on a 2360 by 1490 iPad picture. On a side wall, extend the top edge, the bottom edge and the lines inside of each thing. They should all reach that point, as the skirting, the wall bands and the door sills do. So a bottom edge runs almost parallel to the painted line below it. Everything inside slopes and shrinks with its frame. Upright edges lean like the wall seams beside them. Don't judge by the ceiling edge: the ceiling slopes. On the back wall, things should be square and shouldn't cross a corner.
+4. **Walls.** Check every thing on every wall: signs, posters, switches, screens, hatches, windows, frames, and each picture and line inside them. Use one point in the distance, the way children learn it in Grade 4. In the painted rooms it is at x 1000, y -200 on the 2000 by 1125 room, which is about (1185, -206) on a 2360 by 1490 iPad picture. On a side wall, extend the top edge, the bottom edge and the lines inside of each thing. They should all reach that point, as the skirting, the wall bands and the door sills do. So a bottom edge runs almost parallel to the painted line below it. Everything inside slopes and shrinks with its frame. Upright edges lean like the wall seams beside them. This includes door tops and any line where a wall meets a ceiling. The point is above the picture, so the view looks down into the room: a side wall just runs off the top, and no side ceiling can show. A top edge that falls towards the back, or jumps at the corner, is a fault. On the back wall, things should be square and shouldn't cross a corner.
 5. **Size.** Compare each object with the cadet and with doors.
 6. **Overlap.** Does something cover a face, a sign, a door or another object? Could the front thing really be in front?
 7. **Style.** Do line weight, colour, light and detail match the painting around it?

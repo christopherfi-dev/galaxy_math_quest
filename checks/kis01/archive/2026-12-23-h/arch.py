@@ -144,6 +144,8 @@ if __name__ == "__main__":
         if name == "breakfast":
             done = hang.dining_hall(done)
             hall = Image.open(source).convert("RGB")
+        else:
+            done = hang.raise_walls(hang.aim_tops(done, side, framed=name != "G1"), beam=536 if name == "F1" else 508)
         done.save(out, quality=88, method=6)
         print(name, side, out.stat().st_size)
     found = re.search(r'["\s,{]G3"?:\s*"data:image/\w+;base64,([^"]+)"', html)

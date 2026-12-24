@@ -34,7 +34,7 @@ def apply(html: str) -> str:
     # The cadet walks through the middle of each painted sill.
     patch("function sill(room,dir){", """function sill(room,dir){
  if(room==='launch'&&dir==='west')return [doors.west[0],[442,680],[640,628],'left'];
- if(room==='launch'&&dir==='east')return [[1606,200,1855,896],[1580,742],[1480,610],'right'];""")
+ if(room==='launch'&&dir==='east')return [[1606,181,1855,896],[1580,742],[1480,610],'right'];""")
 
     # Each thing stands on the floor or a counter, in scale with the cadet.
     # The cadet stops beside it, so a child sees it change.
@@ -141,7 +141,7 @@ function trainingScreen(place){""")
   '<text x="50" y="22" fill="'+gold+'" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="15">BATTLE</text>'+
   card(16,-12,'#63e4fa')+card(60,12,'#ff8e78')+
   '<path d="M54 27L43 43H50L46 56L58 38H51Z" fill="#ffdf84"/></svg>');
- place('door',1606,200,249,696,3,'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt[s.unlocked?'Door_open':'Door_shut']+'"/>');""" + html[end:]
+ place('door',1606,181,249,715,3,'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt[s.unlocked?'Door_open':'Door_shut']+'"/>');""" + html[end:]
 
     start = html.index("   const feet='<ellipse cx=\"50\" cy=\"96\" rx=\"55\" ry=\"6\"")
     end = html.index("\n }", start)
