@@ -90,7 +90,7 @@ def apply(html: str) -> str:
 const onGlass=(a,b,c,d,e,f,inside)=>'<g transform="matrix('+[a,b,c,d,e,f].join(' ')+')">'+inside+'</g>';
 const starShape='M0 -22L6 -8L21 -7L10 4L14 20L0 12L-14 20L-10 4L-21 -7L-6 -8Z';
 function radioShelf(place,x,y,w,h){
- place('radio-shelf',498,350,238,106,445,'<ellipse cx="50" cy="97" rx="50" ry="5" fill="#10233d" opacity=".34"/>'+
+ place('radio-shelf',498,350,245,106,445,'<ellipse cx="50" cy="97" rx="50" ry="5" fill="#10233d" opacity=".34"/>'+
    '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Shelf+'"/>');
  place('radio',x,y,w,h,446,'<ellipse cx="50" cy="97" rx="48" ry="4" fill="#10233d" opacity=".4"/>'+stamp('C5_2',0,0,100,100,w/h));
 }
@@ -109,7 +109,7 @@ function practiceCannons(place,x,y,w,h){
    '<svg width="100" height="100" viewBox="0 0 406 448" preserveAspectRatio="none">'+
    onGlass(1.78,-.26,.42,1.09,110,206,ready?
      '<path d="M27 46L46 72L76 22" stroke="#76ffe3" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none"/>':
-     '<g class="rangePlay"><ellipse cx="50" cy="50" rx="25" ry="39" fill="#ffdb6e" stroke="#fff3c7" stroke-width="3"/><path d="M43 29L64 50L43 71Z" fill="#153350" stroke="#153350" stroke-width="4" stroke-linejoin="round"/></g>')+
+     '<g class="rangePlay"><ellipse cx="50" cy="47" rx="22" ry="34" fill="#ffdb6e" stroke="#fff3c7" stroke-width="3"/><path d="M44 29L62 47L44 65Z" fill="#153350" stroke="#153350" stroke-width="4" stroke-linejoin="round"/></g>')+
    '</svg>');
  const target=cy=>'<g transform="translate(46 '+cy+')"><ellipse cx="7" rx="25" ry="34" fill="#8a9fb4" stroke="#1d2c44" stroke-width="3"/>'+
    [['#e04a52',25,34],['#fff4dd',17.5,24],['#e04a52',10,14]].map(([c,a,b],i)=>'<ellipse rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke="#1d2c44" stroke-width="'+(i?0:3)+'"/>').join('')+
@@ -120,16 +120,18 @@ function practiceCannons(place,x,y,w,h){
    '<path d="M28 236Q58 222 88 236V244Q58 254 28 244Z" fill="#46658f" stroke="#1d2c44" stroke-width="3"/>'+
    target(40)+target(122)+'</svg>');
 }
+// Pip's photo in its frame. The same frame shows on the wall and close up.
+function framedShip(){
+ return '<rect x="8" y="14" width="346" height="211" rx="12" fill="#5c6470" opacity=".34"/>'+
+   '<rect x="4" y="4" width="346" height="211" rx="11" fill="#c3cbd4" stroke="#1d2c44" stroke-width="8"/>'+
+   '<rect x="24" y="24" width="306" height="171" rx="3" fill="#fff3da" stroke="#1d2c44" stroke-width="5"/>'+
+   '<svg x="40" y="40" width="274" height="139" viewBox="14 25 322 163.4">'+firstShip()+'</svg>'+
+   '<rect x="40" y="40" width="274" height="139" fill="none" stroke="#1d2c44" stroke-width="4"/>'+
+   [[4,4,0],[350,4,90],[350,215,180],[4,215,270]].map(([x,y,r])=>'<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 52V11Q0 0 11 0H52V22H22V52Z" fill="#d9a64e" stroke="#1d2c44" stroke-width="6" stroke-linejoin="round"/>').join('');
+}
 function wallPhoto(place){
- // Pip's framed photo hangs above the radio. A tap opens it big enough to read.
- place('pipphoto',474,112,118,86,30,'<svg width="100" height="100" viewBox="0 0 354 258" preserveAspectRatio="none" overflow="visible">'+
-   '<rect x="8" y="14" width="346" height="250" rx="12" fill="#5c6470" opacity=".34"/>'+
-   '<rect x="4" y="4" width="346" height="250" rx="11" fill="#c3cbd4" stroke="#1d2c44" stroke-width="8"/>'+
-   '<rect x="24" y="24" width="306" height="210" rx="3" fill="#fff3da" stroke="#1d2c44" stroke-width="5"/>'+
-   '<svg x="40" y="40" width="274" height="178" viewBox="14 24 322 164" preserveAspectRatio="none">'+firstShip()+'</svg>'+
-   '<rect x="40" y="40" width="274" height="178" fill="none" stroke="#1d2c44" stroke-width="4"/>'+
-   [[4,4,0],[350,4,90],[350,254,180],[4,254,270]].map(([x,y,r])=>'<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 52V11Q0 0 11 0H52V22H22V52Z" fill="#d9a64e" stroke="#1d2c44" stroke-width="6" stroke-linejoin="round"/>').join('')+
-   '</svg>');
+ // It hangs above the radio. A tap opens it big enough to read.
+ place('pipphoto',474,116,118,73,30,'<svg width="100" height="100" viewBox="0 0 354 219" preserveAspectRatio="none" overflow="visible">'+framedShip()+'</svg>');
 }
 function trainingScreen(place){""")
 
@@ -155,6 +157,10 @@ function trainingScreen(place){""")
    case 'console':flightDeskArt(place,x,y,w,h);return true;
    case 'drones':practiceCannons(place,x,y,w,h);return true;
    case 'stack':return true;""")
+
+    patch("""viewBox="0 0 350 200">'+
+   firstShip()+'</svg><p>“The first ship I fixed!”""", """viewBox="0 0 356 225">'+
+   framedShip()+'</svg><p>“The first ship I fixed!”""")
 
     marker = "// All supply crates use the same closed C5 sprite."
     patch(marker, "/*LAUNCH-PICTURES*/" + marker)

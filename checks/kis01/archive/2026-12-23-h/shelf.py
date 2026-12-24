@@ -17,6 +17,27 @@ def join(a, b, blend=45):
 
 # Both ends keep their own edges, and the drawer keeps its handle in the middle.
 short = join(join(long[:, :150], long[:, 215:535]), long[:, 1290:])
+
+# It stands left of the middle of the room, so both ends of its top lean to the right, towards
+# the far point. The counter it was cut from stood in the middle, and its ends leaned inwards.
+TOP, WIDER = 44, 16
+high, wide = short.shape[:2]
+out = np.zeros((high, wide + WIDER, 4))
+out[TOP:, :wide] = short[TOP:]
+clear = short * np.array([1, 1, 1, 0]) + np.concatenate([short[..., 3:]] * 4, -1) * np.array([0, 0, 0, 1])
+for y in range(4, TOP):
+    seen = np.where(short[y, :, 3] > 128)[0]
+    a, b = seen.min(), seen.max()
+    up = (TOP - y) / TOP
+    c, d = 2 + 35 * up, wide - 3 + 17 * up          # both edges aim at the far point
+    xs = np.arange(int(c) - 1, int(d) + 3)
+    ends = np.clip(np.minimum(xs - c + 1, d + 1 - xs), 0, 1)
+    # The corners keep their size. Only the plain middle is stretched.
+    at = np.where(xs < c + 60, a + xs - c, np.where(xs > d - 60, b + xs - d, np.interp(xs, [c + 60, d - 60], [a + 60, b - 60])))
+    for i in range(4):
+        out[y, xs, i] = np.interp(at, np.arange(wide), clear[y, :, i])
+    out[y, xs, 3] *= ends
+short = out
 Image.fromarray(short.round().astype("uint8")).save(T / "Shelf.webp", quality=90, method=6)
 sizes = json.loads((T / "sizes.json").read_text())
 sizes["Shelf"] = [short.shape[1], short.shape[0]]

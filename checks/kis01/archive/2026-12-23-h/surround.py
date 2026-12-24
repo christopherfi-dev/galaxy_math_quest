@@ -23,7 +23,7 @@ def meet(p, q, r, s):
 
 def wall():
     """Turns a place on the flat wall into a place in the picture. The door is (0,0) to (1,1)."""
-    near, far, top, floor = ((109, 402), (120, 929)), ((372, 268), (402, 566)), ((131, 346), FAR), ((151, 896), FAR)
+    near, far, top, floor = ((109, 402), (120, 929)), ((372, 268), (402, 566)), ((131, 346), FAR), ((120, 930), FAR)
     quad = [meet(*near, *top), meet(*far, *top), meet(*far, *floor), meet(*near, *floor)]
     rows, right = [], []
     for (u, v), (x, y) in zip([(0, 0), (1, 0), (1, 1), (0, 1)], quad):
@@ -33,19 +33,47 @@ def wall():
     def at(points):
         p = np.c_[np.array(points, float), np.ones(len(points))] @ h.T
         return p[:, :2] / p[:, 2:]
+    at.h = h
     return at
 
 
-def ring(side, top, cut):
-    """One line round the door, `side` and `top` away from it, with softly cut corners."""
-    a, b = (cut * .92, cut * .8)
-    pts = [(-side, 1), (-side, -top + b), (-side + a, -top), (1 + side - a, -top), (1 + side, -top + b), (1 + side, 1)]
+# The door's own cut corners, on the flat wall: how far in along the top, and how far down the post.
+CUTS = None
+
+
+def cuts(at):
+    """Read both cut corners off the painted door, so the frame's corners run beside them."""
+    flat = np.linalg.inv(at.h)
+    def back(x, y):
+        p = flat @ [x, y, 1]
+        return p[0] / p[2], p[1] / p[2]
+    (a, b), (c, d) = back(131, 346), back(109, 402)
+    (e, f), (g, h) = back(343, 232), back(372, 268)
+    # Carry the far cut on to the door's top line and far post.
+    return (a, d), (1 - e - f * (e - g) / (f - h) * -1 if abs(f) > .002 else 1 - e, h + (1 - g) * (h - f) / (g - e))
+
+
+def ring(t, near=0., far=0., top=0.):
+    """One line round the door. `t` is 1 at the frame's outer edge and 0 at the door.
+
+    Every edge and both cut corners move out by the same share, so the gap stays even.
+    `near`, `far` and `top` pull one side in, to show the thickness of the metal.
+    """
+    pts = [(-EDGE * t + near, 1)]
+    corner = []
+    for a, b in CUTS:
+        a, b = a / EDGE, b / TOP                    # in frame widths
+        reach = 1 - t * np.hypot(1 / a, 1 / b)
+        corner.append((a * (reach + t / b) * EDGE, b * (reach + t / a) * TOP))
+    (na, nb), (fa, fb) = corner
+    up = -TOP * t + top
+    pts += [(-EDGE * t + near, nb), (na, up), (1 - fa, up), (1 + EDGE * t - far, fb), (1 + EDGE * t - far, 1)]
     out = [pts[0]]
-    for i in (1, 2, 3, 4):      # soften each bend a little
+    for i in (1, 2, 3, 4):                          # soften each bend a little
         p, q, r = np.array(pts[i - 1]), np.array(pts[i]), np.array(pts[i + 1])
-        soft = .022
+        soft = .016
         s, e = q + (p - q) / np.linalg.norm(p - q) * soft, q + (r - q) / np.linalg.norm(r - q) * soft
-        out += [tuple((1 - t) ** 2 * s + 2 * t * (1 - t) * q + t * t * e) for t in np.linspace(0, 1, 8)]
+        out += [tuple((1 - w) ** 2 * s + 2 * w * (1 - w) * q + w * w * e) for w in np.linspace(0, 1, 8)]
     return out + [pts[-1]]
 
 
@@ -56,7 +84,9 @@ def surround(picture, sides="left"):
     if sides == "right":
         return ImageOps.mirror(surround(ImageOps.mirror(img), "left"))
     k, s = img.width / 2000, 4
+    global CUTS
     at = wall()
+    CUTS = cuts(at)
     W, H = round(480 * k), round(RAIL * k)
     data = np.array(img, float)
     part = data[:H, :W].copy()
@@ -73,11 +103,12 @@ def surround(picture, sides="left"):
         nonlocal part
         part = part * (1 - mask) + np.asarray(colour, float) * mask
 
-    outer = at(ring(EDGE, TOP, .115))
-    inner = at(ring(EDGE - METAL, TOP - TOP_METAL, .083))
+    hole = 1 - METAL / EDGE
+    outer = at(ring(1))
+    inner = at(ring(hole))
     door = fill(DOOR)
     # Clean wall where the old round frame showed past the new one.
-    old = [(50, 640), (50, 372), (60, 328), (82, 300), (318, 171), (352, 169), (376, 184), (388, 212), (400, 330), (60, 640)]
+    old = [(47, 690), (47, 360), (52, 316), (76, 286), (300, 166), (330, 152), (360, 156), (384, 174), (394, 206), (402, 330), (60, 690)]
     new = fill(outer)[..., 0]
     gone = (fill(old)[..., 0] > .02) & (new < .98)
     fixed = part.copy()
@@ -88,33 +119,48 @@ def surround(picture, sides="left"):
             right = part[y, run[-1] + 2:run[-1] + 5].mean(0)
             clear = new[y, run[-1] + 2:run[-1] + 5].max() < .02
             fixed[y, run] = left if run[0] < W * .4 or not clear else right
-    for _ in range(60):
+    for _ in range(90):
         soft = np.stack([ndimage.uniform_filter(fixed[..., c], 5) for c in range(3)], -1)
         fixed[gone] = soft[gone]
     part = np.where(gone[..., None], fixed, part)
 
-    painted = np.array(img, float)[:H, :W]
-    put([84, 92, 108], fill([(x - 3, y + 2) for x, y in outer], 3) * .3 * (1 - fill(outer)))
+    # Beside the near leg the painted skirting stood twice as tall as it does past the far leg.
+    # Its top now runs to the far point too. The wall carries on down to it.
+    lip = lambda x: 917 - 1.117 * x
+    for px in range(0, round(60 * k)):
+        x = px / k
+        a, b = round((min(718 - .72 * x, 700) - 34) * k), round(lip(x) * k)
+        clean = part[a - round(6 * k):a, px].mean(0)
+        part[a:b, px] = clean * (1 - .05 * np.linspace(0, 1, b - a)[:, None])
+    part = part * (1 - (edge := line([(-4, lip(-4) + 1), (62, lip(62) + 1)], 3))) + np.array([27, 44, 68.]) * edge
+    painted = np.where(fill([(-4, 600), (60, 600), (60, lip(60) + 3), (-4, lip(-4) + 3)]) > 0, part, np.array(img, float)[:H, :W])
     # The metal: a dark side edge, then a bright face with soft bands of light along it.
     put([112, 120, 132], fill(outer))
-    face = at(ring(EDGE - .017, TOP - .012, .11))
+    # We see the side of the metal that faces us: the near edge, the top, and inside the far leg.
+    face = at(ring(1, near=.017, top=.012))
     y, x = np.mgrid[0:H, 0:W] / k
-    glow = 15 * np.sin((x * .55 + y) / 47) ** 3 + 7 * np.sin((x - y * .4) / 90)
-    put(np.clip(np.array([194, 196, 200]) + glow[..., None], 0, 246), fill(face))
+    glow = 17 * np.sin((x * .55 + y) / 47) ** 3 + 7 * np.sin((x - y * .4) / 90) + 9 * np.sin((x * 1.3 + y * .4) / 23) ** 5
+    put(np.clip(np.array([184, 187, 193]) + glow[..., None], 0, 246), fill(face))
     put([88, 99, 118], line(face, 1.6) * .7)
     # The blue panel between the frame and the door, darker close to the metal.
     blue = fill(inner)
-    put([66, 113, 170], blue)
+    put([70, 110, 162], blue)
     put([36, 66, 112], blue * np.clip(1 - fill(inner, 5) ** 1.0, 0, 1) * 1.1)
     put([30, 56, 98], blue * fill(DOOR, 5) * .55)
     ink = [27, 44, 68]
     put(ink, line(inner, 2.6))
     put(ink, line(list(outer), 3))
+    # Inside the far leg we see a little of its thickness.
+    strip = [p for p, (u, v) in zip(inner, ring(hole)) if u > .9]
+    put([112, 120, 132], line([(x + 2.6, y) for x, y in strip], 2.6) * .9)
+    put(ink, line(strip, 2.2))
     foot = at([(-EDGE, 1), (1 + EDGE, 1)])
-    put(ink, line(foot, 2.6))
     # The door goes back exactly as it was painted, with everything on the room side of the wall.
     keep = np.maximum(door, fill([tuple(foot[0]), tuple(foot[1]), (480, foot[1][1]), (480, 950), (foot[0][0], 950)]))
     part = part * (1 - keep) + painted * keep
+    put(ink, line([(371.5, 268), (401.5, 566)], 2.2))
+    for a, b in ((foot[0], (118, 932.5)), ((403, 567), foot[1])):     # the frame's feet meet the floor
+        put(ink, line([a, b], 3.2) * (np.mgrid[0:H, 0:W][0][..., None] < (RAIL - 1) * k))
     data[:H, :W] = part
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 
