@@ -3295,6 +3295,7 @@ body.netwait #netveil { display: block; } body.netwait #side > :not(#toy) { visi
  #deckMap svg{width:19px;margin-right:3px}
  #tallyview .deck-zoom:not(#deckMap){right:90px;padding:5px 8px}
  body.onCase .place{max-width:calc(100% - 165px);font-size:16px}
+ @media(max-width:350px){body.onCase .place{max-width:calc(100% - 156px);font-size:14px;padding:5px 7px}}
 }
 @media(max-height:550px){
  #stationMap{width:min(96vw,840px);--gap:17px;font-size:14px}
@@ -30260,10 +30261,10 @@ function touch(id){
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
  case 'kit':{
    const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. I wish I could see it from the shore.”',[leave])]]:[];
-   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);
+   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);
    const sketch=s.snackSeat?'Leo points to the seat you suggested. “I hope my lunch likes flying!”':
      s.unwrapped?'Leo smooths out the drawing on the paper beside the sandwich.':'Leo draws a wing on a little ship on the lunch bag. “I think I forgot something.”';
-   return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);
+   return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);
  }
  case 'parcel':
    if(s.unwrapped)return s.taken.string?say(s.shared?'Leo has saved the other half of the sandwich for you.':'Leo’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Leo left the blue string beside the sandwich. You could take it with you.');

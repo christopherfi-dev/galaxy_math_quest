@@ -460,3 +460,13 @@ This is positive feedback on the Tess memory trial and a question about the cast
 “1) ok. 2) kit can being Leo 3) we can just say like check your math one more time. In space this this is serious.. mow is where we learn do it right. They mess up again and drop them back to level three which is the easier discrimination problem” The new words are approved. Pip says, “Check your math one more time. In space, this is serious. Here is where we learn to do it right.” Each of the last three flights gives one recheck. A second miss goes back to Flight 3 with new numbers.
 
 “Is pip standing in the room with the stat map?” “Isn't Leo in that room?” “Yes Leo should be running this.” Pip still explains in Engine Bay why the engine needs a test. Leo runs the flights and can be asked for one. He saw the old and new words and said, “Yes, put Leo's words on my link”. [The words](../revision/leo.py).
+
+## Leave, and the count of epics · 24 December 2026
+
+“We should rethink the "leave " command. It doesn't really work with people. Should be like goodbye. Or see you later or even randomized gooodbye expressions. Not sure if "leave " is correct for looking at things.”
+
+He is thinking it over. No button has changed. The student game says “Goodbye.” to people and “Step back” from things.
+
+“Why does the card book limit epics to 10. There should be no limit? … Do not change it yet. Just explain”
+
+The 10 counts the different epic designs in `docs/battle/cards.json`. A child can earn any number of epics. Copies are kept and counted.

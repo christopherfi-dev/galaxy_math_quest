@@ -20,9 +20,9 @@ def apply(html: str) -> str:
     patch("'Pip calls on the radio. “'+idea+' Let’s test the cooling pipes on five practice flights. Stay at 40 heat points or less.”'",
           "'Leo says, “'+(s.pipIdea?idea:'Pip needs to know if the engine stays cool near stars. Each star adds heat.')+' Let’s fly five practice flights. Stay at 40 heat points or less.”'")
     patch("['Talk to Pip',()=>{\n   // Leave the paper-story button wrapper idle while Pip uses", "['Ask Leo',()=>{\n   // Leave the paper-story button wrapper idle while Leo uses")
-    patch("['Can I see your drawing?',drawing],...island,leave]);\n }", "['Can I see your drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);\n }")
+    patch("['Can I see your drawing?',drawing],...island,leave]);\n }", "['Can I see your drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);\n }")
     patch("return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,leave]);",
-          "return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);")
+          "return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);")
     patch("return 'Pip is in Engine Bay. Tap the Star Map beside the jar to talk by radio.';", "return 'Leo can help you test the engine. Tap the Star Map beside the jar.';")
 
     # The longer talk. Pip keeps the words Marc approved in Engine Bay.
