@@ -14,7 +14,7 @@ def uri(name):
 
 
 def straighten(payloads):
-    left = {"breakfast", "F1", "G1"}
+    left = {"breakfast", "F1", "G1", "G3"}
     for marker, text in payloads.items():
         for name in sorted(left):
             text, hits = re.subn(r'(["\s,{]' + name + r'"?:\s*")data:image/\w+;base64,[^"]+(?=")', lambda m: m[1] + uri(name), text)

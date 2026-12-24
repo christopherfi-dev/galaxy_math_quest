@@ -35,19 +35,20 @@ def solve(rows):
     return [row[-1] for row in rows]
 
 
-def on_wall(prop, at, size, wall, left, right, top, bottom):
+FAR = (1000, -200)      # where the painted skirting, bands and door sills meet
+
+
+def on_wall(prop, at, size, left, right, top, bottom, lean):
     """CSS that lays a flat picture on a painted side wall.
 
-    `wall` holds two painted lines (height at x = 0, slope) that run along the wall, and
-    how far its upright lines lean at `left` and `right`. `top` and `bottom` say how far
-    down between those lines the picture goes. The browser then does true perspective,
-    so everything in the picture gets smaller towards the far end together.
+    `top` and `bottom` are the heights of its left edge. Both edges run to the far point, so
+    they follow the painted lines below them. Its sides lean like the wall seams next to them
+    (`lean`). The browser then does true perspective, so everything in the picture slopes and
+    shrinks with its frame.
     """
-    (y1, s1), (y2, s2), lean = wall
-    def point(x, down, tilt):
-        high = y1 + s1 * x
-        y = high + (y2 + s2 * x - high) * down
-        return x + tilt * (y - high) - at[0], y - at[1]
+    def point(x, start, tilt):
+        y = FAR[1] + (start - FAR[1]) * (x - FAR[0]) / (left - FAR[0])
+        return x + tilt * (y - top) - at[0], y - at[1]
     corners = [point(left, top, lean[0]), point(right, top, lean[1]), point(right, bottom, lean[1]), point(left, bottom, lean[0])]
     w, h = size
     rows = []
@@ -56,11 +57,6 @@ def on_wall(prop, at, size, wall, left, right, top, bottom):
     a, b, c, d, e, f, g, k = solve(rows)
     cells = ",".join(f"{n:.7g}" for n in (a, d, 0, g, b, e, 0, k, 0, 0, 1, 0, c, f, 0, 1))
     return f'.fixture[data-prop="{prop}"] {{transform-origin:0 0; transform:matrix3d({cells})}}'
-
-
-# Shield Bay's left wall: a line that rises a little, as the wall does between the ceiling
-# and the height of the door tops, and the top of the green band.
-SHIELD_WALL = ((198, -.125), (720, -.972), (0, .075))
 
 
 def apply(html: str) -> str:
@@ -108,8 +104,8 @@ def apply(html: str) -> str:
     start = html.index("function shieldCase(){")
     html = html[:start] + BOARD + html[html.index("function drawFurniture(", start):]
     start = html.index('.fixture[data-prop="poster"] {')
-    html = html[:start] + on_wall("poster", (299, 206), (106, 148), (*SHIELD_WALL[:2], (.06, .075)), 294, 388, .12, .74) + "\n" + \
-        on_wall("shield-display", (0, 0), (420, 420), SHIELD_WALL, 22, 266, 0, .84) + html[html.index("}", start) + 1:]
+    html = html[:start] + on_wall("poster", (299, 206), (106, 148), 292, 382, 228, 376, (.06, .07)) + "\n" + \
+        on_wall("shield-display", (0, 0), (420, 420), 32, 248, 254, 612, (0, .06)) + html[html.index("}", start) + 1:]
     # The poster is rolled up above the switch.
     start = html.index("     const fold='<svg width=\"100\" height=\"23\"")
     end = html.index("     const rocker=", start)
@@ -235,9 +231,9 @@ function openLunch(place,x,y,w,h){
 }
 // The metal cover on the Old Store's left wall, drawn along that wall.
 function wallHatch(place){
- // Between the painted ceiling line and the top of the skirting, the way the wall goes.
- const at=(u,v)=>{const tall=x=>851-1.29*x,L=148,R=282,near=tall(L),far=tall(R),x=L+(R-L)*u*near/((1-u)*far+u*near),
-   y=62+.183*x+(851-1.29*x)*(.587+.2485*v);return [x+.08*(y-62-.183*x)-150,y-370].map(n=>n.toFixed(1)).join(' ')};
+ // Its long edges run to the same far point as the skirting below.
+ const at=(u,v)=>{const L=150,R=276,near=1000-L,far=1000-R,x=L+(R-L)*u*near/((1-u)*far+u*near),
+   y=-200+(668+141*v)*(1000-x)/(1000-L);return [x+.08*(y-420)-150,y-370].map(n=>n.toFixed(1)).join(' ')};
  const quad=(a,b,c,d,fill,line='#26364b',wide=2)=>'<path d="M'+[at(a,b),at(c,b),at(c,d),at(a,d)].join('L')+'Z" fill="'+fill+'" stroke="'+line+'" stroke-width="'+wide+'" stroke-linejoin="round"/>';
  let inside='<g transform="translate(5 5)" opacity=".3">'+quad(0,0,1,1,'#10233d','none')+'</g>'+quad(0,0,1,1,'#a9b9c6','#26364b',2.6)+
    '<path d="M'+at(.03,.02)+'L'+at(.97,.02)+'" stroke="#eef4f7" stroke-width="2.500" stroke-linecap="round"/>';

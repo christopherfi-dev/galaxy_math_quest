@@ -130,6 +130,7 @@ if __name__ == "__main__":
     from io import BytesIO
     from pathlib import Path
     import base64, re
+    import hang
     here = Path(__file__).resolve().parent
     html = (here.parent / "2026-12-23-fg/Station.html").read_text()
     (here / "doorways").mkdir(exist_ok=True)
@@ -140,5 +141,10 @@ if __name__ == "__main__":
         done = straighten(Image.open(source), side)
         for wall in LINES.get(name, []):
             done = clear_line(done, *wall)
+        if name == "breakfast":
+            done = hang.dining_hall(done)
+            hall = Image.open(source).convert("RGB")
         done.save(out, quality=88, method=6)
         print(name, side, out.stat().st_size)
+    found = re.search(r'["\s,{]G3"?:\s*"data:image/\w+;base64,([^"]+)"', html)
+    hang.store(Image.open(BytesIO(base64.b64decode(found[1]))), hall).save(here / "doorways/G3.webp", quality=88, method=6)
