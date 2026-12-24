@@ -505,4 +505,6 @@ On a picture of Launch Bay: “The bottom picture. Left door doesn't align with 
 
 “They all look weird then. We need to make sure these 3d visuals work and are aligned. Can you make an agent whose sole job is to check for aesthetics”
 
+On the shield pictures and the poster: “The 3-D depth perspective seems off with how they're drawing the lines? And how everything is angled on the wall?” “Check all of the things on the walls”. The checker had missed it. Measuring every wall is now one of its steps.
+
 [The look checker](../../../.claude/agents/look-checker.md) looks at every room before he sees it, before and after things are used. [What it found and what changed](../archive/2026-12-23-h/README.md#how-things-line-up).
