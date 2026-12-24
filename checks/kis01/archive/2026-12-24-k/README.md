@@ -16,7 +16,8 @@ Every picture was looked at. Both rooms were set beside their [floor plans](../2
 **Navigation Bay, as fitted** · [bay.py](bay.py) makes [K1.webp](doorways/K1.webp) from Marc’s picture. It straightens the left door, aims both side walls at the far point, clears the ceiling rails off the back wall and keeps the window. [navigation.py](../../revision/navigation.py) places the things:
 
 - Star map and chart drawer to the left of the Launch door. Fuel gauge to the right.
-- Cargo lift front left. Trolley in front of the Power Bay door until the crates are loaded, then parked where the lift was. Chair on the right.
+- Cargo lift front left. Trolley in front of the Power Bay door until the crates are loaded, then parked where the lift stood, clear of the left door and the way to Power Bay. Chair on the right.
+- The two starred crates have a big gold star on the lid. They stay on top of the pile and at the back of the lift, so nothing covers a star.
 - The crates a child chooses now stand on the lift, so the “3 / 7” on it is true. All sums and words are the same.
 - The freight case is the crate picture. The game still draws each crate’s own sign, star and tick.
 

@@ -48,7 +48,7 @@ FIT = r"""function fitNavigation(plan){
  bay.formerFloor=[1,2,3,4,5,6,7,8,9].flatMap(from=>{
    const strips=[[460,440,850,566,836,560],[0,440,460,566,520,590],[1400,0,2000,484,1420,560],[0,0,2000,484,1000,560],
      // The lift and the trolley, or only the trolley once it has rolled clear.
-     ...(s.loaded?[[0,780,632,1125,676,800],[480,906,860,1125,700,860]]:
+     ...(s.loaded?[[0,780,560,1125,470,740],[560,780,850,1125,838,830]]:
        [[0,730,460,1125,440,710],[460,730,620,1125,560,710],[620,730,780,1125,700,710],[780,730,1240,1125,1290,790]]),
      [1140,906,1300,1125,1290,800],[1300,906,2000,1125,1600,800]];
    for(let y=484;y<906;y+=30){
@@ -86,26 +86,29 @@ function fuelGauge(place,x,y,w,h){
 LIFT = r"""// Eleven cases. The ones a child has chosen stand on the lift and the rest wait on
 // the trolley, so the lift's count and the picture always agree.
 let liftLeaving=false;
-const liftBox=[318,722,450,223],trolleyBox=parked=>[parked?172:785,579,430,372],caseSize=[80,69];
+const liftBox=[318,722,450,223],trolleyBox=parked=>[parked?350:785,579,430,372],caseSize=[80,69];
 function crateSlot(i,parked){
- const [w,h]=caseSize,load=s.load??[],on=parked?-1:load.indexOf(i);
+ const [w,h]=caseSize,starred=k=>manifest.required.includes(k),load=s.load??[];
+ // The starred crates go to the back of the lift and the top of the pile, so nothing covers a star.
+ const on=parked?-1:[...load].sort((a,b)=>starred(b)-starred(a)).indexOf(i);
  if(on>=0){
    const [x,y,span]=liftBox,front=on>2;
-   return [x+span/2-w*(front?2:1.5)+w*(front?on-3:on),y+(front?122:72)-h,front?947:946];
+   return [x+span/2-w*(front?2:1.5)+w*(front?on-3:on),y+(front?126:64)-h,front?947:946];
  }
- const n=manifest.crates.map((_,k)=>k).filter(k=>!load.includes(k)).indexOf(i),row=Math.floor(n/4);
+ const n=manifest.crates.map((_,k)=>k).filter(k=>!load.includes(k)).sort((a,b)=>starred(a)-starred(b)).indexOf(i),row=Math.floor(n/4);
  const [x,y]=trolleyBox(parked);
  return [x+192-w*2+w*(n%4+(row===2?.5:0)),y+243-h-row*h*.75,952+row];
 }
-// The chosen badge, the star and the crate's own picture sit on a painted case.
+// The crate's own picture sits on a painted case. A starred crate has a big star on its lid.
 function cargoCase(i){
+ const starred=manifest.required.includes(i);
  const glyph=cargoCrate(i).replace('<svg viewBox="0 0 60 44"','<svg x="98" y="166" width="252" height="196" viewBox="13 5 34 32" preserveAspectRatio="none"');
- const badge=(x,fill,inside)=>'<g transform="translate('+x+' 172)"><circle r="64" fill="'+fill+'" stroke="#fff" stroke-width="9"/>'+inside+'</g>';
+ const badge=(x,y,fill,inside)=>'<g transform="translate('+x+' '+y+')"><circle r="66" fill="'+fill+'" stroke="#fff" stroke-width="9"/>'+inside+'</g>';
  return '<svg width="100" height="100" viewBox="0 0 448 389" preserveAspectRatio="none" style="overflow:visible"><image width="448" height="389" href="'+roomArt.K3_3+'"/>'+
    '<rect x="98" y="166" width="252" height="196" rx="20" fill="'+(cargoCrate(i).match(/rx="5" fill="(#\w+)"/)[1])+'"/>'+glyph.replace(/<rect[^>]*>/,'').replace(/<path d="M7 8h46"[^>]*>/,'').replace(/<path d="M6 35h48[^>]*>/,'')+
    '<rect x="98" y="166" width="252" height="196" rx="20" fill="none" stroke="#3a2a1c" stroke-width="9"/>'+
-   (manifest.required.includes(i)?badge(76,'#17345f','<path d="M0 -50L14 -17L48 -15L22 7L31 41L0 22L-31 41L-22 7L-48 -15L-14 -17Z" fill="#ffe26a"/>'):'')+
-   '<g data-chosen="'+i+'" opacity="'+(s.load?.includes(i)?1:0)+'">'+badge(372,'#0e6644','<path d="M-28 0L-8 22L30 -22" fill="none" stroke="#dbfff0" stroke-width="17"/>')+'</g></svg>';
+   (starred?'<path d="M200 -214L256 -99L382 -80L291 9L312 134L200 75L88 134L109 9L18 -80L144 -99Z" fill="#ffd23f" stroke="#1d2c44" stroke-width="26" stroke-linejoin="round"/>':'')+
+   '<g data-chosen="'+i+'" opacity="'+(s.load?.includes(i)?1:0)+'">'+badge(starred?394:372,starred?104:172,'#0e6644','<path d="M-28 0L-8 22L30 -22" fill="none" stroke="#dbfff0" stroke-width="17"/>')+'</g></svg>';
 }
 function drawLift(place){
  const parked=s.loaded&&!liftLeaving,[x,y,w,h]=trolleyBox(parked);
@@ -157,7 +160,7 @@ function sendCrates(){
    node.animate([{transform:'none'},{transform:'translateY(310px)'}],{duration:800,easing:'ease-in',fill:'forwards'});
  }
  setTimeout(()=>shaft.remove(),820);
- const roll=[{transform:'translateX(613px)'},{transform:'translateX(613px)',offset:.42},{transform:'none'}];
+ const roll=[{transform:'translateX(435px)'},{transform:'translateX(435px)',offset:.54},{transform:'none'}];
  moveFind('nav','cargo',roll,1500);moveFind('nav','cargo-shadow',roll,1500);
  manifest.crates.forEach((_,i)=>{if(!s.load.includes(i))moveFind('nav','freight-'+i,roll,1500)});
 }
@@ -183,7 +186,9 @@ def apply(html: str) -> str:
     patch("launch:'H2',", "launch:'H2',nav:'K1',")
     patch("!['mess','dock','shield','survey','launch'].includes(id)", "!['mess','dock','shield','survey','launch','nav'].includes(id)")
     patch(" if(room==='launch'&&dir==='west')return", """ if(room==='nav'&&dir==='north')return [[843,197,1157,500],...doors.north.slice(1)];
- if((room==='launch'||room==='nav')&&dir==='west')return""")
+ // One step in from the left door, clear of the parked trolley's handle.
+ if(room==='nav'&&dir==='west')return [doors.west[0],[442,680],[548,626],'left'];
+ if(room==='launch'&&dir==='west')return""")
 
     # Where each thing hangs or stands, and where the cadet stops beside it.
     patch("hop:[407,103,366,184,611,540],drawer:[424,312,330,119,730,545],\n   fuel:[1176,157,170,275,1255,664],cargo:[589,740,749,198,1070,691]",
@@ -211,15 +216,15 @@ def apply(html: str) -> str:
     patch(" chair.stand=s.chair?[1505,685]:[1330,680];\n c.box=s.loaded?[176,781,597,938]:[589,740,1338,938];\n c.stand=s.loaded?[685,762]:[1083,687];\n c.face=s.loaded?'left':'front';\n gate.box=[808,s.loaded?903:939,1192,1125];",
           """ chair.stand=s.chair?[1505,685]:[1330,680];
  const [left]=trolleyBox(s.loaded);
- c.box=s.loaded?[172,579,602,951]:[318,579,1215,951];
+ c.box=s.loaded?[350,579,780,951]:[318,579,1215,951];
  // The crates, the deck and the push rail. The space above the lift is only floor.
  c.hit=(x,y)=>y>=(s.loaded?735:640)||x>=left+245;
- c.stand=s.loaded?[676,800]:[1290,790];
+ c.stand=s.loaded?[838,800]:[1290,790];
  c.face='left';
  gate.box=[808,s.loaded?903:953,1192,1125];""")
     patch(" gate.stand=back.enter=s.loaded?[1000,975]:[1083,687];", " gate.stand=back.enter=s.loaded?[1000,975]:[1290,790];")
     patch("nav:[s.loaded?[189,851,573,932]:[618,828,1328,965],[cx+22,837,cx+170,893]],",
-          "nav:[...(s.loaded?[[182,805,588,956]]:[[325,745,768,965],[768,805,1205,965]]),[cx+22,837,cx+170,893]],")
+          "nav:[...(s.loaded?[[360,805,766,956]]:[[325,745,768,965],[768,805,1205,965]]),[cx+22,837,cx+170,893]],")
     swap("// The same eleven identities as the approved load.", "const plan=breakfastPlan(),modal=", LIFT + "\n")
 
     marker = "// All supply crates use the same closed C5 sprite."
