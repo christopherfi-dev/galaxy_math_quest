@@ -27,12 +27,14 @@ def ring(r, a=0., b=2 * np.pi, n=240):
 
 
 def lamps():
-    """Where the twelve lights are, and how big each one looks."""
+    """Where the twelve lights are. Each is a true circle on the floor: half its width, half its depth."""
     out = []
     for i in range(12):
         t = np.pi / 12 + i * np.pi / 6          # none in line with the doorway
-        x, y = ground(LIGHTS * np.sin(t), MIDDLE - LIGHTS * np.cos(t))
-        out.append((round(float(x), 1), round(float(y), 1), round(float((y - HORIZON) * WIDE * .04), 1)))
+        u, v = LIGHTS * np.sin(t), MIDDLE - LIGHTS * np.cos(t)
+        x, y = ground(u, v)
+        near, far = ground(u, v - .058)[1], ground(u, v + .058)[1]
+        out.append(tuple(round(float(n), 1) for n in (x, (near + far) / 2, .058 * WIDE * (y - HORIZON), (near - far) / 2)))
     return out
 
 
@@ -94,11 +96,13 @@ def pad(picture):
         put(ink, line(spot, 1.2) * .7, lit=False)
     put((96, 113, 136), fill(ring(IN * .13)))
     put(ink, line(ring(IN * .13), 2.2), lit=False)
-    # The sockets the lights sit in.
-    for x, y, r in lamps():
-        cup = [(x + r * 1.45 * np.cos(q), y + r * 1.0 * np.sin(q)) for q in np.linspace(0, 2 * np.pi, 30)]
-        put((74, 90, 112), fill(cup))
-        put(ink, line(cup, 1.8), lit=False)
+    # The sockets the lights sit in, each with a dark bulb.
+    for x, y, w, h in lamps():
+        oval = lambda n, up=0.: [(x + w * n * np.cos(q), y - h * up + h * n * np.sin(q)) for q in np.linspace(0, 2 * np.pi, 40)]
+        put((74, 90, 112), fill(oval(1)))
+        put(ink, line(oval(1), 1.8), lit=False)
+        put((150, 116, 66), fill(oval(.7)))
+        put((214, 178, 118), fill(oval(.3, .16)) * .7)
     data[top:bottom] = part
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 

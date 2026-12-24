@@ -142,9 +142,9 @@ function wallPhoto(place){
 function padLights(place){
  place('pad-lights',0,0,2000,1125,2,'<style>@keyframes padRun{0%,24%{opacity:1}30%,94%{opacity:0}}'+
    '@media(prefers-reduced-motion:no-preference){.padLamp{animation:padRun 2.4s linear infinite}}</style>'+
-   '<svg width="100" height="100" viewBox="0 0 2000 1125" preserveAspectRatio="none">'+[[1137.4,924.1,17.1],[1353.0,856.3,16.0],[1436.9,756.3,14.5],[1394.2,661.8,13.1],[1266.1,593.8,12.1],[1093.2,559.1,11.6],[906.8,559.1,11.6],[733.9,593.8,12.1],[605.8,661.8,13.1],[563.1,756.3,14.5],[647.0,856.3,16.0],[862.6,924.1,17.1]].map(([x,y,r],i)=>
-     '<g class="padLamp" style="animation-delay:'+(-.2*i).toFixed(1)+'s"><ellipse cx="'+x+'" cy="'+y+'" rx="'+r*2.6+'" ry="'+r*1.8+'" fill="#ffb23e" opacity=".22"/>'+
-     '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r*1.2+'" ry="'+r*.82+'" fill="#ffb23e"/><ellipse cx="'+(x-r*.2)+'" cy="'+(y-r*.15)+'" rx="'+r*.55+'" ry="'+r*.36+'" fill="#fff0c4"/></g>').join('')+'</svg>');
+   '<svg width="100" height="100" viewBox="0 0 2000 1125" preserveAspectRatio="none">'+[[1137.4,924.3,24.7,13.0],[1353.0,856.4,23.3,11.5],[1436.9,756.4,21.1,9.4],[1394.2,661.9,19.0,7.7],[1266.1,593.8,17.5,6.5],[1093.2,559.1,16.8,6.0],[906.8,559.1,16.8,6.0],[733.9,593.8,17.5,6.5],[605.8,661.9,19.0,7.7],[563.1,756.4,21.1,9.4],[647.0,856.4,23.3,11.5],[862.6,924.3,24.7,13.0]].map(([x,y,w,h],i)=>
+     '<g class="padLamp" style="animation-delay:'+(-.2*i).toFixed(1)+'s"><ellipse cx="'+x+'" cy="'+y+'" rx="'+w*1.75+'" ry="'+h*1.75+'" fill="#ffb23e" opacity=".24"/>'+
+     '<ellipse cx="'+x+'" cy="'+y+'" rx="'+w*.8+'" ry="'+h*.8+'" fill="#ffb23e"/><ellipse cx="'+x+'" cy="'+(y-h*.12)+'" rx="'+w*.42+'" ry="'+h*.42+'" fill="#fff0c4"/></g>').join('')+'</svg>');
 }
 function trainingScreen(place){""")
 
@@ -159,8 +159,8 @@ function trainingScreen(place){""")
   stamp('H5_5',0,0,100,85,312/228)+
   '<svg x="9" y="12.5" width="82" height="61" viewBox="6 6 88 58" preserveAspectRatio="none">'+
   '<text x="50" y="22" fill="'+gold+'" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="15">BATTLE</text>'+
-  card(16,-12,'#63e4fa')+card(60,12,'#ff8e78')+
-  '<path d="M54 27L43 43H50L46 56L58 38H51Z" fill="#ffdf84"/></svg>');
+  '<g transform="translate(50 42) scale(.92) translate(-50 -42)">'+card(16,-12,'#63e4fa')+card(60,12,'#ff8e78')+
+  '<path d="M54 27L43 43H50L46 56L58 38H51Z" fill="#ffdf84"/></g></svg>');
  place('door',1606,181,249,715,3,'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt[s.unlocked?'Door_open':'Door_shut']+'"/>');""" + html[end:]
 
     start = html.index("   const feet='<ellipse cx=\"50\" cy=\"96\" rx=\"55\" ry=\"6\"")

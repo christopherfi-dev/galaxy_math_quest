@@ -123,6 +123,6 @@ Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his l
 
 Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the blue door from string to key to Trophy Room and back, each thing before and after use, a reload at each step, and standing beside and behind each thing. Older saves that would have opened inside the cannon control or the star desk now step clear. All 56,617 old standing spots now open on clear floor.
 
-The look checker went over it before Marc saw it. It found the photo squeezed, the photo’s close-up in a different frame, the play button over the edge of its screen, no outline on the blue door, and the radio cabinet’s top drawn as if from straight in front. All are fixed.
+The look checker went over it before Marc saw it. It found the photo squeezed, the photo’s close-up in a different frame, the play button over the edge of its screen, no outline on the blue door, and the radio cabinet’s top drawn as if from straight in front. All are fixed. After the launch pad went in it looked again. The lights round the pad looked like balls, and the battle cards touched the edge of their screen. Both are fixed.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”
