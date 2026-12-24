@@ -23,7 +23,7 @@ Open the local server on port 3000. Use two separate browser profiles for two an
 - [Classmates](classmates.py), [browser bridge](classmates-bridge.js) and [PHP adapter](classmates-guest.php) connect the existing game to isolated practice opponents. Keep the original battle count and friendly rules.
 - [Flight](flight.py) runs the student flight client with external connections disabled. Save the painted KIS rooms separately from Tally Station while away.
 - [Rooms](roomfix.py) addresses approaches, encounters, labels and Shield controls. [Discoveries](discoveries.py) restores optional finds, inventory actions and the Cargo floor. Keep the rewards separate from the 15 job marks.
-- [Survey](survey.py) fits [Marc’s H1 painting](../archive/2026-12-23-h/README.md), the doors, floor, objects and older saves. [Loose finds](loose.py) rest flat, and Earth answers from the Dining Hall window. [Name tags](nametags.py) for everyone, with Kit now Leo. [Five Star Map flights](flights.py) with [their number rules](star-flights.js) and [tests](star-flights-test.js). [The Observatory’s name](observatory.py) and [its window](window.py). [Leo running the Star Map](leo.py).
+- [Survey](survey.py) fits [Marc’s H1 painting](../archive/2026-12-23-h/README.md), the doors, floor, objects and older saves. [Loose finds](loose.py) rest flat, and Earth answers from the Dining Hall window. [Name tags](nametags.py) for everyone, with Kit now Leo. [Five Star Map flights](flights.py) with [their number rules](star-flights.js) and [tests](star-flights-test.js). [The Observatory’s name](observatory.py) and [its window](window.py). [Leo running the Star Map](leo.py). [The surprise card for the flight log](heatcard.py). [The goodbye words](goodbye.py).
 
 ## Evidence
 

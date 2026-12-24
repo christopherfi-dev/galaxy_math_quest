@@ -465,8 +465,16 @@ This is positive feedback on the Tess memory trial and a question about the cast
 
 “We should rethink the "leave " command. It doesn't really work with people. Should be like goodbye. Or see you later or even randomized gooodbye expressions. Not sure if "leave " is correct for looking at things.”
 
-He is thinking it over. No button has changed. The student game says “Goodbye.” to people and “Step back” from things.
+He saw the table of new words and said “Yes.” [The words](../revision/goodbye.py). The Dock crates keep Leave, because he chose those buttons. The student game says “Goodbye.” to people and “Step back” from things.
 
 “Why does the card book limit epics to 10. There should be no limit? … Do not change it yet. Just explain”
 
 The 10 counts the different epic designs in `docs/battle/cards.json`. A child can earn any number of epics. Copies are kept and counted.
+
+## The flight log · 24 December 2026
+
+“Students who do this should get a surprise random battle card.” He meant adding up the total heat in Leo’s flight log. [The card](../revision/heatcard.py) comes once.
+
+“I did one. 35/40. This popped up. Not button for me to continue or move on..?” Leo’s question stayed under the room after its buttons had gone. Old questions now clear.
+
+“If students get duplicate cards. Should they be allowed to trade with other students for cards of the same value?” [Saved for later](../ROADMAP.md#ideas-saved-for-later).

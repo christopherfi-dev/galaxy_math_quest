@@ -33,7 +33,14 @@ def tap(sel):
     p.locator(sel).first.tap()
     wait(380)
 
+# The last button says goodbye to people and "Step back" from things. See goodbye.py.
+WAYS_OUT=["Leave","Step back","Leave it there","Not now","Goodbye!","See you later!","Bye for now!","See you soon!"]
+def way_out(page):
+    words=page.locator('dialog[open] button:visible').all_text_contents()
+    return next(w.strip() for w in reversed(words) if w.strip() in WAYS_OUT)
+
 def choose(name):
+    if name=='Leave':name=way_out(p)
     p.get_by_role("button",name=name,exact=True).tap()
     wait(420)
 
@@ -172,7 +179,7 @@ def rae_run():
         shown=p.locator('#cardrow [data-tb]').all_text_contents()
         print(name,actual,shown,flush=True)
         assert actual=='Coach Rae says, “'+words+'”'
-        assert shown==choices+['What are those pictures?','Leave']
+        assert shown[:-1]==choices+['What are those pictures?'] and shown[-1] in WAYS_OUT[4:]
         picture(name)
         if name=='first':
             choose('What are those pictures?')

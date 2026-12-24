@@ -12,6 +12,12 @@ parser.add_argument('--shots',type=Path)
 parser.add_argument('--portrait',action='store_true')
 parser.add_argument('--reduced',action='store_true')
 args=parser.parse_args()
+# The last button says goodbye to people and "Step back" from things. See goodbye.py.
+WAYS_OUT=["Leave","Step back","Leave it there","Not now","Goodbye!","See you later!","Bye for now!","See you soon!"]
+def way_out(page):
+    words=page.locator('dialog[open] button:visible').all_text_contents()
+    return next(w.strip() for w in reversed(words) if w.strip() in WAYS_OUT)
+
 def play(p):
     errors=[]
     p.set_default_timeout(13000)
@@ -47,6 +53,7 @@ def play(p):
             if not e('READ.open'):return
             p.tap('#cardok');wait(300)
     def choose(label):
+        if label=='Leave':label=way_out(p)
         print('Choose',label)
         p.get_by_role('button',name=label,exact=True).tap()
         wait(315)
