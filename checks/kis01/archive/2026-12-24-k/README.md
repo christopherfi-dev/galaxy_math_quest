@@ -52,7 +52,7 @@ The look checker went over all five waiting rooms on 24 December. These faults a
 
 ## Checks
 
-These runs passed before the look fixes. They are running again on the fixed copy, and this line changes when they’re done:
+On the scratch copy `7f2d2f19…`, with all five waiting rooms in and the look fixes made, everything passes: 43 room runs and 14 whole-game routes.
 
 - **Power’s three tasks, its finds and its doors, and Navigation’s crates, chair, bolt, drawer and doors,** played by touch on iPad sideways, iPad upright and phone, with reloads.
 - **Navigation’s star map and fuel sums,** played by touch at the same three sizes, with a wrong answer and a reload in each.
