@@ -43,6 +43,8 @@ He tapped Earth in the Dining Hall and nothing happened, and saw the pencil floa
 - **The window answers.** Look closer shows [Marc’s nebula](originals/H1-window.jpg) (SHA-256 `c2ba8242…9fdc`).
 - **Leo** was Kit. The names Kit and Pip were easy to mix up. Leo and Bea now have name tags like Jo’s. [Leo runs the Star Map](../../revision/leo.py). Tap the map or ask Leo. Pip still explains why in Engine Bay and gives the Engine Core.
 
+**First child to play the jar, 24 December.** Marc: “Jar experiment worked.” The child almost gave up, then got very excited on finding the answer. Nothing was changed. Find out where the child got stuck before adding any help.
+
 ## Older saves
 
 The painted floor is narrower at the back. A cadet or dropped item from an older save that would now be inside a wall steps straight in. Tested from the build before Survey, and by calculation for every old floor point.
