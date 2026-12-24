@@ -7,7 +7,6 @@ from pathlib import Path
 import base64, json
 
 from looks import on_wall
-import routes
 
 ART = Path(__file__).resolve().parent.parent / "archive/2026-12-24-k/textures"
 ROOM = ART.parent / "doorways/K1.webp"
@@ -180,7 +179,6 @@ def apply(html: str) -> str:
         html = html[:a] + new + html[html.index(last, a):]
 
     # More things to walk round means more corner spots the finder must reach.
-    html = routes.apply(html)
 
     # The painting replaces the drawn shell, its doors and its arrows.
     patch("launch:'H2',", "launch:'H2',nav:'K1',")

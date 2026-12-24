@@ -51,7 +51,7 @@ The painted floor is narrower at the back. A cadet or dropped item from an older
 
 ## Phone copy
 
-[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=2433c803), Pages commit `2433c803`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
+[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=e3b12706), Pages commit `e3b12706`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
 
 ## Checks
 
@@ -110,6 +110,8 @@ Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his l
 
 ![Launch Bay before and after on an iPad](evidence/launch-ipad.jpg)
 
+![Launch Bay before and after on a phone](evidence/launch-phone.jpg)
+
 | Before | Now |
 | --- | --- |
 | Flat blue drawing, two shut doors and arrows | H2 painting. The cadet walks through the open arch |
@@ -124,5 +126,30 @@ Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his l
 Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the blue door from string to key to Trophy Room and back, each thing before and after use, a reload at each step, and standing beside and behind each thing. Older saves that would have opened inside the cannon control or the star desk now step clear. All 56,617 old standing spots now open on clear floor.
 
 The look checker went over it before Marc saw it. It found the photo squeezed, the photo’s close-up in a different frame, the play button over the edge of its screen, no outline on the blue door, and the radio cabinet’s top drawn as if from straight in front. All are fixed. After the launch pad went in it looked again. The lights round the pad looked like balls, and the battle cards touched the edge of their screen. Both are fixed.
+
+All 107 test runs passed on Station.html `a66919b7…`, the build that’s on his link. One of them tried 400 standing spots in each of the 12 rooms, and the game could open again from every one. A real iPad hasn’t been checked.
+
+**The game could refuse to open again.** The agent fitting Navigation Bay found this on 24 December. When the private game opens, it checks that the saved spot can be walked to from every door. Beside some walls and corners the route finder failed, the page stopped, and the save kept it that way. In the Dock, walk to (446, 803) and reload. Of 4,800 clear spots tried on the build that was on Marc’s link that morning, 19 did this, in six rooms. The class game doesn’t have this check.
+
+[routes.py](../../revision/routes.py) helps the route finder reach those spots. If a saved spot still fails the check, the cadet opens at the room’s starting spot, and the game opens. The same goes for a thing left on the floor.
+
+**The station map on a small phone.** “Observatory” lost its first and last letters in a short, narrow window, and “Weapons Bay” touched the edge. [mapfit.py](../../revision/mapfit.py) puts the picture above the name there. Every name now fits at 12 window sizes.
+
+**Played with no instructions.** Marc asked, “Can you have an agent play it with no instructions”. On 24 December an agent that could only see and touch the screen started just inside Launch Bay with a new cadet. It made 85 moves. It chose the battle first, then Nia’s test, the blue door and the radio. It never touched the photo, star desk, window or Map, so those need another player. It wasn’t a clean test, because the project’s notes load for every agent.
+
+- Leaving a battle, coming back to it and closing the game all kept its place.
+- It said the battle’s **Leave** did nothing. That was the test setup: the game asks “Leave the battle? It is saved. You can finish it later.” and the setup answered No. Checked again with both answers. It works.
+- A hit of 30 took one heart. That’s Marc’s rule: the defender may put the whole hit on one weak part.
+- It never worked out what the launch pad was. The class game has LAUNCH PAD written on the floor. Marc said yes to painting it on the new one. Done, flat on the hatch.
+- The corner said “Nia’s safety test”. The task that opens is called “Weapons Coding”. Marc saw the old and new words and said, “Ok”. [niawords.py](../../revision/niawords.py) uses both names, and mentions Finished only once there is a Finished button.
+- Marc said, “Fix the problems it found.” [battlelook.py](../../revision/battlelook.py) fixes four pictures in the battle, in the private build only: the shield’s name was cut off on an iPad held sideways, the part’s name showed through “GIVE IT UP? tap again”, “cannot defend” touched its box, and the shield’s white cracks crossed the sums. No rule, card, number or word changed. The class game still has them.
+
+**A whole battle.** Marc asked for the same agent to finish a battle. Its first one was lost when the test iPad closed, so it played a new one and won in 12 rounds.
+
+- **Good:** spreading 10 damage so all five parts lived with 1 heart each. A shield of 25 stopping exactly 25. Bringing the Engine back. It felt its choices mattered more than luck.
+- **Many taps, by its own choice:** round 7 took 15 taps to place 10. Its parts had 3, 2, 2, 5 and 3 hearts, and it wanted all five to live, so only blocks of 1 fitted. One tap of the 10 would have done it for the loss of one part. Marc questioned this one, and nothing changed.
+- **The end felt the same each round.** From round 9, a hit of any size cost one weak part. That’s Marc’s rule, so nothing changed.
+- **After winning**, the room didn’t say you won. It now says “You won! You are back in the Launch Bay. You have 2 practice battles left.”
+- **“It breaks. The rest goes through.”** showed even when a shield stopped the whole hit. It now says “It breaks. Nothing gets through.” Marc saw both pairs of words and said, “Yes”. Over 2,500 battles, computer against computer, every result matched the class game’s.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”

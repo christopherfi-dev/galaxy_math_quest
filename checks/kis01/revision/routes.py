@@ -4,6 +4,9 @@ It plans on 12.5-unit squares. Beside a wall, a corner or a thing, a clear spot 
 middle is blocked. The finder then gave up unless it had a straight line, and because the game checks the
 saved spot when it opens, a child who stopped there could not open the game again. Any route that worked
 before is still used unchanged.
+
+SAVED is the safety net. If a saved spot still fails the check, the cadet or the dropped thing opens at the
+room's own starting spot, and the game opens.
 """
 
 FIND = """  function wholeWay(R, from, path) {
@@ -37,8 +40,37 @@ FIND = """  function wholeWay(R, from, path) {
   function gridPath(R, from, to) {
 """
 
+SAVED = """  // A saved spot must never stop the game from opening. Use the room's start when the check would fail.
+  function settleSave(world, engine) {
+    const fits=(r,p,q)=>{
+      if (p[0]===q[0] && p[1]===q[1]) return true;
+      const path=engine.findPath(r,p,q), end=path?.at(-1);
+      if (!end || Math.hypot(end[0]-q[0],end[1]-q[1])>=1) return false;
+      let [x,y]=p;
+      for (const [u,v] of path) {
+        const n=Math.ceil(Math.hypot(u-x,v-y)/.75);
+        for (let i=1;i<=n;i++) if (!engine.walkable(r,x+(u-x)*i/n,y+(v-y)*i/n)) return false;
+        x=u; y=v;
+      }
+      return true;
+    };
+    const {state,rooms}=world, saved=[...state.placed.filter(p=>p.how==='floor').map(p=>[p.room,p]),[state.room,state]];
+    for (const [id,at] of saved) {
+      const r=rooms[id], p=[at.x,at.y], stops=[[r.start.x,r.start.y], ...r.spots.map(s=>s.stand),
+        ...saved.filter(([room,o])=>room===id && o!==at).map(([,o])=>[o.x,o.y])];
+      for (const source of Object.values(rooms)) for (const {exit:e} of source.spots) if (e?.to===id) stops.push(e.enter,e.walkIn);
+      if (!engine.walkable(r,...p) || stops.some(q=>!fits(r,p,q) || !fits(r,q,p))) { at.x=r.start.x; at.y=r.start.y; }
+    }
+  }
+"""
+
 
 def apply(html: str) -> str:
     old = "  function findPath(R, from, to) {\n"
     assert html.count(old) == 1, html.count(old)
-    return html.replace(old, FIND, 1)
+    html = html.replace(old, FIND, 1)
+    for old, new in (("  // One entry for a painted world in a Tally-compatible host.", SAVED + "  // One entry for a painted world in a Tally-compatible host."),
+                     ("    verifyRoutes(world,engine);\n", "    settleSave(world,engine);\n    verifyRoutes(world,engine);\n")):
+        assert html.count(old) == 1, html.count(old)
+        html = html.replace(old, new, 1)
+    return html
