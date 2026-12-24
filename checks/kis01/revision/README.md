@@ -68,3 +68,15 @@ python3 -B classmates-tests/protocol.py --directory .
 ```
 
 See [two-player tests](classmates-tests/README.md#repeating-the-checks) and [individual exploration checks](discover-tests/README.md) for the remaining routes. Run `sha256sum Station.html flight.html` against [the export record](evidence/build.txt) before comparing a replay.
+
+## Sal's jar
+
+[`jar.py`](jar.py) makes the water slosh. [`experiment.py`](experiment.py) is Marc's experiment. Tap the jar in the Observatory, tilt it, then choose **Find out**.
+
+- Six things to try. Four do nothing. One warmth and one light do a little. Together they wake the dots. The working pair changes from child to child.
+- After three different tries, the game says why two things might work, using what the child saw. Then the child chooses two at the same time or one at a time. Marc: “You’re trying to do buttons without explaining the thinking behind it.”
+- The dots blink a number pattern. Copying it does nothing. A miss brings new numbers.
+- The dots turn rainbow colors. Sal calls, and gives one random card in Navigation Bay.
+- Nothing mentions the card before Sal calls.
+
+`node jar-test.js` checks the rules on 20,000 made-up children.

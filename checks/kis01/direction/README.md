@@ -492,3 +492,9 @@ The 10 counts the different epic designs in `docs/battle/cards.json`. A child ca
 “is it possible to make the student try to to an experiment / or different steps to finally get the life to respond in there … Trial and error. If successful. The green spots start changing colors. In. A pattern. Rainbow colors. Sal gets excited. Tells you to come see him to get a card.” [Saved on the roadmap](../ROADMAP.md#ideas-saved-for-later). The plan waits for his answer.
 
 On the first plan: “Well. No. There should be a couple things that they try does not do anything.” He said a science experiment can’t say yes to the first thing a child tries. A new plan waits for his answer.
+
+On the second plan: “Ok if you can make it work and be visually viable.” Then: “They could try like two or three things first like individually … after like the third try a new option pops up.” “It should be a question or a thought… Maybe we need to do more than one thing?” “You’re trying to do buttons without explaining the thinking behind it.”
+
+“We need Sal to be super excited. Because this is alien life from another planet. The student should be aware of that.”
+
+On the island photo: we need to know it’s from another planet, and “that part is kind of weak. The dialogue abt the photo”. New photo words wait for his answer.
