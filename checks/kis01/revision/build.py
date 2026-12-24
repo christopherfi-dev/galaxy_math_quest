@@ -10,7 +10,7 @@ FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 
 # Work Marc hasn't been sent yet. Only a scratch build may hold it.
-NEXT = ("trophyroom", "enginebay", "weaponsbay")
+NEXT = ("trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay")
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
