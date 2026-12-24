@@ -38,14 +38,19 @@ const GMQRoutes=(()=>{
  const key=map=>map.map(p=>p.slice().sort((a,b)=>a-b).join()).sort().join('|');
  function maps(r,old){
    return pool.map((choices,i)=>{
-     const fresh=old&&choices.length>1?choices.filter(m=>key(m)!==key(old[i])):choices;
+     if(old&&i<FIRST_RISK)return old[i];
+     const fresh=old?choices.filter(m=>key(m)!==key(old[i])):choices;
      return i?shuffle(pick(fresh,r),r).map(p=>shuffle(p,r)):[[5,10]];
    });
  }
- function start(maps,round=0){
+ // A later round starts at Flight 3. The first two flights stay flown.
+ function start(maps,round=0,from){
    const d={maps,round,leg:0,phase:'plan',choice:0,answers:maps.map(m=>m.map(()=>'')),help:[],
      tries:[],log:[],refill:'',checks:[],filled:false};
-   if(round)Object.assign(d,{leg:1,choice:null,log:[0]}),d.answers[0][0]=String(sum(maps[0][0]));
+   if(round){
+     Object.assign(d,{leg:FIRST_RISK,choice:null,log:from.log.slice(0,FIRST_RISK),help:from.help.filter(v=>v<FIRST_RISK)});
+     for(let i=0;i<FIRST_RISK;i++)d.answers[i]=from.answers[i].slice();
+   }
    return d;
  }
  const fresh=(r=Math.random)=>start(maps(r));
@@ -66,14 +71,17 @@ const GMQRoutes=(()=>{
    }
    return {result:water?'spare':'land',left:water,used};
  }
+ const misses=d=>d.tries.filter(t=>t.leg===d.leg&&(t.round??0)===d.round&&t.result!=='land').length;
+ // The miss this child is checking again, if there is one.
+ const recheck=d=>d.maps.length===5&&risky(d)&&d.phase==='plan'&&misses(d)?d.tries.at(-1):null;
  function act(d,action,n,r=Math.random){
    if(action==='next'&&d.phase==='land'){
      d.leg++;d.choice=null;d.phase=d.leg===d.maps.length?'home':'plan';return;
    }
    if(action==='next'&&d.phase==='back'){
-     // Keep every try. Flights 2 to 5 get different numbers.
+     // Keep every try. Flights 3 to 5 get different numbers.
      const tries=d.tries;
-     Object.assign(d,start(maps(r,d.maps),d.round+1),{tries});return;
+     Object.assign(d,start(maps(r,d.maps),d.round+1,d),{tries});return;
    }
    if(d.phase==='land'||d.phase==='back'||d.filled)return;
    if(action==='choose'&&d.phase==='plan'&&Number.isInteger(n)&&d.maps[d.leg][n]){
@@ -103,7 +111,11 @@ const GMQRoutes=(()=>{
    if(run.result==='land'){
      d.log.push(d.choice);
      d.phase='land';
-   }else if(d.maps.length===5&&risky(d))d.phase='back';
+   }else if(d.maps.length===5&&risky(d)){
+     // One chance to check the sums. A second miss on this flight goes back.
+     if(misses(d)>1)d.phase='back';
+     else save('');
+   }
    return run;
  }
  const okMaps=maps=>Array.isArray(maps)&&[3,5].includes(maps.length)&&
@@ -117,7 +129,8 @@ const GMQRoutes=(()=>{
    if(!ok(d.refill)||!d.answers.every((a,i)=>Array.isArray(a)&&a.length===d.maps[i].length&&a.every(ok)))return null;
    const round=d.round??0;
    if(!Number.isInteger(round)||round<0||(round&&d.maps.length!==5))return null;
-   const s=start(d.maps,round);
+   if(round&&(d.log.length<FIRST_RISK||!d.log.every((v,i)=>d.maps[i]?.[v])))return null;
+   const s=start(d.maps,round,d);
    const advance=()=>{if(s.phase==='land')act(s,'next')};
    function attempt(t){
      if(!t||!Number.isInteger(t.water)||!ok(String(t.water)))return false;
@@ -161,6 +174,6 @@ const GMQRoutes=(()=>{
    n.help=d.help.filter(v=>v<2);
    return Object.assign(n,{log:d.log,leg:d.leg,phase:d.phase,choice:d.leg<2?d.choice:null});
  }
- return {heatTrail,limit,stars,ports,portName,place,last,risky,flown,fresh,maps,pool,sum,restore,upgrade,act,answer,available,selected,cost,outcome};
+ return {heatTrail,limit,stars,ports,portName,place,last,risky,flown,fresh,maps,pool,sum,restore,upgrade,recheck,act,answer,available,selected,cost,outcome};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQRoutes;

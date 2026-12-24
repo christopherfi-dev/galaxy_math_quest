@@ -36,6 +36,13 @@ No dialogue, maths, reward, card or secret changed.
 
 He tapped Earth in the Dining Hall and nothing happened, and saw the pencil floating. [loose.py](../../revision/loose.py) lays the pencil and the Dining Hall spoon flat on the floor at a smaller size, and the Dining Hall window now answers with the Dock’s words. The two photos stand on the counter against the wall. The other finds in the painted rooms were looked at and rest on the floor, a shelf or crates.
 
+### After Marc’s replies
+
+- **Observatory** is the new name everywhere a child reads it. Old card reasons and room keys stay the same.
+- **Star Map has five flights.** Flight 3 has 5 stars on each path, with safe totals of 35 to 38 and hot totals of 42 to 46. Flight 4 has 6 or 7 stars and Flight 5 has 7 or 8. Their safe path is 39 or 40 and the other is 41. The first miss on a flight gives one recheck. The second goes back to Flight 3, with new numbers for Flights 3 to 5. A finished three-flight trip keeps its log and card. An unfinished one keeps the flights already flown.
+- **The window answers.** Look closer shows [Marc’s nebula](originals/H1-window.jpg) (SHA-256 `c2ba8242…9fdc`).
+- **Leo** was Kit. The names Kit and Pip were easy to mix up. Leo and Bea now have name tags like Jo’s.
+
 ## Older saves
 
 The painted floor is narrower at the back. A cadet or dropped item from an older save that would now be inside a wall steps straight in. Tested from the build before Survey, and by calculation for every old floor point.

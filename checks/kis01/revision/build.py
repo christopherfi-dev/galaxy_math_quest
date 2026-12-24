@@ -8,10 +8,7 @@ HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 
-# Built and played, but not in the private game until Marc has seen the new words.
-WAITING = ("nametags", "flights", "observatory")
-
-def build(target, omit=WAITING):
+def build(target, omit=()):
     data = FG.read_bytes()
     assert hashlib.sha256(data).hexdigest()=="0d2fa7add2c6de69197ed087d0c0ec11b99688cb1bbbc507f71a9ca06d1d2cdf"
     html=data.decode()
@@ -24,7 +21,7 @@ def build(target, omit=WAITING):
         art[marker] = html[start:end]
         html = html[:start] + marker + html[end:]
 
-    for name in ("roomfix", "discoveries", "survey", "loose", "nametags", "flights", "observatory", "classmates"):
+    for name in ("roomfix", "discoveries", "survey", "loose", "nametags", "flights", "observatory", "window", "classmates"):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
@@ -44,9 +41,7 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path,default=HERE)
     parser.add_argument("--omit",action="append",choices=["roomfix","discoveries","survey","loose","classmates"],default=[],help="for isolated tests only")
-    parser.add_argument("--next",action="store_true",help="include the changes waiting for Marc")
     args=parser.parse_args()
-    if not args.next: args.omit += WAITING
-    if (args.next or set(args.omit)!=set(WAITING)) and args.out.resolve()==HERE:
+    if args.omit and args.out.resolve()==HERE:
         parser.error("use a scratch --out for partial builds")
     build(args.out,args.omit)

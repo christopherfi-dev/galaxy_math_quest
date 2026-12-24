@@ -1,5 +1,7 @@
 # Gemini message for the Observatory window
 
+Marc’s picture arrived on 24 December, Bangkok time: [H1-window.jpg](originals/H1-window.jpg).
+
 Attach the Observatory painting (`H1.jpg` in [KIS-H.zip](originals/KIS-H.zip)). Send the text below. Save the picture as `H1-window.jpg`.
 
 > Use the attached room painting for style and colour only. Do not draw the room again.

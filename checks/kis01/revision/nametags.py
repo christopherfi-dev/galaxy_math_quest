@@ -1,7 +1,8 @@
 """Everyone on the station has a name tag, drawn like Jo's."""
+import re
 
-# Change a name here once Marc has chosen it.
-KIT = "Kit"
+# Marc, 23 December: Kit is now Leo. The key stays "kit" in the code and in saves.
+KIT = "Leo"
 
 
 def apply(html: str) -> str:
@@ -45,4 +46,6 @@ function drawLoose(id,place){""")
     # A finger on the name reaches the person too.
     patch("     if(key==='jo'){p.box=[1187,209,1326,529];p.words=['pilot']}",
           "     if(key==='jo'){p.box=[1187,209,1326,529];p.words=['pilot']}\n     if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];")
+    html, renamed = re.subn(r"\bKit\b", KIT, html)
+    assert renamed == 21, renamed
     return html

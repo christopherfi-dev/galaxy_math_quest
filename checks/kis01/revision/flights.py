@@ -1,4 +1,4 @@
-"""Star Map: five flights, close calls at the end, and new numbers after a miss."""
+"""Star Map: five flights, close calls at the end, one recheck, then new numbers."""
 from pathlib import Path
 
 
@@ -29,7 +29,7 @@ def apply(html: str) -> str:
     patch("+(d.leg===2?'Limit 40.':'Count each star once.');\n }\n function explain", "+(R.risky(d)?'Limit 40.':'Count each star once.');\n }\n function explain")
     patch("+(d.leg===2?'Check all five stars.':'Count each star once.');", "+'Count each star once.';")
     patch("   const total=route.reduce((a,b)=>a+b,0);\n   if(entered===total&&total>R.limit)", """   const total=route.reduce((a,b)=>a+b,0);
-   if(d.phase==='back')return '';
+   if(R.recheck(d)||d.phase==='back')return '';
    if(entered===total&&total>R.limit)""")
     patch("over three flights.”'", "over '+(d.maps.length===5?'five':'three')+' flights.”'")
     patch("""     if(d.leg===1)return 'Pip says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
@@ -41,8 +41,11 @@ def apply(html: str) -> str:
      const heat=R.sum(R.selected(d)),typed=Number(R.answer(d));
      return 'Pip says, “'+(typed===heat?'You added it right, but '+heat+' is above 40. There goes the alarm!':
        heat>R.limit?'I counted '+heat+' on that path. That’s above 40. There goes the alarm!':
-       'You said '+typed+', but I counted '+heat+'.')+' Let’s go back to Flight 2 and try new paths.”';
+       'You said '+typed+', but I counted '+heat+'.')+(d.leg===2?' Let’s try Flight 3 again with new paths.”':' Let’s go back to Flight 3 and try new paths.”');
    }
+   const again=R.recheck(d);
+   if(again)return 'Pip says, “'+(again.water===again.total?'You added it right, but '+again.total+' is above 40. Check the paths one more time.':'Check your math one more time.')+
+     ' In space, this is serious. Here is where we learn to do it right.”';
    if(d.leg===0)return 'Each star heats your engine.""")
     patch("return 'Above 40 is too hot. Which path gets you home safely?';", "return 'Above 40 is too hot. Which path '+(R.last(d)?'gets you home safely?':'is safe?');")
     patch("title.lastChild", "title.lastChild")
@@ -63,10 +66,10 @@ def apply(html: str) -> str:
     patch("if(!land&&!d.filled&&(picked||home)){", "if(!land&&!back&&!d.filled&&(picked||home)){")
     patch("if(!land&&!d.filled)button(foot,'',help?", "if(!land&&!back&&!d.filled)button(foot,'',help?")
     patch("     land?d.leg===2?(!engineProgress", "     back?'You’re safe. This is only practice.':land?R.last(d)?(!engineProgress")
-    patch("button(foot,'flyNow',d.leg===2?'Flight log':'Next flight','next');\n   }else if", "button(foot,'flyNow',R.last(d)?'Flight log':'Next flight','next');\n   }else if(back){\n     button(foot,'','Heat steps','missSteps');\n     button(foot,'flyNow','Back to Flight 2','next');\n   }else if")
+    patch("button(foot,'flyNow',d.leg===2?'Flight log':'Next flight','next');\n   }else if", "button(foot,'flyNow',R.last(d)?'Flight log':'Next flight','next');\n   }else if(back){\n     button(foot,'','Heat steps','missSteps');\n     button(foot,'flyNow',d.leg===2?'Try new paths':'Back to Flight 3','next');\n   }else if")
     patch("   if(task==='replay'&&reduced())return showStep(d.leg,0);", "   if(task==='missSteps'||(task==='replay'&&reduced()))return showStep(d.leg,0);")
     patch("const key=d.phase==='home'?'steps'+review.leg:'replay';", "const key=d.phase==='home'?'steps'+review.leg:d.phase==='back'?'missSteps':'replay';")
-    patch("     if(run.result!=='land')render(explain(run));", "     if(run.result!=='land'){render(explain(run));if(d.phase==='back')box.querySelector('.pilotTask')?.focus({preventScroll:true})}")
+    patch("     if(run.result!=='land')render(explain(run));", "     if(run.result!=='land'){render(explain(run));if(d.phase==='back'||R.recheck(d))box.querySelector('.pilotTask')?.focus({preventScroll:true})}")
     patch(".starPilot .unit{font-size:19px}", ".starPilot .unit{font-size:19px}\n.starPilot .starSum.longSum{flex-wrap:wrap;justify-content:center;font-size:clamp(20px,2.6vw,28px);gap:3px 7px}\n#closeLook .starPilot .tripRow:nth-last-child(n+5),#closeLook .starPilot .tripRow:nth-last-child(n+5)~.tripRow{min-height:52px;padding-block:2px}\n.starPilot .tripRow:nth-last-child(n+5) svg,.starPilot .tripRow:nth-last-child(n+5)~.tripRow svg{height:42px}\n.starPilot .heatBand.tooHot{background:#5a1a22}\n.starPilot .heatBand.tooHot b{color:#ffb3a6}")
 
     # The room, the card and Pip read the same trip.

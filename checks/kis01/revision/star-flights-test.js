@@ -19,17 +19,28 @@ for(let i=0;i<20000;i++){
   });
 }
 console.log('totals',totals.slice(1));console.log('path A safe',firstPath.slice(2).map(v=>v/20000),'fewer stars safe',fewerSafe.slice(3).map((v,i)=>(v/unequal[i+3]).toFixed(2)));
+let once=0;
 for(let i=0;i<4000;i++){
   const d=R.fresh(rnd);let bounces=0;saved(d);
   while(!R.flown(d)){
     if(d.leg)R.act(d,'choose',safe(d));
     const right=R.sum(R.selected(d));
-    if(R.risky(d)&&bounces<3&&rnd()<.5){
-      if(rnd()<.5){R.act(d,'choose',1-safe(d));enter(d,R.sum(R.selected(d)))}else enter(d,right===39?40:right-1);
-      assert.equal(d.phase,'back');saved(d);const old=JSON.stringify(d.maps),was=d.maps.map(x=>x);
+    if(R.risky(d)&&bounces<3&&rnd()<.6){
+      const miss=()=>{
+        if(rnd()<.5){R.act(d,'choose',1-safe(d));enter(d,R.sum(R.selected(d)))}
+        else{R.act(d,'choose',safe(d));enter(d,right===39?40:right-1)}
+      };
+      const leg=d.leg,same=JSON.stringify(d.maps);miss();
+      // The first miss keeps the numbers and clears the box, even after a reload.
+      assert.deepStrictEqual([d.phase,d.leg,R.answer(d),JSON.stringify(d.maps)],['plan',leg,'',same]);assert(R.recheck(d));saved(d);
+      if(rnd()<.4){once++;R.act(d,'choose',safe(d));enter(d,right);assert.equal(d.phase,'land');assert(!R.recheck(d));saved(d);R.act(d,'next',0,rnd);assert(!R.recheck(d));saved(d);continue}
+      miss();assert.equal(d.phase,'back');saved(d);
+      const was=JSON.parse(JSON.stringify(d));
       R.act(d,'next',0,rnd);bounces++;
-      assert.deepStrictEqual([d.leg,d.log.length,d.round],[1,1,bounces]);
-      d.maps.slice(1).forEach((m,k)=>assert.notDeepStrictEqual(m.map(p=>p.slice().sort()).sort(),was[k+1].map(p=>p.slice().sort()).sort()));saved(d);continue;
+      assert.deepStrictEqual([d.leg,d.log,d.round],[2,was.log.slice(0,2),bounces]);assert(!R.recheck(d));
+      assert.deepStrictEqual(d.maps.slice(0,2),was.maps.slice(0,2));
+      const shape=m=>JSON.stringify(m.map(p=>p.slice().sort().join()).sort());
+      d.maps.slice(2).forEach((m,k)=>assert.notEqual(shape(m),shape(was.maps[k+2])));saved(d);continue;
     }
     if(R.risky(d)){for(const c of String(right).slice(0,1))R.act(d,'digit',+c);const n=d.tries.length;assert.equal(typeof R.act(d,'fly'),'string');assert.equal(d.tries.length,n)}
     enter(d,right);assert.equal(d.phase,'land');saved(d);
@@ -37,6 +48,7 @@ for(let i=0;i<4000;i++){
   }
   enter(d,R.sum(R.cost(d))-1);saved(d);enter(d,R.sum(R.cost(d)));assert(d.filled);saved(d);
 }
+console.log('recovered on the recheck',once);
 // Old saves, made by the engine in the published Station.
 const fs=require('fs'),vm=require('vm');
 const src=fs.readFileSync(process.argv[2],'utf8'),a=src.indexOf('const GMQRoutes=(()=>{'),b=src.indexOf("if(typeof module==='object'",a);

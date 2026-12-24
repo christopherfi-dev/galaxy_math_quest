@@ -449,10 +449,12 @@ This is positive feedback on the Tess memory trial and a question about the cast
 
 ### The Observatory and Star Map · 23 December 2026
 
-“For the star map. Only the third one required any discretion where one of them failed. We should have at least 5. Where the final 3 (and epically the final 2) require careful calculation. The final ones should rquite more and more numbers if possible and it should be like 39-41. Also. If rhey fail. It should bounce them back to a question 2 level. And then do them again with new numbers for the final 3 so they can just click and guess and be done” He means so they can’t. Five flights now. A wrong total or a path above 40 on the last three goes back to Flight 2, with new numbers for Flights 2 to 5.
+“For the star map. Only the third one required any discretion where one of them failed. We should have at least 5. Where the final 3 (and epically the final 2) require careful calculation. The final ones should rquite more and more numbers if possible and it should be like 39-41. Also. If rhey fail. It should bounce them back to a question 2 level. And then do them again with new numbers for the final 3 so they can just click and guess and be done” He means so they can’t. Five flights now. His next message below settles what a miss does.
 
 “Observatory is better if it fits. G3 can and should learn that word” The Survey Room is now the Observatory. Room keys in saves stay the same.
 
-“Why is pip in survey then?” “And he doesn't give me any quests” “Maybe survey character needs new name” “Kit should have a name above him or no?” The person in the Observatory is Kit. The names are too alike and Kit had no name tag. Kit and Bea now have tags. The new name is open.
+“Why is pip in survey then?” “And he doesn't give me any quests” “Maybe survey character needs new name” “Kit should have a name above him or no?” The person in the Observatory is Kit. The names are too alike and Kit had no name tag. Kit and Bea now have tags. He is now Leo.
 
-“We need a Gemini image for the observatory. Maybe. When you click on that window. It should say / show something too” [The picture request](../archive/2026-12-23-h/WINDOW-PROMPT.md) is with Marc. The words for the window are proposed, not added.
+“We need a Gemini image for the observatory. Maybe. When you click on that window. It should say / show something too” [The picture request](../archive/2026-12-23-h/WINDOW-PROMPT.md) came back the same day.
+
+“1) ok. 2) kit can being Leo 3) we can just say like check your math one more time. In space this this is serious.. mow is where we learn do it right. They mess up again and drop them back to level three which is the easier discrimination problem” The new words are approved. Pip says, “Check your math one more time. In space, this is serious. Here is where we learn to do it right.” Each of the last three flights gives one recheck. A second miss goes back to Flight 3 with new numbers.
