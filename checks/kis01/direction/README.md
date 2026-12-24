@@ -490,3 +490,5 @@ The 10 counts the different epic designs in `docs/battle/cards.json`. A child ca
 “Does the jar have any purpose? Is there any description for? I don’t know what the jar is? What’s the point of it there?” He approved the new jar words, and one “Back” button where a screen already has it.
 
 “is it possible to make the student try to to an experiment / or different steps to finally get the life to respond in there … Trial and error. If successful. The green spots start changing colors. In. A pattern. Rainbow colors. Sal gets excited. Tells you to come see him to get a card.” [Saved on the roadmap](../ROADMAP.md#ideas-saved-for-later). The plan waits for his answer.
+
+On the first plan: “Well. No. There should be a couple things that they try does not do anything.” He said a science experiment can’t say yes to the first thing a child tries. A new plan waits for his answer.

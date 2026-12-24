@@ -309,7 +309,9 @@ Keep it between you and Tess, or ask if she wants the crew to join in. If she ag
 ## Ideas saved for later
 
 - **Wake the green dots (Marc, 24 December).** An experiment with Sal's jar in the Observatory. Four or five steps by trial and error. When it works, the dots change through rainbow colors in a pattern. Sal gets excited and asks the child to come and get a card. Not built.
-  - [Proposal] 1. Light, dark or shake. 2. Which color of light. 3. Cold, warm or hot. 4. The dots blink a number pattern, and the child flashes the next number back. 5. A harder pattern. Each try gets its own reaction, which is the clue. A missed pattern brings new numbers. Two misses in a row go back to step 3.
+  - Marc turned down the first plan, 24 December. It gave three choices at each step, and one always worked. “There should be a couple things that they try does not do anything.”
+  - [Proposal] One open bench with nine things to try, in any order. Six do nothing: shake, tap, hum and three of the four lights. Cold makes the dots sink. Warmth makes them rise a little and stop. One light makes a single dot flicker once. Warmth and that light together wake them, so no first try can work.
+  - [Proposal] The awake dots blink a number pattern. Copying it does nothing. The next number gets an answer. Then a harder pattern, then the rainbow. The light that works and the numbers differ for each child. A notebook keeps what the child tried and what they saw.
   - [Proposal] Optional. Nothing mentions a card until Sal calls. One random card, once.
 
 - Marc asked how the Shield tasks fit the rooms. Leave the locations alone. He later asked for the glowing monitor in the Arrival Dock. It is in the Firefly task he played.
