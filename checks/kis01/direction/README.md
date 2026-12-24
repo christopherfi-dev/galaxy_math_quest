@@ -478,3 +478,5 @@ The 10 counts the different epic designs in `docs/battle/cards.json`. A child ca
 “I did one. 35/40. This popped up. Not button for me to continue or move on..?” Leo’s question stayed under the room after its buttons had gone. Old questions now clear.
 
 “If students get duplicate cards. Should they be allowed to trade with other students for cards of the same value?” [Saved for later](../ROADMAP.md#ideas-saved-for-later).
+
+“No gifting. Kids will have at least one legendary by the time they finish the kis station. Trading is only for kids with duplicates. We don't change that. And kids cannot trade and get a duplicate.” His example: “if I have two dog cards And a Kat card And you have two Kat cards, but you have no dog cards I cannot trade you a dog for a cat”.

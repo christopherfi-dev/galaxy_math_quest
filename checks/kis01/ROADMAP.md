@@ -313,8 +313,9 @@ Keep it between you and Tess, or ask if she wants the crew to join in. If she ag
 - Shield Bay drains. Marc wants the key and other finds better disguised. “That’s for the future.” The key is visible before the player looks closer. Revisit it with the optional secrets.
 
 - Trading spare cards. Marc asked on 24 December whether a child with copies could trade with another student for a card of the same value. He said this is the one thing his students don't like about Blooket: “They can have 3 legendaries. Their friend has none. Can't trade”. Nothing is built.
-  - [Proposal] Only spare copies. One card for one card of the same kind. Both children say yes. The teacher can turn it off. A trade needs the class server, so two iPads can't both keep the card.
-  - [Conflict] His students' example is a gift from the one with three to the one with none. A same-kind trade would not help a friend who has no epic. Marc chooses.
+  - **Decided by Marc, 24 December.** No gifts. Each child gives a spare copy. Each child gets a card they don't already have. Both cards have the same value. If you have two dogs and a cat, you can't trade a dog for a cat, because the cat would be a copy.
+  - [Proposal] Both children say yes. The teacher can turn it off. A trade needs the class server, so two iPads can't both keep the card.
+  - Checked with the game's own card picker, 10,000 made-up children. All of them finished KIS with an epic. With 8 extra cards from finds, about 7 in 10 had a spare, and about 2 in 3 had an allowed swap with someone in a class of 20. About 1 in 40 had a spare epic.
   - His earlier rules stay. Cards are never swapped for better cards (18 November). In a challenge battle the winner takes both cards (23 November, not built).
 
 - About 40 ship shapes and colours to choose from, with each part glowing in its colour ([proposal](day-review/FLEET.md)).
