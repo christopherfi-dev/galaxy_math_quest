@@ -707,6 +707,13 @@ dialog#closeLook:has(.starPilot){width:min(96vw,994px);max-height:97dvh;padding:
 .starPilot .addend.passed{fill:#8bffcb;filter:drop-shadow(0 0 5px #8bffcb)}
 .starPilot .operator,.starPilot .unit{color:#afc9e2;font-weight:600}
 .starPilot .unit{font-size:19px}
+dialog#closeLook:has(.skyView){width:min(96vw,980px,calc((100dvh - 190px)*16/9));max-height:97dvh}
+.skyView{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;margin-bottom:10px}
+.starPilot .starSum.longSum{flex-wrap:wrap;justify-content:center;font-size:clamp(20px,2.6vw,28px);gap:3px 7px}
+#closeLook .starPilot .tripRow:nth-last-child(n+5),#closeLook .starPilot .tripRow:nth-last-child(n+5)~.tripRow{min-height:52px;padding-block:2px}
+.starPilot .tripRow:nth-last-child(n+5) svg,.starPilot .tripRow:nth-last-child(n+5)~.tripRow svg{height:42px}
+.starPilot .heatBand.tooHot{background:#5a1a22}
+.starPilot .heatBand.tooHot b{color:#ffb3a6}
 .starPilot .amount{display:block;text-align:center;border-radius:12px;min-width:2.8em;color:#89f2ce;
  background:#061831;border:1px solid #6a99ad;padding:2px 6px}
 .starPilot .skyKeys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) 1.44fr;gap:6px}
@@ -19983,12 +19990,15 @@ function kisPassage(ex,slide,arrive){
         const covers=(x,y,r)=>left<x+r&&right>x-r&&S.y-height-6<y&&S.y>y-46*f;
         // Padding stays at 14 logical pixels when phone text scales up.
         if(covers(o.x,t,w/2+6-15*(f-1)))ok=false;
-        if(el.kisJo){
-          el.kisJo.style.fontSize=o.fz+'px';
-          el.kisJo.style.visibility=covers(1260,284,36*f)?'hidden':'visible';
-        }
       }
-      o.tag.style.display = ok ? '' : 'none'; }); }
+      o.tag.style.display = ok ? '' : 'none'; });
+    const named=el.kisTag;
+    if(named){
+      const fz=Math.max(30,12/(view.scale||1)),f=fz/30,half=(named.tag.textContent.length*17+30)*f/2;
+      const height=depthH(R,S.y),left=S.x-height*.34,right=S.x+height*.34;
+      named.tag.style.fontSize=fz+'px';
+      named.tag.style.visibility=left<named.x+half&&right>named.x-half&&S.y-height-6<named.y&&S.y>named.y-46*f?'hidden':'visible';
+    } }
   function hitMate(x, y) { var best = null, bd = 1e9; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room !== S.room || !o.h) return; var w = o.h * 0.42, d = Math.hypot(x - o.x, y - (o.y - o.h / 2)); if (x > o.x - w && x < o.x + w && y > o.y - o.h && y < o.y + 12 && d < bd) { bd = d; best = k; } }); return best; }      // the one under the finger
   function matesAt() { var out = []; Object.keys(mates).forEach(function (k) { var o = mates[k]; if (o.room === S.room) out.push({ id: k, x: o.x, y: o.y, h: o.h || 0 }); }); return out; }
 
@@ -24318,7 +24328,7 @@ function startWorld(spec, scene=null) {
     TBOARD[id]=Object.fromEntries(Object.entries(edges[id]).map(([dir,s])=>[dir[0],s.exit.to]));
   }
   for (const [key,s] of Object.entries(world.items)) TPOCKET[key]=s.label;
-  hereWords=()=>widget ? [] : current().spots.filter(s=>(!s.exit || s.inspectable) && (!s.when || s.when(state))).map(s=>[s.name,({jo:'Jo',kit:'Kit',bea:'Bea'})[s.id]||s.name]);
+  hereWords=()=>widget ? [] : current().spots.filter(s=>(!s.exit || s.inspectable) && (!s.when || s.when(state))).map(s=>[s.name,({jo:'Jo',kit:'Leo',bea:'Bea'})[s.id]||s.name]);
   dirWords=()=>widget ? [] : Object.keys(edges[state.room]).filter(d=>!scene?.hidden?.(edges[state.room][d].id));
   caseLead=()=>scene?.reminder?.() || (current().readyHint && Object.values(edges[state.room]).every(s=>world.canPass(s.id))
     ? current().readyHint : current().hint || spec.hint);
@@ -24589,7 +24599,7 @@ const KIS_PAGES = [
   ['Five galaxies', 'Out there, help may be far away. Learn to fly, protect your ship and fix it. Tell Earth what you find.'],
   ['All aboard!', '“Buckle up, Cadet! I’ll fly you to KIS. Next time you leave the station, you’ll be the pilot.”']];
 
-// A crop of the same bent island Kit keeps on the table. Save the shore
+// A crop of the same bent island Leo keeps on the table. Save the shore
 // view and the sample for Survey. Neither choice buys progress or a prize.
 function kisIsland(){
   if(roomArt.A7)return '<img src="'+roomArt.A7+'" alt="Sal’s photo shows a green island curving through blue water. There’s a hill on the island." style="border:5px solid #fff4dd;width:auto;height:auto;max-width:90%;max-height:87%;inset:0;margin:auto;transform:rotate(-3deg);box-shadow:0 7px 14px #001029">';
@@ -24667,8 +24677,8 @@ function kisStory(i){
   const last=i===KIS_PAGES.length-1;
   const topic=rehearsal.story.kisQuestion;
   const reply=i===3 && topic ? (topic==='hill'?
-    'Sal says, “I took another photo from the shore. It’s beside my jar in the Survey Room.”':
-    'Sal says, “I brought back some water. Look for my jar in the Survey Room.”') : '';
+    'Sal says, “I took another photo from the shore. It’s beside my jar in the Observatory.”':
+    'Sal says, “I brought back some water. Look for my jar in the Observatory.”') : '';
   if(!kisArrival.contains(cv))cv.replaceWith(kisCanvasHome);
   kisPage(`<div class="kis-kicker">${last?'Jo, your pilot':'Galaxy Math Quest'} · ${i+1} of ${KIS_PAGES.length}</div>
     <div class="kis-sky">${i===2?kisIsland():i===4?'<img src="'+roomArt.dockShip+'" alt="Your orange ship">':''}</div>
@@ -26148,11 +26158,17 @@ function mountHeat(parent,d,persist){
 // Commit each prediction before the flight so closing the window cannot
 // change a result. Replaying a flight never counts as a new attempt.
 const GMQRoutes=(()=>{
- const limit=40;
+ const limit=40, FIRST_RISK=2;
  const stars=[1,5,10,25];
- const ports=['Satellite','Telescope','KIS Station'];
+ const ports=['Satellite','Telescope','Radio beacon','Space camera','KIS Station'];
  const sum=values=>values.reduce((a,v)=>a+v,0);
  const pick=(xs,r)=>xs[Math.floor(r()*xs.length)];
+ // A trip saved before 23 December has three flights. Home is always last.
+ const place=(d,i)=>i===d.maps.length-1?4:i;
+ const portName=(d,i)=>ports[place(d,i)];
+ const last=d=>d.leg===d.maps.length-1;
+ const risky=d=>d.leg>=FIRST_RISK;
+ const flown=d=>d.log.length===d.maps.length;
  function shuffle(a,r){
    a=a.slice();
    for(let i=a.length-1;i>0;i--){
@@ -26160,22 +26176,47 @@ const GMQRoutes=(()=>{
    }
    return a;
  }
- function fresh(r=Math.random){
-   const two=pick([[[1,5,10],[25,1,5]],[[5,5,10],[1,1,25]],[[1,10,10],[25,5,5]]],r);
-   const five=pick([[[25,5,1,1,5],[25,10,1,1,5]],[[10,10,10,5,5],[25,10,5,5,1]],
-                    [[25,1,1,1,10],[10,10,10,10,1]],[[1,10,10,5,10],[10,5,1,25,5]]],r);
-   return start([[[5,10]],shuffle(two,r).map(x=>shuffle(x,r)),shuffle(five,r).map(x=>shuffle(x,r))]);
+ // Every group of this many stars whose heat falls between two totals.
+ function groups(count,low,high,from=0,made=[]){
+   if(made.length===count)return sum(made)>=low&&sum(made)<=high?[made]:[];
+   return stars.slice(from).flatMap((v,i)=>groups(count,low,high,from+i,[...made,v]));
  }
- function start(maps){
-   return {maps,leg:0,phase:'plan',choice:0,answers:[[''],['',''],['','']],help:[],
+ const pairs=(safe,hot,ok=()=>true)=>safe.flatMap(a=>hot.filter(b=>ok(a,b)).map(b=>[a,b]));
+ const mixed=g=>new Set(g).size>1;
+ const pool=[
+   [[[5,10]]],
+   [[[1,5,10],[25,1,5]],[[5,5,10],[1,1,25]],[[1,10,10],[25,5,5]]],
+   pairs(groups(5,35,38),groups(5,42,46)),
+   // One star more or less than the other path, so counting stars doesn't tell.
+   pairs([...groups(6,39,40),...groups(7,39,40)],[...groups(6,41,41),...groups(7,41,41)],(a,b)=>a.length+b.length<14),
+   pairs([...groups(7,39,40),...groups(8,39,40).filter(mixed)],[...groups(7,41,41),...groups(8,41,41)],(a,b)=>a.length+b.length>14)
+     // Make the longer path the safe one as often as the shorter one.
+     .flatMap(m=>m[0].length>m[1].length?[m,m,m]:[m])
+ ];
+ const key=map=>map.map(p=>p.slice().sort((a,b)=>a-b).join()).sort().join('|');
+ function maps(r,old){
+   return pool.map((choices,i)=>{
+     if(old&&i<FIRST_RISK)return old[i];
+     const fresh=old?choices.filter(m=>key(m)!==key(old[i])):choices;
+     return i?shuffle(pick(fresh,r),r).map(p=>shuffle(p,r)):[[5,10]];
+   });
+ }
+ // A later round starts at Flight 3. The first two flights stay flown.
+ function start(maps,round=0,from){
+   const d={maps,round,leg:0,phase:'plan',choice:0,answers:maps.map(m=>m.map(()=>'')),help:[],
      tries:[],log:[],refill:'',checks:[],filled:false};
+   if(round){
+     Object.assign(d,{leg:FIRST_RISK,choice:null,log:from.log.slice(0,FIRST_RISK),help:from.help.filter(v=>v<FIRST_RISK)});
+     for(let i=0;i<FIRST_RISK;i++)d.answers[i]=from.answers[i].slice();
+   }
+   return d;
  }
- const example=()=>start([[[5,10]],[[10,1,5],[5,25,1]],[[25,1,5,10,1],[10,5,10,5,10]]]);
+ const fresh=(r=Math.random)=>start(maps(r));
  function heatTrail(route){
    let total=0;
    return route.map(value=>total+=value);
  }
- const available=d=>d.leg===2?limit:Infinity;
+ const available=d=>risky(d)?limit:Infinity;
  const selected=d=>d.maps[d.leg]?.[d.choice]||null;
  const cost=d=>d.log.map((index,i)=>sum(d.maps[i][index]));
  const answer=d=>d.phase==='home'?d.refill:d.answers[d.leg][d.choice]??'';
@@ -26188,11 +26229,19 @@ const GMQRoutes=(()=>{
    }
    return {result:water?'spare':'land',left:water,used};
  }
- function act(d,action,n){
+ const misses=d=>d.tries.filter(t=>t.leg===d.leg&&(t.round??0)===d.round&&t.result!=='land').length;
+ // The miss this child is checking again, if there is one.
+ const recheck=d=>d.maps.length===5&&risky(d)&&d.phase==='plan'&&misses(d)?d.tries.at(-1):null;
+ function act(d,action,n,r=Math.random){
    if(action==='next'&&d.phase==='land'){
-     d.leg++;d.choice=null;d.phase=d.leg===3?'home':'plan';return;
+     d.leg++;d.choice=null;d.phase=d.leg===d.maps.length?'home':'plan';return;
    }
-   if(d.phase==='land'||d.filled)return;
+   if(action==='next'&&d.phase==='back'){
+     // Keep every try. Flights 3 to 5 get different numbers.
+     const tries=d.tries;
+     Object.assign(d,start(maps(r,d.maps),d.round+1,d),{tries});return;
+   }
+   if(d.phase==='land'||d.phase==='back'||d.filled)return;
    if(action==='choose'&&d.phase==='plan'&&Number.isInteger(n)&&d.maps[d.leg][n]){
      d.choice=n;return;
    }
@@ -26207,7 +26256,8 @@ const GMQRoutes=(()=>{
      save((entry==='0'?'':entry)+n);
    }
    if(action!=='fly')return;
-   if(!entry)return 'Enter the heat total first.';
+   // One digit is a slip of the finger on the longer flights, not a guess.
+   if(!entry||(!home&&risky(d)&&entry.length<2))return 'Enter the heat total first.';
    const water=Number(entry),helped=d.help.includes(d.leg);
    if(home){
      d.checks.push({water,helped});
@@ -26215,23 +26265,30 @@ const GMQRoutes=(()=>{
      return d.filled?undefined:'Try again. Type a new total.';
    }
    const run=outcome(selected(d),water,available(d));
-   d.tries.push({leg:d.leg,path:d.choice,water,helped,result:run.result});
+   d.tries.push({leg:d.leg,path:d.choice,water,helped,result:run.result,round:d.round,total:sum(selected(d))});
    if(run.result==='land'){
      d.log.push(d.choice);
      d.phase='land';
+   }else if(d.maps.length===5&&risky(d)){
+     // One chance to check the sums. A second miss on this flight goes back.
+     if(misses(d)>1)d.phase='back';
+     else save('');
    }
    return run;
  }
+ const okMaps=maps=>Array.isArray(maps)&&[3,5].includes(maps.length)&&
+   maps.every((m,i)=>Array.isArray(m)&&m.length===(i?2:1)&&m.every(a=>Array.isArray(a)&&a.every(v=>stars.includes(v))&&
+     (i<3?a.length===[2,3,5][i]:a.length>=i+3&&a.length<=i+4)))&&
+   maps.slice(FIRST_RISK).every(m=>m.filter(x=>sum(x)<=limit).length===1);
  function restore(d){
-   if(!d||!Array.isArray(d.maps)||d.maps.length!==3||
-      !d.maps.every((m,i)=>Array.isArray(m)&&m.length===(i?2:1)&&m.every(a=>
-       Array.isArray(a)&&a.length===[2,3,5][i]&&a.every(v=>stars.includes(v))))||
-      d.maps[2].filter(x=>sum(x)<=limit).length!==1||
-      !Array.isArray(d.help)||!Array.isArray(d.tries)||!Array.isArray(d.checks)||
-      !Array.isArray(d.answers)||d.answers.length!==3||!Array.isArray(d.log))return null;
+   if(!d||!okMaps(d.maps)||!Array.isArray(d.help)||!Array.isArray(d.tries)||!Array.isArray(d.checks)||
+      !Array.isArray(d.answers)||d.answers.length!==d.maps.length||!Array.isArray(d.log))return null;
    const ok=v=>typeof v==='string'&&/^(?:0|[1-9][0-9]{0,2})?$/.test(v);
    if(!ok(d.refill)||!d.answers.every((a,i)=>Array.isArray(a)&&a.length===d.maps[i].length&&a.every(ok)))return null;
-   const s=start(d.maps);
+   const round=d.round??0;
+   if(!Number.isInteger(round)||round<0||(round&&d.maps.length!==5))return null;
+   if(round&&(d.log.length<FIRST_RISK||!d.log.every((v,i)=>d.maps[i]?.[v])))return null;
+   const s=start(d.maps,round,d);
    const advance=()=>{if(s.phase==='land')act(s,'next')};
    function attempt(t){
      if(!t||!Number.isInteger(t.water)||!ok(String(t.water)))return false;
@@ -26243,9 +26300,11 @@ const GMQRoutes=(()=>{
      }
      if(t.leg!==s.leg||!Number.isInteger(t.path)||!s.maps[s.leg][t.path])return false;
      act(s,'choose',t.path);s.answers[s.leg][s.choice]=String(t.water);
-     return act(s,'fly').result===t.result;
+     return act(s,'fly')?.result===t.result;
    }
    for(const t of d.tries){
+     if(!t||(t.round??0)>round)return null;
+     if((t.round??0)<round)continue;
      advance();
      if(s.phase!=='plan'||!attempt(t))return null;
    }
@@ -26260,9 +26319,20 @@ const GMQRoutes=(()=>{
    if(s.help.length!==d.help.length||!d.help.every((v,i)=>v===s.help[i]))return null;
    if(d.phase==='plan'&&Number.isInteger(d.choice))act(s,'choose',d.choice);
    if(s.choice!==d.choice||d.answers.some((a,i)=>i>d.leg&&a.some(Boolean)))return null;
+   d.round=round;
    return d;
  }
- return {heatTrail,limit,stars,ports,fresh,example,restore,act,answer,available,selected,cost,outcome};
+ // A finished three-flight trip keeps its log and card. An unfinished one
+ // keeps its first two flights and gets the new flights ahead of it.
+ function upgrade(d,r=Math.random){
+   if(!d||d.maps.length!==3||flown(d))return d;
+   const n=start([d.maps[0],d.maps[1],...maps(r).slice(2)]);
+   n.answers[0]=d.answers[0];n.answers[1]=d.answers[1];
+   n.tries=d.tries.filter(t=>t.leg<2);
+   n.help=d.help.filter(v=>v<2);
+   return Object.assign(n,{log:d.log,leg:d.leg,phase:d.phase,choice:d.leg<2?d.choice:null});
+ }
+ return {heatTrail,limit,stars,ports,portName,place,last,risky,flown,fresh,maps,pool,sum,restore,upgrade,recheck,act,answer,available,selected,cost,outcome};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQRoutes;
 
@@ -26293,6 +26363,10 @@ function routeSky(){
     <path d="M-38-48Q0 13 38-48Z" fill="#9dcaed" stroke="#fff" stroke-width="3"/>
     <ellipse cy="-48" rx="38" ry="8" fill="#1d4670" stroke="#e7ffff" stroke-width="2"/>
     <path d="M-12-44L0-66L12-44" fill="none" stroke="white" stroke-width="3"/>${ring(0,-66,5,'#ffcc66')}</g>`;
+   if(i===2)return `<g transform="rotate(-12)">${panels}<path d="M0 24V-34M-13 24L0-34L13 24M-8 4H8" fill="none" stroke="#d9e9fe" stroke-width="5"/>
+    <path d="M-15-40a21 21 0 0 1 30 0M-26-51a37 37 0 0 1 52 0" fill="none" stroke="#9dfbe9" stroke-width="4" stroke-linecap="round"/>${ring(0,-32,8,'#ff9f6e')}${ring(0,-32,4,'#fff4b3')}</g>`;
+   if(i===3)return `<g transform="rotate(14)">${panels}<rect x="-27" y="-28" width="54" height="50" rx="9" fill="#d9e9fe" stroke="#234677" stroke-width="3"/>
+    <path fill="#f59838" d="M-13-40H9V-28H-13Z"/>${ring(0,-3,18,'#152f55')}${ring(0,-3,12,'#4fb6e8')}${ring(-5,-8,4,'#f2ffff')}</g>`;
    return `<g><circle r="43" fill="#152c58" stroke="#7e98c2" stroke-width="11"/>
    <circle r="43" fill="none" stroke="#aefcff" stroke-width="4" stroke-dasharray="8 5"/>
    ${panels}${pod}<path d="M-10-23L-8-50H8L10-23" fill="#8fdbe7"/>${ring(0,-50,5,'#ffac5e')}</g>`;
@@ -26309,9 +26383,9 @@ function routeSky(){
    <path d="M475 403a256 33 0 0 0 512 0" stroke="#81cdfc" fill="none" stroke-width="7" opacity=".44"/></g>`;
  }
  function draw(where,d,ship){
-   const one=d.leg===0,finished=d.phase==='land',scale=one?1.36:1;
+   const one=d.leg===0,finished=d.phase==='land',most=Math.max(...d.maps[d.leg].map(r=>r.length)),scale=one?1.36:most>5?.88:1;
    const points=d.maps[d.leg].map((r,j)=>[[63,166],...r.map((v,i)=>{
-     const x=one?310+i*265:176+i*(548/(r.length-1));
+     const x=one?310+i*265:most>5?158+i*(582/(r.length-1)):176+i*(548/(r.length-1));
      return [x,one?125+i*32:(j?221:68)+(i%2?14:-4)];
    }),[830,166]]);
    let art=background();
@@ -26326,8 +26400,8 @@ function routeSky(){
      if(!one)art+=at(58,j?277:52,1,`<circle r="26" fill="${on?c:'#111e40'}" stroke="${c}" stroke-width="3"/>
        <text y="11" text-anchor="middle" fill="${on?'#11263d':c}" font-size="32" font-weight="850">${j?'B':'A'}</text>`);
    });
-   art+=at(830,166,1.08,port(d.leg));
-   where.innerHTML=`<svg viewBox="0 0 900 340" preserveAspectRatio="none" role="img" aria-label="Star Map to ${GMQRoutes.ports[d.leg]}. ${d.maps[d.leg].map((r,i)=>(i?'B':'A')+': '+r.join(', ')).join('. ')}">${art}</svg>`;
+   art+=at(830,166,1.08,port(GMQRoutes.place(d,d.leg)));
+   where.innerHTML=`<svg viewBox="0 0 900 340" preserveAspectRatio="none" role="img" aria-label="Star Map to ${GMQRoutes.portName(d,d.leg)}. ${d.maps[d.leg].map((r,i)=>(i?'B':'A')+': '+r.join(', ')).join('. ')}">${art}</svg>`;
    const pilot=window.document.createElement('img');
    pilot.src=ship;pilot.alt='Your ship';pilot.className='pilot';
    where.append(pilot);
@@ -26364,14 +26438,15 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    if(d.phase==='home')return 'Add the flights. '+R.cost(d).join(' + ')+' = ?';
    const route=R.selected(d);
    if(!route)return 'Follow one dotted line. Which stars will you pass?';
-   return route.join(' + ')+' = ? '+(d.leg===2?'Limit 40.':'Count each star once.');
+   return route.join(' + ')+' = ? '+(R.risky(d)?'Limit 40.':'Count each star once.');
  }
  function explain(run){
    const entered=Number(R.answer(d)),route=R.selected(d);
    const total=route.reduce((a,b)=>a+b,0);
+   if(R.recheck(d)||d.phase==='back')return '';
    if(entered===total&&total>R.limit)return entered+' is right! Try a cooler path.';
    if(run.result==='land')return '';
-   return (entered<total?'Too low. ':'Too high. ')+(d.leg===2?'Check all five stars.':'Count each star once.');
+   return (entered<total?'Too low. ':'Too high. ')+'Count each star once.';
  }
  let panel,cockpit,info,meter,reading;
  function heat(n){
@@ -26380,18 +26455,29 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  }
  function prompt(home,land){
    if(home)return d.filled
-     ?'Pip says, “My counter says '+d.refill+' too! The pipes cleared '+d.refill+' heat points over three flights.”'
+     ?'Pip says, “My counter says '+d.refill+' too! The pipes cleared '+d.refill+' heat points over '+(d.maps.length===5?'five':'three')+' flights.”'
      :'Pip asks, “The pipes cooled us to 0 after each flight. How much heat did they clear in all? Let’s check my counter!”';
    if(land){
      if(d.leg===0)return 'Pip says, “You got it! The pipes cool the engine back to zero before the next flight.”';
-     if(d.leg===1)return 'Pip says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
+     if(d.leg===1)return d.maps.length===5?'Pip says, “I saw you take '+pathName(d.choice)+'. The next flights get close to 40. Add up both paths before you fly!”':
+       'Pip says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
+     if(!R.last(d))return 'Pip says, “'+(R.answer(d)==='40'?'Right on the limit! ':'You stayed below 40! ')+(d.leg===2?'The next one is even closer.':'One more flight and we’re home.')+'”';
      const count=engineProgress?.();
      return 'Pip says, “You’re home on '+pathName(d.choice)+'! Let’s check my heat counter in the flight log.” Star Map complete.'+
        (count?' Engine Core · '+count+' of 3 tasks.':'');
    }
+   if(d.phase==='back'){
+     const heat=R.sum(R.selected(d)),typed=Number(R.answer(d));
+     return 'Pip says, “'+(typed===heat?'You added it right, but '+heat+' is above 40. There goes the alarm!':
+       heat>R.limit?'I counted '+heat+' on that path. That’s above 40. There goes the alarm!':
+       'You said '+typed+', but I counted '+heat+'.')+(d.leg===2?' Let’s try Flight 3 again with new paths.”':' Let’s go back to Flight 3 and try new paths.”');
+   }
+   const again=R.recheck(d);
+   if(again)return 'Pip says, “'+(again.water===again.total?'You added it right, but '+again.total+' is above 40. Check the paths one more time.':'Check your math one more time.')+
+     ' In space, this is serious. Here is where we learn to do it right.”';
    if(d.leg===0)return 'Each star heats your engine. Add the heat points on your path.';
    if(d.leg===1)return 'Choose a path. How much heat will its stars add?';
-   return 'Above 40 is too hot. Which path gets you home safely?';
+   return 'Above 40 is too hot. Which path '+(R.last(d)?'gets you home safely?':'is safe?');
  }
  function heatBand(){
      const readout=el(box,'div','heatBand');
@@ -26404,7 +26490,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  }
  // Revisit a recorded path without changing the flight, guesses or card.
  function showStep(leg,index){
-   const choice=d.log[leg],route=d.maps[leg][choice],v=route[index];
+   const missed=d.phase==='back'&&leg===d.leg,choice=missed?d.choice:d.log[leg],route=d.maps[leg][choice],v=route[index];
    const after=R.heatTrail(route)[index],last=index===route.length-1;
    review={leg,index};
    box.replaceChildren();
@@ -26413,7 +26499,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    if(dialog)dialog.scrollTop=0;
    const top=el(box,'header','pilotHead');
    const title=el(top,'div','');
-   el(title,'span','tag','HEAT STEPS  /  '+R.ports[leg]+(leg?' · '+pathName(choice):''));
+   el(title,'span','tag','HEAT STEPS  /  '+R.portName(d,leg)+(leg?' · '+pathName(choice):''));
    el(title,'h1','','Star '+(index+1)+' of '+route.length);
    button(top,'guideKey',d.phase==='home'?'Back to log':'Back to flight','closeSteps');
    const q=el(box,'p','pilotTask','The '+art.names[v].toLowerCase()+' added '+points(v)+'.');
@@ -26436,7 +26522,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    el(eq,'strong','result',String(after));
    const foot=el(box,'div','flightFooter');
    if(index)button(foot,'','Previous star','previousStar');
-   el(foot,'div','pilotInfo',last?'You landed with '+points(after)+'.':'The engine started at 0.');
+   el(foot,'div','pilotInfo',last?(missed?'That path adds '+points(after)+'.':'You landed with '+points(after)+'.'):'The engine started at 0.');
    button(foot,'flyNow',last?'Done':'Next star',last?'closeSteps':'nextStar');
    q.tabIndex=-1;
    q.setAttribute('aria-label',title.lastChild.textContent+'. '+q.textContent+' Engine heat '+after+'.');
@@ -26446,14 +26532,14 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    box.replaceChildren();
    const dialog=box.closest("dialog");
    if(dialog)dialog.scrollTop=0;
-   const home=d.phase==='home',land=d.phase==='land';
+   const home=d.phase==='home',land=d.phase==='land',back=d.phase==='back';
    const route=R.selected(d),picked=!!route;
    const top=el(box,'header','pilotHead');
    const title=el(top,'div','');
-   el(title,'span','tag',home?'KIS STATION':'STAR MAP   /   FLIGHT '+(d.leg+1)+' OF 3');
-   el(title,'h1','',home?'Flight log':'To '+(d.leg===0?'the satellite':d.leg===1?'the telescope':'KIS Station'));
+   el(title,'span','tag',home?'KIS STATION':'STAR MAP   /   FLIGHT '+(d.leg+1)+' OF '+d.maps.length);
+   el(title,'h1','',home?'Flight log':'To '+(R.last(d)?'KIS Station':'the '+R.portName(d,d.leg).toLowerCase()));
    if(!home)button(top,'guideKey',guide?'Close guide':'Star guide','guide');
-   box.dataset.view=guide?'guide':home?'log':land?'land':'plan';
+   box.dataset.view=guide?'guide':home?'log':land||back?'land':'plan';
    const q=el(box,'p','pilotTask',guide?'Hotter stars add more heat on this practice flight.':prompt(home,land));
    q.tabIndex=-1;
    if(guide&&!home){
@@ -26471,9 +26557,9 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
      const rows=el(box,'div','tripRows');
      d.log.forEach((path,i)=>{
        const row=button(rows,'tripRow','','steps',i);
-       row.innerHTML=`<svg viewBox="-65 -70 130 140" aria-hidden="true">${art.port(i)}</svg>`;
+       row.innerHTML=`<svg viewBox="-65 -70 130 140" aria-hidden="true">${art.port(R.place(d,i))}</svg>`;
        const detail=el(row,'span','tripName');
-       el(detail,'strong','',R.ports[i]+(i?' · '+pathName(path):''));
+       el(detail,'strong','',R.portName(d,i)+(i?' · '+pathName(path):''));
        el(detail,'span','',d.maps[i][path].join(' + '));
        el(row,'b','addend',String(R.cost(d)[i]));
        el(row,'span','seeSteps','Heat steps ›');
@@ -26481,7 +26567,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    }else{
      panel=el(box,'div','orbital');
      cockpit=art.draw(panel,d,ship);
-     if(d.leg!==0&&!land)d.maps[d.leg].forEach((r,i)=>{
+     if(d.leg!==0&&!land&&!back)d.maps[d.leg].forEach((r,i)=>{
        const hit=button(panel,'laneHit'+(i?' low':''),'','choose',i);
        hit.setAttribute('aria-label',pathName(i)+', '+r.join(' plus '));
        hit.setAttribute('aria-pressed',String(d.choice===i));
@@ -26489,10 +26575,11 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    }
    if(!home){
      heatBand();
-     heat(land?Number(R.answer(d)):0);
+     heat(land?Number(R.answer(d)):back?R.sum(route):0);
+     if(back&&R.sum(route)>R.limit)meter.closest('.heatBand').classList.add('tooHot');
    }
    const row=el(box,'div','pilotMath');
-   if(!home&&d.leg>0&&!land){
+   if(!home&&d.leg>0&&!land&&!back){
      const options=el(row,'div','picks');
      for(let i=0;i<2;i++){
        const key=button(options,'',pathName(i),'choose',i);
@@ -26500,43 +26587,47 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
      }
    }
    const eq=el(row,'div','starSum');
-   if(land){
+   if(land||back){
+     if(route.length>5)eq.classList.add('longSum');
      route.forEach((v,i)=>{
        if(i)el(eq,'span','operator','+');
        el(eq,'span','',String(v)).style.color=art.colors[v];
      });
      el(eq,'span','operator','=');
-     el(eq,'strong','result',R.answer(d));
+     el(eq,'strong','result',String(R.sum(route)));
    }else if(picked||home){
      el(eq,'span','unit',home?'Total heat':d.leg?'Heat':'My prediction');
      const out=el(eq,'output','amount',R.answer(d)||'?');
      out.setAttribute('aria-label','Predicted heat points');
    }else el(eq,'strong','','Tap a path.');
-   if(!land&&!d.filled&&(picked||home)){
+   if(!land&&!back&&!d.filled&&(picked||home)){
      const digits=el(box,'div','skyKeys');
      for(const n of [1,2,3,4,5,6,7,8,9,0])button(digits,'',String(n),'digit',n);
      button(digits,'backKey','Erase','erase');
    }
    const foot=el(box,'div','flightFooter');
-   if(!land&&!d.filled)button(foot,'',help?'Hide help':'Help','help');
+   if(!land&&!back&&!d.filled)button(foot,'',help?'Hide help':'Help','help');
    info=el(foot,'div','pilotInfo'+(note?' notice':''),note||(help?cue():
      home?(d.filled?'The engine cooled to 0 after each flight.':'Optional. The total can be over 40.') :
-     land?d.leg===2?(!engineProgress?'Practice complete. The log is optional.':'Tap Back to the room to get your card.'):'Ready for the next flight?':
+     back?'You’re safe. This is only practice.':land?R.last(d)?(!engineProgress?'Practice complete. The log is optional.':'Tap Back to the room to get your card.'):'Ready for the next flight?':
      !picked?'Start at the ship. Follow one dotted line.':'Enter the heat at the end of the path.'));
    info.setAttribute('role','status');
    if(land){
      button(foot,'',reduced()?'Heat steps':'Watch again','replay');
-     button(foot,'flyNow',d.leg===2?'Flight log':'Next flight','next');
+     button(foot,'flyNow',R.last(d)?'Flight log':'Next flight','next');
+   }else if(back){
+     button(foot,'','Heat steps','missSteps');
+     button(foot,'flyNow',d.leg===2?'Try new paths':'Back to Flight 3','next');
    }else if(!d.filled&&(picked||home))button(foot,'flyNow',home?'Check total':'Fly','fly');
  }
  function act(task,n){
    if(playing)return;
    if(task==='steps')return showStep(n,0);
-   if(task==='replay'&&reduced())return showStep(d.leg,0);
+   if(task==='missSteps'||(task==='replay'&&reduced()))return showStep(d.leg,0);
    if(task==='previousStar')return showStep(review.leg,review.index-1);
    if(task==='nextStar')return showStep(review.leg,review.index+1);
    if(task==='closeSteps'){
-     const key=d.phase==='home'?'steps'+review.leg:'replay';
+     const key=d.phase==='home'?'steps'+review.leg:d.phase==='back'?'missSteps':'replay';
      review=null;render();
      box.querySelector('[data-flight='+key+']').focus({preventScroll:true});
      return;
@@ -26551,7 +26642,7 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
    if(task==='fly'&&d.phase==='home')retryTotal=!!d.refill&&!d.filled;
    if(task!=='replay')persist();
    if(run&&typeof run==='object'){
-     if(run.result!=='land')render(explain(run));
+     if(run.result!=='land'){render(explain(run));if(d.phase==='back'||R.recheck(d))box.querySelector('.pilotTask')?.focus({preventScroll:true})}
      else fly(run);
      return;
    }
@@ -29520,7 +29611,7 @@ function mountGrid(root,m,{write,leave,replay,check}){
 }
 // A close-up storyboard. Coordinates below are for the paper model only.
 // Use the real room survey to author standing positions and painted doorways.
-const names={dock:'Arrival Dock',mess:'Dining Hall',survey:'Survey Room',launch:'Launch Bay',
+const names={dock:'Arrival Dock',mess:'Dining Hall',survey:'Observatory',launch:'Launch Bay',
   engine:'Engine Bay',shield:'Shield Bay',weapons:'Weapons Bay',nav:'Navigation Bay',power:'Power Bay',club:'Trophy Room',tunnel:'Crawl Tunnel',store:'Old Store'};
 const jobs={
   calib:['Shield','Shield Calibration','Shield mat','Can you protect all five sides? Share all the tokens equally. How many go on each side?'],
@@ -29547,7 +29638,7 @@ const views={
     ['jo','Jo','jo',500,69,112,179]],
   mess:[['fridge','Fridge','fridge',12,20,141,234],['bea','Bea','bea',161,51,134,198],
     ['mugs','Mugs','mugs',313,49,180,102],['mine','Small parcel','mine',345,154,108,106],['photo','Photo','photo',504,55,99,102]],
-  survey:[['kit','Kit','kit',24,23,182,222],['parcel','Lunch','parcel',168,168,130,94],
+  survey:[['kit','Leo','kit',24,23,182,222],['parcel','Lunch','parcel',168,168,130,94],
     ['sample','Sealed jar','sample',323,116,94,135],['starmap','Practice sky','sky',441,63,156,185]],
   launch:[['radio','Radio','radio',14,133,99,103],['console','Flight desk','console',121,67,170,171],['drones','Practice cannon lock','lock',314,96,113,141],['door','Blue door','door',454,20,142,222]],
   nav:[['hop','Flight map','sky',23,28,147,128],['drawer','Drawer','drawer',19,165,157,87],
@@ -29629,6 +29720,8 @@ function placeObjects(plan){
  // The whole centre arch leads to Dining. The window sits above Jo’s monitor.
  dock.spots.push({id:'earth',name:'Earth',words:['earth','window','home'],text:'Earth beyond the glass.',
    box:[1330,72,1576,243],stand:[1440,550],face:'back'});
+ plan.rooms.ks_survey.spots.push({id:'nebula',name:'Window',words:['window','nebula','cloud','sky','stars'],text:'A green cloud glows beyond the glass.',
+   box:[640,84,1376,330],stand:[1000,560],face:'back'});
  plan.rooms.ks_mess.spots.push({id:'skyline',name:'Earth',words:['earth','window','home'],text:'Earth beyond the glass.',
    box:[646,84,1374,336],stand:[925,560],face:'back'});
  const block=(r,x,y,w,h)=>{
@@ -29664,6 +29757,15 @@ function lyingDown(tile,w,h){
    '<g transform="translate('+w/2+' '+h/2+') scale(1 .8) rotate(39) scale('+k+')">'+
    '<image data-tile="'+tile+'" x="'+-pw/2+'" y="'+-ph/2+'" width="'+pw+'" height="'+ph+'" href="'+roomArt[tile]+'"/></g></svg>';
 }
+function nameTag(host,text,x,y){
+ const tag=document.createElement('div');
+ tag.className='fixture rm-mate';
+ tag.dataset.prop=text.toLowerCase()+'-name';
+ tag.textContent=text;
+ tag.style.cssText='left:'+x+'px;top:'+y+'px';
+ host.append(tag);
+ host.kisTag={tag,x,y};
+}
 function drawLoose(id,place){
  const shade='<ellipse cx="50" cy="96" rx="47" ry="5" fill="#0e1c2d" opacity=".36"/>';
  for(const [key,[rid,,,i,x,y,w,h]] of Object.entries({...fixtures,...belongings})){
@@ -29684,6 +29786,17 @@ function drawLoose(id,place){
  }
 }
 // Reuse the sky through the painted opening, without the floor or door frame.
+const nebulaView='data:image/webp;base64,UklGRtJmAABXRUJQVlA4IMZmAABwcgOdASoABdACPmEwk0ckKC0oJFVqCaAMCWluktqGCSSNGd0oSzS/+suK46wkJyz45CvTL698T5ytIHzyrIRjH/dta3o9kjhv62/4fyOktZXrBP/e/7Pqs+J/7vj7+NfzP+7/cdBT4D/z3yP/n2pf9D0Dvxj+r8nZzfTAv5zxR1AL9NeqP/seVT9B/4/sC/r7vigaHD6ZZxtXm1PW0dN+WcWstgwEFjANnj+3twopmOAMaxpfNSPCff3wtCgQ3jONsjoobbEiEDy2jpvyzjavN1DHWMYkj4KQDmazjay6a4XTRwPXAhxQCEReY/cvU+c5XsBzvMdvvvpT2j3TYFILSYg2hgjAlhHI2640T1gILGA+wSIsU1B3UkMAAoA8APCyn/RGFHsD4yKhahwiRdxgSS5QlYcgwUELepzaqYKy537mgnuBcmzVm+fng+ss7OChmDAGQ+aiZGrudPv5PMa1tlCn/vlXEmzLCHQCWieX/4KOLgAg2LqkRVhSAHvQHuJHYZA42GRi4CQiY8eyj5EH7c3I/2HAlGrcs9Rw9hzpG4HeUXGdDKRrvjAM69B/kSKjRHfCdlptSGjQzAB8xMKNLOpKTcMCa8Y4j2vS/qLnqQh8xslFDIep/zvvS3LrehqhXU0lGJ+rwX+jays8VBwfanDGCsixgG7j/WOAyAfo+Tc4QR4Wfdo/HQSbeL/sU14rSUuL6IHKKT92trixLJToJS70nQyPC4JkHMmsZdMy/Ks3FMium93Dl3YOVGd6ZHbjNUYjBSAYDVer3wxuWP+t1RpIEUQ03V4PAr3subOsv2EAgbDV1M/bvjxZ1M8dOeX6NzDOdm8od9ezo78NJqJAwPO5FrPpzjbyFPi9syPG+ao5rFevNqap/dWSHHb6ItSVwQoFz45e4zwkXOd9M+cx1WsREqC24oabgaXKABmJk5pcJ1yEjU0DnGeEns1pyhX7NC8JhDFZVAEWl7s48AbDYWP768Z5xAb+x72jQ8uvJLU4Sw76shII2dRA3rp4PZaiKhZkHGZYjcRi4NdQkHg/LfUxzBOG5EaipeaAa8AahY2RtRhCnY2HIUTxC/tPORBiu3JFGba14LPOMxChoE+KcxBKW4WL8s42rzauyHUR/kHAUzfSFlyYe9UdAImVtMMpozmqjXiWkWLLyvgq1WE0f+cOwALBzNCGGPusmUHWhDyOQ8IsWuXBSOtO8uvZ0geE8xTRfMOJVu1dgVXDaw+can0hva1SzGMVNfUgJRthGxw7ZCYrsS7bbuwjWgaMzWUSur91JHP0JMkL6Yq0LX2gn78zVxBWYYWGZpmpg18M2GFyq5mu4yem+540jRifvdBPf8ykMHI6G3h3jpYOW6texzgwlh/5sZ0whMwMQUgrT8mWwFONIF8mKfreBAwGzzbkuIGvKZtwkSpG/TnncYL6Lygk5ZXAlC+OuUzP+LXTsA0z6KKglGDAS5P+8jo3D/OixnBJBRvU3mxAKLcrJZJmncbnMnyLor8xe1ZCktDahSQ2z3RWMeacKYmRi2VRvS1lYry4T7m1AipvvWsSLluLtZsbWtzC6kRzXxWx8piYCTS8S9rhnTLdGjTw3J0FMewznT0g7okr2AbBti3VgYh7x2wqz5JFaJ1gySBvKkbHeFs7Trg1MDaSvRjlOSSWBBM9jW1egsdR3JW77sWVhh3pNIufkbh1AR3sLGrMByCQFCo3jVBYZzVG2Lgo0PFUDczseGwN5ECnkQLaSar3hmqv1/3AVYt3CZEaToZJc7Q72bmWFpcTkXO3YsyqerOpS95opjLlNg7tAUId1i0UhE/Hmfj+ypFOhNeaJqee5ScVKuZ+DErxc/yf/7jHhhnvPXQA+2xkvxxV0llb8jJKHfT+6/dYuYDHllYGUE+FyaBFmi5UB/YihQwCDrYMbxhGvBvHvYM3Rgu42qWw6rFh7l/RhRh12rBg0PI6nWRYEp7mHvL1FXaTWH6t/v4LWi36VEybS/YHC7AyGHDo5r6cd0hzKUU26Ew2zH53kYa4B39o86TvAhvYb9VnOj1ec82BFD8QIHsFMZC6FzPHrOEuAbxfl/Eipth0BzSX7Yf7ILXhJINWNHj818hDKHMXTUpMJbqvXgCRZ0BwxwvzxRQrwiMO0AbpzZ/i3eki1q1F2qTvwKxRWFux6cWPYz92f8R+SoyPN1VjW95yo1FCW3tY7Qd1lFm55jMwekeM/aYVx4ll1jLY4rzvyz2LW4OsC69q5guCFC3+4qVqQ9L4SOugY6/e0+hY/zL1sT2L6mWBhaObfUZt78hGbB7UGb/u8uPfVMcA66/hQDhc/KwhBlST1h/FA+s2ZKk299ZFSpaQ/+ACC7Sdw0IBfjbYAWDdkNf0fsIQlme3DzopY36qLXhSxfYTmObUC82/Y9kS67JQkLr+l59Xao1woAv7aFN8qfGTuhVJWEwtBDcE+F6EsiKJeg1JxAvsYMSP4o+tt16g1KCz3sOXroc3p5TdiB4wu3XAzq7H2aG00KXarZ27og0RUux+VHKNsrSiY36Gb2+E3xRkl5PWmOTP08zIKHXleHaFrAKPlK6OYvqBsldb6B1fjn10sjlnngq7L58j4QhAIivBWJ1LmyRaUWo7L5jWtMs2X8nUs+wiXb6V8uTHmv8kQftZzyCahOySn/jVoWXTA/0DZixJlpA95lVZZOO/+LuAkCI8OQObIWNDbPXDBCA5aZbzFi4RV2KKN0EJWgZEENIpbA99iX9s76DiDQG4c3UrIEq0AL//8yfeNCiOTy+tv43LnbpTzylodMDdxlCpMyKytQxCbs822S/DU0Xjk7yxCEaLoBKulcgWK54Hk0wIvYaLEkEaURlMJwMHBuEgjAhPl3B6Ue1H+DDzXxFkUrFrEv6YQscXKVWyI0rOh7AIyfGpTP2YNDLND6xSNTh/dkIENCNKqXGl509MB5Sg/5ZkoesiKDufGObWdRM5Zqd/LVX2bTIAe5u9tAdfhn0FLn2pGB1pAM59jwJGzGLfr+QUZtpfzTAMXl0m0w11hJCLep34Iy4k/Mat5tS0tvUrJgmQvkJtbLiYEzEhrFE18eETmCL7YPMdo9aH9/EUG4CWgKWoB9taGXa8tmvDSTSk7SkP0e4UqVodxBEJdZBIAeN50UprX/RTrldAF6QDDc7DzlxELB4rUnU23DNsXZm7ffN6mr1vYc82+8WcPX+WLGxe+1gWvCcEZ8SGShPmkeR8StAijJ+98TGpt2ECDjJPlwpVEIni6KkwonDpGFwziDOgXM7JYgnLYBz6aFCKz/+PObU3x5lsarU0Z9m2VxXcupSF/v9NyPZK2ckVgT1EYNKWgWyoX0zABCNwxIsS0jSrTyE/58aZFBXoIdj6hbIRDB0k64t2LAXj8e2hddoR/QYv9NzSvJz8KZBxS+D2rfh3ziDGxlz3XCxJXTS8Q5VnXtV68FRKJ3BhEV/lyEWVELFLKM6QRY/jp6AalHqdF4eqoO41sgS/+CUoIKAn/S4H7UKlTauAF8kTVkhy/ijT80MklphIpmBFzwShPkaSrIUY35DViYaoxIIFygeJOxOd+d/K0tmTA0Mhl2mPpM2WUsBvXQ8Ot4ijvqnBP492Lmjy0P9W1SfHeEh6DZl+BX2F87JOqq4znifC5i85MXMgb4U8fcUUezsnx+AdZqT8QAvyyUdSjId9DD7I7M/PSBdeIg8UlYjLxF5LstpeNKPsGPYBjDPvi1IRzXimFC28R08wNFZgStQzOeUwyYsdVT0sEv1oYL4c1CU2ZRefS/dY99iBS24ay7eOw6SWMJanDQbQnCWfYSc3lwN78bc+6cyu6b51Zo/CV8V8w5jT+ooUyRvp1jxwYHIc/UN+yPchocjvNUgEzRU0iruNRbiD3MBawvmixq+w8BFwbvK/8Dfy34hzCzXDQxVD/aDcVb2o+DVda/btq9qYgJvxd2m37psk32cdJ3asmv/P2DIovFbZzXs+tJojB/z6kMgp21QnXotHaZNg1PboaMmMY8jo5b/WrIoBRU8zv3ekFdVPIzchkrmCVZQgekyyE3VtOX5IPe/BmkhI6X7lz0RcfJaEoqMT+saIqSdO8Mow0nEW9H/lxZDbhZf+ld7l8rNVdbvjaWLfGVZe5V3XxQpZUpmylIcBnEaJt3EHgFzgbJV35+j/xYLYlGf6us5wZW/dKKGpbwnqKeqfE8wCSeUMQLGHvkKOM8lsdZYT+3fxs9SzmVpsoXuSfNGLeou5qRUsgnUvYZtvQwpWURLDSrcx5ZsstOIhaaIhWEXc3+PK6ux1H+Q0nENEosYDx/VcPnPr+yXJYJa/Hb0OVDkbdGPLwBlMUw7o7vYRkjdZU+EFd9G/KUUijFxBGoNgwvXoyz6zuTbkt8UZxv5C/gYvrZFfPXUoKnEsqIxoyvS0wqhBOHaZOfDzCSbGelouRwz+WJDX0X396kJhvJuAzYUz/g43oJDfvpvc4I02jluwLuN7WFim2h+GzBkzBVsemkpz325rjx4APsllSwz71xPuO66jwGcX1VgZWx72E3AuqD1hqBIqe9cYtLWsPNDGBET2O0iMKZ8FQe83cfy35LNQKQ/wJrH4LGUTg2zm88VSMOGJEEP/hTtQGNxrrGRyG+vt7ewIGJASZEOYDYxr8iY4G85QJY96YPyQaZeocrS11RQ8B0rwQ9LthaF+WJ7UBPeV28C4hEhSdj1dzeMteXew4VEZGAmsruYS1tG9K2it2IxJdsyKaIsh9Kz+WjPvpIZiKu3ElQ+ipFiyJoPl1z+sdG5sihM5rGVn+p9k1aOjNqVilaHL/efKsVDG635J94T9o9qmNiwqigsSCtVjTEaZAXhUzI2wO1nmXjEDtLkETxOwiiFn++IO5eiy3qF+yVzIPHtwEDRrns5/Gb0sJoT4SAuDnzk/cL657OvdV2JT2/xIY9S1u1AfCO1oI+s1yHptTYQXSjCKG5/0008jW+fMBEaqnACKTD3CvW7P1h+964yfwBzyuv/SLHuJiQnjq75NX91yr/1r+29Fdkg30xXkcogDN0twa2uIplIK9nseSUwcGVpnsEgJxTPqs5U0o5D8rBLbdcbabtqy81V/EVwkBg4hlklwY605VGOIbMAOMHJMTjj+FzoY+ytL71c1dTQ0Qwv7lgpQP3azLywK6gUNTf3aSDt0ucmx4Sceowu8v+synTK2EzTnIIiaj5PD8WZ/l86AmLZcHSLPyWDklH65S7Plc0UuJ0rByMn10A7WMP9Syf/txdjqPpCeFU6JEj38/3JnhywbwzLuTL6fDRdOLX4rBmCC7ZlAYHphBR7kattiC3ity7c5elkaEDp8t0kGyLAOcWpSlZvhHjOLmWhj9ipXfS+7WZSnLpjHUS/GKPbxVXKRjEN9UkjKA13amJa3NwooZ6jG9BxsNN7mXJAOrgyqOKGnbpFvlbY1nY3BYNt15fkcRQrKjtAmobKT/6CVLLNSgiT8Fhw3qWsXGTPofSpK5pHj5ow22PYT+wFoi5R2HZGqO9hWfBmowG8sBsZAuxhEOcjpz0kcqkDHmVJfOVCUdX1G449TkVc25aWl8HS8P9lpkA4Y/A3WRuUViVtgHVA9tvahqS3l3NPQyiwhABiqXdlhYk941RmS8L03l76ai31h+/Krr4TeOYI5xWMsMOy/JJRq0Cp21LvlpPh7VcxJYXK0LgDK2xIa9xYCwriXtFnQ+yaNmhw743wAGepkNlbIGHyL6yKrbRngIPs5uvVT0gZmCiEzV+XfjmvRdMpJBnLhElwU/irIPwtuxkkXlpw03FdcE2ZgWdMfJafsVPb8nADS7hdz5AdwiVzqECSQB14Db71xhwfZhSrXoWBfHalqmZMgW7hksdPMeG/XXy1R4SGq0QLKDbgFwqohQPyLdD2ljduefCDbcaKj6r/+7EGoTH+X2bNI/a8q8rtw7bnG45NNZWrr3KoiWxRIgSfHm1IJWE5kcEL+k6PKD2vQJHKuLJ6Z0tZ06LB516fn+jrhXB8jubqAg80JUZ/8QSzA0yz7RNoRCrf3OK92h7QoRdNGcUTdRsYWEvr98csC9zjIvYaLLp62silnfB7CqsvZR5tviLGYmdMnfBKgBhqu68P0Klj8Slwyo2fdSJudT+5j3H+zehV1Za7+npzWMmQqtGyJAetNSuX3DdJsrzHflU6ni0uYzFYm5wmU1Pr5hVPXleE7aZZ9bCdexX/zBy1dFpetAeflsInv3DQ4W2fTpY10+T2T7/9Dh6XjQ6/iM07e2DZ7w4LUjiyiam/Ip3laFMGqF3makFAQew1FihiIxn2o02S7ukG3uNkLR7aZRofsNMNQjUs5ThsejKfWqRZwrB8sE4sasME4xsxUihPgNQ/4XrPU9tDXCL/LbbgJtk1bEwVeNGHK+A3dyNz5i2kZuWybH18RZcds+M3i0ZXGhmpL3xHCIZmdopDZyMYYxktGCgqA3A81jkRn3Mn8K3LsD+aa8tJ39mouud9cf1YfgdTNJcmICY6w6Hhb46Hb7m8n0aBNdceCMdev6+TBcbz+1WrhcQXkglTZicNPFWl08GoCRfea4Rp0wEHTtz4YHpw2wUUtykbb1lTmV2sLQkiq6DklWfdPwgbHRJf1yCQqMElRgQ51ewSI+1FhU/VP65x3dlRAyFlKuo5OznL605vNDqvdMxU8gDnXcq4wpZTfUubrlgYqm5Oi1+2kFSTVMF1VLVkRM1XONGSDLdgHDdbU1AamUw19mFIK7BB3ReGrLrgp6iXb8ODXxgrf2CZnCOcE8glAqKI3rt24xtRAcFFOiFkatAXZ7RlRG1wDGuSxzBj5T40Bcq4D1bosNaEFW4O5i1aWVTNP/do+9on7HWL8GXIDWnX+mKu/8D9y7Tn1pqId6obVQYQEMFdXrK6abIFOze8SlEZ/dWzqpFMdurHs6q/2t4h3F/K0PyiOkw9HzZ2E2vLBEsrl+xVZxqHwQEqZB+5/iM/GljYch4PvBejvwVE/7cioqV5BnwxRoJcyTJKLjcE/Z3KDb8SgrSaCqm81CXRLsBqusKrPHxPFy79aaFwqQptE6w5hCmA2QNvOxNQ1GtD8FJtHQF66hMQ9JnK6VsMHm7Bm2Z6+uWyCaVLGTrrjpW4lGEi6c2z2hwwuAlwkqMJTU15fro1np44ST4RpsBOQrDqa9L/iRKi7L1BODJTouGYd2fesVJUsV4aV/XrXbL3AVKXxCLiEQzJb8Wx+nlR0MMrycO0I/jStscZBEZfkkpOmcN29+NLNjnWvWrL9kQHMvyC2VuuxHLgr4mS9NU6eNHPUzR0DipHqBs3i2ZxEzC0y0wBGVAxy40o/VzcM3AHqKeWzA0TZhi5uBjRELFQXbBEOrzI5KDQv97sba/qqL5rlT+LVbrd3BvmgH2Fg2r8hCo0VrHCoJL8hGrPWFmJggHgWsu0TnQqHHhjHG0bG8iiSWZVngO34/L9aRCzXw04pNF6s+AZrM2O4KSYhxMNEy42nmZW7squUCYH/Ts7EiuD4yMcAmMyvG7GOnYpxNNmZBNhLKXUwmHWS3ZC9ybmoOiRKg5hBGFefQQfHlwSs1AVLOWrhi0t/3BtdvPAMPg0G35W+8/CWT6LUiDlOPPu+hu0sIBUEPZAOz6MffZcPthJfyotu3dfDcGFPAeBx/bcvwqCjpDEenZtQIdJa5FVE2n8nXLXTLOpuoBKBVjY5JVngD2ZcZ8HLhbuSYC//gfFQusdtIhP8rFowS0+62D+ZRrtvGJbps5vITrI40sA4YOkzGiFpPK07sq/zPaah9ULGkrZYot++pPf6dy6UF6VYKFvewF1P1jGELNE/s4/+J3lFJ47OrHrNo1oFOa5vbwQCEWH6kOIvqrZmCyaMwcQ5DluSsd+YRCUzCYF2o4gGRKSFNDYptQoLm4nF0dpEpb3Od1WEzuQbBJarzVdAitWZLg5BGmmvM9keKlbUudy9w7ukjMM1Bpq75d3BnA1x7GCTJn5r49ibf2VOkWnFV8KNgkYzNVJm9NDsqUniVe97Bsn9vJtfgpX6GL57NpfBXo8wlxMa0kL6DqxHoXoVAaGC6e3fIGVrV4Aol1wc/hxlEeJqaHp3/DAt6frLz1ZAR7ieY3Urn77EKQb39xr1FTPEzKGQ6F7ASwCQERXNvpbY640QrbiRcr8+ziVTSiQkjTCbKhMmb65T7sPFR1ww46qVWwvyjXFwuhaGedRqXJhZC7Kp/zWmwVi/LLG0P1fSbzYG5rR+DG5rCJ08+Pe4eIUysGB/zCiQSaF9m1yMIjhiS/FdsBFSgptzhjZGr1i9HNMcm4hsrkNBLc1F0koFUacnDWGT+lBtk9s4kcRtct6Nhd2vlPKR6LdchU+kS4HGOWg0H0Yde+OPek0wFEODPopEnUVr1cDDePVk3Qtmlp3cmryLUILfmYkyCMROxvrzGeD4ymhvxWJvf+YjP8K7LdBXKs5SMskXGB54dZ8sGN446ID+uCg1owAKTyzguJ94D94oUeZXYRKcZAmQ/OKU8j9++UhY2UDwEcOt8qGIR+5/rVBUGKZNPmX9TuRWpuSYOvOsc5HTzRRjSuTn8XgKxqpqhPIClF9ujyOBk0G5H/TqBXwiZ/1b3SuH7Rvs+jKyOc+XpY0X3de8hB8cStN6qS8lyrYR+JdMkIVmLYKsL/i7nuneqk42/FifngEoSAfLuzJcqVI0mnLkUOKBWXWJ8kwiFb76Uw2ufEIJot4+AonL1TTx32GhWNPiFYiDP3rAHimBL0fz88wiaDV2pAnEZq0Wg6YAlaLYGgvUx10VM8wqQCWC5mjHOx2vaUC5rkqNeZzAvlcQfAr4aurxPjPsTv9/JfqveVo0GPQkqCUGYi2AjYaIP2n6DZLY0JTYGzywC5tHsZdQASnn6jgm3W8wQ/WxINyOxgyXql5BsuixE/bXHP3476yIDmRX1+pHTcTXmndo3zVrSqoJmtwFXIxcnmJmktA4VBYPYUbCkFOHevxop4rE35RKGxFk7JzyI4E9ibSMAMZ42jWku8xlxxSBShS1n2FnU4f7qPVXAVnY2KZRKJjklFV2s6CX7i6QCftvHpv6kY7kzqUFjmzkM2IW9Kwzb6xFEbjtSLHB895hbyhpQhgJW6bKemfggGPx6uRxsZBbCS3RInFsQ6lfO3B3JAqwiZkKUculc895ag123E1uNwlBj++78Omzji2wzDrjfX635QaVe6OZbVS8mp0ApkJ/BsmsC2fGDUYhQldJqqS1sYPFkSWDwUN8LsX36DYjQQ2LqOpvaVHOQM/n2iUJj3tJ++veLRxUASxaik5CBXVYbmpCE8n+0L2hX9zUtfUC+YF2mvpl/en7QnTBTY9NXHPGKwYls/DdyE517PvaocQUw6zJzWrJY3WZfzpU4C9kPrLbGBgc7/Z73W8+KRJ3NLtzYrjEzAPzRn8tBlMjnTTDUd2N3GV4tnRsTglwVlyCBLg8qAAA/tCPf9D4QxVvy9HDJmqsmUSNHUO2ciImvZU4ZYErIHgaqMaG+BB0G2voGThqR492papY7pkmxKQVUZ3AgfRJo+poAX5Rzifn1qvVpUegN7+wDol/7kAiG7CXXKjmoa/MLE88glxzdx7RsZxCufufBSI3haKgCpKqoJ2wzYP5Vmv4EPYfcleEFmjkHrMZj2ea9MWhGVgzbqNcXGgfoa8x0LLuJRo9cDC1FKGVZcJbpbou0nADHFC/OAAlvIVsjIgABOggRAdAce+9VcGIOlQ7rxrdM2oAna8R+v0tTwAetH+AEc/fQK3lP1bJbTGjpOJVq6SXnlEQbKS8+01TZaSFWwt6ioDprUAMJOrwAOLnDeM+fBgw5AMbcAEGQEzX9x9Qdk52qoJUKol2miBthm8kXKhaU3isLz54s9k+uLA5+XM2b0bE4gJL6lAnA4b54yT9tbzkDnTx9nZ/RvFkRDxBxA4D9ULOqdPoubUgeNwmIzWuKuDhUzo7mpJ60rVTAw0F1GPDISIAAN+YDjyAAiYODWZkgaE3q9JjVJZBgsNU0Rg5R9/oMmFdbpP95YTvEInl+WG+5mUkpCmhnclucRPO1rA9ULWjxDsdwH/W8mVCf5z7BxeJzP3n8uYBddlM79PoPXvkODgIzXGxFUfrMsi+7iYS//TkFWVx3s126NZHjMF2zJVwpYJETyrPTP2AnAkZCR1ez/BrKxtDnF8PWaxJvWMRPecjLJxwAGtSzru9wFwUw5oVvZKrmidsz1aGnn4PjxJK9cVYrBY/XSV5g2MFmOLC4yr6prE2KmYJ8cO0CWd83tQ+Rk21m/2rdH2ELpt1qNDPSoLlSJIX86fp9/IViXfZ+WWf+6d4VuvH6vE+QRxXxwGkggwG+AIX91BcWrCAOaVrocggq/G2HuAgAGBoGrRPkoHkRDQN0Av4m9Vp7JRil1/UXzuFm2H9cHtgaNntKmXP5YJBsGIBMwvQtuanrw0wHUCzE5D8DDAlVWnUq4iE4DZhLdN/sz32pDvuufqBIcSXz5ELv+NZ8UJPYWRCWKh720Crs7jI2z9nIqDACZO0/sZopZ3tgNlIf4rKfI348xTJgVa107JIGiq6qJUFCZ3nlWkeGGKmULd3XeI+mHHSgzqih5dtglkwYyFztkCCjY7ovF7x+ZM7FAW6R6ESRPZvL7x/DOpi30xvrCS+i8M8OhWwPW3Ca5rvNS7WXShcS/x6EDKWPBNKSXMxvkHEeQ+SDk3Ny+RlqFhMAWi53J1yWkCMmXxb4W12cKhFMiEW90H5H+GA2gEHvoBUTCR2OxUb9F4NYm3mWGMqK3iTzDMdkjAFXXAnCLZ+wzwH+d6cunGjK40oBcdNQtAAAAaxx1r/2H7nHixQGIvcVEIyIB0LUPlz35o1s0dr48+HSpIljmsQy2IW1+KDluMDWS+OVGS/vER2BX91GrwDB7Erby9BOEbxuqQP3UzapEJoha0yCiLRbZRKZ1dmODVi+mVaT7LMNpO/D5ZLEqLGNMt25vDIp8yhxEOgMi/kGAIqgPzaBJhurnJi0IZ5f2IMgOHipIUG897hXKgajwOXpjBwc7XRITbbLol0saOkYYB3R0I8efMA3WZGTmXZ0bSkz9kcYEFaTI0cj2s/ra5cQKalvM3J70mzDXwLCemgAwexrBZgBGHz6zHnVZ/OUx5kz6GEojcMw1kgqRt5kjtz8gAKjpwJQATZFpskUAAFwtJOheqwgUwmJmKsNOgD2eI2bUD18HnWHmsvSRUrTtVksGbIjVoPwl54/uSwnr/h61DPv7u9dzu7vkNq5S4Oyf4/PcesRPfH+HZCHU7cgqfg/Kvtkhpc/NhH7x9EqJOk1FkMnyAB4G4tQOGaoEZB7JAgIwBRu5KLDmShsV6U91zVtudIiVEQiL9K0XOSsdTvg8OpDd0nTgwxK5qv/YaJ0zuYNdi6PmO1kvSiRFDG1fdnTF7a5kG2Qaic2ty6sujC0UGRCoaysDADOgXtFubHfeZOxDAa2FOE0Up83d0gKWbPMA5woQbuWLfzJz1sj0zWa1gBNGuMGMyoskQoABPLZ0Ry/N5Mz58Zat+wg2CFqTKTu+61bJHIEQ/OXojv7wzniSrRE3BsYAATFOTf8vVkL0InRA8vO4GdktGPPRWdh2GOgMUneuRAxgBq++2TfLIkgAVAS8xSF8bDAwCxcQdj8vM0MlkPTs/kJBn1XC+IZ8yhoAUWuhgdGq32ZMvoSGC4f2D/B0ydC94MyTGokJ3yiG7icyT4MX/0Ap/65N/EtWgNpSez/kwqUZaK9oYOqPOphdUgQyiz8hoTmSjxchGqcsum53SlLkUhlp/ylGxuPWXiUQ6nS9PLxGEws14o4nqrW4x6NHD7HqFXzO48u/zvuqTM72VsLsEdZbHNRQm85faAQLaTfvYsN/8V/twLobpN8Szf5T3baXsu6UOKwQ2ROXXHarhp3INGkb3mq1JkHI0ck6fvyi3iJGVqAsI6iLJgywBokJTOKxy1UCZ0hGYbM6JO2CaEN2/pTCeYaIm8odGL8rQAe7wAITnIBtjz2b2oRbUTkqo6DJHfaGsZutW3WSRiqq6Ji1OKkhzTADW/Bv0D6pIVNUMKg3VvZ4eDVmf5UrE2xZJA9oZT6D0Hr96v0ESwvKiK7MIlKclXsBEiwZO1W/Nrq/ZsQ0+IpDN2YOsiqC/UZXALhPRKoGvnoRQWj0JUlrW2WinoEPyU7TBn6+f10+JJCaXeLl68WE1oBgNbb3A5tKr+ct3Vf9SpHAlZhG0vm3Zm92j0i5TteMK5kRLgzryCCP97J8EY5IAx8fnXJ6Y5xmEIgFlLEQdlXoXe2/OOhVU7L59cURWB+EN/+pY7N2YkT6jgToV2PrI8hCOsLrkcd9DX2mz9gCciGHZ+unPVjoW/jqfB9H2MdHSvLlgZXmI+6uVp1KW1np8Wy4wiOr67dj2wJP9B9LIVRnTYUBbXrcoVVzCRIFmThjmMxcB3IIQLCidXCai84meVOsqWsATXAJRKwLPJyr9VGPUKPZmrJeArDRnWDWLFIvqfOCHOHc19jc1HW8yh5PVn7QFYl8wDSU0OjZlJiaOACVAB16waKvAsO4kMyGeng+Nxc+knzTtbOnhg+KxVxcK2M1uXVKIposnSeVmjG3dGvGzPCModEaowDN9GEi1ViZSzSAhSIiejNDHlFj8D86+3Q1zNxmAsbUd7xMiXynPXK4EBAUZJroPrasVv85vWee3Ppxf1sDaN8DlRVcmvI8iY2G7U7viK6Kouj1OL7odFyYuHT5w7EFvvYXuJRq+blGV5UYB9To0H0y4w8DiaVA6MhUTq5rHx0UqnVOBcOnbgYTpJRGaQOFw0nKD7aU61aaJQU8ZeT4jhL9IUm/lbjvHUHB5LUP3WR2a3nS2si5yjOuU0xrNYqKQ4cHYAAMAijSllj/qwLdDpKqAL6NMgIuwBHXZUqABIAATKlHkcRP1V1k3LkY/fNVhineEYmUKMt/e0331G35jppQ8CdAacJTVyy7JuBML1oCVVaWR8/NSs2GkWsN168oc1lMglTQrLShtqClxcnrTZioHDYbfcjhQoaJx7Nm+wkJzFFtbDiWCHGAf/cFh0OKEHl8oAkNSLDoowZ3dQXrcj3ZgfXke08DQzC3jIEWKW+dOtfjTTFQGCouIxT1xnh+0jj3/nad67e6PMZHxI2YTxRZRqvc3tg1IGCuRPiWEPPc6CJuWl5MBe9a9yzIBpLmRf5Djqn45bKQ4hp8JoQKSl4UPagEdUaiBVdCTTu1Mlb/UZ3ug5C7VnhljWDIsEJFGNpnXE6NinIh9pnerEUUyuoQk5ihXis/hAPp87fJjAQl+02wUU7CcwUpHckz4PRsUpx9VCidR6pSYj7rw7e1UQAfSP36anN22mqXov6K9Vj7WCxeq3pUHzW6rArHWrI+B3/6rx+wzk/GVWSYPaSxF6MHJqVuecZnJY7OBX52gkJeZ2PbL+/6x6eSt07TuOtq9C4uih7ZQ5D3cXWXmCJcDySwyWdsJ5bM89XrEYcEHgYwYUTYqYLSzVxT/8zO/LCahnjkatrgmrj7lOh1U4hURjOkO2CY7Rj2Ee/+L/bL2mgEC1/hiK1i4ceVQaqQpC1LAFM5EC/Y/Zzdj742ymAiaGBHsAJOne9M1StPIJBk4aU2CpU8S2os0UYbGD9tI3WeLikolSt6/tIkBHAZ+sDE44+xn3vbjEUh9W3T+HBXzcbnfmXP2q1Mmx5itUsQVbn3EvlecrwySYDcNjqs4Mb4s8b4RtJyJWBoE82Hlzf9GrVn51PRa8HHs7S+2B5bgepse23JOgBslXZlM9zaccYGoH/yWHuu48sK482LAYH7f9SGjbwA2s3kbLtRuXy8ZKT8N4sExbEg+WlN5kr3M/ylVUQAjpLlV70APwt8B1bUuPh5YgNTDhkIjHs+kaW58E0jffwhZ/LfOUjA7IrJwPYnX/7DdYO2q4XWeeT8L2qt0l83wAJUbu2xO43PxUpSP2dGOOCow8vN/74EVNkh8j9otVBvt5HjeIQGNmO92tO/6p/aJDzF/YnYRH9oSGHS1pWPc2UXL6wajWrphcLEEcmWfECtzso/W3+PcykjXOhRIst8j5wJw2I7t5NDROV6SSJSAW5jX4rG5usNMxDaVgptLylzK3IYhH8uBPqDcQLXkmuaUsygnHX6m0NLRE2uyuUrxW/FKIQFLkbiVOiUFf8L724mv8LJe7r3Kt864kyhueYrCP3SVV2gbFjrnpFcdV5LpG+VQlTTu6fD0HSA9MSqZYYlYWUlRroqw88f7LVNZ0GgoWqFgLpX+v2FzqSiBzVIJu3spO+4Xv6rVpSPKMGvrwctZQ6wkRPHH92NXMNhRGlqKgQ/la9aDL4VP/pV3xJHSKnbGRJGWwd5RCmCeB8VaCQQT9toDGuuIKeqOPZ8LvpKvZLsvoKswZmI32xfqBjW33iPR9SduYNoSidbAAd42AZeixyrbnD0AKCD59ObLKvfi5LEv7XA/7W8UH84Q2npk+JThtntxSMuIgFbiFdA5L2TVKy2mWu+C3e1VVD4XHWbxJxwYt+VPYu30hbXzCNoVfr9Jruo75cjeBmn5bDHRk1dhGQUhRlLCVf8iHyY25T3zpX3mFAPLXSPD3+Xyj+1iVpK/7hD0gJCSyBPigwUAY+RQCksfNHA7wTcls4M9WpGwVekMGIXcEOEbx4F68fgzfO55cVNu005duqHhzkZvk65uH/P+Yfx7ywqIAT55RZ1pDb/l5jLdfQyLizXc/QW3J/l2GvvtQAJ/A4Gaw1sS/5tT00nufVq8epVWe12/RONIjrUeqACm1cXp+KxmORcNMRWwIF/nKT1sQ8OCG0oPXVBfv2cONHLE43ky4OS/W14TyY63IWD9qAkgGNfvJ9XthhMavfJpVoetfTr6VBe/N8lnOeqn/pk2yn2lJSUck+BiuDo9MZboftAAb0MDRkSj1sm2WGwOJD+/EQpyfZBxl8vF19jGl9LBa8QZll3zAfMzxojTldecV3vV5nktNb0RrlFVgivhPuB2Le6W2VAOckgeBoAemACG01Zx+Xtwf+6JYv5Urv1G+igf2aJtoFe+jxXN+PsyLglnXve6QTZw+4y7CXcClZEGhrb0yAGxLlRs/2V9VqlA7nICEPy/9ZcnRFUbAhcQmKfA7FFvRm/6vXZBUGKW5onniTstWoPxiZEa9bf7blYOn3wodq04+aDlj6iuoBisaaFz9GdDcaiw/1aZizjWwwQw+4CPICYQW0a9JQwN5UTDwTchHIRozH2hHCkoN7j8UZhb/vn6avGC+AcP/sdFQP35PsIyddkiMQNb2WV2rAR//HxclwkW+1B985lhLDRzvGWIPFKwbJSWb87mnyKQFrmITyC7WEXnRXl48YdsRAZFRjUAjv67RTmVd1iCy+8QtsJUySTke6EobUxcToSan+5iURcD/Wyp3CxZbHh1O6f0IuiKul2EA3NFK/SmoZ2IIDWY412OhUbZ+M4RF9qP9SkLBy9PSBh6eyhfxPmxCKyrvAMByhZsqg+/EzkY53CXi7I0TQ/ibLxR+Y3JQxXe1QOmNJ1vWgDJUsdKEi0a0uXbxpsYY1FKjLHJoUHpmR+lwO8SadVZicm3p4kTClCjKXZAzMcij0qeslFbNbI2SXWkFjA376P3qBlFJ9d+KRAA2BVWdgHHUHH2mqkTAmS1qHqSTWMAFyT42cUf6htJVEmHM434Em3PKCQXDyaEXP+YKZHPZ+vDfpdlNNnlb8W6YHee8Nnhy5Dn0cW0VuQC2OVOdohruW26+HjM2oAU3pCzH/6HeXerxmWsIW+HvzU+40ugvfqUNSu195ALA1b6XOKN5mb3bHjmbFIG0l2MpDYXRkj/IDnq2LO94jLUEuDeNbosvfUPZ21FuCf4r+4isfvWn7Gk6iBXdyYcZAVYgFef2xVyUUPJAp+Rm9OVYotCN8TObjCC4gc3p3ZA0+qNBhSkj9WpnDjBkH/Wgz7/7FxWrAYGw/jKVhlROfLhdg2NxmCp/S4z3BO5DVXRr6UTHHZ8BXZVuB8kDCV87PFy+HwB8gwNITTs2aUFmb9PxDTsY2ETsbUJ/yb6bwKuXLQzYHu8jtfqNNnklCGeV98qhUHLy88g8z7fhV0lIKkcx9CHuURNMSK+y56HQSEB30AD6ZvNIKwjkRIBJEb57he5FSrdzBsLFEK6Vc6jb8LoJTT0QH1jX3Z1YxhrBc0FwAyStDZUDtc9N2Nr0Cio1pJDfkfH0SrV7Kg5FABWPySGNSkfCdtpFMmDpULJWj5xuwvqwCqMyQ9BtNgAANZADNRPoHU5buOrAe9oPehFMmHnClmKunEd6dtgh4ggupYQQMyYSTB+pbJcdGnZYO3hPDX7hdNc7ng1mrpib1PTY5DjZeq+N2aKZVxVk5FwU+SXp5ivebPYfGdJ9VGRadgOU+Q5RHfjgtU5tz+KcG/uBJHhTd/1EhSoJxe52fL0c0DdXdSzyIX2KVzox4tLtWGQHwp0semrKJjDrTrvCh0IFIxJndA3ZBHAuy7vQdGO3Q3tM3yapMReqZ4gISwo4otPEODm+IiQMmkiG9uMAkw+cT5SZDChuN2bZF/Pt8ely8vCWOin2io1Jhux8bxoGNljA4kJNq6ofnjQhcihPqZqFGA3jienx8sJ0iB1HKlljCns0e0OpF7cNXwMdb6Umx0b+Sx3MaVQRxTUkfPXJ5w+JO6WDiZ5oBJXNXpovB9Pob6NN+8b7opzjMb8XCBvGRVSUkEeumspOqB55D9dmADLk14HJ0N8Rv+ssCxWW7c/CNkq2HEp4/IE9WBATctotKXbeFZSzGx6rEumyuGFfjVStItf1ta1d1JVr5eUTDcGYR+Uco+OXP5K7mM5uV69m2cJH8MqMb8mMawBsswtc3SydJP3+ZJMVjWhh77FoPGT+20qbBb6eAQ7bsdAocPwU96KnVVMyaByvJdti9KiyvUV82VKktnCrbHbQ2eRYQ9i9Z8U2LLp8aVvx78AtZHPPeUFnU8+FRcgg1GCUdnD2+ujwXwABa5KJESCBo9Upc/0VDEM+sZYQJecBHf4No7L/rkwNFVS36J9rJ8VbRE9qfp+5aB7TWId+lbJ0QCXswp6kk+IFoOFCEJvMNegEuZBIdPVVOdx6S1Vt+jLwo9V47qRdIzN4qTGxcImh2LnHY+KgtBJeFXUn3pXu5yJtVXB7XBkRtRHAppGXL2RMCDkxPZPSapCpJ+WdkIvOwvK8LPG3ZHsP+USPOFA0bPhrKAInOJ2kzbpGwhyLJNKZQ5PGNayZWYsO4Yh9zDg5xrHczpYu13bZO6qiTiHqK3mDmZYk0sos8IVUphonDJ8XgPRq+Ft5pTZGF1xJf8vIomm4uCcwKTWN1yWcgZIzmoyRIdiaA2XGSew1bCpZ8OQ400LVLWr8EDieBTsEp1EJe4hspm3pytDE5iS2LmsDGYPvjkCECIuCvK/kvP4zea9o5kziX3X8M3TRDV8dSqyOb6aOjX3KCKYr6i7oCUMc3LYUhLQfquGhjDg83HRvLqb3j7swIDN694+kQkQshqdUtbbRLExtD1G8Tetfasb7nXI/a59G6eBxEsA3rcqeL85zFv+nk96gYygyn+axX2v5s7wxNSaGU4OfQhYbDN8uJw7MJHWyOe8DNEDMx1ryipvla0WI/Sc3iuHsChDgHGrPnvzAZxTH4qi2XhQeIux3g70Oxsu0UWZaAAHBBXjK6uzuODL7EVEwWQd4fQQNhTmC4uEAEm+oKAYyOGv4mOiFc7aBPFw7Uah397CDlttBgUQWOEUWZ8K+GyvA68D8JhK5N7LL/pAMwqTCUQb9qbj+hszeCmIb+aEBqIF4Fs9AT77On7I1U3yGDcwwP7lHUugdRRlnK5hnNxfZTkJxnewfyu8OQC5FdQAVZYcW35g33xA1EG0CzhSKetYYVSsEL0aOU4puqCLyo8SLPzZq3J+Zz7CVl8VSrT6PaQJ1XpxVpu1R6eUVR404z3I7LmCF60j5BjrZtLrMFca7p10YPdqEd/eBWv+8nzTqSx2n7AFOTfOn3fbtaU70KUwrHMaQmPBngwu0DyVJAI6uka1q3gOr9JIbDveseHmiTUP6YLq+52ZJyk/yYTQXi3bg7LhAYLX40AHsSmQlH7dN+MxvegIQwAYt9oX9OGQdFn3eDwZOQfb3SxGqTMOEawoeab8B2vE/AkJbwassUqehwer0+3/7jCSD9h14pIzi+da6oJ/KKX9ccNP+U6mZB9Epbty8afK144abxZq7cWrb0IGITgcPMMOQVdai3iChbudLNdb1iv9KQWuomy0EAD+xshgv8BvXm+Al59ZSl+14TsMU4IiTlA+3Lx24yAhCdRUNgV1/rDg3pRWZ7l0VzA4SfOk2eE4TZeqP8MtuEMNGRyXilDZy6sAz0XEj10P7oPXGOiAl4wGYjluQvwnGFr+BDEr5n9To7tKrs0WcO/ls3FCLjWj/gpU1Cy4Qr27aCWlGQKJsrvjcjzobQA3sp+KUJJyU1tVW4NBYDh+y8lA9RP1dLnW83WgtZLGInBoO82QAOBQo95NTB+LTwRbPFb4yFAyoVA210lXe3XLP4njtH0tXV+KcYdJS8aKccmdhHYP2yCd2CDsZmsqI2B61ckhOl+sZabcHFFjc3uv7eNkJuPMBRZmDLKfv2Eha/0FVwShkYAnAF5NVlEAVxOwdQyPeCf/PcVdCvkhoZmudb827mhWZDCl37lim/sWtR4WphiPT3QiyBp66og2Mbw2D3dJ6JQApZUfKTEWDBbraheVh378pTmcya437nE2tNoGh3mnq/sBYIJA7IthhtOJuD0TtSK+jz91UJ5ixfrqBpgp136MBkKeNacz0okEb1JjGGXjDvF8RONdr1GJpyTpULVgm7+khLsOWMOg4A0mx6Ce90wVuZysAJdf9t7bn66sDhd0FbmW7gt7Zuu8TZX6MNQDKVHxgJuEHXi0lgDyB11wdnW8rsnA04/zLHOZ00Haz5Zj1um8gV1NDFrnnZR5xLRr7x0TfYlrsmAZhCb2dWE//FQOc/kn4KqvxCV5Ybj3feRV6eknZ2QAncRYfaD0cFgBxGJMFsGSkMRQcgODL0okWZKrAWSCv2wiTrPuqlVTj4Go1fBaMWOU4EEIwBLBoEaxC83ppEAomGgAhFqAzHjFU9MoZs+RY7owU5z16Bd91hmPd+xP8eUS9gXb/NzXkLv7iNpAEmpQcS4VX8E3oN5uvZykCF5NImAvnGeZJF1SXzheqk8OVgMzOyU0sXFD0LUePAjcCurX+iYMxCWEqLkZypC5depbLPtrvyr72ZRg8+FJK8CslPObbVOvV3QJ7lfT/x1cFBnQJYdoADAJie2iETtvuk3o1wgvEQiNuFHwQxixUcWaUJRekiI3dlqh2rzQvC263m/Q8KNl1X+1N2U/eZyEo2+TfJVWAQHEdu8KVAHcqSBOb8QN+otgvOHbdzGXOTXvzPs5Wil5kAcF1FQA+/VX3M8Uts/vw6gfjzs4SAf/Rj8v0zBiv4d61prlj40N5HO5odMB2U/Pba87SMycNQHvtPyhHsa2CT6pzdsqVQwMNU7jKExtbTbPIJr4kwZVhtnwLaEQC+KjYAZx1cxLbzQXijHs8PmG72rFhsWuYkTFvsk8LjogKemiP2jv2iYaTpbaWEb0BJexfkGi7Vdg6fFmMEbnW0t/dF2F93Zk+YHS0WB6xrMRb6NfRzY5ryQYYo5wTXXBzKgpOyfGTQQhjrHJqWhZlnrNCcDdPpBiu5MzKIOZMCakIBZFaEjtov4F2pfQ6/FcZj+mufm8Moq8K06ugwuu7mOw1HO8XSLzZ0vxWA3y/TpSl18IwNny86vLjc38MvsgczcgClB5RNbyUq2rIiJaUoz+RIUVD3AsSY5YAT3nsxtcCMgkjOeZnHf9rMFhtaQi9Mu3+3NjIe/5OJulS/PtgTUAqpQRz1XKwcHmAo/lbUyL88mw43u2nzNtjVBOYwuAnMKPOLHkSWXgrDFL/2cGTOeOODLnDnr4F/laSp2uCkQQTEOiRlP8wY3GAweSkugR42g6V7WIhld2ce22PUAbZ9CJ+dHtruic9SZSQRjZfmhu0vxSWsmFXaoiSi3gi66bqqFVVyKJwYJj6lGLpQEVGaxGHywRXV0kd4xVTECPFXW17MVsrgQeJRAKhvWPCA+gc+S5DxY0/WiAk0G6EDpJSoSCX8ZDmjRV+62c3CN7dEQY6naWj1uX+4KMzglITag2ZSyIxTECoVgs+iFD/LHizouIsezicYFcLNFlDbdvTjOg8AsxyvySE9OGo+RJT5MEIQQNFsQCpJTQ1jBDuQ4H3fwbC1V7mZuZZlhhS/K+bxe1F5UnnvjA0xfsR+O7AA3fU8dNAobOKxCq3S44QGdcglHDV+7QGYC2gURob1Ywo2dH8oHmp5vavJ+HDbb/Zg1sI8tvX/u6OJehUSKZdLfNFZGDaqZw2Pa2ihVuY62O49n2cbv+CI/aIJmfR7xUirAgJzuf1ZuO0XohtFc/ABAUzCfDUFDgDPL/W+IItMoqyCiXjH0pYr4sV2lXyy9gHo9nZnshHWgLrBRL9ti4ay7zjI5wHeJmTwBCextN2GxesQbAnNB/NDJ85/w2Dg3zHCSdQFFh9GQujq5qjcgCFrU4tEssjvCKYIMViuXadwAy0ijGUeJ0K1Ah9+MqsYCW5mc1DTYfWY1mh6w5xcSoW3K30uHcm7diDrazDGMGFPzaTB3xfVCm0pEEt6LDbx+AShF6HdmHmmYaK/LA8rWCxyfO9xm8AwOSo8XxVEpEQJlukiIVs3PleHw/BHuIpUNv93KZnJTh/VQHNvmKF9FQ14UVrdSAoCq9Ik99SeF+/EVglxySyYklE0OktXjasDWiqQH6wIFiB5rk8W3uQk6/G3hzbHhpEf9QnWKTXBLwIbqgb5tvHNBJmy+yju4GEjVOAWAQ4UqMyxqjInmtBELalYElOQ6wuq9WM8z1g4gK5A1Rjx90t6QwWnwgwFDhzc+MfA6u7n4JhOhey3Fw3Q3/gDX8+m1Hson0ynQEOBIfCLpeNvv5ngy25UQeHZKSeKiMAi5Ky7FQULBUFFlqho405WtGXmY/nY5kbNduyo9XiVR/LB+Ir40G3Ry7c5CDEF1tP1Ppc4jaH2xvLW+UzWKHxsECwyWk/lkxg9T/g15ljXNZsWyEphSAehFpjGdEyLU+UL8VRk9lmhbk5beP5uj4nvw1ZvHzcQNbt4E5CPlwZ7RDAqr9LM0Pvqrd26yByLmdUGj2suKJNMbvnzVrRQkNLfal0teyTguYCv4T/Aj+JvjRELjA0LdBQ0GKIwJDqfbL7oDXF3W2fI4s57nonV4zkX5hk2OiKl8x1h/7NBqoPUeEcSwwMpHN5TpLiUmWOr8meJRTepT459ZxDBv1VaApTNjTPJQ0It0RJJ/6U3zOxSs8tjYQohen8KZqybgcsqBK35xxEkLhd0QdY+EmO/uRjYnFrY9BCDknAdZiEvpEaaG9HpFl4lCA+YO0oL3hdnSb4cn+eYap9Ur/b7cEVTIQazcqzcVVf8QXNWwgr8IWl3EBfQET2Gnv1YrQ81LvJdhm4gahaMCx8VdyTH0NbbKot77BKjVH8gp3TzEMy/vMDEbRXVKePqF03NQPNWewQXEGQTg5pYyDMNlb1IbA1hFpbrFrWL98ZQy+uwckkEpCVtiWmYRY0IUFLABSuq1QaxILYR8G3jgwLAAR79i6LC9VbstYtiFFWKboHdDBeGTrOVgNB1L7xSNmEu+XGhK3vEa6xLFp4tGfnfkhj55Omdc+Ig4H0p6JIOSyV/B/E57iNDiebpQAaGthy9FqaStAabgTIMFTQ5M9463+0DGgsqeoWShXM/2nKrPYB4M7aZUVWkdwL6EwH4/V6rle9KVxcReiHTrMiJaVZ5hf/0gvs19oOqT2nFdOoJ9MMWCVlQhKwJgQYFgwMC9yMkbMQH8IkhGGuhHjHZH8WnS164XYbeOe3Kex3GKMgAO4gL4Y7HF3NwF/1BIR0nAcm1bVIYcFT92qWR6WLExve+lnycqNanM9pHjW237oJVbNF7uNuI7fJ6Yi+yW3Ox6IIBLu4pPl/BHjXEF+y7FRD2jQfu2uAJyNTDTjmqB3ICk/rTzl4aKUDtOaTAQ2xos/gkd+mkKrJc+O5WsmRMjTY3rD8JnmXcLLbtT8EmSMfojmJdynQkeNdQwAHJjJoZ481zd92l5HCBpwvtYtyIdWVhvdA6D2PzgEG005YB7jSFuTSIUNUmlr5aJGDexfY6I6uTzZn7nA/ktUucgcEJE30YQaFnKAZTQahY8rkmRf+f5AniRLG2JQwA30+1Ijw3aeoANbh5yxoak1RzshuJ5KYoiPylYdz3gQ91VB19q2VwnNBu4yxU9z35Q3qiaotWUMelO1hqOLyZQn0F4vEDyRFmqYVpUCZCoFT2PLCa0qlwJGzxLyWbVkcZcleSpZlM7LC+79shCZPzmyN/c4x9/SJTkAZsgZG6XaqFE4twtt2QDRz33vyNCcRXSrzKmYnpdiKyAhV84w2Pu4oHTKcVxNWxXCVIfhue/CNblUAnjw+d06D269K6vBTuy/KxU2v9BDk9N/wS19hTUIAY3BI1pGDept4jqXu4nn4SR5xQYHHr1e0PKXsTisgNhTs+GIfHkXvoGHgtVqTnRhIjMHIIYlV/cI9mf5xBEyGf4cfQz1JGGMZ8n6i2N9/DcHxxzZ8DvnxAK2ooQzvKXiL0OPWS7MHH5NZ+Ycq05S5efHb3rwvve2yZ6Ge7SkTeiIFzBs4M/9zDPJsskoX8sYrdUJXhHEI9SDwlFT8S0EG2esoQLYcHQn5n5C48AASRCY2kgEV+X+DkPHLP+0MswTyROkWR8Ue7bubq87CW/FxZgmXnDNjVap7hXIT8dOehDcAh7evcGgzzyTWo7oU65H8TwULg9uD5vOlhwANomAmfIEEGx+xbHyeLl6IXWrK0hzuWmjl8/ZzLQ83KGWLtnsmng2kjWEuqn9l95eMZh0SVLhZyabrTNzCQMQNL4EWcelbKrnw4D6thFQ1Slm0n+eiqkk1cnR3rjeXBrs3KM9oV7zSUHjbsqeRM/no5zNjKZ2kjRcuiHBM7OiGMGEIj3mqTXHsnwW8acIdFlSX7i3Tsf/5yfnW0AQKybKIjfXOh+oI6N36+aHmDU0sT/9HZyeuc8lv1tQmRrVOk5x1iI9x5LHFd1TrjLGSxfIbXsRRk94QRoErj6eVgil5t0jmNr+DAHkOACPyhkp/6uaNCDJEBGciyJWC2IaOeYEasstkvgsku1uxWJZ9sl6SINTHfgAilVFQfuMHgq8pT2yiKrKISUuKOxCofIkX2cxHC245jCEx3dwqfJMnfZ6diGjC8KT50xh2nzjuDPFnBFgIVPVYe0emPJYQnMpCMMaJgCRvnXDF4daEeAa28XhJ5sunSXoWDG1cL9iKWN124xTkqwpYORxZalyLyPw1ZFUHvs9qPR90wh+89GqwP9oboRCsU4oklCZQOCDBIuI/OQZlhIW0D/wEpZlpl/9RrlKS70kqGviv0oFe5Oo+29Y27DQF+8tDdfISVD4kqkCnk6UE6ImavO6PsOsBGUViYfJsjkFffkPnaX//WdYygzBLx9YRelvtScrim5ucPxtVvKk5/jQo3yYe9AE3DV/MfQ+dbJ0WNIEclyr+Wby6WwQQe8E+WVc4y1wuFqdZv67YOvi505f/FVGt4lz4/2mw/uJw16X1o9BzuDg1uTXgu8FXi8W7RFYrfH/Mqrx+cqeuFMZP+eR+ldlQmw1sJYkAl0jNOWz3PjC2j2Bbwt1HwtLbY8CIRYmoucdq2TNm9+GmVs9sjl9wgY0Y90s72CcV2ZbdrfjdI1yEAt8HQIeTd+zoUeKm2/X2FCsp799bAQBlmS0JQJy2C55E3wyR45PZ+PyOYEFGDrr0GW8WT93ND6z5WBZQ/SlSdRiIvFMCSBPazDTTbuGHQ/sOlpe1yokMwO9LT3pKAdak+bh02bEMr8QCVmMAl7rkNSNjhVKS2h2yuA0LNxrtJiVb5DLtW2/HnP1m52GjH/KyJdK5Xg9d9+1CT8c50iapfs9q6dJE41nSFnwuKxcDV64I/IGps6csjkfWU5b0JLgG/b6oAzbU3kyCAAMS7PPc00ryqAWOzWsQDSUp5gmDnb7Hhpd3LYc6hBgyf/uMuzpB27ypE1zUSUAM4zkaUEJioN4eXjtiiv9g+P0N+9Hg0a7cSVPFvAlY32HLMhcTeAzX3O0z6pME6wah3m8+GInHZoDgtrnB+YVfKHzXJWZ//wiVBE7/0XL8kUItkOawdZua5nltIahMiKo3gUJC1m1gPSEi678eG6COUXHpESOw8BpKNxEvdB0MMc0cdopk+y4q1cgDMA2XNdOaDNncuVE767o01/TTU0aVC8SBSOmtwCNr5QkR+Arn2jttzR6ZtSR+SqtSI23REwFH3R7OGTTwgyiDayKBpm5U/OUTVfSamCUQs0pAg4H1TXlH+/zhTGyL5/I3De7qdLVlq8zGzqObT9uDyRelApMkG/opr6CcN1y59/w7QG8aQ/N5spiFxF49CoC5ebdHHRXMEDJwTHd89iPrgTvqTXPi/kqk0jqm3BNNBA/d+v79YcFgifNtVS5QG9ZfQrj0hCtJmjasdketvW+z8W/vuNem50bELr6yZsXOsqDiIVwBajcajZYcgaVpZojozpZeyn5ctETbmRGxsglM9BNKLTRBBbGbx/fF01NKqWfY7RTeZ08ZeDHORtbMPFZWV/Pqes/yh1uOB4XyCz3lWLReSqgiVHKN6LMBcADQn5tU3+5I8BULGb6yrGo0VYClS+hPUO84/UH33QloTizN/I9hUP2MqBdWl4d5BP76u0g/oGFrS/4YVBhOSyWSAZ17eJQSyzpWgq4ATeuP86VCK9bDaIjIuKBV9HFZ4aMlzzT9lXTgLnFG0E2X/x/5cb0t1YRkCNmWtDSimKfuXP1I5/p73GuZn6aizEEPay8K7+oKSSlTPrqwK7I1HCS5oFsMCFzduCAwJO3viffvHLbzBnIhFuKYAfFnzPu61rG+YhBFYAq1bhkhB3DjE1dKffw/hB1RjMaCqhAdlkasyDO87OzECuBFvCd/M9NPEVVe/DJ6hXXp/9mle6CkeyubRzAwMnXQkYoupFLzr1IDdhLQyH7djFsZY4073L6+gDvMgGo5ZpDavO4jlHKlDO2cS+i1oMRYK42Qygtvk0hTQW48x97YOONkITv6zn804PZDb4k+igwFY3wWpFFWMvGGVOj9f6w1UCnq5gKwx8h1edSKcGu97fxVNRssjlBYThmdRJtbmaQRQjjnXJbeRvrkIR/EPxbooz5yyYZfHyIL7NbdWznwhSt2PyTgtaHheLqPnQ61+JOXjTSqfTCyCGu6DVSFBrEw5eBtswB0bgG/thHwtoH7/Ulxhmo1CbZQvsRzM/NTKOJJXOh46Glvqt9/ggZExREiQQEMgFk6eqn7qxMfEkMFQiZDC92sx9Rk32yDR6kLTO7n0EaQqmVqReLYVHzi8Ncr2zqeKy/+pNVc31yTcOJD5sXr9N22Vn3x2WoKG7CyxDSpR+HFRLlw4M7o0WozT2bS28+CCZwV7P7APqC6dX9ODon/l1uXYAAGY1DNax0iu4lemRJBvfwILKMOhTHFXOrVfiANMoTn/4BSnIZXKkHIny7Z7ABpOhboI9/Sl9BzLBsy20U9+elN3eS8wLvtpa0bbZl82wl4jlFfD4xkFm+khlFFg/zzE4O0BdhKnW4oCaB4FJuBO0BiDKdrqRtaM1sBTxUwSYmEP+32V8hph+WZasWbRvZ+zmBeRSqWBxEvLOrXbHMog3pAcUFKIZvgF2hEsmuu4OhaMyOiMD6hvGXOJlvCBClCLvfiEj3EzHejknApKULOVtxO7YsKT5XuK46fJImpXQshPUHjy5/RS1sjmM5SSVMlS8Zq3MalNpqhdqzgSbdHheUAWer1UWwUt1GT2sYPGcrBxL52xTS9tX8Ol8davU1l0GTzEouFo2mDXd31Usglqkp/5N7HBBB5R26Ti+dypt/FSJTaIXdBDlx1ONGJzBQ5SrGg2zXl9vb7O7lL8P5m9j3P8SFJlRTI+vDAsbeqQ5yTpODuwKCWL3EL7XzvXHiyjHBjuL+m+rv3v7Zk3os+sSJAFNnyQK0Y63714W4+3uDe3WWcpRE7jvmto+dKYZKY9jaiW1HOQpIofB++VPHv6T8iKDG8MFiLJBoCltDhA8Q8G+6F8dhofeCfM+ySsTk7X95kQk5GWkbb2ZdC7XyTPh5Nwm59ebIFptq8w2su+X8ffquHjQ2U8lfokHS15IIl322oBEM2lLq0swXoNqIh/Jw61ngTu8X0GIfj9na222a1iGNtWFADPrVNzeyPHKx7TKzcuhEhHlDEpLizgmDtz28NGsCMAAM4bf/GWCXitp+K5Cdyz3SEn9ZStnSYCZVweyYMp8ULb5G+NfYq6dknHwBeooHp3d0ZXedmXbPqs/WXkF1IvwFdqAT/6uSWB47Ye9WTSDQqWy9xp6kS5vIiHoz7ieMlUE4oNd6j+9HMaHe6gi6wtWl61ALmXWpnIpU195FLtW9LozLGgfYc9Kim+/veMSKl/7B/Kpn1LwpjyUhP9etFOUTnqFV1RcHJjUB74G4qLqWSbkLXE5tvEPXLKEcm/PcWAnFZu1cjpwzgMbeCawyMwN1FKnlnLak99gm55bd3XdHwx4YExDqeveWh6pSIdRyN3M4E+I5628m6SlbKHNKwi/Ud9dt0BiueFQOmaPSfo00dsCi2x95u8ob59crRZtf5BPAczD+p5gyecdcyAOb9yaAEpqcq8o/BAq6EQ89rOzIXIreGK4DTcf6o+SqkOsE6OpvDiFJXIFzdBfmntyQexOL+teccNAVLLe52p7DtfBep9WTgfpghCWZByjqymHrmD1WQm6hTMl439M3EJSzxnx6iYGqOhWSkFsld7cZtTvfYyAzRX+b2gtaWOoh0ADtW1g6n87Qu4jpUg66TCDSzX+po1EEjqfZJgvwAqkuKdTUIWuQ8MwRg3J4UR6l9DvZmGhbaopQo/w0J51U/s9p25Xm/A2OMzIKKNYRRjzjBugl4o+IS+5o7UshiuW4GMC5csh7E7dKLqKyt/toWhdqmRQc6GOC8gxZW1WNjuj2suzOP9usXon8sOXImfpD0cAg4b6iAaO3pZOJwheOfTxGsrK+/tZwAuWgt2h2oD1/yBHMRmNk+YZKTQHhf+0CQYdWy1d2tqMCIUb34DuUJGOeeUmoO7o+jESs41wE+6koj05sL7IXstetssgDJkhnCyQOeFuegSLDk/ScXmqrbJFW9rskQsQ+OipsTZXgqqX++dTsIiqQnkypnC7xnZheVjVTIr1+K4jr67EYlLcn3CCCrwf+brz4PAbqX9LxcWejPvyXZIU3st9xtuBqYpJ0q4/2St+tCv058u4lLwt2g4pJI3p/8zzRievvbdibIvChjy+1U8anjEshDU9mXGObFDRTRa7srpyJcB63BiOViEeYJ+C7cYfzxMqCwDipId7gR5P4qRef113EwEBe5kJWVoPtsE49MIFSvRQzK0SnSnF6HHdPnJvkjUCbKNPG5uGiqiK1e++H3nmMQ2dhC+Lrfk84SyDGedVTnFFOvuURM+lj71PuEab+GEP20AwUAAAl5CuYwtWn3QvFk2/pv50AtoiAST2HbCv6K3f8W8vecfRCSWOitY9Pjhn6Bw1FxbCpXdeJmDjH6fjmBvs/MGkCdUllmVmXIVOEyxIBAqEwxuRU1+s+3Ax6aqU4ZSaD8RF3wEm31VRJCqtfcGZWlfM2806F8FG2Aae0aY1N05F3gty74KAeiF7K6Pndp4E1041EIOtx5fqWwffSuK58xsQcop3xco0rkds8Qz7nJ3Nr9HYiGd89ZCKDwbV27wqPCb9B2fhB3h8NcDCQx2EuicctdRvmxye0jEGOM2KbwfMW4xGnebTUMYfQ6Q2ebKhpykbnqtVZqHjWw0WL6bPFP/Xri5nmjBv2zQ3nhSxuKC556j+TLUNL8V6zDVmhFdLMYVnbpK30Iz6a8/VsQENh8KQHySvLgTzQja6V3b4DVZuI6tjvbqSYXCFtzbxtr1788BIJjH/G5H3fYNR5mZKlSAquwTlchZXt/FN8vQDkcWzWWTNVRFoluddYHQlSuyfuBpaNlH6GR5NKgCFnFeP0KrKTzoGy9+U5aB9OKCwKfnrZmSvtTSyflaLag4l/FXXgJ+qUHb6/ItvhZJLrYLRtEmAD3/fao1EAvJlKBWCX4AAZvAr2mGQre+y1k5hBoBAXvwbC199hY+z/WJahQND9H0nDvX7VgAVe6Nyin4BwfIjZSvpZ6x1fI4CuyP2n62drbS1ieXC0ytRIg33/+5jDRaHCtdPcLfp5ex81KpVjSQHZnzQNMY7UIb6RTuRQDWWnQLg1XmmjEVoqrwmGQUnBg7QP0tuwQW7wP1Y2XsNrEh3MllYcwRx74lXrnblRDa9EQdpkBH9DowftCe4YKtPzpJdxjKDsW4lRjUAcQcdaO03EHfUDWM79c92dwL0SKDCouZMYEszI78tFcFWSB/d4eT6fMHAnJO3KN2nD81uzIlGSlP/zN0QaNRNvnha8/llk1wbhdf170ca6MloWHQrvAhkj2QExNesszWsbu8BnoXtTylnftbZgehETU5aw8C/aI7eBi6211Q7v+wkBFXeGB+917YpSbljy8TmoA65Gl3oich9tTM7UjB2qLBOwjf/AuiaGqBHWFKIF4MQhUbQear4En0qHRRcUOAOyTcr4PoqpRY9qUbh6yR8F9QMV3RXkuD2ztemoBLDinDVFrGC8VjjE+822kYDGYxt9XKrkOZLK2z6hLCDAMwgWlUFRBFKUOyztnzrRG8femUjAtNqrnZ9HDd+HQ491knMhabtaQr18J8hZFJKSy6Z5zyqOcd3za6lXafKgJ4HmNt1WISDMbdWidlF5GbRfbyecPSE6wOWR/v6xE3plpB+6aU5Zs/13yhmHpWG0Kxvj8s7cHmpj8mmXq2GgEqICVf5oN6SrScXQCzDPFhCQoa2Zu3NCAwitVsnTBALVPrbYQZdpQZFfFI9qTrxG2rOLBMy/MoKmda9wIx4oeB22LC4rGNWyWoxJBefGMSPHngT5jLOpABrjWK43Ly3Ome/ZTlFhoYatvD6zrSIlOaS2Z1a62qW5rxNbVGEcgwSHDsoQL8PvzGowidxrqIfg+MiYNPDYPx5rW423HOgkfMUxBbOj3wori3/0iY41VMRZ3B+XlA481PjVlsm8xUP9XzlU5O2fiCZf9YlHDGi+NIlcEj/G/yKlq3wAKyVz+wWRrQfe6IdfWtYryz5MT/91e55f9H+B6rWZcOv7khAxoXPUrkuFh5CCxZcZLvwv1zWRZtMgewRM8fpSUez+nR0WX85euniV4olMPlRe0ETZ/UH1t4ioW0ydBKCiZSJKOrm9a9bEST4rEDugjspDwl4aA5riQiL8+ZVg2pl9y846QAf0SeUZ9Eo25sQBAfwatjtISfH0v08Onrxlb65jIibw+om8BlNXSlU+/hnV0ikz1PwLdF1q162i/kSV4FYmVum7poYoPBrNNIDEhDBCuz8QYBZTlxNgYAb6E7fCQgsezbK7XrzQ/es9JpOf8fzih8Cb9iaHlbdRzhSgn9ByMTK8dho6vpmJOtgqrPSNERRIrNa9LxxiUHPruZ9HPWDxoMe8opqNKACCo3OQdSgQiAgXX6A1MSAWruYQHkzbnHH3TA/oXPPWPqcn648Va4ewlo2cxLZT04ZQ4o8TwXBKxuHpBuJ6QQP/AmQtaKTWanddVkxyrMsXnnzfrmVWzeaL6Km2lTNc44I857YPTdeHD5Nm5YmLNkwXgKhboShIFlqeT5cl1DHgiH3OdNIyLUkRUeGkt5hiheOHRtKUr931agwGYMBgWKCd1VEaA+pIUTo7TQpkvD2xIRIoLCH5BdYLG0/tg4MyGqP8DHzkY0bOrVWcY3FXhqsGZuDA+1Rj0WgYPZj2BHhAxKkzvKdm/44/PyV7lXl6fwTowmOfFwuna3t4jQuNs+CetLr0zIiiKP+WIuHOmioOu08n95rcCWTpTKO9OHf1bvTdwgqPQFNgbUknj43EYZlQZkXYs9PsdqqcsjD1pEEOGc//39BkIBSCOuqXORjrq2PYQzbXZoHJKIbk9KhKRO+QQmXCAYtOvtSaF2hBUrqJD3Ja+vqSb3YIlos/pXX6yd0WRFbOSI6U4i5a6y0cqx9wYFZMwdgd1TDDpVkUYR/IgZSVEfnZ4ehWPiUgWSU8jm01GzEKs8OETF4a+RSba4jxjzn5AjIbFeEw6peIT7osif7ZeRorwzDMwBLms8Gd4OBQCIQUvmL0Lv43Iym0DDiov++J8yHsnNUsqXtRQfZuUDz7WjdfomOIaNHTIR/rJoRIQqZUwMcUuX5UYMac3gr6bkWsDe/Hm1OmrbjspExx/qVdekHtCmf/cR6yRsZL0d1kAKrdchq6/tYb+nAsR7OT2aqaekUD2TDrcwnLa5fqM6RNDK18aT/qnawfA7mhd6W5Vff+ySdeemwlqDBMDkm8mGfbs/QdqCIberNrocbDSPQbavAAQlDOmHs/MfVgFLNMAUlATIkbK6hBF6VLrVTf6fO2FV8Dv6kbd1amR6DXQTWEFxRpEqFbHJGhJmNe55xFQ+En9NSzu7O03Z36JxY/dT2bBsSr80lEQETz3n15pjBiLU5kbxenIFJLAak0aANmVvLdbmqlmIra3PX6M/duNWA+ZeTce8wyBYladyjYzi5TrwgJSgkVncx1xfsZTRnrKGKKFF5fAXToU5xhPSxZs1Tq5PwcGRTFVJj2teKCSbP6BZtFD69UqyRVqakI2vD7Hxkj3q5zoQfeKQJiPXGCAEri37f0Xl+Mg1XUc0Mh4uGxjr8ia8vc8kqqCy7a7Fc8XfPUWSDpWguo4qu8TGzduxie94medZAbHcAayPrk+OY/ZLn3DAzkmzl2lwRWEU/LkTeZFx3Y6v2eJhLbSOqGHQJdsa1Xqgzch9GBXU0X9Ad1otrVYouu52cf9H03ZML5RcW8WBSGyrYQoMUsQzO5qGQ/oLArqgFcOt6AxgsFsziZ6JOrnY8UP6fwQulbajfGSrJf2nGxFMXZwmQm5JuvwLb3Ji+hE171U6mxsGP7GF1iURuCPGDOmocax8DQaExWj5mDK5tuHVfAA/JPNqCg+EyyD65d9SedEc1VpZykq1IC0OAQLA2FnesBYyxMSSd3dfsxi7Ss0nA7YyrOlwfdNA7SSaWXq8t/rXmI802EyIGHetLpCZC9dIX8tzT1oC7iXxdyTTAGXQVlyGV8Y4XGsV4gtepWQm5inCTWMYFTM7gQP+/WI+ix2LxMyoebRwn+FJweHzRGOBIKiOsgdwUn/q6kaj7gZ9ls2dyrP3cshToj/Gsw1HqX974Tx/KifBYucCPD+mWVYSiXji8yp0JHmLBGqIm9yZpuHGiyToQ1tk0aWpJ4SZ0GqcNFOiRC32MxCDq67EaJOE+8zPYW9rDjyvJRds1THEK0PagOru2bX1EB/eXzkbgQAIuiiNTYOz72Pz/sixQQg73g1Lyjx5aJuoOzq9QcqCjH0KAWvZv3p73h2rpEvwEVrOfGQH7uFzevNbWP7NYhH1aeR0b3Cfh2egUlpryKN9/rFWy8SMY4lGDyaRdkYjbU3vYthB4l3c5rBaHD5UV3l2BiGwatn0CbD7Z9vwdffE9gefy8MZkWmcA3F/XoIjvHSvD3YzK4vkSpKnuQ+kEHypOqbE1h3ut1crha5+cTLvHrQzthfPVxQsCG39UFZbRM5gyFoszMCB5OAAjJzpuQFaoWmTC59n0T7R+L032Cj1S68ViL/9SDBlsoOa/ChOPHCeiQVx/95vy4MlfDx/u67VWI4pfIwm1P6Blb3/LS4P0NGmm7GBOkEuLNBnASdk6QQPqrlUbZIVWp/RhJu3CSM+v5HUZjwmg2sJRCOlsgEIqgoTDT/Z6ANp7AXqEovYwPQbVxIe+KZfCibzEUSp6wtSpMUpYIRwV58+I0KpjG1Hyb6vWeblUtsDy2jYYYFoJfvkiRT0o07UVU4KjdPuP/2APDbqEfynW4kMQHHctBE0XYpuCy7TpZsjGk+kQmUKCtvaiBVxWkjhbSWNLjQiHwpMV/+NLNXTZmKsj9FyCLWrbIg3RdnOQpKk2YjYNz0R8n481mR6kizuE5I6tZq1iyvbCKvbj+9LC4vcHJ/GhWiJa9GLg/r1FvQ2lrkfwSPOhgorohMXf3JV+JEMQ+epvrvaFH1bubBi2+l8MSEy4jKBWUC5ggbZ5PaEbpMAsFB5AZHMEO178mhC3EsybGWz+UxBPh06PCSh5ztVN3R3223gwNbsISrLahroTvK5cEfq/0BUr6FAFyoPvVua07lFl1Z4o8UBHpiXjpowEXrILzgpOQZKgfuk84Z7U5gA7SnJYkg+l1u5Stg4sFgYIt7t6cj9e5EWlDf6+HMKXy1U7Dtmep7c+k8tPLvFDtBbdJxwQ0h73SEWTtW0H3IyidObHUWDDtUMeU1d9JBX+WWQxW5B21YPCaDLmpmnFHhVtbFPp5zimlCxGuWj6qKy3PgLnft0+U/qOXHP3CUnGDZUwBVNqKUm6bXDK7jxfHgYwzXQlDA776WB3hy9kob2k1Y5zdlgnBIAVdY+L8I2H8NIc5d6H5T7d+zzJEKmt//+dRsDsYnbW3SUxLLmTVnUkYlR01ZAx+2n/Z6kyoMi9xSqnC7I8rc8BD3ysbRp0o5oXLiYAlNH5RGiGZR1QSAA2Cx5A+bLT0HtkGyU9ufQHOihxT7o2fiUIn1psAXMRdonRdNJLmumHdYHCwtPwkCQw2s/fXY77F97JODhY2SVnL4LBXWPU1BsIqkIRJPmTyEhtN+pjx13svjpPHcuGOO+ortgqJQ/Ad+Y0y8kp4BONFvonab/T2HcfFuq1CYJsmytCW17btstoKuBw2/r1ZFXhMxwUXFRkA0lqgaaBU9Qc57W5f5h/SsrT/SMO9Re4vM8TsU+XmLrXLOF6NNu5Hds66hq2ypZGzAsfc096Uzinxb942hYRtUI5EamYgEb0XsRUxb45TpG2zN8GDG3jysUbxSa4quoZoTWS3TGDHqEF1VLRbOY9eeGhsWXN/+ivu2gcjkIirWRDxLUdmnpu+BGP3KzmzBIcPFwQerBHTYzbbynwzBdgitMAmTuCOwqAF9CZPgN/i/MJrulNpBYysNd5NWvp7uY6HM7aUv/Dry0HeL3Jl2ORcqhVhguEW/bn4ae5w5Kr9+YYXkO/WmIHv6TbkFHvBUHjgP1hPgHHrRAtAZNrmuoiHUrDGAvcLhGVCv9Fc045zyyDNXsNXxxM5dFYrWwZ5wlxAP7XHvwgii6jcXXXIbaFigZGBtfOnYoBG/Z/M035KwYwlFVBEyGj0zxjjb4RTlcp6mgo6N+rGe4o2gbpYBwL4GA9IxyaOQEHCF1eYvQbyZ6wui+pQ5pK5cF0NAymaxXk6krBDlw1q7KjDp3KBxTFiwZEV6icqdxpon5o1MjAXP8urDvU0cIrmXtua9HdB/O9ACdMTwZUwo+MbZ4h/pxCjsWjZIA2P/PMR1SqvMjgCzU2y9YKGqWLUsXkAd2Nuskj4bPHeo3NbCG3y057zcFb327+mO9/AsgInCnuksJ23ERRL8TZdMKUJBzSiCAoyuhImJQnkCIzHZfKVYihzyZMxreB115yXkYSgngJZKc+0BhXw+oGa5LP5ZecdB17fMSZ6hk8AVRPJRWx2g8z0hyWug3rPM6EHsy6c9aSRrv7Z+cHCPD6NA/D5r/KdSeiR8OP96c4g+xFB6lpLSmSK1xapyw0SB5WhhyVGg/z97+8FJMFm/OiJ89NHuisoFUfsghPjtyYxmnSw9A/k2NTEjSfVan9Wc9h/jdc3E31QtIUmCbfKNMcsLjfuceTvhlYil8i5kGVBLBYBNiU5Y5y0yroBpa/zSOIwIXbrc4iC3PrdanNOP2cNW6Msq4h4zRxynrV7UT94Uwm8T8iRiQ/IFm9KKCsseJgM5svn3e5RbIyXOT6j7fyHMMAX1x0++bbvIJ2gO9iRiBFDg4DkFRcHXBC5Zv/okVjMao4a3dFPaRc4i5M6LalBs2ziFrSpLwhQg0ifsYsOOLDXTvZ07c0lfsGIUCFwAQKD4A22C47D0EgG0nmdUb0D0W8LZQ4xbp4xe+Ewm8uHDvWYMv37A+UjrUNwmbqopoTeXpIOQ/qQAAWbF7d3OKt70xMwdp83yTI0YT8QjcZ1LNrhcVkbX/D/gVBDku6zTHTYnBK2yptt9ja4uLRY6IEjbh1VZKgsV4hIaLN8kZ9skFK920r74XdLyzz7BWO8OjlGUkthEIm7v73HO3Zsmad+QVYGr58WdOw8PCVIBF+Qbo3tdaJN3j43ky3pMpcxclT8unJdvbY4djNDgTCVEXQAEROMiF5ErXktGk9oI5kMMYq/zfPM6rRAGa5XHgvwDFGCv/5k6exJYgH/zeV5YXAAFiWCQ9N3jADIJswOGY8ks0SweEzEL4RFTgUJvPABmA1N0N/75kqpWeyx/CzDIEW1C6CeXaPVVIYCTF7n3EYnNW0xJoo8UD+twcdSgMLNbHVoB9E+u7U7xsYfnwAVKZI62TYeBqeenx3nquY7fPSHm7xWgEwFTdUae+pZUMni0uOBoOOhTvFvCsIbwOIdAu53KILN4wGXEu0Vax9yS2rttgV4g/K8JuPLpa8dg54t8OJf2Omjev+uUqwFCINGHXkMffeM6OpBf3RB2ZUlbG/l44OtGhxuy86/HsSOjhf+BofBrJNLowdepqMbcicWQ3+pJM915YVCXF6De+A5C69qi3W5Zi0MWRQXUgm3CyQvrxHIBRVZ/DMCCZDRYCXwO6104mBEgwjPg0BskZndft6XOPcJ+EmmB1p6Pi5LS19XKd2aB+zWUt153mu7vWdrwF7GdGRt+DoHM23n8Hj1H2WtXs9dL1tfE3nJC30lj6ZHaF7kqH0OPpJFLEb7tDzw5xkIOxL/zkyNzlz9mL/pqKL9v0X9py1kITCQ7ej5vKiETBovk1JCI9ZFA8Euz5eFdHbibdDWpMMIs4h1zkAJhQxohHUVpO6mDQYvhKL1QMh99AAA=';
+function lookSky(){
+ present(()=>{
+   say('It’s a nebula, a giant cloud of gas and dust. New stars are being born inside it.',[leave]);
+   const view=new Image();
+   view.src=nebulaView;
+   view.alt='A glowing green cloud in space. Bright new stars shine inside it.';
+   view.className='skyView';
+   $('actions').prepend(view);
+ });
+}
 function lookHome(){
  present(()=>{
    say('Home. You could cover your whole town with the tip of your finger. Everyone you know is down there. That’s why you’re here, looking for a new home for them all.',[leave]);
@@ -29750,7 +29863,7 @@ function definition(){
      if(item)Object.assign(spot,{item,label:labels[item],empty:'Empty.'});
      if(key==='fridge'||key==='lost')Object.assign(spot,{movable:true,picture:item});
      if(key==='jo')spot.recipient={name:'Jo',sprite:'pilot',base:[530,250],hand:[524,200],ratio:1,accepts:['keepsake']};
-     if(key==='kit')spot.recipient={name:'Kit',sprite:'cadet',base:[130,250],hand:[140,200],ratio:1,accepts:['mustard']};
+     if(key==='kit')spot.recipient={name:'Leo',sprite:'cadet',base:[130,250],hand:[140,200],ratio:1,accepts:['mustard']};
      return spot;
    });
    rooms[id]={name,start:{x:310,y:400},floor:[[0,0],[620,0],[620,510],[0,510]],depth:{yBack:0,yFront:510,hBack:50,hFront:60},blocks:[],furniture:[],spots};
@@ -30042,18 +30155,18 @@ function bag(){
 $('bag').onclick=bag;
 function choose(k){invOpen('kis:'+k)}
 function give(id,k){
- say(id==='jo'?'Jo looks at the card. “My moon card! I’ve been looking everywhere for it.”':'Share the mustard with Kit?');
+ say(id==='jo'?'Jo looks at the card. “My moon card! I’ve been looking everywhere for it.”':'Share the mustard with Leo?');
  const choice=world.propose(k,id,'give','to');
  if(choice.error)return say(choice.error);
  button(id==='jo'?'Give it back':'Share',()=>{
    if(!choice.commit())return idle();
    if(id==='kit'){
      s.shared=true;
-     if(s.unwrapped){show();return say(s.heardLunch?'Kit grins. “You remembered! I’ll save half of my sandwich for you.”':'“How did you know I love mustard? I’ll save half of my sandwich for you.”')}
+     if(s.unwrapped){show();return say(s.heardLunch?'Leo grins. “You remembered! I’ll save half of my sandwich for you.”':'“How did you know I love mustard? I’ll save half of my sandwich for you.”')}
      s.unwrapped=true;show();
-     say('Kit unties the bag. “Thanks for the mustard! Would you like the string? I’m finished with it.”',[
+     say('Leo unties the bag. “Thanks for the mustard! Would you like the string? I’m finished with it.”',[
        ['Take',()=>{world.take('parcel');show();say('You put the string in your bag.')}],
-       ['Leave',()=>say('Kit leaves the string by the sandwich.')]]);
+       ['Leave',()=>say('Leo leaves the string by the sandwich.')]]);
    }else{
      show();say('“It’s my favourite. Thank you for bringing it back.”',[['Tell me about it',memory],['See you',idle]]);
    }
@@ -30143,18 +30256,18 @@ function touch(id){
  case 'print':return oldPhoto();
  case 'photo':
    s.aerial=true;save();
-   say('The photo is on its side. Kit wrote “Trees?” on the back.',[['Rotate the photo',()=>{say('From high above, the island looks like a bent finger. What could that green patch be?');picture(art('photo',s))}],leave]);
+   say('The photo is on its side. Leo wrote “Trees?” on the back.',[['Rotate the photo',()=>{say('From high above, the island looks like a bent finger. What could that green patch be?');picture(art('photo',s))}],leave]);
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
  case 'kit':{
    const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. I wish I could see it from the shore.”',[leave])]]:[];
    if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,leave]);
-   const sketch=s.snackSeat?'Kit points to the seat you suggested. “I hope my lunch likes flying!”':
-     s.unwrapped?'Kit smooths out the drawing on the paper beside the sandwich.':'Kit draws a wing on a little ship on the lunch bag. “I think I forgot something.”';
+   const sketch=s.snackSeat?'Leo points to the seat you suggested. “I hope my lunch likes flying!”':
+     s.unwrapped?'Leo smooths out the drawing on the paper beside the sandwich.':'Leo draws a wing on a little ship on the lunch bag. “I think I forgot something.”';
    return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,leave]);
  }
  case 'parcel':
-   if(s.unwrapped)return s.taken.string?say(s.shared?'Kit has saved the other half of the sandwich for you.':'Kit’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Kit left the blue string beside the sandwich. You could take it with you.');
-   return say('A blue string holds Kit’s lunch bag shut. Someone drew a little ship on the paper.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
+   if(s.unwrapped)return s.taken.string?say(s.shared?'Leo has saved the other half of the sandwich for you.':'Leo’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Leo left the blue string beside the sandwich. You could take it with you.');
+   return say('A blue string holds Leo’s lunch bag shut. Someone drew a little ship on the paper.',[['What’s inside?',lunch],['Ask about the knot',knot],leave]);
  case 'sample':return fieldReport();
  case 'grate':return s.up?offer(id,'A key card with a steel clip rests on the bars.'):say('Just under the bars, a steel clip holds a plastic card.');
  case 'well':return s.raised?offer(id,'A steel key lies on the edge. A tiny cup is cut into it.'):say('A little key shines at the bottom. Your hand can’t reach it.',[['Look closer',()=>say('It’s a long way down. There’s a tiny cup on the key.')],leave]);
@@ -30180,14 +30293,14 @@ function touch(id){
  }
  }
 }
-function lunch(){s.heardLunch=true;save();say('Kit says, “This is my third cheese sandwich this week. I wish I had some mustard to put on it.”',[['Can I see your drawing?',drawing],leave])}
+function lunch(){s.heardLunch=true;save();say('Leo says, “This is my third cheese sandwich this week. I wish I had some mustard to put on it.”',[['Can I see your drawing?',drawing],leave])}
 function knot(){
- say('Kit says, “I tied a knot I can open with one hand. All I have to do is pull this loop.”',[
-   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Kit pulls the loop and the bag opens. “Sure, you can keep the string.”')}],leave]);
+ say('Leo says, “I tied a knot I can open with one hand. All I have to do is pull this loop.”',[
+   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Leo pulls the loop and the bag opens. “Sure, you can keep the string.”')}],leave]);
 }
 function drawing(){
  const snack=path('M38 64L49 52L62 64Z',sun,red,2)+path('M38 69H62','none',red,3);
- say(s.snackSeat?'“Your idea! Now my sandwich has its own seat. I hope it likes flying.”':'Kit shows you the drawing. “I gave my ship two wings and one seat. What else does it need?”',
+ say(s.snackSeat?'“Your idea! Now my sandwich has its own seat. I hope it likes flying.”':'Leo shows you the drawing. “I gave my ship two wings and one seat. What else does it need?”',
    s.snackSeat?[leave]:[['A seat for your lunch!',()=>{s.snackSeat=true;save();drawing()}],leave]);
  picture(rect(1,2,98,96,paper)+path('M36 72L8 83L12 61L35 47M64 72L92 83L88 61L65 47M35 78Q26 36 50 10Q74 36 65 78Z','none',blue,3)+circle(50,35,8,'none',blue,3)+(s.snackSeat?snack:''));
 }
@@ -30418,7 +30531,7 @@ const layout={
 const decor={
  dock:['#247e98','docking','Talk to Jo by the back door about pilot training.'],
  mess:['#b86036','galley','Bea keeps a mug here for every pilot.'],
- survey:['#157f75','observatory','Kit is on a lunch break. Sal left a jar here and is calling from Navigation Bay.'],
+ survey:['#157f75','observatory','Leo is on a lunch break. Sal left a jar here and is calling from Navigation Bay.'],
  launch:['#385ab9','control','Nia wants to know when you’ll hold your fire. Try the practice cannons by the desk.'],
  nav:['#48479b','map','Pilots plan routes here. The lift carries supplies to Power.'],
  shield:['#1f759c','power','The crew needs to switch off part of a shield. Can you keep the ship safe?'],
@@ -30494,6 +30607,7 @@ function floorPlan(){
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1187,209,1326,529];p.words=['pilot']}
+     if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='hop')p.words=['scout','flight map','star','scout’s map'];
      if(key==='fuel')p.words=['gauge','fuel','fuel calculation'];
@@ -30875,7 +30989,7 @@ function drawFurniture(id,host) {
  drawPipProps(id,place);
  if(id==='launch')trainingScreen(place);
  drawLoose(id,place);
- if(id==='mess')return breakfastArt(place);
+ if(id==='mess'){nameTag(host,'Bea',731,166);return breakfastArt(place)}
  drawFittings(id,place,host);
  if(roomArt.sizes && id==='survey'){
    place('survey-counter',668,350,530,106,445,
@@ -30905,6 +31019,7 @@ function drawFurniture(id,host) {
    if(key==='racks')symbol=rackFace();
    if(roomArt.sizes && id==='survey' && ['parcel','sample','kit'].includes(key)){
      const person=key==='kit';
+     if(person)nameTag(host,'Leo',x+w/2,y-6);
      place(key,x,y,w,h,person?y+h:449,
        '<ellipse cx="50" cy="98" rx="'+(person?31:46)+'" ry="4" fill="#10233d" opacity=".38"/>'+symbol);
      continue;
@@ -30913,12 +31028,7 @@ function drawFurniture(id,host) {
      if(key==='calib'){drawCradle(place,x,y,w,h);continue}
      if(key==='jo'){
        place('rescue_monitor',1336,254,264,194,448,rescueMonitor());
-       const name=host.kisJo=document.createElement('div');
-       name.className='fixture rm-mate';
-       name.dataset.prop='jo-name';
-       name.textContent='Jo';
-       name.style.cssText='left:1260px;top:284px';
-       host.append(name);
+       nameTag(host,'Jo',1260,284);
      }
      if(key==='jo'&&roomArt.sizes){place('jo',x,y,w,h,y+h,'<ellipse cx="50" cy="99" rx="42" ry="4" fill="#061629" opacity=".55"/>'+stamp('A5_1',0,0,100,100,w/h));continue}
      if(key==='jo'){drawPilot(place,x,y,w,h);continue}
@@ -31028,13 +31138,13 @@ cast.nav={name:'Sal',look:7,x:933,
    if(s.report==='I see green dots.')return '“I’m drawing the green dots you saw. I wonder if they move on their own.”';
    if(s.report==='Are there trees?')return '“Remember those trees you asked about? I’m drawing them on my map.”';
    if(s.report==='Can we test another spot?')return '“I marked the far shore on my map. Thanks for the idea!”';
-   if(s.kisQuestion==='hill')return '“Remember the hill you asked about? I left two photos in the Survey Room.”';
+   if(s.kisQuestion==='hill')return '“Remember the hill you asked about? I left two photos in the Observatory.”';
    if(s.kisQuestion==='water')return '“You asked about the water. I brought some home in a jar.”';
    return s.kisSalVisit?'“I’m checking my island map. I want to know more about the water in my jar.”':'“I brought a little of the island home.”';
  },
  get answers(){return [
-   (s.kisSalVisit||s.report||s.kisQuestion==='water')?['Where did you get the water?', '“I filled the jar at one spot by the shore. The jar is on the table in the Survey Room.”']:
-     ['What did you bring back?', '“I brought back a jar of water. It’s on the table in the Survey Room. Try tilting it!”'],
+   (s.kisSalVisit||s.report||s.kisQuestion==='water')?['Where did you get the water?', '“I filled the jar at one spot by the shore. The jar is on the table in the Observatory.”']:
+     ['What did you bring back?', '“I brought back a jar of water. It’s on the table in the Observatory. Try tilting it!”'],
    ['Why are your boots muddy?', '“I walked up the hill to get a better look. I even got mud on a photo!”']
  ]}
 };
@@ -31217,7 +31327,7 @@ function meetJo(showCheck=true){
    ['Back',meetJo],leave])];
  const lesson=['How can I fly my ship?',()=>say('“You need five parts to fly. Finish three tasks to earn each part.”',[
    ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
-   ['How do I earn an engine?',()=>say(engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in Survey. Those are your three tasks.”',[['Back',meetJo],leave])],
+   ['How do I earn an engine?',()=>say(engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in the Observatory. Those are your three tasks.”',[['Back',meetJo],leave])],
    ['What about my shield?',()=>say(joShieldAnswer(),[
      ...(!S.done.calib&&!rescueStarted()?[['How can I help?',offerRescue]]:[]),['Back',meetJo],leave])],
    ['Back',meetJo],leave])];
@@ -32551,39 +32661,39 @@ function inspectHeat(){
    },true],leave]);
 }
 
-// The Survey Room screen shows a practice trip. No real craft is launched.
+// The Observatory screen shows a practice trip. No real craft is launched.
 let starView;
-const trip=s.starTrip=GMQRoutes.restore(s.starTrip)||GMQRoutes.fresh();
+const trip=s.starTrip=GMQRoutes.upgrade(GMQRoutes.restore(s.starTrip))||GMQRoutes.fresh();
 function skyScreen(){
- const lit=trip.log.length,star=(x,y,k,n)=>'<g transform="translate('+x+' '+y+') scale('+k*.765+' '+k+')">'+routeSky().star(n)+'</g>';
+ const lit=trip.log.length,flights=trip.maps.length,star=(x,y,k,n)=>'<g transform="translate('+x+' '+y+') scale('+k*.765+' '+k+')">'+routeSky().star(n)+'</g>';
  return many(13,i=>circle(11+17*i%79,12+29*i%50,.8,'#a4c3e0','none'))+
-   path('M15 49L38 27L63 47L85 24','none',lit===3?ice:'#83a3ce',1.7)+
+   path('M15 49L38 27L63 47L85 24','none',trip.log.length===flights?ice:'#83a3ce',1.7)+
    star(38,27,.36,5)+star(63,47,.33,10)+
-   '<image href="'+roomArt.dockShip+'" preserveAspectRatio="none" x="'+(lit===3?68:9)+'" y="'+(lit===3?14:41)+'" width="22" height="13.9"/>'+
-   many(3,i=>rect(29+i*15,62.5,11,4.5,i<lit?ice:'#0d2039',2,'#5f7f9e',.7));
+   '<image href="'+roomArt.dockShip+'" preserveAspectRatio="none" x="'+(lit===flights?68:9)+'" y="'+(lit===flights?14:41)+'" width="22" height="13.9"/>'+
+   many(flights,i=>rect(flights===5?18+i*13:29+i*15,62.5,flights===5?10:11,4.5,i<lit?ice:'#0d2039',2,'#5f7f9e',.7));
 }
 function starFace(){
- const lit=trip.log.length;
+ const lit=trip.log.length,flights=trip.maps.length;
  return rect(0,0,100,100,'#294865',9,'#a6c3d5',3)+rect(6,7,88,73,'#081933',5)+
    many(13,i=>circle(11+17*i%79,13+29*i%57,1,'#a4c3e0','none'))+
-   path('M10 51L36 28L64 52L87 27','none',lit===3?ice:'#83a3ce',2)+
+   path('M10 51L36 28L64 52L87 27','none',trip.log.length===flights?ice:'#83a3ce',2)+
    at(36,28,.34,routeSky().star(5))+at(64,52,.31,routeSky().star(10))+
-   '<image href="'+roomArt.dockShip+'" x="'+(lit===3?66:3)+'" y="'+(lit===3?16:44)+'" width="29" height="15"/>'+
-   many(3,i=>rect(17+i*24,86,18,7,i<lit?ice:'#0d2039',3));
+   '<image href="'+roomArt.dockShip+'" x="'+(lit===flights?66:3)+'" y="'+(lit===flights?16:44)+'" width="29" height="15"/>'+
+   many(flights,i=>rect(flights===5?10+i*16.5:17+i*24,86,flights===5?13:18,7,i<lit?ice:'#0d2039',3));
 }
 // A cadet who already earned this card can fly a separate practice trip.
 // Retain the first log, including any unfinished optional total.
-if(s.starPractice&&!GMQRoutes.restore(s.starPractice))delete s.starPractice;
+if(s.starPractice){s.starPractice=GMQRoutes.upgrade(GMQRoutes.restore(s.starPractice));if(!s.starPractice)delete s.starPractice}
 function inspectStars(){
  const done=!!S.done.starmap;
  const practice=s.starPractice;
- const continuing=done&&practice&&practice.log.length<3;
+ const continuing=done&&practice&&!GMQRoutes.flown(practice);
  const started=!done&&(trip.tries.length||trip.answers[0][0]);
  const open=(d,extra)=>{
    say('Star Map');
    starView=mountStarMap($('actions'),d,roomArt.dockShip,()=>{
      save();
-     if(!extra&&d.log.length===3&&!S.done.starmap)creditEngine();
+     if(!extra&&GMQRoutes.flown(d)&&!S.done.starmap)creditEngine();
      drawFurniture('survey',host.engine.roomEls.ks_survey);
    },extra||done?undefined:()=>engineCourse.count());
  };
@@ -32595,13 +32705,13 @@ function inspectStars(){
  const label=done?(continuing?'Continue practice':'Fly again'):(started?'Keep flying':'Try a flight');
  const options=[[label,launch,true]];
  if(done){
-   if(trip.log.length===3)options.push([trip.phase==='home'?'See my flight log':'See my landing',()=>open(trip,false)]);
-   if(practice?.log.length===3)options.push(['See practice results',()=>open(practice,true)]);
+   if(GMQRoutes.flown(trip))options.push([trip.phase==='home'?'See my flight log':'See my landing',()=>open(trip,false)]);
+   if(practice&&GMQRoutes.flown(practice))options.push(['See practice results',()=>open(practice,true)]);
  }
  const idea=s.pipIdea==='sum'?'You do the sums. I’ll watch the gauge.':s.pipIdea==='gauge'?'You watch the gauge. Predict the heat first.':'Each star adds heat to the engine.';
  const message=continuing?'Pip calls on the radio. “I saved your practice flight. Let’s pick up where we left off.”':
    done?'Pip calls on the radio. “'+idea+' Want to fly again? The limit is 40 heat points.”':
-   'Pip calls on the radio. “'+idea+' Let’s test the cooling pipes on three practice flights. Stay at 40 heat points or less.”';
+   'Pip calls on the radio. “'+idea+' Let’s test the cooling pipes on five practice flights. Stay at 40 heat points or less.”';
  say(message,[...options,['Talk to Pip',()=>{
    // Leave the paper-story button wrapper idle while Pip uses the reading card.
    idle();pipFlight(()=>present(launch),true);
@@ -33581,7 +33691,7 @@ const engineJobs={
    why:'For matching every plug to a socket in Engine Bay.'},
  species:{what:'Heat Scan',oldTitle:'Alien Species',room:'Engine Bay',skill:'Make a bar graph and compare two quantities',
    why:'For finding the hottest pipe and cooling the engine in Engine Bay.'},
- starmap:{what:'Star Map',room:'Survey Room',skill:'Predict engine heat and choose a safe route',
+ starmap:{what:'Star Map',room:'Observatory',skill:'Predict engine heat and choose a safe route',
    previousWhy:'For keeping the engine cool on all three Star Map flights in the Survey Room.',
    why:'For predicting the heat near stars and flying home safely.'}
 };
@@ -33597,10 +33707,10 @@ function engineEvidence(id,d){
    details={bars:d.bars.slice(),comparedPipe:d.other,difference:attempts.at(-1)?.value};
  }else{
    attempts=d.tries;
-   const over=attempts.filter(a=>a.result==='over'&&a.water===d.maps[a.leg][a.path].reduce((x,y)=>x+y,0)).length;
+   const over=attempts.filter(a=>a.result==='over'&&a.water===(a.total??d.maps[a.leg][a.path].reduce((x,y)=>x+y,0))).length;
    details={flights:d.log.length,paths:d.log.slice(),overLimitWithCorrectSum:over};
  }
- const misses=attempts.length-(id==='core'?1:3);
+ const misses=id==='starmap'?attempts.filter(a=>a.result!=='land').length:attempts.length-(id==='core'?1:3);
  const help=attempts.some(t=>t.helped);
  return {...details,tries:attempts.length,misses,help};
 }
@@ -33999,7 +34109,7 @@ function ammoClue(){
  return 'The ammo is packed. Tap the target wall on the right to power both cannons.';
 }
 function creditEngine(){
- return engineCourse.credit({core:plugs.lit,species:GMQHeat.cool(scan),starmap:trip.log.length===3},
+ return engineCourse.credit({core:plugs.lit,species:GMQHeat.cool(scan),starmap:GMQRoutes.flown(trip)},
     {core:plugs,species:scan,starmap:trip});
 }
 function creditShield(){
@@ -34033,10 +34143,10 @@ function engineClue(){
    'Find the panel with shapes in Engine Bay. Fit the plugs to turn on the test light.';
  if(!S.done.species)return here?'Check the pipes on the right. How much water will cool them?':
    'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
- if(here)return 'Test the engine near stars. Go right through the Dining Hall to the Star Map in the Survey Room.';
- if(s.room==='mess')return 'Go right to the Survey Room. Tap the Star Map beside the jar.';
+ if(here)return 'Test the engine near stars. Go right through the Dining Hall to the Star Map in the Observatory.';
+ if(s.room==='mess')return 'Go right to the Observatory. Tap the Star Map beside the jar.';
  if(s.room==='survey')return 'Pip is in Engine Bay. Tap the Star Map beside the jar to talk by radio.';
- return 'Try the Star Map in the Survey Room to test the engine in flight.';
+ return 'Try the Star Map in the Observatory to test the engine in flight.';
 }
 function missionText(){
  const shield=shieldCourse.count(),engine=engineCourse.count();
@@ -34248,10 +34358,10 @@ function pipLine(text,options){
  tSay('Pip says, “'+text+'”',[...options,['Leave',()=>{}]]);
 }
 function flightHome(){
- const d=s.starPractice?.log.length===3?s.starPractice:trip;
- if(d.log.length!==3)return 'You got home safely. You can spot a safe path through the stars!';
- const heat=GMQRoutes.cost(d)[2];
- const path=d.log[2]?'B':'A';
+ const d=s.starPractice&&GMQRoutes.flown(s.starPractice)?s.starPractice:trip;
+ if(!GMQRoutes.flown(d))return 'You got home safely. You can spot a safe path through the stars!';
+ const heat=GMQRoutes.cost(d).at(-1);
+ const path=d.log.at(-1)?'B':'A';
  return 'Path '+path+' got you home with '+heat+' heat points. '+
    (heat===40?'Right on the limit!':'You stayed below 40!');
 }
@@ -34259,11 +34369,11 @@ function pipFlight(back,atMap=false){
  const ready=S.done.core&&S.done.species;
  const replay=S.done.starmap;
  const current=replay?s.starPractice:trip;
- const resumed=current&&current.log.length<3&&(current.tries.length||current.answers[0][0]);
- const where=()=>pipLine('I’ll stay in Engine Bay. Go right through the Dining Hall to the Survey Room. Tap the Star Map beside the jar to call me.',[
+ const resumed=current&&!GMQRoutes.flown(current)&&(current.tries.length||current.answers[0][0]);
+ const where=()=>pipLine('I’ll stay in Engine Bay. Go right through the Dining Hall to the Observatory. Tap the Star Map beside the jar to call me.',[
    ['Is my ship going up?',practice],['What should I watch?',gauge],['Back',back]]);
  const go=atMap?['Open Star Map',back]:['Where’s the Star Map?',where];
- const practice=()=>pipLine('Your ship stays at the dock. The Star Map lets us try three flights on a screen. Even if we get too hot, we’re safe.',[
+ const practice=()=>pipLine('Your ship stays at the dock. The Star Map lets us try five flights on a screen. Even if we get too hot, we’re safe.',[
    ['What makes it hot?',stars],['What if I get stuck?',mistake],go]);
  const stars=()=>pipLine('Each star adds heat as you fly past. A blue giant adds 25 points. A little red star adds just 1.',[
    ['So fewer stars are safer?',mistake],['Can I see the heat?',gauge],go]);
@@ -34284,18 +34394,18 @@ function pipFlight(back,atMap=false){
      go,['What’s the limit?',gauge],...(atMap?[]:[['Talk about something else',back]])]);
  }
  if(resumed){
-   const next=current.log.length===2?'Now find a safe path home.':'Let’s try the flight to the telescope.';
+   const at=current.log.length,next=at===4?'Now find a safe path home.':'Let’s try the flight to the '+GMQRoutes.portName(current,at).toLowerCase()+'.';
    return pipLine(current.log.length?'I saved your flight log. '+next:'Your practice flight is still on the Star Map. Want to try it together?',[
      ['Remind me about the heat.',gauge],['Did you ever get stuck?',mistake],go,...(atMap?[]:[['Back',back]])]);
  }
- const opener=atMap?'Let’s try three flights on this screen. Near stars the engine heats up. Think the pipes can handle it?':replay?'Want to fly the Star Map again? Picture us flying close to a star. What happens to the engine?':
-   ready?'The pipes are cool here. Let’s try three practice flights on the Star Map. Can the pipes handle the heat near stars?':
+ const opener=atMap?'Let’s try five flights on this screen. Near stars the engine heats up. Think the pipes can handle it?':replay?'Want to fly the Star Map again? Picture us flying close to a star. What happens to the engine?':
+   ready?'The pipes are cool here. Let’s try five practice flights on the Star Map. Can the pipes handle the heat near stars?':
    'I’m testing an engine on the Star Map. Flying past stars heats it up. Think the pipes can handle it?';
  pipLine(opener,[
    ['The pipes will keep it cool.',()=>pipLine('That’s what I thought! Then I took a shortcut past two blue giants. My heat alarm went off.',[
      ['Were the pipes broken?',()=>plan('No, they were working! Even good pipes can’t keep up above 40 heat points.')],
      ['How hot was it?',()=>plan('Each giant added 25 points. That made 50. Our limit is 40!')],go])],
-   ['It might get too hot.',()=>pipLine('That’s what worries me. Help me test three flights on the Star Map. Which stars should we watch?',[
+   ['It might get too hot.',()=>pipLine('That’s what worries me. Help me test five flights on the Star Map. Which stars should we watch?',[
      ['The big blue ones?',()=>plan('Good eye! One blue giant adds 25 points. Above 40 we’re in trouble.')],
      ['Do they all add heat?',stars],go])],
    go,...(atMap?[]:[['Ask about something else',back]])]);
@@ -34307,7 +34417,7 @@ function visitPip(answers){
  if(engineCourse.count()===3&&!a.added){
    const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
    return tSay('Pip says, “'+(a.choice?'I saved your Engine Core for you.':
-     (S.kisLastPart==='Engine Core'&&trip.log.length===3?flightHome()+' ':'')+'Three jobs done! You earned your Engine Core!')+'”',[
+     (S.kisLastPart==='Engine Core'&&GMQRoutes.flown(trip)?flightHome()+' ':'')+'Three jobs done! You earned your Engine Core!')+'”',[
      [a.choice?'See my engine':'Choose my engine',choose,true],
      ...(pipHasCard()?[]:[[held('pippass')?'I found your key card':s.pipAsked?'About your key card…':'Need a hand?',()=>visitPipLocker(answers,true)]]),
      ['About the Star Map…',()=>pipFlight(chat)],['Talk to Pip',chat],['Leave',()=>{}]]);
@@ -35287,7 +35397,7 @@ function present(fn){
 }
 function grille(){
  const up=s.room==='store';
- if(s.passage)return say(up?'The ladder leads up to the Survey Room.':'The ladder leads down to the Old Store.',[
+ if(s.passage)return say(up?'The ladder leads up to the Observatory.':'The ladder leads down to the Old Store.',[
    [up?'Climb up':'Climb down',()=>goThere(s.room+'_grille')],leave]);
  if(!up)return;
  say('A scrap of paper flaps beside a yellow handle.',[
@@ -35466,7 +35576,7 @@ const connection={
    if(selected&&findProps[p.id]){
      const k=selected;clearPick();present(()=>use(k,p.id));return true;
    }
-   if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id]||p.id==='earth'||p.id==='skyline')){
+   if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id]||p.id==='earth'||p.id==='skyline'||p.id==='nebula')){
      const tool=selected;
      selected=null;clearPick();
      tSay(tool==='wrench'?wrenchReply(p.id):'You put it back in your bag.');
@@ -35645,6 +35755,7 @@ function openOldChest(){
 }
 function objectChoices(id){
  if(findProps[id])return findOptions(id);
+ if(id==='nebula')return ['This is the Observatory, a room for watching the sky. A green cloud glows far beyond the glass.',{'Look closer':lookSky}];
  if(id==='earth'||id==='skyline')return ['That blue curve beyond the glass is Earth. You can see the clouds from here.',{'Look closer':lookHome}];
  if(Object.hasOwn(stock,id)||id==='pushed')return supplyOptions(id);
  if(Object.hasOwn(belongings,id)&&!s.taken[id])return collectOptions(id);
