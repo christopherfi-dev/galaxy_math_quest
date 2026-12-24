@@ -10,7 +10,7 @@ FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 
 # Work Marc hasn't been sent yet. Only a scratch build may hold it.
-NEXT = ("doorways", "launchbay")
+NEXT = ("launchbay",)
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -25,16 +25,13 @@ def build(target, omit=(), extra=()):
         art[marker] = html[start:end]
         html = html[:start] + marker + html[end:]
 
-    if "doorways" in extra:
-        doorways.straighten(art)
-        survey.ROOM = doorways.ART / "H1.webp"
+    doorways.straighten(art)
+    survey.ROOM = doorways.ART / "H1.webp"
     for name in ("roomfix", "discoveries", "survey", "loose", "nametags", "flights", "observatory", "window", "leo", "heatcard", "goodbye", "jar", "experiment", "classmates"):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
-    for name in extra:
-        if name == "doorways":
-            continue
+    for name in ("looks", "photowords", *extra):
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1

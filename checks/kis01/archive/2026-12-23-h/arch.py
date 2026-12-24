@@ -9,9 +9,10 @@ from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage, spatial
 
 # (from, to) in the 2000 x 1125 room, for a doorway on the left wall.
-MOVE = [((137, 379), (131, 346)), ((111, 470), (109, 402)), ((178, 859), (120, 933)),   # post, outer edge
+MOVE = [((137, 379), (131, 346)), ((111, 470), (109, 402)), ((178, 859), (120, 929)),   # post, outer edge
         ((174, 403), (168, 374)), ((153, 478), (149, 428)), ((206, 825), (151, 896))]   # post, inner edge
 KEEP = [(334, 235), (373, 280), (403, 568), (384, 595), (318, 288), (345, 584), (330, 440)]
+FLOOR = [((214, 832), (159, 903)), ((392, 602), (392, 602))]     # a little floor beside the sill
 
 
 def straighten(picture, sides="left"):
@@ -21,10 +22,11 @@ def straighten(picture, sides="left"):
     if sides == "both":
         return straighten(straighten(img), "right")
     k = img.width / 2000        # Dining Hall's painting is larger
-    old = np.array([a for a, _ in MOVE] + KEEP, float) * k
-    new = np.array([b for _, b in MOVE] + KEEP, float) * k
+    old = np.array([a for a, _ in MOVE] + KEEP + [a for a, _ in FLOOR], float) * k
+    new = np.array([b for _, b in MOVE] + KEEP + [b for _, b in FLOOR], float) * k
     kept = new[len(MOVE):]
-    outline = np.array([new[i] for i in (0, 1, 2, 5)] + [kept[i] for i in (3, 2, 1, 0)])
+    sill = np.array([1.7, 1.4]) * k         # keep the whole of the dark line under the sill
+    outline = np.array([new[i] for i in (0, 1, 2)] + [new[5] + sill, kept[3] + sill] + [kept[i] for i in (2, 1, 0)])
     x0, y0, x1, y1 = (round(v * k) for v in (60, 200, 420, 950))
     ys, xs = np.mgrid[y0:y1, x0:x1]
     at = np.stack([xs.ravel(), ys.ravel()], 1).astype(float)
@@ -44,13 +46,22 @@ def straighten(picture, sides="left"):
         return np.asarray(big.resize((x1 - x0, y1 - y0), Image.LANCZOS), float)[..., None] / 255
 
     # The old foot left a thin mark on the floor. Use the floor right beside it.
-    foot = layer(lambda d, at: d.line(at([(176 * k, 872 * k), (213 * k, 825 * k)]), fill=255, width=round(38 * k)))
+    foot = layer(lambda d, at: d.line(at([(180 * k, 867 * k), (226 * k, 808.5 * k)]), fill=255, width=round(54 * k)))
     along = data[y0 + round(6 * k):y1 + round(6 * k), x0 + round(8 * k):x1 + round(8 * k)]
     data[here] = data[here] * (1 - foot) + along * foot
+    # The old post left its shadow on the wall. Continue the clean wall beside it.
+    for y in range(round(385 * k), round(700 * k)):
+        fade = min(1, (y - 385 * k) / (25 * k), (700 * k - y) / (40 * k))
+        near = np.interp(y, [402 * k, 929 * k], [109 * k, 120 * k]) if y > 402 * k else np.interp(y, [346 * k, 402 * k], [131 * k, 109 * k])
+        a, b = round(98 * k), round(near + 2 * k)
+        clean = data[y, a - round(2 * k):a + 1].mean(0)
+        t = fade * np.clip((np.arange(a, b) - a + 1) / (3 * k), 0, 1)[:, None]
+        data[y, a:b] = data[y, a:b] * (1 - t) + clean * t
     # The moved doorway, then one dark edge like the painter's.
     inside = layer(lambda d, at: d.polygon(at(outline), fill=255)) * (tri >= 0).reshape(y1 - y0, x1 - x0, 1)
     data[here] = data[here] * (1 - inside) + moved.reshape(y1 - y0, x1 - x0, 3) * inside
     edge = layer(lambda d, at: d.line(at([(332 * k, 235 * k)] + [tuple(new[i]) for i in (0, 1, 2, 5)]), fill=255, width=round(14 * k), joint="curve"))
+    edge = edge * np.clip((322 * k - np.arange(x0, x1)) / (45 * k), 0, 1)[None, :, None]     # join the painter's own line
     data[here] = data[here] * (1 - edge) + np.array([27, 44, 68.]) * edge
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 

@@ -4,7 +4,7 @@ import base64, json
 
 ART = Path(__file__).resolve().parent.parent / "archive/2026-12-23-h/textures"
 ROOM = ART.parent / "doorways/H2.webp"
-USED = ("H2", "H4_3", "H4_4", "H4_5", "H5_5", "Door_shut", "Door_open")
+USED = ("H2", "H4_3", "H4_4", "H4_5", "H5_5", "Door_shut", "Door_open", "Shelf")
 
 
 def pictures():
@@ -24,17 +24,24 @@ def apply(html: str) -> str:
     patch("survey:'H1',", "survey:'H1',launch:'H2',")
     patch("!['mess','dock','shield','survey'].includes(id)", "!['mess','dock','shield','survey','launch'].includes(id)")
 
+    # The window looks along the runway. Marc agreed these words on 24 December.
+    patch(" plan.rooms.ks_mess.spots.push({id:'skyline',", """ plan.rooms.ks_launch.spots.push({id:'runway',name:'Window',words:['window','runway','stars'],text:'A runway beyond the glass.',
+   box:[640,84,1376,300],stand:[1000,560],face:'back'});
+ plan.rooms.ks_mess.spots.push({id:'skyline',""")
+    patch("||p.id==='skyline'||p.id==='nebula')){", "||p.id==='skyline'||p.id==='nebula'||p.id==='runway')){")
+    patch(" if(id==='nebula')return", " if(id==='runway')return ['That’s the runway. When your ship is ready, you’ll take off from here!',{}];\n if(id==='nebula')return")
+
     # The cadet walks through the middle of each painted sill.
     patch("function sill(room,dir){", """function sill(room,dir){
  if(room==='launch'&&dir==='west')return [doors.west[0],[442,680],[640,628],'left'];
- if(room==='launch'&&dir==='east')return [[1620,200,1855,896],[1580,742],[1480,610],'right'];""")
+ if(room==='launch'&&dir==='east')return [[1606,200,1855,896],[1580,742],[1480,610],'right'];""")
 
     # Each thing stands on the floor or a counter, in scale with the cadet.
     # The cadet stops beside it, so a child sees it change.
     patch(" launch:{radio:[402,219,194,202,591,550],console:[683,136,326,292,862,545],",
-          " launch:{radio:[547,246,122,121,728,548],console:[786,258,184,220,1034,552],")
+          " launch:{radio:[547,246,122,121,728,548],console:[794,326,168,201,1036,588],")
     patch("   drones:[1107,188,434,230,1324,552],door:[1642,265,235,348,1535,660]},",
-          "   drones:[1176,238,324,240,1118,560],door:[1642,265,235,348,1535,660]},")
+          "   drones:[1186,314,300,220,1112,592],door:[1642,265,235,348,1535,660]},")
     patch("""   box:[463,630,797,880],stand:[926,798],face:'left',text:'A picture on a stand.'});
  launch.blocks.push([[494,801],[774,801],[774,884],[494,884]]);
  launch.furniture.push([494,801,774,884]);""", """   box:[465,640,785,930],stand:[880,806],face:'left',text:'A picture on a stand.'});
@@ -50,22 +57,27 @@ def apply(html: str) -> str:
  const bay=plan.rooms.ks_launch,find=id=>bay.spots.find(p=>p.id===id);
  bay.floor=[[512,473],[1488,473],[1782,914],[1156,914],[1156,999],[844,999],[844,914],[218,914]];
  for(const [id,face] of [['radio','left'],['console','left'],['drones','right']])find(id).face=face;
+ // Both controls stand out on the floor, away from the wall. Walk round them.
+ for(const [l,r,b] of [[794,950,530],[1186,1486,537]]){
+   bay.blocks.push([[l,466],[r,466],[r,b],[l,b]]);
+   bay.furniture.push([l,466,r,b]);
+ }
  // Tap the painted shape of each side door. The wall beside it is not a door.
  const inside=(shape,x,y)=>shape.every(([a,b],i)=>{
    const [c,d]=shape[(i+1)%shape.length];
    return (c-a)*(y-b)>=(d-b)*(x-a);
  });
  const arch=[[48,371],[68,309],[330,168],[395,195],[412,560],[196,891],[50,833]],
-   blue=[[1625,205],[1850,325],[1850,891],[1625,602]];
+   blue=[[1625,205],[1850,325],[1850,891],[1611,586]];
  const west=find('launch_survey');
  west.box=[48,168,412,891];
  west.hit=(x,y)=>inside(arch,x,y);
  find('launch_club').hit=(x,y)=>inside(blue,x,y);
  // An older save may have boots or a dropped item where a wall, the picture
  // or the battle screen stands now. Step them out, level with where they were.
- plan.layout=8;
- bay.formerFloor=[1,2,3,4,5,6,7].flatMap(from=>{
-   const strips=[[0,0,2000,484,1000,560],[0,906,480,1125,400,880],[480,906,860,1125,820,880],
+ plan.layout=9;
+ bay.formerFloor=[1,2,3,4,5,6,7,8].flatMap(from=>{
+   const strips=[[770,440,975,552,870,585],[1160,440,1510,560,1330,592],[0,0,2000,484,1000,560],[0,906,480,1125,400,880],[480,906,860,1125,820,880],
      [1140,906,1226,1125,1150,880],[1226,906,2000,1125,1590,870],
      [480,840,770,906,440,870],[1210,808,1526,906,1176,870]];
    for(let y=484;y<906;y+=30){
@@ -79,23 +91,22 @@ def apply(html: str) -> str:
 const onGlass=(a,b,c,d,e,f,inside)=>'<g transform="matrix('+[a,b,c,d,e,f].join(' ')+')">'+inside+'</g>';
 const starShape='M0 -22L6 -8L21 -7L10 4L14 20L0 12L-14 20L-10 4L-21 -7L-6 -8Z';
 function radioShelf(place,x,y,w,h){
- // One end of the station's long counter, with its own right-hand edge.
- const part=(from,wide,to,across)=>'<svg x="'+to+'" y="0" width="'+across+'" height="106" viewBox="'+from+' 0 '+wide+' 265" preserveAspectRatio="none">'+
-   '<image width="1450" height="265" href="'+roomArt.Counter+'"/></svg>';
- place('radio-shelf',498,350,238,106,445,'<svg width="100" height="100" viewBox="0 0 238 106" preserveAspectRatio="none" overflow="visible">'+
-   '<ellipse cx="119" cy="103" rx="118" ry="5" fill="#10233d" opacity=".34"/>'+part(0,716,0,221)+part(1395,55,221,17)+'</svg>');
+ place('radio-shelf',498,350,238,106,445,'<ellipse cx="50" cy="97" rx="50" ry="5" fill="#10233d" opacity=".34"/>'+
+   '<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt.Shelf+'"/>');
  place('radio',x,y,w,h,446,'<ellipse cx="50" cy="97" rx="48" ry="4" fill="#10233d" opacity=".4"/>'+stamp('C5_2',0,0,100,100,w/h));
 }
 function flightDeskArt(place,x,y,w,h){
- place('console',x,y,w,h,y+h,'<ellipse cx="50" cy="94" rx="50" ry="7" fill="#0a2036" opacity=".38"/>'+stamp('H4_4',0,0,100,100,w/h)+
+ cornerShadow(place,'console',x,y,w,h,[[-2,80],[31,101],[100,83],[70,70]]);
+ place('console',x,y,w,h,y+h,stamp('H4_4',0,0,100,100,w/h)+
    '<svg width="100" height="100" viewBox="0 0 375 448" preserveAspectRatio="none">'+
    onGlass(1.72,-.17,.31,1.18,64,40,'<path transform="translate(50 50) scale(2 2.25)" d="'+starShape+'" fill="#ffd45f"/>')+
    '<path d="M324 212L338 210L339 217L325 219Z" fill="'+(s.scanned?ice:'#ff7050')+'"/></svg>');
 }
 function practiceCannons(place,x,y,w,h){
  const grid=s.cannon,ready=grid?.open,hit=ready&&grid.tested;
- // The control is 218 wide. Its barrels point at two targets on a post.
- place('drones',x,y,218,h,y+h,'<ellipse cx="50" cy="95" rx="51" ry="7" fill="#0a2036" opacity=".38"/>'+stamp('H4_5',0,0,100,100,218/h)+
+ // The control is 200 wide. Its barrels point at two targets on a post.
+ cornerShadow(place,'drones',x,y,200,h,[[-2,79],[45,101],[107,84],[70,70]]);
+ place('drones',x,y,200,h,y+h,stamp('H4_5',0,0,100,100,200/h)+
    '<svg width="100" height="100" viewBox="0 0 406 448" preserveAspectRatio="none">'+
    onGlass(1.78,-.26,.42,1.09,110,206,ready?
      '<path d="M27 46L46 72L76 22" stroke="#76ffe3" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none"/>':
@@ -104,7 +115,7 @@ function practiceCannons(place,x,y,w,h){
  const target=cy=>'<g transform="translate(46 '+cy+')"><ellipse cx="7" rx="25" ry="34" fill="#8a9fb4" stroke="#1d2c44" stroke-width="3"/>'+
    [['#e04a52',25,34],['#fff4dd',17.5,24],['#e04a52',10,14]].map(([c,a,b],i)=>'<ellipse rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke="#1d2c44" stroke-width="'+(i?0:3)+'"/>').join('')+
    (hit?'<path transform="scale(.95 1.3)" d="'+starShape+'" fill="#ffe374" stroke="#fe9716" stroke-width="3"/>':'')+'</g>';
- place('targets',x+218,y-14,106,h+12,y+h-2,'<svg width="100" height="100" viewBox="0 0 106 252" preserveAspectRatio="none" overflow="visible">'+
+ place('targets',x+200,y-10,100,h+6,y+h-2,'<svg width="100" height="100" viewBox="0 0 106 252" preserveAspectRatio="none" overflow="visible">'+
    '<ellipse cx="58" cy="243" rx="42" ry="9" fill="#0a2036" opacity=".4"/>'+
    '<path d="M52 36H64V236H52Z" fill="#b9c6d3" stroke="#1d2c44" stroke-width="3"/>'+
    '<path d="M28 236Q58 222 88 236V244Q58 254 28 244Z" fill="#46658f" stroke="#1d2c44" stroke-width="3"/>'+
@@ -130,7 +141,7 @@ function trainingScreen(place){""")
   '<text x="50" y="22" fill="'+gold+'" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="15">BATTLE</text>'+
   card(16,-12,'#63e4fa')+card(60,12,'#ff8e78')+
   '<path d="M54 27L43 43H50L46 56L58 38H51Z" fill="#ffdf84"/></svg>');
- place('door',1620,200,235,696,3,'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt[s.unlocked?'Door_open':'Door_shut']+'"/>');""" + html[end:]
+ place('door',1606,200,249,696,3,'<image width="100" height="100" preserveAspectRatio="none" href="'+roomArt[s.unlocked?'Door_open':'Door_shut']+'"/>');""" + html[end:]
 
     start = html.index("   const feet='<ellipse cx=\"50\" cy=\"96\" rx=\"55\" ry=\"6\"")
     end = html.index("\n }", start)
