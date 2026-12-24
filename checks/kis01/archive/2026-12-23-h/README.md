@@ -78,6 +78,8 @@ Marc said “Ok. Do it” on 24 December: fit the picture now, and keep it off h
 
 [door.py](door.py) tilts the flat H5 door onto the right wall, shut and open. Its lower corners stand on the line where the wall meets the floor.
 
+![Launch Bay before and after on an iPad](evidence/launch-ipad.jpg)
+
 | Before | Now |
 | --- | --- |
 | Flat blue drawing, two shut doors and arrows | H2 painting. The cadet walks through the open arch |
