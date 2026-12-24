@@ -26455,25 +26455,25 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
  }
  function prompt(home,land){
    if(home)return d.filled
-     ?'Pip says, “My counter says '+d.refill+' too! The pipes cleared '+d.refill+' heat points over '+(d.maps.length===5?'five':'three')+' flights.”'
-     :'Pip asks, “The pipes cooled us to 0 after each flight. How much heat did they clear in all? Let’s check my counter!”';
+     ?'Leo says, “My counter says '+d.refill+' too! The pipes cleared '+d.refill+' heat points over '+(d.maps.length===5?'five':'three')+' flights.”'
+     :'Leo asks, “The pipes cooled us to 0 after each flight. How much heat did they clear in all? Let’s check my counter!”';
    if(land){
-     if(d.leg===0)return 'Pip says, “You got it! The pipes cool the engine back to zero before the next flight.”';
-     if(d.leg===1)return d.maps.length===5?'Pip says, “I saw you take '+pathName(d.choice)+'. The next flights get close to 40. Add up both paths before you fly!”':
-       'Pip says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
-     if(!R.last(d))return 'Pip says, “'+(R.answer(d)==='40'?'Right on the limit! ':'You stayed below 40! ')+(d.leg===2?'The next one is even closer.':'One more flight and we’re home.')+'”';
+     if(d.leg===0)return 'Leo says, “You got it! The pipes cool the engine back to zero before the next flight.”';
+     if(d.leg===1)return d.maps.length===5?'Leo says, “I saw you take '+pathName(d.choice)+'. The next flights get close to 40. Add up both paths before you fly!”':
+       'Leo says, “I saw you take '+pathName(d.choice)+'. Let’s cool down to zero for the trip home.”';
+     if(!R.last(d))return 'Leo says, “'+(R.answer(d)==='40'?'Right on the limit! ':'You stayed below 40! ')+(d.leg===2?'The next one is even closer.':'One more flight and we’re home.')+'”';
      const count=engineProgress?.();
-     return 'Pip says, “You’re home on '+pathName(d.choice)+'! Let’s check my heat counter in the flight log.” Star Map complete.'+
+     return 'Leo says, “You’re home on '+pathName(d.choice)+'! Let’s check my heat counter in the flight log.” Star Map complete.'+
        (count?' Engine Core · '+count+' of 3 tasks.':'');
    }
    if(d.phase==='back'){
      const heat=R.sum(R.selected(d)),typed=Number(R.answer(d));
-     return 'Pip says, “'+(typed===heat?'You added it right, but '+heat+' is above 40. There goes the alarm!':
+     return 'Leo says, “'+(typed===heat?'You added it right, but '+heat+' is above 40. There goes the alarm!':
        heat>R.limit?'I counted '+heat+' on that path. That’s above 40. There goes the alarm!':
        'You said '+typed+', but I counted '+heat+'.')+(d.leg===2?' Let’s try Flight 3 again with new paths.”':' Let’s go back to Flight 3 and try new paths.”');
    }
    const again=R.recheck(d);
-   if(again)return 'Pip says, “'+(again.water===again.total?'You added it right, but '+again.total+' is above 40. Check the paths one more time.':'Check your math one more time.')+
+   if(again)return 'Leo says, “'+(again.water===again.total?'You added it right, but '+again.total+' is above 40. Check the paths one more time.':'Check your math one more time.')+
      ' In space, this is serious. Here is where we learn to do it right.”';
    if(d.leg===0)return 'Each star heats your engine. Add the heat points on your path.';
    if(d.leg===1)return 'Choose a path. How much heat will its stars add?';
@@ -30260,10 +30260,10 @@ function touch(id){
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
  case 'kit':{
    const island=s.aerial?[['Why did you write “Trees”?',()=>say('“That green patch looked like a forest to me. I wish I could see it from the shore.”',[leave])]]:[];
-   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,leave]);
+   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);
    const sketch=s.snackSeat?'Leo points to the seat you suggested. “I hope my lunch likes flying!”':
      s.unwrapped?'Leo smooths out the drawing on the paper beside the sandwich.':'Leo draws a wing on a little ship on the lunch bag. “I think I forgot something.”';
-   return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,leave]);
+   return say(sketch,[['What’s for lunch?',lunch],['Can I see your drawing?',drawing],...island,...(S.done.starmap?[]:[['Can we fly the Star Map?',inspectStars]]),leave]);
  }
  case 'parcel':
    if(s.unwrapped)return s.taken.string?say(s.shared?'Leo has saved the other half of the sandwich for you.':'Leo’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Leo left the blue string beside the sandwich. You could take it with you.');
@@ -32709,11 +32709,11 @@ function inspectStars(){
    if(practice&&GMQRoutes.flown(practice))options.push(['See practice results',()=>open(practice,true)]);
  }
  const idea=s.pipIdea==='sum'?'You do the sums. I’ll watch the gauge.':s.pipIdea==='gauge'?'You watch the gauge. Predict the heat first.':'Each star adds heat to the engine.';
- const message=continuing?'Pip calls on the radio. “I saved your practice flight. Let’s pick up where we left off.”':
-   done?'Pip calls on the radio. “'+idea+' Want to fly again? The limit is 40 heat points.”':
-   'Pip calls on the radio. “'+idea+' Let’s test the cooling pipes on five practice flights. Stay at 40 heat points or less.”';
- say(message,[...options,['Talk to Pip',()=>{
-   // Leave the paper-story button wrapper idle while Pip uses the reading card.
+ const message=continuing?'Leo says, “I saved your practice flight. Let’s pick up where we left off.”':
+   done?'Leo says, “'+idea+' Want to fly again? The limit is 40 heat points.”':
+   'Leo says, “'+(s.pipIdea?idea:'Pip needs to know if the engine stays cool near stars. Each star adds heat.')+' Let’s fly five practice flights. Stay at 40 heat points or less.”';
+ say(message,[...options,['Ask Leo',()=>{
+   // Leave the paper-story button wrapper idle while Leo uses the reading card.
    idle();pipFlight(()=>present(launch),true);
  }],leave]);
 }
@@ -34145,7 +34145,7 @@ function engineClue(){
    'In Engine Bay, look for hot spots on the pipes. Can you cool them?';
  if(here)return 'Test the engine near stars. Go right through the Dining Hall to the Star Map in the Observatory.';
  if(s.room==='mess')return 'Go right to the Observatory. Tap the Star Map beside the jar.';
- if(s.room==='survey')return 'Pip is in Engine Bay. Tap the Star Map beside the jar to talk by radio.';
+ if(s.room==='survey')return 'Leo can help you test the engine. Tap the Star Map beside the jar.';
  return 'Try the Star Map in the Observatory to test the engine in flight.';
 }
 function missionText(){
@@ -34366,46 +34366,47 @@ function flightHome(){
    (heat===40?'Right on the limit!':'You stayed below 40!');
 }
 function pipFlight(back,atMap=false){
+ const line=(text,options)=>atMap?tSay('Leo says, “'+text+'”',[...options,['Leave',()=>{}]]):pipLine(text,options);
  const ready=S.done.core&&S.done.species;
  const replay=S.done.starmap;
  const current=replay?s.starPractice:trip;
  const resumed=current&&!GMQRoutes.flown(current)&&(current.tries.length||current.answers[0][0]);
- const where=()=>pipLine('I’ll stay in Engine Bay. Go right through the Dining Hall to the Observatory. Tap the Star Map beside the jar to call me.',[
+ const where=()=>line('I have to stay with the engines. Go right through the Dining Hall to the Observatory. Leo runs the Star Map there.',[
    ['Is my ship going up?',practice],['What should I watch?',gauge],['Back',back]]);
  const go=atMap?['Open Star Map',back]:['Where’s the Star Map?',where];
- const practice=()=>pipLine('Your ship stays at the dock. The Star Map lets us try five flights on a screen. Even if we get too hot, we’re safe.',[
+ const practice=()=>line('Your ship stays at the dock. The Star Map lets us try five flights on a screen. Even if we get too hot, we’re safe.',[
    ['What makes it hot?',stars],['What if I get stuck?',mistake],go]);
- const stars=()=>pipLine('Each star adds heat as you fly past. A blue giant adds 25 points. A little red star adds just 1.',[
+ const stars=()=>line('Each star adds heat as you fly past. A blue giant adds 25 points. A little red star adds just 1.',[
    ['So fewer stars are safer?',mistake],['Can I see the heat?',gauge],go]);
- const mistake=()=>pipLine('I once took a shortcut past two blue giants. My alarm went off! What do you think I missed?',[
-   ['You only counted the stars.',()=>plan('Exactly! Two stars looked easy. I forgot how hot they were.')],
-   ['Your pipes broke?',()=>plan('I checked them twice! Each giant added 25. Even good pipes have a limit.')],go]);
- const gauge=()=>pipLine('Watch the heat gauge. It starts at zero on each flight. At 40 we’re still safe. Above 40 the engine gets too hot.',[
+ const mistake=()=>line(atMap?'Pip once took a shortcut past two blue giants. The alarm went off! What do you think Pip missed?':'I once took a shortcut past two blue giants. My alarm went off! What do you think I missed?',[
+   ['You only counted the stars.',()=>plan(atMap?'Exactly! Two stars looked easy. Pip forgot how hot they were.':'Exactly! Two stars looked easy. I forgot how hot they were.')],
+   [atMap?'The pipes broke?':'Your pipes broke?',()=>plan((atMap?'Pip':'I')+' checked them twice! Each giant added 25. Even good pipes have a limit.')],go]);
+ const gauge=()=>line('Watch the heat gauge. It starts at zero on each flight. At 40 we’re still safe. Above 40 the engine gets too hot.',[
    ['How does it cool down?',cool],['How do I choose a path?',mistake],go]);
- const cool=()=>pipLine('The pipes carry heat away while we’re stopped. That’s why we wait for zero before the next flight.',[
-   ['What happens near a star?',stars],['What did you try?',mistake],go]);
+ const cool=()=>line('The pipes carry heat away while we’re stopped. That’s why we wait for zero before the next flight.',[
+   ['What happens near a star?',stars],[atMap?'What did Pip try?':'What did you try?',mistake],go]);
  function plan(reply){
-   pipLine(reply+' How will you check your path?',[
+   line(reply+' How will you check your path?',[
      ['I’ll add the heat.',()=>remember('sum')],['I’ll watch the gauge.',()=>remember('gauge')],go]);
  }
  function remember(idea){
    s.pipIdea=idea;save();
-   pipLine((idea==='sum'?'You work out the heat. I’ll watch the gauge as we fly.':'You watch the gauge. First, predict how high it will go.')+' Let’s see if they match!',[
+   line((idea==='sum'?(atMap?'You work out the heat. I’ll watch the gauge as we fly.':'You work out the heat. Leo will watch the gauge as you fly.'):'You watch the gauge. First, predict how high it will go.')+' Let’s see if they match!',[
      go,['What’s the limit?',gauge],...(atMap?[]:[['Talk about something else',back]])]);
  }
  if(resumed){
    const at=current.log.length,next=at===4?'Now find a safe path home.':'Let’s try the flight to the '+GMQRoutes.portName(current,at).toLowerCase()+'.';
-   return pipLine(current.log.length?'I saved your flight log. '+next:'Your practice flight is still on the Star Map. Want to try it together?',[
-     ['Remind me about the heat.',gauge],['Did you ever get stuck?',mistake],go,...(atMap?[]:[['Back',back]])]);
+   return line(current.log.length?(atMap?'I saved your flight log. ':'Leo saved your flight log. ')+next:'Your practice flight is still on the Star Map. '+(atMap?'Want to try it together?':'Leo can help you finish it.'),[
+     ['Remind me about the heat.',gauge],[atMap?'Did Pip ever get stuck?':'Did you ever get stuck?',mistake],go,...(atMap?[]:[['Back',back]])]);
  }
  const opener=atMap?'Let’s try five flights on this screen. Near stars the engine heats up. Think the pipes can handle it?':replay?'Want to fly the Star Map again? Picture us flying close to a star. What happens to the engine?':
    ready?'The pipes are cool here. Let’s try five practice flights on the Star Map. Can the pipes handle the heat near stars?':
    'I’m testing an engine on the Star Map. Flying past stars heats it up. Think the pipes can handle it?';
- pipLine(opener,[
-   ['The pipes will keep it cool.',()=>pipLine('That’s what I thought! Then I took a shortcut past two blue giants. My heat alarm went off.',[
+ line(opener,[
+   ['The pipes will keep it cool.',()=>line(atMap?'That’s what Pip thought! Then Pip took a shortcut past two blue giants. The heat alarm went off.':'That’s what I thought! Then I took a shortcut past two blue giants. My heat alarm went off.',[
      ['Were the pipes broken?',()=>plan('No, they were working! Even good pipes can’t keep up above 40 heat points.')],
      ['How hot was it?',()=>plan('Each giant added 25 points. That made 50. Our limit is 40!')],go])],
-   ['It might get too hot.',()=>pipLine('That’s what worries me. Help me test five flights on the Star Map. Which stars should we watch?',[
+   ['It might get too hot.',()=>line(atMap?'That’s what worries Pip. Let’s test five flights on the Star Map. Which stars should we watch?':'That’s what worries me. Test five flights on the Star Map with Leo. Which stars should you watch?',[
      ['The big blue ones?',()=>plan('Good eye! One blue giant adds 25 points. Above 40 we’re in trouble.')],
      ['Do they all add heat?',stars],go])],
    go,...(atMap?[]:[['Ask about something else',back]])]);
