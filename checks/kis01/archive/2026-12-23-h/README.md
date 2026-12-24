@@ -49,7 +49,7 @@ The painted floor is narrower at the back. A cadet or dropped item from an older
 
 ## Phone copy
 
-[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=327d9a6b), Pages commit `327d9a6b`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
+[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=2433c803), Pages commit `2433c803`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
 
 ## Checks
 
@@ -65,6 +65,8 @@ All on Station.html `4b0caacb…`, listed in [the export record](../../revision/
 | The 14 routes in [verify.py](../../revision/verify.py), room fixes, five discovery walks, classmate rules, world rules | As written | Passed |
 | Phone copy: walk, saves, flight to Voltara and back | Phone and iPad | Passed |
 | Phone copy: computer battle | iPad | Passed |
+
+The walls, ceilings and doorways changed on 24 December. All 75 checks passed again on Station.html `a7e9fe7c…`, which is the version on the test page. One check had tapped the part of the shield board that upright screens cut off. It now taps the part a child can see.
 
 Limits: this was a Chromium browser set to iPad and phone sizes, not a real iPad. No fresh AI player has walked Survey. No real class account, save or student data was used.
 
