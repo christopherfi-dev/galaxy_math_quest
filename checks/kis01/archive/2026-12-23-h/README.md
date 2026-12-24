@@ -129,4 +129,13 @@ The look checker went over it before Marc saw it. It found the photo squeezed, t
 
 All 92 test runs passed on the build that’s on his link. A real iPad hasn’t been checked.
 
+**Played with no instructions.** Marc asked, “Can you have an agent play it with no instructions”. On 24 December an agent that could only see and touch the screen started just inside Launch Bay with a new cadet. It made 85 moves. It chose the battle first, then Nia’s test, the blue door and the radio. It never touched the photo, star desk, window or Map, so those need another player. It wasn’t a clean test, because the project’s notes load for every agent.
+
+- Leaving a battle, coming back to it and closing the game all kept its place.
+- It said the battle’s **Leave** did nothing. That was the test setup: the game asks “Leave the battle? It is saved. You can finish it later.” and the setup answered No. Checked again with both answers. It works.
+- A hit of 30 took one heart. That’s Marc’s rule: the defender may put the whole hit on one weak part.
+- It never worked out what the launch pad was. The class game has LAUNCH PAD written on the floor. The new floor doesn’t. Marc decides.
+- The corner says “Nia’s safety test”. The task that opens is called “Weapons Coding”. Marc decides.
+- On an iPad held sideways, the top of the shield’s name is cut off while a child places a hit. The battle page is shared with the class game, so it’s only noted here.
+
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”
