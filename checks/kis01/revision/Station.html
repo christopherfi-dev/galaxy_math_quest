@@ -3479,7 +3479,7 @@ dialog#closeLook:has(.jx){margin:max(6px,3dvh) auto auto;width:min(98vw,1060px);
   body.onCase:not(.task):not(.tpicking) .console {
     min-height:0!important;
     height:min(100dvh - 180px, calc(91vw + 105px))!important;
-    grid-template-rows:minmax(0,1fr) 105px;
+    grid-template-rows:minmax(0,1fr) clamp(72px, calc(100dvh - 223px - 56.25vw), 105px);
   }
   body.onCase:not(.task) .console:has(#tallyview)>.log {
     margin:0; height:auto; min-height:0; padding:8px 12px; justify-content:center;
@@ -3493,7 +3493,7 @@ dialog#closeLook:has(.jx){margin:max(6px,3dvh) auto auto;width:min(98vw,1060px);
 @media (orientation:portrait) {
   body #roomReading #card {padding-bottom:clamp(14px,calc(100dvh - 93vw - 220px),26dvh)}
   body.onCase:not(.task):not(.tpicking) .console:not(:has(.deck-zoom[aria-pressed="true"])) {
-    height:min(100dvh - 180px, calc(56.25vw + 175px))!important;
+    height:max(min(100dvh - 180px, calc(56.25vw + 175px)), calc(56.25vw + 115px))!important;
   }
   body.onCase:not(.task) #tallyview:not(:has(.deck-zoom[aria-pressed="true"])) .rm-wrap {
     top:53px!important;
@@ -3529,7 +3529,7 @@ body:has(#roomReading[open] .pocketPicture) #side {visibility:hidden}
  body.onCase:not(.task):not(.tpicking) .wrap {width:100%;gap:6px;padding:3px max(3px,env(safe-area-inset-right)) 5px max(3px,env(safe-area-inset-left))}
  body.onCase:not(.task):not(.tpicking) .console:has(#tallyview[data-framed="near"]) {
    height:min(100dvh - 174px, calc(65.25vw + 135px))!important;
-   grid-template-rows:minmax(0,1fr) 90px;
+   grid-template-rows:minmax(0,1fr) clamp(72px, calc(100dvh - 219px - 65.25vw), 90px);
  }
  body.onCase:not(.task):not(.tpicking) #tallyview[data-framed="near"] .rm-wrap {top:52px!important}
  body.onCase:not(.task):not(.tpicking) #side {padding-bottom:max(8px,env(safe-area-inset-bottom))}
