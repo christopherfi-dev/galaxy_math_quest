@@ -458,3 +458,5 @@ This is positive feedback on the Tess memory trial and a question about the cast
 “We need a Gemini image for the observatory. Maybe. When you click on that window. It should say / show something too” [The picture request](../archive/2026-12-23-h/WINDOW-PROMPT.md) came back the same day.
 
 “1) ok. 2) kit can being Leo 3) we can just say like check your math one more time. In space this this is serious.. mow is where we learn do it right. They mess up again and drop them back to level three which is the easier discrimination problem” The new words are approved. Pip says, “Check your math one more time. In space, this is serious. Here is where we learn to do it right.” Each of the last three flights gives one recheck. A second miss goes back to Flight 3 with new numbers.
+
+“Is pip standing in the room with the stat map?” “Isn't Leo in that room?” “Yes Leo should be running this.” Pip still explains in Engine Bay why the engine needs a test. Leo runs the flights and can be asked for one. Old and new words go to Marc before they reach the test page. [leo.py](../revision/leo.py) holds them. `build.py --next --out DIR` adds them.
