@@ -9,4 +9,4 @@ Every picture was looked at. Both rooms were set beside their [floor plans](../2
 - **J3 · Pip’s workshop.** Cupboard shut and open, plug board, cooling pipes, bench and fan. One hook is empty for the wrench.
 - **J4 · Practice equipment.** Rack, canister, turntable, target, display frame and bin.
 
-**When installing** · The painted side door sits a little lower and nearer than the plan. Fit the walking path to the painting. The open cupboard shows a craft knife with its blade out. Paint it off the board. A second picture from Gemini isn’t needed.
+**When installing** · The painted side door sits a little lower and nearer than the plan. Fit the walking path to the painting. The open cupboard shows a craft knife with its blade out. Paint it off the board. A second picture from Gemini isn’t needed. In J1, a loose blue piece with bolts sits at the left edge of the painting. Paint it out. The right door leans, so straighten it with [arch.py](../2026-12-23-h/arch.py). The back walls are narrower than now, so keep objects off the corners.

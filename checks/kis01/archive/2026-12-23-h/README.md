@@ -72,6 +72,22 @@ Limits: this was a Chromium browser set to iPad and phone sizes, not a real iPad
 
 On the [roadmap](../../ROADMAP.md#noticed-while-fitting-survey). None is new work until Marc says so.
 
+## How things line up
+
+Marc saw a side door that didn’t meet its blue outline, and asked for a checker whose only job is how things look. The [look checker](../../../../.claude/agents/look-checker.md) went through seven rooms twice, before and after things are used.
+
+- **Side doors.** The paintings’ side doors leaned. [arch.py](arch.py) straightens the post, the top and the sill in six paintings, and joins the blue outline to the wall and floor lines.
+- **Nothing floats or crosses a corner.** [looks.py](../../revision/looks.py) moves or redraws objects in the Dock, Dining Hall, Observatory, Shield Bay, Tunnel and Store. Floor covers follow the floor lines. The chest stands on the floor.
+- **Opened things keep their shape.** The Observatory hatch keeps its frame when the cover goes up. The Store curtain hangs from the same rail, open or closed, with the seats’ feet showing under it.
+- **Older saves.** A cadet or dropped item where the chest now stands steps out.
+- **Small phones.** The front door stays above the text on short screens.
+
+No find, number, card or secret changed.
+
+Left alone: Leo is taller than the cadet because he is a grown-up. The Dock uses a smaller scale for its ship. A faint doorstep outline is part of the Shield painting. Shadows are soft in some paintings and hard in others.
+
+**For the rooms still to come:** the later rooms’ back walls are narrower, so check that objects don’t cross the corners. Stands must reach the floor line. Trophy’s card should lie flat, its cup is too big and its beach picture should be smaller. Its framed photo shows the old doors.
+
 ## Launch Bay
 
 Marc said “Ok. Do it” on 24 December: fit the picture now, and keep it off his link until he has played the jar and finished the Observatory. It is in [launchbay.py](../../revision/launchbay.py). The ordinary build leaves it out. Build it with `python3 -B build.py --next launchbay --out FOLDER`.
@@ -90,4 +106,4 @@ Marc said “Ok. Do it” on 24 December: fit the picture now, and keep it off h
 | Flat battle screen | H5 frame on two feet. Same words and cards |
 | Cup drawn on a sliding door | H5 blue door with a cup, handle and keyhole. It opens onto a dark passage and shows no trophies |
 
-No words, maths, card or secret changed. The window has no words yet. Any new ones need Marc’s yes.
+No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”

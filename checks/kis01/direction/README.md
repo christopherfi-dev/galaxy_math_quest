@@ -497,4 +497,12 @@ On the second plan: “Ok if you can make it work and be visually viable.” The
 
 “We need Sal to be super excited. Because this is alien life from another planet. The student should be aware of that.”
 
-On the island photo: we need to know it’s from another planet, and “that part is kind of weak. The dialogue abt the photo”. New photo words wait for his answer.
+On the island photo: we need to know it’s from another planet, and “that part is kind of weak. The dialogue abt the photo”. He saw the old and new words and said, “1 and 2 are fine. I agree with your suggestions”. [The photo words](../revision/photowords.py). The other set was the Launch Bay runway window.
+
+## How the rooms line up · 24 December 2026
+
+On a picture of Launch Bay: “The bottom picture. Left door doesn't align with the blue outline”.
+
+“They all look weird then. We need to make sure these 3d visuals work and are aligned. Can you make an agent whose sole job is to check for aesthetics”
+
+[The look checker](../../../.claude/agents/look-checker.md) looks at every room before he sees it, before and after things are used. [What it found and what changed](../archive/2026-12-23-h/README.md#how-things-line-up).
