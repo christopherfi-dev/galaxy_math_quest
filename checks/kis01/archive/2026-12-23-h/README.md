@@ -41,7 +41,7 @@ He tapped Earth in the Dining Hall and nothing happened, and saw the pencil floa
 - **Observatory** is the new name everywhere a child reads it. Old card reasons and room keys stay the same.
 - **Star Map has five flights.** Flight 3 has 5 stars on each path, with safe totals of 35 to 38 and hot totals of 42 to 46. Flight 4 has 6 or 7 stars and Flight 5 has 7 or 8. Their safe path is 39 or 40 and the other is 41. The first miss on a flight gives one recheck. The second goes back to Flight 3, with new numbers for Flights 3 to 5. A finished three-flight trip keeps its log and card. An unfinished one keeps the flights already flown.
 - **The window answers.** Look closer shows [Marc’s nebula](originals/H1-window.jpg) (SHA-256 `c2ba8242…9fdc`).
-- **Leo** was Kit. The names Kit and Pip were easy to mix up. Leo and Bea now have name tags like Jo’s.
+- **Leo** was Kit. The names Kit and Pip were easy to mix up. Leo and Bea now have name tags like Jo’s. [Leo runs the Star Map](../../revision/leo.py). Tap the map or ask Leo. Pip still explains why in Engine Bay and gives the Engine Core.
 
 ## Older saves
 
