@@ -6,7 +6,7 @@
 
 ## Private development
 
-**Next room work** · [Conductor handoff](CONDUCTOR.md). [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=2433c803). Then Trophy, Engine, Weapons, Navigation and Power, one at a time.
+**Next room work** · [Conductor handoff](CONDUCTOR.md). [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=48fc1154). Then Trophy, Engine, Weapons, Navigation and Power, one at a time.
 
 <a id="noticed-while-fitting-survey"></a>
 
@@ -28,7 +28,7 @@ Codex coordinates design, code, testing and records. An independent designer can
 
 [Try Pip’s locker](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/locker/?v=aeda1248) · Start in Engine Bay. Tap Pip or explore before talking to him. [Marc’s direction](direction/README.md#the-moon-locker--23-december-2026) · [Test and evidence](archive/2026-12-23-locker/README.md)
 
-Pip needs his key card to get his tools while he watches the engines. His folded reminder in the Dining Hall points to a photo. It mentions a code without giving the digits or naming the lock. The ship number on the Launch Bay easel stays the same for this cadet. Enter it at the moon locker in the Arrival Dock. A child who guesses it early can open the door too.
+Pip needs his key card to get his tools while he watches the engines. His folded reminder in the Dining Hall points to a photo. It mentions a code without giving the digits or naming the lock. The ship number in the Launch Bay photo stays the same for this cadet. Enter it at the moon locker in the Arrival Dock. A child who guesses it early can open the door too.
 
 Pip remembers the paper, the photo or both. If the locker is already open he checks whether the key card is still on the shelf. Returning his pass opens the cupboard and earns one battle card. Pip lets the cadet keep the magnet. Its uses, the original key card with a steel clip and the steel key stay separate. This favour is optional. No maths task or battle rule changed.
 

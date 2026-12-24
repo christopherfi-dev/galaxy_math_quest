@@ -51,7 +51,7 @@ The painted floor is narrower at the back. A cadet or dropped item from an older
 
 ## Phone copy
 
-[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=2433c803), Pages commit `2433c803`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
+[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=48fc1154), Pages commit `48fc1154`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
 
 ## Checks
 
@@ -110,6 +110,8 @@ Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his l
 
 ![Launch Bay before and after on an iPad](evidence/launch-ipad.jpg)
 
+![Launch Bay before and after on a phone](evidence/launch-phone.jpg)
+
 | Before | Now |
 | --- | --- |
 | Flat blue drawing, two shut doors and arrows | H2 painting. The cadet walks through the open arch |
@@ -124,5 +126,7 @@ Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his l
 Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the blue door from string to key to Trophy Room and back, each thing before and after use, a reload at each step, and standing beside and behind each thing. Older saves that would have opened inside the cannon control or the star desk now step clear. All 56,617 old standing spots now open on clear floor.
 
 The look checker went over it before Marc saw it. It found the photo squeezed, the photo’s close-up in a different frame, the play button over the edge of its screen, no outline on the blue door, and the radio cabinet’s top drawn as if from straight in front. All are fixed. After the launch pad went in it looked again. The lights round the pad looked like balls, and the battle cards touched the edge of their screen. Both are fixed.
+
+All 92 test runs passed on the build that’s on his link. A real iPad hasn’t been checked.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”
