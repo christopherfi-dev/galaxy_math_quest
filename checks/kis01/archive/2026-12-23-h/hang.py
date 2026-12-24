@@ -231,7 +231,7 @@ def dining_hall(picture):
     return img
 
 
-def raise_walls(picture, sides="both", store=False, beam=508):
+def raise_walls(picture, sides="both", store=False, beam=508, skip=None):
     """Carry the side walls straight up past the top of the picture.
 
     Kaem, 24 December: "The problem is the ceiling. It goes zig zag." The far point is above
@@ -242,9 +242,9 @@ def raise_walls(picture, sides="both", store=False, beam=508):
     """
     img = picture.convert("RGB")
     if sides == "both":
-        return raise_walls(raise_walls(img, "left", store, beam), "right", store, beam)
+        return raise_walls(raise_walls(img, "left", store, beam, skip), "right", store, beam, skip)
     if sides == "right":
-        return ImageOps.mirror(raise_walls(ImageOps.mirror(img), "left", store, beam))
+        return ImageOps.mirror(raise_walls(ImageOps.mirror(img), "left", store, beam, skip))
     k = img.width / 2000
     data = np.array(img, float)
     old = data.copy()
@@ -257,7 +257,8 @@ def raise_walls(picture, sides="both", store=False, beam=508):
         data[y, c:end] = old[y, end:end + round(12 * k)].mean(0) * t + data[y, c:end] * (1 - t)
     # Each upright strip of wall carries on up, leaning as the seams lean.
     # The Store has posts, with a rivet near the top of each, so its strips start lower.
-    skip = 36 if store else 17
+    # `skip` is for a painting with one more band under its ceiling.
+    skip = skip or (36 if store else 17)
     lean = lambda x: np.interp(x, *(([10, 307, 380, 400, 458], [.07, .074, .055, .063, .083]) if store else
                                     ([43, 322, 398, 458], [0, .1, .063, .083])))
     wide = round(470 * k)

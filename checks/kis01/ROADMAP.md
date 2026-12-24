@@ -6,7 +6,7 @@
 
 ## Private development
 
-**Next room work** · [Conductor handoff](CONDUCTOR.md). [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=e3b12706). Then Trophy, Engine, Weapons, Navigation and Power, one at a time.
+**Next room work** · [Conductor handoff](CONDUCTOR.md). [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=e3b12706). Then Trophy, Engine, Weapons, Navigation and Power, one at a time. Their pictures go in ahead of time, off his link (Marc, 24 December).
 
 <a id="noticed-while-fitting-survey"></a>
 

@@ -124,7 +124,7 @@ LINES = {"breakfast": [("left", None), ("right", 134)], "F1": [("left", None), (
          "G1": [("left", 304), ("right", 304, True)], "H1": [("left", None), ("right", None)], "H2": [("left", None)]}
 
 # Which side doorways each finished painting has. J1 (right) and K1 (left) come with their rooms.
-ROOMS = {"breakfast": "both", "F1": "both", "G1": "right", "H1": "both", "H2": "left", "H3": "left"}
+ROOMS = {"breakfast": "both", "F1": "both", "G1": "right", "H1": "both", "H2": "left"}
 
 if __name__ == "__main__":
     from io import BytesIO
@@ -151,7 +151,7 @@ if __name__ == "__main__":
             if name in ("F1", "H1", "H2"):
                 done = hang.aim_front(done, side)
             done = hang.raise_walls(hang.aim_tops(done, side, framed=name != "G1"), beam=536 if name == "F1" else 508)
-            if name in ("F1", "H1", "H2"):      # the Trophy Room's bronze frame waits for its room
+            if name in ("F1", "H1", "H2"):      # the Trophy Room has its own file, trophy.py
                 done = surround(done, side)
             if name == "H2":
                 done = pad(done)

@@ -1,18 +1,22 @@
-"""Compile Gemini H through the same texture pipeline as F and G."""
+"""Compile Gemini H through the same texture pipeline as F and G.
+
+For J or K, name the folder: python3 textures.py ../2026-12-24-k
+"""
 from pathlib import Path
 from io import BytesIO
-import zipfile,base64,hashlib,json,shutil
+import zipfile,base64,hashlib,json,shutil,sys
 import numpy as np
 from scipy import ndimage
 from PIL import Image
 from playwright.sync_api import sync_playwright
-root=Path(__file__).resolve().parent
+here=Path(__file__).resolve().parent
+root=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else here
 out=root/'textures'
 out.mkdir(exist_ok=True)
 sizes={}
-compiler=(root.parents[1]/'connected/paint/atlas.js').read_text().replace('sheet.height,1200','sheet.height,2000')
+compiler=(here.parents[1]/'connected/paint/atlas.js').read_text().replace('sheet.height,1200','sheet.height,2000')
 def frames(blob,code):
-    if code in ('H1','H2','H3'):return {code:None}
+    if code in ('H1','H2','H3','J1','J2','K1','K2'):return {code:None}
     pixels=np.asarray(Image.open(BytesIO(blob)))
     h,w,_=pixels.shape
     r,g,b=pixels.transpose(2,0,1)
@@ -46,5 +50,5 @@ with sync_playwright() as pw:
                     (out/(k+'.webp')).write_bytes(base64.b64decode(uri.split(',')[1]))
                     sizes[k]=[w,h]
     browser.close()
-assert len(sizes)==15
+assert len(sizes)==15 or root!=here
 (out/'sizes.json').write_text(json.dumps(sizes,indent=1)+'\n')

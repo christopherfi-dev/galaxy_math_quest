@@ -6,7 +6,7 @@
 
 **Now · Launch Bay is on Marc’s link. Stop and wait for him to play it.** After playing the jar he said, “Do launch bay”. [What changed](archive/2026-12-23-h/README.md#launch-bay). **The Observatory** (once Survey) has [five Star Map flights, a nebula in the window, name tags and Leo, who was Kit](archive/2026-12-23-h/README.md#after-marcs-replies). [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=e3b12706) · [Pictures, changes and checks](archive/2026-12-23-h/README.md). The H, J and K pictures are all saved in the archive. Trophy is next, only when Marc says so. On 24 December every wall, ceiling and doorway was re-aimed at [one point in the distance](archive/2026-12-23-h/README.md#how-things-line-up), as Marc and Kaem asked. Marc allowed one new test page, `docs/kis-dev/rooms/`, with its own saves. Change nothing else on the Pages branch.
 
-**For Trophy** · Use H3. Its wood side walls still have a strip that slopes the wrong way.
+**All the remaining pictures go in now, off his link.** Marc agreed on 24 December, “Ok do so”. Fit Trophy, Engine and Weapons in that order as `NEXT` work in [build.py](revision/build.py). He still plays the rooms one at a time. **Trophy is fitted** and waits for its turn: [pictures and notes](archive/2026-12-23-h/README.md#trophy-room). Build a scratch copy with `python3 -B build.py --next trophyroom --out DIR`. **When the rooms join**, number the save layouts in the order he gets them: Launch 9, Trophy 10, then each later room one higher.
 
 ## First walk
 

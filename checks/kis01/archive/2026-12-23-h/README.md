@@ -153,3 +153,19 @@ All 107 test runs passed on Station.html `a66919b7…`, the build that’s on hi
 - **“It breaks. The rest goes through.”** showed even when a shield stopped the whole hit. It now says “It breaks. Nothing gets through.” Marc saw both pairs of words and said, “Yes”. Over 2,500 battles, computer against computer, every result matched the class game’s.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”
+
+## Trophy Room
+
+**Fitted on 24 December. It is not on Marc’s link yet.** The code is [trophyroom.py](../../revision/trophyroom.py). The painting is made by [trophy.py](trophy.py).
+
+![Before and after on iPad](evidence/trophy-ipad.jpg)
+
+[Before and after on a phone](evidence/trophy-phone.jpg)
+
+- **The painting.** A strip on both wood walls sloped the wrong way. The planks now run straight up. The bronze frame follows the door’s shape and stands on the floor. The floor had the outline of a second door, so that is gone.
+- **The trophy** was taller than the cadet and stood in the air. It is now a real cup’s size, on the wooden stand from H5.
+- **The two photos** floated in front of a window. They hang on the wall in the brass frame from H4. A tap still opens each one big.
+- **The moon card** stood on its edge. It lies flat on the floor.
+- No words, finds, card or save rules changed.
+
+**Checked** at iPad sideways, iPad upright and two phone sizes. The real way in was played on three of them: magnet, string, key, blue door, Trophy Room, back out and a reload. All 12 rooms passed 400 spots each. Every floor spot from the released build lands on today’s floor. No errors. Not checked on a real iPad.

@@ -77,12 +77,16 @@ def ring(t, near=0., far=0., top=0.):
     return out + [pts[-1]]
 
 
-def surround(picture, sides="left"):
+GREY = dict(side=(112, 120, 132), face=(184, 187, 193), line=(88, 99, 118), panel=(70, 110, 162), shade=(36, 66, 112), deep=(30, 56, 98))
+
+
+def surround(picture, sides="left", paint=GREY, lip=lambda x: 917 - 1.117 * x):
+    """`paint` is the frame's colours. `lip` is the near skirting's top, or None to leave it as painted."""
     img = picture.convert("RGB")
     if sides == "both":
-        return surround(surround(img, "left"), "right")
+        return surround(surround(img, "left", paint, lip), "right", paint, lip)
     if sides == "right":
-        return ImageOps.mirror(surround(ImageOps.mirror(img), "left"))
+        return ImageOps.mirror(surround(ImageOps.mirror(img), "left", paint, lip))
     k, s = img.width / 2000, 4
     global CUTS
     at = wall()
@@ -126,33 +130,34 @@ def surround(picture, sides="left"):
 
     # Beside the near leg the painted skirting stood twice as tall as it does past the far leg.
     # Its top now runs to the far point too. The wall carries on down to it.
-    lip = lambda x: 917 - 1.117 * x
-    for px in range(0, round(60 * k)):
+    for px in range(0, round(60 * k) if lip else 0):
         x = px / k
         a, b = round((min(718 - .72 * x, 700) - 34) * k), round(lip(x) * k)
         clean = part[a - round(6 * k):a, px].mean(0)
         part[a:b, px] = clean * (1 - .05 * np.linspace(0, 1, b - a)[:, None])
-    part = part * (1 - (edge := line([(-4, lip(-4) + 1), (62, lip(62) + 1)], 3))) + np.array([27, 44, 68.]) * edge
-    painted = np.where(fill([(-4, 600), (60, 600), (60, lip(60) + 3), (-4, lip(-4) + 3)]) > 0, part, np.array(img, float)[:H, :W])
+    painted = np.array(img, float)[:H, :W]
+    if lip:
+        part = part * (1 - (edge := line([(-4, lip(-4) + 1), (62, lip(62) + 1)], 3))) + np.array([27, 44, 68.]) * edge
+        painted = np.where(fill([(-4, 600), (60, 600), (60, lip(60) + 3), (-4, lip(-4) + 3)]) > 0, part, painted)
     # The metal: a dark side edge, then a bright face with soft bands of light along it.
-    put([112, 120, 132], fill(outer))
+    put(paint["side"], fill(outer))
     # We see the side of the metal that faces us: the near edge, the top, and inside the far leg.
     face = at(ring(1, near=.017, top=.012))
     y, x = np.mgrid[0:H, 0:W] / k
     glow = 17 * np.sin((x * .55 + y) / 47) ** 3 + 7 * np.sin((x - y * .4) / 90) + 9 * np.sin((x * 1.3 + y * .4) / 23) ** 5
-    put(np.clip(np.array([184, 187, 193]) + glow[..., None], 0, 246), fill(face))
-    put([88, 99, 118], line(face, 1.6) * .7)
+    put(np.clip(np.array(paint["face"]) + glow[..., None], 0, 246), fill(face))
+    put(paint["line"], line(face, 1.6) * .7)
     # The blue panel between the frame and the door, darker close to the metal.
     blue = fill(inner)
-    put([70, 110, 162], blue)
-    put([36, 66, 112], blue * np.clip(1 - fill(inner, 5) ** 1.0, 0, 1) * 1.1)
-    put([30, 56, 98], blue * fill(DOOR, 5) * .55)
+    put(paint["panel"], blue)
+    put(paint["shade"], blue * np.clip(1 - fill(inner, 5) ** 1.0, 0, 1) * 1.1)
+    put(paint["deep"], blue * fill(DOOR, 5) * .55)
     ink = [27, 44, 68]
     put(ink, line(inner, 2.6))
     put(ink, line(list(outer), 3))
     # Inside the far leg we see a little of its thickness.
     strip = [p for p, (u, v) in zip(inner, ring(hole)) if u > .9]
-    put([112, 120, 132], line([(x + 2.6, y) for x, y in strip], 2.6) * .9)
+    put(paint["side"], line([(x + 2.6, y) for x, y in strip], 2.6) * .9)
     put(ink, line(strip, 2.2))
     foot = at([(-EDGE, 1), (1 + EDGE, 1)])
     # The door goes back exactly as it was painted, with everything on the room side of the wall.
