@@ -311,6 +311,8 @@ Keep it between you and Tess, or ask if she wants the crew to join in. If she ag
 - **Wake the green dots (Marc, 24 December).** Built. It waits for him to play it. [How it works](revision/README.md#sals-jar).
 - Marc asked how the Shield tasks fit the rooms. Leave the locations alone. He later asked for the glowing monitor in the Arrival Dock. It is in the Firefly task he played.
 
+- A battle arena of its own, next to Launch Bay. Marc asked on 24 December whether the two need to share a room. It’s undecided. It would need a new painting, a door, a place on the map and a move for the battle screen. Launch would keep the star desk, the cannon and the runway.
+
 - Shield Bay drains. Marc wants the key and other finds better disguised. “That’s for the future.” The key is visible before the player looks closer. Revisit it with the optional secrets.
 
 - Trading spare cards. Marc asked on 24 December whether a child with copies could trade with another student for a card of the same value. He said this is the one thing his students don't like about Blooket: “They can have 3 legendaries. Their friend has none. Can't trade”. Nothing is built.

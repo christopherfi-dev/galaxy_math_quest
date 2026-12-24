@@ -519,4 +519,6 @@ On Pip’s photo: “Is there a way to make the picture smaller and on a wall so
 
 On the photo opened big: “The number looks like a sticker you just put on top of the ship? Can you not make it so it's like actually painted on the ship. Make it look more natural?” The number is now painted along the ship’s side, with the seams and rivets showing through. The ship stands on its legs, and the frame has real metal shading.
 
-He asked how the battle screen stands in the class game. There it stands on two feet against the back wall, in the right corner. Where it goes in the new room is his decision.
+He asked how the battle screen stands in the class game. There it stands on two feet against the back wall, in the right corner. Asked whether to move it to the back wall, he said: “Yeah. I also like the floor better in the old one. It feels [sort] of like the entire room becomes the practice battle. Similar to Enders game room. But we don't need to change it if we can't.” The screen moved, and [the class game’s launch pad](../archive/2026-12-23-h/README.md#launch-bay) is back on the floor.
+
+He then asked whether the battle arena could be next to Launch Bay: “They don't need to be in the same place ? Or no”. It’s his decision. They stay together for now, as in the class game. [The idea is saved](../ROADMAP.md#ideas-saved-for-later).

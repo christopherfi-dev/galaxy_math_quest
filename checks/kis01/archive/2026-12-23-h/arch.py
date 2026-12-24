@@ -132,6 +132,7 @@ if __name__ == "__main__":
     import base64, re
     import hang
     from surround import surround
+    from pad import pad
     here = Path(__file__).resolve().parent
     html = (here.parent / "2026-12-23-fg/Station.html").read_text()
     (here / "doorways").mkdir(exist_ok=True)
@@ -152,6 +153,8 @@ if __name__ == "__main__":
             done = hang.raise_walls(hang.aim_tops(done, side, framed=name != "G1"), beam=536 if name == "F1" else 508)
             if name in ("F1", "H1", "H2"):      # the Trophy Room's bronze frame waits for its room
                 done = surround(done, side)
+            if name == "H2":
+                done = pad(done)
         done.save(out, quality=88, method=6)
         print(name, side, out.stat().st_size)
     found = re.search(r'["\s,{]G3"?:\s*"data:image/\w+;base64,([^"]+)"', html)

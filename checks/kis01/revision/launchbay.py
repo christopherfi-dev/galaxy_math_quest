@@ -39,7 +39,7 @@ def apply(html: str) -> str:
     # Each thing stands on the floor or a counter, in scale with the cadet.
     # The cadet stops beside it, so a child sees it change.
     patch(" launch:{radio:[402,219,194,202,591,550],console:[683,136,326,292,862,545],",
-          " launch:{radio:[547,246,122,121,728,548],console:[794,326,168,201,1036,588],")
+          " launch:{radio:[547,246,122,121,728,548],console:[768,326,168,201,712,592],")
     patch("   drones:[1107,188,434,230,1324,552],door:[1642,265,235,348,1535,660]},",
           "   drones:[1186,314,300,220,1112,592],door:[1642,265,235,348,1535,660]},")
     patch("""   box:[463,630,797,880],stand:[926,798],face:'left',text:'A picture on a stand.'});
@@ -48,16 +48,16 @@ def apply(html: str) -> str:
     patch(" // An easel clear of the landing, desk and Southern doorway.\n", " // Marc, 24 December: \"make the picture smaller and on a wall somewhere\".\n")
     patch("""   box:[1220,573,1610,881],stand:[1158,758],face:'right',text:'Training screen'});
  bay.blocks.push([[1238,785],[1590,785],[1590,882],[1238,882]]);
- bay.furniture.push([1238,785,1590,882]);""", """   box:[1212,632,1524,900],stand:[1140,790],face:'right',text:'Training screen'});
- bay.blocks.push([[1230,826],[1506,826],[1506,902],[1230,902]]);
- bay.furniture.push([1230,826,1506,902]);
+ bay.furniture.push([1238,785,1590,882]);""", """   box:[950,302,1174,494],stand:[930,612],face:'right',text:'Training screen'});
+ bay.blocks.push([[958,466],[1166,466],[1166,498],[958,498]]);
+ bay.furniture.push([958,466,1166,498]);
  fitLaunch(plan);""")
     patch("function trainingScreen(place){", """function fitLaunch(plan){
  const bay=plan.rooms.ks_launch,find=id=>bay.spots.find(p=>p.id===id);
  bay.floor=[[512,473],[1488,473],[1782,914],[1156,914],[1156,999],[844,999],[844,914],[218,914]];
- for(const [id,face] of [['radio','left'],['console','left'],['drones','right']])find(id).face=face;
+ for(const [id,face] of [['radio','left'],['console','right'],['drones','right']])find(id).face=face;
  // Both controls stand out on the floor, away from the wall. Walk round them.
- for(const [l,r,b] of [[794,950,530],[1186,1486,537]]){
+ for(const [l,r,b] of [[768,924,530],[1186,1486,537]]){
    bay.blocks.push([[l,466],[r,466],[r,b],[l,b]]);
    bay.furniture.push([l,466,r,b]);
  }
@@ -76,9 +76,8 @@ def apply(html: str) -> str:
  // battle screen stands now. Step them out, level with where they were.
  plan.layout=9;
  bay.formerFloor=[1,2,3,4,5,6,7,8].flatMap(from=>{
-   const strips=[[770,440,975,552,870,585],[1160,440,1510,560,1330,592],[1510,440,2000,560,1490,588],[0,0,2000,484,1000,560],[0,906,488,1125,400,880],[480,906,860,1125,820,880],
-     [1140,906,1226,1125,1150,880],[1226,906,2000,1125,1590,870],
-     [1192,800,1540,910,1176,870]];
+   const strips=[[740,440,950,552,846,590],[940,440,1186,540,1062,590],[1160,440,1510,560,1330,592],[1510,440,2000,560,1490,588],[0,0,2000,484,1000,560],[0,906,488,1125,400,880],[480,906,860,1125,820,880],
+     [1140,906,1226,1125,1150,880],[1226,906,2000,1125,1590,870]];
    for(let y=484;y<906;y+=30){
      const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(500,y+15));
      strips.push([0,y,edge+34,y+30,edge+80,floor],[1966-edge,y,2000,y+30,1920-edge,floor]);
@@ -139,12 +138,21 @@ function wallPhoto(place){
  // It hangs above the radio. A tap opens it big enough to read.
  place('pipphoto',474,116,118,73,30,'<svg width="100" height="100" viewBox="0 0 354 219" preserveAspectRatio="none" overflow="visible">'+framedShip()+'</svg>');
 }
+// The class game's twelve running lights, round the launch pad painted on the floor.
+function padLights(place){
+ place('pad-lights',0,0,2000,1125,2,'<style>@keyframes padRun{0%,24%{opacity:1}30%,94%{opacity:0}}'+
+   '@media(prefers-reduced-motion:no-preference){.padLamp{animation:padRun 2.4s linear infinite}}</style>'+
+   '<svg width="100" height="100" viewBox="0 0 2000 1125" preserveAspectRatio="none">'+[[1137.4,924.1,17.1],[1353.0,856.3,16.0],[1436.9,756.3,14.5],[1394.2,661.8,13.1],[1266.1,593.8,12.1],[1093.2,559.1,11.6],[906.8,559.1,11.6],[733.9,593.8,12.1],[605.8,661.8,13.1],[563.1,756.3,14.5],[647.0,856.3,16.0],[862.6,924.1,17.1]].map(([x,y,r],i)=>
+     '<g class="padLamp" style="animation-delay:'+(-.2*i).toFixed(1)+'s"><ellipse cx="'+x+'" cy="'+y+'" rx="'+r*2.6+'" ry="'+r*1.8+'" fill="#ffb23e" opacity=".22"/>'+
+     '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r*1.2+'" ry="'+r*.82+'" fill="#ffb23e"/><ellipse cx="'+(x-r*.2)+'" cy="'+(y-r*.15)+'" rx="'+r*.55+'" ry="'+r*.36+'" fill="#fff0c4"/></g>').join('')+'</svg>');
+}
 function trainingScreen(place){""")
 
     # The battle screen gets the station's painted frame and two short feet.
     start = html.index(" place('trainer',1220,573,390,308,882,")
     end = html.index("\n}", start)
-    html = html[:start] + """ place('trainer',1212,632,312,268,901,
+    html = html[:start] + """ padLights(place);
+ place('trainer',950,296,224,196,494,
   '<ellipse cx="50" cy="95" rx="50" ry="6" fill="#0a2036" opacity=".42"/>'+
   [20,66].map(x=>path('M'+x+' 80H'+(x+14)+'L'+(x+16)+' 96H'+(x-2)+'Z','#46658f','#1d2c44',.8)+
     path('M'+(x-4)+' 93H'+(x+18)+'V98H'+(x-4)+'Z','#35507a','#1d2c44',.8)).join('')+

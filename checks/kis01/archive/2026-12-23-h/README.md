@@ -117,10 +117,11 @@ Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his l
 | Flight desk floating in front of the window | H4 flight desk on the floor. Same star, slot and small light |
 | Cannon screen floating in front of the window | H4 cannon control on the floor. It points at two targets on a post. Same yellow play button, green tick and gold stars |
 | Photo on thin wooden legs, out on the floor | A small framed photo on the back wall, above the radio. Same photo, words and number. A tap opens it big |
-| Flat battle screen | H5 frame on two feet. Same words and cards |
+| Flat battle screen, out on the floor | H5 frame on two feet, against the back wall as in the class game. Same words and cards |
+| Plain floor | The class game’s round launch pad and its twelve running lights, bigger, painted on the H2 floor by [pad.py](pad.py). The lights stay off when an iPad is set to reduce motion |
 | Cup drawn on a sliding door | H5 blue door with a cup, handle and keyhole. It opens onto a dark passage and shows no trophies |
 
-Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the blue door from string to key to Trophy Room and back, each thing before and after use, a reload at each step, and standing beside and behind each thing. An older save by the back right wall would have opened inside the cannon control. That’s fixed. All 56,617 old standing spots now open on clear floor.
+Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the blue door from string to key to Trophy Room and back, each thing before and after use, a reload at each step, and standing beside and behind each thing. Older saves that would have opened inside the cannon control or the star desk now step clear. All 56,617 old standing spots now open on clear floor.
 
 The look checker went over it before Marc saw it. It found the photo squeezed, the photo’s close-up in a different frame, the play button over the edge of its screen, no outline on the blue door, and the radio cabinet’s top drawn as if from straight in front. All are fixed.
 
