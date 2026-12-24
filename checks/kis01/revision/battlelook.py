@@ -1,6 +1,7 @@
 """Four small picture faults in the practice battle, found by a player with no instructions.
 
-The class game's battle has them too. Only the private build changes. No rule, card, number or word changes.
+The class game's battle has them too. Only the private build changes. No rule, card or number changes.
+Two sentences also change. Marc saw the old and new words on 24 December and said, "Yes".
 """
 import json
 
@@ -28,4 +29,13 @@ def apply(html):
     # The shield's white cracks ran across the sums above the end parts. They stay short while a child places a hit.
     patch("l18,22 l-16,10 l20,22", "'+(U.phase==='alloc'&&side===0?'l7,8 l-6,4 l7,7':'l18,22 l-16,10 l20,22')+'")
     patch("l-10,24 l20,8 l-12,22 M", "'+(U.phase==='alloc'&&side===0?'l-5,11 l10,4 l-6,10':'l-10,24 l20,8 l-12,22')+' M")
-    return html[:start] + encode(page) + html[start + used:]
+    # A shield that stops the whole hit and breaks said, "The rest goes through." There was no rest.
+    patch("sum(d,'shield','Main Shield',sc,-st0,me.shield,'stop');if(inc<=0)return R;}",
+          "sum(d,'shield','Main Shield',sc,-st0,me.shield,'stop');R.sums[R.sums.length-1].whole=inc<=0;if(inc<=0)return R;}")
+    patch("(s.answer===0?' It breaks. The rest goes through.':'')",
+          "(s.answer===0?(s.whole?' It breaks. Nothing gets through.':' It breaks. The rest goes through.'):'')")
+    html = html[:start] + encode(page) + html[start + used:]
+    # The room didn't say who won.
+    old = "say(r.why === 'finished' ? `You are back in the Launch Bay. ${batWords(n)}`"
+    assert html.count(old) == 1, html.count(old)
+    return html.replace(old, "say(r.why === 'finished' ? `${r.winner === 0 ? 'You won! ' : ''}You are back in the Launch Bay. ${batWords(n)}`", 1)

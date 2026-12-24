@@ -147,7 +147,7 @@ All 92 test runs passed on the build that’s on his link. A real iPad hasn’t 
 - **Good:** spreading 10 damage so all five parts lived with 1 heart each. A shield of 25 stopping exactly 25. Bringing the Engine back. It felt its choices mattered more than luck.
 - **Many taps, by its own choice:** round 7 took 15 taps to place 10. Its parts had 3, 2, 2, 5 and 3 hearts, and it wanted all five to live, so only blocks of 1 fitted. One tap of the 10 would have done it for the loss of one part. Marc questioned this one, and nothing changed.
 - **The end felt the same each round.** From round 9, a hit of any size cost one weak part. That’s Marc’s rule, so nothing changed.
-- **After winning**, the room says “You are back in the Launch Bay. You have 2 practice battles left.” It doesn’t say you won. Marc decides the words.
-- **“It breaks. The rest goes through.”** shows even when a shield stops the whole hit. Marc decides the words.
+- **After winning**, the room didn’t say you won. It now says “You won! You are back in the Launch Bay. You have 2 practice battles left.”
+- **“It breaks. The rest goes through.”** showed even when a shield stopped the whole hit. It now says “It breaks. Nothing gets through.” Marc saw both pairs of words and said, “Yes”. Over 2,500 battles, computer against computer, every result matched the class game’s.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”
