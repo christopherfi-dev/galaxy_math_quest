@@ -129,7 +129,7 @@ The look checker went over it before Marc saw it. It found the photo squeezed, t
 
 All 107 test runs passed on Station.html `a66919b7…`, the build that’s on his link. One of them tried 400 standing spots in each of the 12 rooms, and the game could open again from every one. A real iPad hasn’t been checked.
 
-**The game could refuse to open again.** The agent fitting Navigation Bay found this on 24 December. When the private game opens, it checks that the saved spot can be walked to from every door. Beside some walls and corners the route finder failed, the page stopped, and the save kept it that way. In the Dock, walk to (446, 803) and reload. Of 4,800 clear spots tried on the build at Marc’s link, 19 did this, in six rooms. The class game doesn’t have this check.
+**The game could refuse to open again.** The agent fitting Navigation Bay found this on 24 December. When the private game opens, it checks that the saved spot can be walked to from every door. Beside some walls and corners the route finder failed, the page stopped, and the save kept it that way. In the Dock, walk to (446, 803) and reload. Of 4,800 clear spots tried on the build that was on Marc’s link that morning, 19 did this, in six rooms. The class game doesn’t have this check.
 
 [routes.py](../../revision/routes.py) helps the route finder reach those spots. If a saved spot still fails the check, the cadet opens at the room’s starting spot, and the game opens. The same goes for a thing left on the floor.
 
