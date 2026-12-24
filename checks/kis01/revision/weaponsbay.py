@@ -128,7 +128,7 @@ def apply(html: str) -> str:
     # The racks stand left of the door. Nia's model is by the door, with the target wall on its right.
     patch("weapons:{racks:[415,137,387,253,625,655],model:[1177,232,203,188,1170,651],",
           "weapons:{racks:[494,218,316,267,655,575],model:[1182,290,172,192,1126,566],")
-    patch("target:[1396,143,203,208,1490,645]", "target:[1332,121,195,195,1430,570]")
+    patch("target:[1396,143,203,208,1490,645]", "target:[1330,137,176,176,1430,570]")
     patch("   case 'core':place(key,x,y,w,h,429,plugBoard());return true;", """   case 'racks':place(key,x,y,w,h,y+h,ammoRack());return true;
    case 'target':place(key,x,y,w,h,429,targetBoard());return true;
    case 'model':place(key,x,y,w,h,y+h,modelTable());return true;
@@ -137,9 +137,9 @@ def apply(html: str) -> str:
     patch("\nfitEngine(plan);", "\nfitEngine(plan);\nfitWeapons(plan);")
 
     # The parts display lies along the left wall.
-    patch(" if(id==='engine')place('engine-display'", " if(id==='weapons')place('weapons-display',0,0,448,304,392,wideBoard(displaySystems.weapons));\n if(id==='engine')place('engine-display'")
+    patch(" if(id==='engine')place('engine-display'", " if(id==='weapons')place('weapons-display',0,0,224,152,392,wideBoard(displaySystems.weapons));\n if(id==='engine')place('engine-display'")
     start = html.index('.fixture[data-prop="shield-display"] {')
-    html = html[:start] + on_wall("weapons-display", (0, 0), (448, 304), 42, 328, 308, 676, (0, .06)) + "\n" + html[start:]
+    html = html[:start] + on_wall("weapons-display", (0, 0), (224, 152), 42, 328, 308, 676, (0, .06)) + "\n" + html[start:]
 
     # Nia stands beside her model, clear of its stand.
     patch("weapons:{name:'Nia',look:3,x:1300,", "weapons:{name:'Nia',look:3,x:1390,")

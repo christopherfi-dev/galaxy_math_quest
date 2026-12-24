@@ -13,6 +13,8 @@ Every picture was looked at. Both rooms were set beside their [floor plans](../2
 
 **Walls and door tops** · Before fitting, run each painting through `aim_tops` and `raise_walls` in [hang.py](../2026-12-23-h/hang.py). They remove the side ceilings that Kaem saw zigzag, and aim the door tops at the one far point. Then use `surround` in [surround.py](../2026-12-23-h/surround.py) for the outer door frames. Then draw the lines over the picture and look.
 
+![Navigation Bay before and after](evidence/navigation-ipad.jpg)
+
 **Navigation Bay, as fitted** · [bay.py](bay.py) makes [K1.webp](doorways/K1.webp) from Marc’s picture. It straightens the left door, aims both side walls at the far point, clears the ceiling rails off the back wall and keeps the window. [navigation.py](../../revision/navigation.py) places the things:
 
 - Star map and chart drawer to the left of the Launch door. Fuel gauge to the right.
@@ -20,6 +22,10 @@ Every picture was looked at. Both rooms were set beside their [floor plans](../2
 - The two starred crates have a big gold star on the lid. They stay on top of the pile and at the back of the lift, so nothing covers a star.
 - The crates a child chooses now stand on the lift, so the “3 / 7” on it is true. All sums and words are the same.
 - The freight case is the crate picture. The game still draws each crate’s own sign, star and tick.
+
+![Power Bay before and after](evidence/power-ipad.jpg)
+
+[Both rooms on a phone](evidence/phones.jpg) · [Both rooms with the work done](evidence/finished.jpg)
 
 **Power Bay, as fitted** · [power_room.py](power_room.py) makes [K2.webp](doorways/K2.webp) and [K4_3.webp](doorways/K4_3.webp) from Marc’s pictures. The side walls now run straight up, the slanted ceiling glass is gone, the cable trays aim at the far point and a rust stain is cleaned off. The circuit board is turned flat so it can lie along the wall. The door, floor and two wall frames are as painted. [powerbay.py](../../revision/powerbay.py) places the things:
 
@@ -31,3 +37,28 @@ Every picture was looked at. Both rooms were set beside their [floor plans](../2
 - All words, sums, cards, finds and save rules are the same.
 
 **A fault found here that other rooms share** · The game checks the saved spot when it opens. The route finder could not reach some clear spots beside walls and corners, so a child who stopped there could not open the game again. [routes.py](../../revision/routes.py) fixes it, and the normal build has it now.
+
+## The look check
+
+The look checker went over all five waiting rooms on 24 December. These faults are fixed in every picture above:
+
+- **Navigation:** the crates now stand wholly on the trolley. The bolt and the open drawer have shadows that touch them. The fuel gauge ends above the skirting.
+- **Power:** the wire board, both rooms’ parts screens and the tank and fan sit where they should. The desk screen no longer covers the cradle in front of it.
+- **Engine:** the steam pipe meets the wall level with its foot.
+- **Weapons:** the target board is clear of the corner and the strap.
+- **Engine and Weapons on a phone:** the small pictures on the parts screens are smoother.
+
+**Left as Marc painted them:** the curved feet of Power’s back door, the wooden rail in the Trophy Room and the Flying Pan photo there, which shows an older room.
+
+## Checks
+
+These runs passed before the look fixes. They are running again on the fixed copy, and this line changes when they’re done:
+
+- **Power’s three tasks, its finds and its doors, and Navigation’s crates, chair, bolt, drawer and doors,** played by touch on iPad sideways, iPad upright and phone, with reloads.
+- **Navigation’s star map and fuel sums,** played by touch at the same three sizes, with a wrong answer and a reload in each.
+- **All 14 whole-game routes** in `verify.py`.
+- **Every open door in the station walked both ways** at the same three sizes. The blue door was opened with the key on a phone.
+- **The five discovery walks,** including all 18 finds.
+- **Older saves** in all five rooms open on clear floor. So do 400 standing spots in each of the 12 rooms after a reload.
+
+The game on Marc’s link is still `a66919b7…`. **Not done yet:** touch play on the smallest phone size, the full 107 runs, which come when each room joins, and a real iPad. The new window in Navigation Bay has no words, so a tap on it does nothing.

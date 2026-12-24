@@ -76,7 +76,7 @@ function robotBench(place,x,y,w,h){
  place('robot-bench',x,top,w,foot-top,foot-1,'<ellipse cx="50" cy="97" rx="50" ry="5" fill="#0a2036" opacity=".38"/>'+
    '<image width="100" height="100" preserveAspectRatio="none" transform="translate(100 0) scale(-1 1)" href="'+roomArt.K4_4+'"/>');
  const n=radioCrew.started?GMQRadio.count(radioCrew):powerPlan.stage+Number(powerPlan.won),lamps=radioCrew.started?5:3;
- place('alloc',x+70,y,148,154,foot,'<svg width="100" height="100" viewBox="0 0 148 154" preserveAspectRatio="none" style="overflow:visible">'+
+ place('alloc',x+81,y+8,140,146,foot,'<svg width="100" height="100" viewBox="0 0 148 154" preserveAspectRatio="none" style="overflow:visible">'+
    '<ellipse cx="74" cy="148" rx="50" ry="6" fill="#0a2036" opacity=".35"/>'+
    '<path d="M60 128H88L92 142H106Q112 142 112 149H36Q36 142 42 142H56Z" fill="#8b9db0" stroke="#26364b" stroke-width="3" stroke-linejoin="round"/>'+
    '<rect x="1.500" y="1.500" width="145" height="130" rx="17" fill="#c3cfd9" stroke="#26364b" stroke-width="3"/>'+
@@ -96,18 +96,18 @@ function spareRack(place,x,y,w,h){
    '<ellipse cx="'+w/2+'" cy="'+(h-4)+'" rx="'+w*.52+'" ry="8" fill="#0a2036" opacity=".4"/>'+
    '<image y="'+top+'" width="'+w+'" height="'+w*311/448+'" href="'+roomArt.K4_5+'"/>'+
    many(4,i=>'<svg x="'+(38+i*45)+'" y="'+(top+236*k-66)+'" width="43" height="66" viewBox="0 0 290 448"><image width="290" height="448" href="'+roomArt.K4_6+'"/></svg>')+
-   '<ellipse cx="61" cy="'+(top+12)+'" rx="44" ry="5" fill="#0a2036" opacity=".4"/><ellipse cx="172" cy="'+(top+12)+'" rx="62" ry="5" fill="#0a2036" opacity=".4"/>'+
-   '<rect x="28" y="14" width="66" height="118" rx="12" fill="'+(life?'#106b82':'#1c3a56')+'" stroke="#26364b" stroke-width="3"/>'+
+   '<ellipse cx="61" cy="'+(top+12)+'" rx="44" ry="5" fill="#0a2036" opacity=".4"/><ellipse cx="172" cy="'+(top+12)+'" rx="54" ry="5" fill="#0a2036" opacity=".4"/>'+
+   '<g transform="translate(0 7)"><rect x="28" y="14" width="66" height="118" rx="12" fill="'+(life?'#106b82':'#1c3a56')+'" stroke="#26364b" stroke-width="3"/>'+
    (life?'<circle cx="61" cy="73" r="30" fill="#a9fff0" opacity=".3"/>':'')+
    '<path d="M61 54V92M42 73H80" stroke="'+(life?'#bcffbf':'#829fc4')+'" stroke-width="13" stroke-linecap="round"/><path d="M36 38V108" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/>'+cap(6)+cap(118)+
-   '<g transform="translate(172 71) scale(.86)"><path d="M-62 70H62L70 80H-70Z" fill="#8b9db0" stroke="#26364b" stroke-width="3.500" stroke-linejoin="round"/>'+
+   '<g transform="translate(172 71) scale(.86)"><path d="M-54 70H54L60 80H-60Z" fill="#8b9db0" stroke="#26364b" stroke-width="3.500" stroke-linejoin="round"/>'+
      '<rect x="-76" y="-76" width="152" height="150" rx="27" fill="#a9b9c6" stroke="#26364b" stroke-width="4"/><path d="M-52 -69H52M-69 -50V46" stroke="#eef4f7" stroke-width="5" stroke-linecap="round"/>'+
      many(4,i=>'<circle cx="60" cy="60" transform="rotate('+90*i+')" r="4.500" fill="#dfe7ee" stroke="#3a4a5e" stroke-width="2"/>')+
      '<circle r="65" fill="#0a1930" stroke="'+(air?'#69ffdf':'#4c70a1')+'" stroke-width="6"/>'+
      '<g class="'+(air?'airFan':'')+'">'+many(6,i=>'<path transform="rotate('+60*i+')" d="M0 0C-12 -13 -33 -22 -26 -43Q-20 -60 1 -57C14 -56 23 -45 11 -31Q0 -17 0 0" fill="'+(air?'#8eeaf2':'#80a3c0')+'" stroke="#1e436a" stroke-width="3"/>')+'</g>'+
      '<circle r="16" fill="#ffca55" stroke="#173059" stroke-width="5"/><circle r="7" fill="#ffe9ac"/>'+
      '<path d="M76 -50H92" stroke="#26364b" stroke-width="10"/><circle cx="92" cy="-50" r="7" fill="#fff2c8" stroke="#24375c" stroke-width="3"/>'+
-     '<g transform="translate(92 -50) rotate('+(air?0:86)+') scale(.8)"><g class="'+(air?'rackRibbon':'')+'"><path d="M0 -8C25 -29 62 4 108 -10L94 6L108 21C72 33 28 2 0 17Z" fill="#ff6049" stroke="#671e48" stroke-width="3"/><path d="M22 -15L32 9M54 -9L65 17" stroke="#ffe28d" stroke-width="10"/></g></g></g>'+
+     '<g transform="translate(92 -50) rotate('+(air?0:86)+') scale(.68)"><g class="'+(air?'rackRibbon':'')+'"><path d="M0 -8C25 -29 62 4 108 -10L94 6L108 21C72 33 28 2 0 17Z" fill="#ff6049" stroke="#671e48" stroke-width="3"/><path d="M22 -15L32 9M54 -9L65 17" stroke="#ffe28d" stroke-width="10"/></g></g></g></g>'+
    lamp(44,life)+lamp(155,air)+'</svg>');
 }
 // The three fuses as before, in a painted case under the main power pipe.
@@ -203,8 +203,8 @@ def apply(html: str) -> str:
     patch(" if(id==='nav')place('nav-display',0,0,420,420,392,partsBoard(displaySystems.nav));",
           " if(id==='nav'||id==='power')place(id+'-display',0,0,420,420,392,partsBoard(displaySystems[id]));")
     mark = html.index('.fixture[data-prop="shield-display"] {')
-    html = html[:mark] + on_wall("board", (0, 0), (420, 420), 104, 368, 362, 748, (0, .09)) + "\n" \
-        + on_wall("power-display", (0, 0), (420, 420), 1650, 1890, 218, 466, (-.09, 0)) + "\n" + html[mark:]
+    html = html[:mark] + on_wall("board", (0, 0), (420, 420), 104, 368, 349, 735, (.03, .09)) + "\n" \
+        + on_wall("power-display", (0, 0), (420, 420), 1650, 1890, 206, 454, (-.09, 0)) + "\n" + html[mark:]
 
     patch(".airFan{", ".rackRibbon{animation:rackWave .45s ease-in-out infinite alternate}@keyframes rackWave{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}\n .airFan{")
 

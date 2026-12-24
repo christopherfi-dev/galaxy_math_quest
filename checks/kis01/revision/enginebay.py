@@ -103,7 +103,7 @@ function benchBox(){
 }
 // The pipe comes out of the left wall and goes down into the floor. Steam covers the note tied to it.
 function steamPipe(){
- const bend='M112 196V52Q112 22 82 22H10',ring=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="url(#pipeRing)" stroke="#1d2c44" stroke-width="3"/>';
+ const bend='M112 196V52Q112 22 82 22H-36',ring=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="url(#pipeRing)" stroke="#1d2c44" stroke-width="3"/>';
  const wheel='<circle cx="112" cy="116" r="36" fill="none" stroke="#1d2c44" stroke-width="16"/><path d="M112 82V150M78 116H146" stroke="#1d2c44" stroke-width="12"/>'+
    '<path d="M112 82V150M78 116H146" stroke="#c93b30" stroke-width="6"/><circle cx="112" cy="116" r="36" fill="none" stroke="#d6473a" stroke-width="10"/>'+
    '<path d="M81 98A36 36 0 0 1 128 84" fill="none" stroke="#ff9c86" stroke-width="3.500" stroke-linecap="round"/><path d="M142 134A36 36 0 0 1 100 150" fill="none" stroke="#8f2a26" stroke-width="3.500" stroke-linecap="round"/>'+
@@ -112,17 +112,17 @@ function steamPipe(){
    '<rect x="142" y="92" width="50" height="60" rx="2" fill="#fbeec8" stroke="#4a3a2c" stroke-width="2.500"/><circle cx="162" cy="97" r="2.500" fill="#6b4a2f"/>'+
    [34,27,31,20].map((w,i)=>'<path d="M150 '+(108+i*10)+'h'+w+'" stroke="#7c5b39" stroke-width="2.800" stroke-linecap="round"/>').join('')+'</g>';
  const steam=[[150,58,17],[172,48,22],[190,72,24],[160,84,26],[184,108,30],[152,118,24],[172,142,28],[146,150,18],[196,140,20]];
- return onBoard(202,224,'<defs><radialGradient id="puff" cx=".4" cy=".35"><stop stop-color="#fff"/><stop offset=".62" stop-color="#eef5f9" stop-opacity=".97"/><stop offset="1" stop-color="#cfdfe9" stop-opacity=".55"/></radialGradient>'+
+ return onBoard(248,224,'<g transform="translate(46 0)"><defs><radialGradient id="puff" cx=".4" cy=".35"><stop stop-color="#fff"/><stop offset=".62" stop-color="#eef5f9" stop-opacity=".97"/><stop offset="1" stop-color="#cfdfe9" stop-opacity=".55"/></radialGradient>'+
      '<linearGradient id="pipeRing"><stop stop-color="#8b4226"/><stop offset=".35" stop-color="#ef9f68"/><stop offset="1" stop-color="#7c371f"/></linearGradient></defs>'+
    '<ellipse cx="116" cy="204" rx="58" ry="11" fill="#0a2036" opacity=".4"/>'+
-   '<ellipse cx="8" cy="22" rx="10" ry="30" fill="#8496a8" stroke="#1d2c44" stroke-width="3"/><ellipse cx="11" cy="22" rx="7" ry="23" fill="#b9c6d2"/>'+
+   '<ellipse cx="-38" cy="22" rx="10" ry="30" fill="#8496a8" stroke="#1d2c44" stroke-width="3"/><ellipse cx="-35" cy="22" rx="7" ry="23" fill="#b9c6d2"/>'+
    '<path d="M80 198Q80 188 112 188Q144 188 144 198V204Q144 213 112 213Q80 213 80 204Z" fill="#8496a8" stroke="#1d2c44" stroke-width="3"/><ellipse cx="112" cy="198" rx="30" ry="9" fill="#c3ced8"/>'+
    '<path d="'+bend+'" fill="none" stroke="#1d2c44" stroke-width="32"/><path d="'+bend+'" fill="none" stroke="#8f4427" stroke-width="26"/>'+
    '<path d="'+bend+'" fill="none" stroke="#c86a3c" stroke-width="18" transform="translate(-2 -2)"/><path d="'+bend+'" fill="none" stroke="#ea9a66" stroke-width="9" transform="translate(-4 -4)"/>'+
-   '<path d="M106 176V54Q106 16 80 16H22" fill="none" stroke="#ffd2ac" stroke-width="3" stroke-linecap="round" opacity=".85"/>'+
+   '<path d="M106 176V54Q106 16 80 16H-24" fill="none" stroke="#ffd2ac" stroke-width="3" stroke-linecap="round" opacity=".85"/>'+
    ring(92,50,40,13)+ring(92,164,40,13)+note+wheel+
    (s.valve?'':'<g>'+steam.map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#puff)"/>').join('')+
-     '<path d="M150 62Q160 48 176 54M178 96Q192 92 200 104M150 132Q160 122 174 130" fill="none" stroke="#b4c9d8" stroke-width="2.500" stroke-linecap="round" opacity=".8"/></g>'));
+     '<path d="M150 62Q160 48 176 54M178 96Q192 92 200 104M150 132Q160 122 174 130" fill="none" stroke="#b4c9d8" stroke-width="2.500" stroke-linecap="round" opacity=".8"/></g>')+'</g>');
 }
 """
 
@@ -154,13 +154,14 @@ def apply(html: str) -> str:
     patch("\ninstallDisplayWalls(plan);", "\ninstallDisplayWalls(plan);\nfitEngine(plan);")
 
     # The parts display lies along the left wall.
-    patch(" if(id!=='dock')return;\n // Leave the two large", " if(id==='engine')place('engine-display',0,0,448,304,392,wideBoard(displaySystems.engine));\n if(id!=='dock')return;\n // Leave the two large")
+    patch(" if(id!=='dock')return;\n // Leave the two large", " if(id==='engine')place('engine-display',0,0,224,152,392,wideBoard(displaySystems.engine));\n if(id!=='dock')return;\n // Leave the two large")
     start = html.index('.fixture[data-prop="shield-display"] {')
-    html = html[:start] + on_wall("engine-display", (0, 0), (448, 304), 44, 326, 244, 592, (0, .06)) + "\n" + html[start:]
+    # Half size, so a phone does not shrink the little pictures to jagged bits.
+    html = html[:start] + on_wall("engine-display", (0, 0), (224, 152), 44, 326, 244, 592, (0, .06)) + "\n" + html[start:]
 
     # The toolbox stands on Pip's bench, and the steaming pipe is fixed to the left wall.
     patch("valve:['engine','valve',['wheel','pipe','steam','red wheel'],[1335,669,245,250],[1254,731]]",
-          "valve:['engine','valve',['wheel','pipe','steam','red wheel'],[190,640,202,224],[470,828]]")
+          "valve:['engine','valve',['wheel','pipe','steam','red wheel'],[144,640,248,224],[470,828]]")
     patch("toolbox:['engine','toolbox',['tool box','red box'],[374,728,222,175],[689,766]]",
           "toolbox:['engine','toolbox',['tool box','red box'],[925,284,190,196],[1010,570]]")
     patch("engine:[[382,830,588,906],[1355,828,1562,917]]", "engine:[[725,466,907,490],[915,466,1125,490],[250,826,356,866]]")

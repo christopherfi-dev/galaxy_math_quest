@@ -63,7 +63,7 @@ function chartDrawer(place,x,y,w,h){
    '<path d="M116 186L168 164L226 184L300 163" fill="none" stroke="#7fc8dc" stroke-width="2.500"/>'+
    [[116,186],[168,164],[226,184],[300,163]].map(([a,b])=>'<ellipse cx="'+a+'" cy="'+b+'" rx="6.500" ry="4.500" fill="#ffe07a"/>').join('');
  place('drawer',x,y,w,h,y+h,'<ellipse cx="50" cy="97" rx="52" ry="5" fill="#10233d" opacity=".34"/>'+(s.drawer?
-   '<svg x="'+-19*k+'" y=".300" width="'+693*k+'" height="'+44300/336+'" viewBox="0 0 448 286" preserveAspectRatio="none"><image width="448" height="286" href="'+roomArt.K4_2+'"/>'+
+   '<ellipse cx="50" cy="129" rx="53" ry="7" fill="#10233d" opacity=".34"/><svg x="'+-19*k+'" y=".300" width="'+693*k+'" height="'+44300/336+'" viewBox="0 0 448 286" preserveAspectRatio="none"><image width="448" height="286" href="'+roomArt.K4_2+'"/>'+
      (s.taken.chart?'':chart)+'</svg>':
    '<svg width="100" height="100" viewBox="0 0 448 227" preserveAspectRatio="none"><image width="448" height="227" href="'+roomArt.K4_1+'"/>'+
      '<rect x="118" y="155" width="212" height="28" rx="6" fill="#4f7196"/>'+
@@ -96,7 +96,7 @@ function crateSlot(i,parked){
  }
  const n=manifest.crates.map((_,k)=>k).filter(k=>!load.includes(k)).sort((a,b)=>starred(a)-starred(b)).indexOf(i),row=Math.floor(n/4);
  const [x,y]=trolleyBox(parked);
- return [x+192-w*2+w*(n%4+(row===2?.5:0)),y+243-h-row*h*.75,952+row];
+ return [x+184-w*2+w*(n%4+(row===2?.5:0)),y+224-h-row*h*.75,952+row];
 }
 // The crate's own picture sits on a painted case. A starred crate has a big star on its lid.
 function cargoCase(i){
@@ -190,7 +190,7 @@ def apply(html: str) -> str:
 
     # Where each thing hangs or stands, and where the cadet stops beside it.
     patch("hop:[407,103,366,184,611,540],drawer:[424,312,330,119,730,545],\n   fuel:[1176,157,170,275,1255,664],cargo:[589,740,749,198,1070,691]",
-          "hop:[503,184,286,162,836,562],drawer:[500,360,290,147,834,566],\n   fuel:[1216,180,127,226,1395,520],cargo:[318,579,897,372,1290,790]")
+          "hop:[503,184,286,162,836,562],drawer:[500,360,290,147,834,566],\n   fuel:[1222,180,115,205,1395,520],cargo:[318,579,897,372,1290,790]")
     patch("   case 'radio':radioShelf(place,x,y,w,h);return true;", """   case 'hop':place(key,x,y,w,h,429,wallScreen(signalFace(),w,h));return true;
    case 'drawer':chartDrawer(place,x,y,w,h);return true;
    case 'fuel':fuelGauge(place,x,y,w,h);return true;
@@ -203,11 +203,11 @@ def apply(html: str) -> str:
     patch("exhibitIcon(displaySystems.shield,i).replace('<svg ','<svg x=\"'+(x-68)", "exhibitIcon(system,i).replace('<svg ','<svg x=\"'+(x-68)")
     patch(" if(id!=='dock')return;\n // Leave the two large", " if(id==='nav')place('nav-display',0,0,420,420,392,partsBoard(displaySystems.nav));\n if(id!=='dock')return;\n // Leave the two large")
     start = html.index('.fixture[data-prop="shield-display"] {')
-    html = html[:start] + on_wall("nav-display", (0, 0), (420, 420), 1648, 1886, 224, 462, (-.1, -.01)) + "\n" + html[start:]
+    html = html[:start] + on_wall("nav-display", (0, 0), (420, 420), 1648, 1886, 214, 452, (-.1, -.01)) + "\n" + html[start:]
 
     # The chair and the bolt from K3. The bolt is small, with the same room round it for a finger.
     patch("const paint={chair:seatArt,bolt:()=>at(14,19,.72,boltArt()),",
-          "const paint={chair:()=>stamp('K3_4',0,0,100,100,190/228),bolt:()=>'<ellipse cx=\"50\" cy=\"75\" rx=\"20\" ry=\"6\" fill=\"#0a2036\" opacity=\".4\"/>'+stamp('K3_5',30,43,40,33,162/112),")
+          "const paint={chair:()=>stamp('K3_4',0,0,100,100,190/228),bolt:()=>'<path d=\"M33 71Q37 79 47 77L70 65Q75 61 70 56Z\" fill=\"#0a2036\" opacity=\".4\"/>'+stamp('K3_5',30,43,40,33,162/112),")
     patch("(wall||rid==='engine'||rid==='weapons'?", "(wall||rid==='engine'||rid==='weapons'||key==='bolt'?")
 
     # The lift, the trolley and the eleven cases.
