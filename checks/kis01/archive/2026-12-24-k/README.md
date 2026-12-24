@@ -1,6 +1,6 @@
 # Navigation Bay and Power Bay · 24 December 2026
 
-Marc’s Gemini pictures, saved as he sent them: [KIS-K.zip](originals/KIS-K.zip). Navigation Bay is fitted in a scratch build only (`build.py --next navigation`). The normal build doesn’t include it. Power Bay waits.
+Marc’s Gemini pictures, saved as he sent them: [KIS-K.zip](originals/KIS-K.zip). Both rooms are fitted, in a scratch build only (`build.py --next navigation --next powerbay`). The normal build doesn’t include them.
 
 Every picture was looked at. Both rooms were set beside their [floor plans](../2026-12-23-room-art/plans).
 
@@ -21,4 +21,13 @@ Every picture was looked at. Both rooms were set beside their [floor plans](../2
 - The crates a child chooses now stand on the lift, so the “3 / 7” on it is true. All sums and words are the same.
 - The freight case is the crate picture. The game still draws each crate’s own sign, star and tick.
 
-**A fault found here that other rooms share** · The game checks the saved spot when it opens. The route finder could not reach some clear spots beside walls and corners, so a child who stopped there could not open the game again. [routes.py](../../revision/routes.py) fixes it. Only the scratch build has it so far.
+**Power Bay, as fitted** · [power_room.py](power_room.py) makes [K2.webp](doorways/K2.webp) and [K4_3.webp](doorways/K4_3.webp) from Marc’s pictures. The side walls now run straight up, the slanted ceiling glass is gone, the cable trays aim at the far point and a rust stain is cleaned off. The circuit board is turned flat so it can lie along the wall. The door, floor and two wall frames are as painted. [powerbay.py](../../revision/powerbay.py) places the things:
+
+- Wire board in the left wall’s frame. Parts screen in the right wall’s frame.
+- Fuse box on the back wall by the corner. The yellow robot screen stands on its bench, left of the door.
+- Clean-air tank and fan stand on the battery rack, right of the door. The ribbon hangs until the fan runs.
+- Floor lights in both skirtings. They light the floor once the fuse is in.
+- The loose tile is part of the floor by the right wall. As before, it only shows once the lights are on. Lifted, it lies beside its hole, and the cadet and the repair robot walk round the hole.
+- All words, sums, cards, finds and save rules are the same.
+
+**A fault found here that other rooms share** · The game checks the saved spot when it opens. The route finder could not reach some clear spots beside walls and corners, so a child who stopped there could not open the game again. [routes.py](../../revision/routes.py) fixes it, and the normal build has it now.

@@ -26,7 +26,9 @@ FIT = r"""function fitPower(plan){
  const bay=plan.rooms.ks_power,find=id=>bay.spots.find(p=>p.id===id);
  bay.floor=[[512,473],[1488,473],[1782,914],[218,914]];
  // The cadet stops beside each thing, so a child sees it change.
- for(const [id,face] of [['board','left'],['alloc','left'],['blocks','right'],['fusebox','back']])find(id).face=face;
+ for(const [id,face] of [['board','left'],['alloc','left'],['blocks','left'],['fusebox','back']])find(id).face=face;
+ // On the far side of the rack, clear of Lamp Bot.
+ find('blocks').stand=[1500,560];
  // The bench and the battery rack stand on the floor. Walk round them.
  for(const [l,r,b] of [[560,808,496],[1210,1482,492]]){
    bay.blocks.push([[l,451],[r,451],[r,b],[l,b]]);
