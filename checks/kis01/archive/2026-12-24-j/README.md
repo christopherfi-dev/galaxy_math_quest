@@ -38,7 +38,7 @@ No words, sums, cards, finds or secrets changed. The fan, the orange canister an
 On the scratch copy `3efcc78b…`, with Trophy, Engine and Weapons in:
 
 - **Everything tapped** in both rooms on iPad sideways, iPad upright and two phone sizes. Sideways, everything was tapped again with the tasks done, the boxes open and the steam off.
-- **Every open door walked both ways** on iPad upright and phone. The tunnel, the blue door and the lift to Power were still locked for a new cadet, as they should be. The walks below open them.
+- **Every open door walked both ways** on iPad upright and phone. The tunnel, the blue door and the lift to Power were still locked for a new cadet, as they should be. The discovery walks below reach the Old Store and Power. A separate run on a phone went from the magnet to the key, through the blue door and back.
 - **The five discovery walks pass**, including all 18 finds, the drone flying off and a reload.
 - **Older saves:** all 8,776 old standing spots in Engine and 8,821 in Weapons open on clear floor. The first try left 7 spots inside the ammo box. That’s fixed.
 - **400 standing spots in each of the 12 rooms** open again after a reload.
