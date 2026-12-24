@@ -5,6 +5,63 @@ Faults found by .claude/agents/look-checker.md. No words, numbers or finds chang
 """
 
 
+BOARD = r"""function shieldBoard(){
+ let board='<rect x="6" y="7" width="414" height="418" rx="22" fill="#10233d" opacity=".3"/>'+
+   '<rect x="3" y="3" width="414" height="414" rx="22" fill="#49657d" stroke="#12253a" stroke-width="6"/>'+
+   '<path d="M10 24Q10 10 26 10H394" fill="none" stroke="#c6d8e3" stroke-width="5" stroke-linecap="round"/>'+
+   '<rect x="24" y="24" width="372" height="372" rx="8" fill="#112841" stroke="#0c1a2a" stroke-width="6"/>'+
+   '<path d="M210 27V393M27 210H393" stroke="#05172c" stroke-width="9"/><path d="M212 27V393M27 212H393" stroke="#5b7186" stroke-width="3"/>';
+ for(const [x,y] of [[14,14],[406,14],[406,406],[14,406]])board+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#a3b6c4" stroke="#223849" stroke-width="2"/>';
+ [[117,112],[303,112],[117,298],[303,298]].forEach(([x,y],i)=>{
+   board+=exhibitIcon(displaySystems.shield,i).replace('<svg ','<svg x="'+(x-68)+'" y="'+(y-74)+'" width="136" height="136" ')+
+     '<path d="M'+(x-38)+' '+(y+72)+'H'+(x+38)+'" stroke="'+PTIER[i][1]+'" stroke-width="6" stroke-linecap="round"/>';
+ });
+ return '<svg width="100" height="100" viewBox="0 0 420 420" preserveAspectRatio="none" style="overflow:visible">'+board+'</svg>';
+}
+
+"""
+
+
+def solve(rows):
+    """Plain Gaussian elimination. The last number in each row is the answer side."""
+    n = len(rows)
+    for i in range(n):
+        best = max(range(i, n), key=lambda k: abs(rows[k][i]))
+        rows[i], rows[best] = rows[best], rows[i]
+        rows[i] = [v / rows[i][i] for v in rows[i]]
+        for k in range(n):
+            if k != i:
+                rows[k] = [a - rows[k][i] * b for a, b in zip(rows[k], rows[i])]
+    return [row[-1] for row in rows]
+
+
+def on_wall(prop, at, size, wall, left, right, top, bottom):
+    """CSS that lays a flat picture on a painted side wall.
+
+    `wall` holds two painted lines (height at x = 0, slope) that run along the wall, and
+    how far its upright lines lean at `left` and `right`. `top` and `bottom` say how far
+    down between those lines the picture goes. The browser then does true perspective,
+    so everything in the picture gets smaller towards the far end together.
+    """
+    (y1, s1), (y2, s2), lean = wall
+    def point(x, down, tilt):
+        high = y1 + s1 * x
+        y = high + (y2 + s2 * x - high) * down
+        return x + tilt * (y - high) - at[0], y - at[1]
+    corners = [point(left, top, lean[0]), point(right, top, lean[1]), point(right, bottom, lean[1]), point(left, bottom, lean[0])]
+    w, h = size
+    rows = []
+    for (u, v), (x, y) in zip([(0, 0), (w, 0), (w, h), (0, h)], corners):
+        rows += [[u, v, 1, 0, 0, 0, -u * x, -v * x, x], [0, 0, 0, u, v, 1, -u * y, -v * y, y]]
+    a, b, c, d, e, f, g, k = solve(rows)
+    cells = ",".join(f"{n:.7g}" for n in (a, d, 0, g, b, e, 0, k, 0, 0, 1, 0, c, f, 0, 1))
+    return f'.fixture[data-prop="{prop}"] {{transform-origin:0 0; transform:matrix3d({cells})}}'
+
+
+# Shield Bay's left wall: the panel line above, and the top of the green band.
+SHIELD_WALL = ((138, .2138), (720, -.972), (0, .075))
+
+
 def apply(html: str) -> str:
     def patch(old, new):
         nonlocal html
@@ -43,6 +100,15 @@ def apply(html: str) -> str:
     patch("grid:[1230,179,234,208,1490,634]", "grid:[1225,167,242,240,1490,634]")
     patch("let symbol=key==='battle'||key==='grid'?shieldFace(key):art(type,s);",
           "if(id==='shield'&&(key==='battle'||key==='grid')){place(key,x,y,w,h,y+h,wallScreen(shieldFace(key),w,h));continue}\n   let symbol=art(type,s);")
+    # The shield pictures are drawn flat, then laid on the wall as one board.
+    patch("place('shield-display',0,0,2000,1125,392,'<svg viewBox=\"0 0 2000 1125\" width=\"100\" height=\"100\" preserveAspectRatio=\"none\">'+panel+'</svg>');",
+          "place('shield-display',0,0,420,420,392,shieldBoard());")
+    patch("   const panel='<g transform=\"scale(.89 1)\">'+shieldCase()+'</g>';\n", "")
+    start = html.index("function shieldCase(){")
+    html = html[:start] + BOARD + html[html.index("function drawFurniture(", start):]
+    start = html.index('.fixture[data-prop="poster"] {')
+    html = html[:start] + on_wall("poster", (299, 206), (106, 148), SHIELD_WALL, 294, 388, .06, .72) + "\n" + \
+        on_wall("shield-display", (0, 0), (420, 420), SHIELD_WALL, 22, 266, .1, .86) + html[html.index("}", start) + 1:]
     # The poster is rolled up above the switch.
     start = html.index("     const fold='<svg width=\"100\" height=\"23\"")
     end = html.index("     const rocker=", start)
@@ -166,7 +232,9 @@ function openLunch(place,x,y,w,h){
 }
 // The metal cover on the Old Store's left wall, drawn along that wall.
 function wallHatch(place){
- const at=(u,v)=>{const x=178+134*u,far=(624-x)/314,t=250+142*far,b=250+252*far;return [x-150,t+(b-t)*v-370].map(n=>n.toFixed(1)).join(' ')};
+ // Between the painted ceiling line and the top of the skirting, the way the wall goes.
+ const at=(u,v)=>{const tall=x=>851-1.29*x,L=148,R=282,near=tall(L),far=tall(R),x=L+(R-L)*u*near/((1-u)*far+u*near),
+   y=62+.183*x+(851-1.29*x)*(.587+.2485*v);return [x+.08*(y-62-.183*x)-150,y-370].map(n=>n.toFixed(1)).join(' ')};
  const quad=(a,b,c,d,fill,line='#26364b',wide=2)=>'<path d="M'+[at(a,b),at(c,b),at(c,d),at(a,d)].join('L')+'Z" fill="'+fill+'" stroke="'+line+'" stroke-width="'+wide+'" stroke-linejoin="round"/>';
  let inside='<g transform="translate(5 5)" opacity=".3">'+quad(0,0,1,1,'#10233d','none')+'</g>'+quad(0,0,1,1,'#a9b9c6','#26364b',2.6)+
    '<path d="M'+at(.03,.02)+'L'+at(.97,.02)+'" stroke="#eef4f7" stroke-width="2.500" stroke-linecap="round"/>';
