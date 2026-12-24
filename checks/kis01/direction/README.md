@@ -516,3 +516,7 @@ On the shield pictures and the poster: “The 3-D depth perspective seems off wi
 On a picture of it: “Why is the left door off? Is it not? Is it just me?” “The top left corner of the door looked weird”. It wasn’t just him. [The outer frame was redrawn](../archive/2026-12-23-h/README.md#doorway-frames).
 
 On Pip’s photo: “Is there a way to make the picture smaller and on a wall somewhere. It's dumb to have it in the middle of the room. We shoud be balancing light real life logical with this game.” It’s small enough because “we zoom in on it when we click on it”. Ask this of every object in the rooms still to come: is this where it would really be?
+
+On the photo opened big: “The number looks like a sticker you just put on top of the ship? Can you not make it so it's like actually painted on the ship. Make it look more natural?” The number is now painted along the ship’s side, with the seams and rivets showing through. The ship stands on its legs, and the frame has real metal shading.
+
+He asked how the battle screen stands in the class game. There it stands on two feet against the back wall, in the right corner. Where it goes in the new room is his decision.

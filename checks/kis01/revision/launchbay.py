@@ -122,12 +122,18 @@ function practiceCannons(place,x,y,w,h){
 }
 // Pip's photo in its frame. The same frame shows on the wall and close up.
 function framedShip(){
- return '<rect x="8" y="14" width="346" height="211" rx="12" fill="#5c6470" opacity=".34"/>'+
-   '<rect x="4" y="4" width="346" height="211" rx="11" fill="#c3cbd4" stroke="#1d2c44" stroke-width="8"/>'+
-   '<rect x="24" y="24" width="306" height="171" rx="3" fill="#fff3da" stroke="#1d2c44" stroke-width="5"/>'+
-   '<svg x="40" y="40" width="274" height="139" viewBox="14 25 322 163.4">'+firstShip()+'</svg>'+
-   '<rect x="40" y="40" width="274" height="139" fill="none" stroke="#1d2c44" stroke-width="4"/>'+
-   [[4,4,0],[350,4,90],[350,215,180],[4,215,270]].map(([x,y,r])=>'<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 52V11Q0 0 11 0H52V22H22V52Z" fill="#d9a64e" stroke="#1d2c44" stroke-width="6" stroke-linejoin="round"/>').join('');
+ const metal=(id,c)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+c.map((v,i)=>'<stop offset="'+i/(c.length-1)+'" stop-color="'+v+'"/>').join('')+'</linearGradient>';
+ return '<defs>'+metal('frameSteel',['#eef2f5','#aeb9c4','#dfe5ea','#94a1ae','#c4cdd5'])+metal('frameBrass',['#f3d18a','#c98f3c','#e6b865','#a8742c'])+
+     metal('frameGlass',['rgba(255,255,255,.26)','rgba(255,255,255,.03)','rgba(255,255,255,0)','rgba(255,255,255,0)'])+'</defs>'+
+   '<rect x="8" y="12" width="345" height="211" rx="9" fill="#39424f" opacity=".32"/>'+
+   '<rect x="3" y="3" width="348" height="213" rx="8" fill="url(#frameSteel)" stroke="#1d2c44" stroke-width="4"/>'+
+   '<path d="M9 211V10H345" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>'+
+   '<rect x="21" y="21" width="312" height="177" fill="#f7ecd5" stroke="#1d2c44" stroke-width="3"/>'+
+   '<path d="M24 196V24H331" fill="none" stroke="#8d7c5e" stroke-width="4" opacity=".45"/>'+
+   '<svg x="38" y="38" width="278" height="143" viewBox="14 24.6 322 165.4">'+firstShip()+'</svg>'+
+   '<rect x="38" y="38" width="278" height="143" fill="url(#frameGlass)" stroke="#5a4a38" stroke-width="2.5"/>'+
+   [[3,3,0],[351,3,90],[351,216,180],[3,216,270]].map(([x,y,r])=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 34V9Q0 0 9 0H34L28 18H18V28Z" fill="url(#frameBrass)" stroke="#1d2c44" stroke-width="3.4" stroke-linejoin="round"/>'+
+     '<circle cx="10" cy="10" r="3" fill="#8a5d22" stroke="#1d2c44" stroke-width="1.4"/></g>').join('');
 }
 function wallPhoto(place){
  // It hangs above the radio. A tap opens it big enough to read.
@@ -161,6 +167,17 @@ function trainingScreen(place){""")
     patch("""viewBox="0 0 350 200">'+
    firstShip()+'</svg><p>“The first ship I fixed!”""", """viewBox="0 0 356 225">'+
    framedShip()+'</svg><p>“The first ship I fixed!”""")
+
+    # Marc, 24 December: "The number looks like a sticker ... make it so it's like actually painted on the ship".
+    # The digits follow the hull: along the stripe, and down the lean of the panel lines.
+    # Multiplied paint lets the seams, rivets and shading show through. The ship stands on its legs.
+    start = html.index("   '<g transform=\"rotate(4 205 109)\"><rect x=\"166\"")
+    end = html.index("\n}", start)
+    html = html[:start] + """   '<g style="mix-blend-mode:multiply"><text transform="matrix(.156 .0245 -.041 .152 194 84.4)" text-anchor="middle" letter-spacing="9" fill="#33507c" font-family="system-ui" font-weight="900" font-size="196">'+s.pipNumber+'</text></g>';""" + html[end:]
+    patch("""   '<image x="80" y="36" width="254" height="123" href="'+roomArt.dockShip+'"/>'+""",
+          """   [[139,154],[209,161],[268,160]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale(1.1)"><ellipse cy="2" rx="11" ry="3" opacity=".6" fill="#061628"/>'+
+     path('M-1 -19L-4 0H1L4 -19Z','#8097a4',ink,1)+path('M-7 0H5L7 3H-9Z','#475869',ink,1)+path('M-5 0H4','none','#a7c0cc',.8)+'</g>').join('')+
+   '<image x="80" y="30" width="254" height="123" href="'+roomArt.dockShip+'"/>'+""")
 
     marker = "// All supply crates use the same closed C5 sprite."
     patch(marker, "/*LAUNCH-PICTURES*/" + marker)
