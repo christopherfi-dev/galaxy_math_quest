@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 T = Path(__file__).resolve().parent / "textures"
 # Where the outer corners of the frame go in the 2000 x 1125 room.
@@ -30,8 +30,9 @@ for name, tile in (("Door_shut", "H5_1"), ("Door_open", "H5_2")):
     door = Image.open(T / f"{tile}.webp").convert("RGBA").transform(size, Image.PERSPECTIVE, solve(here, TILE), Image.BICUBIC)
     # The sheet drew a short piece of skirting on each side. The room has its own.
     m = np.array(door)
-    m[:, :3, 3] = 0
-    m[:, size[0] - 4:, 3] = 0
+    edge = Image.new("L", (size[0] * 4, size[1] * 4))
+    ImageDraw.Draw(edge).polygon([(x * 4, y * 4) for x, y in here], fill=255)
+    m[..., 3] = np.minimum(m[..., 3], np.array(edge.resize(size, Image.LANCZOS)))
     Image.fromarray(m).save(T / f"{name}.webp", quality=90, method=6)
     sizes[name] = list(size)
 (T / "sizes.json").write_text(json.dumps(sizes, indent=1) + "\n")

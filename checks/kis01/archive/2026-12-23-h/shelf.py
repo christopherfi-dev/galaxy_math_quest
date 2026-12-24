@@ -10,9 +10,13 @@ T = HERE / "textures"
 html = (HERE.parent / "2026-12-23-fg/Station.html").read_text()
 found = re.search(r'["\s,{]Counter"?:\s*"data:image/\w+;base64,([^"]+)"', html)
 long = np.array(Image.open(BytesIO(base64.b64decode(found[1]))).convert("RGBA"), float)
-left, right, blend = long[:, :475], long[:, 1290:], 50     # both ends keep their own edges
-t = np.linspace(0, 1, blend)[None, :, None]
-short = np.concatenate([left[:, :-blend], left[:, -blend:] * (1 - t) + right[:, :blend] * t, right[:, blend:]], 1)
+def join(a, b, blend=45):
+    t = np.linspace(0, 1, blend)[None, :, None]
+    return np.concatenate([a[:, :-blend], a[:, -blend:] * (1 - t) + b[:, :blend] * t, b[:, blend:]], 1)
+
+
+# Both ends keep their own edges, and the drawer keeps its handle in the middle.
+short = join(join(long[:, :150], long[:, 215:535]), long[:, 1290:])
 Image.fromarray(short.round().astype("uint8")).save(T / "Shelf.webp", quality=90, method=6)
 sizes = json.loads((T / "sizes.json").read_text())
 sizes["Shelf"] = [short.shape[1], short.shape[0]]

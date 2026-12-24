@@ -50,8 +50,8 @@ def straighten(picture, sides="left"):
     along = data[y0 + round(6 * k):y1 + round(6 * k), x0 + round(8 * k):x1 + round(8 * k)]
     data[here] = data[here] * (1 - foot) + along * foot
     # The old post left its shadow on the wall. Continue the clean wall beside it.
-    for y in range(round(385 * k), round(700 * k)):
-        fade = min(1, (y - 385 * k) / (25 * k), (700 * k - y) / (40 * k))
+    for y in range(round(385 * k), round(590 * k)):
+        fade = min(1, (y - 385 * k) / (25 * k), (590 * k - y) / (30 * k))
         near = np.interp(y, [402 * k, 929 * k], [109 * k, 120 * k]) if y > 402 * k else np.interp(y, [346 * k, 402 * k], [131 * k, 109 * k])
         a, b = round(98 * k), round(near + 2 * k)
         clean = data[y, a - round(2 * k):a + 1].mean(0)

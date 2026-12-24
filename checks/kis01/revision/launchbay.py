@@ -134,8 +134,8 @@ function trainingScreen(place){""")
     end = html.index("\n}", start)
     html = html[:start] + """ place('trainer',1212,632,312,268,901,
   '<ellipse cx="50" cy="95" rx="50" ry="6" fill="#0a2036" opacity=".42"/>'+
-  [20,66].map(x=>path('M'+x+' 80H'+(x+14)+'L'+(x+16)+' 96H'+(x-2)+'Z','#46658f','#1d2c44',1.4)+
-    path('M'+(x-4)+' 93H'+(x+18)+'V98H'+(x-4)+'Z','#35507a','#1d2c44',1.4)).join('')+
+  [20,66].map(x=>path('M'+x+' 80H'+(x+14)+'L'+(x+16)+' 96H'+(x-2)+'Z','#46658f','#1d2c44',.8)+
+    path('M'+(x-4)+' 93H'+(x+18)+'V98H'+(x-4)+'Z','#35507a','#1d2c44',.8)).join('')+
   stamp('H5_5',0,0,100,85,312/228)+
   '<svg x="9" y="12.5" width="82" height="61" viewBox="6 6 88 58" preserveAspectRatio="none">'+
   '<text x="50" y="22" fill="'+gold+'" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="15">BATTLE</text>'+
