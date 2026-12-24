@@ -51,7 +51,7 @@ The painted floor is narrower at the back. A cadet or dropped item from an older
 
 ## Phone copy
 
-[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=48fc1154), Pages commit `48fc1154`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
+[page.py](page.py) and [publish.sh](publish.sh) made [the test page](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=e3b12706), Pages commit `e3b12706`. Only that new folder changed. It has its own save names. In a full local copy of the site, 66 made-up class and F/G saves were unchanged after playing it. No file was missing and nothing outside the site was called. It starts at the Arrival Dock like the F/G test. It has computer battles only, because classmate practice needs the private server.
 
 ## Checks
 
@@ -127,7 +127,7 @@ Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the
 
 The look checker went over it before Marc saw it. It found the photo squeezed, the photo’s close-up in a different frame, the play button over the edge of its screen, no outline on the blue door, and the radio cabinet’s top drawn as if from straight in front. All are fixed. After the launch pad went in it looked again. The lights round the pad looked like balls, and the battle cards touched the edge of their screen. Both are fixed.
 
-All 92 test runs passed on the build that’s on his link. A real iPad hasn’t been checked.
+All 107 test runs passed on Station.html `a66919b7…`, the build that’s on his link. One of them tried 400 standing spots in each of the 12 rooms, and the game could open again from every one. A real iPad hasn’t been checked.
 
 **The game could refuse to open again.** The agent fitting Navigation Bay found this on 24 December. When the private game opens, it checks that the saved spot can be walked to from every door. Beside some walls and corners the route finder failed, the page stopped, and the save kept it that way. In the Dock, walk to (446, 803) and reload. Of 4,800 clear spots tried on the build at Marc’s link, 19 did this, in six rooms. The class game doesn’t have this check.
 
