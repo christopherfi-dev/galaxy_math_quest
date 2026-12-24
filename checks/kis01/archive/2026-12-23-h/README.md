@@ -135,7 +135,15 @@ All 92 test runs passed on the build that’s on his link. A real iPad hasn’t 
 - It said the battle’s **Leave** did nothing. That was the test setup: the game asks “Leave the battle? It is saved. You can finish it later.” and the setup answered No. Checked again with both answers. It works.
 - A hit of 30 took one heart. That’s Marc’s rule: the defender may put the whole hit on one weak part.
 - It never worked out what the launch pad was. The class game has LAUNCH PAD written on the floor. Marc said yes to painting it on the new one. Done, flat on the hatch.
-- The corner says “Nia’s safety test”. The task that opens is called “Weapons Coding”. Marc decides.
-- Marc said, “Fix the problems it found.” [battlelook.py](../../revision/battlelook.py) fixes three pictures in the battle, in the private build only: the shield’s name was cut off on an iPad held sideways, the part’s name showed through “GIVE IT UP? tap again”, and “cannot defend” touched its box. No rule, card, number or word changed. The class game still has them.
+- The corner said “Nia’s safety test”. The task that opens is called “Weapons Coding”. Marc saw the old and new words and said, “Ok”. [niawords.py](../../revision/niawords.py) uses both names, and mentions Finished only once there is a Finished button.
+- Marc said, “Fix the problems it found.” [battlelook.py](../../revision/battlelook.py) fixes four pictures in the battle, in the private build only: the shield’s name was cut off on an iPad held sideways, the part’s name showed through “GIVE IT UP? tap again”, “cannot defend” touched its box, and the shield’s white cracks crossed the sums. No rule, card, number or word changed. The class game still has them.
+
+**A whole battle.** Marc asked for the same agent to finish a battle. Its first one was lost when the test iPad closed, so it played a new one and won in 12 rounds.
+
+- **Good:** spreading 10 damage so all five parts lived with 1 heart each. A shield of 25 stopping exactly 25. Bringing the Engine back. It felt its choices mattered more than luck.
+- **Slow:** about half its touches went on breaking and placing blocks. Round 7 took 15 taps to place 10.
+- **The end felt the same each round.** From round 9, a hit of any size cost one weak part. That’s Marc’s rule, so nothing changed.
+- **After winning**, the room says “You are back in the Launch Bay. You have 2 practice battles left.” It doesn’t say you won. Marc decides the words.
+- **“It breaks. The rest goes through.”** shows even when a shield stops the whole hit. Marc decides the words.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”

@@ -1,4 +1,4 @@
-"""Three small picture faults in the practice battle, found by a player with no instructions.
+"""Four small picture faults in the practice battle, found by a player with no instructions.
 
 The class game's battle has them too. Only the private build changes. No rule, card, number or word changes.
 """
@@ -25,4 +25,7 @@ def apply(html):
     # On a wide screen the top of the shield's name was cut off while a child chose which parts take the hit.
     patch("vb=[sp.cx-vw/2,sp.cy-14-vh/2,vw,vh];",
           "vb=[sp.cx-vw/2,sp.cy-14-vh/2-(B.shieldWorks(S,S.P[0])?Math.max(0,181-vh/2):0),vw,vh];")
+    # The shield's white cracks ran across the sums above the end parts. They stay short while a child places a hit.
+    patch("l18,22 l-16,10 l20,22", "'+(U.phase==='alloc'&&side===0?'l7,8 l-6,4 l7,7':'l18,22 l-16,10 l20,22')+'")
+    patch("l-10,24 l20,8 l-12,22 M", "'+(U.phase==='alloc'&&side===0?'l-5,11 l10,4 l-6,10':'l-10,24 l20,8 l-12,22')+' M")
     return html[:start] + encode(page) + html[start + used:]
