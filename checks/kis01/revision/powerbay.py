@@ -39,19 +39,22 @@ FIT = r"""function fitPower(plan){
  // Tap the painted frames on the side walls and the loose tile itself.
  const frame=[[60,365],[72,325],[104,298],[330,172],[374,182],[392,226],[406,452],[66,808]],
    far=frame.map(([x,y])=>[2000-x,y]).reverse();
- for(const [id,shape,box,stand] of [['board',frame,[60,172,406,808],[440,690]],['display_power',far,[1594,172,1940,808],[1560,660]]]){
+ for(const [id,shape,box,stand] of [['board',frame,[60,172,406,808],[440,690]],['display_power',far,[1594,172,1940,808],[1540,625]]]){
    const spot=find(id);
    spot.box=box;spot.stand=stand;spot.hit=(x,y)=>inside(shape,x,y);
  }
+ // The fuse box is small now that it hangs at its true size, so a finger gets the wall round it too.
+ find('fusebox').box=[424,100,570,350];
  find('plate').hit=(x,y)=>inside([[1480,644],[1642,644],[1752,812],[1566,812]],x,y);
  // An older save may have boots or a dropped item where a wall, the bench or
  // the rack stands now. Step them out, level with where they were.
  plan.layout=11;
  bay.formerFloor=[1,2,3,4,5,6,7,8,9,10].flatMap(from=>{
-   const strips=[[0,440,545,484,512,560],[545,440,830,530,690,575],[830,440,1190,484,1000,560],[1190,440,1500,526,1346,572],[1500,440,2000,484,1490,560],
-     [0,0,2000,484,1000,560],[0,906,2000,1125,1000,880]];
+   const strips=[[0,440,534,484,512,560],[534,440,830,530,690,575],[830,440,1190,484,1000,560],[1190,440,1500,526,1346,572],[1500,440,2000,484,1490,560],
+     ...(s.taken.platechip?[[1458,634,2000,832,1436,640]]:[]),
+     [0,0,2000,484,1000,560],[0,906,600,1125,420,880],[600,906,1400,1125,1000,880],[1400,906,2000,1125,1580,880]];
    for(let y=484;y<906;y+=30){
-     const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(500,y+15));
+     const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(512,y+15));
      strips.push([0,y,edge+34,y+30,edge+80,floor],[1966-edge,y,2000,y+30,1920-edge,floor]);
    }
    return strips.map(([l,t,a,b,x,y])=>({from,box:[l,t,a,b],feet:[x,y],drop:[x,y]}));
@@ -181,6 +184,16 @@ def apply(html: str) -> str:
    case 'hop':place(key,x,y,w,h,429,wallScreen(signalFace(),w,h));return true;""")
     patch("function fitNavigation(plan){", FIT + "function fitNavigation(plan){")
     patch("\nfitNavigation(plan);", "\nfitNavigation(plan);\nfitPower(plan);")
+
+    # Once the tile is up there is a hole, so the cadet walks round it. Before that the floor feels like any other.
+    patch(" const obstacles={\n", " const obstacles={\n   power:s.taken.platechip?[[1489,648,1760,818]]:[],\n")
+    # The repair robot may be waiting on that tile when it comes up. It waits by the cadet instead,
+    # and does not follow old footsteps back across the hole.
+    patch(" const obstacles={\n", " const mate=S.tally;\n"
+          " if(s.taken.platechip&&mate?.robotRoom==='ks_power'&&mate.rx>1474&&mate.rx<1790&&mate.ry>640&&mate.ry<826)Object.assign(mate,{rx:1330,ry:648});\n"
+          " const obstacles={\n")
+    patch("while (robotTrail.length > 1 && Math.hypot(p[0] - S.rx, p[1] - S.ry) < 6)",
+          "while (robotTrail.length > 1 && (Math.hypot(p[0] - S.rx, p[1] - S.ry) < 6 || !walkable(R, p[0], p[1])))")
 
     # Both side frames hold a flat picture, laid along the wall.
     patch(" if(id==='nav')place('nav-display',0,0,420,420,392,partsBoard(displaySystems.nav));",
