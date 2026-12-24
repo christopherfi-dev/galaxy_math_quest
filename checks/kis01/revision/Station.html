@@ -24215,7 +24215,8 @@ function partingWord(text,labels){
   if(p?.crate)return 'Leave';
   if(labels.some(w=>/^(Take|Pick up)( |$)/.test(w)))return 'Leave it there';
   if(p?.person||/^[A-Z][\w ]* (says|asks), “/.test(text))return parting.word;
-  return 'Step back';
+  // "Back" is already there. Two backs side by side look like the same button.
+  return labels.includes('Back')?'':'Step back';
 }
 function roomControls() {
   const card=$('card'), row=$('cardrow'), ok=$('cardok');
@@ -24316,7 +24317,7 @@ function roomControls() {
     }
     choices=buttons.some(([word])=>word==='Leave')?buttons:tOfferChoices(buttons);
     const out=partingWord(text,choices.map(([word])=>word));
-    choices=choices.map(([word,...rest])=>[word==='Leave'?out:word,...rest]);
+    choices=choices.map(([word,...rest])=>[word==='Leave'?out:word,...rest]).filter(([word])=>word);
     refresh();
   };
 }
@@ -30508,7 +30509,7 @@ function sloshingJar(){
 }
 function tiltJar(){
  s.tilted=true;save();
- say('Tiny green dots drift across the glass. The lid is shut tight.',[['Back',fieldReport],leave]);
+ say('The water sloshes, and tiny green dots swirl around. Are they alive? Sal doesn’t know yet.',[['Back',fieldReport],leave]);
  sloshingJar();
 }
 const salReplies={
@@ -30526,7 +30527,7 @@ function fieldReport(){
  if(!s.kisSalVisit){s.kisSalVisit=true;save()}
  const call=s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. What can you see on it from the shore?”':
    s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back in this jar. What happens when you tilt it?”':
-   'Sal left this jar and two photos of an island.';
+   'Sal filled this jar with water from the island in these photos. There’s something in it! Tilt the jar and take a look.';
  const choices=Object.keys(salReplies).filter(line=>s.tilted||line!=='I see green dots.');
  say(s.report?'Your note to Sal says “'+s.report+'”':call,[
    ['Tilt the jar',tiltJar],['See the shore',seeShore],['Ask Sal',askSal],
@@ -35491,7 +35492,7 @@ function present(fn){
    closeButton.hidden=children.some(b=>b.tagName==='BUTTON'&&['Leave','Maybe later','Back to Launch Bay','Close'].includes(b.textContent));
    if(panel().querySelector('.collectCircuit'))closeButton.hidden=true;
    const exit=children.find(b=>b.tagName==='BUTTON'&&b.textContent==='Leave');
-   if(exit)exit.textContent=partingWord(msg,children.map(b=>b.textContent));
+   if(exit){exit.textContent=partingWord(msg,children.map(b=>b.textContent));if(!exit.textContent)exit.remove()}
    if(!modal.open)modal.showModal();
    modal.scrollTop=0;
  }

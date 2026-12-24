@@ -83,5 +83,9 @@ def apply(html: str) -> str:
 
     patch("""picture('<g transform="rotate(-20 50 50) scale(.8) translate(12 12)">'+art('sample',s)+'</g>');""",
           "sloshingJar();")
+    patch("'Sal left this jar and two photos of an island.'",
+          "'Sal filled this jar with water from the island in these photos. There’s something in it! Tilt the jar and take a look.'")
+    patch("Tiny green dots drift across the glass. The lid is shut tight.",
+          "The water sloshes, and tiny green dots swirl around. Are they alive? Sal doesn’t know yet.")
     patch("function tiltJar(){\n", DRAW.lstrip("\n") + "function tiltJar(){\n")
     return html

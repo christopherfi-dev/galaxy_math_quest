@@ -16,7 +16,8 @@ function partingWord(text,labels){
   if(p?.crate)return 'Leave';
   if(labels.some(w=>/^(Take|Pick up)( |$)/.test(w)))return 'Leave it there';
   if(p?.person||/^[A-Z][\\w ]* (says|asks), “/.test(text))return parting.word;
-  return 'Step back';
+  // "Back" is already there. Two backs side by side look like the same button.
+  return labels.includes('Back')?'':'Step back';
 }
 """
 
@@ -33,7 +34,7 @@ def apply(html: str) -> str:
     patch("    choices=buttons.some(([word])=>word==='Leave')?buttons:tOfferChoices(buttons);\n",
           "    choices=buttons.some(([word])=>word==='Leave')?buttons:tOfferChoices(buttons);\n"
           "    const out=partingWord(text,choices.map(([word])=>word));\n"
-          "    choices=choices.map(([word,...rest])=>[word==='Leave'?out:word,...rest]);\n")
+          "    choices=choices.map(([word,...rest])=>[word==='Leave'?out:word,...rest]).filter(([word])=>word);\n")
     # Words that asked something go with their buttons. Otherwise a question stays
     # under the room with no way to answer it. New words are kept.
     patch("          readOk(true);\n          refresh();\n          answer();\n",
@@ -52,7 +53,7 @@ def apply(html: str) -> str:
     patch("   if(panel().querySelector('.collectCircuit'))closeButton.hidden=true;\n",
           "   if(panel().querySelector('.collectCircuit'))closeButton.hidden=true;\n"
           "   const exit=children.find(b=>b.tagName==='BUTTON'&&b.textContent==='Leave');\n"
-          "   if(exit)exit.textContent=partingWord(msg,children.map(b=>b.textContent));\n")
+          "   if(exit){exit.textContent=partingWord(msg,children.map(b=>b.textContent));if(!exit.textContent)exit.remove()}\n")
     patch(" interact(p){\n   rememberObject(p);\n",
           " interact(p){\n   rememberObject(p);\n"
           "   facePart({person:['jo','kit','bea','sal','pip','worker'].includes(p.id),\n"
