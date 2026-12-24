@@ -7,6 +7,7 @@ from pathlib import Path
 import base64, json
 
 from looks import on_wall
+import routes
 
 ART = Path(__file__).resolve().parent.parent / "archive/2026-12-24-k/textures"
 ROOM = ART.parent / "doorways/K1.webp"
@@ -45,7 +46,10 @@ FIT = r"""function fitNavigation(plan){
  // thing stands now. Step them out, level with where they were.
  plan.layout=10;
  bay.formerFloor=[1,2,3,4,5,6,7,8,9].flatMap(from=>{
-   const strips=[[460,440,850,566,836,560],[0,0,2000,484,1000,560],[0,906,488,1125,400,700],[480,906,860,1125,700,700],
+   const strips=[[460,440,850,566,836,560],[0,440,460,566,520,590],[1400,0,2000,484,1420,560],[0,0,2000,484,1000,560],
+     // The lift and the trolley, or only the trolley once it has rolled clear.
+     ...(s.loaded?[[0,780,632,1125,676,800],[480,906,860,1125,700,860]]:
+       [[0,730,460,1125,440,710],[460,730,620,1125,560,710],[620,730,780,1125,700,710],[780,730,1240,1125,1290,790]]),
      [1140,906,1300,1125,1290,800],[1300,906,2000,1125,1600,800]];
    for(let y=484;y<906;y+=30){
      const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(500,y+15));
@@ -141,14 +145,18 @@ function sendCrates(){
  const leaving=['scale',...s.load.map(i=>'freight-'+i)].map(id=>freight.querySelector('[data-prop="'+id+'"]')?.cloneNode(true));
  refresh();
  if(noMotion())return;
- // The lift goes down with its seven crates. Then the trolley rolls clear.
+ // The lift sinks into the floor with its seven crates. Then the trolley rolls clear.
+ const shaft=document.createElement('div'),[x,y,w,h]=liftBox;
+ shaft.style.cssText='pointer-events:none;position:absolute;overflow:hidden;left:'+(x-20)+'px;top:'+(y-60)+'px;width:'+(w+40)+'px;height:'+(h+54)+'px;z-index:944';
+ freight.append(shaft);
  for(const node of leaving){
    if(!node)continue;
    node.classList.remove('fixture');
-   freight.append(node);
-   node.animate([{transform:'none'},{transform:'translateY(310px)',opacity:0}],
-     {duration:800,easing:'ease-in',fill:'forwards'}).onfinish=()=>node.remove();
+   node.style.left=parseFloat(node.style.left)-x+20+'px';node.style.top=parseFloat(node.style.top)-y+60+'px';
+   shaft.append(node);
+   node.animate([{transform:'none'},{transform:'translateY(310px)'}],{duration:800,easing:'ease-in',fill:'forwards'});
  }
+ setTimeout(()=>shaft.remove(),820);
  const roll=[{transform:'translateX(613px)'},{transform:'translateX(613px)',offset:.42},{transform:'none'}];
  moveFind('nav','cargo',roll,1500);moveFind('nav','cargo-shadow',roll,1500);
  manifest.crates.forEach((_,i)=>{if(!s.load.includes(i))moveFind('nav','freight-'+i,roll,1500)});
@@ -167,6 +175,9 @@ def apply(html: str) -> str:
         assert html.count(first) == 1 and html.count(last) == 1, (html.count(first), html.count(last), first[:60])
         a = html.index(first)
         html = html[:a] + new + html[html.index(last, a):]
+
+    # More things to walk round means more corner spots the finder must reach.
+    html = routes.apply(html)
 
     # The painting replaces the drawn shell, its doors and its arrows.
     patch("launch:'H2',", "launch:'H2',nav:'K1',")
@@ -189,7 +200,7 @@ def apply(html: str) -> str:
     patch("exhibitIcon(displaySystems.shield,i).replace('<svg ','<svg x=\"'+(x-68)", "exhibitIcon(system,i).replace('<svg ','<svg x=\"'+(x-68)")
     patch(" if(id!=='dock')return;\n // Leave the two large", " if(id==='nav')place('nav-display',0,0,420,420,392,partsBoard(displaySystems.nav));\n if(id!=='dock')return;\n // Leave the two large")
     start = html.index('.fixture[data-prop="shield-display"] {')
-    html = html[:start] + on_wall("nav-display", (0, 0), (420, 420), 1646, 1892, 222, 474, (-.1, -.01)) + "\n" + html[start:]
+    html = html[:start] + on_wall("nav-display", (0, 0), (420, 420), 1648, 1886, 224, 462, (-.1, -.01)) + "\n" + html[start:]
 
     # The chair and the bolt from K3. The bolt is small, with the same room round it for a finger.
     patch("const paint={chair:seatArt,bolt:()=>at(14,19,.72,boltArt()),",

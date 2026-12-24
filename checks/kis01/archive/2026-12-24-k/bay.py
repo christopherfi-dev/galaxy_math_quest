@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "2026-12-23-h"
 sys.path.insert(0, str(OLD))
 import arch, hang                       # noqa: E402
-from surround import surround           # noqa: E402
+import surround as frames               # noqa: E402
 
 VIOLET = dict(side=(96, 78, 103), face=(150, 122, 153), line=(84, 66, 92), panel=(90, 122, 150), shade=(56, 82, 112), deep=(48, 72, 102))
 INK = np.array([33, 45, 66.])
@@ -97,9 +97,25 @@ def aim_frame(picture):
     y, x = np.mgrid[0:560, 1590:1960].astype(float)
     top = 192 + .5 * (x - 1685)
     near = np.interp(y - top, [-70, -8, 60, 210], [0, 1, 1, 0])
-    move = (x - 1765) * .06 * near * np.clip((x - 1590) / 20, 0, 1) * np.clip((1959 - x) / 14, 0, 1)
+    move = (x - 1735) * .115 * near * np.clip((x - 1590) / 20, 0, 1) * np.clip((1959 - x) / 14, 0, 1)
     for c in range(3):
         data[:560, 1590:1960, c] = ndimage.map_coordinates(data[..., c], [y - move, x], order=1)
+    return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
+
+
+def soft_wall(picture):
+    """The old round frame left a dark smudge on the wall above the new one. Give it clean wall and a light shadow."""
+    data = np.array(picture.convert("RGB"), float)
+    mask = Image.new("L", (440, 520))
+    ImageDraw.Draw(mask).polygon([tuple(map(float, p)) for p in frames.wall()(frames.ring(1))], fill=255)
+    gap = ndimage.distance_transform_edt(np.asarray(mask) == 0)
+    wall = ndimage.gaussian_filter(data[:520, :440], (6, 6, 0))
+    _, (row, col) = ndimage.distance_transform_edt(gap < 40, return_indices=True)
+    col = np.clip(col, 50, 380)
+    clean = ndimage.gaussian_filter(wall[row, col], (5, 5, 0)) * (1 - .17 * np.exp(-gap / 7))[..., None]
+    y, x = np.mgrid[0:520, 0:440]
+    share = np.clip((40 - gap) / 14, 0, 1) * np.clip((gap - 1.8) / 1.4, 0, 1) * np.clip((x - 47) / 4, 0, 1) * np.clip((384 - x) / 6, 0, 1) * np.clip((430 - y) / 40, 0, 1)
+    data[:520, :440] = data[:520, :440] * (1 - share[..., None]) + clean * share[..., None]
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 
 
@@ -109,7 +125,7 @@ def navigation(picture):
     done = hang.aim_front(done, "both")
     done = hang.raise_walls(back_wall(done), skip=46)
     done = aim_frame(hang.aim_tops(done, "left"))
-    return surround(done, "left", VIOLET, None)
+    return soft_wall(frames.surround(done, "left", VIOLET, None))
 
 
 if __name__ == "__main__":
