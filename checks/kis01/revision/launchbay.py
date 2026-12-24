@@ -67,19 +67,19 @@ def apply(html: str) -> str:
    const [c,d]=shape[(i+1)%shape.length];
    return (c-a)*(y-b)>=(d-b)*(x-a);
  });
- const arch=[[48,371],[68,309],[330,168],[395,195],[412,560],[196,891],[50,833]],
-   blue=[[1625,205],[1850,325],[1850,891],[1611,586]];
+ const arch=[[48,371],[68,309],[330,158],[395,185],[412,560],[196,891],[50,833]],
+   blue=[[1625,186],[1850,325],[1850,891],[1611,586]];
  const west=find('launch_survey');
- west.box=[48,168,412,891];
+ west.box=[48,158,412,891];
  west.hit=(x,y)=>inside(arch,x,y);
  find('launch_club').hit=(x,y)=>inside(blue,x,y);
  // An older save may have boots or a dropped item where a wall, the picture
  // or the battle screen stands now. Step them out, level with where they were.
  plan.layout=9;
  bay.formerFloor=[1,2,3,4,5,6,7,8].flatMap(from=>{
-   const strips=[[770,440,975,552,870,585],[1160,440,1510,560,1330,592],[0,0,2000,484,1000,560],[0,906,480,1125,400,880],[480,906,860,1125,820,880],
+   const strips=[[770,440,975,552,870,585],[1160,440,1510,560,1330,592],[1510,440,2000,560,1490,588],[0,0,2000,484,1000,560],[0,906,488,1125,400,880],[480,906,860,1125,820,880],
      [1140,906,1226,1125,1150,880],[1226,906,2000,1125,1590,870],
-     [480,840,770,906,440,870],[1210,808,1526,906,1176,870]];
+     [462,832,788,910,440,870],[1192,800,1540,910,1176,870]];
    for(let y=484;y<906;y+=30){
      const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(500,y+15));
      strips.push([0,y,edge+34,y+30,edge+80,floor],[1966-edge,y,2000,y+30,1920-edge,floor]);

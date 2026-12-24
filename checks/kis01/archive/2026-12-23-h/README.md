@@ -101,7 +101,7 @@ Left alone: the battle board in Shield Bay is cut at the edge on an upright scre
 
 ## Launch Bay
 
-Marc said “Ok. Do it” on 24 December: fit the picture now, and keep it off his link until he has played the jar and finished the Observatory. It is in [launchbay.py](../../revision/launchbay.py). The ordinary build leaves it out. Build it with `python3 -B build.py --next launchbay --out FOLDER`.
+Marc said “Ok. Do it” on 24 December: fit the picture, and keep it off his link until he had played the jar. After playing it he said, “Do launch bay”. It is in [launchbay.py](../../revision/launchbay.py) and is now part of the main build.
 
 [door.py](door.py) tilts the flat H5 door onto the right wall, shut and open. Its lower corners stand on the line where the wall meets the floor.
 
@@ -116,5 +116,7 @@ Marc said “Ok. Do it” on 24 December: fit the picture now, and keep it off h
 | Photo on thin wooden legs | H4 easel. Same photo and number |
 | Flat battle screen | H5 frame on two feet. Same words and cards |
 | Cup drawn on a sliding door | H5 blue door with a cup, handle and keyhole. It opens onto a dark passage and shows no trophies |
+
+Checks at iPad sideways, iPad upright and phone sizes: every door both ways, the blue door from string to key to Trophy Room and back, each thing before and after use, a reload at each step, and standing beside and behind each thing. An older save by the back right wall would have opened inside the cannon control. That’s fixed. All 56,617 old standing spots now open on clear floor.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”

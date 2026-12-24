@@ -4,9 +4,9 @@
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). Don’t start one until Marc says so.
 
-**Now · The Observatory (once Survey) is waiting for Marc.** It has [five Star Map flights, a nebula in the window, name tags and Leo, who was Kit](archive/2026-12-23-h/README.md#after-marcs-replies). [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=2433c803) · [Pictures, changes and checks](archive/2026-12-23-h/README.md). The H, J and K pictures are all saved in the archive. Marc let Launch be fitted on 24 December. It stays off his link until he says the Observatory is finished. Start no other room until then. On 24 December every wall, ceiling and doorway was re-aimed at [one point in the distance](archive/2026-12-23-h/README.md#how-things-line-up), as Marc and Kaem asked. Marc allowed one new test page, `docs/kis-dev/rooms/`, with its own saves. Change nothing else on the Pages branch.
+**Now · Launch Bay is being checked for Marc’s link.** After playing the jar he said, “Do launch bay”. [What changed](archive/2026-12-23-h/README.md#launch-bay). When it’s on his link, stop and wait for him. **The Observatory** (once Survey) has [five Star Map flights, a nebula in the window, name tags and Leo, who was Kit](archive/2026-12-23-h/README.md#after-marcs-replies). [Play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=2433c803) · [Pictures, changes and checks](archive/2026-12-23-h/README.md). The H, J and K pictures are all saved in the archive. Trophy is next, only when Marc says so. On 24 December every wall, ceiling and doorway was re-aimed at [one point in the distance](archive/2026-12-23-h/README.md#how-things-line-up), as Marc and Kaem asked. Marc allowed one new test page, `docs/kis-dev/rooms/`, with its own saves. Change nothing else on the Pages branch.
 
-**Launch** · Marc said to start fitting it on 24 December. It is [in progress](archive/2026-12-23-h/README.md#launch-bay) and isn’t on his link. Send it only after he says the Observatory is finished. **For Trophy** · Use H3.
+**For Trophy** · Use H3. Its wood side walls still have a strip that slopes the wrong way.
 
 ## First walk
 
