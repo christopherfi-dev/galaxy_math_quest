@@ -47,7 +47,8 @@ def on_wall(prop, at, size, left, right, top, bottom, lean):
     shrinks with its frame.
     """
     def point(x, start, tilt):
-        y = FAR[1] + (start - FAR[1]) * (x - FAR[0]) / (left - FAR[0])
+        steep = (start - FAR[1]) / (left + lean[0] * (start - top) - FAR[0])
+        y = (FAR[1] + steep * (x - tilt * top - FAR[0])) / (1 - steep * tilt)
         return x + tilt * (y - top) - at[0], y - at[1]
     corners = [point(left, top, lean[0]), point(right, top, lean[1]), point(right, bottom, lean[1]), point(left, bottom, lean[0])]
     w, h = size
@@ -233,7 +234,7 @@ function openLunch(place,x,y,w,h){
 function wallHatch(place){
  // Its long edges run to the same far point as the skirting below.
  const at=(u,v)=>{const L=150,R=276,near=1000-L,far=1000-R,x=L+(R-L)*u*near/((1-u)*far+u*near),
-   y=-200+(668+141*v)*(1000-x)/(1000-L);return [x+.08*(y-420)-150,y-370].map(n=>n.toFixed(1)).join(' ')};
+   K=(668+141*v)/(1000-L),y=(-200+K*(1033.6-x))/(1+.08*K);return [x+.08*(y-420)-150,y-370].map(n=>n.toFixed(1)).join(' ')};
  const quad=(a,b,c,d,fill,line='#26364b',wide=2)=>'<path d="M'+[at(a,b),at(c,b),at(c,d),at(a,d)].join('L')+'Z" fill="'+fill+'" stroke="'+line+'" stroke-width="'+wide+'" stroke-linejoin="round"/>';
  let inside='<g transform="translate(5 5)" opacity=".3">'+quad(0,0,1,1,'#10233d','none')+'</g>'+quad(0,0,1,1,'#a9b9c6','#26364b',2.6)+
    '<path d="M'+at(.03,.02)+'L'+at(.97,.02)+'" stroke="#eef4f7" stroke-width="2.500" stroke-linecap="round"/>';

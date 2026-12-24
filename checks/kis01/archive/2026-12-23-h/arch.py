@@ -145,6 +145,8 @@ if __name__ == "__main__":
             done = hang.dining_hall(done)
             hall = Image.open(source).convert("RGB")
         else:
+            if name in ("F1", "H1", "H2"):
+                done = hang.aim_front(done, side)
             done = hang.raise_walls(hang.aim_tops(done, side, framed=name != "G1"), beam=536 if name == "F1" else 508)
         done.save(out, quality=88, method=6)
         print(name, side, out.stat().st_size)

@@ -61,30 +61,45 @@ def wash(data, xs, top, bottom, k, keep=()):
         own = data[a - 2:a + 1, px].mean(0) * (1 - t) + data[b:b + 3, px].mean(0) * t
         data[a:b + 1, px] = own * (1 - edge) + mix * edge
     for x in keep:                  # an upright line comes down from under the window
-        for px in range(round((x - 4) * k), round((x + 5) * k)):
-            b = round(bottom(px / k) * k)
-            for y in range(b - round(34 * k), b + 1):
-                c = round(px + .085 * (b - y))
-                data[y, c] = data[b + 3, px]
+        cols = np.arange(round((x - 5) * k), round((x + 6) * k))
+        foot = round(bottom(x) * k) + round(6 * k)
+        line = data[foot:foot + round(12 * k), cols].mean(0)
+        line = line / np.linspace(line[0], line[-1], len(cols))
+        for y in range(round((ceiling(x) + 14) * k), foot + 1):
+            move = .076 * (foot - y)
+            here = np.arange(int(cols[0] + move), int(cols[-1] + move) + 2)
+            for c in range(3):
+                data[y, here, c] *= np.interp(here - move, cols, line[:, c], left=1, right=1)
 
 
 def window(dining):
-    """The Dining Hall window, shorter, flat, on a clear sheet. Earth is turned round, so it sits level."""
-    k = dining.width / 2000
-    cut = lambda *box: dining.crop([round(v * k) for v in box])
-    left, right = np.array(cut(598, 55, 788, 321), float), np.array(cut(1217, 55, 1407, 321), float)
-    join = round(50 * k)
-    t = np.linspace(0, 1, join)[None, :, None]
-    out = Image.fromarray(np.concatenate([left[:, :-join], left[:, -join:] * (1 - t) + right[:, :join] * t, right[:, join:]], 1).astype("uint8"))
-    wide = out.width / k
+    """A side window like the Dining Hall's, flat, on a clear sheet.
+
+    The corners are tighter than the painted ones. Seen from the side, big round corners
+    stretch until the window looks like a leaning oval. Earth is turned round, so it sits level.
+    """
+    k, s = dining.width / 2000, 3
+    wide, high = 340, 266
+    out = Image.new("RGBA", (wide * s, high * s))
+    d = ImageDraw.Draw(out)
+    ring = lambda inset, radius, colour: d.rounded_rectangle([inset * s, inset * s, (wide - inset) * s, (high - inset) * s], radius * s, fill=colour)
+    ring(2, 46, "#4a5662")
+    ring(5, 43, "#b3b9bf")
+    ring(20, 34, "#e3e6e8")
+    ring(23, 32, "#3f4c59")
+    ring(26, 30, "#8b97a0")
+    ring(35, 24, "#364453")
+    # Soft light across the metal, as in the paintings.
+    y, x = np.mgrid[0:high * s, 0:wide * s] / s
+    shine = 14 * np.sin((x * .8 + y * .5) / 34) ** 3 - 10 * (y > high / 2) * (y / high - .5)
+    metal = np.array(out).astype(float)
+    metal[..., :3] = np.clip(metal[..., :3] + shine[..., None], 0, 255)
+    out = Image.fromarray(metal.astype("uint8"), "RGBA")
     glass = Image.new("L", out.size)
-    ImageDraw.Draw(glass).rounded_rectangle([v * k for v in (40, 33, wide - 39, 236)], 56 * k, fill=255)
-    view = cut(1010, 55, 1010 + wide, 321).transpose(Image.FLIP_LEFT_RIGHT).resize(out.size)
+    ImageDraw.Draw(glass).rounded_rectangle([38 * s, 38 * s, (wide - 38) * s, (high - 38) * s], 22 * s, fill=255)
+    view = dining.crop([round(v * k) for v in (1010, 72, 1350, 300)]).transpose(Image.FLIP_LEFT_RIGHT).resize(out.size, Image.BICUBIC)
     out.paste(view, (0, 0), glass)
-    shape = Image.new("L", out.size)
-    ImageDraw.Draw(shape).rounded_rectangle([v * k for v in (4, 2, wide - 1, 264)], 80 * k, fill=255)
-    out.putalpha(shape)
-    return out
+    return out.resize((round(wide * k), round(high * k)), Image.LANCZOS)
 
 
 def hang(img, flat, quad, k):
@@ -119,13 +134,34 @@ def aim_tops(picture, sides="left", framed=True):
         near = [130, 130, 130, 130, 168, 168, 168]
     first = 303 - .515 * (np.minimum(xs, end) - 100)
     side = (390 + .09 * (ys - 280)) if framed else (372 + .11 * (ys - 290))      # the far post's outer edge
-    own = np.clip((side + 5 - xs) / 3, 0, 1)
+    own = np.clip((side + (5 if framed else 9) - xs) / 3, 0, 1)
     src = ys.copy()
     for _ in range(6):
         v = src - first
         x0 = np.interp(v, deep, near)
         src = ys + np.interp(v, deep, lift) * np.clip((xs - x0) / (end - x0), 0, 1) * own
     top = round(100 * k)
+    for c in range(3):
+        data[top:top + ys.shape[0], :ys.shape[1], c] = ndimage.map_coordinates(data[..., c], [src * k, xs * k], order=1, mode="nearest")
+    return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
+
+
+def aim_front(picture, sides="left", store=False):
+    """The blue panel nearest us: its top was 6 degrees too flat. Lift its back end."""
+    img = picture.convert("RGB")
+    if sides == "both":
+        return aim_front(aim_front(img, "left", store), "right", store)
+    if sides == "right":
+        return ImageOps.mirror(aim_front(ImageOps.mirror(img), "left", store))
+    k = img.width / 2000
+    data = np.array(img, float)
+    ys, xs = np.mgrid[round(560 * k):round(830 * k), 0:round(80 * k)] / k
+    post = 53.5 + .088 * (ys - 620) if store else 60.
+    src = ys.copy()
+    for _ in range(6):
+        v = src - (718 - .72 * xs)
+        src = ys + .2 * xs * np.interp(v, [-90, -4, 8, 100], [0, 1, 1, 0]) * np.clip((post - xs) * k, 0, 1)
+    top = round(560 * k)
     for c in range(3):
         data[top:top + ys.shape[0], :ys.shape[1], c] = ndimage.map_coordinates(data[..., c], [src * k, xs * k], order=1, mode="nearest")
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
@@ -139,13 +175,13 @@ def store(picture, dining):
     img = picture.convert("RGB")
     k = img.width / 2000
     data = np.array(img, float)
-    wash(data, (1622, 1930), lambda x: ceiling(x) + 15, lambda x: 262 + .525 * (x - 1622), k, (1663, 1849))
+    wash(data, (1628, 1930), lambda x: ceiling(x) + 15, lambda x: 262 + .525 * (x - 1622), k, (1663, 1849))
     for y in range(round(88 * k), round(426 * k)):      # the old frame's last edge, beside the post
-        data[y, round(1928 * k):round((1957 - .074 * (y / k - 60)) * k)] = data[y, round(1920 * k):round(1927 * k)].mean(0)
+        data[y, round(1928 * k):round((1945.4 - .067 * (y / k - 240)) * k)] = data[y, round(1920 * k):round(1927 * k)].mean(0)
     for y in range(round(245 * k), round(260 * k)):     # the end of the old panel line, by the other post
-        data[y, round(1617 * k):round(1626 * k)] = data[y - round(16 * k), round(1624 * k):round(1628 * k)].mean(0)
+        data[y, round(1613 * k):round(1630 * k)] = data[y - round(17 * k), round(1614 * k):round(1614 * k) + round(1630 * k) - round(1613 * k)]
     img = Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
-    img = raise_walls(img, store=True)
+    img = aim_front(raise_walls(img, store=True), "both", store=True)
     hang(img, window(dining), corners(1660, 1884, 145, 288, lean=-.06), k)
     return img
 
@@ -190,7 +226,7 @@ def dining_hall(picture):
     arch = lambda x: 183 + .487 * (x - 1672)
     wash(data, (1694, 1876), lambda x: ceiling(x) + 13, lambda x: min(arch(x) - 8, 260), k)
     img = Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
-    img = raise_walls(aim_tops(img, "both"))
+    img = raise_walls(aim_front(aim_tops(img, "both"), "both"))
     hang(img, box(k), corners(1738, 1890, 112, 183, lean=-.05), k)
     return img
 
@@ -238,14 +274,16 @@ def raise_walls(picture, sides="both", store=False, beam=508):
             f = at - a
             rows = slice(round(low * k), round((low + 5) * k))
             data[y, px] = (old[rows, a] * (1 - f) + old[rows, min(a + 1, img.width - 1)] * f).mean(0)
-    # A little shade towards the top, and the corner line carried up.
+    # A little shade towards the top, and the corner line carried up in the painter's colour.
+    line = np.median([old[y, round((corner(y / k) - 4) * k):round((corner(y / k) + 5) * k)][np.argmin(old[y, round((corner(y / k) - 4) * k):round((corner(y / k) + 5) * k)].sum(1))]
+                      for y in range(round(180 * k), round(240 * k))], 0)
     for y in range(0, round(168 * k)):
         c = corner(y / k) * k
         shade = 1 - .10 * max(0, 1 - y / (121 * k))
         data[y, :round(c)] *= shade
         for px in range(round(c - 3 * k), round(c + 3 * k) + 1):
             t = np.clip(1.6 - abs(px - c) / k, 0, 1) * .95
-            data[y, px] = data[y, px] * (1 - t) + np.array([62, 76, 92.]) * t
+            data[y, px] = data[y, px] * (1 - t) + line * t
     return Image.fromarray(np.clip(data + .5, 0, 255).astype("uint8"))
 
 
