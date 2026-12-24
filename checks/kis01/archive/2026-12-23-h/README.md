@@ -134,8 +134,8 @@ All 92 test runs passed on the build that’s on his link. A real iPad hasn’t 
 - Leaving a battle, coming back to it and closing the game all kept its place.
 - It said the battle’s **Leave** did nothing. That was the test setup: the game asks “Leave the battle? It is saved. You can finish it later.” and the setup answered No. Checked again with both answers. It works.
 - A hit of 30 took one heart. That’s Marc’s rule: the defender may put the whole hit on one weak part.
-- It never worked out what the launch pad was. The class game has LAUNCH PAD written on the floor. The new floor doesn’t. Marc decides.
+- It never worked out what the launch pad was. The class game has LAUNCH PAD written on the floor. Marc said yes to painting it on the new one. Done, flat on the hatch.
 - The corner says “Nia’s safety test”. The task that opens is called “Weapons Coding”. Marc decides.
-- On an iPad held sideways, the top of the shield’s name is cut off while a child places a hit. The battle page is shared with the class game, so it’s only noted here.
+- Marc said, “Fix the problems it found.” [battlelook.py](../../revision/battlelook.py) fixes three pictures in the battle, in the private build only: the shield’s name was cut off on an iPad held sideways, the part’s name showed through “GIVE IT UP? tap again”, and “cannot defend” touched its box. No rule, card, number or word changed. The class game still has them.
 
 No maths, card or secret changed. The runway window now answers when tapped. Marc agreed its words: “That’s the runway. When your ship is ready, you’ll take off from here!”

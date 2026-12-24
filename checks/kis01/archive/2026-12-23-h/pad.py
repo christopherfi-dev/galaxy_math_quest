@@ -6,7 +6,7 @@ six-part hatch, with twelve running lights. This is the same pad, bigger, lying 
 floor: it follows the floor tiles, and the light from the window still falls across it.
 """
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 # The painted floor lines give the ground: one tile is .376 of the height below the horizon
 # (y -210), and each tile further back adds .000174 to one over that height.
@@ -36,6 +36,32 @@ def lamps():
         near, far = ground(u, v - .058)[1], ground(u, v + .058)[1]
         out.append(tuple(round(float(n), 1) for n in (x, (near + far) / 2, .058 * WIDE * (y - HORIZON), (near - far) / 2)))
     return out
+
+
+def words(shape, k, top, edge=0):
+    """LAUNCH behind the middle and PAD in front of it, painted flat on the hatch like the class game's."""
+    H, W = shape
+    n, tiles = 700, 1.4                                   # a square of floor, 1.4 tiles wide, seen from above
+    flat = Image.new("L", (n, n))
+    d = ImageDraw.Draw(flat)
+    font = ImageFont.truetype("DejaVuSans-Bold.ttf", 100)
+    for text, middle, tall, wide in (("LAUNCH", .325, .225, .92), ("PAD", -.33, .25, .56)):
+        l, t, r, b = d.textbbox((0, 0), text, font=font)
+        word = Image.new("L", (r - l, b - t))
+        ImageDraw.Draw(word).text((-l, -t), text, font=font, fill=255)
+        size = (round(wide * n / tiles), round(tall * n / tiles))
+        flat.paste(word.resize(size, Image.LANCZOS), (round(n / 2 - size[0] / 2), round(n / 2 - middle * n / tiles - size[1] / 2)))
+    flat = np.asarray(flat.filter(ImageFilter.MaxFilter(edge)) if edge else flat, float)
+    s = 3
+    y, x = np.mgrid[0:H * s, 0:W * s]
+    x, y = (x + .5) / s / k, (y + .5) / s / k + top / k
+    far = y - HORIZON
+    u, v = (x - 1000) / (WIDE * far), 1 / (far * DEEP) - MIDDLE
+    i, j = np.round(n / 2 - v * n / tiles).astype(int), np.round(n / 2 + u * n / tiles).astype(int)
+    on = (i >= 0) & (i < n) & (j >= 0) & (j < n)
+    out = np.zeros(on.shape)
+    out[on] = flat[i[on], j[on]]
+    return out.reshape(H, s, W, s).mean((1, 3))[..., None] / 255
 
 
 def pad(picture):
@@ -83,6 +109,8 @@ def pad(picture):
     put(ink, line(ring(IN), 2.6), lit=False)
     put((205, 216, 226), line(ring(IN * .965), 1.8) * .55)
     put((112, 129, 150), line(ring(IN * .74), 1.8) * .8)
+    put(ink, words((H, W), k, top, 11) * .8, lit=False)
+    put((248, 212, 124), words((H, W), k, top))
     for i in range(6):
         t = np.pi / 6 + i * np.pi / 3
         ends = [ground(r * np.sin(t), MIDDLE - r * np.cos(t)) for r in (.0, IN)]
