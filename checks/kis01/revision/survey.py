@@ -4,11 +4,12 @@ import base64, json
 
 ART = Path(__file__).resolve().parent.parent / "archive/2026-12-23-h/textures"
 USED = ("H1", "H4_2")
+ROOM = ART / "H1.webp"
 
 
 def pictures():
     sizes = json.loads((ART / "sizes.json").read_text())
-    uri = lambda k: "data:image/webp;base64," + base64.b64encode((ART / f"{k}.webp").read_bytes()).decode()
+    uri = lambda k: "data:image/webp;base64," + base64.b64encode((ROOM if k == "H1" else ART / f"{k}.webp").read_bytes()).decode()
     return ("Object.assign(roomArt," + json.dumps({k: uri(k) for k in USED}) + ");Object.assign(roomArt.sizes,"
             + json.dumps({k: sizes[k] for k in USED}) + ");\n")
 

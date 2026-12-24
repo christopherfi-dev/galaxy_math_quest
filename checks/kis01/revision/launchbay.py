@@ -3,12 +3,13 @@ from pathlib import Path
 import base64, json
 
 ART = Path(__file__).resolve().parent.parent / "archive/2026-12-23-h/textures"
+ROOM = ART.parent / "doorways/H2.webp"
 USED = ("H2", "H4_3", "H4_4", "H4_5", "H5_5", "Door_shut", "Door_open")
 
 
 def pictures():
     sizes = json.loads((ART / "sizes.json").read_text())
-    uri = lambda k: "data:image/webp;base64," + base64.b64encode((ART / f"{k}.webp").read_bytes()).decode()
+    uri = lambda k: "data:image/webp;base64," + base64.b64encode((ROOM if k == "H2" else ART / f"{k}.webp").read_bytes()).decode()
     return ("Object.assign(roomArt," + json.dumps({k: uri(k) for k in USED}) + ");Object.assign(roomArt.sizes,"
             + json.dumps({k: sizes[k] for k in USED}) + ");\n")
 
@@ -64,7 +65,8 @@ def apply(html: str) -> str:
  // or the battle screen stands now. Step them out, level with where they were.
  plan.layout=8;
  bay.formerFloor=[1,2,3,4,5,6,7].flatMap(from=>{
-   const strips=[[0,0,2000,484,1000,560],[0,906,860,1125,880,880],[1140,906,2000,1125,1120,880],
+   const strips=[[0,0,2000,484,1000,560],[0,906,480,1125,400,880],[480,906,860,1125,820,880],
+     [1140,906,1226,1125,1150,880],[1226,906,2000,1125,1590,870],
      [480,840,770,906,440,870],[1210,808,1526,906,1176,870]];
    for(let y=484;y<906;y+=30){
      const edge=512-(y+30-473)*294/441,floor=Math.min(900,Math.max(500,y+15));

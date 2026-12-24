@@ -3,13 +3,14 @@ from pathlib import Path
 import argparse, hashlib, importlib, subprocess
 from flight import client
 from station import restore
+import doorways, survey
 
 HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 
-# A room Marc hasn't been sent yet. Only a scratch build may hold it.
-NEXT = ("launchbay",)
+# Work Marc hasn't been sent yet. Only a scratch build may hold it.
+NEXT = ("doorways", "launchbay")
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -24,11 +25,16 @@ def build(target, omit=(), extra=()):
         art[marker] = html[start:end]
         html = html[:start] + marker + html[end:]
 
+    if "doorways" in extra:
+        doorways.straighten(art)
+        survey.ROOM = doorways.ART / "H1.webp"
     for name in ("roomfix", "discoveries", "survey", "loose", "nametags", "flights", "observatory", "window", "leo", "heatcard", "goodbye", "jar", "experiment", "classmates"):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
     for name in extra:
+        if name == "doorways":
+            continue
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1
@@ -46,7 +52,7 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path,default=HERE)
     parser.add_argument("--omit",action="append",choices=["roomfix","discoveries","survey","loose","classmates"],default=[],help="for isolated tests only")
-    parser.add_argument("--next",action="append",choices=NEXT,default=[],help="add a room that isn't released yet")
+    parser.add_argument("--next",action="append",choices=NEXT,default=[],help="add work that isn't released yet")
     args=parser.parse_args()
     if (args.omit or args.next) and args.out.resolve()==HERE:
         parser.error("use a scratch --out for partial builds")
