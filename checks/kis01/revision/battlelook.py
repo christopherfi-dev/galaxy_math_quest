@@ -17,10 +17,10 @@ def apply(html):
         assert page.count(old) == 1, (page.count(old), old[:80])
         page = page.replace(old, new)
 
-    # "GIVE IT UP? tap again" faded in and out, with the part's own name showing through it. It now grows a little instead.
+    # "GIVE IT UP? tap again" faded in and out, with the part's own name showing through it. It now glows instead.
+    # It keeps its size, so a tap always lands on a part that isn't moving.
     patch(".armbox{animation:pulse .7s infinite}",
-          ".armbox{transform-box:fill-box;transform-origin:center;animation:armed .7s infinite}"
-          "@keyframes armed{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}")
+          ".armbox{animation:armed .7s infinite}@keyframes armed{0%,100%{filter:none}50%{filter:brightness(1.35)}}")
     # "cannot defend" touched both sides of its box.
     patch('font-size="15" font-weight="800" fill="#e2e8f0" class="rule"', 'font-size="13.5" font-weight="800" fill="#e2e8f0" class="rule"')
     # On a wide screen the top of the shield's name was cut off while a child chose which parts take the hit.

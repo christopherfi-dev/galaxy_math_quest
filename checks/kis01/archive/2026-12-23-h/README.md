@@ -133,6 +133,8 @@ All 92 test runs passed on the build that’s on his link. A real iPad hasn’t 
 
 [routes.py](../../revision/routes.py) helps the route finder reach those spots. If a saved spot still fails the check, the cadet opens at the room’s starting spot, and the game opens. The same goes for a thing left on the floor.
 
+**The station map on a small phone.** “Observatory” lost its first and last letters in a short, narrow window, and “Weapons Bay” touched the edge. [mapfit.py](../../revision/mapfit.py) puts the picture above the name there. Every name now fits at 12 window sizes.
+
 **Played with no instructions.** Marc asked, “Can you have an agent play it with no instructions”. On 24 December an agent that could only see and touch the screen started just inside Launch Bay with a new cadet. It made 85 moves. It chose the battle first, then Nia’s test, the blue door and the radio. It never touched the photo, star desk, window or Map, so those need another player. It wasn’t a clean test, because the project’s notes load for every agent.
 
 - Leaving a battle, coming back to it and closing the game all kept its place.
