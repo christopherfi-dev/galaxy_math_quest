@@ -129,6 +129,10 @@ The look checker went over it before Marc saw it. It found the photo squeezed, t
 
 All 92 test runs passed on the build that’s on his link. A real iPad hasn’t been checked.
 
+**The game could refuse to open again.** The agent fitting Navigation Bay found this on 24 December. When the private game opens, it checks that the saved spot can be walked to from every door. Beside some walls and corners the route finder failed, the page stopped, and the save kept it that way. In the Dock, walk to (446, 803) and reload. Of 4,800 clear spots tried on the build at Marc’s link, 19 did this, in six rooms. The class game doesn’t have this check.
+
+[routes.py](../../revision/routes.py) helps the route finder reach those spots. If a saved spot still fails the check, the cadet opens at the room’s starting spot, and the game opens. The same goes for a thing left on the floor.
+
 **Played with no instructions.** Marc asked, “Can you have an agent play it with no instructions”. On 24 December an agent that could only see and touch the screen started just inside Launch Bay with a new cadet. It made 85 moves. It chose the battle first, then Nia’s test, the blue door and the radio. It never touched the photo, star desk, window or Map, so those need another player. It wasn’t a clean test, because the project’s notes load for every agent.
 
 - Leaving a battle, coming back to it and closing the game all kept its place.
@@ -141,7 +145,7 @@ All 92 test runs passed on the build that’s on his link. A real iPad hasn’t 
 **A whole battle.** Marc asked for the same agent to finish a battle. Its first one was lost when the test iPad closed, so it played a new one and won in 12 rounds.
 
 - **Good:** spreading 10 damage so all five parts lived with 1 heart each. A shield of 25 stopping exactly 25. Bringing the Engine back. It felt its choices mattered more than luck.
-- **Slow:** about half its touches went on breaking and placing blocks. Round 7 took 15 taps to place 10.
+- **Many taps, by its own choice:** round 7 took 15 taps to place 10. Its parts had 3, 2, 2, 5 and 3 hearts, and it wanted all five to live, so only blocks of 1 fitted. One tap of the 10 would have done it for the loss of one part. Marc questioned this one, and nothing changed.
 - **The end felt the same each round.** From round 9, a hit of any size cost one weak part. That’s Marc’s rule, so nothing changed.
 - **After winning**, the room says “You are back in the Launch Bay. You have 2 practice battles left.” It doesn’t say you won. Marc decides the words.
 - **“It breaks. The rest goes through.”** shows even when a shield stops the whole hit. Marc decides the words.

@@ -18595,7 +18595,35 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
     for (var k = 1; k < n; k++) { var t = k / n; if (!walkable(R, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)) return false; }
     return true;
   }
+  function wholeWay(R, from, path) {
+    for (var a = from, i = 0; i < path.length; a = path[i++]) if (!clearLine(R, a, path[i])) return false;
+    return true;
+  }
+  // The nearest clear squares this spot can step straight to.
+  function nearSquares(R, p) {
+    var G = grid(R), ci = Math.floor(p[0] / CELL), cj = Math.floor(p[1] / CELL), out = [];
+    for (var j = Math.max(0, cj - 6); j <= Math.min(G.h - 1, cj + 6); j++) for (var i = Math.max(0, ci - 6); i <= Math.min(G.w - 1, ci + 6); i++)
+      if (G.g[j * G.w + i]) out.push([i * CELL + CELL / 2, j * CELL + CELL / 2]);
+    var far = function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]); };
+    return out.sort(function (a, b) { return far(a) - far(b); }).filter(function (q) { return clearLine(R, p, q); }).slice(0, 4);
+  }
   function findPath(R, from, to) {
+    var path = gridPath(R, from, to);
+    if (!walkable(R, from[0], from[1])) from = nearestWalk(R, from[0], from[1]);
+    if (path && wholeWay(R, from, path)) return path;
+    to = nearestWalk(R, to[0], to[1]);
+    var starts = nearSquares(R, from), ends = nearSquares(R, to);
+    for (var i = 0; i < starts.length; i++) for (var j = 0; j < ends.length; j++) {
+      var middle = gridPath(R, starts[i], ends[j]);
+      if (!middle) continue;
+      var way = [starts[i]].concat(middle, [to]);
+      if (!wholeWay(R, from, way)) continue;
+      while (way.length > 1 && clearLine(R, from, way[1])) way.shift();
+      return way;
+    }
+    return path;
+  }
+  function gridPath(R, from, to) {
     to = nearestWalk(R, to[0], to[1]);
     if (!walkable(R, from[0], from[1])) from = nearestWalk(R, from[0], from[1]);
     if (clearLine(R, from, to)) return [to];
@@ -24013,6 +24041,28 @@ function caseInit(){
     }
   }
 
+  // A saved spot must never stop the game from opening. Use the room's start when the check would fail.
+  function settleSave(world, engine) {
+    const fits=(r,p,q)=>{
+      if (p[0]===q[0] && p[1]===q[1]) return true;
+      const path=engine.findPath(r,p,q), end=path?.at(-1);
+      if (!end || Math.hypot(end[0]-q[0],end[1]-q[1])>=1) return false;
+      let [x,y]=p;
+      for (const [u,v] of path) {
+        const n=Math.ceil(Math.hypot(u-x,v-y)/.75);
+        for (let i=1;i<=n;i++) if (!engine.walkable(r,x+(u-x)*i/n,y+(v-y)*i/n)) return false;
+        x=u; y=v;
+      }
+      return true;
+    };
+    const {state,rooms}=world, saved=[...state.placed.filter(p=>p.how==='floor').map(p=>[p.room,p]),[state.room,state]];
+    for (const [id,at] of saved) {
+      const r=rooms[id], p=[at.x,at.y], stops=[[r.start.x,r.start.y], ...r.spots.map(s=>s.stand),
+        ...saved.filter(([room,o])=>room===id && o!==at).map(([,o])=>[o.x,o.y])];
+      for (const source of Object.values(rooms)) for (const {exit:e} of source.spots) if (e?.to===id) stops.push(e.enter,e.walkIn);
+      if (!engine.walkable(r,...p) || stops.some(q=>!fits(r,p,q) || !fits(r,q,p))) { at.x=r.start.x; at.y=r.start.y; }
+    }
+  }
   // One entry for a painted world in a Tally-compatible host. Story hooks stay with the caller.
   function makeEngine(world, factory, base, hooks) {
     const {rooms,state}=world;
@@ -24025,6 +24075,7 @@ function caseInit(){
     };
     const engine=factory(host);
     check(engine.WORLD==='station', 'Expected Tally movement and controls');
+    settleSave(world,engine);
     verifyRoutes(world,engine);
     return engine;
   }
