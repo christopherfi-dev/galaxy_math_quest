@@ -82,9 +82,13 @@ Marc saw a side door that didn’t meet its blue outline, and asked for a checke
 - **Older saves.** A cadet or dropped item where the chest now stands steps out.
 - **Small phones.** The front door stays above the text on short screens.
 
+![Store, Shield Bay and Tunnel before and now](evidence/lined-up.jpg)
+
+[A side door before and now](evidence/doorway.jpg)
+
 No find, number, card or secret changed.
 
-Left alone: Leo is taller than the cadet because he is a grown-up. The Dock uses a smaller scale for its ship. A faint doorstep outline is part of the Shield painting. Shadows are soft in some paintings and hard in others.
+Left alone: the battle board in Shield Bay is cut at the edge on an upright screen, because F and G bring that room closer. Dragging or Full room shows all of it. Leo is taller than the cadet because he is a grown-up. The Dock uses a smaller scale for its ship. A faint doorstep outline is part of the Shield painting. Shadows are soft in some paintings and hard in others.
 
 **For the rooms still to come:** the later rooms’ back walls are narrower, so check that objects don’t cross the corners. Stands must reach the floor line. Trophy’s card should lie flat, its cup is too big and its beach picture should be smaller. Its framed photo shows the old doors.
 
