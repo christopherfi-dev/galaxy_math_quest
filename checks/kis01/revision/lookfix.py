@@ -49,10 +49,10 @@ def apply(html: str) -> str:
     patch("if(latch)wallHatch(place);else place('grille',x,y,u-x,v-y,1,hatch);",
           "if(latch)wallHatch(place);else{place('grille',x,y,u-x,v-y,1,hatch);if(s.passage)place('grille-lid',1253,725,294,150,1,hatchCover())}")
 
-    # Leo was half as tall again as the cadet beside him. He keeps his feet, and the same room for a finger.
+    # Leo was half as tall again as the cadet beside him. He keeps his feet. A tap on his name still reaches him, on a phone too.
     patch("kit:[452,212,205,246,672,556]", "kit:[479,278,150,180,672,556]")
     patch("if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];",
-          "if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];if(key==='kit')p.box=[452,212,657,458];")
+          "if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];if(key==='kit')p.box=[452,176,657,458];")
 
     # On a phone, Lou's name covered the moon note on the counter.
     patch("const start=id==='mess'?726:", "const start=id==='mess'?756:")
