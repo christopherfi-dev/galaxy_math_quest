@@ -10,7 +10,7 @@ FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 
 # Work Marc hasn't been sent yet. Only a scratch build may hold it.
-NEXT = ("trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay")
+NEXT = ()
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -31,7 +31,8 @@ def build(target, omit=(), extra=()):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
-    for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", "doorwalk", *extra):
+    for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", "doorwalk",
+                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", *extra):
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1
