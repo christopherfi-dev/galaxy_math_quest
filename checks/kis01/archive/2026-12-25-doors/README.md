@@ -36,12 +36,12 @@ The check also reported Power to Navigation, where the cadet appears beside the 
 
 **Why it was missed:** earlier door tests checked that each door opened and led to the right room. Nobody watched the walk between them.
 
-**The rooms Marc saw:** his link still had the old drawings of Navigation, Engine, Weapons and Power. The new paintings were waiting on a separate copy.
+**The rooms Marc saw:** his link then still had the old drawings of Navigation, Engine, Weapons and Power. The new paintings were waiting on a separate copy.
 
 **The drone and the ammo box** are drawn in code. The room art kit never asked for them. [GEMINI.md](GEMINI.md) is the message for painted ones.
 
 **Checks:** all 159 pass on `c0e6bdaf…`. The door test ran in every room at iPad sideways, iPad upright and phone size. It can’t open the blue door from Launch Bay or the Observatory ladder, so other checks cover those.
 
-**Not published.** Marc’s link still has the version he played.
+**Published 25 December** when Marc asked for the latest build: [play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=0aacf32f). The live page was walked on iPad and phone sizes afterwards, with no faults.
 
 **Not checked:** a real iPad.
