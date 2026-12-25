@@ -3,6 +3,7 @@
 A person who can be seen never crosses a wall, jumps, or changes size suddenly:
 - while the picture slides, the cadet is out of sight;
 - in sight, the cadet's height changes by less than 4% from one frame to the next, and their feet move less than 45 units;
+- they leave and come in through the painted opening, never through the wall or a post beside it;
 - a painted doorway stays as it was painted, with no sliding door over it;
 - the crew of the next room are there before the cadet is.
 """
@@ -13,7 +14,7 @@ port, dev = int(sys.argv[1]), sys.argv[2]
 only = sys.argv[3].split(",") if len(sys.argv) > 3 else None
 PLACE = """r=>{const s=rehearsal.story;s.room=r;s.loaded=s.moved=s.unlocked=s.light=true;if(!s.seen.includes(r))s.seen.push(r);
  kisTab.store('kis-fg-story-01',JSON.stringify(s));S.tally.room='ks_'+r;S.tally.x=1000;S.tally.y=800;save()}"""
-WATCH = """()=>{window.frames_=[];window.watching=true;const watch=()=>{
+WATCH = r"""()=>{window.frames_=[];window.watching=true;const watch=()=>{
  const e=rehearsal.engine,stage=document.querySelector('.rm-stage').getBoundingClientRect(),k=2000/stage.width;
  const cadet=Object.values(e.cadetEl()).find(d=>d.offsetParent&&d.style.display!=='none');
  const moving=[...document.querySelectorAll('.rm-stage .room')].some(r=>{const m=getComputedStyle(r).transform;
@@ -32,6 +33,15 @@ def wait(p, test, arg=None, seconds=9):
         p.wait_for_timeout(50)
     return False
 
+def through(f, dx, dy):
+    """Is this cadet in the opening of the door that leads (dx, dy)? In every painting the side walls meet the floor
+    on lines to the far point (1000, -200), and the side openings run from 591 to 951 down those lines."""
+    x, y = f["x"], f["y"]
+    if dx: return (x - 1000) * dx > .7825 * (y + 200) - 12 and 600 < y < 951
+    if dy > 0: return y > 950 and 830 < x < 1170
+    return y < 490 and 880 < x < 1120
+
+
 def shut(p):
     for _ in range(8):
         if p.evaluate("READ.open"):
@@ -45,9 +55,9 @@ with sync_playwright() as pw:
     p = b.new_page(viewport=dict(zip(("width", "height"), SIZES[dev])), is_mobile=True, has_touch=True, service_workers="block")
     errors = []; p.on("pageerror", lambda e: errors.append(str(e)))
     p.goto(f"http://127.0.0.1:{port}/Station.html", timeout=90000); p.wait_for_timeout(1000); shut(p)
-    doors = p.evaluate("""()=>Object.entries(rehearsal.world.rooms).flatMap(([k,r])=>r.spots.filter(s=>s.exit).map(s=>[k.slice(3),s.id,s.exit.to]))""")
+    doors = p.evaluate("""()=>Object.entries(rehearsal.world.rooms).flatMap(([k,r])=>r.spots.filter(s=>s.exit).map(s=>[k.slice(3),s.id,s.exit.to,s.exit.dx,s.exit.dy,!!s.exit.shortcut]))""")
     bad, done, shutdoors = [], 0, []
-    for room, door, to in doors:
+    for room, door, to, dx, dy, hatch in doors:
         if only and room not in only: continue
         p.evaluate(PLACE, room); p.reload(); p.wait_for_timeout(900); shut(p); wait(p, READY)
         # The blue door needs its key. Walking through it is what matters here.
@@ -76,6 +86,12 @@ with sync_playwright() as pw:
         after = [f for f in F if f["room"] == to]
         if after[0]["crew"] != after[-1]["crew"]: faults.add("crew appeared late")
         hidden = [f for f in F if f["seen"] < .02]
+        # The blue door is a shut door in the wall, and the hatches are in floors and walls of their own.
+        if not hatch and door not in ("launch_club", "dock_tunnel", "tunnel_store", "tunnel_dock", "store_tunnel"):
+            last = [f for f in F if f["seen"] > .1 and f["room"] != to][-1]
+            first = [f for f in F if f["seen"] > .1 and f["room"] == to][0]
+            if not through(last, dx, dy): faults.add(f"left through the wall at {last['x']:.0f},{last['y']:.0f}")
+            if door != "club_launch" and not through(first, -dx, -dy): faults.add(f"came in away from the door at {first['x']:.0f},{first['y']:.0f}")
         print(f"{dev} {door}: {room} to {to[3:]}, {len(F)} frames, out of sight {hidden[-1]['t']-hidden[0]['t'] if hidden else 0:.0f} ms", "FAULT " + "; ".join(sorted(faults)) if faults else "good", flush=True)
         if faults: bad.append(door)
     print(dev, "doors", done, "shut", shutdoors, "faults", bad, errors); b.close()

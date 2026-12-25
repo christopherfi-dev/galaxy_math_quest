@@ -3529,6 +3529,9 @@ body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
 .fixture[data-prop="nav-display"] {transform-origin:0 0; transform:matrix3d(-0.636604,0.1273208,0,-0.000636604,-0.375972,0.4778069,0,-0.0001965924,0,0,1,0,1648,214,0,1)}
 .fixture[data-prop="board"] {transform-origin:0 0; transform:matrix3d(0.922457,-0.1844914,0,0.000922457,0.005376793,0.7779068,0,-0.0001920283,0,0,1,0,104,349,0,1)}
 .fixture[data-prop="power-display"] {transform-origin:0 0; transform:matrix3d(-0.6420546,0.1284109,0,-0.0006420546,-0.3828911,0.4985013,0,-0.0002025879,0,0,1,0,1650,206,0,1)}
+.fixture[data-prop="grate"] {transform-origin:0 0; transform:matrix3d(1.251347,0,0,0,0.388986,1.224088,0,0.001883092,0,0,1,0,-44.50821,-0.4406436,0,1)}
+.fixture[data-prop="well"] {transform-origin:0 0; transform:matrix3d(1.277729,-0.001435109,0,-7.972827e-05,-0.003743227,1.256127,0,0.001640619,0,0,1,0,-17.92446,-4.078724,0,1)}
+.room[data-room="ks_survey"] .fixture[data-prop="grille"] {transform-origin:0 0; transform:matrix3d(1.896074,-1.546118e-16,0,-1.900304e-18,0.4984573,2.298247,0,0.007172633,0,0,1,0,-59.70744,-44.54205,0,1)}
 .fixture[data-prop="shield-display"] {transform-origin:0 0; transform:matrix3d(0.6599837,-0.1319967,0,0.0006599837,-0.006891407,0.7205828,0,-0.0002153565,0,0,1,0,32,254,0,1)}
 body:has(#closeLook[open] [role="img"]) .console>.log > * {visibility:hidden}
 #cardtext .pocketPicture {
@@ -19775,7 +19778,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
 // stage, then refreshRoom puts both back in the destination's depth order.
 let crossing=null,nextRoom=null;
 // How far a cadet walks past each kind of opening before they're out of sight.
-const doorReach=ex=>ex.shortcut?0:ex.dx?(ex.passage?165:90):ex.dy>0?(ex.passage?105:60):60;
+const doorReach=ex=>ex.shortcut?0:ex.dx?(ex.passage||ex.dx<0?165:90):ex.dy>0?(ex.passage?105:60):60;
 function showCadet(amount){
   Object.values(cadet).forEach(d=>{d.style.opacity=d._shadow.style.opacity=amount===1?'':amount});
 }
@@ -19805,13 +19808,13 @@ function kisPassage(ex,slide,arrive){
     // The crew member here rides out with this picture. The next one is already at work.
     const leaving=Object.values(mates).filter(o=>o.room===S.room&&o.d).flatMap(o=>[o.d,o.d._shadow,o.tag]).map(d=>d.cloneNode(true));
     from.append(...leaving);
-    nextRoom=ex.to;HOST?.crew?.(ex.to);
     // So is a robot that lives there.
     if(robotSpr&&S.robotRoom===ex.to){
       rooms[ex.to].append(robotSpr,robotSpr._shadow);
       robotSpr.style.display=robotSpr._shadow.style.display='';
       placeSprite(robotSpr,ROOMS[ex.to],S.rx,S.ry,depthH(ROOMS[ex.to],S.ry,THINGS.robot.h/300),S.robotFlip,0);
     }
+    nextRoom=ex.to;HOST?.crew?.(ex.to);
     slide();
     setTimeout(()=>HOST?.roomLabel?.(ex.to),275);
     setTimeout(()=>{nextRoom=null;leaving.forEach(d=>d.remove());arrive()},570);
@@ -20103,7 +20106,7 @@ function kisEnter(ex,walkOn){
     var shown = [], ks = Object.keys(mates).filter(function (k) { return mates[k].room === here; }).sort(function (a, b) { var A = mates[a], B = mates[b]; return Math.hypot(A.x - S.x, A.y - S.y) - Math.hypot(B.x - S.x, B.y - S.y); });      // [124.20] the nearest few names, none over another
     ks.forEach(function (k) { var o = mates[k], f = (o.fz || 30) / 30, w = ((o.tag.textContent || '').length * 17 + 30) * f, t = o.y - o.h - 6, b = [o.x - w / 2, t - 46 * f, o.x + w / 2, t];
       var ok = shown.length < 4 && !shown.some(function (p) { return b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4; }); if (ok) shown.push(b);
-      if(R.crewLabels){
+      if(R.crewLabels&&!nextRoom){
         const height=depthH(R,S.y),left=S.x-height*.34,right=S.x+height*.34;
         const covers=(x,y,r)=>left<x+r&&right>x-r&&S.y-height-6<y&&S.y>y-46*f;
         // Padding stays at 14 logical pixels when phone text scales up.
@@ -31078,7 +31081,7 @@ function sill(room,dir){
  if(room==='survey'&&dir==='west')return [doors.west[0],[442,680],[625,680],'left'];
  if(room==='survey'&&dir==='east')return [doors.east[0],[1558,680],[1375,680],'right'];
  if(room==='shield'&&dir==='south')return [[809,839,1191,1125],...doors.south.slice(1)];
- if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1558,558],[1412,558],'right'];
+ if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1600,620],[1412,558],'right'];
  if(room==='dock'&&dir==='south'){const [x,y,w,h,sx,sy]=layout.dock.loose;return [[x,y,x+w,y+h+42],[sx,sy],[811,612],'front']}
  if(room==='tunnel'&&dir==='south')return [[890,758,1110,905],[1000,690],[1000,571],'front'];
  return doors[dir];
@@ -31129,7 +31132,7 @@ function floorPlan(){
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1187,209,1326,529];p.words=['pilot']}
-     if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];
+     if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];if(key==='kit')p.box=[452,212,657,458];
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='hop')p.words=['scout','flight map','star','scout’s map'];
      if(key==='fuel')p.words=['gauge','fuel','fuel calculation'];
@@ -31679,9 +31682,9 @@ function drawFurniture(id,host) {
    const latch=id==='store';
    const hatch=latch?
      '' :
-     onFloor(s.passage?openHatch():stamp('G5_5',0,0,100,100,220/137),1280,220,137)+(s.passage?hatchCover():'');
+     onFloor(s.passage?openHatch():stamp('G5_5',0,0,100,100,220/137),1280,220,137);
    const [x,y,u,v]=plan.rooms[destination(id)].spots.find(p=>p.id===id+'_grille').box;
-   if(latch)wallHatch(place);else place('grille',x,y,u-x,v-y,1,hatch);
+   if(latch)wallHatch(place);else{place('grille',x,y,u-x,v-y,1,hatch);if(s.passage)place('grille-lid',1253,725,294,150,1,hatchCover())}
  }
  drawFinds(id,place);
 }
@@ -31822,8 +31825,8 @@ function startShift(id){
    const nose=id==='dock' && s.armFixed;
    // Nia tests the model ship. Even at the back of her path, her name
    // must clear the wall and she must leave the rack approach open.
-   const start=id==='mess'?726:id==='shield'?716:id==='power'?795:id==='dock'?793:id==='weapons'?734:640;
-   const stride=id==='mess'?5:id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
+   const start=id==='mess'?756:id==='shield'?716:id==='power'?795:id==='dock'?793:id==='weapons'?734:640;
+   const stride=id==='mess'?4:id==='engine'?3:id==='shield'?2:nose?3:(id==='dock'||id==='weapons')?5:7;
    const still=roomArt.sizes&&id!=='mess';
    const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=!still&&t>=77&&t<105?'back':'front';
@@ -32362,10 +32365,10 @@ function drawWorkshop(id,place){
  const cover=s.ventOpen?'':many(4,i=>rect(6,9+22*i,88,10,'#709caf',3,ink,2))+at(64,33,.34,nut);
  place('dockvent',393,98,151,111,406,panel+(s.taken.ventchip?'':at(14,8,.74,chipIcon))+cover);
 }
-function paintArm(){
+function paintArm(room=host.world.state.room){
  const a=host.world.state;
- if(a.robotRoom!==a.room)return;
- const sprite=host.engine.roomEls[a.room].querySelector('[data-art="robot"]');
+ if(a.robotRoom!==room)return;
+ const sprite=host.engine.roomEls[room].querySelector('[data-art="robot"]');
  if(!sprite)return;
  host.engine.wakeRobot(); // Keep the face lit before, during and after repair.
  let parts=sprite.querySelector('.repair-parts');
@@ -35094,7 +35097,7 @@ function breakfastPlan(){
  };
  cast.mess.x=1192;
  if(roomArt.sizes)Object.assign(layout.survey,{
-   kit:[452,212,205,246,672,556],parcel:[716,262,118,102,892,553],sample:[1002,262,74,102,1130,548],
+   kit:[479,278,150,180,672,556],parcel:[716,262,118,102,892,553],sample:[1002,262,74,102,1130,548],
    starmap:[1222,250,285,218,1372,640]
  });
  const spec=floorPlan(), r=spec.rooms.ks_mess;
@@ -36701,7 +36704,7 @@ const connection={
    if(!s.seen.includes(s.room))s.seen.push(s.room);
    save();refresh();startShift(s.room);drawStatus();dockWords();
  },
- crew(rid){startShift(local(rid))},
+ crew(rid){startShift(local(rid));paintArm(rid)},
  shut(id){
    if(id===permit){permit=null;return false}
    if(id==='nav_power')return !s.loaded;

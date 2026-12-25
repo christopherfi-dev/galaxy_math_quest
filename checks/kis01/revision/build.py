@@ -32,7 +32,7 @@ def build(target, omit=(), extra=()):
             html = importlib.import_module(name).apply(html)
     html = restore(html)
     for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", "doorwalk",
-                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", *extra):
+                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", "lookfix", *extra):
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1

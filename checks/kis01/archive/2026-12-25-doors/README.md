@@ -17,6 +17,23 @@ Four more were found while filming the doors:
 
 The code is [doorwalk.py](../../revision/doorwalk.py). The test is [walk.py](../../revision/door-tests/walk.py). It watches every frame at each door. It fails at all 12 doors tried on the version Marc played (`a66919b7…`).
 
+## The look check of all twelve rooms
+
+A separate look check then went over every room, plus films of nine doors. It found faults the door test had passed. These are fixed in [lookfix.py](../../revision/lookfix.py):
+
+- **Arrival Dock, right door:** the cadet still walked into the wall beside the opening, both ways. They now go through it.
+- **Trophy Room door:** the cadet faded out one step before the opening.
+- **Three floor grates** (two in Shield Bay, one in the Observatory) leaned against the floor’s own lines.
+- **Leo** was about one and a half times the cadet’s height for where he stands. He is now about the same size.
+- **Lou’s name tag** covered the moon note on a phone.
+- **The Shield Bay robot** had a dim face and no arm until the slide ended. **Sal’s name** also appeared late.
+
+The door test now also checks that the cadet leaves and comes in through the painted opening. It fails the old Dock and Trophy Room doors.
+
+The check also reported Power to Navigation, where the cadet appears beside the trolley. That can’t happen in play: Power Bay’s only door stays shut until the crates are loaded, and the film had skipped that step.
+
+**Left as they are:** Jo and Bea are drawn larger than the cadets. Pip’s locker overlaps the corner of the Dock. The Observatory photos stand with nothing behind them. The crates on Navigation’s trolley face the front while the trolley is turned. The pipe steam, Lamp Bot, Power’s fan, the Launch targets and the rocket stand are drawn in code, in the same flat style as the drone.
+
 **Why it was missed:** earlier door tests checked that each door opened and led to the right room. Nobody watched the walk between them.
 
 **The rooms Marc saw:** his link still had the old drawings of Navigation, Engine, Weapons and Power. The new paintings were waiting on a separate copy.
