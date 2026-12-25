@@ -31,7 +31,7 @@ def build(target, omit=(), extra=()):
         if name not in omit:
             html = importlib.import_module(name).apply(html)
     html = restore(html)
-    for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", *extra):
+    for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", "doorwalk", *extra):
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1
