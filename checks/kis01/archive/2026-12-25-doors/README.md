@@ -40,4 +40,8 @@ The check also reported Power to Navigation, where the cadet appears beside the 
 
 **The drone and the ammo box** are drawn in code. The room art kit never asked for them. [GEMINI.md](GEMINI.md) is the message for painted ones.
 
+**Checks:** all 159 pass on `c0e6bdaf…`. The door test ran in every room at iPad sideways, iPad upright and phone size. It can’t open the blue door from Launch Bay or the Observatory ladder, so other checks cover those.
+
+**Not published.** Marc’s link still has the version he played.
+
 **Not checked:** a real iPad.
