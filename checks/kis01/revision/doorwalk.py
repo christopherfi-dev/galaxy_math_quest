@@ -81,6 +81,9 @@ def apply(html: str) -> str:
     patch("return mates[k].room === S.room; }).sort(", "return mates[k].room === here; }).sort(")
     patch("    roomLabel:id=>{$('place').textContent=rooms[id].name},", "    roomLabel:id=>{$('place').textContent=rooms[id].name}, crew:id=>scene?.crew?.(id),")
     patch(" shut(id){\n   if(id===permit){permit=null;return false}", " crew(rid){startShift(local(rid))},\n shut(id){\n   if(id===permit){permit=null;return false}")
+    # Marc's paintings show open doorways. The old sliding door split them apart over a black box.
+    patch("tunnel:'G2',store:'G3'}[id];", """tunnel:'G2',store:'G3'}[id];
+ if(painting&&r.doors?.rear){delete r.doors.rear;r.spots.forEach(p=>{if(p.door==='rear')delete p.door})}""")
     # One size of picture for every room. Upright, two rooms were drawn 16% larger, so the view jumped at their doors.
     patch("const near=portrait&&!lens.zoom&&!lens.full&&/^(ks_dock|ks_shield)$/.test(S.room);", "const near=false;")
     return html

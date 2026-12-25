@@ -3,6 +3,7 @@
 A person who can be seen never crosses a wall, jumps, or changes size suddenly:
 - while the picture slides, the cadet is out of sight;
 - in sight, the cadet's height changes by less than 4% from one frame to the next, and their feet move less than 45 units;
+- a painted doorway stays as it was painted, with no sliding door over it;
 - the crew of the next room are there before the cadet is.
 """
 import sys, json
@@ -20,6 +21,7 @@ WATCH = """()=>{window.frames_=[];window.watching=true;const watch=()=>{
  const b=cadet&&cadet.getBoundingClientRect();
  frames_.push({t:performance.now(),room:e.state.room,moving,seen:cadet?+getComputedStyle(cadet).opacity:0,
   h:b?b.height*k:0,x:b?(b.x+b.width/2-stage.x)*k:0,y:b?(b.bottom-stage.y)*k:0,
+  black:[...document.querySelectorAll('.rm-stage .door')].some(d=>d.style.visibility==='visible'&&/^data:image\/(webp|jpe?g)/.test(stationRooms[d.closest('.room').dataset.room.slice(3)]||'')),
   crew:document.querySelectorAll('.rm-stage .room[data-room="'+e.state.room+'"] .mate').length,scale:stage.width});
  if(watching)requestAnimationFrame(watch)};watch()}"""
 READY = "()=>!rehearsal.engine.walking&&!rehearsal.engine.busy"
@@ -43,11 +45,13 @@ with sync_playwright() as pw:
     p = b.new_page(viewport=dict(zip(("width", "height"), SIZES[dev])), is_mobile=True, has_touch=True, service_workers="block")
     errors = []; p.on("pageerror", lambda e: errors.append(str(e)))
     p.goto(f"http://127.0.0.1:{port}/Station.html", timeout=90000); p.wait_for_timeout(1000); shut(p)
-    doors = p.evaluate("""()=>Object.entries(rehearsal.world.rooms).flatMap(([k,r])=>r.spots.filter(s=>s.exit&&!s.exit.shortcut).map(s=>[k.slice(3),s.id,s.exit.to]))""")
+    doors = p.evaluate("""()=>Object.entries(rehearsal.world.rooms).flatMap(([k,r])=>r.spots.filter(s=>s.exit).map(s=>[k.slice(3),s.id,s.exit.to]))""")
     bad, done, shutdoors = [], 0, []
     for room, door, to in doors:
         if only and room not in only: continue
         p.evaluate(PLACE, room); p.reload(); p.wait_for_timeout(900); shut(p); wait(p, READY)
+        # The blue door needs its key. Walking through it is what matters here.
+        p.evaluate("()=>{delete rehearsal.world.rooms.ks_launch.spots.find(s=>s.id==='launch_club').requires}")
         p.evaluate(WATCH)
         p.evaluate("""id=>{const s=rehearsal.world.here(id);rehearsal.engine.tapSpot?rehearsal.engine.tapSpot(id):0}""", door)
         there = False
@@ -67,6 +71,7 @@ with sync_playwright() as pw:
                 if abs(c["h"] / a["h"] - 1) > .04 * gap: faults.add(f"size {a['h']:.0f} to {c['h']:.0f}")
                 if max(abs(c["x"] - a["x"]), abs(c["y"] - a["y"])) > 45 * gap: faults.add("jumped")
         if len({round(f["scale"]) for f in F}) > 1: faults.add("the picture changed size")
+        if any(f["black"] for f in F): faults.add("a black box over the painted doorway")
         if not any(f["seen"] > .9 and f["room"] == to for f in F): faults.add("never came out")
         after = [f for f in F if f["room"] == to]
         if after[0]["crew"] != after[-1]["crew"]: faults.add("crew appeared late")
