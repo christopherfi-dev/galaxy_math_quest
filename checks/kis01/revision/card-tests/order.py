@@ -19,8 +19,21 @@ WATCH = r"""()=>{window.seen_=[];let was='';setInterval(()=>{
 FINISH = """([part,job])=>{seen_.length=0;const k=S['kis'+part[0].toUpperCase()+part.slice(1)];if(k)k.latest=job;
  taskTest[part].credit({[job]:true},{});taskTest.go()}"""
 KEEP = "()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/Add to my cards/.test(b.innerText)&&!b.disabled);if(b)b.click();return !!b}"
-CLOSE = "()=>{if(READ.open){const b=document.getElementById('cardok');if(b&&!b.disabled)b.click()}}"
+# Say goodbye to Pip too, who speaks up after the second engine task.
+CLOSE = """()=>{if(!READ.open)return;const b=[...document.querySelectorAll('#cardrow button')].filter(b=>b.offsetParent&&!b.disabled);
+ const go=b.find(b=>b.id==='cardok')||b.filter(b=>b.dataset.tb!==undefined).pop();if(go)go.click()}"""
 faults = []
+
+
+def quiet(p):
+    """Close what is open, each after its reading time, until nobody has spoken for a second."""
+    still = 0
+    for _ in range(200):
+        p.evaluate(CLOSE); p.wait_for_timeout(100)
+        still = 0 if p.evaluate("READ.open||GMQCards.isOpen()") else still + 1
+        if still == 10: return
+
+
 page = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{port}/Station.html").read().decode()
 assert page.count(END) == 1
 page = page.replace(END, HOOK)
@@ -35,7 +48,7 @@ with sync_playwright() as pw:
         p.goto(f"http://127.0.0.1:{port}/Station.html"); p.wait_for_timeout(900)
         p.evaluate(PLACE, room); p.reload(); p.wait_for_timeout(900); p.evaluate(WATCH)
         for job in jobs.split():
-            for _ in range(20): p.evaluate(CLOSE); p.wait_for_timeout(50)
+            quiet(p)
             p.evaluate(FINISH, [part, job])
             for _ in range(80):
                 p.evaluate(KEEP); p.wait_for_timeout(150)
@@ -46,7 +59,6 @@ with sync_playwright() as pw:
             good = seen[:1] == ["CARD"] and "tasks complete" in " ".join(seen[1:2]) and "battle card" not in " ".join(seen)
             print(dev, part, job, "good" if good else "WRONG", [x[:90] for x in seen], flush=True)
             if not good: faults.append(job)
-            for _ in range(40): p.evaluate(CLOSE); p.wait_for_timeout(50)
         p.close()
 print("PASS" if not faults else f"FAIL {faults}")
 sys.exit(bool(faults))
