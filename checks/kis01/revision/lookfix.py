@@ -30,13 +30,6 @@ def apply(html: str) -> str:
         assert html.count(old) == 1, (html.count(old), old[:90])
         html = html.replace(old, new)
 
-    # Arrival Dock, right door: walk through the opening. The old spot was level with its far post.
-    patch("if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1558,558],[1412,558],'right'];",
-          "if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1600,620],[1412,558],'right'];")
-
-    # Trophy Room door: the cadet faded out one step before its opening.
-    patch("ex.dx?(ex.passage?165:90)", "ex.dx?(ex.passage||ex.dx<0?165:90)")
-
     # Three floor grates leaned against the floor's own lines.
     grates = on_floor('.fixture[data-prop="grate"]', (492, 740), [(577, 742), (750, 742), (735, 857), (499, 857)], (500, 742, 857), 742) \
         + on_floor('.fixture[data-prop="well"]', (1307, 727), [(1280, 745), (1432, 745), (1510, 869), (1305, 871)], (1290, 1505, 870), 745) \
@@ -49,11 +42,6 @@ def apply(html: str) -> str:
     patch("if(latch)wallHatch(place);else place('grille',x,y,u-x,v-y,1,hatch);",
           "if(latch)wallHatch(place);else{place('grille',x,y,u-x,v-y,1,hatch);if(s.passage)place('grille-lid',1253,725,294,150,1,hatchCover())}")
 
-    # Leo was half as tall again as the cadet beside him. He keeps his feet. A tap on his name still reaches him, on a phone too.
-    patch("kit:[452,212,205,246,672,556]", "kit:[479,278,150,180,672,556]")
-    patch("if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];",
-          "if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];if(key==='kit')p.box=[452,176,657,458];")
-
     # On a phone, Lou's name covered the moon note on the counter.
     patch("const start=id==='mess'?726:", "const start=id==='mess'?756:")
     patch("const stride=id==='mess'?5:", "const stride=id==='mess'?4:")
@@ -63,8 +51,6 @@ def apply(html: str) -> str:
           " const a=host.world.state;\n if(a.robotRoom!==room)return;\n const sprite=host.engine.roomEls[room]")
     patch("function paintArm(){", "function paintArm(room=host.world.state.room){")
     patch(" crew(rid){startShift(local(rid))},", " crew(rid){startShift(local(rid));paintArm(rid)},")
-    patch("    nextRoom=ex.to;HOST?.crew?.(ex.to);\n", "")
-    patch("    slide();\n    setTimeout(()=>HOST?.roomLabel", "    nextRoom=ex.to;HOST?.crew?.(ex.to);\n    slide();\n    setTimeout(()=>HOST?.roomLabel")
     # Nor does someone's name hide from a cadet who is still in the last room.
     patch("      if(R.crewLabels){\n        const height=depthH(R,S.y)", "      if(R.crewLabels&&!nextRoom){\n        const height=depthH(R,S.y)")
     return html

@@ -1,8 +1,9 @@
 """Watch every frame of the cadet at every door. Serve a build first, then: walk.py PORT land|port|phone [room,room,...]
 
-A person who can be seen never crosses a wall, jumps, or changes size suddenly:
-- while the picture slides, the cadet is out of sight;
-- in sight, the cadet's height changes by less than 4% from one frame to the next, and their feet move less than 45 units;
+It should be the walk in Tally Station's demo, which moves the picture for 0.55 seconds:
+- the cadet rides out with the old picture, in full view, and is already walking when the new one stops;
+- the cadet is never hidden or faded, and the whole change of room takes less than 0.8 seconds;
+- walking, the cadet's height changes by less than 4% from one frame to the next, and their feet move less than 45 units;
 - they leave and come in through the painted opening, never through the wall or a post beside it;
 - a painted doorway stays as it was painted, with no sliding door over it;
 - the crew of the next room are there before the cadet is.
@@ -76,8 +77,8 @@ with sync_playwright() as pw:
         F = p.evaluate("frames_"); done += 1; faults = set()
         for a, c in zip(F, F[1:]):
             gap = max(1, (c["t"] - a["t"]) / 16.7)
-            if c["moving"] and c["seen"] > .02: faults.add("seen while the picture slides")
-            if a["seen"] > .1 and c["seen"] > .1:
+            if c["seen"] < 1: faults.add("the cadet faded or vanished")
+            if a["room"] == c["room"] and not a["moving"] and not c["moving"]:
                 if abs(c["h"] / a["h"] - 1) > .04 * gap: faults.add(f"size {a['h']:.0f} to {c['h']:.0f}")
                 if max(abs(c["x"] - a["x"]), abs(c["y"] - a["y"])) > 45 * gap: faults.add("jumped")
         if len({round(f["scale"]) for f in F}) > 1: faults.add("the picture changed size")
@@ -85,14 +86,16 @@ with sync_playwright() as pw:
         if not any(f["seen"] > .9 and f["room"] == to for f in F): faults.add("never came out")
         after = [f for f in F if f["room"] == to]
         if after[0]["crew"] != after[-1]["crew"]: faults.add("crew appeared late")
-        hidden = [f for f in F if f["seen"] < .02]
+        slide = [f["t"] for f in F if f["moving"]]
+        took = after[0]["t"] - slide[0] if slide else 0
+        if took > 800: faults.add(f"took {took:.0f} ms")
         # The blue door is a shut door in the wall, and the hatches are in floors and walls of their own.
         if not hatch and door not in ("launch_club", "dock_tunnel", "tunnel_store", "tunnel_dock", "store_tunnel"):
-            last = [f for f in F if f["seen"] > .1 and f["room"] != to][-1]
-            first = [f for f in F if f["seen"] > .1 and f["room"] == to][0]
+            last = [f for f in F if f["room"] != to and not f["moving"]][-1]
+            first = after[0]
             if not through(last, dx, dy): faults.add(f"left through the wall at {last['x']:.0f},{last['y']:.0f}")
             if door != "club_launch" and not through(first, -dx, -dy): faults.add(f"came in away from the door at {first['x']:.0f},{first['y']:.0f}")
-        print(f"{dev} {door}: {room} to {to[3:]}, {len(F)} frames, out of sight {hidden[-1]['t']-hidden[0]['t'] if hidden else 0:.0f} ms", "FAULT " + "; ".join(sorted(faults)) if faults else "good", flush=True)
+        print(f"{dev} {door}: {room} to {to[3:]}, {len(F)} frames, changed rooms in {took:.0f} ms", "FAULT " + "; ".join(sorted(faults)) if faults else "good", flush=True)
         if faults: bad.append(door)
     print(dev, "doors", done, "shut", shutdoors, "faults", bad, errors); b.close()
     assert done and not bad and not errors

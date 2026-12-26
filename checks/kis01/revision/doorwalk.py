@@ -1,65 +1,63 @@
-"""Walk through a door the way a person does, and never change size in plain view.
+"""Walk through a door exactly as in Tally Station.
 
-Marc, 25 December: the cadet went through walls, grew or shrank between rooms, and "glitched" twice at some doors.
-The old slide carried the cadet across the new room, back out of its door and in again, drawn on top of the walls.
+Marc, 26 December, about Navigation Bay and Power Bay: "It should be smoother. Is it exact same as tally station in the demo."
+It wasn't. The cadet stepped past the door, was out of sight for most of a second, then stepped back in.
 
-Now the cadet walks into the doorway and out of sight. The picture slides, as it does in Tally Station. Then the
-cadet walks out of the matching door. The people in the next room are already there while the picture slides.
+Now it is. The cadet walks to the doorway and rides out with the old picture. When the new picture stops, the cadet is
+already walking in from its door. The side doorways use Tally's own two standing places. The people in the next room are
+there while the picture slides, so nobody pops in afterwards.
 """
 
-WALK = """let crossing=null,nextRoom=null;
-// How far a cadet walks past each kind of opening before they're out of sight.
-const doorReach=ex=>ex.shortcut?0:ex.dx?(ex.passage?165:90):ex.dy>0?(ex.passage?105:60):60;
-function showCadet(amount){
-  Object.values(cadet).forEach(d=>{d.style.opacity=d._shadow.style.opacity=amount===1?'':amount});
-}
-// Walk from `a` to `b`: 0 is the floor at the door, 1 is out of sight beyond it.
-function doorStep(dx,dy,reach,a,b,done){
-  const R=ROOMS[S.room],start=performance.now(),height=depthH(R,S.y);
-  const speed=389*height/R.depth.hFront*1.15;
-  const time=ALIVE.reduce?0:Math.max(200,reach/speed*1000);
-  crossing=()=>{
-    const now=performance.now(),k=a+(b-a)*(time?Math.min(1,(now-start)/time):1);
-    const actor=cadet[S.face],x=S.x+dx*reach*k,y=S.y+dy*reach*k,h=depthH(R,y);
-    placeSprite(actor,R,x,y,h,false,0);
-    if(reach)cadetPose(actor,h,(now-start)/1000*speed/(STEP*h),true,now/1000);
-    showCadet(+Math.min(1,(1-k)/.4).toFixed(3));
-  };
-  crossing();
-  setTimeout(done,time);
-}
+WALK = """let nextRoom=null;
 function kisPassage(ex,slide,arrive){
   if(!HOST?.crew){slide();setTimeout(arrive,570);return}
-  S.face=ex.dx?(ex.dx>0?'right':'left'):ex.dy>0?'front':'back';ALIVE.look=null;
   // Have the next picture ready, so an iPad doesn't stop to unpack it halfway across.
   rooms[ex.to].querySelectorAll('img.bg').forEach(i=>i.decode?.().catch(()=>{}));
+  // The crew member here rides out with this picture. The next one is already at work.
   const from=rooms[S.room];
-  doorStep(ex.dx,ex.dy,doorReach(ex),0,1,()=>{
-    crossing=()=>showCadet(0);crossing();
-    // The crew member here rides out with this picture. The next one is already at work.
-    const leaving=Object.values(mates).filter(o=>o.room===S.room&&o.d).flatMap(o=>[o.d,o.d._shadow,o.tag]).map(d=>d.cloneNode(true));
-    from.append(...leaving);
-    nextRoom=ex.to;HOST?.crew?.(ex.to);
-    // So is a robot that lives there.
-    if(robotSpr&&S.robotRoom===ex.to){
-      rooms[ex.to].append(robotSpr,robotSpr._shadow);
-      robotSpr.style.display=robotSpr._shadow.style.display='';
-      placeSprite(robotSpr,ROOMS[ex.to],S.rx,S.ry,depthH(ROOMS[ex.to],S.ry,THINGS.robot.h/300),S.robotFlip,0);
-    }
-    slide();
-    setTimeout(()=>HOST?.roomLabel?.(ex.to),275);
-    setTimeout(()=>{nextRoom=null;leaving.forEach(d=>d.remove());arrive()},570);
-  });
+  const leaving=Object.values(mates).filter(o=>o.room===S.room&&o.d).flatMap(o=>[o.d,o.d._shadow,o.tag]).map(d=>d.cloneNode(true));
+  from.append(...leaving);
+  // So is a robot that lives there.
+  if(robotSpr&&S.robotRoom===ex.to){
+    rooms[ex.to].append(robotSpr,robotSpr._shadow);
+    robotSpr.style.display=robotSpr._shadow.style.display='';
+    placeSprite(robotSpr,ROOMS[ex.to],S.rx,S.ry,depthH(ROOMS[ex.to],S.ry,THINGS.robot.h/300),S.robotFlip,0);
+  }
+  nextRoom=ex.to;HOST.crew(ex.to);
+  slide();
+  // Zoomed in, the view glides to the next door with the picture.
+  if(lens.zoom&&!ALIVE.reduce){els.wrap.style.transition='left .55s cubic-bezier(.45,.05,.35,1)';moveLens(lens.width/2-ex.enter[0]*view.scale)}
+  setTimeout(()=>HOST.roomLabel?.(ex.to),275);
+  setTimeout(()=>{nextRoom=null;els.wrap.style.transition='';leaving.forEach(d=>d.remove());arrive()},570);
 }
-// The room is ready and the cadet is still out of sight beyond its door.
-function kisEnter(ex,walkOn){
-  if(!crossing)return walkOn();
-  busy=true;
-  doorStep(-ex.dx,-ex.dy,doorReach({...ex,dx:-ex.dx,dy:-ex.dy}),1,0,()=>{
-    crossing=null;busy=false;showCadet(1);walkOn();
-    if(walk)walk.t0-=400; // already walking, so no slow first step
-  });
+"""
+
+# Tally's cadets stop in the opening itself, 280 across from the edge and 705 down. KIS stopped a big step short.
+DOORWAYS = """// The side doorways, where Tally Station's cadets stand. The floor reaches into each opening.
+function openDoorways(plan){
+ const reach=(floor,right)=>{
+   const across=x=>right?x:2000-x;
+   for(let i=0;i<floor.length;i++){
+     const a=floor[i],b=floor[(i+1)%floor.length];
+     if(across(a[0])<1400||across(b[0])<1400||Math.min(a[1],b[1])>650||Math.max(a[1],b[1])<745)continue;
+     const at=y=>[Math.round(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])),y];
+     const cut=[at(650),[across(1735),650],[across(1760),745],at(745)];
+     floor.splice(i+1,0,...(a[1]<b[1]?cut:cut.reverse()));
+     return;
+   }
+ };
+ for(const [id,r] of Object.entries(plan.rooms))for(const p of r.spots){
+   const {dx,to,shortcut}=p.exit||{};
+   if(!dx||shortcut)continue;
+   const back=plan.rooms[to].spots.find(q=>q.exit&&!q.exit.shortcut&&q.exit.to===id);
+   const at=DOORSTEP[p.id]||[dx>0?1720:280,705];
+   p.stand=back.exit.enter=at;
+   reach(r.floor,dx>0);
+ }
 }
+// The ship's nose hides the lower half of the Dock's right doorway. The blue door is on its own part of the wall.
+const DOORSTEP={dock_nav:[1684,628],launch_club:[1690,735]};
+openDoorways(plan);
 """
 
 
@@ -72,7 +70,8 @@ def apply(html: str) -> str:
     start = html.index("let crossing=null;\nfunction kisPassage(ex,slide,arrive){")
     end = html.index("  function goThrough(ex, leftBy) {", start)
     html = html[:start] + WALK + "\n" + html[end:]
-    patch("      walkTo(ex.walkIn[0], ex.walkIn[1]);\n    });\n  }", "      kisEnter(ex, function () { walkTo(ex.walkIn[0], ex.walkIn[1]); });\n    });\n  }")
+    patch("S.x, S.y, h, true); if(crossing)crossing(); }", "S.x, S.y, h, true); }")
+    patch("const exhibitOpen=()=>!!window.document.querySelector('#exhibit[open]');", DOORWAYS + "const exhibitOpen=()=>!!window.document.querySelector('#exhibit[open]');")
     # The crew of the room that is sliding in stand in that room, at its size.
     patch("function drawMates(dt) { if (!S) return; var R = ROOMS[S.room], el = rooms[S.room]; if (!el || !R) return;",
           "function drawMates(dt) { if (!S) return; var here = nextRoom || S.room, R = ROOMS[here], el = rooms[here]; if (!el || !R) return;")

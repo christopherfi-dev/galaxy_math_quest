@@ -45,3 +45,25 @@ The check also reported Power to Navigation, where the cadet appears beside the 
 **Published 25 December** when Marc asked for the latest build: [play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=0aacf32f). The live page was walked on iPad and phone sizes afterwards, with no faults.
 
 **Not checked:** a real iPad.
+
+## 26 December: the walk, the sizes and the card
+
+Marc tested the build above on an iPad. “Scale of Sal is way off. Weird walking between [Navigation] bay and power bay. It should be smoother. Is it exact same as tally station in the demo. And the lamp bot is huge. Should show the card image immediately after ‘you get a card’. Then do the rest of the info abt the finished task after that.” Then: “Leo. Looks tiny. Why?”
+
+**The walk was not the same as the Tally demo.** The 25 December version hid the cadet for about 0.7 seconds and brought them out of the next door. In the demo the cadet stays in view, rides out with the old picture, and is already walking when the new one stops. KIS now does exactly that, with the same timing. Each side door also has Tally’s standing place, in the middle of the opening. This replaces the first row of the table at the top of this page.
+
+| | Before | Now |
+|---|---|---|
+| Sal, Nia, Rae, Pip | As tall as the cadet | 1.2 to 1.3 times the cadet, as adults are beside Tally’s 130 cm cadets |
+| Lamp Bot | Wider than the cadet and as tall | As tall as Tally’s repair robot |
+| Leo | Cadet size, but at the back wall where everyone is smallest | Same size for where he stands, now out on the floor |
+| A finished task | The news, then the card | The card, then the news. In Engine Bay, Pip speaks after both |
+| Tapping the floor or a door | A blue flash over the picture on tablets | No flash |
+
+**Words that changed.** The news no longer announces a card the child has just seen. Only these parts went; nothing was added:
+
+- “You passed Weapons Coding and earned a battle card!” is now “You passed Weapons Coding!”
+- “You passed Target Practice and earned a battle card!” is now “You passed Target Practice!”
+- “You earned a battle card!”, “You earned the Weapons Coding battle card!”, “You earned a battle card for packing the ammo!” and “You earned a battle card for turning on the test light!” are gone from the news. The rest of each message is the same.
+
+The code is [doorwalk.py](../../revision/doorwalk.py), [crewsize.py](../../revision/crewsize.py) and [cardfirst.py](../../revision/cardfirst.py). [walk.py](../../revision/door-tests/walk.py) now tests Tally’s walk.
