@@ -67,3 +67,9 @@ Marc tested the build above on an iPad. “Scale of Sal is way off. Weird walkin
 - “You earned a battle card!”, “You earned the Weapons Coding battle card!”, “You earned a battle card for packing the ammo!” and “You earned a battle card for turning on the test light!” are gone from the news. The rest of each message is the same.
 
 The code is [doorwalk.py](../../revision/doorwalk.py), [crewsize.py](../../revision/crewsize.py) and [cardfirst.py](../../revision/cardfirst.py). [walk.py](../../revision/door-tests/walk.py) now tests Tally’s walk.
+
+**Checks on `c0760c6b…`:** the main set of 116, the 43 on the five newest rooms, and the card order for all 15 tasks at three sizes. Four of the 116 failed first. Three expected the old order, news before card, and were updated. One was pointed at the wrong old build. All pass now. The door test ran in every room at three sizes. [same.py](../../revision/tally-tests/same.py) compares the room code with the Tally demo and also passes.
+
+**Published 26 December:** [play it](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=4c6d1a64).
+
+**Not checked:** a real iPad.
