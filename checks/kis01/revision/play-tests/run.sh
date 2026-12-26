@@ -14,6 +14,7 @@ mkdir -p "$1"; WORK=$(cd "$1" && pwd); PATTERN=${2:-.}
 PY=$(command -v "${PY:-python3}"); CHROME=${CHROME:-$(command -v chromium || echo /opt/pw-browsers/chromium)}
 
 cp -r play kx queue.txt "$WORK"
+mkdir "$WORK/play/classmates-tests"; cp ../classmates-tests/move.js "$WORK/play/classmates-tests"
 grep -rlE '@(WORK|REPO|CHROME|PY)@' "$WORK" | xargs sed -i "s#@WORK@#$WORK#g; s#@REPO@#$REPO#g; s#@CHROME@#$CHROME#g; s#@PY@#$PY#g"
 grep -oh "$WORK/out/[a-z0-9-]*" "$WORK/queue.txt" | sort -u | xargs mkdir -p
 mkdir -p "$WORK"/{bin,b11,site,l8,nosurvey,kx/old}; ln -s "$CHROME" "$WORK/bin/chromium"; export PATH="$WORK/bin:$PATH"
