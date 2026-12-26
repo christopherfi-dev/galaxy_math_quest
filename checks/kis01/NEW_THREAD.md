@@ -1,6 +1,6 @@
 # Galaxy Math Quest Conductor handoff
 
-**Current assignment** · [Finish the remaining rooms in the private build](CONDUCTOR.md). Follow the reading order below. The F/G audit farther down is a completed assignment.
+**Current assignment** · [Finish the remaining rooms in the private build](CONDUCTOR.md). **Asked to check the finished rooms instead?** [Start here](CODEX_CHECK.md). Follow the reading order below. The F/G audit farther down is a completed assignment.
 
 **Latest dialogue decisions** · [Private playthrough and remaining decisions](revision/review/README.md). Only the six requested changes are in this update. Wait for Marc to supply the two pilots’ rescue lines. Follow the [review order](../../AGENTS.md) before further dialogue changes.
 

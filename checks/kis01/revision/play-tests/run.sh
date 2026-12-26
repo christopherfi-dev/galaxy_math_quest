@@ -8,9 +8,10 @@ cd "$(dirname "$0")"; HERE=$PWD; REPO=$(git rev-parse --show-toplevel)
 PAGES=origin/claude/trusting-edison-vl78nc
 [ $# -ge 1 ] || { sed -n 2,6p run.sh; exit 2; }
 [ ! -e "$1" ] || { echo "$1 already exists. Give a new folder." >&2; exit 2; }
+git rev-parse -q --verify "$PAGES" >/dev/null || { echo "First: git fetch origin claude/trusting-edison-vl78nc:refs/remotes/$PAGES" >&2; exit 2; }
+git cat-file -e 51bfa388^{commit} 2>/dev/null || { echo "This copy is missing older versions. First: git fetch --deepen=300 origin codex/tally-build-07" >&2; exit 2; }
 mkdir -p "$1"; WORK=$(cd "$1" && pwd); PATTERN=${2:-.}
 PY=$(command -v "${PY:-python3}"); CHROME=${CHROME:-$(command -v chromium || echo /opt/pw-browsers/chromium)}
-git rev-parse -q --verify "$PAGES" >/dev/null || { echo "First: git fetch origin claude/trusting-edison-vl78nc:refs/remotes/$PAGES" >&2; exit 2; }
 
 cp -r play kx queue.txt "$WORK"
 grep -rlE '@(WORK|REPO|CHROME|PY)@' "$WORK" | xargs sed -i "s#@WORK@#$WORK#g; s#@REPO@#$REPO#g; s#@CHROME@#$CHROME#g; s#@PY@#$PY#g"

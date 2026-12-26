@@ -522,3 +522,13 @@ On the photo opened big: “The number looks like a sticker you just put on top 
 He asked how the battle screen stands in the class game. There it stands on two feet against the back wall, in the right corner. Asked whether to move it to the back wall, he said: “Yeah. I also like the floor better in the old one. It feels [sort] of like the entire room becomes the practice battle. Similar to Enders game room. But we don't need to change it if we can't.” The screen moved, and [the class game’s launch pad](../archive/2026-12-23-h/README.md#launch-bay) is back on the floor.
 
 He then asked whether the battle arena could be next to Launch Bay: “They don't need to be in the same place ? Or no”. It’s his decision. They stay together for now, as in the class game. [The idea is saved](../ROADMAP.md#ideas-saved-for-later).
+
+## Playing all twelve rooms on an iPad · 25 and 26 December 2026
+
+On 25 December he walked through on a new iPad. The cadet went through walls, changed size at doors and glitched twice. “So many things wrong. How? What have you been doing?” [What he found](../archive/2026-12-25-doors/README.md).
+
+On 26 December, playing the fixed version: “Scale of Sal is way off.” “It should be smoother. Is it exact same as tally station in the demo”. “The lamp bot is huge.” “Leo. Looks tiny. Why?”
+
+On finished tasks: “Should show the card image immediately after ‘you get a card’. Then do the rest of the info abt the finished task after that”.
+
+**The standing rule:** “We are supposed to be using the mechanics from Tally demo for everything. Is that not saved as a priority in the repo?” It was saved. The Conductor hadn’t followed it at the doors. [A check](../revision/tally-tests/same.py) now compares the two.

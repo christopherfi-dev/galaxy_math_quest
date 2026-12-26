@@ -6,9 +6,9 @@
 
 ## Private development
 
-**All twelve rooms are on Marc’s link, and he is testing them** · [Conductor handoff](CONDUCTOR.md) · [Play](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=0aacf32f) · [Door and look fixes](archive/2026-12-25-doors/README.md).
+**All twelve rooms are on Marc’s link, and he is testing them** · [Conductor handoff](CONDUCTOR.md) · [Play](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=4c6d1a64) · [Door and look fixes](archive/2026-12-25-doors/README.md).
 
-**Earlier room notes** · [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=0aacf32f). Then Trophy, Engine, Weapons, Navigation and Power, one at a time. Their pictures go in ahead of time, off his link (Marc, 24 December).
+**Earlier room notes** · [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=4c6d1a64). Then Trophy, Engine, Weapons, Navigation and Power, one at a time. Their pictures go in ahead of time, off his link (Marc, 24 December).
 
 <a id="noticed-while-fitting-survey"></a>
 

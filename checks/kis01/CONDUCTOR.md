@@ -1,8 +1,10 @@
 # KIS Station · Finish the rooms
 
-**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was [51bfa388](https://github.com/christopherfi-dev/galaxy_math_quest/commit/51bfa38886e5b5dfccde1cca79a08016c26c845a). Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
+**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was `d7e1e70a` (`Station.html` is `c0760c6b…`). Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). All are now in the game.
+
+**Is Codex checking the work?** [Its brief](CODEX_CHECK.md). It checks and reports to Marc. It doesn’t build.
 
 **Tally's mechanics come first.** Marc, 26 December: “We are supposed to be using the mechanics from Tally demo for everything.” Walking, doors, camera, taps and sizes come from the [Tally demo](../../WORLD_MECHANICS.md). Before changing one, film the same action in both stations. Then run [same.py](revision/tally-tests/same.py). It lists every place KIS differs from Tally's room code and why, and it fails on a new one. On 25 December the Conductor wrote a new door walk without doing this, and Marc saw it at once.
 
