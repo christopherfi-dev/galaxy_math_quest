@@ -1,5 +1,7 @@
 # KIS development history
 
+26 December 2026 · [Independent recheck of the five repairs](2026-12-26-codex-recheck/README.md) · Four fixed. Firefly still shows a false sum while typing.
+
 26 December 2026 · [The five repairs](2026-12-26-repairs/README.md) · What changed after the audit, before and after pictures, and checks. Codex rechecks next.
 
 26 December 2026 · [Independent KIS room audit](2026-12-26-codex-audit/README.md) · [Phone PDF](2026-12-26-codex-audit/KIS-audit.pdf) · Five findings with screenshots, Tally comparisons and test limits.
