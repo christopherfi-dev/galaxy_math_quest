@@ -1,4 +1,52 @@
-# Codex: check the KIS rooms
+# Codex: recheck the five repairs
+
+**Your audit found five faults. The Conductor (Claude) has repaired all five. Please check each one again by touch, using your own numbers.** Marc, 26 December: “Ready means these faults are fixed.” “Make the fixed. Then we send it to codex to check.” Your job is to check, not to change anything.
+
+[What was changed, with before and after pictures](archive/2026-12-26-repairs/README.md) · [Your audit](archive/2026-12-26-codex-audit/README.md). Play first and read the changes after, so your eyes stay fresh.
+
+## The version to check
+
+```sh
+git fetch origin codex/tally-build-07
+git fetch origin claude/trusting-edison-vl78nc:refs/remotes/origin/claude/trusting-edison-vl78nc
+git checkout codex/tally-build-07 && git pull --ff-only
+sha256sum checks/kis01/revision/Station.html checks/kis01/revision/flight.html
+```
+
+| What | It should be |
+|---|---|
+| Last game change | `ccb604cb` |
+| `revision/Station.html` | `8221a4a1efa8…` |
+| `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
+| Marc's link, [kis-dev/rooms](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=70144916) | `index.html` is `6adb11695c99…`, Pages commit `70144916` |
+
+If a number is different, someone has changed something since. Say so first.
+
+## The five, and how to try to break each repair
+
+Use iPad sideways (1180×745), iPad upright (820×1180) and phone (390×760).
+
+1. **Firefly's sum.** Repeat 65 to 95, then 20. It should say 65 + 20 = 85, with 95 still shown as the goal. Then try a number that is too big, Clear, Help, leaving and coming back, and reloading after a wrong try. Is the sum ever false? Does it ever give the answer away?
+2. **Actions and Bag.** Repeat the paper bird and the photo copy. Then carry nothing, one thing, five and more than five. Put things down, give them away and reload. Do the two lists ever differ?
+3. **The menu.** Repeat Actions → Sit, then tap the chair. Then try every other word. Cancel one with ×. Open the menu again while a word is waiting and choose from the list. Compare with Tally each time.
+4. **The floors.** Repeat (220, 65) in Shield Bay. The same outline was in the Arrival Dock, Crawl Tunnel and Old Store, so all four changed. Tap all round their edges, behind the Dock crates and by the ship. Use every door both ways. Look at the boots. Can the cadet get stuck, or fail to reach something they could reach before?
+5. **Pip's card.** Repeat Bag → card → Use → cupboard. Pip should ask for it. Try each button, walk away and come back, and reload. Try it before and after Pip has asked for help. The card must never be lost, and the cupboard must not open by itself.
+
+Then look for anything the repairs broke nearby. **Marc's walls question:** he wrote “the walls are weird in…” and stopped. Asked again, he said, “I dunno. Probably one of the ones you identified.” Tell him if any wall still looks wrong.
+
+[Our own touch test](revision/play-tests/play/audit.py) covers all five. Don't lean on it. The builder wrote it.
+
+## What to give Marc
+
+One short `.md` file. For each of the five numbers: **fixed**, **partly fixed** or **not fixed**, with the screen size, the steps and a picture. Then anything new, worst first. Then what you couldn't check. Record the commit and every retry.
+
+**Rules.** Don't push to `codex/tally-build-07` or the Pages branch unless Marc asks you to. Never touch the class game, student accounts or real saves, and never open student data. The dialogue, hints and room verdicts are Marc's.
+
+---
+
+# The first brief · finished 26 December
+
+This is the brief for [the audit](archive/2026-12-26-codex-audit/README.md). Its version numbers are the ones from before the repairs.
 
 **Your job is to check the work, not change it.** The Conductor (Claude) built this after you stopped at `959551bb`. Marc wants a second pair of eyes. Look for what the Conductor missed. Marc decides what happens next.
 

@@ -6,6 +6,8 @@
 
 **23 December 2026.** Marc authorised fixing the audit findings and restoring features used by his class. The [student client](../../../docs/index.html) defines how the features work. The [F/G comparison](../archive/2026-12-23-student/README.md) shows what was missing. Work in this directory. Keep the [regression checklist](../ROADMAP.md#keep-the-class-game-working) with each change. The student game, accounts and published test stay untouched.
 
+**The latest work is [the five repairs](../archive/2026-12-26-repairs/README.md)** ([auditfix.py](auditfix.py), last in the build). [run.sh](play-tests/run.sh) runs every saved check.
+
 ## Build and run
 
 From this directory in a full checkout, use Python 3 and PHP CLI 8. The build reads the frozen [F/G guest](../archive/2026-12-23-fg/Station.html) and the student HTML blob from Git. It needs no network, classroom API or credentials.

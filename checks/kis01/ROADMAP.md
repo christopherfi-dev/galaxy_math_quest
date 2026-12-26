@@ -6,9 +6,11 @@
 
 ## Private development
 
-**All twelve rooms are on Marc’s link, and he is testing them** · [Conductor handoff](CONDUCTOR.md) · [Play](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=4c6d1a64) · [Door and look fixes](archive/2026-12-25-doors/README.md).
+**The five audit faults are repaired, and Codex rechecks them next** · [Repairs](archive/2026-12-26-repairs/README.md) · [Recheck brief](CODEX_CHECK.md). For Marc, “Ready means these faults are fixed.” After the recheck: his room verdicts, a real iPad on school Wi-Fi, live play and class logins.
 
-**Earlier room notes** · [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=4c6d1a64). Then Trophy, Engine, Weapons, Navigation and Power, one at a time. Their pictures go in ahead of time, off his link (Marc, 24 December).
+**All twelve rooms are on Marc’s link** · [Conductor handoff](CONDUCTOR.md) · [Play](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=70144916) · [Door and look fixes](archive/2026-12-25-doors/README.md).
+
+**Earlier room notes** · [The Observatory (once Survey) and Launch are fitted](archive/2026-12-23-h/README.md). [Play them](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=70144916). Then Trophy, Engine, Weapons, Navigation and Power, one at a time. Their pictures go in ahead of time, off his link (Marc, 24 December).
 
 <a id="noticed-while-fitting-survey"></a>
 
