@@ -173,3 +173,38 @@ cards-phone-weapons|@PY@ -B card-tests/order.py 3202 phone weapons
 cards-phone-navigation|@PY@ -B card-tests/order.py 3202 phone navigation
 cards-phone-power|@PY@ -B card-tests/order.py 3202 phone power
 tally|python3 tally-tests/same.py
+audit-land-sum|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit sum
+audit-land-bag|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit bag
+audit-land-menu|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit menu
+audit-land-pip|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit pip
+audit-land-wrong|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit wrong
+audit-land-dock|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit dock
+audit-land-shield|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit shield
+audit-land-tunnel|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit tunnel
+audit-land-store|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit store
+audit-port-sum|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit sum
+audit-port-bag|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit bag
+audit-port-menu|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit menu
+audit-port-pip|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit pip
+audit-port-wrong|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit wrong
+audit-port-dock|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit dock
+audit-port-shield|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit shield
+audit-port-tunnel|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit tunnel
+audit-port-store|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit store
+audit-phone-sum|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit sum
+audit-phone-bag|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit bag
+audit-phone-menu|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit menu
+audit-phone-pip|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit pip
+audit-phone-wrong|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit wrong
+audit-phone-dock|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit dock
+audit-phone-shield|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit shield
+audit-phone-tunnel|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit tunnel
+audit-phone-store|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit store
+save-dock|cd @WORK@/play; @PY@ -B roomsave.py 3202 dock
+save14-dock|cd @WORK@/play; @PY@ -B roomsave.py 3202 dock preaudit.html
+save-shield|cd @WORK@/play; @PY@ -B roomsave.py 3202 shield
+save14-shield|cd @WORK@/play; @PY@ -B roomsave.py 3202 shield preaudit.html
+save-tunnel|cd @WORK@/play; @PY@ -B roomsave.py 3202 tunnel
+save14-tunnel|cd @WORK@/play; @PY@ -B roomsave.py 3202 tunnel preaudit.html
+save-store|cd @WORK@/play; @PY@ -B roomsave.py 3202 store
+save14-store|cd @WORK@/play; @PY@ -B roomsave.py 3202 store preaudit.html

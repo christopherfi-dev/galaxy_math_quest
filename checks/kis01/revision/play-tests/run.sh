@@ -22,7 +22,7 @@ mkdir -p "$WORK"/{bin,b11,site,l8,nosurvey,kx/old}; ln -s "$CHROME" "$WORK/bin/c
 # Earlier versions of the game, for the checks that open an old save.
 old() { git show "$1:checks/kis01/revision/Station.html" > "$WORK/$2"; }
 old 34302cdb prelaunch.html; old 1c87efc9 prelast.html; old 1c87efc9 kx/old/Station.html
-old 51bfa388 nosurvey/Station.html; old 0cc82c6d st.html
+old 51bfa388 nosurvey/Station.html; old 0cc82c6d st.html; old d7e1e70a preaudit.html
 
 cd ..   # revision/
 # Building the game again must give exactly the saved one.

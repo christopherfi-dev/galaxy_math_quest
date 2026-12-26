@@ -1,6 +1,6 @@
-"""Saves from today's released build, opened in the new build, for one room. Every old floor point must land on today's floor. roomsave.py PORT ROOM"""
+"""Saves from today's released build, opened in the new build, for one room. Every old floor point must land on today's floor. roomsave.py PORT ROOM [OLDER BUILD]"""
 import sys; sys.path.insert(0,sys.path[0]); from kit import *
-port,room=int(sys.argv[1]),sys.argv[2]; OLD=open('@WORK@/prelast.html','rb').read()
+port,room=int(sys.argv[1]),sys.argv[2]; OLD=open('@WORK@/'+(sys.argv[3] if len(sys.argv)>3 else 'prelast.html'),'rb').read()
 def load(g):
     g.p.reload(timeout=90000)
     for _ in range(60):
