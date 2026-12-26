@@ -2,7 +2,7 @@
 
 Each task is credited directly, the way its last step does it, and every screen the child sees is written down in order.
 """
-import sys, urllib.request
+import shutil, sys, urllib.request
 from playwright.sync_api import sync_playwright
 SIZES = {"land": (1180, 745), "port": (820, 1180), "phone": (390, 760)}
 PARTS = {"shield": ("shield", "calib battle grid"), "engine": ("engine", "core species starmap"),
@@ -39,7 +39,7 @@ assert page.count(END) == 1
 page = page.replace(END, HOOK)
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+    b = pw.chromium.launch(executable_path=shutil.which("chromium") or "/opt/pw-browsers/chromium")
     for part in only:
         room, jobs = PARTS[part]
         p = b.new_context(viewport=dict(zip(("width", "height"), SIZES[dev])), has_touch=True, is_mobile=True).new_page()

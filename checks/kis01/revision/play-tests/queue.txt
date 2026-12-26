@@ -1,0 +1,175 @@
+obj-land|@PY@ -B @WORK@/play/objects.py land @WORK@/out/obj
+ladder-land|@PY@ -B @WORK@/play/ladder.py land @WORK@/out/ladder
+cross-land|@PY@ -B @WORK@/play/cross.py land @WORK@/out/cross
+obj-port|@PY@ -B @WORK@/play/objects.py port @WORK@/out/obj
+ladder-port|@PY@ -B @WORK@/play/ladder.py port @WORK@/out/ladder
+cross-port|@PY@ -B @WORK@/play/cross.py port @WORK@/out/cross
+obj-phone|@PY@ -B @WORK@/play/objects.py phone @WORK@/out/obj
+ladder-phone|@PY@ -B @WORK@/play/ladder.py phone @WORK@/out/ladder
+cross-phone|@PY@ -B @WORK@/play/cross.py phone @WORK@/out/cross
+oldsave|@PY@ -B @WORK@/play/oldsave.py @WORK@/out/old
+page|@PY@ -B @WORK@/play/page.py @WORK@/out/page
+d-station|@PY@ -B discover-tests/walk.py Station.html station
+d-gear|@PY@ -B discover-tests/walk.py Station.html gear
+d-cargo|@PY@ -B discover-tests/walk.py Station.html cargo
+d-old|@PY@ -B discover-tests/walk.py Station.html old
+d-join|@PY@ -B discover-tests/walk.py Station.html join
+roomfix|@PY@ -B roomfix-tests/check.py Station.html --out @WORK@/out/r
+pg-flight|@PY@ -B @WORK@/play/verify_page.py flight --port 3100 --out @WORK@/out/pg
+pg-battle|@PY@ -B @WORK@/play/vp2.py battle --port 3100 --out @WORK@/out/pg
+v-complete|@PY@ -B verify.py complete --port 3000 --out @WORK@/out/v
+v-battle|@PY@ -B verify.py battle --port 3000 --out @WORK@/out/v
+v-qualified|@PY@ -B verify.py qualified --port 3000 --out @WORK@/out/v
+v-rae|@PY@ -B verify.py rae --port 3000 --out @WORK@/out/v
+v-practice|@PY@ -B verify.py practice --port 3000 --out @WORK@/out/v
+v-mechanic|@PY@ -B verify.py mechanic --port 3000 --out @WORK@/out/v
+v-stories|@PY@ -B verify.py stories --port 3000 --out @WORK@/out/v
+v-flight|@PY@ -B verify.py flight --port 3000 --out @WORK@/out/v
+v-classroom|@PY@ -B verify.py classroom --port 3000 --out @WORK@/out/v
+v-reading|@PY@ -B verify.py reading --port 3000 --out @WORK@/out/v
+v-intro|@PY@ -B verify.py intro --port 3000 --out @WORK@/out/v
+v-book|@PY@ -B verify.py book --port 3000 --out @WORK@/out/v
+v-tablet|@PY@ -B verify.py tablet --port 3000 --out @WORK@/out/v
+v-phone|@PY@ -B verify.py phone --port 3000 --out @WORK@/out/v
+protocol|@PY@ -B classmates-tests/protocol.py --directory .
+world|node mechanics/world.test.js
+dining-land|@PY@ -B @WORK@/play/dining.py land @WORK@/out/dining
+star5-land|@PY@ -B @WORK@/play/star5.py land @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+window-land|@PY@ -B @WORK@/play/window.py land @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+tags-land|@PY@ -B @WORK@/play/tags.py land @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+dining-port|@PY@ -B @WORK@/play/dining.py port @WORK@/out/dining
+star5-port|@PY@ -B @WORK@/play/star5.py port @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+window-port|@PY@ -B @WORK@/play/window.py port @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+tags-port|@PY@ -B @WORK@/play/tags.py port @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+dining-phone|@PY@ -B @WORK@/play/dining.py phone @WORK@/out/dining
+star5-phone|@PY@ -B @WORK@/play/star5.py phone @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+window-phone|@PY@ -B @WORK@/play/window.py phone @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+tags-phone|@PY@ -B @WORK@/play/tags.py phone @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+rules|node star-flights-test.js @WORK@/st.html
+leo-land|@PY@ -B @WORK@/play/leo.py land @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+leo-phone|@PY@ -B @WORK@/play/leo.py phone @WORK@/out/dining @REPO@/checks/kis01/revision/Station.html
+small|@PY@ -B @WORK@/play/small.py @WORK@/out/dining
+bye-land|@PY@ -B @WORK@/play/bye.py land @WORK@/out/dining
+bye-port|@PY@ -B @WORK@/play/bye.py port @WORK@/out/dining
+total-marc|@PY@ -B @WORK@/play/total.py @REPO@/checks/kis01/revision/Station.html @WORK@/out/dining 308 483 marc
+total-land|@PY@ -B @WORK@/play/total.py @REPO@/checks/kis01/revision/Station.html @WORK@/out/dining 1180 745 land
+jar-land|@PY@ -B @WORK@/play/jar.py land @WORK@/out/jar
+trips-land|@PY@ -B @WORK@/play/trips.py land @WORK@/out/jar
+jar-port|@PY@ -B @WORK@/play/jar.py port @WORK@/out/jar
+trips-port|@PY@ -B @WORK@/play/trips.py port @WORK@/out/jar
+jar-phone|@PY@ -B @WORK@/play/jar.py phone @WORK@/out/jar
+trips-phone|@PY@ -B @WORK@/play/trips.py phone @WORK@/out/jar
+onlyback-land|@PY@ -B @WORK@/play/onlyback.py land @WORK@/out/jar
+exp-phone|@PY@ -B @WORK@/play/exp.py phone @WORK@/out/jar
+exp-land|@PY@ -B @WORK@/play/exp.py land @WORK@/out/jar
+exp-port|@PY@ -B @WORK@/play/exp.py port @WORK@/out/jar
+exp-marc|@PY@ -B @WORK@/play/exp.py marc @WORK@/out/jar
+jar-rules|node jar-test.js
+door-308x483|@PY@ -B @WORK@/play/door308.py 308 483 @WORK@/out/jar
+door-320x454|@PY@ -B @WORK@/play/door308.py 320 454 @WORK@/out/jar
+looks-land|@PY@ -B @WORK@/play/looks.py land 3000 @WORK@/out/looks-land
+looks-port|@PY@ -B @WORK@/play/looks.py port 3000 @WORK@/out/looks-port
+looks-phone|@PY@ -B @WORK@/play/looks.py phone 3000 @WORK@/out/looks-phone
+board-land|@PY@ -B @WORK@/play/board.py land 3000 @WORK@/out/board-land
+board-port|@PY@ -B @WORK@/play/board.py port 3000 @WORK@/out/board-port
+board-phone|@PY@ -B @WORK@/play/board.py phone 3000 @WORK@/out/board-phone
+ln2-land|@PY@ -B @WORK@/play/ln2.py 3000 @WORK@/out/ln2-land land
+ln3-land|@PY@ -B @WORK@/play/ln3.py 3000 @WORK@/out/ln3-land land
+lnview-land|@PY@ -B @WORK@/play/lnview.py 3000 @WORK@/out/lnview-land land
+ln2-port|@PY@ -B @WORK@/play/ln2.py 3000 @WORK@/out/ln2-port port
+ln3-port|@PY@ -B @WORK@/play/ln3.py 3000 @WORK@/out/ln3-port port
+lnview-port|@PY@ -B @WORK@/play/lnview.py 3000 @WORK@/out/lnview-port port
+ln2-phone|@PY@ -B @WORK@/play/ln2.py 3000 @WORK@/out/ln2-phone phone
+ln3-phone|@PY@ -B @WORK@/play/ln3.py 3000 @WORK@/out/ln3-phone phone
+lnview-phone|@PY@ -B @WORK@/play/lnview.py 3000 @WORK@/out/lnview-phone phone
+trophy-land|@PY@ -B @WORK@/play/trophy.py 3000 @WORK@/out/trophy-land land
+trophy-port|@PY@ -B @WORK@/play/trophy.py 3000 @WORK@/out/trophy-port port
+trophy-phone|@PY@ -B @WORK@/play/trophy.py 3000 @WORK@/out/trophy-phone phone
+lnsave|@PY@ -B @WORK@/play/lnsave.py 3000 @WORK@/out/lnsave land
+lnfloor|@PY@ -B @WORK@/play/lnfloor.py 3000 @WORK@/out/lnsave land
+lnphoto-land|@PY@ -B @WORK@/play/lnphoto.py 3000 @WORK@/out/lnphoto-land land
+lnphoto-port|@PY@ -B @WORK@/play/lnphoto.py 3000 @WORK@/out/lnphoto-port port
+lnphoto-phone|@PY@ -B @WORK@/play/lnphoto.py 3000 @WORK@/out/lnphoto-phone phone
+battlepic-land|@PY@ -B @WORK@/play/battlepic.py 3000 @WORK@/out/battlepic-land land
+niapic-land|@PY@ -B @WORK@/play/niapic.py 3000 @WORK@/out/niapic-land land
+battlepic-port|@PY@ -B @WORK@/play/battlepic.py 3000 @WORK@/out/battlepic-port port
+niapic-port|@PY@ -B @WORK@/play/niapic.py 3000 @WORK@/out/niapic-port port
+battlepic-phone|@PY@ -B @WORK@/play/battlepic.py 3000 @WORK@/out/battlepic-phone phone
+niapic-phone|@PY@ -B @WORK@/play/niapic.py 3000 @WORK@/out/niapic-phone phone
+stuck-land|@PY@ -B @WORK@/play/stuck.py 3000 land
+stuck-phone|@PY@ -B @WORK@/play/stuck.py 3000 phone
+badspot|@PY@ -B @WORK@/play/badspot.py 3000
+allrooms|bash @WORK@/play/allrooms.sh
+winwords-land|@PY@ -B @WORK@/play/winwords.py 3000 @WORK@/out/winwords-land land
+winwords-port|@PY@ -B @WORK@/play/winwords.py 3000 @WORK@/out/winwords-port port
+winwords-phone|@PY@ -B @WORK@/play/winwords.py 3000 @WORK@/out/winwords-phone phone
+engine|node @WORK@/play/enginecheck.js Station.html
+mapfit|@PY@ -B @WORK@/play/mapfit.py 3000
+walk-land-dock|@PY@ -B door-tests/walk.py 3000 land dock,mess,survey
+walk-land-launch|@PY@ -B door-tests/walk.py 3000 land launch,club,engine,shield
+walk-land-weapons|@PY@ -B door-tests/walk.py 3000 land weapons,nav,power,tunnel,store
+walk-port-dock|@PY@ -B door-tests/walk.py 3000 port dock,mess,survey
+walk-port-launch|@PY@ -B door-tests/walk.py 3000 port launch,club,engine,shield
+walk-port-weapons|@PY@ -B door-tests/walk.py 3000 port weapons,nav,power,tunnel,store
+walk-phone-dock|@PY@ -B door-tests/walk.py 3000 phone dock,mess,survey
+walk-phone-launch|@PY@ -B door-tests/walk.py 3000 phone launch,club,engine,shield
+walk-phone-weapons|@PY@ -B door-tests/walk.py 3000 phone weapons,nav,power,tunnel,store
+save-nav|cd @WORK@/play; @PY@ -B roomsave.py 3202 nav
+save-power|cd @WORK@/play; @PY@ -B roomsave.py 3202 power
+save-weapons|cd @WORK@/play; @PY@ -B roomsave.py 3202 weapons
+save-engine|cd @WORK@/play; @PY@ -B roomsave.py 3202 engine
+save-club|cd @WORK@/play; @PY@ -B roomsave.py 3202 club
+power-board-land|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play land board
+power-board-port|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play port board
+power-board-phone|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play phone board
+power-alloc-land|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play land alloc
+power-alloc-port|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play port alloc
+power-alloc-phone|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play phone alloc
+power-blocks-land|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play land blocks
+power-blocks-port|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play port blocks
+power-blocks-phone|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play phone blocks
+power-finds-land|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play land finds
+power-finds-port|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play port finds
+power-finds-phone|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play phone finds
+power-doors-land|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play land doors
+power-doors-port|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play port doors
+power-doors-phone|cd @WORK@/kx; @PY@ -B pp.py 3202 @WORK@/out/play phone doors
+nav-a-land|cd @WORK@/kx; @PY@ -B np.py 3202 @WORK@/out/play land a
+nav-a-port|cd @WORK@/kx; @PY@ -B np.py 3202 @WORK@/out/play port a
+nav-a-phone|cd @WORK@/kx; @PY@ -B np.py 3202 @WORK@/out/play phone a
+nav-b-land|cd @WORK@/kx; @PY@ -B np.py 3202 @WORK@/out/play land b
+nav-b-port|cd @WORK@/kx; @PY@ -B np.py 3202 @WORK@/out/play port b
+nav-b-phone|cd @WORK@/kx; @PY@ -B np.py 3202 @WORK@/out/play phone b
+sums-hop-land|@PY@ -B @WORK@/play/navsums.py 3202 @WORK@/out/sums land hop
+sums-hop-port|@PY@ -B @WORK@/play/navsums.py 3202 @WORK@/out/sums port hop
+sums-hop-phone|@PY@ -B @WORK@/play/navsums.py 3202 @WORK@/out/sums phone hop
+sums-fuel-land|@PY@ -B @WORK@/play/navsums.py 3202 @WORK@/out/sums land fuel
+sums-fuel-port|@PY@ -B @WORK@/play/navsums.py 3202 @WORK@/out/sums port fuel
+sums-fuel-phone|@PY@ -B @WORK@/play/navsums.py 3202 @WORK@/out/sums phone fuel
+fire|cd @WORK@/play; @PY@ -B fire.py 3202 @WORK@/out/play @WORK@/play/fire-start.json
+spots|cd @WORK@/kx; @PY@ -B allrooms.py 3202 400
+doors-phone|@PY@ -B @WORK@/play/alldoors.py 390 760 3202
+doors-port|@PY@ -B @WORK@/play/alldoors.py 820 1180 3202
+doors-land|@PY@ -B @WORK@/play/alldoors.py 1180 745 3202
+trophy-again|@PY@ -B @WORK@/play/trophy.py 3202 @WORK@/out/play phone
+built-station|@PY@ -B discover-tests/walk.py @WORK@/b11/Station.html station
+built-gear|@PY@ -B discover-tests/walk.py @WORK@/b11/Station.html gear
+built-cargo|@PY@ -B discover-tests/walk.py @WORK@/b11/Station.html cargo
+built-old|@PY@ -B discover-tests/walk.py @WORK@/b11/Station.html old
+built-join|@PY@ -B discover-tests/walk.py @WORK@/b11/Station.html join
+cards-land-shield|@PY@ -B card-tests/order.py 3202 land shield
+cards-land-engine|@PY@ -B card-tests/order.py 3202 land engine
+cards-land-weapons|@PY@ -B card-tests/order.py 3202 land weapons
+cards-land-navigation|@PY@ -B card-tests/order.py 3202 land navigation
+cards-land-power|@PY@ -B card-tests/order.py 3202 land power
+cards-port-shield|@PY@ -B card-tests/order.py 3202 port shield
+cards-port-engine|@PY@ -B card-tests/order.py 3202 port engine
+cards-port-weapons|@PY@ -B card-tests/order.py 3202 port weapons
+cards-port-navigation|@PY@ -B card-tests/order.py 3202 port navigation
+cards-port-power|@PY@ -B card-tests/order.py 3202 port power
+cards-phone-shield|@PY@ -B card-tests/order.py 3202 phone shield
+cards-phone-engine|@PY@ -B card-tests/order.py 3202 phone engine
+cards-phone-weapons|@PY@ -B card-tests/order.py 3202 phone weapons
+cards-phone-navigation|@PY@ -B card-tests/order.py 3202 phone navigation
+cards-phone-power|@PY@ -B card-tests/order.py 3202 phone power
+tally|python3 tally-tests/same.py

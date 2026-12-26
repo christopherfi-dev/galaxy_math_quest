@@ -8,7 +8,7 @@ It should be the walk in Tally Station's demo, which moves the picture for 0.55 
 - a painted doorway stays as it was painted, with no sliding door over it;
 - the crew of the next room are there before the cadet is.
 """
-import sys, json
+import sys, json, shutil
 from playwright.sync_api import sync_playwright
 SIZES = {"land": (1180, 745), "port": (820, 1180), "phone": (390, 760)}
 port, dev = int(sys.argv[1]), sys.argv[2]
@@ -52,7 +52,7 @@ def shut(p):
         p.wait_for_timeout(350)
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+    b = pw.chromium.launch(executable_path=shutil.which("chromium") or "/opt/pw-browsers/chromium")
     p = b.new_page(viewport=dict(zip(("width", "height"), SIZES[dev])), is_mobile=True, has_touch=True, service_workers="block")
     errors = []; p.on("pageerror", lambda e: errors.append(str(e)))
     p.goto(f"http://127.0.0.1:{port}/Station.html", timeout=90000); p.wait_for_timeout(1000); shut(p)

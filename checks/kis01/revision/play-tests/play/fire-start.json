@@ -1,0 +1,1 @@
+{"racks": {"counts": [5, 4, 7, 6, 9], "add": [1, 0, 1, 0, 1], "started": true, "helped": false, "attempts": [{"add": [1, 0, 1, 0, 1], "helped": false}], "locked": true}, "cannonTrial": {"power": 18, "shown": false}, "junk": true, "taken": {"fuse": true, "oil": true}}
