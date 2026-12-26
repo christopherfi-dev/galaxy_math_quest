@@ -128,9 +128,13 @@ def classroom():
             tap('#leave');read()
             point('rescue_monitor')
             call_before_mat()
-        p.fill('#ans','2468');tap('#try');read()
+        p.fill('#ans','2468');tap('#try')
+        # The card, then the news.
+        until('GMQCards.isOpen()')
         tap('#gmqc-add:enabled')
-        until('!widget')
+        until('READ.open && !widget')
+        assert 'of 3 tasks complete' in p.inner_text('#cardtext')
+        read()
         assert ev("""id=>S.done[id] && S.cards.filter(c=>c.task===id&&c.why.includes('in class')).length===1
             && S.log.filter(l=>l.task===id&&l.classroom).length===1""",job)
         print('Classroom confirmation',job,flush=True)
@@ -189,11 +193,13 @@ def rae_run():
 
     def accept(job):
         choose('Back to Shield Bay')
-        until("READ.open")
+        # Marc, 26 December: the card shows straight away. The news about the task comes after it.
+        until("GMQCards.isOpen()")
+        assert not ev("READ.open")
+        tap('#gmqc-add:enabled')
+        until("READ.open && !widget")
         assert "of 3" in p.inner_text('#cardtext')
         read()
-        tap('#gmqc-add:enabled')
-        until("!widget")
         assert ev("id=>S.done[id] && S.cards.filter(c=>c.task===id).length===1",job)
 
     def grid():
