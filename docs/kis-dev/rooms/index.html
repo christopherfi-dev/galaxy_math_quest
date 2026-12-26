@@ -3532,6 +3532,7 @@ body:has(#roomReading[open]) .console>.log > * {visibility:hidden}
 .fixture[data-prop="grate"] {transform-origin:0 0; transform:matrix3d(1.251347,0,0,0,0.388986,1.224088,0,0.001883092,0,0,1,0,-44.50821,-0.4406436,0,1)}
 .fixture[data-prop="well"] {transform-origin:0 0; transform:matrix3d(1.277729,-0.001435109,0,-7.972827e-05,-0.003743227,1.256127,0,0.001640619,0,0,1,0,-17.92446,-4.078724,0,1)}
 .room[data-room="ks_survey"] .fixture[data-prop="grille"] {transform-origin:0 0; transform:matrix3d(1.896074,-1.546118e-16,0,-1.900304e-18,0.4984573,2.298247,0,0.007172633,0,0,1,0,-59.70744,-44.54205,0,1)}
+.rm-wrap {-webkit-tap-highlight-color:transparent}
 .fixture[data-prop="shield-display"] {transform-origin:0 0; transform:matrix3d(0.6599837,-0.1319967,0,0.0006599837,-0.006891407,0.7205828,0,-0.0002153565,0,0,1,0,32,254,0,1)}
 body:has(#closeLook[open] [role="img"]) .console>.log > * {visibility:hidden}
 #cardtext .pocketPicture {
@@ -10267,11 +10268,14 @@ GMQCards.use(typeof GMQBattleOwn !== 'undefined' ? GMQBattleOwn.cardList() : win
 const CARDS_HOST = { stage: () => document.querySelector('.stage'), toy: h => toy(h), closeToy: () => closeToy(), save: () => save(), beep: (f, d, t) => beep(f, d, t), speak: t => speak(t),
   cards: () => S.cards, get calm() { return calm; } };
 function cardWhy() { for (let i = S.log.length - 1; i >= 0; i--) { const l = S.log[i]; if (!l || !l.what) continue; if (l.what === 'Practice battle' || l.what === 'Practice credits turned in') continue; return `For ${l.what}.`; } return 'For your work.'; }      /* [v105] a battle or a credit turn-in earns no card, so it is never named as a card's reason */
+function cardNow() {
+  const c = GMQCards.unseen(S.cards)[0];
+  if (!c || window.GMQ_NO_CARDPOP || GMQCards.isOpen() || READ.open || widget || FLY || MENU.open || document.querySelector('dialog[open]')) return false;
+  widget = { kind: 'cards' }; musMoment('card', 300);
+  GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); else rehearsal.afterCard(c); });
+  return true; }
 function cardsSoon() { if (window.GMQ_NO_CARDPOP) return; let n = 0; const tm = setInterval(() => {
-    if (++n > 900) return clearInterval(tm); if (GMQCards.isOpen()) return; const c = GMQCards.unseen(S.cards)[0]; if (!c) return clearInterval(tm);
-    if (READ.open || widget || FLY || MENU.open || (S.kisOpening==='done' && (S.kisWeapons?.notice || S.kisNavigation?.notice || S.kisPower?.notice)) || document.querySelector('dialog[open]')) return; clearInterval(tm); widget = { kind: 'cards' }; musMoment('card', 300);
-    GMQCards.show(CARDS_HOST, c, c.why, () => { if (widget && widget.kind === 'cards') widget = null; drawCards(); drawStatus(); if (GMQCards.unseen(S.cards).length) cardsSoon(); else rehearsal.afterCard(c); });
-  }, 400); }
+    if (++n > 900 || (!GMQCards.isOpen() && !GMQCards.unseen(S.cards).length) || cardNow()) clearInterval(tm); }, 400); }
 const BAY = { Shield: 'Shield Bay', 'Engine Core': 'Engine Bay', Weapons: 'Weapons Bay', Navigation: 'Navigation Bay', Power: 'Power Bay' };
 function stationCard(id) { const t = TASKS.find(x => x[0] === id); if (!t) { card(); return true; } const why = `For the ${t[2]} task, in the ${BAY[t[1]]}.`;
   if (S.cards.some(c => c && c.st && (c.task === id || c.why === why))) return false;      /* [v106] played again after Start again: its card is already in the book */
@@ -19448,7 +19452,7 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       if (on) { var h = depthH(R, S.y); cadet[f]._face = f; var dn = cadet[f]._wf && ALIVE.mode === 'drawn' && !(cadet[f]._standRig && (!walk || !ALIVE.on || ALIVE.reduce)); if (cadet[f]._wf) cadet[f]._ratio = dn ? cadet[f]._ratioDrawn : cadet[f]._ratioCut;
         placeSprite(cadet[f], R, S.x, S.y, h, false, (ALIVE.on && !ALIVE.reduce) ? bob * (dn ? 0.4 : 1) : 0);
         cadetPose(cadet[f], h, walk ? (stationWalk ? walk.phase || 0 : walk.dist / (STEP * h)) : 0, !!walk, performance.now() / 1000);
-        litSprite(cadet[f], 'cadet', S.room, S.x, S.y, h, true); if(crossing)crossing(); }
+        litSprite(cadet[f], 'cadet', S.room, S.x, S.y, h, true); }
     });
     if (S.robotRoom === S.room) {
       var t = THINGS.robot;
@@ -19776,58 +19780,27 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
   // A rendering bridge for the KIS guest. The walker saves only legal floor
 // points. During the slide the same cadet and contact shadow cross on the
 // stage, then refreshRoom puts both back in the destination's depth order.
-let crossing=null,nextRoom=null;
-// How far a cadet walks past each kind of opening before they're out of sight.
-const doorReach=ex=>ex.shortcut?0:ex.dx?(ex.passage||ex.dx<0?165:90):ex.dy>0?(ex.passage?105:60):60;
-function showCadet(amount){
-  Object.values(cadet).forEach(d=>{d.style.opacity=d._shadow.style.opacity=amount===1?'':amount});
-}
-// Walk from `a` to `b`: 0 is the floor at the door, 1 is out of sight beyond it.
-function doorStep(dx,dy,reach,a,b,done){
-  const R=ROOMS[S.room],start=performance.now(),height=depthH(R,S.y);
-  const speed=389*height/R.depth.hFront*1.15;
-  const time=ALIVE.reduce?0:Math.max(200,reach/speed*1000);
-  crossing=()=>{
-    const now=performance.now(),k=a+(b-a)*(time?Math.min(1,(now-start)/time):1);
-    const actor=cadet[S.face],x=S.x+dx*reach*k,y=S.y+dy*reach*k,h=depthH(R,y);
-    placeSprite(actor,R,x,y,h,false,0);
-    if(reach)cadetPose(actor,h,(now-start)/1000*speed/(STEP*h),true,now/1000);
-    showCadet(+Math.min(1,(1-k)/.4).toFixed(3));
-  };
-  crossing();
-  setTimeout(done,time);
-}
+let nextRoom=null;
 function kisPassage(ex,slide,arrive){
   if(!HOST?.crew){slide();setTimeout(arrive,570);return}
-  S.face=ex.dx?(ex.dx>0?'right':'left'):ex.dy>0?'front':'back';ALIVE.look=null;
   // Have the next picture ready, so an iPad doesn't stop to unpack it halfway across.
   rooms[ex.to].querySelectorAll('img.bg').forEach(i=>i.decode?.().catch(()=>{}));
+  // The crew member here rides out with this picture. The next one is already at work.
   const from=rooms[S.room];
-  doorStep(ex.dx,ex.dy,doorReach(ex),0,1,()=>{
-    crossing=()=>showCadet(0);crossing();
-    // The crew member here rides out with this picture. The next one is already at work.
-    const leaving=Object.values(mates).filter(o=>o.room===S.room&&o.d).flatMap(o=>[o.d,o.d._shadow,o.tag]).map(d=>d.cloneNode(true));
-    from.append(...leaving);
-    // So is a robot that lives there.
-    if(robotSpr&&S.robotRoom===ex.to){
-      rooms[ex.to].append(robotSpr,robotSpr._shadow);
-      robotSpr.style.display=robotSpr._shadow.style.display='';
-      placeSprite(robotSpr,ROOMS[ex.to],S.rx,S.ry,depthH(ROOMS[ex.to],S.ry,THINGS.robot.h/300),S.robotFlip,0);
-    }
-    nextRoom=ex.to;HOST?.crew?.(ex.to);
-    slide();
-    setTimeout(()=>HOST?.roomLabel?.(ex.to),275);
-    setTimeout(()=>{nextRoom=null;leaving.forEach(d=>d.remove());arrive()},570);
-  });
-}
-// The room is ready and the cadet is still out of sight beyond its door.
-function kisEnter(ex,walkOn){
-  if(!crossing)return walkOn();
-  busy=true;
-  doorStep(-ex.dx,-ex.dy,doorReach({...ex,dx:-ex.dx,dy:-ex.dy}),1,0,()=>{
-    crossing=null;busy=false;showCadet(1);walkOn();
-    if(walk)walk.t0-=400; // already walking, so no slow first step
-  });
+  const leaving=Object.values(mates).filter(o=>o.room===S.room&&o.d).flatMap(o=>[o.d,o.d._shadow,o.tag]).map(d=>d.cloneNode(true));
+  from.append(...leaving);
+  // So is a robot that lives there.
+  if(robotSpr&&S.robotRoom===ex.to){
+    rooms[ex.to].append(robotSpr,robotSpr._shadow);
+    robotSpr.style.display=robotSpr._shadow.style.display='';
+    placeSprite(robotSpr,ROOMS[ex.to],S.rx,S.ry,depthH(ROOMS[ex.to],S.ry,THINGS.robot.h/300),S.robotFlip,0);
+  }
+  nextRoom=ex.to;HOST.crew(ex.to);
+  slide();
+  // Zoomed in, the view glides to the next door with the picture.
+  if(lens.zoom&&!ALIVE.reduce){els.wrap.style.transition='left .55s cubic-bezier(.45,.05,.35,1)';moveLens(lens.width/2-ex.enter[0]*view.scale)}
+  setTimeout(()=>HOST.roomLabel?.(ex.to),275);
+  setTimeout(()=>{nextRoom=null;els.wrap.style.transition='';leaving.forEach(d=>d.remove());arrive()},570);
 }
 
   function goThrough(ex, leftBy) {
@@ -19851,7 +19824,7 @@ function kisEnter(ex,walkOn){
       if (leftBy) doorSet(fromId, leftBy, false, true);                                  // the door you left by is shut again (off screen)
       if (inBy) setTimeout(function () { doorSet(toId, inBy, false); }, 650);           // and slides shut behind you as you walk in
       if (HOST && HOST.arrive) HOST.arrive(toId, fromId); else if (ROOMS[toId].arrive) say((altOn(ROOMS[toId]) && ROOMS[toId].alt.arrive) || ROOMS[toId].arrive); else say({ square: 'Tower Square. The great clock looks down. It is not ticking.', landing: 'The Landing Field.', greenhouse: 'The Greenhouse. It smells of dry soil.', docking: 'The Docking Bay.', entry: 'The Entry Hall. Everyone comes in this way.', hangar: 'The Hangar. It is huge, and very quiet.', cave: 'The Cave Mouth. A dark cave in the rock.', ring: 'The Ring of Stones. The river runs slow here.', portal: 'The Portal Terrace. Something shimmers.', lane: 'Tick Lane. A clock hangs over every door.', pool: 'The Still Pool. Everything here is very still.', rapids: 'The Rapids. The water roars past.' }[toId] || ROOMS[toId].name + '.');
-      kisEnter(ex, function () { walkTo(ex.walkIn[0], ex.walkIn[1]); });
+      walkTo(ex.walkIn[0], ex.walkIn[1]);
     });
   }
 
@@ -20091,7 +20064,7 @@ function kisEnter(ex,walkOn){
       if (!o) o = mates[m.id] = { x: m.x, y: m.y };
       if (o.look !== m.look || o.face !== m.face) { if (o.d) { o.d.remove(); o.d._shadow.remove(); } var sp = mateSpec(m.look, m.face); o.d = makeSprite(sp[0], sp[1]); o.d.classList.add('mate'); o.look = m.look; o.face = m.face; }
       if (!o.tag) { o.tag = document.createElement('div'); o.tag.className = 'rm-mate'; }
-      o.tag.textContent = m.name; if (o.room !== m.room) first = true; o.room = m.room; o.tx = m.x; o.ty = m.y; if (first || ALIVE.reduce) { o.x = m.x; o.y = m.y; } });      // a classmate who comes into the room appears at their spot
+      o.tag.textContent = m.name; if (o.room !== m.room) first = true; o.room = m.room; o.tall = m.tall || 1; o.tx = m.x; o.ty = m.y; if (first || ALIVE.reduce) { o.x = m.x; o.y = m.y; } });      // a classmate who comes into the room appears at their spot
     Object.keys(mates).forEach(function (k) { if (!keep[k]) { var o = mates[k]; if (o.d) { o.d.remove(); o.d._shadow.remove(); } if (o.tag) o.tag.remove(); delete mates[k]; } });
     drawMates(0); }
   function drawMates(dt) { if (!S) return; var here = nextRoom || S.room, R = ROOMS[here], el = rooms[here]; if (!el || !R) return;
@@ -20100,7 +20073,7 @@ function kisEnter(ex,walkOn){
       if (o.d.parentNode !== el) { el.appendChild(o.d); el.appendChild(o.d._shadow); el.appendChild(o.tag); }
       var dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), step = 430 * depthH(R, o.y) / R.depth.hFront * dt;
       if (ALIVE.reduce || d > 700) { o.x = o.tx; o.y = o.ty; } else if (d > 0.5 && step > 0) { var f = Math.min(1, step / d); o.x += dx * f; o.y += dy * f; }
-      var h = depthH(R, o.y); placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(here);
+      var h = depthH(R, o.y) * o.tall; placeSprite(o.d, R, o.x, o.y, h, false, 0); o.d._img.style.filter = lightFilter(here);
       var fz = Math.max(30, 12 / (view.scale || 1)); o.tag.style.fontSize = fz + 'px'; o.fz = fz;      // [124.20] never smaller than about 12 px on the screen (a phone)
       o.tag.style.left = o.x + 'px'; o.tag.style.top = (o.y - h - 6) + 'px'; o.h = h; });
     var shown = [], ks = Object.keys(mates).filter(function (k) { return mates[k].room === here; }).sort(function (a, b) { var A = mates[a], B = mates[b]; return Math.hypot(A.x - S.x, A.y - S.y) - Math.hypot(B.x - S.x, B.y - S.y); });      // [124.20] the nearest few names, none over another
@@ -31078,10 +31051,10 @@ function sill(room,dir){
  if(room==='nav'&&dir==='west')return [doors.west[0],[442,680],[548,626],'left'];
  if(room==='launch'&&dir==='west')return [doors.west[0],[442,680],[640,628],'left'];
  if(room==='launch'&&dir==='east')return [[1606,181,1855,896],[1580,742],[1480,610],'right'];
- if(room==='survey'&&dir==='west')return [doors.west[0],[442,680],[625,680],'left'];
+ if(room==='survey'&&dir==='west')return [doors.west[0],[442,680],[780,700],'left'];
  if(room==='survey'&&dir==='east')return [doors.east[0],[1558,680],[1375,680],'right'];
  if(room==='shield'&&dir==='south')return [[809,839,1191,1125],...doors.south.slice(1)];
- if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1600,620],[1412,558],'right'];
+ if(room==='dock'&&dir==='east')return [[1622,244,1906,736],[1558,558],[1412,558],'right'];
  if(room==='dock'&&dir==='south'){const [x,y,w,h,sx,sy]=layout.dock.loose;return [[x,y,x+w,y+h+42],[sx,sy],[811,612],'front']}
  if(room==='tunnel'&&dir==='south')return [[890,758,1110,905],[1000,690],[1000,571],'front'];
  return doors[dir];
@@ -31132,7 +31105,7 @@ function floorPlan(){
      if(originalLabel&&label!==originalLabel)p.words=[originalLabel];
      // The name tag is also a target. Leave the rear door and note clear.
      if(key==='jo'){p.box=[1187,209,1326,529];p.words=['pilot']}
-     if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];if(key==='kit')p.box=[452,176,657,458];
+     if(key==='kit'||key==='bea')p.box=[p.box[0],p.box[1]-60,p.box[2],p.box[3]];if(key==='kit')p.box=[430,267,655,580];
      if(key==='curtain')p.words=['curtain','pilot’s seat',"pilot's seat",'pilot seat'];
      if(key==='hop')p.words=['scout','flight map','star','scout’s map'];
      if(key==='fuel')p.words=['gauge','fuel','fuel calculation'];
@@ -31753,6 +31726,8 @@ function meetLou(){
    ['What happened?',()=>tSay('“I was late for breakfast. I got here in one boot and one sock!”')],
    ['Leave',()=>{}]]);
 }
+// How tall each person is beside a cadet. Sam and Lou are cadets.
+const tall={nav:1.3,weapons:1.26,shield:1.24,engine:1.22,power:0.56};
 // The station stage still owns feet, scale, depth sorting, names and input.
 // A standing pose may turn or react. Only Lou has painted strides so far.
 cast.nav={name:'Sal',look:7,x:933,
@@ -31830,7 +31805,7 @@ function startShift(id){
    const still=roomArt.sizes&&id!=='mess';
    const y=still?start: start+stride*(t<20?0:t<48?t-20:t<77?28:t<105?105-t:0);
    const face=!still&&t>=77&&t<105?'back':'front';
-   engine.setMates([{id:'worker',look,name:id==='dock'?'Sam':id==='shield'?'Rae':crew.name,room:destination(id),x:crew.x,y,face}]);
+   engine.setMates([{id:'worker',look,name:id==='dock'?'Sam':id==='shield'?'Rae':crew.name,room:destination(id),x:crew.x,y,face,tall:tall[id]}]);
    const sprite=engine.roomEls[destination(id)].querySelector('.mate img');
    if(roomArt.sizes)dressWorker(sprite,onDuty(id,t,face,walking));
    else if(sprite){
@@ -34704,11 +34679,10 @@ function navigationClue(){
 }
 function navigationNews(n){
  const task=S.kisNavigation.latest;
- const award=S.cards.some(c=>c.task===task&&c.unseen)?'You earned a battle card! ':'';
- if(n===3)return 'Congratulations! '+award+navigationReport();
- if(task==='cargo')return 'Cargo Load passed! '+award+'The lift is clear. Power Bay is open.';
- if(task==='hop')return scoutMappedOnArrival?scoutMessage:award||scoutReport;
- return 'Fuel Calculation passed! '+award+fuelReport();
+ if(n===3)return 'Congratulations! '+navigationReport();
+ if(task==='cargo')return 'Cargo Load passed! The lift is clear. Power Bay is open.';
+ if(task==='hop')return scoutMappedOnArrival?scoutMessage:scoutReport;
+ return 'Fuel Calculation passed! '+fuelReport();
 }
 function creditWeapons(){
  // In the previous guest, open meant the cadet had already identified
@@ -34844,16 +34818,18 @@ function shieldClue(){
  return 'A mechanic needs backup power. Look for the grid of lights in Shield Bay.';
 }
 function weaponsNews(n){
- const unseen=task=>S.cards.some(c=>c.task===task&&c.unseen);
- if(n===3)return (unseen('drones')?'You earned the Weapons Coding battle card! ':'You earned a battle card! ')+weaponsReport();
- if(unseen('drones'))return 'You passed Weapons Coding and earned a battle card! '+weaponsReport();
- if(unseen('target'))return 'You passed Target Practice and earned a battle card!';
- return 'You earned a battle card for packing the ammo!';
+ const task=S.cards.filter(c=>['racks','target','drones'].includes(c.task)).pop()?.task;
+ return (n===3?'':task==='drones'?'You passed Weapons Coding! ':task==='target'?'You passed Target Practice! ':'')+weaponsReport();
 }
 function announceAward(){
  const pending=()=>S.kisShield?.notice||S.kisEngine?.notice||S.kisWeapons?.notice||S.kisNavigation?.notice||S.kisPower?.notice;
  if(!pending())return;
  if(READ.open||widget||window.document.querySelector('dialog[open]')||MENU.open||GMQCards.isOpen()){
+   clearTimeout(announceAward.timer);
+   announceAward.timer=setTimeout(announceAward,300);return;
+ }
+ if(GMQCards.unseen(S.cards).length&&!window.GMQ_NO_CARDPOP){
+   cardNow();
    clearTimeout(announceAward.timer);
    announceAward.timer=setTimeout(announceAward,300);return;
  }
@@ -34866,12 +34842,9 @@ function announceAward(){
  if(!n)return;
  drawStatus();
  const part=power?'Power':nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
- const plugCard=engine&&n===1&&S.cards.some(c=>c.task==='core'&&c.unseen);
- const heatCard=engine&&n<3&&S.cards.some(c=>c.task==='species'&&c.unseen);
- const news=power?(n===3?'Congratulations! ':'')+powerReport():nav?navigationNews(n):weapons?weaponsNews(n):heatCard?'You earned a battle card!':plugCard?'You earned a battle card for turning on the test light!':n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
+ const news=power?(n===3?'Congratulations! ':'')+powerReport():nav?navigationNews(n):weapons?weaponsNews(n):n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
- // A recovered notice may already be in the reading history. Show the
- // acknowledged milestone before the new card even on that return path.
+ // A recovered notice may already be in the reading history. Show it even on that return path.
  if(READ.on)READFORCE=true;
  const speak=nav||power?salSays:tSay;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
@@ -35097,7 +35070,7 @@ function breakfastPlan(){
  };
  cast.mess.x=1192;
  if(roomArt.sizes)Object.assign(layout.survey,{
-   kit:[479,278,150,180,672,556],parcel:[716,262,118,102,892,553],sample:[1002,262,74,102,1130,548],
+   kit:[452,369,176,211,716,592],parcel:[716,262,118,102,892,553],sample:[1002,262,74,102,1130,548],
    starmap:[1222,250,285,218,1372,640]
  });
  const spec=floorPlan(), r=spec.rooms.ks_mess;
@@ -35133,6 +35106,7 @@ function breakfastPlan(){
  }else spec.start='ks_mess';
  const survey=spec.rooms.ks_survey;
  survey.floor=[[512,473],[1488,473],[1782,914],[218,914]];
+ if(roomArt.sizes)survey.furniture.push([492,566,588,584]);
  if(roomArt.sizes){
    // Older saves may have boots or a dropped item where the new wall stands.
    // Step them straight in, level with where they were.
@@ -36500,6 +36474,31 @@ fitEngine(plan);
 fitWeapons(plan);
 fitNavigation(plan);
 fitPower(plan);
+// The side doorways, where Tally Station's cadets stand. The floor reaches into each opening.
+function openDoorways(plan){
+ const reach=(floor,right)=>{
+   const across=x=>right?x:2000-x;
+   for(let i=0;i<floor.length;i++){
+     const a=floor[i],b=floor[(i+1)%floor.length];
+     if(across(a[0])<1400||across(b[0])<1400||Math.min(a[1],b[1])>650||Math.max(a[1],b[1])<745)continue;
+     const at=y=>[Math.round(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])),y];
+     const cut=[at(650),[across(1735),650],[across(1760),745],at(745)];
+     floor.splice(i+1,0,...(a[1]<b[1]?cut:cut.reverse()));
+     return;
+   }
+ };
+ for(const [id,r] of Object.entries(plan.rooms))for(const p of r.spots){
+   const {dx,to,shortcut}=p.exit||{};
+   if(!dx||shortcut)continue;
+   const back=plan.rooms[to].spots.find(q=>q.exit&&!q.exit.shortcut&&q.exit.to===id);
+   const at=DOORSTEP[p.id]||[dx>0?1720:280,705];
+   p.stand=back.exit.enter=at;
+   reach(r.floor,dx>0);
+ }
+}
+// The ship's nose hides the lower half of the Dock's right doorway. The blue door is on its own part of the wall.
+const DOORSTEP={dock_nav:[1684,628],launch_club:[1690,735]};
+openDoorways(plan);
 const exhibitOpen=()=>!!window.document.querySelector('#exhibit[open]');
 modal.id='closeLook';
 modal.setAttribute('aria-label','Look closer');
@@ -37085,7 +37084,9 @@ if(kisTab.current())restoreFinds();
 if(S.kisOpening==='done')setTimeout(announceAward,500);
 return {...rehearsal,story:s,repaint:refresh,shipDecals,afterCard(c){
  if(c.unseen||!['core','species'].includes(c.task)||!S.done.core||!S.done.species||S.done.starmap)return;
- if(s.room!=='engine'||READ.open||widget||modal.open||MENU.open)return;
+ if(s.room!=='engine')return;
+ if(S.kisEngine?.notice||READ.open){setTimeout(()=>this.afterCard(c),300);return}
+ if(widget||modal.open||MENU.open)return;
  s.metPip=true;save();
  pipFlight(()=>talkToPip(cast.engine.answers));
 },askSal(topic){
