@@ -38,7 +38,7 @@ The check also reported Power to Navigation, where the cadet appears beside the 
 
 **The rooms Marc saw:** his link then still had the old drawings of Navigation, Engine, Weapons and Power. The new paintings were waiting on a separate copy.
 
-**The drone and the ammo box** are drawn in code. The room art kit never asked for them. [GEMINI.md](GEMINI.md) is the message for painted ones.
+**The drone and the ammo box** are drawn in code. The room art kit never asked for them. So are Lamp Bot, the steam pipe, the target stand and the fuse box. [GEMINI.md](GEMINI.md) has the two messages for painted ones. Every other person or robot standing in a room is a Gemini picture. The repair robot’s face, lamp and arm are drawn on top of his.
 
 **Checks:** all 159 pass on `c0e6bdaf…`. The door test ran in every room at iPad sideways, iPad upright and phone size. It can’t open the blue door from Launch Bay or the Observatory ladder, so other checks cover those.
 
