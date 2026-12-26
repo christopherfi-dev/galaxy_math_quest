@@ -1,5 +1,7 @@
 # KIS Station history
 
+[Independent room audit · 26 December 2026](archive/2026-12-26-codex-audit/README.md) · [Phone PDF](archive/2026-12-26-codex-audit/KIS-audit.pdf) · [Development history](archive/README.md)
+
 [Current Conductor instructions](CONDUCTOR.md). The records below describe earlier builds.
 
 ## Earlier milestones in their original context

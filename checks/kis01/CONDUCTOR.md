@@ -4,7 +4,7 @@
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). All are now in the game.
 
-**Is Codex checking the work?** [Its brief](CODEX_CHECK.md). It checks and reports to Marc. It doesn’t build.
+**Independent room audit · 26 December** · [Five findings and screenshots](archive/2026-12-26-codex-audit/README.md) · [Phone PDF](archive/2026-12-26-codex-audit/KIS-audit.pdf) · [Original brief](CODEX_CHECK.md). The first three cover the Firefly sum, Bag and Actions. Marc has left Tess for later.
 
 **Tally's mechanics come first.** Marc, 26 December: “We are supposed to be using the mechanics from Tally demo for everything.” Walking, doors, camera, taps and sizes come from the [Tally demo](../../WORLD_MECHANICS.md). Before changing one, film the same action in both stations. Then run [same.py](revision/tally-tests/same.py). It lists every place KIS differs from Tally's room code and why, and it fails on a new one. On 25 December the Conductor wrote a new door walk without doing this, and Marc saw it at once.
 
