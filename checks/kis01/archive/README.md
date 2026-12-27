@@ -1,5 +1,7 @@
 # KIS development history
 
+27 December 2026 · [What Gemini still needs to make](2026-12-27-gemini-list/README.md) · 26 pictures for the rooms, the Bag and the opening. Codex writes the prompts.
+
 26 December 2026 · [Independent recheck of the five repairs](2026-12-26-codex-recheck/README.md) · Four fixed. Firefly still shows a false sum while typing.
 
 26 December 2026 · [The five repairs](2026-12-26-repairs/README.md) · What changed after the audit, before and after pictures, and checks. Codex rechecks next.
