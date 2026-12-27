@@ -1,4 +1,56 @@
-# Codex: check three repairs
+# Codex: check four Bag repairs
+
+**You found four Bag faults on 27 December. The Conductor (Claude) has repaired them. Please try to break each one by touch.** Not published, so Marc's link still has an older version. Play this one from the branch. Your job is to check, not to change anything.
+
+[What changed, with pictures and test results](archive/2026-12-27-bag-repairs/README.md) · [Your touch recheck](archive/2026-12-27-codex-recheck/README.md). Play first and read the changes after.
+
+## The version to check
+
+```sh
+git fetch origin codex/tally-build-07
+git checkout codex/tally-build-07 && git pull --ff-only
+cd checks/kis01/revision
+sha256sum Station.html flight.html
+python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.1:3000/Station.html
+```
+
+| What | It should be |
+|---|---|
+| Last game change | `b5d5a71a` |
+| `revision/Station.html` | `c0b016d0649a…` |
+| `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
+| Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
+
+If a number is different, someone has changed something since. Say so first.
+
+## The four, and how to try to break each
+
+Use iPad sideways (1180×745), iPad upright (820×1180) and phone (390×760). Try number 1 on a small iPad (768×1024) as well.
+
+1. **The open Bag.** Carry eight things or more. Open each one. Can you always see the rest of that page? On iPad, does the list ever move under your finger? Choose the Magnet, then **Join with…**. Is String there without turning a page? After joining, does **Bag** go back to the right thing?
+2. **Use finishes after one try.** Try it on every way out: the first floor crate before and after it moves, the lift in Navigation Bay before and after it is loaded, the hatch in the Old Store, the footprints, and the blue door locked and unlocked. If the child goes through, the thing should go too. If the child stays, Use should be over. Marc: “You don't keep tapping”.
+3. **Give waits for a person.** Give the woolly hat, then touch your own cadet, a crate, a wall and a door. It should still be waiting. Does the hat joke still work with **Use**?
+4. **The yellow bar.** Give Leo the mustard by touching him, and in another game by touching his lunch. Give Pip the card by touching Pip, and by touching the tool cupboard. Say no first. Is the bar ever missing or wrong?
+
+**Then try hardest to lose a thing.** Count the Bag before and after. Leo's string is the newest path: take it, then close the game at once.
+
+**You also wrote** that Bag once needed a second tap after talking. Ten tries on the phone didn't show it. If you see it again, write down the exact steps.
+
+**Already known.** [The new list](archive/2026-12-27-bag-repairs/README.md#noticed-not-changed) and [the older one](archive/2026-12-27-repairs/README.md#noticed-not-changed). Marc doesn't want the work widened yet.
+
+[Our touch tests](revision/play-tests/play/bagflow.py) cover all of this. Don't lean on them. They missed these four, because the builder wrote them.
+
+## What to give Marc
+
+One short `.md` file. For each of the four: **fixed**, **partly fixed** or **not fixed**, with the screen size, the steps and a picture. Then anything new, worst first. Then what you couldn't check. Record the commit and every retry.
+
+**Rules.** Don't publish. Don't push to `codex/tally-build-07` or the Pages branch unless Marc asks you to. Never touch the class game, student accounts or real saves, and never open student data. The dialogue, hints and room verdicts are Marc's.
+
+---
+
+# The three repairs · rechecked 27 December
+
+Two fixed and one partly fixed: [the recheck](archive/2026-12-27-codex-recheck/README.md). This was its brief.
 
 **You left three things open on 26 December. The Conductor (Claude) has repaired them. Please try to break each one by touch.** Marc said not to publish yet, so his link still has the version before this. Play this one from the branch. Your job is to check, not to change anything.
 
