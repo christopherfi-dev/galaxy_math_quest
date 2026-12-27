@@ -229,6 +229,13 @@ bagflow-land-join|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow jo
 bagflow-land-old|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow old
 bagflow-land-typed|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow typed
 bagflow-land-hat|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow hat
+bagflow-land-share|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow share
+bagflow-land-ways1|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow ways1
+bagflow-land-ways2|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow ways2
+bagflow-land-ways3|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow ways3
+bagflow-land-ways4|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow ways4
+bagflow-land-ways5|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow ways5
+bagflow-land-ways6|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow ways6
 bagflow-land-pairs1|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow pairs1
 bagflow-land-pairs2|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow pairs2
 bagflow-land-pairs3|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow pairs3
@@ -257,6 +264,10 @@ bagflow-port-join|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow jo
 bagflow-port-old|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow old
 bagflow-port-typed|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow typed
 bagflow-port-hat|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow hat
+bagflow-port-share|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow share
+bagflow-port-ways1|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow ways1
+bagflow-port-ways5|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow ways5
+bagflow-port-ways6|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow ways6
 bagflow-port-pairs1|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow pairs1
 bagflow-port-pairs2|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow pairs2
 bagflow-port-pairs3|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow pairs3
@@ -281,6 +292,10 @@ bagflow-phone-join|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow 
 bagflow-phone-old|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow old
 bagflow-phone-typed|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow typed
 bagflow-phone-hat|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow hat
+bagflow-phone-share|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow share
+bagflow-phone-ways1|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow ways1
+bagflow-phone-ways5|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow ways5
+bagflow-phone-ways6|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow ways6
 bagflow-phone-pairs1|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow pairs1
 bagflow-phone-pairs2|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow pairs2
 bagflow-phone-pairs3|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow pairs3

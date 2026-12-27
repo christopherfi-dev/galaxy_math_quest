@@ -9,6 +9,8 @@ const PAIRS={copy:['bea','jo'],mustard:['kit','parcel'],keepsake:['jo','kit'],ca
 // These have their own words for a thing that doesn't fit, and so does every find.
 const OWN=['loose','dockvent','wing','trainer'];
 const FRIENDS={jo:'Jo',bea:'Bea',kit:'Leo'};
+// Leo’s sandwich and Pip’s cupboard are ways to give a thing to Leo and Pip.
+const GETS={...FRIENDS,parcel:'Leo',tools:'Pip'};
 const pairs=(k,id)=>!!PAIRS[k]?.includes(id);
 const the=k=>s.tied&&k==='magnet'?'the magnet and string':/^[A-Z]\w*’s /.test(title(k))?title(k):'the '+title(k).toLowerCase();
 const workerName=()=>({dock:'Sam',mess:'Lou',shield:'Rae'})[mouth()]||cast[mouth()]?.name;
@@ -35,9 +37,10 @@ function tellWhere(k,who){
  const mine=++telling;let calm=0;
  const watch=setInterval(()=>{
    if(mine!==telling||selected)return clearInterval(watch);
+   if(through&&host.engine.walking){calm=0;return}
    calm=READ.open||modal.open||widget||host.engine.busy||window.document.querySelector('dialog[open]')?0:calm+1;
    if(calm<3)return;
-   clearInterval(watch);
+   clearInterval(watch);through=null;
    const kept=held(k),name=k==='pippass'&&!kept?'the key card':the(k);
    if(!kept&&!who)return;
    aimBar(kept?name[0].toUpperCase()+name.slice(1)+(name.endsWith('and string')?' are':' is')+' still in your bag.':who+' has '+name+' now.');
@@ -51,10 +54,11 @@ function pickFor(verb){
  if(!heldRows().length)return tSay('Your bag is empty. Tap a thing to examine it.');
  invOpen(null,{note:'Tap the thing you want to '+verb+'.',take:id=>begin(id.slice(4),verb)});
 }
-// Walking through a door keeps the choice.
+// Walking through a door keeps the choice. A hatch asks first. Going through takes Use along, and staying finishes it.
+let through=null;
 function holding(){
  const k=selected,how=doing;
- return k&&(()=>aimTool(k,how));
+ return through||(k&&(()=>aimTool(k,how)));
 }
 // A tap on the room or on a button while words about a waiting choice are showing closes them and counts as that tap.
 function tapPast(ev){
@@ -75,16 +79,20 @@ const spotAt=(x,y)=>room().spots.find(p=>(!p.when||p.when(host.world.state))&&(!
   x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]);
 // Someone standing in front of a screen or a crate is the one the child tapped, as everywhere else in the station.
 const personAt=(x,y)=>host.engine.matesAt().some(m=>Math.abs(x-m.x)<m.h*.42&&y>m.y-m.h&&y<m.y+12);
-// Give is for people. A tap on anything else says so at once, without a walk. Doors, the floor and people answer as usual.
-function carryTap(ev){
+// Give is for people. A tap on anything else, or on your own cadet, says so at once, without a walk. Doors, the floor and people
+// answer as usual.
+function carryTap(ev,self){
  if(!selected||doing!=='give')return false;
  const [x,y]=tapPoint(ev),p=!personAt(x,y)&&spotAt(x,y);
- if(!p||p.exit||FRIENDS[p.id]||pairs(selected,p.id))return false;
+ if(p?passing(p)||FRIENDS[p.id]||pairs(selected,p.id):!self)return false;
  askWho();
  return true;
 }
-// A hatch says what it always says, and so does the blue door while giving. The choice is still waiting afterwards.
-const passing=p=>p.exit&&(doing==='give'||p.id!=='launch_club'||s.unlocked);
+// Until it opens, a way out is only a thing in the room, so Use gets its one answer there. The first floor crate is like every other
+// crate until it moves. The other ways out say what they always say while giving.
+const opened={launch_club:'unlocked',dock_tunnel:'moved',nav_power:'loaded',store_grille:'passage'};
+const shut=p=>!!opened[p.id]&&!s[opened[p.id]];
+const passing=p=>p.exit&&!(shut(p)&&(doing!=='give'||p.id==='dock_tunnel'));
 // A chosen thing has reached a spot. True when this has answered. Null means the room answers.
 // Open doors never get here: the child just walks through.
 function carried(p){
@@ -98,9 +106,9 @@ function carried(p){
  return sayCard(k==='wrench'?wrenchReply(p.id):CANT);
 }
 function interactWith(p){
- const k=selected,keep=k&&!pairs(k,p.id)&&passing(p)&&holding(),done=connection.meet(p);
- if(keep)keep();
- else if(k&&!selected)tellWhere(k,FRIENDS[p.id]);
+ const k=selected,how=doing,keep=k&&!pairs(k,p.id)&&passing(p)&&holding(),done=connection.meet(p);
+ if(keep&&how==='give')keep();
+ else if(k&&!selected){through=keep||null;tellWhere(k,GETS[p.id])}
  return done;
 }
 function robotTap(){
@@ -135,7 +143,7 @@ function carryWords(text){
    if(away&&!(spots.length===1&&pairs(k,spots[0].id)))return tSay('Keep that in your bag.');
    begin(k,away?'use':verb);
    if(person)return person();
-   if(spots.length===1)return verb==='give'&&!spots[0].exit&&!FRIENDS[spots[0].id]&&!pairs(k,spots[0].id)?askWho():host.select(spots[0]);
+   if(spots.length===1)return verb==='give'&&!passing(spots[0])&&!FRIENDS[spots[0].id]&&!pairs(k,spots[0].id)?askWho():host.select(spots[0]);
    if(where)verb==='give'?askWho():tSay('Which thing? Tap it in the room.');
  };
  if(verb==='give'&&list.includes('pippass')&&mouth()==='engine')act('pippass');

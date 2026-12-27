@@ -3188,6 +3188,29 @@ body.onCase:has(#stageview:not([hidden])>.invpic) .console>.log{display:none}
 body.onCase:has(#stageview:not([hidden])>.invpic) .console{grid-template-rows:minmax(0,1fr)!important}
 body.onCase #stageview:has(>.invpic){padding-bottom:4px}
 body.onCase #stageview>.invpic{gap:6px}
+#stageview .invpic>.invdet{order:1}
+#stageview .invgap{visibility:hidden}
+#stageview .invhere{gap:10px;padding:8px 10px}
+#stageview .invhere .invbig{width:72px;height:72px}
+#stageview .invhere h4{margin:0 0 2px;font-size:1.1rem}
+#stageview .invhere p{font-size:1rem;line-height:1.25}
+body.onCase #stageview>.invpic.snug{gap:5px;padding-top:8px;padding-bottom:4px}
+#stageview .snug .invgrid{gap:6px}
+#stageview .snug .invh{margin:0;font-size:1rem}
+#stageview .snug .invdet{padding:6px 12px}
+#stageview .snug .invdet h4{margin:0 0 2px;font-size:1.1rem}
+#stageview .snug .invdet p{font-size:1.05rem;line-height:1.25}
+#stageview .snug>.invdet{min-height:92px;box-sizing:border-box}
+#stageview .snug .invbig{width:72px;height:72px}
+#stageview .snug .invhere .invbig{width:56px;height:56px}
+#stageview .snug .invcard{min-height:52px;padding:4px 10px}
+#stageview .snug .invcard .invimg{width:42px;height:42px}
+#stageview .snug .invcard .invs{-webkit-line-clamp:2}
+#stageview .tight .invcard .invs{display:none}
+#stageview .tight .invbig{width:56px;height:56px}
+@media(min-width:600px) and (orientation:portrait){
+ body.onCase:not(.task) #tbrief:not([hidden]){min-height:95px;align-content:start}
+}
 @media(max-width:599px) and (orientation:portrait){
  body.onCase:has(#stageview:not([hidden])>.invpic) .console{height:calc(100dvh - 76px)!important}
 }
@@ -4739,13 +4762,14 @@ function invAll() { const out = []; INVW.forEach(a => { try { if (a.here()) a.li
 function invPer() { const w = window.innerWidth, h = window.innerHeight; return h < 720 && (w < 600 || h < 500) ? 3 : w < 600 ? 4 : 9; }      /* [149.1] each card carries its short description, so fewer a page */
 function invShort(look) { const ss = String(look || '').match(/[^.!?]+[.!?]+["”]?/g) || [look]; const f = (ss[0] || '').trim(); return (/^(This is|These are)\b/.test(f) && ss[1] ? ss[1] : f).trim(); }      /* [149.1] the card's line: the first sentence, or the second when the first only names the thing ("This is a key card. It says NOK.") */
 function invOpen(sel, ask) { readOk(true); ask = ask || (sel == null && widget && widget.kind === 'inv' ? widget.ask : null); const all = invAll().filter(t => t.id !== ask?.skip || t.id === sel), per = invPer(), pages = Math.max(1, Math.ceil(all.length / per)), w = widget && widget.kind === 'inv' ? widget : null;
-  let page = w ? Math.min(w.page, pages - 1) : 0; const pick = sel != null ? all.find(t => t.id === sel) : (w && w.sel ? all.find(t => t.id === w.sel) : null); if (pick) page = Math.floor(all.indexOf(pick) / per);
+  let page = Math.min(w ? w.page : ask?.at || 0, pages - 1); const pick = sel != null ? all.find(t => t.id === sel) : (w && w.sel ? all.find(t => t.id === w.sel) : null); if (pick) page = Math.floor(all.indexOf(pick) / per);
   widget = { kind: 'inv', page, sel: pick ? pick.id : null, ask };
   const shown = all.slice(page * per, page * per + per), groups = ['quest', 'other'].map(g => [g, shown.filter(t => t.group === g)]).filter(([, a]) => a.length), one = new Set(all.map(t => t.group)).size < 2;
   const vb = pick ? pick.w === 'kis' ? [['give', 'Give'], ['use', 'Use'], pick.join && ['join', 'Join with…'], pick.untie && ['untie', 'Untie']].filter(Boolean) : [['look', 'Look'], pick.use && ['use', 'Use'], pick.join && ['join', 'Join with…'], pick.untie && ['untie', 'Untie'], pick.put && ['put', 'Put'], pick.drop && ['drop', 'Drop'], pick.give && ['give', 'Give']].filter(Boolean) : [];
   toy(`<p class="eyebrow">Inventory</p><h3>Your things</h3><p class="note">${ask ? ask.note : all.length ? (pick ? `What will you do with ${/^[A-Z]\w*’s /.test(pick.name) ? pick.name : 'the ' + pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?` : 'Tap an item to see what you can do with it.') : 'Your bag is empty. You can keep things you find as you explore.'}</p>${vb.length ? `<div class="field">${vb.map(([k, l]) => `<button class="btn" type="button" data-iv="${k}">${l}</button>`).join('')}</div>` : ''}${pages > 1 ? `<div class="field">${page ? `<button class="btn quiet" type="button" data-ipg="-1">◀ Page ${page}</button>` : ''}<span class="note">Page ${page + 1} of ${pages}</span>${page < pages - 1 ? `<button class="btn quiet" type="button" data-ipg="1">Page ${page + 2} ▶</button>` : ''}</div>` : ''}<div class="field"><button class="btn quiet" type="button" id="leave">${ask?.skip ? 'Back' : 'Close'}</button></div>`);
-  const sv = $('stageview'); sv.innerHTML = `<div class="invpic">${pick ? `<div class="invdet${invPic(pick, 400) ? ' haspic' : ''}">${invPic(pick, 400) ? `<img class="invbig" src="${invPic(pick, 400)}" alt="" loading="lazy" decoding="async">` : ''}<div><h4>${pick.name}</h4><p>${pick.look}</p></div></div>` : ''}${all.length ? groups.map(([g, a]) => `<h4 class="invh">${g === 'quest' ? 'Quest things' : 'Other things'}</h4><div class="invgrid">${a.map(t => `<button class="invcard${pick && pick.id === t.id ? ' sel' : ''}${invPic(t, 160) ? ' pic' : ''}" type="button" data-inv="${t.id}">${invPic(t, 160) ? `<img class="invimg" src="${invPic(t, 160)}" alt="" loading="lazy" decoding="async">` : ''}<span class="invtx"><b class="invn">${t.name}</b><small class="invs">${invShort(t.look)}</small></span></button>`).join('')}</div>`).join('') : '<p class="invempty">Your bag is empty. You can keep things you find as you explore.</p>'}</div>`;
+  const sv = $('stageview'); sv.innerHTML = `<div class="invpic">${!pick && all.length && window.innerWidth >= 600 ? '<div class="invdet haspic invgap"><i class="invbig"></i></div>' : ''}${pick && window.innerWidth >= 600 ? `<div class="invdet${invPic(pick, 400) ? ' haspic' : ''}">${invPic(pick, 400) ? `<img class="invbig" src="${invPic(pick, 400)}" alt="" loading="lazy" decoding="async">` : ''}<div><h4>${pick.name}</h4><p>${pick.look}</p></div></div>` : ''}${all.length ? groups.map(([g, a]) => `<h4 class="invh">${g === 'quest' ? 'Quest things' : 'Other things'}</h4><div class="invgrid">${a.map(t => pick && pick.id === t.id && window.innerWidth < 600 ? `<div class="invdet haspic invhere" data-inv="${t.id}">${invPic(t, 400) ? `<img class="invbig" src="${invPic(t, 400)}" alt="">` : ''}<div><h4>${t.name}</h4><p>${t.look}</p></div></div>` : `<button class="invcard${pick && pick.id === t.id ? ' sel' : ''}${invPic(t, 160) ? ' pic' : ''}" type="button" data-inv="${t.id}">${invPic(t, 160) ? `<img class="invimg" src="${invPic(t, 160)}" alt="" loading="lazy" decoding="async">` : ''}<span class="invtx"><b class="invn">${t.name}</b><small class="invs">${invShort(t.look)}</small></span></button>`).join('')}</div>`).join('') : '<p class="invempty">Your bag is empty. You can keep things you find as you explore.</p>'}</div>`;
   sv.dataset.title = 'Inventory'; sv.hidden = false; document.body.classList.add('pictap'); try { setPlace(); } catch (e) {}
+  const fit = sv.firstElementChild; for (const c of ['snug', 'tight']) if (fit.scrollHeight > fit.clientHeight + 1) fit.classList.add(c);
   sv.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { beep(560, .04); if (ask) { const id = b.dataset.inv; closeToy(); invUsed([id]); return ask.take(id); } invOpen(b.dataset.inv); });
   document.querySelectorAll('#toy [data-ipg]').forEach(b => b.onclick = () => { if (b.disabled) return; widget.page = Math.max(0, Math.min(pages - 1, page + +b.dataset.ipg)); widget.sel = null; invOpen(); });
   document.querySelectorAll('#toy [data-iv]').forEach(b => b.onclick = () => { const k = b.dataset.iv; if (k === 'look') { INVSAYING = true; try { say(pick.look); } finally { INVSAYING = false; } return; } const f = pick[k]; closeToy(); if (k === 'use' || k === 'give') invUsed([pick.id]); if (f) f(); });
@@ -35468,14 +35492,14 @@ function pairActions(k){
  }};
  const others=s.pocket.filter(x=>x!==k&&!(s.tied&&['string','magnet'].includes(x)));
  if(!others.length)return {};
- return {join:()=>invOpen(null,{note:'What would you like to join to '+the(k)+'?',skip:'kis:'+k,take:id=>present(()=>{
+ return {join:()=>invOpen(null,{note:'What would you like to join to '+the(k)+'?',skip:'kis:'+k,at:Math.floor(invAll().findIndex(t=>t.id==='kis:'+k)/invPer()),take:id=>present(()=>{
        const x=id.slice(4);
        if(!held(k)||!held(x)||s.tied&&[x,k].includes('magnet'))return idle();
        const pair=[k,x];
        if(pair.includes('magnet')&&pair.includes('string')){
          s.tied=true;save();
          say('You tie the string to the loop on the magnet.',[
-           ['Use',()=>{selected='magnet'}],['Bag',bag],leave]);
+           ['Use',()=>{selected='magnet'}],['Bag',()=>invOpen('kis:magnet')],leave]);
          return;
        }
        const line=pair.includes('magnet')&&pair.some(x=>['wrench','bolt','key','card'].includes(x))?
@@ -35483,7 +35507,7 @@ function pairActions(k){
          pair.includes('string')?'The string slips off when you pull it tight.':
          pair.includes('magnet')?'You press them together. They pull apart too easily.':
          'You try to fit them together. They won’t stay put.';
-       say(line+' You still have both.',[['Bag',bag],leave]);
+       say(line+' You still have both.',[['Bag',()=>invOpen('kis:'+k)],leave]);
      })})};
 }
 
@@ -36684,6 +36708,8 @@ const PAIRS={copy:['bea','jo'],mustard:['kit','parcel'],keepsake:['jo','kit'],ca
 // These have their own words for a thing that doesn't fit, and so does every find.
 const OWN=['loose','dockvent','wing','trainer'];
 const FRIENDS={jo:'Jo',bea:'Bea',kit:'Leo'};
+// Leo’s sandwich and Pip’s cupboard are ways to give a thing to Leo and Pip.
+const GETS={...FRIENDS,parcel:'Leo',tools:'Pip'};
 const pairs=(k,id)=>!!PAIRS[k]?.includes(id);
 const the=k=>s.tied&&k==='magnet'?'the magnet and string':/^[A-Z]\w*’s /.test(title(k))?title(k):'the '+title(k).toLowerCase();
 const workerName=()=>({dock:'Sam',mess:'Lou',shield:'Rae'})[mouth()]||cast[mouth()]?.name;
@@ -36710,9 +36736,10 @@ function tellWhere(k,who){
  const mine=++telling;let calm=0;
  const watch=setInterval(()=>{
    if(mine!==telling||selected)return clearInterval(watch);
+   if(through&&host.engine.walking){calm=0;return}
    calm=READ.open||modal.open||widget||host.engine.busy||window.document.querySelector('dialog[open]')?0:calm+1;
    if(calm<3)return;
-   clearInterval(watch);
+   clearInterval(watch);through=null;
    const kept=held(k),name=k==='pippass'&&!kept?'the key card':the(k);
    if(!kept&&!who)return;
    aimBar(kept?name[0].toUpperCase()+name.slice(1)+(name.endsWith('and string')?' are':' is')+' still in your bag.':who+' has '+name+' now.');
@@ -36726,10 +36753,11 @@ function pickFor(verb){
  if(!heldRows().length)return tSay('Your bag is empty. Tap a thing to examine it.');
  invOpen(null,{note:'Tap the thing you want to '+verb+'.',take:id=>begin(id.slice(4),verb)});
 }
-// Walking through a door keeps the choice.
+// Walking through a door keeps the choice. A hatch asks first. Going through takes Use along, and staying finishes it.
+let through=null;
 function holding(){
  const k=selected,how=doing;
- return k&&(()=>aimTool(k,how));
+ return through||(k&&(()=>aimTool(k,how)));
 }
 // A tap on the room or on a button while words about a waiting choice are showing closes them and counts as that tap.
 function tapPast(ev){
@@ -36750,16 +36778,20 @@ const spotAt=(x,y)=>room().spots.find(p=>(!p.when||p.when(host.world.state))&&(!
   x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]);
 // Someone standing in front of a screen or a crate is the one the child tapped, as everywhere else in the station.
 const personAt=(x,y)=>host.engine.matesAt().some(m=>Math.abs(x-m.x)<m.h*.42&&y>m.y-m.h&&y<m.y+12);
-// Give is for people. A tap on anything else says so at once, without a walk. Doors, the floor and people answer as usual.
-function carryTap(ev){
+// Give is for people. A tap on anything else, or on your own cadet, says so at once, without a walk. Doors, the floor and people
+// answer as usual.
+function carryTap(ev,self){
  if(!selected||doing!=='give')return false;
  const [x,y]=tapPoint(ev),p=!personAt(x,y)&&spotAt(x,y);
- if(!p||p.exit||FRIENDS[p.id]||pairs(selected,p.id))return false;
+ if(p?passing(p)||FRIENDS[p.id]||pairs(selected,p.id):!self)return false;
  askWho();
  return true;
 }
-// A hatch says what it always says, and so does the blue door while giving. The choice is still waiting afterwards.
-const passing=p=>p.exit&&(doing==='give'||p.id!=='launch_club'||s.unlocked);
+// Until it opens, a way out is only a thing in the room, so Use gets its one answer there. The first floor crate is like every other
+// crate until it moves. The other ways out say what they always say while giving.
+const opened={launch_club:'unlocked',dock_tunnel:'moved',nav_power:'loaded',store_grille:'passage'};
+const shut=p=>!!opened[p.id]&&!s[opened[p.id]];
+const passing=p=>p.exit&&!(shut(p)&&(doing!=='give'||p.id==='dock_tunnel'));
 // A chosen thing has reached a spot. True when this has answered. Null means the room answers.
 // Open doors never get here: the child just walks through.
 function carried(p){
@@ -36773,9 +36805,9 @@ function carried(p){
  return sayCard(k==='wrench'?wrenchReply(p.id):CANT);
 }
 function interactWith(p){
- const k=selected,keep=k&&!pairs(k,p.id)&&passing(p)&&holding(),done=connection.meet(p);
- if(keep)keep();
- else if(k&&!selected)tellWhere(k,FRIENDS[p.id]);
+ const k=selected,how=doing,keep=k&&!pairs(k,p.id)&&passing(p)&&holding(),done=connection.meet(p);
+ if(keep&&how==='give')keep();
+ else if(k&&!selected){through=keep||null;tellWhere(k,GETS[p.id])}
  return done;
 }
 function robotTap(){
@@ -36810,7 +36842,7 @@ function carryWords(text){
    if(away&&!(spots.length===1&&pairs(k,spots[0].id)))return tSay('Keep that in your bag.');
    begin(k,away?'use':verb);
    if(person)return person();
-   if(spots.length===1)return verb==='give'&&!spots[0].exit&&!FRIENDS[spots[0].id]&&!pairs(k,spots[0].id)?askWho():host.select(spots[0]);
+   if(spots.length===1)return verb==='give'&&!passing(spots[0])&&!FRIENDS[spots[0].id]&&!pairs(k,spots[0].id)?askWho():host.select(spots[0]);
    if(where)verb==='give'?askWho():tSay('Which thing? Tap it in the room.');
  };
  if(verb==='give'&&list.includes('pippass')&&mouth()==='engine')act('pippass');
@@ -36872,8 +36904,9 @@ const connection={
      return b.width>0&&ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom;
    });
    if(touched('.rm-mate:not(.fixture)')){rememberPerson();greet();return true}
-   if(selected!=='cap'||!touched('.spr .cad'))return carryTap(ev);
-   clearPick();
+   const self=touched('.spr .cad');
+   if(selected!=='cap'||doing==='give'||!self)return carryTap(ev,self);
+   clearPick();tellWhere('cap');
    tSay('You try to pull the woolly hat on. It gets stuck on top of your helmet! You tuck it back in your bag.');
    return true;
  },
@@ -36928,7 +36961,7 @@ const connection={
      if(!READ.open)host.engine.tapSpot('rescue_monitor');
    });
    const clearHint=clearPick;
-   clearPick=()=>{selected=null;doing='use';clearHint()};
+   clearPick=()=>{selected=through=null;doing='use';clearHint()};
    globalId('aim').onclick=()=>clearPick();
    globalId('roomReading').addEventListener('click',tapPast);
    globalId('packBtn').addEventListener('click',()=>{selected=null;permit=null;if(!READ.open)freshWords()},true);
