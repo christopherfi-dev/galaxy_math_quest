@@ -194,6 +194,13 @@ def edges(g):
     for k,line in (('pippass','What will you do with Pip’s key card?'),('bird','What will you do with the paper bird?')):
         g.p.locator(f'[data-inv="kis:{k}"]').first.tap(); g.w(250); want(g.p.locator('#toy .note').first.inner_text()==line,line,g.p.locator('#toy .note').first.inner_text())
     g.shot('bag-line')
+# How far each top reaches at the place where things stand, measured on the paintings.
+TOP={'dock':[(714,814),(342,472),(482,612),(622,752),(762,892)],'mess':[(640,1350)]*2+[(1451,1539)]*2,'survey':[(672,1195)]*3,'launch':[(500,738)],'engine':[(929,1112)]*2,'shield':[(1190,1314)],'club':[(898,1102)]*2}
+def inside(g,room):
+    """Nothing hangs over an edge. The tip of a wing may, by a finger's width."""
+    at=g.ev("""()=>{const v=document.querySelector('.rm-stage').getBoundingClientRect(),r=rehearsal.engine.roomEls[rehearsal.world.state.room],k=2000/v.width;
+      return [...r.querySelectorAll('[data-left]')].map(e=>{const b=e.getBoundingClientRect();return [e.dataset.left,(b.x-v.x)*k,(b.x+b.width-v.x)*k]})}""")
+    return [(k,round(a),round(b)) for k,a,b in at if not any(l-(4 if k in('spoon','pencil','fuse','bolt') else 8)<=a and b<=u+(4 if k in('spoon','pencil','fuse','bolt') else 8) for l,u in TOP[room])]
 def places(g,rooms,none=()):
     for room,pts in ((r,FLAT[r]) for r in rooms):
         things=[k for k in ALL if k not in ('key','cap','copy','card','chart','wrench','magnet','pippass','keepsake','mustard')][:len(pts)+1]
@@ -202,6 +209,7 @@ def places(g,rooms,none=()):
             choose(g,'put',k); g.tapxy(x,y); names.append(said(g)); g.close()
             if not inview(g,k): want(False,f'  the cadet hides the {k}',drawn(g))
         d=drawn(g); want(len(d)==len(pts) and all(n.startswith('You put ') for n in names),f'{room}: {len(pts)} flat places',names if len(d)!=len(pts) else names[0])
+        want(not inside(g,room),'  nothing hangs over an edge',inside(g,room))
         k=things[len(pts)]; choose(g,'put',k); g.tapxy(*pts[-1]); want(said(g)=='That place is already in use.' and k in bagged(g),'  then it is full',said(g)); g.close(); g.tapxy(1000,700); g.close(); g.shot('places-'+room)
         # With every place full, each door, task and person still answers its own tap.
         hid=g.ev("""()=>{const at=(x,y)=>rehearsal.leftAt(x,y);const out=[];for(const p of rehearsal.world.rooms[rehearsal.world.state.room].spots){if(p.when&&!p.when(rehearsal.world.state))continue;const [l,t,r,b]=p.box;let n=0,c=0;for(let i=0;i<9;i++)for(let j=0;j<9;j++){const x=l+(r-l)*(i+.5)/9,y=t+(b-t)*(j+.5)/9;n++;if(at(x,y))c++}if(c/n>.45)out.push([p.id,c/n])}return out}"""); want(not hid,'  nothing is covered',hid)

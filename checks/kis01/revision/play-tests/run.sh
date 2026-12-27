@@ -36,7 +36,7 @@ mv "$WORK/site/docs" "$WORK/site/galaxy_math_quest"
 "$PY" -B classmates.py --directory . --port 3000 > "$WORK/3000.log" 2>&1 & A=$!
 "$PY" -B classmates.py --directory "$WORK/b11" --port 3202 > "$WORK/3202.log" 2>&1 & B=$!
 "$PY" -m http.server 3100 --bind 127.0.0.1 --directory "$WORK/site" > "$WORK/3100.log" 2>&1 & C=$!
-trap 'kill $A $B $C 2>/dev/null' EXIT
+trap 'kill $A $B $C $(pgrep -P $$) 2>/dev/null' EXIT  # stopping the script stops the checks too
 sleep 3; kill -0 $A && kill -0 $B && kill -0 $C || { tail -n 2 "$WORK"/3*.log; exit 1; }
 
 grep -E "$PATTERN" "$WORK/queue.txt" > "$WORK/now.txt" || { echo "No check has that name." >&2; exit 2; }

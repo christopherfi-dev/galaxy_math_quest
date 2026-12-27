@@ -16,13 +16,13 @@ const FLAT={
   ...['first','supply_e','supply_f','supply_g'].map(id=>({id,name:'crate',z:957,size:1.25,
     get spot(){return id!=='first'?id:s.moved?'pushed':'dock_tunnel'},get slots(){const [l,t,r]=roomSpot(plan,'dock',this.spot).box;return [[(l+r)/2,t+9]]}}))
  ],
- mess:[{id:'counter',name:'counter',box:[650,350,1340,464],but:[1045,366,1152,458],stand:[925,560],face:'back',z:466,size:.9,slots:[[843,358],[994,362]]},
-  {id:'table',name:'table',box:[1370,686,1630,912],stand:[1290,821],face:'right',z:908,size:.9,slots:[[1452,776],[1540,776]]}],
- survey:[{id:'counter',name:'counter',box:[666,346,1200,456],stand:[1130,548],face:'back',z:451,size:1,slots:[[1110,366],[1168,366],[697,366]]}],
+ mess:[{id:'counter',name:'counter',box:[650,350,1340,464],but:[1045,366,1152,458],stand:[925,560],face:'back',z:466,size:.9,slots:[[843,357],[994,357]]},
+  {id:'table',name:'table',box:[1370,686,1630,912],stand:[1290,821],face:'right',z:908,size:.72,slots:[[1472,773],[1518,773]]}],
+ survey:[{id:'counter',name:'counter',box:[666,346,1200,456],stand:[1130,548],face:'back',z:451,size:1,slots:[[1104,366],[1162,366],[703,366]]}],
  launch:[{id:'counter',name:'counter',box:[498,346,743,456],stand:[728,548],face:'back',z:447,size:1,slots:[[705,366]]}],
- engine:[{id:'bench',name:'bench',box:[925,352,1115,480],stand:[1010,570],face:'back',z:492,size:.8,slots:[[1093,382],[946,382]]}],
+ engine:[{id:'bench',name:'bench',box:[925,352,1115,480],stand:[1010,570],face:'back',z:492,size:.8,slots:[[1088,382],[952,382]]}],
  shield:[{id:'stool',name:'stool',spot:'stool',z:501,size:1,slots:[[1249,427]]}],
- club:[{id:'table',name:'table',box:[882,372,1118,482],stand:[792,560],face:'right',z:483,size:1,slots:[[925,398],[1076,398]]}]
+ club:[{id:'table',name:'table',box:[882,372,1118,482],stand:[792,560],face:'right',z:483,size:1,slots:[[934,398],[1067,398]]}]
 };
 // How wide each thing looks beside the back wall. Long thin things lie down, so each has the turn that lays it flat.
 const WIDE={pippass:52,wrench:66,ventchip:44,magnet:42,mustard:36,string:58,badge:58,card:48,copy:62,keepsake:40,chart:54,oil:50,
