@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run the checks used on 26 December. Usage: run.sh NEW_FOLDER ['name pattern']
-# Example: run.sh /tmp/kis-checks '^(tally|cards-land|walk-land)'. With no pattern it runs all of them, in about an hour.
+# Example: run.sh /tmp/kis-checks '^(tally|cards-land|walk-land)'. With no pattern it runs all of them, in about two hours.
 # It needs Python with playwright and pillow, Node, and Chromium. Set PY and CHROME if they aren't in the usual places.
 # It uses ports 3000, 3100 and 3202 on this computer, and never the class game or real saves.
 set -euo pipefail

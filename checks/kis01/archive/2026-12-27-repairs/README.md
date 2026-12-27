@@ -71,13 +71,22 @@ Nine AI players tested by touch, without seeing the code. There were three round
 | Join with… was a list of words with two ways out | It uses the pictures in the Bag. **Back** goes to the thing they came from |
 | Third round: on iPad sideways, My ship and My cards covered part of the yellow bar | It fits, with all 22 things, at all three sizes |
 
-The last two changes (Back, and the covered bar) came after the third round. The saved checks cover them. No player has tried them.
+Three changes came after the third round: Back, the covered bar, and the Bag's fit on phones. The saved checks cover them. No player has tried them.
 
 **One thing here differs from the steps Marc agreed to.** He was told a wrong tap never ends the choice. That is still true for Give. For Use it confused the players, so one try now finishes it.
 
 ## Checks
 
-**Still running.** The whole saved set, 292 checks, is running on `32e0c855a778…`. Results go here before Codex starts.
+**All 292 saved checks passed in one run** on game commit `12738fc1`, `Station.html` `32e0c855a778…`. The run took about two hours. [run.sh](../../revision/play-tests/run.sh) repeats it.
+
+| What | Checks |
+|---|---|
+| Giving, using and joining things, at three screen sizes. This includes six long random sessions that count every thing after each step | 76 |
+| Everything else: Firefly's sum, the shelf and its size, the 15 tasks, doors, floors, cards, battles, live play, and older saves | 216 |
+
+- The room code was compared with Tally's again: 120 functions are the same, with 16 listed differences.
+- The Bag was also opened at eight real iPad sizes. Every card on the page shows on all of them.
+- **An earlier run found two things.** The phone page scrolled slightly when the Bag was open, which was a real fault and is fixed. One older check still looked for the old Join with… list, so that check and two like it were updated. All 292 were then run again from the start.
 
 ## Noticed, not changed
 
