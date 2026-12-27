@@ -237,7 +237,7 @@ class Visit:
         self.p.tap("#packBtn")
         self.p.tap('[data-inv="kis:magnet"]')
         self.choose("Join with…")
-        self.choose("String")
+        self.p.tap('[data-inv="kis:string"]')
         self.choose("Use")
         self.tap("well")
         assert self.p.locator('#closeLook [data-bars=closed]').count()==1

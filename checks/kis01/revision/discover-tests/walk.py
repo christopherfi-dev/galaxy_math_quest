@@ -236,18 +236,19 @@ def play(p):
         check('rehearsal.story.load.join()==="1,5,7"&&rehearsal.story.total==="9"')
         check('[[TS().x,TS().y],[TS().rx,TS().ry]].every(([x,y])=>rehearsal.engine.walkable(rehearsal.world.rooms.ks_nav,x,y))')
     def join():
+        def other(k):p.tap('[data-inv="kis:'+k+'"]');wait(315)  # The bag asks for the other thing.
         e("""()=>{const s=rehearsal.story;s.taken={magnet:true,string:true,wrench:true,cap:true,ball:true,fuse:true,oil:true,card:true};kisTab.store('kis-fg-story-01',JSON.stringify(s))}""")
         p.reload(timeout=90000);wait(820)
-        bag('wrench','join');choose('String');choose('Leave');read()
+        bag('wrench','join');other('string');choose('Leave');read()
         check('!rehearsal.story.tied&&rehearsal.story.pocket.length===8')
-        bag('magnet','join');choose('String');choose('Leave');read()
+        bag('magnet','join');other('string');choose('Leave');read()
         check('rehearsal.story.tied&&invAll().length===7')
         reload()
         bag('magnet','untie');choose('Close')
         check('!rehearsal.story.tied&&invAll().length===8')
         go('shield');bag('string');touch('well');read()
         check('!rehearsal.story.raised')
-        bag('string','join');choose('Magnet');choose('Use');touch('well')
+        bag('string','join');other('magnet');choose('Use');touch('well')
         choose('Look at the key');choose('Take');read()
         check('rehearsal.story.raised&&rehearsal.story.taken.key')
     try:
