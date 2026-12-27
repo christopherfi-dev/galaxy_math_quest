@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     go(g,'dock_mess'); g.spot('fridge'); tap('Yes, take it'); g.close(); go(g,'mess_survey')
     g.spot('parcel'); tap('Ask about the knot'); tap('Can I have the string?'); tap('Take'); g.close()
     print('pocket',g.ev('rehearsal.story.pocket')); go(g,'survey_mess','mess_dock','dock_shield')
-    bag('magnet','join'); tap('String'); tap('Use'); g.spot('well'); tap('Look at the key'); tap('Take'); g.close(); print('pocket',g.ev('rehearsal.story.pocket'))
+    bag('magnet','join'); g.p.locator('[data-inv="kis:string"]').tap(); g.w(500); tap('Use'); g.spot('well'); tap('Look at the key'); tap('Take'); g.close(); print('pocket',g.ev('rehearsal.story.pocket'))
     go(g,'shield_dock','dock_mess','mess_survey','survey_launch'); bag('key'); g.spot('launch_club'); print(P(),g.text() or g.pic(),g.buttons()); g.shot('8open'); tap('Go in')
     for i in range(7): g.w(120); g.shot(f'8in{i}')
     g.settle(); a=P(); g.close(); g.shot('8club'); print('in',a); assert a[0]=='club'

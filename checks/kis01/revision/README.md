@@ -6,7 +6,7 @@
 
 **23 December 2026.** Marc authorised fixing the audit findings and restoring features used by his class. The [student client](../../../docs/index.html) defines how the features work. The [F/G comparison](../archive/2026-12-23-student/README.md) shows what was missing. Work in this directory. Keep the [regression checklist](../ROADMAP.md#keep-the-class-game-working) with each change. The student game, accounts and published test stay untouched.
 
-**The latest work is [the repairs after the recheck](../archive/2026-12-27-repairs/README.md)** ([auditfix.py](auditfix.py), [shelffix.py](shelffix.py), [putgive.py](putgive.py), last in the build). [The five repairs](../archive/2026-12-26-repairs/README.md) came before. [run.sh](play-tests/run.sh) runs every saved check.
+**The latest work is [the repairs after the recheck](../archive/2026-12-27-repairs/README.md)** ([auditfix.py](auditfix.py), [shelffix.py](shelffix.py), [bagflow.py](bagflow.py), last in the build). [The five repairs](../archive/2026-12-26-repairs/README.md) came before. [run.sh](play-tests/run.sh) runs every saved check.
 
 ## Build and run
 
