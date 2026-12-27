@@ -1,6 +1,6 @@
 # KIS development history
 
-27 December 2026 · [Independent recheck of the three repairs](2026-12-27-codex-recheck/README.md) · Earlier touch tests and updated logic checks. Two Bag cases to replay. The latest build still needs a full touch check.
+27 December 2026 · [Independent recheck of the three repairs](2026-12-27-codex-recheck/README.md) · Played the unpublished build at three sizes. Firefly and the tunnel shelf are fixed. Four Bag cases remain.
 
 27 December 2026 · [Repairs after the recheck](2026-12-27-repairs/README.md) · Firefly's sum while typing, Marc's new way to give and use things, and the tunnel shelf. Pictures and checks. Codex checks them next. Not published.
 

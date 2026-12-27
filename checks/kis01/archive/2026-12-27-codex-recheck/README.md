@@ -1,43 +1,46 @@
-# KIS rooms · 27 December 2026 · Partial recheck
+# KIS rooms · Touch recheck · 27 December 2026
 
-**Keep the repairs. Two Bag cases need another look.** We found no lost or doubled items.
+**Two fixed. The Bag is partly fixed.** We couldn’t lose or duplicate anything. Joining things on the phone was the most confusing part.
 
-We played [12738fc1](https://github.com/christopherfi-dev/galaxy_math_quest/commit/12738fc1e89bf032d647d9f5cc0ee9a6d8c04604) by simulated touch before the pause. [The update](https://github.com/christopherfi-dev/galaxy_math_quest/compare/836d1981208574d6ce98353834f2011ff05d37d1...202e19e68c1266f46a0934a8997646a50905f922) changed only Use wording in the game. **We tested the update outside the browser.** Pictures are from Claude’s [repair record](../2026-12-27-repairs/README.md).
+Three AI players tested the unpublished build with Chromium touch emulation. Each repair covered **1180×745** sideways, **820×1180** upright and **390×760** phone.
 
-## 1. Firefly · Fixed · 1180×745, 820×1180, 390×760
+## 1. Firefly · Fixed · Phone
 
-Type **20** to see **65 + 20 = ?**. Tap **Get energy** to see **85**. The goal stays 95. Help and Read to me kept the answer hidden. Sharing 30 equally earned the card.
+Type **20** to see **65 + 20 = ?**. Tap **Get energy** to see **85**. The goal stays 95. Help and Read to me kept the answer hidden. Entering 30 and sharing 6 per section earned a card.
 
-![Right column shows the question while typing and 85 after submission.](../2026-12-27-repairs/pictures/firefly.jpg)
+![Phone before and after Get energy. Full stays at 95.](pictures/firefly.jpg)
 
-## 2. Giving and using · Partly fixed · 1180×745, 820×1180, 390×760
+## 2. Giving and using · Partly fixed · Sideways
 
-Try **Bag → hat → Give**, enter the Dining Hall and tap the table. Give kept waiting. Bea declined and the bar confirmed I kept the hat. On the phone, **Magnet → Join with → String → reload → Untie** restored both items.
+**Bag → hat → Give** stayed ready through the Dining Hall door and a wrong table tap. Bea declined. **Actions → Use → hat → table** gave one reply, then confirmed the hat was safe.
 
-In 56 simulated mismatches, Use said **“You can’t use that here.”** once and stopped. The keypad kept its special reply.
+![The table rejects the hat once. After OK the yellow bar confirms it’s still in the Bag.](pictures/use.jpg)
 
-![The usual Give sequence, including a wrong tap on the table.](../2026-12-27-repairs/pictures/give-steps.jpg)
+## 3. Crawl Tunnel shelf · Fixed · All three sizes
 
-## 3. Crawl Tunnel shelf · Fixed in tested views · 1180×745, 820×1180
+Go down behind the Dock crate. Tap the back right corner, cross the front and walk up the left side. No leg between the boots. The low shelf and hose look right beside the cadet.
 
-Go down behind the Dock crate. Tap the upper right, both sides and the front. Boots stayed clear. The shelf and hose look in scale. All 2,052 simulated paths cleared the shelf.
+![Right side on sideways iPad, left side on upright iPad and front on phone.](pictures/shelf.jpg)
 
-![The smaller shelf on the right leaves both boots clear.](../2026-12-27-repairs/pictures/shelf.jpg)
+## What could trip up a child, worst first
 
-## Other findings, worst first
-
-1. **Give ends early.** At 1180×745, **Bag → woolly hat → Give → your own cadet** tries it on. A child has to choose Give again. Keep Give waiting and save the joke for Use.
-2. **Missing confirmation.** After taking the string in [Survey](https://github.com/christopherfi-dev/galaxy_math_quest/blob/202e19e68c1266f46a0934a8997646a50905f922/checks/kis01/revision/bagflow.js#L30-L47), **Mustard → Give → lunch → Share** gave it to Leo once but left the bar blank in our simulation. Choosing Leo directly named him. Replay both by touch.
+1. **[String disappears from view](pictures/phone.jpg)** on phone. With eight items, pick Magnet on page 2. Its description hides String. Join with sends you to page 1. Keep page 2 open so children can see String.
+2. **[Use stays on](pictures/crates.jpg)** on phone. Use the hat or Pip’s card on the first orange Dock crate, then tap Leave. Use keeps waiting over the hidden stairs. The next crate ends Use.
+3. **[Give ends early](pictures/hat.jpg)** at all sizes. Give the woolly hat to your own cadet. The cadet tries it on. Keep Give waiting and save the joke for Use.
+4. **[Leo’s confirmation is missing](pictures/mustard.jpg)** at all sizes. Take the string, choose Mustard, tap the sandwich and Share. Leo gets it once. Only tapping Leo directly shows “Leo has the mustard now.”
 
 ## Limits and retries
 
-The Cloud computer failed to reconnect (502). No fresh touch run of [aaf98146](https://github.com/christopherfi-dev/galaxy_math_quest/commit/aaf9814609154e07559c5cf4c4a32b044e3b29ea), phone shelf verdict, audible speech, physical devices or pupils. We left the live site, class game and real saves alone.
+No physical devices, pupils or audible speech. We checked the browser’s speech requests. No live game, accounts or real saves.
 
 <details>
-<summary>How we checked</summary>
+<summary>Build, extra checks and retries</summary>
 
-[Branch 202e19e6](https://github.com/christopherfi-dev/galaxy_math_quest/commit/202e19e68c1266f46a0934a8997646a50905f922) contains the expected game commit. Flight’s checksum matched. GitHub couldn’t return one oversized line for Station’s full checksum. Repeated connection attempts from both testers failed.
+[Branch 202e19e6](https://github.com/christopherfi-dev/galaxy_math_quest/commit/202e19e68c1266f46a0934a8997646a50905f922) · [Game aaf98146](https://github.com/christopherfi-dev/galaxy_math_quest/commit/aaf9814609154e07559c5cf4c4a32b044e3b29ea) · Both [checksums](../../CODEX_CHECK.md) matched. Fresh local guests after the Cloud outage. Firefly and Pip testers played without reading the code.
 
-We used disposable guests. Firefly first drew 50 to 85. We set the guest puzzle to 65 to 95, tried one and three digits, delete and Clear, then reloaded before and after submitting. The third digit still starts over. We checked speech requests. We repeated blocked taps after OK, tried Actions, Cancel and Bag, and used an eight-item guest. On upright iPad all eight fitted on one page, so we repeated the phone’s page-two step on page one. We reloaded during Pip’s reward. For the tunnel we retried after a reading delay and an early crate tap, then waited for the room change. We corrected a missing brace and a page-size helper in our test setup. We ran the new functions with simulated inputs and timers, including 100 join and untie cycles and a repeated Share.
+- Firefly drew 55 to 75. We played it, then set that guest to 65 to 95. No rerolls. Delete, Clear and both reloads worked. The known third-digit reset remains.
+- Joining, reloading and untying restored eight items in a prepared Bag. Cancel, Bag, Look and reload kept all eight. Floor and wall taps moved the cadet with Use ready. The monitor ended Use. The wrench got its keypad reply.
+- Pip declined the magnet. We declined his request, then gave him the card. Reloading before OK recovered the reward. Only the card left the Bag.
+- We repeated a floor tap away from Sam, reran Cancel using the visible × after a button lookup timed out, and compared Leo’s routes from one save. Bag needed a second tap after dialogue once each on phone and upright iPad.
 
 </details>
