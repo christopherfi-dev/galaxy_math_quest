@@ -139,7 +139,7 @@ def friends(g):
     go(g,'engine',['bird'],(1000,840)); bag(g,'bird','give'); want(aim(g)==hint('give','bird') and not g.text(),'with one person here it still asks who',(aim(g),g.text()))
     want(not once(g),'nothing was lost',once(g))
 
-NEVER='That doesn’t work here. You keep it in your bag.'; WRENCH='There’s nothing here that fits the jaws of your wrench.'
+NEVER=WRENCH='You can’t use that here.'
 def uses(g):
     go(g,'dock',['wrench','bird'],(1000,760)); bag(g,'wrench','use'); want(aim(g)==hint('use','wrench'),'Use asks where',aim(g)); g.shot('use')
     for id in ('calib','supply_g','rescue_monitor'):
@@ -149,7 +149,7 @@ def uses(g):
     g.spot('dockvent'); t=told(g); g.shot('vent'); g.close(); want(not aim(g) and 'wrench' in bagged(g) and t,'the vent takes the wrench, and it is finished',(t[:90],aim(g)))
     go(g,'mess',['bird'],(1000,760)); bag(g,'bird','use'); g.spot('breakfast'); want(said(g)==NEVER and not aim(g),'the breakfast table',said(g)); g.close()
     go(g,'shield',['oil'],(900,840)); at=lambda:g.tapxy(*g.ev("(()=>{const a=rehearsal.world.state;return [a.rx,a.ry-90]})()"))
-    bag(g,'oil','use'); at(); t=said(g); g.close(); want(t=='That didn’t work. You still have it.' and not aim(g) and after(g)==still('oil'),'the robot and the oil can',(t,aim(g))); bag(g,'oil','give'); at(); want(said(g)==THANKS and not aim(g),'  and Give',said(g)); g.close()
+    bag(g,'oil','use'); at(); t=said(g); g.close(); want(t==NEVER and not aim(g) and after(g)==still('oil'),'the robot and the oil can',(t,aim(g))); bag(g,'oil','give'); at(); want(said(g)==THANKS and not aim(g),'  and Give',said(g)); g.close()
 
 def doors(g):
     go(g,'mess',['bird','mustard'],(1000,760))
@@ -168,7 +168,7 @@ def doors(g):
 
 def cancels(g):
     def off(why): want(not aim(g) and sorted(bagged(g))==['ball','bird'],why,(aim(g),bagged(g)))
-    def probe(): g.spot('supply_c'); t=said(g); want('work here' not in t and 'person you' not in t,'  and the next tap is an ordinary one',t[:60]); g.close()
+    def probe(): g.spot('supply_c'); t=said(g); want('use that here' not in t and 'person you' not in t,'  and the next tap is an ordinary one',t[:60]); g.close()
     go(g,'dock',['bird','ball'])
     for v in ('give','use'):
         bag(g,'bird',v); cancel(g); off(f'{v}: × cancels'); probe()

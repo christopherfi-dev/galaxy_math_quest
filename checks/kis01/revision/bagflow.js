@@ -13,6 +13,8 @@ const pairs=(k,id)=>!!PAIRS[k]?.includes(id);
 const the=k=>s.tied&&k==='magnet'?'the magnet and string':/^[A-Z]\w*’s /.test(title(k))?title(k):'the '+title(k).toLowerCase();
 const workerName=()=>({dock:'Sam',mess:'Lou',shield:'Rae'})[mouth()]||cast[mouth()]?.name;
 const someoneHere=()=>room().spots.some(p=>FRIENDS[p.id])||host.engine.matesAt().some(m=>m.id==='worker');
+// Marc, 27 December: one tap, then it is finished. “You don't keep tapping.” The yellow bar says the thing is still in the bag.
+const CANT='You can’t use that here.';
 // Words about the chosen thing always come on a card, even if the child has read them before.
 const sayCard=text=>{tSay(text);if(!READ.open)readShow(text);return true};
 const noThanks=()=>{clearPick();return sayCard('“No thanks. You keep it.”')};
@@ -93,7 +95,7 @@ function carried(p){
  if(doing==='give')return askWho();
  if(findProps[p.id]||OWN.includes(p.id))return null;
  clearPick();
- return sayCard(k==='wrench'?wrenchReply(p.id):'That doesn’t work here. You keep it in your bag.');
+ return sayCard(k==='wrench'?wrenchReply(p.id):CANT);
 }
 function interactWith(p){
  const k=selected,keep=k&&!pairs(k,p.id)&&passing(p)&&holding(),done=connection.meet(p);

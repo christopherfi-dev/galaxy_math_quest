@@ -30371,7 +30371,7 @@ function memory(){
 }
 function wrenchReply(id){
  return id==='locker'?'The wrench bumps against the keypad. There’s no bolt to turn.':
-   'There’s nothing here that fits the jaws of your wrench.';
+   CANT;
 }
 function use(k,id){
  selected=null;
@@ -30402,7 +30402,7 @@ function use(k,id){
  if(k==='card'&&id==='door')return s.unlocked?touch(id):say('There’s a keyhole here. No slot for a card.');
  if(id==='kit'||id==='jo')return say('“No thanks. You keep it.”');
  if(k==='wrench')return say(wrenchReply(id));
- say('That didn’t work. You still have it.');
+ say(CANT);
 }
 function reach(success){
  say(success?'Click! The steel key sticks to the magnet.':'The magnet stops here. The key is still below it.',success?[['Look at the key',()=>touch('well')],leave]:[leave]);
@@ -36688,6 +36688,8 @@ const pairs=(k,id)=>!!PAIRS[k]?.includes(id);
 const the=k=>s.tied&&k==='magnet'?'the magnet and string':/^[A-Z]\w*’s /.test(title(k))?title(k):'the '+title(k).toLowerCase();
 const workerName=()=>({dock:'Sam',mess:'Lou',shield:'Rae'})[mouth()]||cast[mouth()]?.name;
 const someoneHere=()=>room().spots.some(p=>FRIENDS[p.id])||host.engine.matesAt().some(m=>m.id==='worker');
+// Marc, 27 December: one tap, then it is finished. “You don't keep tapping.” The yellow bar says the thing is still in the bag.
+const CANT='You can’t use that here.';
 // Words about the chosen thing always come on a card, even if the child has read them before.
 const sayCard=text=>{tSay(text);if(!READ.open)readShow(text);return true};
 const noThanks=()=>{clearPick();return sayCard('“No thanks. You keep it.”')};
@@ -36768,7 +36770,7 @@ function carried(p){
  if(doing==='give')return askWho();
  if(findProps[p.id]||OWN.includes(p.id))return null;
  clearPick();
- return sayCard(k==='wrench'?wrenchReply(p.id):'That doesn’t work here. You keep it in your bag.');
+ return sayCard(k==='wrench'?wrenchReply(p.id):CANT);
 }
 function interactWith(p){
  const k=selected,keep=k&&!pairs(k,p.id)&&passing(p)&&holding(),done=connection.meet(p);
@@ -37009,7 +37011,7 @@ const connection={
    if(selected==='pippass'&&p.id==='tools'){selected=null;clearPick();visitPipLocker(answersFrom(cast.engine),true);return true}
    if(selected&&(selected==='pippass'||['pipphoto','note','locker','tools'].includes(p.id))){
      const tool=selected;
-     selected=null;clearPick();tSay(tool==='wrench'?wrenchReply(p.id):'That doesn’t work here. You keep it in your bag.');return true;
+     selected=null;clearPick();tSay(tool==='wrench'?wrenchReply(p.id):CANT);return true;
    }
    if(!selected&&classroomWork(p.id))return true;
    if(!selected&&jobs[p.id])pausePipErrand();
@@ -37021,7 +37023,7 @@ const connection={
    if(selected&&(Object.hasOwn(stock,p.id)||p.id==='pushed'||belongings[p.id]||fixtures[p.id]||p.id==='earth'||p.id==='skyline'||p.id==='nebula'||p.id==='runway')){
      const tool=selected;
      selected=null;clearPick();
-     tSay(tool==='wrench'?wrenchReply(p.id):'That doesn’t work here. You keep it in your bag.');
+     tSay(tool==='wrench'?wrenchReply(p.id):CANT);
      return true;
    }
    if(p.id==='breakfast'){breakfastVisit();return true}

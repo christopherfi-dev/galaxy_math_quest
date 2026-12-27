@@ -103,6 +103,10 @@ def apply(html: str) -> str:
     patch("     crate:Object.hasOwn(stock,p.id)||p.id==='pushed'});\n",
           "     crate:Object.hasOwn(stock,p.id)||p.id==='pushed'});\n   const answer=carried(p);\n   if(answer!==null)return answer;\n")
     patch(" onRobot:()=>workshopAction('robot'),\n", " onRobot:robotTap,\n")
+    # Using a thing in the wrong place gets one plain answer, in Marc's words. Finds and the keypad keep their own.
+    patch("wrenchReply(p.id):'That doesn’t work here. You keep it in your bag.')", "wrenchReply(p.id):CANT)", 2)
+    patch("   'There’s nothing here that fits the jaws of your wrench.';", "   CANT;")
+    patch(" say('That didn’t work. You still have it.');\n", " say(CANT);\n")
     # Anyone at work takes the thing, has something to say about it, or says no thanks.
     patch("""   if(mouth()==='dock'&&selected&&belongings[selected])return showSam(selected);
    if(selected==='pippass'||(selected&&mouth()==='engine')){

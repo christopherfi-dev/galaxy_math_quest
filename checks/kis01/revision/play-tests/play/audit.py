@@ -172,7 +172,7 @@ def pips(g):
         g.w(200)
     want(g.ev("S.cards.length")==n+1,'and earns one card'); g.shot('pip-given'); again(g); want(not have() and g.ev("S.cards.length")==n+1,'once, after opening again')
 def wrongs(g):
-    have=lambda:g.ev("rehearsal.story.pocket.includes('pippass')"); NEW='That doesn’t work here. You keep it in your bag.'
+    have=lambda:g.ev("rehearsal.story.pocket.includes('pippass')"); NEW='You can’t use that here.'
     for room,spot in (('engine','core'),('dock','rescue_monitor'),('store','chest'),('mess','fridge')):
         go(g,room,{**carry('pippass'),'open':True}); bag(g,'pippass'); g.spot(spot); want(told(g)==NEW and have(),f'{room} {spot}: the new line',told(g)); g.close()
     go(g,'engine',{**carry('bird'),'open':True}); bag(g,'bird'); g.spot('tools'); want(told(g)==NEW,'another thing on the cupboard',told(g))
