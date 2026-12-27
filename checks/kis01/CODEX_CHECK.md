@@ -16,8 +16,8 @@ python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.
 
 | What | It should be |
 |---|---|
-| Last game change | `0c7c4f58` |
-| `revision/Station.html` | `7888b1ab63bc…` |
+| Last game change | `a27ba27c` |
+| `revision/Station.html` | `5dbedbc73de3…` |
 | `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
 | Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
 
@@ -28,18 +28,21 @@ If a number is different, someone has changed something since. Say so first.
 Use iPad sideways (1180×745), iPad upright (820×1180) and phone (390×760).
 
 1. **Firefly's sum.** Type 20 at 65 to 95. It should ask **65 + 20 = ?**, then say **85** after Get energy. 95 stays as the goal. Try one digit, three digits, delete, Clear, Help, Read to me, reloading halfway, and a right answer. Is anything on the screen ever false? Is the answer ever given away?
-2. **Put and Give.** Actions → Put → Paper bird → a crate. Then Give. Do the same in Tally each time.
-   - Carry nothing, one thing, then many. Fill a table. Put things on a wall, a door, a person and the floor.
-   - Change your mind in every way you can: ×, the Bag, another action, walking off, reloading.
-   - **Try hardest to lose a thing.** Leave things in several rooms, reload, come back and count. Is anything ever missing, doubled or stuck? Leave Pip's key card somewhere, then ask Pip for help.
-   - Try the same things by typing.
+2. **Giving and using things. This is no longer Tally's way.** Marc chose a new way after your message: “I think that's the one thing with the tally station was not good.” So don't compare this one with Tally. Open the Bag, touch a thing, touch **Give**, **Use** or **Join with…**, then touch the person or the thing. There is no Put and no Drop, on purpose.
+   - Touch every wrong thing: a table, a wall, a screen, the floor, your own cadet, a door. **Give** should say what to do and keep waiting. **Use** should answer about the thing you chose, then finish.
+   - Afterwards the yellow bar should say who has the thing. Is it ever wrong?
+   - Walk through doors with a choice waiting. Finish it in the next room.
+   - Mix up Give and Use. Start from Actions too. Join the magnet and the string.
+   - Change your mind in every way you can: ×, the Bag, another action, reloading.
+   - **Try hardest to lose a thing.** Count the Bag before and after. Is anything ever missing, doubled or stuck?
+   - Would an eight-year-old know what to do at each step without being told?
 3. **The Crawl Tunnel shelf.** Walk all round it. Does a leg ever show between the boots? Is anything the wrong size beside the cadet?
 
 Then look for anything these repairs broke nearby.
 
-**Already known.** Three questions for Marc about Tally's own behaviour, and a short list of older faults, are at the end of [the record](archive/2026-12-27-repairs/README.md#marc-decides). Tell him if you disagree with any.
+**Already known.** A short list of older faults is at the end of [the record](archive/2026-12-27-repairs/README.md#noticed-not-changed). Marc said not to widen the work.
 
-[Our touch tests](revision/play-tests/play/putgive.py) cover all three. Don't lean on them. The builder wrote them.
+[Our touch tests](revision/play-tests/play/bagflow.py) cover the bag. The older ones cover the other two. Don't lean on them. The builder wrote them.
 
 ## What to give Marc
 

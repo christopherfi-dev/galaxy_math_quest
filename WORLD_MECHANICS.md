@@ -68,6 +68,8 @@ The host supplies those three callbacks and mounts the dock once. See the workin
 
 ## Keep track of each item
 
+**Giving and using things: follow KIS, not Tally (Marc, 27 December).** "I think that's the one thing with the tally station was not good." In KIS a child touches the thing in the Bag, chooses Give, Use or Join with, then touches the person or thing. There is no Put and no Drop unless a quest truly needs one. [What it does, with pictures](checks/kis01/archive/2026-12-27-repairs/README.md#2-giving-and-using-things) · [Code](checks/kis01/revision/bagflow.js). Everything else still follows Tally. The lantern example below shows Tally's older way and how items stay safe.
+
 [Review the lantern journey](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/items/README.md) · [Bag and room adapter](mechanics/items.js)
 
 Try the lantern on the stacked crates. Take it to either bench, leave the room, reload, then find it again. Drop it on the floor and recover it by tapping it or using Actions. Back at the dock, offer it to the crew member and cancel. Confirm on a second try, reload and ask for it back.

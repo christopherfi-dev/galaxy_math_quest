@@ -2,7 +2,7 @@
 
 [Codex's recheck](../2026-12-26-codex-recheck/README.md) · [Short brief for the next recheck](../../CODEX_CHECK.md) · [The five repairs before this](../2026-12-26-repairs/README.md) · [KIS history](../README.md)
 
-**The three things Codex left open are repaired. They wait for Codex to check them.** Marc sent the instructions on 27 December and said not to publish yet, so his link still shows the version before this. The class game, the dialogue and Tess's story were not touched.
+**The three things Codex left open are repaired. They wait for Codex to check them.** Marc sent the instructions on 27 December and said not to publish yet. Later that day he chose a better way to give and use things than Tally's, and that is built too. His link still shows the version before all this. The class game, the dialogue and Tess's story were not touched.
 
 ## 1. Firefly's sum is true while the child types
 
@@ -10,24 +10,41 @@
 
 ![Before, typing 20 showed 65 + 20 = 95. Now it shows 65 + 20 = ?](pictures/firefly.jpg)
 
-## 2. Put and Give remember the choice
+## 2. Giving and using things
 
-**Everywhere.** Choose Put, then the paper bird, then a crate. The bird goes on the crate. It works as [Tally](../../../../WORLD_MECHANICS.md) does, filmed side by side first. Code: [putgive.py](../../revision/putgive.py) and [putgive.js](../../revision/putgive.js).
+**Marc chose a new way, and it replaces what Codex asked for.** The first repair copied Tally's Put, Give and Drop. Marc didn't want that:
 
-![Before, Put opened the Bag and forgot. Now it says Tap a place, and the bird goes on the crate.](pictures/put.jpg)
+- “I kind of liked how the newer version was. Where I could touch an item and I could merge your items together and I could choose to give or use an item and touch the thing. I think that's the one thing with the tally station was not good.”
+- “There's no need to actually drop anything ever?”
+- “Because this one has a lot more quests and tally did we actually have to find things and give them to different people”
+
+He was shown the steps below with a picture and said “Ok. That works”. Code: [bagflow.py](../../revision/bagflow.py) and [bagflow.js](../../revision/bagflow.js).
+
+1. Open the Bag and touch a thing. Its picture and words come up.
+2. Touch **Give**, **Use** or **Join with…**.
+3. The Bag closes and a yellow bar says what to do: “Give the crew photo copy · Tap a person”, with a **Cancel ×** button.
+4. Touch the person or the thing. Afterwards the bar says who has it: “The crew photo copy is still in your bag.” or “Leo has the mustard now.”
+
+![Touch the thing, then Give, then the person. A wrong tap says Tap the person you want to give it to, and keeps waiting.](pictures/give-steps.jpg)
 
 | Child does | What happens |
 |---|---|
-| Actions → Put, Give or Use | The Bag's things show as a list. The choice then waits until the child uses it or taps **Cancel ×** |
-| Put on a crate, table, counter, bench or stool | It rests there. Up to three things fit, and it says when a place is full |
-| Give to a person | Pip takes his card back. Others look, then say no, and the child keeps it |
-| Bag → Drop | It lies by the cadet's feet in a gold ring, as in Tally |
-| Tap a thing left out | **Pick up** or **Leave it here** |
-| Types “put the paper bird on the table” | Works too, and so do drop, give and pick up |
+| Chooses Give, then touches a wall or a table | “Tap the person you want to give it to.” Give keeps waiting |
+| Chooses Use, then touches something it doesn't fit | “That doesn’t work here. You keep it in your bag.” Use is finished |
+| Walks through a door | The choice goes too. The right person may be in another room |
+| Is in a room with nobody in it | The bar says “Find a person” |
+| Chooses Use, then touches a person | It counts as giving |
+| Chooses Give, then touches where the thing belongs | It counts as using |
+| Chooses Join with… | The Bag asks for the other thing. Touch its picture |
+| Actions → Give or Use | The Bag opens. One touch on a thing chooses it |
+| Changes their mind | **Cancel ×**, the Bag, or another action |
+| Types “give the paper bird to Sam” | Works too |
 
-![Give, Drop and picking up.](pictures/give.jpg)
+![Afterwards the yellow bar says the photo is still in your bag. Actions, then Give, opens the Bag. The choice goes through the door.](pictures/give-more.jpg)
 
-**Things stay safe.** A thing is always in one place: the Bag, a room or a person's hands. The game checks this each time it opens. The steel key can't be left behind, because a door needs it. If Pip's key card is left somewhere, his clue now says which room. Places to put things: Dock, Dining Hall, Observatory, Launch, Engine and Shield Bay, and the Trophy Room. Drop works in every room.
+**There is no Put and no Drop.** No quest needs them, and the Bag holds all 22 things. So nothing can be left behind. Typing “drop the ball” says “Keep that in your bag.” The Look button is gone too, because touching a thing already shows everything Look said.
+
+**Things stay safe.** A thing is always in the Bag or in a person's hands. If a save from a test build has something lying in a room, it goes back in the Bag when the game opens.
 
 ## 3. The Crawl Tunnel shelf
 
@@ -37,31 +54,30 @@ The shelf leg no longer shows between the boots. Marc then saw that the shelf an
 
 **Older saves.** Anyone saved where the shelf now stands steps onto the floor beside it. 16,673 spots from the last two layouts were tried. All land on the floor and none are cut off. This is save layout 16.
 
-## What independent players found, and what changed
+## What independent players found
 
-Three AI players who could only see and touch the screen played at 1180×745, 820×1180 and 390×760. They didn't read the code. **Every sum they saw was true, and nothing was lost, doubled or stuck.** All three said the hose and shelf look the right size. Two of them had already seen that worry in notes loaded into their session, so that answer wasn't blind.
+Nine AI players tested by touch, without seeing the code. There were three rounds, with one player at each screen size: the first repairs, Marc's new way, and the new way again after changes. Two of the first three had already heard that the hose was too big, so their view of its size doesn't count.
 
-They found these, now fixed:
+**Nobody lost a thing, doubled one or got stuck.** In the third round every job that was reached worked. Two players ran out of touches on the way to another room.
 
-- **The cadet stood in front of what was just put down,** so it looked lost. The cadet now stands beside it.
-- **The spoon hung off the breakfast table.** Every tabletop was measured and the places moved in.
-- **The table's leg and the lower crates said no.** Any part of the furniture now works.
-- **“wooly hat” wasn't understood** when typed. A doubled or missing double letter is now fine.
-- **“the pip's key card”** in the Bag. It now says “Pip’s key card”.
+| What confused them | Now |
+|---|---|
+| On the phone the fourth card in the Bag was hidden. On iPad two things hid on page 2 with half the screen empty | Every card on a page shows, at all three sizes. An iPad page holds nine. The button says “Page 2 ▶” |
+| While “Tap the person…” was showing, touching the right person did nothing | It works straight away |
+| “No thanks. You keep it.” was still showing under the next thing | Old words go when something new starts |
+| After giving, nobody said who had the thing | The yellow bar says so |
+| “Cancel ×” looked like part of the sentence | It looks like a button |
+| Use kept waiting after it had failed. The floor grille and some screens didn't mention the wrench at all | Use always gets an answer about the thing, then it is finished |
+| Join with… was a list of words with two ways out | It uses the pictures in the Bag. **Back** goes to the thing they came from |
+| Third round: on iPad sideways, My ship and My cards covered part of the yellow bar | It fits, with all 22 things, at all three sizes |
 
-![Before and now: the stool and the table.](pictures/safe.jpg)
+The last two changes (Back, and the covered bar) came after the third round. The saved checks cover them. No player has tried them.
+
+**One thing here differs from the steps Marc agreed to.** He was told a wrong tap never ends the choice. That is still true for Give. For Use it confused the players, so one try now finishes it.
 
 ## Checks
 
-**Still running.** The whole saved set, 288 checks, is running on `7888b1ab63bc…`. Results go here before Codex starts.
-
-## Marc decides
-
-**These three work exactly as in Tally, and the players found them confusing.** Change them in both games, or leave them?
-
-1. Give, then a tap on something that isn't a person. It says “Choose someone to give it to”, but Give has already stopped.
-2. Put, then a tap on the bare floor. The cadet walks there and nothing is said. Drop and typing do work on the floor.
-3. A dropped thing shows as a round badge over the cadet's legs. It doesn't look like it is lying on the floor.
+**Still running.** The whole saved set, 292 checks, is running on `5dbedbc73de3…`. Results go here before Codex starts.
 
 ## Noticed, not changed
 
@@ -74,34 +90,36 @@ These were there before. Marc said not to widen the work.
 - **Crawl Tunnel:** the shelf says it is “low enough to sit on”, but Sit doesn't work and nothing fits beside the hose. The lamp's words mention a drawn ship that can't be seen.
 - **Old Store:** the paper bird is wider than the cadet's helmet. The words say one chair leg and the picture shows four.
 - **My ship and My cards:** the red dots go after a reload, even if the child hasn't looked.
+- **Doors have no names.** In the third round all three players guessed a door and got the wrong room. The Map helped.
+- **“That doesn’t work here”** is all the magnet gets on a metal spoon or the fridge. A curious child might expect it to stick.
+- **Sam's jokes** about the bird and the ball don't say whether Sam takes them. The yellow bar now does.
+- **The Bag** button opens a screen called Inventory. The striped pencil's words there say “You find a striped pencil”.
 - **Navigation Bay and Dining Hall:** people sometimes stand on top of each other.
 
 ## Not checked
 
 - A real iPad, live play between classmates, and class logins.
 - Pupils. Nobody in the class has tried this build.
-- The players didn't reach Power Bay or the other maths jobs. The saved checks cover those.
+- The players didn't play the maths jobs in the other rooms. The saved checks cover those.
 - Going back. A save made in this build won't open in the older one on Marc's link.
 
 <details>
 <summary>Every new line a child can read</summary>
 
-From Tally, with KIS's “the” and small “bag”:
+- Give the … · Tap a person
+- Give the … · Find a person
+- Use the … · Tap a person or thing
+- Cancel ×
+- The … is still in your bag. / The magnet and string are still in your bag.
+- … has the … now.
+- What will you do with Pip’s key card?
+- Tap the thing you want to give. / Tap the thing you want to use.
+- Tap the person you want to give it to.
+- There’s no one here. Find someone to give it to.
+- ◀ Page 1 / Page 2 ▶ / Back
 
-- … · Tap a place · Cancel × / … · Tap someone · Cancel ×
-- You put the … on the crate (counter, table, bench, stool).
-- You put the … down. Tap it to pick it up again.
-- You left the … here. / Pick up the … / Leave it here
-- You take the … back. It goes in your bag.
-- There’s no place to leave it there. You keep the … in your bag.
-- Choose someone to give it to. It stays in your bag.
-- Choose Give if you want Sam to have it. It stays in your bag.
-- Your bag is empty. Tap a thing to examine it.
-- That item is no longer here.
-- Check your bag. You don’t have that item.
+From Tally: Your bag is empty. Tap a thing to examine it. / Check your bag. You don’t have that item.
 
-From the shared station engine: Keep that in your bag. / That place is already in use. / Walk a few steps first. There is already something here. / Which one? / Which thing? Tap it in the room.
-
-Joined from two KIS lines: Pip needs his key card to open the tool cupboard. You left it in the Dining Hall.
+Already in KIS: “No thanks. You keep it.” / That doesn’t work here. You keep it in your bag. / There’s nothing here that fits the jaws of your wrench. / What would you like to join to the …? / Keep that in your bag. / Which one? / Which thing? Tap it in the room.
 
 </details>
