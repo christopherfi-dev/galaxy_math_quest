@@ -2,6 +2,8 @@
 
 ## Open KIS problems
 
+**27 December 2026 · Repairs after the recheck · waiting for Codex** · [Changes, pictures and checks](../kis01/archive/2026-12-27-repairs/README.md) · game commit `0c7c4f58`, `Station.html` `7888b1ab63bc…`, save layout 16. Finding 1 while typing, Put and Give, and the Crawl Tunnel shelf leg. Three questions for Marc and a list of older faults are in the same record. Not published.
+
 **26 December 2026 · [Independent recheck with pictures and retries](../kis01/archive/2026-12-26-codex-recheck/README.md)** · Game `ccb604cb`, Pages `70144916`. Findings 2–5 passed. Finding 1 passed after submission and remains open while typing. No release decision.
 
 **26 December 2026 · Repairs to the Codex review · waiting for its recheck** · [Changes, pictures and checks](../kis01/archive/2026-12-26-repairs/README.md) · game commit `ccb604cb`, `Station.html` `8221a4a1efa8…`. Audit numbers kept. Each was repeated by touch at 1180×745, 820×1180 and 390×760. **1 Firefly:** 20 now shows 65 + 20 = 85. **2 Bag:** Actions lists the bird and the photo copy. **3 Actions:** Sit folds the menu and the chair takes the tap. **4 Shield wall:** (220, 65) stops on the floor. The Dock, Crawl Tunnel and Old Store had the same outline and were repaired too. **5 Pip:** he asks for his card at the cupboard. All 210 saved checks passed on the first run, with no retries. A real iPad, live classmates and class logins were not tested. This closes no findings. The earlier issue statuses are unchanged.

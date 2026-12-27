@@ -1,4 +1,57 @@
-# Codex: recheck the five repairs
+# Codex: check three repairs
+
+**You left three things open on 26 December. The Conductor (Claude) has repaired them. Please try to break each one by touch.** Marc said not to publish yet, so his link still has the version before this. Play this one from the branch. Your job is to check, not to change anything.
+
+[What changed, with pictures and test results](archive/2026-12-27-repairs/README.md) · [Your last recheck](archive/2026-12-26-codex-recheck/README.md). Play first and read the changes after.
+
+## The version to check
+
+```sh
+git fetch origin codex/tally-build-07
+git checkout codex/tally-build-07 && git pull --ff-only
+cd checks/kis01/revision
+sha256sum Station.html flight.html
+python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.1:3000/Station.html
+```
+
+| What | It should be |
+|---|---|
+| Last game change | `0c7c4f58` |
+| `revision/Station.html` | `7888b1ab63bc…` |
+| `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
+| Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
+
+If a number is different, someone has changed something since. Say so first.
+
+## The three, and how to try to break each
+
+Use iPad sideways (1180×745), iPad upright (820×1180) and phone (390×760).
+
+1. **Firefly's sum.** Type 20 at 65 to 95. It should ask **65 + 20 = ?**, then say **85** after Get energy. 95 stays as the goal. Try one digit, three digits, delete, Clear, Help, Read to me, reloading halfway, and a right answer. Is anything on the screen ever false? Is the answer ever given away?
+2. **Put and Give.** Actions → Put → Paper bird → a crate. Then Give. Do the same in Tally each time.
+   - Carry nothing, one thing, then many. Fill a table. Put things on a wall, a door, a person and the floor.
+   - Change your mind in every way you can: ×, the Bag, another action, walking off, reloading.
+   - **Try hardest to lose a thing.** Leave things in several rooms, reload, come back and count. Is anything ever missing, doubled or stuck? Leave Pip's key card somewhere, then ask Pip for help.
+   - Try the same things by typing.
+3. **The Crawl Tunnel shelf.** Walk all round it. Does a leg ever show between the boots? Is anything the wrong size beside the cadet?
+
+Then look for anything these repairs broke nearby.
+
+**Already known.** Three questions for Marc about Tally's own behaviour, and a short list of older faults, are at the end of [the record](archive/2026-12-27-repairs/README.md#marc-decides). Tell him if you disagree with any.
+
+[Our touch tests](revision/play-tests/play/putgive.py) cover all three. Don't lean on them. The builder wrote them.
+
+## What to give Marc
+
+One short `.md` file. For each of the three: **fixed**, **partly fixed** or **not fixed**, with the screen size, the steps and a picture. Then anything new, worst first. Then what you couldn't check. Record the commit and every retry.
+
+**Rules.** Don't publish. Don't push to `codex/tally-build-07` or the Pages branch unless Marc asks you to. Never touch the class game, student accounts or real saves, and never open student data. The dialogue, hints and room verdicts are Marc's.
+
+---
+
+# The five repairs · rechecked 26 December
+
+Four fixed and one partly fixed: [the recheck](archive/2026-12-26-codex-recheck/README.md). This was its brief.
 
 **Your audit found five faults. The Conductor (Claude) has repaired all five. Please check each one again by touch, using your own numbers.** Marc, 26 December: “Ready means these faults are fixed.” “Make the fixed. Then we send it to codex to check.” Your job is to check, not to change anything.
 

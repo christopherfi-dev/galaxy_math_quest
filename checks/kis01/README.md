@@ -1,6 +1,8 @@
 # KIS Station history
 
-[The five repairs · 26 December 2026](archive/2026-12-26-repairs/README.md) · [Recheck brief for Codex](CODEX_CHECK.md)
+[Repairs after the recheck · 27 December 2026](archive/2026-12-27-repairs/README.md) · [Brief for Codex](CODEX_CHECK.md)
+
+[The five repairs · 26 December 2026](archive/2026-12-26-repairs/README.md) · [Codex's recheck](archive/2026-12-26-codex-recheck/README.md)
 
 [Independent room audit · 26 December 2026](archive/2026-12-26-codex-audit/README.md) · [Phone PDF](archive/2026-12-26-codex-audit/KIS-audit.pdf) · [Development history](archive/README.md)
 

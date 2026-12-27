@@ -6,7 +6,7 @@
 
 ## Private development
 
-**The five audit faults are repaired, and Codex rechecks them next** · [Repairs](archive/2026-12-26-repairs/README.md) · [Recheck brief](CODEX_CHECK.md). For Marc, “Ready means these faults are fixed.” After the recheck: his room verdicts, a real iPad on school Wi-Fi, live play and class logins.
+**The three things left open by the recheck are repaired, and Codex checks them next** · [Repairs, pictures and three questions for Marc](archive/2026-12-27-repairs/README.md) · [Brief](CODEX_CHECK.md) · [Pictures Gemini still needs to make](archive/2026-12-27-gemini-list/README.md). Not published. The five audit faults came first · [Repairs](archive/2026-12-26-repairs/README.md) · [Recheck](archive/2026-12-26-codex-recheck/README.md). For Marc, “Ready means these faults are fixed.” After the check: his room verdicts, a real iPad on school Wi-Fi, live play and class logins.
 
 **All twelve rooms are on Marc’s link** · [Conductor handoff](CONDUCTOR.md) · [Play](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/rooms/?v=70144916) · [Door and look fixes](archive/2026-12-25-doors/README.md).
 

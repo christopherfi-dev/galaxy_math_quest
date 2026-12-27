@@ -1,5 +1,7 @@
 # KIS development history
 
+27 December 2026 · [Repairs after the recheck](2026-12-27-repairs/README.md) · Firefly's sum while typing, Put and Give, and the tunnel shelf. Pictures and checks. Codex checks them next. Not published.
+
 27 December 2026 · [What Gemini still needs to make](2026-12-27-gemini-list/README.md) · 26 pictures for the rooms, the Bag and the opening. Codex writes the prompts.
 
 26 December 2026 · [Independent recheck of the five repairs](2026-12-26-codex-recheck/README.md) · Four fixed. Firefly still shows a false sum while typing.
