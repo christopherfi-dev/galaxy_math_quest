@@ -62,7 +62,7 @@ Nine AI players tested by touch, without seeing the code. There were three round
 
 | What confused them | Now |
 |---|---|
-| On the phone the fourth card in the Bag was hidden. On iPad two things hid on page 2 with half the screen empty | Every card on a page shows, at all three sizes. An iPad page holds nine. The button says “Page 2 ▶” |
+| On the phone the fourth card in the Bag was hidden. On iPad two things hid on page 2 with half the screen empty | Every card on a page shows, at all three sizes. An iPad page holds nine, a phone page four, and a small phone page three. The button says “Page 2 ▶” |
 | While “Tap the person…” was showing, touching the right person did nothing | It works straight away |
 | “No thanks. You keep it.” was still showing under the next thing | Old words go when something new starts |
 | After giving, nobody said who had the thing | The yellow bar says so |
@@ -77,7 +77,7 @@ The last two changes (Back, and the covered bar) came after the third round. The
 
 ## Checks
 
-**Still running.** The whole saved set, 292 checks, is running on `5dbedbc73de3…`. Results go here before Codex starts.
+**Still running.** The whole saved set, 292 checks, is running on `32e0c855a778…`. Results go here before Codex starts.
 
 ## Noticed, not changed
 

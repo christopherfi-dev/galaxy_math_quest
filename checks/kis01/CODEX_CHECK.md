@@ -16,8 +16,8 @@ python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.
 
 | What | It should be |
 |---|---|
-| Last game change | `a27ba27c` |
-| `revision/Station.html` | `5dbedbc73de3…` |
+| Last game change | `12738fc1` |
+| `revision/Station.html` | `32e0c855a778…` |
 | `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
 | Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
 
