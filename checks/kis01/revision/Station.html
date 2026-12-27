@@ -1519,6 +1519,7 @@ dialog#closeLook:has(.heatDesk){width:min(96vw,982px);padding:14px;max-height:97
 #closeLook .sr-work{grid-area:work}
 #closeLook .sr-work:empty{display:none}
 #closeLook .sr .sr-equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.26em;color:#bbf6e9;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#closeLook .sr .sr-makes{display:inline-block;min-width:3ch}
 #closeLook .sr output{display:inline-block;min-width:3.15em;text-align:center;color:#abffed;background:#081a31;border:2px solid #71e9d7;border-radius:12px;padding:3px 9px;font-weight:800}
 #closeLook .sr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #closeLook .sr-grid button{font-size:clamp(20px,2.2vw,25px);min-height:clamp(46px,6.55vh,59px);padding:5px}
@@ -3176,6 +3177,9 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .pilotBook .tjrow .tjminus{min-height:42px;min-width:36px}
 #toy .row.stationActions{display:flex;flex-wrap:wrap;gap:8px}
 #toy .stationActions .btn{min-height:46px}
+#toy .fromBag .btn{scroll-margin-bottom:90px}
+#toy .fromBag .quiet{position:sticky;bottom:0;flex:1 0 100%;margin-top:22px;background:#0b1322;box-shadow:0 12px #0b1322}
+#toy .fromBag .quiet::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% + 1px);height:30px;background:linear-gradient(#0b132200,#0b1322);pointer-events:none}
 #toy .stationActions.pickups{display:grid;grid-template-columns:1fr;gap:10px}
 #toy .stationActions.pickups button{white-space:normal;line-height:1.2;min-height:48px;margin:0}
 #toy .stationActions.pickups .quiet{color:#f1f6ff;border-width:2px}
@@ -23633,6 +23637,10 @@ function touchDock(){
    for(const p of tPlaced().filter(p=>p.room===TS().room)){
      const b=document.createElement('button');b.type='button';b.className='btn';b.style.minHeight='44px';
      b.textContent='Pick up '+tPName(p.thing)+(p.how==='in'&&p.at?' from '+tVThe(p.at):'');b.onclick=()=>{fold();takeLeft(p)};left.appendChild(b);
+   }
+   for(const [text,take] of window.kisLeftHere?.()||[]){
+     const b=document.createElement('button');b.type='button';b.className='btn';b.style.minHeight='44px';
+     b.textContent=text;b.onclick=()=>{fold();if(!READ.open)take()};left.appendChild(b);
    }}side.scrollTop=0}}
  $('tbrief').append($('m_ship'),$('m_cards'));
  for(const button of [$('m_ship'),$('m_cards')]){
@@ -24642,6 +24650,10 @@ function startWorld(spec, scene=null) {
     if(widget?.kind==='tally') closeToy();
     const verb=$('cmd').value.trim();
     const direct=!verb && !targetItem;
+    if(verb && !engine.busy && scene?.tapLeft?.(ev)){
+      ev.stopImmediatePropagation();
+      return;
+    }
     if(direct && !engine.busy && scene?.actorTap?.(ev)){
       ev.stopImmediatePropagation();
       return;
@@ -24682,7 +24694,7 @@ function startWorld(spec, scene=null) {
       e.stopPropagation();
       delete document.body.dataset.tray;
       $('acts').textContent='Actions ▾';
-      clearPick();invOpen();return;
+      scene.pickFor(b.dataset.v);return;
     }
     if(['put','give','use'].includes(b?.dataset.v)) {
       e.stopPropagation();
@@ -29176,7 +29188,7 @@ function mountRepair(root,state,{write,leave,replay,check}){
    const out=$('output');
    if(out)out.textContent=state.digits||'?';
    const makes=$('.sr-makes');
-   if(makes)makes.textContent=state.notice&&state.digits?left+Number(state.digits):full;
+   if(makes)makes.textContent=!state.digits?full:state.notice?left+Number(state.digits):'?';
  }
  function type(k){
    stop();R.key(state,k);write(state);note();
@@ -29874,7 +29886,7 @@ const belongings={
   bird:['store','Paper bird','Someone folded a yellow paper bird. One wing is a little bent.',6,797,746,129,108,730,679]
 };
 const fixtures={
-  shelf:['tunnel','work shelf','The shelf is low enough to sit on. The steel feels cold.',4,1197,293,314,201,1316,580],
+  shelf:['tunnel','work shelf','The shelf is low enough to sit on. The steel feels cold.',4,1266,405,128,82,1184,552],
   hooks:['store','hooks','Three hooks hang from a metal rail. The middle one is polished smooth.',5,612,157,193,73,740,556],
   stool:['shield','stool','The yellow step has tiny ridges to keep your boots from slipping.',6,1174,407,156,93,1250,603]
 };
@@ -30229,12 +30241,12 @@ function cannonLock(){
 }
 
 'use strict';
-const $=id=>document.getElementById(id), spec=withWorkshop(definition()), key='kis-fg-story-01';
+const $=id=>document.getElementById(id), spec=carryable(withWorkshop(definition())), key='kis-fg-story-01';
 let old;
 try{old=JSON.parse(localStorage.getItem(key))}catch{}
 const world=GMQWorld.create(spec,old),s=world.state;
 const held=world.held;
-let selected=null;
+let selected=null,doing='use';
 function save(){
  try{kisTab.store(key,JSON.stringify(s))}catch{$('save').textContent='Story trial · This tab only'}
 }
@@ -31505,7 +31517,7 @@ function paintFG(id,key,place,x,y,w,h){
    case 'grate':place(key,x,y,w,h,2,onFloor(stamp('G4_3',0,0,100,100,w/h)+(s.up&&!s.taken.card?stamp('A2_2',28,12,46,66,w/h):''),x,w,h));return true;
    case 'well':place(key,x,y,w,h,2,onFloor(stamp('G4_4',0,0,100,100,w/h)+(s.raised&&!s.taken.key?'<g transform="translate(0 26) scale(1 .7)">'+stamp('A2_3',26,4,48,80,w/h)+'</g>':''),x,w,h));return true;
    case 'lamp':place(key,x+22,y+12,88,131,400,'<ellipse cx="62" cy="62" rx="24" ry="22" fill="#fff5b5" opacity=".5"/>'+stamp('G5_1',0,0,100,100,88/131));return true;
-   case 'pipe':place(key,1238,184,225,170,415,'<ellipse cx="46" cy="75" rx="47" ry="8" fill="#0a2036" opacity=".4"/>'+stamp('G5_2',0,0,100,100,225/170));return true;
+   case 'pipe':place(key,1283,360,92,70,415,'<ellipse cx="46" cy="75" rx="47" ry="8" fill="#0a2036" opacity=".4"/>'+stamp('G5_2',0,0,100,100,225/170));return true;
    case 'trail':
      for(let i=0;i<5;++i)place('print'+i,1020+(i%2?-47:32)-i*10,689+48*i,40+i*4,58+i*5,2,
         '<g transform="rotate('+(i%2?170:191)+' 50 50)" opacity=".82">'+stamp('G5_3',0,0,100,100,.68)+'</g>');
@@ -31846,12 +31858,12 @@ function greet(){
    paceHeld=false;
    host.world.state.face=person.x>x?'right':'left';
    if(roomArt.sizes)dressWorker(engine.roomEls[person.room||destination(mouth())].querySelector('.mate img'),onDuty(mouth(),0,'front',false,true));
-   if(mouth()==='dock'&&selected&&belongings[selected])return showSam(selected);
-   if(selected==='pippass'||(selected&&mouth()==='engine')){
-     const gift=selected;
-     selected=null;clearPick();
-     if(gift==='pippass'&&mouth()==='engine')return givePipPass();
-     return tSay('That doesn’t work here. You keep it in your bag.');
+   if(selected){
+     const k=selected,how=doing;
+     clearPick();
+     if(mouth()==='dock'&&belongings[k])return showSam(k);
+     if(mouth()==='engine'&&k==='pippass')return givePipPass();
+     return declined(k,how,workerName());
    }
    if(mouth()==='power')return visitLamp();
    if(mouth()==='shield'){visitRae();return}
@@ -32320,7 +32332,8 @@ function talkRobot(){
 function workshopAction(id){
  const action={wing:wingDoor,dockvent:inspectVent,robot:talkRobot}[id];
  if(!action)return false;
- const tool=selected;
+ const tool=selected,how=doing;
+ if(id==='robot'&&tool&&how!=='use'&&!pairs(tool,id)){declined(tool,how,'the robot');return true}
  clearPick();
  present(()=>{
    if(!tool)return action();
@@ -35200,6 +35213,7 @@ function pipHasCard(){
 }
 function pipReminder(){
  if(!s.pipHelping||pipHasCard()||(engineCourse.count()===3&&!engineCourse.state().added))return '';
+ if(cardLeft())return cardLeft();
  return held('pippass')?'You have Pip’s key card. He’s in Engine Bay.':
    'Pip needs his key card to open the tool cupboard.';
 }
@@ -35229,6 +35243,7 @@ function visitPipLocker(answers,errand=false){
    ]);
  }
  const why=['Why do you need it?',()=>pipLine('It opens my tool cupboard. I need my tools, but I can’t leave the engines.',[training])];
+ if(cardLeft())return tSay(cardLeft(),[why,training,['Leave',()=>{}]]);
  if(s.open)return pipLine('You’ve already opened my moon locker! My key card is still on the shelf at the Arrival Dock. Can you bring it to me?',[why,training]);
  if(note){
    const hello=photo?'You found my note and the photo!':'Hey, you found my note!';
@@ -36520,6 +36535,21 @@ function fitFloors(plan){
  plan.rooms.ks_shield.spots.find(p=>p.id==='display_shield').stand=[452,652];
 }
 fitFloors(plan);
+// The Crawl Tunnel's work shelf is a low bench by the back wall. The cadet walks round it and stops beside it, so a child can see
+// the hose while reading about it. The tap areas are a little larger than the drawings, because both are small on a phone.
+function fitShelf(plan){
+ const r=plan.rooms.ks_tunnel, spot=id=>r.spots.find(p=>p.id===id);
+ plan.layout=16;
+ Object.assign(spot('pipe'),{box:[1250,322,1410,420],stand:[1184,552],face:'right'});
+ Object.assign(spot('shelf'),{box:[1250,420,1410,512],stand:[1184,552],face:'right'});
+ // The engine keeps boots about 20 further out than this, so hands and boots both clear the legs.
+ r.furniture.push([1245,451,1415,530]);
+ // An older save may have boots or a dropped item under the bench. Step them out on the nearer side. The right side reaches the
+ // wall, because an older rule for that wall would put boots back under the bench.
+ r.formerFloor.unshift(...Array.from({length:15},(_,i)=>i+1).flatMap(from=>
+   [[1205,1330,1184],[1330,2000,1460]].map(([l,a,x])=>({from,box:[l,0,a,545],feet:[x,560],drop:[x,560]}))));
+}
+fitShelf(plan);
 // The side doorways, where Tally Station's cadets stand. The floor reaches into each opening.
 function openDoorways(plan){
  const reach=(floor,right)=>{
@@ -36567,6 +36597,8 @@ function refresh(){
  for(const [rid,el] of Object.entries(host.engine.roomEls)){
    if(plan.rooms[rid])drawFurniture(local(rid),el);
  }
+ settleLeft();
+ for(const [rid,el] of Object.entries(host.engine.roomEls))if(plan.rooms[rid])drawLeft(local(rid),el);
  const rename={mine:s.mug?'my mug':'parcel',dock_tunnel:s.moved?'steps':stock.dock_tunnel[0],curtain:s.curtain?'pilot’s seat':'curtain',poster:s.turned||s.light?'switch':'poster'};
  for(const place of Object.values(plan.rooms))for(const p of place.spots){
    if(rename[p.id])p.name=rename[p.id];
@@ -36642,19 +36674,333 @@ function grille(){
        ['Climb up',()=>goThere('store_grille')],leave]);
    }],leave]);
 }
-function aimTool(k){
+// Put, Give, Use and Drop, as Tally Station does them.
+//
+// The child chooses a thing first and then where it goes. The hint stays until they finish or cancel. A thing is always in one
+// place: the bag, a room or somebody's hands. The story save already keeps that list (world.drop and world.retrieve) and checks
+// it every time the game opens. A thing on the crate or the counter is kept there with its own spot, so it can be drawn on it.
+//
+// Flat places a child can see in each painting. Tasks, doors, secrets and walls aren't here, and neither is anything that moves,
+// except the first crate in the Dock. All four front crates give the same answer, so none of them gives the hidden steps away.
+// Weapons Bay, Navigation Bay, Power Bay and the Old Store have no free flat place, and the hose fills the bench in the Crawl
+// Tunnel. The floor works everywhere.
+const FLAT={
+ dock:[
+  ...[['supply_a',660],['supply_b',764]].map(([id,x])=>({id,name:'crate',spot:id,z:458,size:1,slots:[[x,285]],
+    full:()=>id==='supply_a'?!s.taken.cap:!!S.kisSample})),
+  ...['first','supply_e','supply_f','supply_g'].map(id=>({id,name:'crate',z:957,size:1.25,
+    get spot(){return id!=='first'?id:s.moved?'pushed':'dock_tunnel'},get slots(){const [l,t,r]=roomSpot(plan,'dock',this.spot).box;return [[(l+r)/2,t+9]]}}))
+ ],
+ mess:[{id:'counter',name:'counter',box:[650,350,1340,464],but:[1045,366,1152,458],stand:[925,560],face:'back',z:466,size:.9,slots:[[843,358],[994,362]]},
+  {id:'table',name:'table',box:[1430,745,1562,800],stand:[1290,821],face:'right',z:908,size:.9,slots:[[1452,776],[1540,776]]}],
+ survey:[{id:'counter',name:'counter',box:[666,346,1200,456],stand:[1130,548],face:'back',z:451,size:1,slots:[[1110,366],[1168,366],[697,366]]}],
+ launch:[{id:'counter',name:'counter',box:[498,346,743,456],stand:[728,548],face:'back',z:447,size:1,slots:[[705,366]]}],
+ engine:[{id:'bench',name:'bench',box:[925,352,1115,480],stand:[1010,570],face:'back',z:492,size:.8,slots:[[1093,382],[946,382]]}],
+ shield:[{id:'stool',name:'stool',spot:'stool',z:501,size:1,slots:[[1249,427]]}],
+ club:[{id:'table',name:'table',box:[882,372,1118,482],stand:[792,560],face:'right',z:483,size:1,slots:[[925,398],[1076,398]]}]
+};
+// How wide each thing looks beside the back wall. Long thin things lie down, so each has the turn that lays it flat.
+const WIDE={pippass:52,wrench:66,ventchip:44,magnet:42,mustard:36,string:58,badge:58,card:48,copy:62,keepsake:40,chart:54,oil:50,
+ fuse:50,bolt:48,platechip:44,pencil:58,button:40,cap:66,ball:56,spoon:58,bird:70};
+const LIES={pencil:39,spoon:40,wrench:45,fuse:37,bolt:62};
+// The empty edge around a few of the pictures: left, top, right, bottom.
+const EDGE={oil:[.07,.06,.95,.92],copy:[0,.163,1,.838],chart:[0,.02,1,.96]};
+// Used on these, a thing already does something. Put and Give do the same as Use.
+const PAIRS={copy:['bea','jo'],mustard:['kit','parcel'],keepsake:['jo','kit'],card:['drawer','launch_club'],chart:['console'],key:['launch_club'],
+ magnet:['grate','well','dockvent','bolt'],string:['well'],oil:['junk'],fuse:['fusebox'],wrench:['plate','dockvent','robot'],pippass:['tools']};
+const FRIENDS={jo:'Jo',bea:'Bea',kit:'Leo'};
+
+// Every find can be put down, except the key to the blue door. The door needs it, so it stays in the bag.
+function carryable(spec){
+ for(const r of Object.values(spec.rooms))for(const p of r.spots)if(p.item&&p.item!=='key')Object.assign(p,{movable:true,picture:p.item});
+ return spec;
+}
+const pairs=(k,id)=>!!PAIRS[k]?.includes(id);
+const the=k=>/^[A-Z]\w*’s /.test(title(k))?title(k):'the '+title(k).toLowerCase();
+const leftThings=(rid=mouth())=>s.placed.filter(p=>p.how==='floor'&&(!rid||p.room===rid));
+const leftThing=k=>s.placed.find(p=>p.how==='floor'&&p.thing===k);
+const cardLeft=()=>{
+ const p=leftThing('pippass');
+ return p?'Pip needs his key card to open the tool cupboard. You left it '+(p.room===s.room?'here.':'in the '+names[p.room]+'.'):'';
+};
+const flatPlace=p=>(FLAT[p.room]||[]).find(q=>q.id===p.on);
+function flatAt(x,y){
+ const inside=([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b;
+ return (FLAT[mouth()]||[]).find(q=>inside(q.box||roomSpot(plan,mouth(),q.spot).box)&&!(q.but&&inside(q.but)));
+}
+const standBy=q=>{const p=q.spot&&roomSpot(plan,mouth(),q.spot);return p?[p.stand,p.face]:[q.stand,q.face]};
+const spotAt=(x,y)=>room().spots.find(p=>(!p.when||p.when(host.world.state))&&(!p.hit||p.hit(x,y))&&
+  x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]);
+function tapPoint(ev){
+ const r=window.document.querySelector('#tallyview .rm-stage').getBoundingClientRect();
+ return [(ev.clientX-r.left)*2000/r.width,(ev.clientY-r.top)*2000/r.width];
+}
+
+// Where a thing on the floor can rest: somewhere boots can reach, clear of the other things, and never over most of something
+// the child may need to tap. It stays by the feet unless one of those is in the way.
+const reached=new WeakMap();
+function canReach(r,x,y){
+ const from=[r.start.x,r.start.y],key=x+','+y;
+ if(!host.engine.walkable(r,x,y))return false;
+ if(!r._grid)host.engine.findPath(r,from,from);
+ let known=r._grid&&reached.get(r._grid);
+ if(known?.has(key))return known.get(key);
+ const end=host.engine.findPath(r,from,[x,y])?.at(-1),yes=!!end&&Math.hypot(end[0]-x,end[1]-y)<1;
+ if(r._grid){if(!known)reached.set(r._grid,known=new Map());known.set(key,yes)}
+ return yes;
+}
+function covers(x,y,[l,t,r,b]){
+ let hidden=0;b=Math.min(b,1000);
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(Math.hypot(l+(r-l)*(i+.5)/8-x,t+(b-t)*(j+.5)/8-y+30)<48)hidden++;
+ return hidden>20;
+}
+function restAt(rid,x,y,far,self){
+ const r=plan.rooms[destination(rid)],others=leftThings(rid).filter(p=>p!==self);
+ const boxes=r.spots.filter(p=>!p.when||p.when(host.world.state)).map(p=>p.box);
+ const clear=(a,b)=>a>=0&&a<2000&&b>=0&&b<990&&others.every(p=>Math.hypot(p.x-a,p.on?p.y-b:p.y-b)>=(p.on?90:100))&&
+   !boxes.some(box=>covers(a,b,box))&&canReach(r,a,b);
+ for(let d=0;d<=far;d+=30)for(let i=0;i<(d?16:1);i++){
+   const at=[Math.round(x+d*Math.cos(Math.PI/2+i*Math.PI/8*(i%2?1:-1))),Math.round(y+d*Math.sin(Math.PI/2+i*Math.PI/8*(i%2?1:-1)))];
+   if(clear(...at))return at;
+ }
+}
+// A crate can slide over a thing, a floor plate can lift, and a room can get a new floor. The thing steps clear and stays in its room.
+function settleLeft(){
+ const used=new Set();
+ for(const p of leftThings(null)){
+   if(p.on!=null){
+     const q=flatPlace(p),spot=q&&!q.full?.()&&q.slots[p.slot],key=[p.room,p.on,p.slot].join();
+     if(spot&&!used.has(key)){used.add(key);[p.x,p.y]=spot;continue}
+     const stand=q&&(q.stand||roomSpot(plan,p.room,q.spot).stand);
+     delete p.on;delete p.slot;
+     if(stand)[p.x,p.y]=stand;
+   }
+   const at=restAt(p.room,p.x,p.y,900,p);
+   if(at)[p.x,p.y]=at;
+ }
+}
+
+// Tally Station rings a thing on the floor in gold. A thing on a counter or a crate stands on it, behind anyone in front.
+function drawLeft(rid,room){
+ room.querySelectorAll('[data-left]').forEach(el=>el.remove());
+ for(const p of leftThings(rid)){
+   const el=window.document.createElement('div'),q=flatPlace(p),[l,t,w,h]=leftBox(p),pic=stationIcons['kis:'+p.thing];
+   el.dataset.left=p.thing;
+   if(p.on==='first')el.dataset.rides='crate';
+   el.setAttribute('role','img');el.setAttribute('aria-label',title(p.thing));
+   el.style.cssText='position:absolute;pointer-events:none;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;z-index:'+(q?q.z:8000);
+   const image=(x,y,w,h,fit)=>'<image href="'+pic+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="'+fit+'"/>';
+   let inside='<circle cx="'+w/2+'" cy="'+h/2+'" r="43" fill="#142742" fill-opacity=".8" stroke="#ffda73" stroke-width="4"/>'+image(w/2-30,h/2-30,60,60,'xMidYMid meet');
+   if(q){
+     inside='<ellipse cx="'+w/2+'" cy="'+(h-2)+'" rx="'+w*.5+'" ry="5" fill="#10233d" opacity=".42"/>';
+     const [a,b,c,d]=EDGE[p.thing]||[0,0,1,1],full=w/(c-a);
+     inside+=LIES[p.thing]?'<g transform="translate('+w/2+' '+(h/2-1)+') scale(1 .8) rotate('+LIES[p.thing]+')">'+image(-w*.37,-w*.37,w*.74,w*.74,'xMidYMid meet')+'</g>':
+       '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+image(-a*full,h-d*(h/(d-b)),full,h/(d-b),'none')+'</svg>';
+   }
+   el.innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="overflow:visible;display:block">'+inside+'</svg>';
+   room.append(el);
+ }
+}
+const TALL={pippass:.638,ventchip:1,magnet:1.264,mustard:1.488,string:.728,badge:.516,card:.887,copy:.675,keepsake:1.373,chart:.94,oil:.977,
+ platechip:1,button:.99,cap:.96,ball:1,bird:.817};
+function leftBox(p){
+ const q=flatPlace(p);
+ if(!q)return [p.x-47,p.y-77,94,94];
+ const w=WIDE[p.thing]*q.size,h=w*(LIES[p.thing]?.4:TALL[p.thing]);
+ return [p.x-w/2,p.y-h,w,h];
+}
+// The nearest thing under the finger. Over a door, a task or a person, the picture itself counts, and then whichever is nearer.
+function leftAt(x,y){
+ const scale=window.document.querySelector('#tallyview .rm-stage').getBoundingClientRect().width/2000;
+ const wide=Math.max(52,Math.min(95,23/scale));
+ const spot=spotAt(x,y),[a,b,c,d]=spot?.box||[],other=spot?Math.hypot(x-(a+c)/2,y-(b+d)/2):Infinity;
+ let best=null,near=Infinity;
+ for(const p of leftThings()){
+   const [l,t,w,h]=leftBox(p),far=Math.hypot(x-l-w/2,y-t-h/2),on=x>=l-4&&x<=l+w+4&&y>=t-4&&y<=t+h+4;
+   if(far<near&&(on||far<=48&&far<other||far<=wide&&!spot)){best=p;near=far}
+ }
+ return best;
+}
+
+// Walk first. If the child does something else on the way, nothing happens and the thing stays where it was.
+function walkOver([x,y],face,done){
+ const rid=mouth(),k=selected,how=doing;
+ host.engine.walkTo(x,y,()=>{
+   if(mouth()!==rid||selected!==k||k&&doing!==how||READ.open||widget||modal.open||!kisTab.current())return;
+   if(face)host.world.state.face=face;
+   done();
+ });
+}
+function setDown(k,at){
+ const {x,y}=s,others=leftThings();
+ // The story save spaces its floor things by their first spot. Give it a free one, and then the real one.
+ for(let i=0;i<180;i++){
+   [s.x,s.y]=[(i%18)*110,Math.floor(i/18)*110];
+   if(others.every(p=>Math.hypot(p.x-s.x,p.y-s.y)>=100))break;
+ }
+ const done=kisTab.current()&&held(k)&&world.drop(k);
+ Object.assign(s,{x,y});
+ if(done){Object.assign(s.placed.at(-1),at);save();refresh();drawBag();drawStatus()}
+ return done;
+}
+function putOn(k,q){
+ if(k==='key')return tSay('Keep that in your bag.');
+ const slot=q.slots.findIndex((_,i)=>!leftThings().some(p=>p.on===q.id&&p.slot===i));
+ if(slot<0||q.full?.())return tSay('That place is already in use.');
+ const [x,y]=q.slots[slot];
+ if(setDown(k,{x,y,on:q.id,slot}))tSay('You put '+the(k)+' on the '+q.name+'.');
+}
+function dropHere(k){
+ clearPick();
+ if(!held(k))return;
+ if(k==='key')return tSay('Keep that in your bag.');
+ const at=restAt(mouth(),S.tally.x,S.tally.y,150);
+ if(at&&setDown(k,{x:at[0],y:at[1]}))tSay('You put '+the(k)+' down. Tap it to pick it up again.');
+ else tSay('Walk a few steps first. There is already something here.');
+}
+function pickUp(p){
+ if(!kisTab.current())return;
+ if(!s.placed.includes(p)||p.room!==mouth()||!world.retrieve(p))return tSay('That item is no longer here.');
+ save();refresh();drawBag();drawStatus();
+ tSay('You take '+the(p.thing)+' back. It goes in your bag.');
+}
+function besideLeft(p){
+ const q=flatPlace(p);
+ return q?standBy(q):[[p.x,p.y],null];
+}
+const fetchLeft=p=>{clearPick();walkOver(...besideLeft(p),()=>pickUp(p))};
+function askLeft(p){
+ clearPick();
+ walkOver(...besideLeft(p),()=>{
+   if(s.placed.includes(p))tSay('You left '+the(p.thing)+' here.',[['Pick up '+the(p.thing),()=>pickUp(p)],['Leave it here',()=>{}]]);
+ });
+}
+
+// Actions, then Put, Give or Use: choose from the bag, as in Tally Station.
+function pickFor(verb){
+ clearPick();
+ const rows=heldRows();
+ if(!rows.length)return tSay('Your bag is empty. Tap a thing to examine it.');
+ tBtns([...rows.map(row=>[row.name,()=>aimTool(row.id.slice(4),verb),1]),['Cancel',clearPick,0]]);
+ // Twenty-two things don't fit on a phone. Cancel stays in sight, and the list fades above it when there is more below.
+ window.document.querySelector('#toy .stationActions').classList.add('fromBag');
+}
+const workerName=()=>({dock:'Sam',mess:'Lou',shield:'Rae'})[mouth()]||cast[mouth()]?.name;
+function people(){
+ return [...room().spots.filter(p=>FRIENDS[p.id]).map(p=>()=>host.select(p)),
+   ...(host.engine.matesAt().some(m=>m.id==='worker')?[()=>greet()]:[])];
+}
+function giveFromBag(k){
+ aimTool(k,'give');
+ const near=people();
+ if(near.length===1)near[0]();
+}
+// The thing didn't suit. It stays in the bag, and the line says what to do instead.
+function declined(k,how,who){
+ clearPick();
+ tSay(how==='give'?who?'“No thanks. You keep it.”':'Choose someone to give it to. It stays in your bag.':
+   how==='put'?who?'Choose Give if you want '+who+' to have it. It stays in your bag.':
+     'There’s no place to leave it there. You keep '+the(k)+' in your bag.':
+   'That doesn’t work here. You keep it in your bag.');
+}
+// A chosen thing goes to a flat place or to the thing under the finger. Doors stay shut while the child is putting or giving.
+function carryTo(p,q){
+ const k=selected,how=doing;
+ // Bea stands behind her counter. Putting something in front of her is for the counter.
+ if(p&&pairs(k,p.id)&&!(q&&how==='put'&&FRIENDS[p.id]))return host.select(p);
+ if(q&&how==='put')return walkOver(...standBy(q),()=>{clearPick();putOn(k,q)});
+ if(p?.exit&&how!=='use')return walkOver(p.stand,p.face,()=>declined(k,how));
+ if(p)host.select(p);
+}
+// Someone standing in front of a screen or a crate is the one the child tapped, as everywhere else in the station.
+const personAt=(x,y)=>host.engine.matesAt().some(m=>Math.abs(x-m.x)<m.h*.42&&y>m.y-m.h&&y<m.y+12);
+function tapLeft(ev){
+ const [x,y]=tapPoint(ev),p=!personAt(x,y)&&leftAt(x,y);
+ if(p)askLeft(p);
+ return !!p;
+}
+function carryTap(ev){
+ if(!selected)return tapLeft(ev);
+ if(doing==='use')return false;
+ const [x,y]=tapPoint(ev);
+ if(personAt(x,y))return false; // The room hands this tap to the person.
+ const p=spotAt(x,y),q=flatAt(x,y);
+ if(!p&&!(q&&doing==='put'))return false; // Bare floor: walk there. The hint stays.
+ carryTo(p,q);
+ return true;
+}
+
+// Typed: put the paper bird on the crate, drop it, give it to Sam, pick it up.
+function carryWords(text){
+ const named=(k,w)=>{const t=title(k).toLowerCase();return t===w||k===w||t.split(' ').at(-1)===w||t.replace(/^\S+’s /,'')===w};
+ const some=(list,w)=>{const exact=list.filter(k=>title(k).toLowerCase()===w);return exact.length?exact:list.filter(k=>named(k,w))};
+ const choose=(list,act)=>list.length===1?act(list[0]):tSay('Which one?',[...list.map(k=>[title(k),()=>act(k)]),['Cancel',clearPick]]);
+ text=text.replace(/'/g,'’');
+ let m=text.match(/^(?:pick up|take|get|grab) (?:the |my )?(.+?)(?: back)?$/);
+ if(m){
+   const list=some(leftThings().map(p=>p.thing),m[1]);
+   if(!list.length)return false;
+   choose(list,k=>{const p=leftThing(k);if(p)fetchLeft(p)});
+   return true;
+ }
+ if(m=text.match(/^(?:look at|look|examine|tap) (?:the |my )?(.+)$/)){
+   const list=some(leftThings().map(p=>p.thing),m[1]);
+   if(list.length===1)askLeft(leftThing(list[0]));
+   return list.length===1;
+ }
+ const bagged=heldRows().map(row=>row.id.slice(4)),floor=/^(?:floor|ground|deck)$/;
+ let verb,what,where;
+ if(m=text.match(/^give (\w+) (?:the |my |a )?(.+)$/)){
+   if(some(bagged,m[2]).length&&personNamed(m[1]))[verb,what,where]=['give',m[2],m[1]];
+ }
+ if(!verb&&(m=text.match(/^(?:drop|put down) (?:the |my )?(.+)$/)||text.match(/^put (?:the |my )?(.+) down$/)))[verb,what]=['drop',m[1].replace(/ (?:here|on the (?:floor|ground|deck))$/,'')];
+ if(!verb&&(m=text.match(/^(put|place|leave|give|use) (?:the |my )?(.+?) (?:onto|into|on|in|to|with) (?:the )?(.+)$/)))[,verb,what,where]=m;
+ if(!verb&&(m=text.match(/^(put|give|use) (?:the |my )?(.+)$/)))[,verb,what]=m;
+ if(!verb)return false;
+ if(verb==='place'||verb==='leave')verb='put';
+ const list=some(bagged,what);
+ if(!list.length){
+   if(verb==='use'||!some(Object.keys(world.items),what).length)return false;
+   tSay('Check your bag. You don’t have that item.');
+   return true;
+ }
+ if(verb==='put'&&floor.test(where||''))verb='drop';
+ choose(verb==='give'&&list.includes('pippass')&&mouth()==='engine'?['pippass']:list,k=>{
+   if(verb==='drop')return dropHere(k);
+   aimTool(k,verb);
+   if(!where)return;
+   const person=personNamed(where);
+   if(person)return person();
+   const places=(FLAT[mouth()]||[]).filter(q=>q.name===where);
+   const spots=room().spots.filter(p=>(!p.when||p.when(host.world.state))&&[p.name.toLowerCase(),...(p.words||[])].includes(where));
+   const flat=p=>(FLAT[mouth()]||[]).find(q=>q.spot===p.id);
+   if(verb==='put'&&places.length===1)return carryTo(null,places[0]);
+   if(spots.length===1)return carryTo(spots[0],flat(spots[0]));
+   tSay(places.length>1?'Which crate? Tap the one you mean.':'Which thing? Tap it in the room.');
+ });
+ return true;
+}
+function personNamed(w){
+ w=w.replace(/^(?:cadet|coach) /,'');
+ const fixed=room().spots.find(p=>FRIENDS[p.id]?.toLowerCase()===w);
+ if(fixed)return ()=>host.select(fixed);
+ return workerName()?.toLowerCase()===w?()=>greet():null;
+}
+function aimTool(k,verb='use'){
  clearPick();
  world.cancel();
  selected=held(k)?k:null;
  if(!selected)return;
+ doing=verb;
  const aim=window.document.getElementById('aim');
  aim.hidden=false;
- aim.textContent=title(k)+' · Tap a person or thing · Cancel ×';
+ aim.textContent=title(k)+' · '+({put:'Tap a place',give:'Tap someone'}[verb]||'Tap a person or thing')+' · Cancel ×';
 }
 function heldRows(){
  const rows=s.pocket.filter(k=>!s.tied || k!=='string').map(k=>({
    id:'kis:'+k,w:'kis',name:title(k),group:k==='pippass'||(k==='mustard'&&s.heardLunch&&!s.shared)?'quest':'other',
-   look:k==='keepsake'&&s.gift?'Jo gave you her moon card to keep.':things[k],use:()=>aimTool(k),...pairActions(k)
+   look:k==='keepsake'&&s.gift?'Jo gave you her moon card to keep.':things[k],use:()=>aimTool(k),...pairActions(k),
+   put:()=>aimTool(k,'put'),drop:()=>dropHere(k),give:host&&people().length?()=>giveFromBag(k):null
  }));
  return GMQWorld.bagOrder(rows,'kis');
 }
@@ -36679,6 +37025,8 @@ plan.rooms.ks_store.spots.find(p=>p.id==='print').when=()=>!!s.curtain;
 plan.rooms.ks_club.spots.find(p=>p.id==='lost').when=()=>!s.taken.keepsake;
 const connection={
  inventory:true,
+ pickFor,
+ tapLeft,
  robot:robotHome,
  onRobot:()=>workshopAction('robot'),
  reminder:pipReminder,
@@ -36689,8 +37037,8 @@ const connection={
      return b.width>0&&ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom;
    });
    if(touched('.rm-mate:not(.fixture)')){rememberPerson();greet();return true}
-   if(selected!=='cap'||!touched('.spr .cad'))return false;
-   selected=null;clearPick();
+   if(selected!=='cap'||!touched('.spr .cad'))return carryTap(ev);
+   clearPick();
    tSay('You try to pull the woolly hat on. It gets stuck on top of your helmet! You tuck it back in your bag.');
    return true;
  },
@@ -36729,7 +37077,12 @@ const connection={
        row.append(b);
      };
      chip('Inventory','invb',()=>{clearPick();invOpen()});
-     for(const item of bagOpen||rows.length<=5?rows:rows.slice(0,4))chip(item.name,'item',()=>{clearPick();invOpen(item.id)});
+     for(const item of bagOpen||rows.length<=5?rows:rows.slice(0,4))chip(item.name,'item',()=>{
+       // A doing word that is already waiting is for this thing.
+       const verb=window.document.getElementById('cmd').value.trim();
+       clearPick();
+       if(['put','give','use'].includes(verb))aimTool(item.id.slice(4),verb);else invOpen(item.id);
+     });
      if(rows.length>5)chip(bagOpen?'fewer':'+ '+(rows.length-4)+' more','fold',()=>{bagOpen=!bagOpen;drawBag()});
    };
    const globalId=id=>window.document.getElementById(id);
@@ -36744,7 +37097,10 @@ const connection={
      ready.click();
      if(!READ.open)host.engine.tapSpot('rescue_monitor');
    });
-   globalId('aim').onclick=()=>{selected=null;clearPick()};
+   const clearHint=clearPick;
+   clearPick=()=>{selected=null;doing='use';clearHint()};
+   globalId('aim').onclick=()=>clearPick();
+   window.kisLeftHere=()=>leftThings().map(p=>['Pick up '+the(p.thing),()=>fetchLeft(p)]);
    globalId('packBtn').addEventListener('click',()=>{selected=null;permit=null},true);
    $('map').onclick=()=>showDeck();
    bag=()=>invOpen();
@@ -36792,7 +37148,7 @@ const connection={
    if(/^(battle|practice battle|training screen|launch)$/.test(text)){
      visitLaunch(text==='launch'?'console':'trainer');return true;
    }
-   if(objectCommand(text))return true;
+   if(objectCommand(text)||carryWords(text))return true;
    const person=cast[mouth()];
    const who=text.replace(/^(?:talk to |speak to |ask |look at |look |inspect )/,'');
    if(person&&(person.name.toLowerCase()===who||
@@ -36819,6 +37175,7 @@ const connection={
    rememberObject(p);
    facePart({person:['jo','kit','bea','sal','pip','worker'].includes(p.id),
      crate:Object.hasOwn(stock,p.id)||p.id==='pushed'});
+   if(selected&&doing!=='use'&&!pairs(selected,p.id)){declined(selected,doing,FRIENDS[p.id]);return true}
    if(selected==='pippass'&&p.id==='tools'){selected=null;clearPick();visitPipLocker(answersFrom(cast.engine),true);return true}
    if(selected&&(selected==='pippass'||['pipphoto','note','locker','tools'].includes(p.id))){
      const tool=selected;
@@ -36975,8 +37332,8 @@ function moveCrate(){
  save();
  recordFind('gap');
  refresh();
- const crate=host.engine.roomEls.ks_dock.querySelector('[data-prop="crate"]');
- if(crate?.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ for(const crate of host.engine.roomEls.ks_dock.querySelectorAll('[data-prop="crate"],[data-rides="crate"]'))
+ if(crate.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
    crate.animate([{transform:'translateX('+(layout.dock.loose[0]-crateLeft)+'px)'},{transform:'translateX(0)'}],
       {duration:680,easing:'ease-in-out'});
  }
@@ -37145,7 +37502,7 @@ dockWords();
 if(kisTab.current()&&pipHasCard())awardOnce(pipReason);
 if(kisTab.current())restoreFinds();
 if(S.kisOpening==='done')setTimeout(announceAward,500);
-return {...rehearsal,story:s,repaint:refresh,shipDecals,afterCard(c){
+return {...rehearsal,story:s,repaint:refresh,leftAt,shipDecals,afterCard(c){
  if(c.unseen||!['core','species'].includes(c.task)||!S.done.core||!S.done.species||S.done.starmap)return;
  if(s.room!=='engine')return;
  if(S.kisEngine?.notice||READ.open){setTimeout(()=>this.afterCard(c),300);return}

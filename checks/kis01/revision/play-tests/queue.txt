@@ -174,6 +174,7 @@ cards-phone-navigation|@PY@ -B card-tests/order.py 3202 phone navigation
 cards-phone-power|@PY@ -B card-tests/order.py 3202 phone power
 tally|python3 tally-tests/same.py
 audit-land-sum|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit sum
+audit-land-typing|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit typing
 audit-land-bag|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit bag
 audit-land-menu|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit menu
 audit-land-pip|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit pip
@@ -181,8 +182,10 @@ audit-land-wrong|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit wrong
 audit-land-dock|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit dock
 audit-land-shield|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit shield
 audit-land-tunnel|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit tunnel
+audit-land-shelf|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit shelf
 audit-land-store|@PY@ -B @WORK@/play/audit.py 3202 land @WORK@/out/audit store
 audit-port-sum|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit sum
+audit-port-typing|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit typing
 audit-port-bag|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit bag
 audit-port-menu|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit menu
 audit-port-pip|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit pip
@@ -190,8 +193,10 @@ audit-port-wrong|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit wrong
 audit-port-dock|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit dock
 audit-port-shield|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit shield
 audit-port-tunnel|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit tunnel
+audit-port-shelf|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit shelf
 audit-port-store|@PY@ -B @WORK@/play/audit.py 3202 port @WORK@/out/audit store
 audit-phone-sum|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit sum
+audit-phone-typing|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit typing
 audit-phone-bag|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit bag
 audit-phone-menu|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit menu
 audit-phone-pip|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit pip
@@ -199,6 +204,7 @@ audit-phone-wrong|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit wrong
 audit-phone-dock|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit dock
 audit-phone-shield|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit shield
 audit-phone-tunnel|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit tunnel
+audit-phone-shelf|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit shelf
 audit-phone-store|@PY@ -B @WORK@/play/audit.py 3202 phone @WORK@/out/audit store
 save-dock|cd @WORK@/play; @PY@ -B roomsave.py 3202 dock
 save14-dock|cd @WORK@/play; @PY@ -B roomsave.py 3202 dock preaudit.html
@@ -208,3 +214,72 @@ save-tunnel|cd @WORK@/play; @PY@ -B roomsave.py 3202 tunnel
 save14-tunnel|cd @WORK@/play; @PY@ -B roomsave.py 3202 tunnel preaudit.html
 save-store|cd @WORK@/play; @PY@ -B roomsave.py 3202 store
 save14-store|cd @WORK@/play; @PY@ -B roomsave.py 3202 store preaudit.html
+putgive-land-put|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive put
+putgive-land-drop|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive drop
+putgive-land-give|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive give
+putgive-land-cancel|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive cancel
+putgive-land-reload|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive reload
+putgive-land-typed|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive typed
+putgive-land-pip|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pip
+putgive-land-hat|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive hat
+putgive-land-noplace|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive noplace
+putgive-land-places1|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places1
+putgive-land-places2|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places2
+putgive-land-places3|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places3
+putgive-land-places4|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places4
+putgive-land-picker|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive picker
+putgive-land-pairs1|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs1
+putgive-land-pairs2|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs2
+putgive-land-pairs3|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs3
+putgive-land-pairs4|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs4
+putgive-land-pairs5|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs5
+putgive-land-pairs6|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs6
+putgive-land-pairs7|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pairs7
+putgive-land-safety1|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive safety 1
+putgive-land-safety2|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive safety 2
+putgive-port-put|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive put
+putgive-port-drop|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive drop
+putgive-port-give|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive give
+putgive-port-cancel|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive cancel
+putgive-port-reload|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive reload
+putgive-port-typed|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive typed
+putgive-port-pip|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pip
+putgive-port-hat|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive hat
+putgive-port-noplace|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive noplace
+putgive-port-places1|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places1
+putgive-port-places2|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places2
+putgive-port-places3|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places3
+putgive-port-places4|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places4
+putgive-port-picker|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive picker
+putgive-port-pairs1|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs1
+putgive-port-pairs2|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs2
+putgive-port-pairs3|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs3
+putgive-port-pairs4|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs4
+putgive-port-pairs5|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs5
+putgive-port-pairs6|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs6
+putgive-port-pairs7|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pairs7
+putgive-port-safety3|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive safety 3
+putgive-port-safety4|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive safety 4
+putgive-phone-put|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive put
+putgive-phone-drop|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive drop
+putgive-phone-give|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive give
+putgive-phone-cancel|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive cancel
+putgive-phone-reload|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive reload
+putgive-phone-typed|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive typed
+putgive-phone-pip|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pip
+putgive-phone-hat|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive hat
+putgive-phone-noplace|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive noplace
+putgive-phone-places1|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places1
+putgive-phone-places2|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places2
+putgive-phone-places3|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places3
+putgive-phone-places4|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places4
+putgive-phone-picker|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive picker
+putgive-phone-pairs1|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs1
+putgive-phone-pairs2|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs2
+putgive-phone-pairs3|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs3
+putgive-phone-pairs4|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs4
+putgive-phone-pairs5|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs5
+putgive-phone-pairs6|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs6
+putgive-phone-pairs7|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pairs7
+putgive-phone-safety5|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive safety 5
+putgive-phone-safety6|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive safety 6

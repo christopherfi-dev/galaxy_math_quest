@@ -1,4 +1,4 @@
-"""The five faults from Codex's room audit of 26 December, by touch. audit.py PORT DEV OUT sum|bag|menu|dock|shield|tunnel|store|pip|wrong"""
+"""The five faults from Codex's room audit of 26 December, by touch. audit.py PORT DEV OUT sum|typing|bag|menu|dock|shield|tunnel|store|shelf|pip|wrong"""
 import sys,json,re; sys.path.insert(0,sys.path[0]); from kit import *
 port,dev,out,part=int(sys.argv[1]),*sys.argv[2:5]
 bad=[]
@@ -28,7 +28,7 @@ def bag(g,k,how='use'):
 told=lambda g:g.text() or g.ev("document.getElementById('log').innerText.trim()")
 tray=lambda g:g.ev("document.body.dataset.tray||''")
 
-def sums(g):
+def firefly(g):
     line=lambda:re.sub(r'\s+',' ',g.p.locator('.sr .sr-equation').inner_text()).strip()
     said=lambda:g.p.locator('.sr .sr-feedback').inner_text().strip()
     key=lambda *k:[(g.p.locator('.sr').get_by_role('button',name=n,exact=True).first.tap(),g.w(120)) for n in k]
@@ -39,6 +39,10 @@ def sums(g):
             if g.p.locator('.sr .sr-equation').count(): return
             g.spot('rescue_monitor'); g.w(400)
             if 'Continue repair' in g.buttons(): g.choose('Continue repair'); g.w(500)
+    return line,said,key,start,show
+
+def sums(g):
+    line,said,key,start,show=firefly(g)
     for left,full in [(60,95),(55,85),(65,85),(50,85),(65,95),(55,75)]:
         gap=full-left; start(left,full); want(line()==f'{left} + ? = {full}',f'{left} to {full} asks',line())
         for n in (gap-10,gap+5):
@@ -47,8 +51,32 @@ def sums(g):
             if (left,full)==(65,95) and n<gap:
                 g.shot('sum'); again(g); show(); want(line()==f'65 + {n} = {65+n}','  still true after closing the game',line())
                 key('Help'); key('Back to repair'); want(line()==f'65 + {n} = {65+n}','  still true after Help',line())
-        key(str(gap)[0]); want(line()==f'{left} + {str(gap)[0]} = {full}','  the next key asks again',line())
+        key(str(gap)[0]); want(line()==f'{left} + {str(gap)[0]} = ?','  the next key asks again',line())
         key(str(gap)[1],'Get energy'); g.w(300); want(g.ev("rehearsal.story.shuttleRepair.phase")=='share',f'  {gap} is right')
+
+def typing(g):
+    """The sum never says something false, at any key. The goal stays in the question and beside the bar."""
+    line,said,key,start,show=firefly(g); BACK='Delete a digit'
+    spots=lambda:g.ev("[...document.querySelectorAll('.sr .sr-equation output,.sr .sr-equation .sr-makes')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.width].map(Math.round)})")
+    goal=lambda full:str(full) in g.p.locator('.sr .sr-context').inner_text() and f'Full {full}' in re.sub(r'\s+',' ',g.ev("document.querySelector('.sr').textContent"))
+    def is_(now,name): want(line()==now and goal(full),name,line())
+    for left,full in [(60,95),(55,85),(65,85),(50,85),(65,95),(55,75)]:
+        right=full-left; a,b=str(right); start(left,full); ask=f'{left} + ? = {full}'; at=spots()
+        is_(ask,f'{left} to {full}: nothing typed asks'); key('Get energy'); is_(ask,'  Get energy with nothing typed still asks')
+        key(a); is_(f'{left} + {a} = ?','  one digit'); key(b); is_(f'{left} + {right} = ?','  the right number is not given away'); want(said()=='','  and nothing is said yet',said())
+        key(BACK); is_(f'{left} + {a} = ?','  one digit deleted'); key(BACK); is_(ask,'  both deleted'); key(a,b,'Clear'); is_(ask,'  Clear')
+        key('9','9'); is_(f'{left} + 99 = ?','  a big number'); want(spots()==at,'  nothing moves sideways',(at,spots()))
+        key('Get energy'); is_(f'{left} + 99 = {left+99}','  sent: what it really makes'); want(spots()==at,'  still nothing moves',(at,spots()))
+        key(BACK); is_(f'{left} + 9 = ?','  deleting a digit after a miss'); key('Get energy'); is_(f'{left} + 9 = {left+9}','  sent again'); key('Clear'); is_(ask,'  Clear after a miss')
+        if (left,full)!=(65,95): continue
+        key('2','0'); g.shot('typing'); again(g); show(); is_('65 + 20 = ?','  typed, then closed and opened'); key('Help','Back to repair'); is_('65 + 20 = ?','  typed, then Help')
+        g.close(); go(g,'mess'); go(g,'dock'); show(); is_('65 + 20 = ?','  typed, then away and back')
+        g.ev("()=>{window.spoke=[];speechSynthesis.speak=u=>spoke.push(u.text)}"); hear=lambda:(g.p.locator('.sr').get_by_role('button',name=re.compile('Read|Listen')).first.tap(),g.w(200),g.ev("spoke.at(-1)||''"))[2]
+        said_=hear(); want('You entered 20 units' in said_ and '95' in said_ and '85' not in said_,'  read aloud while typing',said_)
+        key('Get energy'); said_=hear(); want('That makes 85.' in said_,'  read aloud after sending',said_); g.shot('typing-sent')
+        key('Help'); g.shot('typing-help'); key('Back to repair'); g.close(); go(g,'mess'); go(g,'dock'); show(); is_('65 + 20 = 85','  sent, then away and back')
+        key('Clear','3','0','Get energy'); g.w(300); want(g.ev("rehearsal.story.shuttleRepair.phase")=='share','  30 is right')
+        want('65 + 30 = ?' not in g.ev("document.querySelector('.sr').innerText"),'  no unfinished sum is left')
 
 def bags(g):
     row=lambda:g.ev("[...document.querySelectorAll('#bag .word')].map(b=>b.textContent)")
@@ -96,7 +124,41 @@ def floors(g,r):
         if (x,y)==(220,65): g.shot('floor-'+r)
         want(door(a,b) or edge(b)-1<=a<=2001-edge(b) and b<=915,f'{r}: tap {x},{y}',(round(a),round(b),t[:40]))
     # Boots an older save left on the wall come back onto the floor.
-    g.ev("([k])=>{Object.assign(S.tally,{room:k,x:300,y:470,layout:14});save()}",['ks_'+r]); again(g); a,b,l=g.ev("[S.tally.x,S.tally.y,S.tally.layout]"); want(l==15 and a>=edge(b),r+': an older save steps off the wall',(a,b,l))
+    g.ev("([k])=>{Object.assign(S.tally,{room:k,x:300,y:470,layout:14});save()}",['ks_'+r]); again(g); a,b,l=g.ev("[S.tally.x,S.tally.y,S.tally.layout]"); want(l==16 and a>=edge(b),r+': an older save steps off the wall',(a,b,l))
+
+def shelf(g):
+    """The Crawl Tunnel's work shelf. Wherever the cadet stops, no shelf leg shows between their boots."""
+    at=lambda:g.ev("[S.tally.x,S.tally.y]"); T='ks_tunnel'
+    go(g,'tunnel',carry('bird'),(1000,740)); art=g.ev("rehearsal.world.rooms.ks_tunnel.furniture"); print('    footprint',art)
+    # The shelf is low enough to sit on: under half the cadet's height beside it. The hose is narrower than the shelf.
+    tall=g.ev("rehearsal.engine.depthH(rehearsal.world.rooms.ks_tunnel,540)"); sw,sh,hw=g.ev("()=>{const e=k=>document.querySelector(`[data-prop=${k}]`).style;return [parseFloat(e('shelf').width),parseFloat(e('shelf').height),parseFloat(e('pipe').width)]}")
+    want(sh<tall/2 and hw<sw<tall,'the shelf is low enough to sit on and the hose fits on it',(tall,sw,sh,hw))
+    # The painted feet of the front legs, from the picture: left, right and bottom.
+    legs=[(1266,1275,487),(1385,1394,487)]
+    # Clear means the leg is higher than the boots, or outside the cadet's hands.
+    clear=lambda x,y:all(y-46>=foot or x+42<=l or x-42>=r for l,r,foot in legs)
+    pts=g.ev("()=>{const r=rehearsal.world.rooms.ks_tunnel,a=[];for(let y=470;y<700;y+=3)for(let x=1050;x<1750;x+=5)if(rehearsal.engine.walkable(r,x,y))a.push([x,y]);return a}")
+    want(len(pts)>1000 and not [p for p in pts if not clear(*p)],'nowhere to stand shows a leg between the boots',[p for p in pts if not clear(*p)][:6])
+    dead=g.ev("a=>{const r=rehearsal.world.rooms.ks_tunnel;return a.filter((p,i)=>i%9===0&&!rehearsal.engine.findPath(r,p,[r.start.x,r.start.y]))}",pts); want(not dead,'the cadet can walk away from all of it',dead[:6])
+    for i,x in enumerate((1170,1215,1245,1330,1385,1415,1445,1480)):
+        g.ev("([x])=>{S.tally.x=x>1500?1500:x;S.tally.y=740;save()}",[x]); again(g); g.tapxy(x,505); a=at(); t=g.text() or g.pic(); g.close(); want(clear(*a) and a[1]<700,f'up to the shelf at {x}',[round(v) for v in a]+[t[:30]])
+        if i in (2,5): g.shot(f'shelf-{i}')
+    for x,y in ((1600,620),(1130,520),(1500,560),(1180,500),(1420,560)): g.tapxy(x,y); a=at(); g.close(); want(clear(*a),f'round it, by {x},{y}',[round(v) for v in a])
+    go(g,'tunnel',{},(1000,740)); g.spot('pipe'); want('A coil of hose.' in told(g),'the hose answers',told(g)); g.shot('shelf-hose'); g.close(); a=at(); want(clear(*a),'  and the cadet stands clear',a)
+    g.spot('shelf'); want('low enough to sit on' in told(g),'the shelf answers',told(g)); g.close()
+    for d in g.ev("rehearsal.world.rooms.ks_tunnel.spots.filter(s=>s.exit).map(s=>[s.id,s.exit.to])"):
+        go(g,'tunnel',{'loose':True},(1480,560)); g.spot(d[0])
+        if 'Follow the tracks' in g.buttons(): g.choose('Follow the tracks')
+        g.settle(); g.w(600); g.close()
+        want(g.ev("S.tally.room")==d[1],f'from the shelf through {d[0]}',g.ev("S.tally.room"))
+    # Boots that an older save left among the legs come out in front. So would a dropped thing.
+    lost=g.ev("""()=>{const r=rehearsal.world.rooms.ks_tunnel,w=rehearsal.engine.walkable,bad=[];
+      for(let l=1;l<16;l++)for(let y=440;y<1000;y+=7)for(let x=0;x<2000;x+=11){
+        const f=r.formerFloor.find(({from,box:[a,b,c,d]})=>from===l&&x>=a&&x<=c&&y>=b&&y<=d);
+        if(f&&!(w(r,...f.feet)&&w(r,...f.drop)))bad.push([l,x,y])}return bad}"""); want(not lost,'from every older layout, each step out ends on the floor',lost[:6])
+    for l,x,y in ((14,1205,500),(14,1480,505),(15,1155,500),(15,1205,500),(15,1331,505),(15,1480,505),(15,1500,520)):
+        g.ev("([x,y,l])=>{Object.assign(S.tally,{room:'ks_tunnel',x,y,layout:l});rehearsal.story.room='tunnel';kisTab.store('kis-fg-story-01',JSON.stringify(rehearsal.story));save()}",[x,y,l]); again(g); a=at()
+        want(g.ev("[S.tally.room,S.tally.layout]")==[T,16] and clear(*a) and a[1]<600,f'a save from layout {l} at {x},{y} steps out',a)
 
 def pips(g):
     have=lambda:g.ev("rehearsal.story.pocket.includes('pippass')")
@@ -118,6 +180,6 @@ def wrongs(g):
 with sync_playwright() as pw:
     g=Play(pw,dev,out,port=port); g.close()
     if part in ('dock','shield','tunnel','store'): floors(g,part)
-    else: {'sum':sums,'bag':bags,'menu':menus,'pip':pips,'wrong':wrongs}[part](g)
+    else: {'sum':sums,'typing':typing,'shelf':shelf,'bag':bags,'menu':menus,'pip':pips,'wrong':wrongs}[part](g)
     want(not g.errors,'no errors',g.errors)
 print('FAILED '+', '.join(bad) if bad else 'PASS'); sys.exit(bool(bad))

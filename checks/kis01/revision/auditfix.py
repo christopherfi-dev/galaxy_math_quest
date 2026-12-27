@@ -86,12 +86,14 @@ def apply(html: str) -> str:
         assert html.count(old) == times, (html.count(old), old[:90])
         html = html.replace(old, new)
 
-    # 1. After a wrong try the Firefly sum still ended in the goal, so it said 65 + 20 = 95. It now ends in what the child's
-    # number really makes. The goal stays in the question and beside the bar. The next key brings the question back.
+    # 1. The Firefly sum always ended in the goal, so it said 65 + 20 = 95. Before a child types it asks 65 + ? = 95. While they
+    # type it says 65 + 20 = ?. After Get energy it ends in what their number really makes, 85. The goal stays in the question
+    # and beside the bar. The space for the answer never changes, so the sum doesn't move while a child reads it.
+    patch("#closeLook .sr output{display:inline-block;", "#closeLook .sr .sr-makes{display:inline-block;min-width:3ch}\n#closeLook .sr output{display:inline-block;")
     patch("= ${full}`:'+ <output aria-label=\"Units to add\">", "= <span class=\"sr-makes\">${full}</span>`:'+ <output aria-label=\"Units to add\">")
     patch("   const out=$('output');\n   if(out)out.textContent=state.digits||'?';\n }\n function type(k){\n   stop();R.key(state,k)",
           "   const out=$('output');\n   if(out)out.textContent=state.digits||'?';\n   const makes=$('.sr-makes');\n"
-          "   if(makes)makes.textContent=state.notice&&state.digits?left+Number(state.digits):full;\n }\n function type(k){\n   stop();R.key(state,k)")
+          "   if(makes)makes.textContent=!state.digits?full:state.notice?left+Number(state.digits):'?';\n }\n function type(k){\n   stop();R.key(state,k)")
 
     # 2. Actions said the Bag was empty. It was reading the Tally Station bag.
     patch("   invAll=heldRows;\n", BAG)
