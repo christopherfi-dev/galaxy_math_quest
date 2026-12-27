@@ -10,13 +10,14 @@
 // Tunnel. The floor works everywhere.
 const FLAT={
  dock:[
-  ...[['supply_a',660],['supply_b',764]].map(([id,x])=>({id,name:'crate',spot:id,z:458,size:1,slots:[[x,285]],
+  // A tap on the lower crate of a stack means the stack, so the thing goes on top.
+  ...[['supply_a','supply_c',660],['supply_b','supply_d',764]].map(([id,under,x])=>({id,name:'crate',spot:id,under,box:[x-52,274,x+52,456],z:458,size:1,slots:[[x,285]],
     full:()=>id==='supply_a'?!s.taken.cap:!!S.kisSample})),
   ...['first','supply_e','supply_f','supply_g'].map(id=>({id,name:'crate',z:957,size:1.25,
     get spot(){return id!=='first'?id:s.moved?'pushed':'dock_tunnel'},get slots(){const [l,t,r]=roomSpot(plan,'dock',this.spot).box;return [[(l+r)/2,t+9]]}}))
  ],
  mess:[{id:'counter',name:'counter',box:[650,350,1340,464],but:[1045,366,1152,458],stand:[925,560],face:'back',z:466,size:.9,slots:[[843,358],[994,362]]},
-  {id:'table',name:'table',box:[1430,745,1562,800],stand:[1290,821],face:'right',z:908,size:.9,slots:[[1452,776],[1540,776]]}],
+  {id:'table',name:'table',box:[1370,686,1630,912],stand:[1290,821],face:'right',z:908,size:.9,slots:[[1452,776],[1540,776]]}],
  survey:[{id:'counter',name:'counter',box:[666,346,1200,456],stand:[1130,548],face:'back',z:451,size:1,slots:[[1110,366],[1168,366],[697,366]]}],
  launch:[{id:'counter',name:'counter',box:[498,346,743,456],stand:[728,548],face:'back',z:447,size:1,slots:[[705,366]]}],
  engine:[{id:'bench',name:'bench',box:[925,352,1115,480],stand:[1010,570],face:'back',z:492,size:.8,slots:[[1093,382],[946,382]]}],
@@ -52,7 +53,17 @@ function flatAt(x,y){
  const inside=([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b;
  return (FLAT[mouth()]||[]).find(q=>inside(q.box||roomSpot(plan,mouth(),q.spot).box)&&!(q.but&&inside(q.but)));
 }
-const standBy=q=>{const p=q.spot&&roomSpot(plan,mouth(),q.spot);return p?[p.stand,p.face]:[q.stand,q.face]};
+// Stand beside the thing, so the cadet never hides what the child has just put there.
+function standBy(q,slot){
+ const p=q.spot&&roomSpot(plan,mouth(),q.spot),face=p?p.face:q.face,r=room();
+ let [x,y]=p?p.stand:q.stand;
+ const at=q.slots[slot],h=host.engine.depthH(r,y);
+ if(at&&at[1]<y&&at[1]>y-h&&Math.abs(at[0]-x)<h*.34){
+   const step=Math.round(h*.45),sides=[at[0]-step,at[0]+step].sort((a,b)=>Math.abs(a-x)-Math.abs(b-x));
+   x=sides.find(a=>canReach(r,a,y))??x;
+ }
+ return [[x,y],face];
+}
 const spotAt=(x,y)=>room().spots.find(p=>(!p.when||p.when(host.world.state))&&(!p.hit||p.hit(x,y))&&
   x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]);
 function tapPoint(ev){
@@ -167,9 +178,10 @@ function setDown(k,at){
  if(done){Object.assign(s.placed.at(-1),at);save();refresh();drawBag();drawStatus()}
  return done;
 }
+const freeSlot=q=>q.slots.findIndex((_,i)=>!leftThings().some(p=>p.on===q.id&&p.slot===i));
 function putOn(k,q){
  if(k==='key')return tSay('Keep that in your bag.');
- const slot=q.slots.findIndex((_,i)=>!leftThings().some(p=>p.on===q.id&&p.slot===i));
+ const slot=freeSlot(q);
  if(slot<0||q.full?.())return tSay('That place is already in use.');
  const [x,y]=q.slots[slot];
  if(setDown(k,{x,y,on:q.id,slot}))tSay('You put '+the(k)+' on the '+q.name+'.');
@@ -190,7 +202,7 @@ function pickUp(p){
 }
 function besideLeft(p){
  const q=flatPlace(p);
- return q?standBy(q):[[p.x,p.y],null];
+ return q?standBy(q,p.slot):[[p.x,p.y],null];
 }
 const fetchLeft=p=>{clearPick();walkOver(...besideLeft(p),()=>pickUp(p))};
 function askLeft(p){
@@ -232,7 +244,7 @@ function carryTo(p,q){
  const k=selected,how=doing;
  // Bea stands behind her counter. Putting something in front of her is for the counter.
  if(p&&pairs(k,p.id)&&!(q&&how==='put'&&FRIENDS[p.id]))return host.select(p);
- if(q&&how==='put')return walkOver(...standBy(q),()=>{clearPick();putOn(k,q)});
+ if(q&&how==='put')return walkOver(...standBy(q,freeSlot(q)),()=>{clearPick();putOn(k,q)});
  if(p?.exit&&how!=='use')return walkOver(p.stand,p.face,()=>declined(k,how));
  if(p)host.select(p);
 }
@@ -256,8 +268,10 @@ function carryTap(ev){
 
 // Typed: put the paper bird on the crate, drop it, give it to Sam, pick it up.
 function carryWords(text){
- const named=(k,w)=>{const t=title(k).toLowerCase();return t===w||k===w||t.split(' ').at(-1)===w||t.replace(/^\S+’s /,'')===w};
- const some=(list,w)=>{const exact=list.filter(k=>title(k).toLowerCase()===w);return exact.length?exact:list.filter(k=>named(k,w))};
+ // A doubled letter doesn't matter: wooly hat, buton.
+ const plain=w=>w.replace(/(.)\1+/g,'$1');
+ const named=(k,w)=>{const t=plain(title(k).toLowerCase());w=plain(w);return t===w||plain(k)===w||t.split(' ').at(-1)===w||t.replace(/^\S+’s /,'')===w};
+ const some=(list,w)=>{const exact=list.filter(k=>plain(title(k).toLowerCase())===plain(w));return exact.length?exact:list.filter(k=>named(k,w))};
  const choose=(list,act)=>list.length===1?act(list[0]):tSay('Which one?',[...list.map(k=>[title(k),()=>act(k)]),['Cancel',clearPick]]);
  text=text.replace(/'/g,'’');
  let m=text.match(/^(?:pick up|take|get|grab) (?:the |my )?(.+?)(?: back)?$/);
@@ -297,7 +311,7 @@ function carryWords(text){
    if(person)return person();
    const places=(FLAT[mouth()]||[]).filter(q=>q.name===where);
    const spots=room().spots.filter(p=>(!p.when||p.when(host.world.state))&&[p.name.toLowerCase(),...(p.words||[])].includes(where));
-   const flat=p=>(FLAT[mouth()]||[]).find(q=>q.spot===p.id);
+   const flat=p=>(FLAT[mouth()]||[]).find(q=>q.spot===p.id||q.under===p.id);
    if(verb==='put'&&places.length===1)return carryTo(null,places[0]);
    if(spots.length===1)return carryTo(spots[0],flat(spots[0]));
    tSay(places.length>1?'Which crate? Tap the one you mean.':'Which thing? Tap it in the room.');

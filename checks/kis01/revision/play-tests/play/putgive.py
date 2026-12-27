@@ -1,5 +1,5 @@
 """Put, Give, Use and Drop, by touch, as Tally Station does them.
-putgive.py PORT DEV OUT put|drop|give|cancel|reload|pairs1..7|hat|places1..4|noplace|picker|typed|pip|safety [SEED]"""
+putgive.py PORT DEV OUT put|drop|give|cancel|reload|pairs1..7|hat|places1..4|noplace|edges|picker|typed|pip|safety [SEED]"""
 import sys,json,random; sys.path.insert(0,sys.path[0]); from kit import *
 port,dev,out,part=int(sys.argv[1]),*sys.argv[2:5]; seed=int(sys.argv[5]) if len(sys.argv)>5 else 1
 bad=[]
@@ -181,12 +181,26 @@ def self_(g):
     want(seen[0]==seen[1]==seen[2]!='','the woolly hat on the cadet',seen)
 
 FLAT={'dock':[(764,330),(407,900),(547,900),(687,900),(827,900)],'mess':[(700,440),(900,440),(1448,770),(1545,770)],'survey':[(690,430)]*3,'launch':[(690,430)],'engine':[(945,440),(1055,440)],'shield':[(1250,460)],'club':[(905,440),(1095,440)]}
+def inview(g,k):
+    """The cadet stands beside what was just put down, never in front of it."""
+    x,y,_=drawn(g).get(k,(0,0,0)); cx,cy,h=g.ev("[S.tally.x,S.tally.y,rehearsal.engine.depthH(rehearsal.world.rooms[rehearsal.world.state.room],S.tally.y)]")
+    return k in drawn(g) and not (abs(x-cx)<h*.34 and cy-h<y<cy)
+def edges(g):
+    """A child taps any part of the furniture: the lower crate, the table leg."""
+    for room,x,y,on in (('dock',660,410,'crate'),('dock',764,410,'crate'),('mess',1500,880,'table'),('mess',1390,760,'table')):
+        go(g,room,['bird','cap'],(1000,700)); choose(g,'put','bird'); g.tapxy(x,y); t=said(g); g.close()
+        want(t==f'You put the paper bird on the {on}.' and inview(g,'bird'),f'{room} at {x},{y}',t); back(g,'bird'); want('bird' in bagged(g) and not once(g),'  and it comes back',bagged(g))
+    go(g,'dock',['pippass','bird'],(1000,700)); g.p.locator('#packBtn').tap(); g.w(350)
+    for k,line in (('pippass','What will you do with Pip’s key card?'),('bird','What will you do with the paper bird?')):
+        g.p.locator(f'[data-inv="kis:{k}"]').first.tap(); g.w(250); want(g.p.locator('#toy .note').first.inner_text()==line,line,g.p.locator('#toy .note').first.inner_text())
+    g.shot('bag-line')
 def places(g,rooms,none=()):
     for room,pts in ((r,FLAT[r]) for r in rooms):
         things=[k for k in ALL if k not in ('key','cap','copy','card','chart','wrench','magnet','pippass','keepsake','mustard')][:len(pts)+1]
         go(g,room,things,(1000,700)); names=[]
         for k,(x,y) in zip(things,pts):
             choose(g,'put',k); g.tapxy(x,y); names.append(said(g)); g.close()
+            if not inview(g,k): want(False,f'  the cadet hides the {k}',drawn(g))
         d=drawn(g); want(len(d)==len(pts) and all(n.startswith('You put ') for n in names),f'{room}: {len(pts)} flat places',names if len(d)!=len(pts) else names[0])
         k=things[len(pts)]; choose(g,'put',k); g.tapxy(*pts[-1]); want(said(g)=='That place is already in use.' and k in bagged(g),'  then it is full',said(g)); g.close(); g.tapxy(1000,700); g.close(); g.shot('places-'+room)
         # With every place full, each door, task and person still answers its own tap.
@@ -230,7 +244,7 @@ def typed(g):
             g.p.locator('#writeBtn').tap(); g.w(300)
         g.p.fill('#cmd',t); g.p.press('#cmd','Enter'); g.w(500); g.settle(); t=told(g); g.close(); return t
     go(g,'mess',['bird','ball','card','pippass','key','cap'],(1000,800))
-    for t,line in (('put the paper bird on the counter','You put the paper bird on the counter.'),('pick up the paper bird','You take the paper bird back. It goes in your bag.'),('drop ball','You put the blue ball down. Tap it to pick it up again.'),('look at the blue ball','You left the blue ball here.'),('take the blue ball','You take the blue ball back. It goes in your bag.'),
+    for t,line in (('put the paper bird on the counter','You put the paper bird on the counter.'),('pick up the paper bird','You take the paper bird back. It goes in your bag.'),('put the wooly hat on the table','You put the woolly hat on the table.'),('take the wooly hat','You take the woolly hat back. It goes in your bag.'),('drop ball','You put the blue ball down. Tap it to pick it up again.'),('look at the blue ball','You left the blue ball here.'),('take the blue ball','You take the blue ball back. It goes in your bag.'),
         ('put bird on table','You put the paper bird on the table.'),('pick up bird','You take the paper bird back. It goes in your bag.'),('put the bird on the floor','You put the paper bird down. Tap it to pick it up again.'),('get bird','You take the paper bird back. It goes in your bag.'),('put down the woolly hat','You put the woolly hat down. Tap it to pick it up again.'),('pick up the hat','You take the woolly hat back. It goes in your bag.'),
         ('drop the steel key','Keep that in your bag.'),('give the paper bird to Lou',THANKS),('give Lou the blue ball',THANKS),('give bird to bea',THANKS),('drop the spoon','Check your bag. You don’t have that item.'),('put bird on the fridge',NOPLACE.format('the paper bird'))):
         r=say(t); want(r.endswith(line),t,r)
@@ -281,7 +295,7 @@ with sync_playwright() as pw:
     g=Play(pw,dev,out,port=port); g.close()
     try: {'put':puts,'drop':drops,'give':gives,'cancel':cancels,'reload':reloads,**{f'pairs{n+1}':lambda g,n=n:pair(g,PAIR[n*3:n*3+3]) for n in range(7)},'hat':self_,
      'places1':lambda g:places(g,['dock']),'places2':lambda g:places(g,['mess','launch']),'places3':lambda g:places(g,['survey','engine']),'places4':lambda g:places(g,['shield','club']),
-     'noplace':lambda g:places(g,[],(('weapons',None),('nav',None),('power',None),('store','chest'),('tunnel','pipe'))),'picker':picker,'typed':typed,'pip':pips,'safety':safety}[part](g)
+     'noplace':lambda g:places(g,[],(('weapons',None),('nav',None),('power',None),('store','chest'),('tunnel','pipe'))),'picker':picker,'typed':typed,'edges':edges,'pip':pips,'safety':safety}[part](g)
     except Exception: g.shot('stopped-'+part); print('    page errors:',g.errors); raise
     want(not g.errors,'no errors',g.errors)
 print('FAILED '+', '.join(bad) if bad else 'PASS'); sys.exit(bool(bad))

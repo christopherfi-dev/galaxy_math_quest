@@ -27,6 +27,10 @@ def apply(html: str) -> str:
     patch("use:()=>aimTool(k),...pairActions(k)\n",
           "use:()=>aimTool(k),...pairActions(k),\n   put:()=>aimTool(k,'put'),drop:()=>dropHere(k),give:host&&people().length?()=>giveFromBag(k):null\n")
 
+    # Pip’s key card, not “the pip’s key card”.
+    patch("`What will you do with the ${pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?`",
+          "`What will you do with ${/^[A-Z]\\w*’s /.test(pick.name) ? pick.name : 'the ' + pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?`")
+
     # Actions, then Put, Give or Use. It used to open the Bag and forget what the child wanted to do.
     patch("      delete document.body.dataset.tray;\n      $('acts').textContent='Actions ▾';\n      clearPick();invOpen();return;\n",
           "      delete document.body.dataset.tray;\n      $('acts').textContent='Actions ▾';\n      scene.pickFor(b.dataset.v);return;\n")

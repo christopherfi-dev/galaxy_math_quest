@@ -223,6 +223,7 @@ putgive-land-typed|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive t
 putgive-land-pip|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive pip
 putgive-land-hat|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive hat
 putgive-land-noplace|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive noplace
+putgive-land-edges|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive edges
 putgive-land-places1|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places1
 putgive-land-places2|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places2
 putgive-land-places3|@PY@ -B @WORK@/play/putgive.py 3202 land @WORK@/out/putgive places3
@@ -246,6 +247,7 @@ putgive-port-typed|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive t
 putgive-port-pip|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive pip
 putgive-port-hat|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive hat
 putgive-port-noplace|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive noplace
+putgive-port-edges|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive edges
 putgive-port-places1|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places1
 putgive-port-places2|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places2
 putgive-port-places3|@PY@ -B @WORK@/play/putgive.py 3202 port @WORK@/out/putgive places3
@@ -269,6 +271,7 @@ putgive-phone-typed|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive
 putgive-phone-pip|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive pip
 putgive-phone-hat|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive hat
 putgive-phone-noplace|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive noplace
+putgive-phone-edges|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive edges
 putgive-phone-places1|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places1
 putgive-phone-places2|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places2
 putgive-phone-places3|@PY@ -B @WORK@/play/putgive.py 3202 phone @WORK@/out/putgive places3
