@@ -22,7 +22,7 @@ body.onCase:has(#stageview:not([hidden])>.invpic) .console{grid-template-rows:mi
 body.onCase #stageview:has(>.invpic){padding-bottom:4px}
 body.onCase #stageview>.invpic{gap:6px}
 @media(max-width:599px) and (orientation:portrait){
- body.onCase:has(#stageview:not([hidden])>.invpic) .console{height:calc(100dvh - 60px)!important}
+ body.onCase:has(#stageview:not([hidden])>.invpic) .console{height:calc(100dvh - 76px)!important}
 }
 """
 
@@ -77,7 +77,7 @@ def apply(html: str) -> str:
   const sv = $('stageview'); sv.innerHTML = `<div class="invpic">""")
     patch("  $('leave').onclick = () => closeToy(); }\nfunction mark()", "  $('leave').onclick = () => ask?.skip ? invOpen(ask.skip) : closeToy(); }\nfunction mark()")
     # More things to a page, so fewer hide on the next one, and page buttons that say where they go.
-    patch("function invPer() { return window.innerWidth < 600 ? 4 : 6; }", "function invPer() { return window.innerWidth < 600 ? 4 : 9; }")
+    patch("function invPer() { return window.innerWidth < 600 ? 4 : 6; }", "function invPer() { const w = window.innerWidth, h = window.innerHeight; return h < 720 && (w < 600 || h < 500) ? 3 : w < 600 ? 4 : 9; }")
     patch("""<button class="btn quiet" type="button" data-ipg="-1"${page ? '' : ' disabled'}>Back</button><span class="note">Page ${page + 1} of ${pages}</span><button class="btn quiet" type="button" data-ipg="1"${page < pages - 1 ? '' : ' disabled'}>Next</button>""",
           """${page ? `<button class="btn quiet" type="button" data-ipg="-1">◀ Page ${page}</button>` : ''}<span class="note">Page ${page + 1} of ${pages}</span>${page < pages - 1 ? `<button class="btn quiet" type="button" data-ipg="1">Page ${page + 2} ▶</button>` : ''}""")
     patch("#toy .stationActions .btn{min-height:46px}\n", "#toy .stationActions .btn{min-height:46px}\n" + CSS)
