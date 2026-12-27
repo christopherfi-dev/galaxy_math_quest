@@ -1,6 +1,6 @@
 # KIS Station · Finish the rooms
 
-**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was `12738fc1` (`Station.html` is `32e0c855a778…`). It isn't published. Marc's link still has `ccb604cb`. Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
+**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was `aaf98146` (`Station.html` is `99663c7ddc0f…`). It isn't published. Marc's link still has `ccb604cb`. Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). All are now in the game.
 

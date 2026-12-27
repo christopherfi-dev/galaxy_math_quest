@@ -2,7 +2,7 @@
 
 ## Open KIS problems
 
-**27 December 2026 · Repairs after the recheck · waiting for Codex** · [Changes, pictures and checks](../kis01/archive/2026-12-27-repairs/README.md) · game commit `12738fc1`, `Station.html` `32e0c855a778…`, save layout 16. Finding 1 while typing, giving and using things (Marc's new way, in place of Tally's Put and Give), and the Crawl Tunnel shelf leg. A list of older faults is in the same record. Not published.
+**27 December 2026 · Repairs after the recheck · waiting for Codex** · [Changes, pictures and checks](../kis01/archive/2026-12-27-repairs/README.md) · game commit `aaf98146`, `Station.html` `99663c7ddc0f…`, save layout 16. Finding 1 while typing, giving and using things (Marc's new way, in place of Tally's Put and Give), and the Crawl Tunnel shelf leg. A list of older faults is in the same record. Not published.
 
 **26 December 2026 · [Independent recheck with pictures and retries](../kis01/archive/2026-12-26-codex-recheck/README.md)** · Game `ccb604cb`, Pages `70144916`. Findings 2–5 passed. Finding 1 passed after submission and remains open while typing. No release decision.
 

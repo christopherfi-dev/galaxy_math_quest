@@ -30,7 +30,7 @@ He was shown the steps below with a picture and said “Ok. That works”. Code:
 | Child does | What happens |
 |---|---|
 | Chooses Give, then touches a wall or a table | “Tap the person you want to give it to.” Give keeps waiting |
-| Chooses Use, then touches something it doesn't fit | “That doesn’t work here. You keep it in your bag.” Use is finished |
+| Chooses Use, then touches something it doesn't fit | “You can’t use that here.” Use is finished |
 | Walks through a door | The choice goes too. The right person may be in another room |
 | Is in a room with nobody in it | The bar says “Find a person” |
 | Chooses Use, then touches a person | It counts as giving |
@@ -67,17 +67,19 @@ Nine AI players tested by touch, without seeing the code. There were three round
 | “No thanks. You keep it.” was still showing under the next thing | Old words go when something new starts |
 | After giving, nobody said who had the thing | The yellow bar says so |
 | “Cancel ×” looked like part of the sentence | It looks like a button |
-| Use kept waiting after it had failed. The floor grille and some screens didn't mention the wrench at all | Use always gets an answer about the thing, then it is finished |
+| Use kept waiting after it had failed. The floor grille and some screens didn't mention the wrench at all | Use gets one answer, “You can’t use that here.”, then it is finished |
 | Join with… was a list of words with two ways out | It uses the pictures in the Bag. **Back** goes to the thing they came from |
 | Third round: on iPad sideways, My ship and My cards covered part of the yellow bar | It fits, with all 22 things, at all three sizes |
 
 Three changes came after the third round: Back, the covered bar, and the Bag's fit on phones. The saved checks cover them. No player has tried them.
 
-**One thing here differs from the steps Marc agreed to.** He was told a wrong tap never ends the choice. That is still true for Give. For Use it confused the players, so one try now finishes it.
+**Marc decided about Use.** The first steps he agreed to kept waiting after any wrong tap. Asked again after the players were confused, he said: “Use shoud not keep waiting after a wrong tap. It should "you can not use that here"”. “You don't keep tapping”. So one try finishes it, with those words. Give still waits for a person.
 
 ## Checks
 
 **All 292 saved checks passed in one run** on game commit `12738fc1`, `Station.html` `32e0c855a778…`. The run took about two hours. [run.sh](../../revision/play-tests/run.sh) repeats it.
+
+**The version to check is one step newer:** `aaf98146`, `Station.html` `99663c7ddc0f…`. Only words changed: Use in the wrong place now says “You can’t use that here.” The 98 checks that use the Bag, the rooms' finds and the shared rules were run again on it, and all 98 passed. The other 194 were not repeated.
 
 | What | Checks |
 |---|---|
@@ -100,7 +102,7 @@ These were there before. Marc said not to widen the work.
 - **Old Store:** the paper bird is wider than the cadet's helmet. The words say one chair leg and the picture shows four.
 - **My ship and My cards:** the red dots go after a reload, even if the child hasn't looked.
 - **Doors have no names.** In the third round all three players guessed a door and got the wrong room. The Map helped.
-- **“That doesn’t work here”** is all the magnet gets on a metal spoon or the fridge. A curious child might expect it to stick.
+- **“You can’t use that here”** is all the magnet gets on a metal spoon or the fridge. A curious child might expect it to stick.
 - **Sam's jokes** about the bird and the ball don't say whether Sam takes them. The yellow bar now does.
 - **The Bag** button opens a screen called Inventory. The striped pencil's words there say “You find a striped pencil”.
 - **Navigation Bay and Dining Hall:** people sometimes stand on top of each other.
@@ -123,12 +125,13 @@ These were there before. Marc said not to widen the work.
 - … has the … now.
 - What will you do with Pip’s key card?
 - Tap the thing you want to give. / Tap the thing you want to use.
+- You can’t use that here. (In place of three older lines: That doesn’t work here. You keep it in your bag. / There’s nothing here that fits the jaws of your wrench. / That didn’t work. You still have it.)
 - Tap the person you want to give it to.
 - There’s no one here. Find someone to give it to.
 - ◀ Page 1 / Page 2 ▶ / Back
 
 From Tally: Your bag is empty. Tap a thing to examine it. / Check your bag. You don’t have that item.
 
-Already in KIS: “No thanks. You keep it.” / That doesn’t work here. You keep it in your bag. / There’s nothing here that fits the jaws of your wrench. / What would you like to join to the …? / Keep that in your bag. / Which one? / Which thing? Tap it in the room.
+Already in KIS: “No thanks. You keep it.” / What would you like to join to the …? / Keep that in your bag. / Which one? / Which thing? Tap it in the room.
 
 </details>

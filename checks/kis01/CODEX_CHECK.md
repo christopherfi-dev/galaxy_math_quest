@@ -16,8 +16,8 @@ python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.
 
 | What | It should be |
 |---|---|
-| Last game change | `12738fc1` |
-| `revision/Station.html` | `32e0c855a778…` |
+| Last game change | `aaf98146` |
+| `revision/Station.html` | `99663c7ddc0f…` |
 | `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
 | Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
 
@@ -29,7 +29,7 @@ Use iPad sideways (1180×745), iPad upright (820×1180) and phone (390×760).
 
 1. **Firefly's sum.** Type 20 at 65 to 95. It should ask **65 + 20 = ?**, then say **85** after Get energy. 95 stays as the goal. Try one digit, three digits, delete, Clear, Help, Read to me, reloading halfway, and a right answer. Is anything on the screen ever false? Is the answer ever given away?
 2. **Giving and using things. This is no longer Tally's way.** Marc chose a new way after your message: “I think that's the one thing with the tally station was not good.” So don't compare this one with Tally. Open the Bag, touch a thing, touch **Give**, **Use** or **Join with…**, then touch the person or the thing. There is no Put and no Drop, on purpose.
-   - Touch every wrong thing: a table, a wall, a screen, the floor, your own cadet, a door. **Give** should say what to do and keep waiting. **Use** should answer about the thing you chose, then finish.
+   - Touch every wrong thing: a table, a wall, a screen, the floor, your own cadet, a door. **Give** should say what to do and keep waiting. **Use** should say “You can’t use that here.” once, then finish. Marc chose that. A few things have their own answer, such as the keypad.
    - Afterwards the yellow bar should say who has the thing. Is it ever wrong?
    - Walk through doors with a choice waiting. Finish it in the next room.
    - Mix up Give and Use. Start from Actions too. Join the magnet and the string.
