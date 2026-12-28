@@ -1,6 +1,6 @@
 """Giving, using and joining things from the Bag, by touch.
 bagflow.py PORT DEV OUT steps|bag|words|people1..3|friends|use|share|doors|cancel|menu|join|old|typed|hat|pairs1..7|every1..4|ways1..6|safety [SEED]"""
-import sys,json,random; sys.path.insert(0,sys.path[0]); from kit import *
+import sys,json,random,re; sys.path.insert(0,sys.path[0]); from kit import *
 port,dev,out,part=int(sys.argv[1]),*sys.argv[2:5]; seed=int(sys.argv[5]) if len(sys.argv)>5 else 1
 bad=[]
 def want(ok,name,got=''):
@@ -162,7 +162,7 @@ def friends(g):
     go(g,'engine',['bird'],(1000,840)); bag(g,'bird','give'); want(aim(g)==hint('give','bird') and not g.text(),'with one person here it still asks who',(aim(g),g.text()))
     want(not once(g),'nothing was lost',once(g))
 
-NEVER=WRENCH='You can’t use that here.'
+NEVER=WRENCH='That didn’t work here.'
 def shares(g):
     """The bar says who has it, however the child gave it: to the person, or to the person's own thing."""
     home=g.ev("Object.keys(rehearsal.world.rooms).find(r=>rehearsal.world.rooms[r].spots.some(p=>p.id==='parcel'))")[3:]
@@ -174,9 +174,12 @@ def shares(g):
     go(g,home,['bird','magnet','mustard'],(1000,840)); bag(g,'mustard','give'); g.spot('parcel'); g.choose('Share'); g.w(300); g.choose('Take'); g.w(300); want(told(g)=='You put the string in your bag.','Leo’s string',told(g)); again(g); want(sorted(bagged(g))==['bird','magnet','string'] and not once(g),'  it is in the Bag, even if the game closes before OK',bagged(g))
     for v in ('give','use'):
         go(g,'engine',['pippass'],open=True); bag(g,'pippass',v); g.spot('tools'); g.choose('Give Pip the key card'); g.w(500); g.close()
-        for _ in range(30):
-            if g.ev("GMQCards.isOpen()"): g.p.get_by_role('button',name='Add to my cards').tap(); g.w(500); g.close(); break
-            g.w(100)
+        # His battle card comes once. Read it slowly, as a child would, and the bar is still there afterwards.
+        if v=='give':
+            for _ in range(80):
+                if g.ev("GMQCards.isOpen()"): break
+                g.w(100)
+            want(g.ev("GMQCards.isOpen()"),'Pip’s battle card comes'); g.w(7500); g.p.get_by_role('button',name='Add to my cards').tap(); g.w(300); g.close()
         want('pippass' not in bagged(g) and after(g)=='Pip has the key card now.',f'{v} the key card, tap the cupboard: the bar says Pip has it',after(g))
 def uses(g):
     go(g,'dock',['wrench','bird'],(1000,760)); bag(g,'wrench','use'); want(aim(g)==hint('use','wrench'),'Use asks where',aim(g)); g.shot('use')
@@ -210,7 +213,7 @@ def doors(g):
 
 def cancels(g):
     def off(why): want(not aim(g) and sorted(bagged(g))==['ball','bird'],why,(aim(g),bagged(g)))
-    def probe(): g.spot('supply_c'); t=said(g); want('use that here' not in t and 'person you' not in t,'  and the next tap is an ordinary one',t[:60]); g.close()
+    def probe(): g.spot('supply_c'); t=said(g); want('work here' not in t and 'person you' not in t,'  and the next tap is an ordinary one',t[:60]); g.close()
     go(g,'dock',['bird','ball'])
     for v in ('give','use'):
         bag(g,'bird',v); cancel(g); off(f'{v}: × cancels'); probe()
@@ -243,6 +246,10 @@ def menu(g):
 
 note=lambda g:g.p.locator('#toy .note').first.inner_text()
 cards=lambda g:g.ev("[...document.querySelectorAll('.invcard')].map(e=>e.dataset.inv.slice(4))")
+def sits(g):
+    """Sit on something that is not a chair: it says what happened."""
+    go(g,'mess',['bird']); verb(g,'sit'); g.tapxy(*box(g,'fridge')); g.w(1200); t=told(g); want(t==NEVER,'Sit on the fridge says what happened, and never “You can’t”',t); g.close()
+
 def joins(g):
     # The string is beside the magnet, so it is there when Join with… opens. No page to turn.
     go(g,'nav',['bird','ball','cap','pencil','spoon','copy','magnet','string']); g.p.locator('#packBtn').tap(); g.w(300); card(g,'magnet'); g.shot('eight'); near=cards(g); g.p.locator('[data-iv="join"]').tap(); g.w(300); g.shot('eight-join')
@@ -302,7 +309,7 @@ def hat(g):
         g.tapxy(*box(g,'bea')); want(told(g)==THANKS and not aim(g) and k in bagged(g),'  until someone answers',told(g)); g.close()
 
 # Every way out of every room. A thing used there goes through with the child, or gets one answer and is finished.
-SHUT=dict(launch_club='unlocked',dock_tunnel='moved',nav_power='loaded',store_grille='passage')
+SHUT=dict(launch_club='unlocked',dock_tunnel='moved',nav_power='loaded',store_grille='passage',survey_grille='passage')
 WAYS=[['dock'],['mess','survey','club'],['launch','engine'],['shield','weapons'],['nav','power'],['store','tunnel']]
 def ways(g,rooms):
     n=0
@@ -314,6 +321,7 @@ def ways(g,rooms):
                 cancel(g) if aim(g) else None; g.ev("r=>rehearsal.engine.place('ks_'+r,1000,840,'down')",room); g.w(150); bag(g,'bird',v); g.spot(id); g.w(700); g.settle(); n+=1; moved=g.ev("S.tally.room")!='ks_'+room; t=told(g); name=f"{room} {id}{'' if id not in SHUT else ' open' if opened else ' shut'}: {v}"
                 if moved: g.close(); want(opened and aim(g).startswith(v.title()+' the paper bird'),name+' goes through too',aim(g)); continue
                 if not opened: want(t==(NEVER if v=='use' else WHO if id=='dock_tunnel' else t),name+' gets its answer',t[:70])
+                if opened and v=='use': want(len(g.buttons())>1 and any(re.match('Go|Climb|Crawl|Follow|Walk|Ride|Open',b) for b in g.buttons()),name+' offers the way through, or belongs in SHUT',(t[:60],g.buttons()))
                 g.close(); want(bool(t) and (aim(g).startswith('Give the paper bird') if v=='give' else not aim(g) and after(g)==still('bird')),name+(' keeps waiting' if v=='give' else ' is finished after Leave'),(t[:50],aim(g))); g.w(300); want(aim(g).startswith('Give')==(v=='give'),'  and it stays that way',aim(g))
     want(n>0 and not once(g),f'{n} tries at ways out',once(g))
 
@@ -364,7 +372,7 @@ def safety(g):
 
 with sync_playwright() as pw:
     g=Play(pw,dev,out,port=port); g.close()
-    try: {'steps':steps,'bag':lambda g:(bagview(g),stays(g) if dev!='phone' else None),'words':words,'people1':lambda g:people(g,(('engine','Pip'),('nav','Sal'))),'people2':lambda g:people(g,(('weapons','Nia'),('shield','Rae'))),'people3':lambda g:people(g,(('power','the lamp keeper'),('mess','Lou'),('dock','Sam'))),'friends':friends,'use':uses,'share':shares,'doors':doors,'cancel':cancels,'menu':menu,'join':joins,'old':olds,'typed':typed,'hat':hat,**{f'pairs{n+1}':lambda g,n=n:pair(g,PAIR[n*3:n*3+3]) for n in range(7)},
+    try: {'steps':steps,'bag':lambda g:(bagview(g),stays(g) if dev!='phone' else None),'words':words,'people1':lambda g:people(g,(('engine','Pip'),('nav','Sal'))),'people2':lambda g:people(g,(('weapons','Nia'),('shield','Rae'))),'people3':lambda g:people(g,(('power','the lamp keeper'),('mess','Lou'),('dock','Sam'))),'friends':friends,'use':uses,'share':shares,'doors':doors,'cancel':cancels,'menu':lambda g:(menu(g),sits(g)),'join':joins,'old':olds,'typed':typed,'hat':hat,**{f'pairs{n+1}':lambda g,n=n:pair(g,PAIR[n*3:n*3+3]) for n in range(7)},
      **{f'every{n+1}':lambda g,n=n:every(g,ROOMS[n]) for n in range(4)},**{f'ways{n+1}':lambda g,n=n:ways(g,WAYS[n]) for n in range(6)},'safety':safety}[part](g)
     except Exception: g.shot('stopped-'+part); print('    page errors:',g.errors); raise
     want(not g.errors,'no errors',g.errors)

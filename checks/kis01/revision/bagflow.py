@@ -142,6 +142,9 @@ def apply(html: str) -> str:
     patch("wrenchReply(p.id):'That doesn’t work here. You keep it in your bag.')", "wrenchReply(p.id):CANT)", 2)
     patch("   'There’s nothing here that fits the jaws of your wrench.';", "   CANT;")
     patch(" say('That didn’t work. You still have it.');\n", " say(CANT);\n")
+    # Marc, 28 December: say what the try did, not “you can't do that!!”
+    patch("return tSay('You can’t do that with the '+s.name+'.');", "return tSay('That didn’t work here.');")
+    patch("return 'You can’t do that here.';", "return 'That didn’t work here.';")
     # Anyone at work takes the thing, has something to say about it, or says no thanks.
     patch("""   if(mouth()==='dock'&&selected&&belongings[selected])return showSam(selected);
    if(selected==='pippass'||(selected&&mouth()==='engine')){

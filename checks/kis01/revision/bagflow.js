@@ -16,7 +16,7 @@ const the=k=>s.tied&&k==='magnet'?'the magnet and string':/^[A-Z]\w*’s /.test(
 const workerName=()=>({dock:'Sam',mess:'Lou',shield:'Rae'})[mouth()]||cast[mouth()]?.name;
 const someoneHere=()=>room().spots.some(p=>FRIENDS[p.id])||host.engine.matesAt().some(m=>m.id==='worker');
 // Marc, 27 December: one tap, then it is finished. “You don't keep tapping.” The yellow bar says the thing is still in the bag.
-const CANT='You can’t use that here.';
+const CANT='That didn’t work here.';
 // Words about the chosen thing always come on a card, even if the child has read them before.
 const sayCard=text=>{tSay(text);if(!READ.open)readShow(text);return true};
 const noThanks=()=>{clearPick();return sayCard('“No thanks. You keep it.”')};
@@ -33,18 +33,24 @@ function begin(k,verb){freshWords();aimTool(k,verb)}
 
 // Afterwards the yellow bar says who has the thing, always in the same place.
 let telling=0;
+const covered=()=>READ.open||modal.open||widget||GMQCards.isOpen()||!!window.document.querySelector('dialog[open]');
 function tellWhere(k,who){
  const mine=++telling;let calm=0;
  const watch=setInterval(()=>{
    if(mine!==telling||selected)return clearInterval(watch);
    if(through&&host.engine.walking){calm=0;return}
-   calm=READ.open||modal.open||widget||host.engine.busy||window.document.querySelector('dialog[open]')?0:calm+1;
+   calm=covered()||host.engine.busy?0:calm+1;
    if(calm<3)return;
    clearInterval(watch);through=null;
    const kept=held(k),name=k==='pippass'&&!kept?'the key card':the(k);
    if(!kept&&!who)return;
    aimBar(kept?name[0].toUpperCase()+name.slice(1)+(name.endsWith('and string')?' are':' is')+' still in your bag.':who+' has '+name+' now.');
-   setTimeout(()=>{if(mine===telling&&!selected)clearPick()},6000);
+   // Six seconds in view. A battle card can open on top, and a child may take a while to read it.
+   let seen=0;
+   const fade=setInterval(()=>{
+     if(mine!==telling||selected)return clearInterval(fade);
+     if(!covered()&&++seen>66){clearInterval(fade);clearPick()}
+   },90);
  },90);
 }
 
@@ -90,7 +96,7 @@ function carryTap(ev,self){
 }
 // Until it opens, a way out is only a thing in the room, so Use gets its one answer there. The first floor crate is like every other
 // crate until it moves. The other ways out say what they always say while giving.
-const opened={launch_club:'unlocked',dock_tunnel:'moved',nav_power:'loaded',store_grille:'passage'};
+const opened={launch_club:'unlocked',dock_tunnel:'moved',nav_power:'loaded',store_grille:'passage',survey_grille:'passage'};
 const shut=p=>!!opened[p.id]&&!s[opened[p.id]];
 const passing=p=>p.exit&&!(shut(p)&&(doing!=='give'||p.id==='dock_tunnel'));
 // A chosen thing has reached a spot. True when this has answered. Null means the room answers.
