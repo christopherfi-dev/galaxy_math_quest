@@ -23,7 +23,8 @@ body.onCase:has(#stageview:not([hidden])>.invpic) .console{grid-template-rows:mi
 body.onCase #stageview:has(>.invpic){padding-bottom:4px}
 body.onCase #stageview>.invpic{gap:6px}
 #stageview .invpic>.invdet{order:1}
-#stageview .invgap{visibility:hidden}
+#stageview .invgap,#toy .invhold{visibility:hidden}
+#toy .invhold{font-style:normal}
 #stageview .invhere{gap:10px;padding:8px 10px}
 #stageview .invhere .invbig{width:72px;height:72px}
 #stageview .invhere h4{margin:0 0 2px;font-size:1.1rem}
@@ -138,7 +139,12 @@ def apply(html: str) -> str:
      })})};
 """)
     # Bag goes back to the thing they were joining. It used to go back to page 1.
-    patch("['Use',()=>{selected='magnet'}],['Bag',bag],leave]);", "['Use',()=>{selected='magnet'}],['Bag',()=>invOpen('kis:magnet')],leave]);")
+    # Bag comes first after every try at joining. When it was second, a touch meant for Bag landed on Use.
+    patch("['Use',()=>{selected='magnet'}],['Bag',bag],leave]);", "['Bag',()=>invOpen('kis:magnet')],['Use',()=>{selected='magnet'}],leave]);")
+    # Untie says where the string went. It is often on another page of the bag.
+    patch("   s.tied=false;save();invOpen('kis:magnet');\n", "   s.tied=false;save();\n   present(()=>say('You untie the string from the magnet. You have both.',[['Bag',()=>invOpen('kis:magnet')],leave]));\n")
+    # Only a key or a card gets the answer about a keyhole. A player who used the magnet there was told about a key they weren't using.
+    patch("   toolbox:'The clips have no keyhole.',ammo:'The lid has no keyhole.',\n", "   ...(['key','card','pippass'].includes(k)?{toolbox:'The clips have no keyhole.',ammo:'The lid has no keyhole.'}:{toolbox:CANT,ammo:CANT}),\n")
     patch("""</div>` : ''}<div class="field"><button class="btn quiet" type="button" id="leave">Close</button></div>`);
   const sv = $('stageview'); sv.innerHTML = `<div class="invpic">""", """</div>` : ''}<div class="field"><button class="btn quiet" type="button" id="leave">${ask?.skip ? 'Back' : 'Close'}</button></div>`);
   const sv = $('stageview'); sv.innerHTML = `<div class="invpic">""")
@@ -161,9 +167,9 @@ def apply(html: str) -> str:
           "  if (ask && per > 1 && fit.scrollHeight > fit.clientHeight + 1) return invOpen(null, ask, per - 1);\n"
           "  sv.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { beep(560, .04);")
     # More things to a page, so fewer hide on the next one, and page buttons that say where they go.
-    patch("function invPer() { return window.innerWidth < 600 ? 4 : 6; }", "function invPer() { const w = window.innerWidth, h = window.innerHeight; return h < 720 && (w < 600 || h < 500) ? 3 : w < 600 ? 4 : 9; }")
+    patch("function invPer() { return window.innerWidth < 600 ? 4 : 6; }", "function invPer() { const w = window.innerWidth, h = window.innerHeight; return h < 720 && (w < 600 || h < 500) ? 3 : w < 600 ? 4 : h > 900 && w < h ? 12 : 9; }")
     patch("""<button class="btn quiet" type="button" data-ipg="-1"${page ? '' : ' disabled'}>Back</button><span class="note">Page ${page + 1} of ${pages}</span><button class="btn quiet" type="button" data-ipg="1"${page < pages - 1 ? '' : ' disabled'}>Next</button>""",
-          """${page ? `<button class="btn quiet" type="button" data-ipg="-1">◀ Page ${page}</button>` : ''}<span class="note">Page ${page + 1} of ${pages}</span>${page < pages - 1 ? `<button class="btn quiet" type="button" data-ipg="1">Page ${page + 2} ▶</button>` : ''}""")
+          """${page ? `<button class="btn quiet" type="button" data-ipg="-1">◀ Page ${page}</button>` : '<i class="btn quiet invhold" aria-hidden="true">◀ Page 1</i>'}<span class="note">Page ${page + 1} of ${pages}</span>${page < pages - 1 ? `<button class="btn quiet" type="button" data-ipg="1">Page ${page + 2} ▶</button>` : ''}""")
     patch("#toy .stationActions .btn{min-height:46px}\n", "#toy .stationActions .btn{min-height:46px}\n" + CSS)
 
     # The Actions menu has no Put.

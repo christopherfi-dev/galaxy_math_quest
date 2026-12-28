@@ -92,7 +92,7 @@ def bagview(g):
     J="""()=>{const v=document.querySelector('#stageview').getBoundingClientRect();return [...document.querySelectorAll('.invcard,.invdet:not(.invgap)')].map(e=>{const r=e.getBoundingClientRect(),b=[[r.left+9,r.top+9],[r.right-9,r.bottom-9]].every(([x,y])=>document.elementFromPoint(x,y)?.closest('.invcard,.invdet')===e);
       return [e.dataset.inv||'the open one',b&&r.bottom<=Math.min(v.bottom,innerHeight)&&r.right<=innerWidth]})}"""
     TOPS="[...document.querySelectorAll('.invcard')].map(e=>[e.dataset.inv,Math.round(e.getBoundingClientRect().top)])"
-    per=4 if dev=='phone' else 9
+    per={'phone':4,'port':12,'land':9}[dev]
     for n in (3,4,9,22):
         go(g,'nav',ALL[:n]); g.p.locator('#packBtn').tap(); g.w(350); seen=[]; page=0
         while True:
@@ -100,7 +100,7 @@ def bagview(g):
             if n==22 and page==1: g.shot('full')
             nxt=g.p.locator('[data-ipg="1"]')
             if not nxt.count(): break
-            want(nxt.inner_text().startswith(f'Page {page+1}'),f'  the button says page {page+1}',nxt.inner_text()); nxt.tap(); g.w(200)
+            want(nxt.inner_text().startswith(f'Page {page+1}'),f'  the button says page {page+1}',nxt.inner_text()); spot=nxt.bounding_box(); nxt.tap(); g.w(200); two=g.p.locator('[data-ipg="1"]'); want(not two.count() or abs(two.bounding_box()['x']-spot['x'])<6 and abs(two.bounding_box()['y']-spot['y'])<2,'  and it stays under the finger',(spot,two.count() and two.bounding_box()))
         want(len(seen)==n and page==-(-n//per),f'{n} things on {page} pages',len(seen))
         if page>1: b=g.p.locator('[data-ipg="-1"]'); want(b.inner_text().endswith(f'Page {page-1}'),'  and one goes back',b.inner_text()); b.tap(); g.w(200)
     # Codex, 27 December: on a phone the open thing pushed the string off the screen. A 768 by 1024 iPad lost a whole row.
@@ -120,7 +120,7 @@ def bagview(g):
                 nxt=g.p.locator('[data-ipg="1"]')
                 if not nxt.count(): break
                 nxt.tap(); g.w(150)
-            want(not bad and tried>=min(n,2*(3 if h<720 and w<600 else 4 if w<600 else 9)),f'{w}x{h}, {n} things: with any one open the others still show',bad[:2] or tried); want(not moved,'  and the list doesn’t move under the next touch',moved[:3]) if dev!='phone' else None; g.p.locator('#leave').tap(); g.w(150)
+            want(not bad and tried>=min(n,2*(3 if h<720 and w<600 else 4 if w<600 else 12 if h>900 and w<h else 9)),f'{w}x{h}, {n} things: with any one open the others still show',bad[:2] or tried); want(not moved,'  and the list doesn’t move under the next touch',moved[:3]) if dev!='phone' else None; g.p.locator('#leave').tap(); g.w(150)
     g.p.locator('#packBtn').tap(); g.w(300); g.p.locator('[data-inv]').first.tap(); g.w(250); g.shot('open'); want(g.ev("document.documentElement.scrollHeight<=innerHeight+1"),'the page fits the screen',g.ev("[document.documentElement.scrollHeight,innerHeight]"))
     hit=g.ev("[...document.querySelectorAll('#toy button')].filter(b=>{const r=b.getBoundingClientRect();return r.bottom>innerHeight||r.height<40||document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')!==b}).map(b=>b.textContent)"); want(not hit,'every button can be touched',hit)
 def stays(g):
@@ -279,9 +279,9 @@ def joins(g):
     for other,words in (('copy','You still have both'),('string','You tie the string')):
         bag(g,'magnet','join'); card(g,other); want(words in told(g),f'magnet with {other}',told(g)); g.p.locator('#cardrow [data-tb]').filter(has_text='Bag').tap(); g.w(400); want(g.p.locator('.invdet h4').all_text_contents()==[name(g,'magnet')] and 'Give' in picks(g),'  Bag goes back to the thing they were joining',(g.p.locator('.invdet h4').all_text_contents(),picks(g))); g.p.locator('#leave').tap(); g.w(150)
     home=g.ev("Object.keys(rehearsal.world.rooms).find(r=>rehearsal.world.rooms[r].spots.some(p=>p.id==='well'))")[3:]; go(g,home,['magnet','string','bird'],(1000,840)); bag(g,'bird','join'); g.w(300); want(note(g)=='What would you like to join to the paper bird?' and cards(g)==['magnet','string'] and picks(g)==['Back'],'Join with: the Bag asks for the other thing',(note(g),cards(g),picks(g))); g.shot('join'); g.p.locator('#leave').tap(); g.w(250); want(note(g)=='What will you do with the paper bird?' and picks(g)==['Give','Use','Join with…','Close'],'  Back goes to the thing it came from',(note(g),picks(g))); g.p.locator('[data-iv="join"]').tap(); g.w(250); card(g,'magnet'); t=told(g); g.close(); want(t and sorted(bagged(g))==['bird','magnet','string'],'two things that don’t join stay as they were',t)
-    bag(g,'magnet','join'); card(g,'string'); want('tie the string' in told(g),'the string ties to the magnet',told(g)); g.shot('joined'); g.choose('Use'); g.w(300); want(aim(g)=='Use the magnet and string · Tap a person or thing'+END,'  then Use',aim(g)); g.spot('well'); t=told(g); want('steel key' in t,'  and it lifts the key',t[:80]); g.close(); want(after(g)=='The magnet and string are still in your bag.','  and the bar',after(g))
+    bag(g,'magnet','join'); card(g,'string'); want('tie the string' in told(g) and g.buttons()[:2]==['Bag','Use'],'the string ties to the magnet, and Bag is the first button, as after any other pair',(told(g),g.buttons())); g.shot('joined'); g.choose('Use'); g.w(300); want(aim(g)=='Use the magnet and string · Tap a person or thing'+END,'  then Use',aim(g)); g.spot('well'); t=told(g); want('steel key' in t,'  and it lifts the key',t[:80]); g.close(); want(after(g)=='The magnet and string are still in your bag.','  and the bar',after(g))
     g.p.locator('#packBtn').tap(); g.w(300); card(g,'bird'); want('Join with…' not in picks(g) and 'string' not in cards(g),'nothing else joins while they are tied',(picks(g),cards(g))); g.p.locator('#leave').tap(); g.w(250)
-    want(bagged(g)==['magnet','bird'] or sorted(bagged(g))==['bird','magnet'],'they travel as one thing',bagged(g)); g.p.locator('#packBtn').tap(); g.w(300); card(g,'magnet'); want('Untie' in picks(g),'and can be untied',picks(g)); g.p.locator('[data-iv="untie"]').tap(); g.w(300); g.p.locator('#leave').tap(); g.w(200); want('string' in bagged(g),'  and are two again',bagged(g)); want(not once(g),'one place each',once(g))
+    want(bagged(g)==['magnet','bird'] or sorted(bagged(g))==['bird','magnet'],'they travel as one thing',bagged(g)); g.p.locator('#packBtn').tap(); g.w(300); card(g,'magnet'); want('Untie' in picks(g),'and can be untied',picks(g)); g.p.locator('[data-iv="untie"]').tap(); g.w(300); want(told(g)=='You untie the string from the magnet. You have both.' and g.buttons()[0]=='Bag','Untie says the child has both',(told(g),g.buttons())); g.p.locator('#cardrow [data-tb]').filter(has_text='Bag').tap(); g.w(400); want(note(g)=='What will you do with the magnet?','  and Bag opens on the magnet',note(g)); g.p.locator('#leave').tap(); g.w(200); want('string' in bagged(g),'  and are two again',bagged(g)); want(not once(g),'one place each',once(g))
 
 def olds(g):
     """Saves from the builds of 27 December could have things lying in rooms. They come back to the Bag."""
@@ -360,7 +360,7 @@ def every(g,rooms,things=('bird','wrench','chart')):
                 for _ in range(40):
                     g.w(40)
                     if g.ev("READ.open||!!document.querySelector('dialog[open]')||!!document.getElementById('log').textContent.trim()"): break
-                t=told(g); g.close(); a=aim(g); person_=id in('jo','bea','kit'); ok=k in bagged(g) and not a and (t==THANKS if person_ else t==(WRENCH if k=='wrench' else NEVER) or id in FINDS and bool(t)); n+=1
+                t=told(g); g.close(); a=aim(g); person_=id in('jo','bea','kit'); ok=k in bagged(g) and not a and (t==THANKS if person_ else t==(WRENCH if k=='wrench' else NEVER) or id in FINDS and bool(t) and (id not in ('toolbox','ammo') or t.startswith(NEVER))); n+=1
                 if not ok: want(False,f'{room} {id}: {k}',(t[:90],a,bagged(g)))
                 if a: cancel(g)
         want(not once(g),f'{room}: {len(ids)} spots',once(g))
