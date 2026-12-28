@@ -1,6 +1,6 @@
 # The whole journey, played once · 28 December 2026
 
-One AI player (the Conductor) played by touch on a sideways iPad (1180×745), from arriving at KIS to landing on Voltara and coming home. Game: `Station.html` `3b3830bf4696…`. Nothing in the game was changed and no saved checks were run. Marc: “lost track that this is a game for kids. Not a code check experiment”.
+One AI player (the Conductor) played by touch on a sideways iPad (1180×745), from the Arrival Dock (the opening story was skipped, see point 3) to landing on Voltara and coming home. Game: `Station.html` `3b3830bf4696…`. Nothing in the game was changed and no saved checks were run. Marc: “lost track that this is a game for kids. Not a code check experiment”.
 
 ## What works
 
@@ -12,9 +12,9 @@ Helping someone, earning a part, and fitting it to a ship with your own name on 
 
 1. **Leaving and coming home feel empty.** Nobody notices a finished ship. Jo still says, “Your engine and shield are in place!” because she has no words for all five parts. Nobody is in Launch Bay. The last words before leaving are “two minutes for ten sums”. There is no take-off. The child's ship becomes a different ship, and a report of the maths appears beside it. On return: “Everything is as you left it.”
 2. **Parts can hide.** With Power fitted and two parts waiting, touching the ship only talks about its lights. Navigator and Weapons are behind “Other ship parts”.
-3. **The best reason to fix the ship comes late.** “Scout is missing” and “When your ship is strong enough, we'll send you to bring Scout home” came after ten jobs. At the start, Jo says the ship needs five parts only if the child asks.
+3. **Withdrawn. This was the player's mistake.** The copy used for this play skips the opening story and starts in the Arrival Dock. A child does see the opening. It says Earth needs a new home, “This one is yours to rebuild. It needs five parts to fly”, and “Next time you leave the station, you'll be the pilot.” So the reason comes first, not late.
 4. **Pip doesn't notice the first repair.** After the plugs he asks for his key card again. His right words, “The test light is on!”, are behind “Engine training”.
-5. **Sal and Nia start in the middle.** No hello, seven choices, and names the child hasn't met: Voltara, Scout, cargo lift.
+5. **Sal and Nia start in the middle.** (The opening does introduce Sal and his photo, so this is weaker for Sal than for Nia.) No hello, seven choices, and names the child hasn't met: Voltara, Scout, cargo lift.
 6. **Two jobs are heavy.** Fuel routes took about 70 touches and repeats the same steps for five routes. Target Practice gives five rules before the first touch.
 
 Smaller: the goal box grows to seven lines and puts the next step last. Target Practice needs the iPad keyboard. The Voltara city has lit windows on the way down and dark ones after landing.
