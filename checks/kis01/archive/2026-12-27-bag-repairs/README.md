@@ -69,7 +69,7 @@ These fixes came after they played, so no player has tried them. Each ran out of
 
 **All 307 saved checks passed on 28 December** on game commit `b5d5a71a`, `Station.html` `c0b016d0649a…`.
 
-**Then the game changed a little:** the new words, the Observatory grille, and the yellow bar below. The game commit is now `8d2abccf`, `Station.html` `cbc6f4e411cd…`. On that version 134 of the 307 have passed: all 91 Bag checks at the three sizes, the 33 checks from Codex's first audit, and those for hatches, objects and the tunnel. **The other 173 are still running on it.** The walking code still matches Tally's.
+**Then the game changed a little:** the new words, the Observatory grille, and the yellow bar below. The game commit is now `8d2abccf`, `Station.html` `cbc6f4e411cd…`. On that version 134 of the 307 have passed: all 91 Bag checks at the three sizes, the 33 checks from Codex's first audit, and those for hatches, objects and the tunnel. The other 173 passed on it later the same day, so all 307 have. The walking code still matches Tally's.
 
 **One more fault, found by these checks.** When Pip takes his key card, his battle card opens on top of the yellow bar. The bar's six seconds ran out underneath, so a child who stopped to read the card never saw “Pip has the key card now.” The six seconds now count only while the bar can be seen.
 

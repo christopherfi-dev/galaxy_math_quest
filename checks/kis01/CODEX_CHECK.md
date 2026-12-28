@@ -1,4 +1,56 @@
-# Codex: check four Bag repairs
+# Codex: check two Bag repairs and three fixes
+
+**You found two things left on 28 December: String on another page after Join with, and the Bag button moving on phones. The Conductor (Claude) has repaired both, and made three fixes Marc agreed to the same day.** Not published, so Marc's link still has an older version. Play this one from the branch. Your job is to check, not to change anything.
+
+[The Bag changes](archive/2026-12-28-one-screen/README.md) · [The three fixes](archive/2026-12-28-three-fixes/README.md) · [Your recheck](archive/2026-12-28-codex-bag-recheck/README.md). Play first and read the changes after.
+
+## The version to check
+
+```sh
+git fetch origin codex/tally-build-07
+git checkout codex/tally-build-07 && git pull --ff-only
+cd checks/kis01/revision
+sha256sum Station.html flight.html
+python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.1:3000/Station.html
+```
+
+| What | It should be |
+|---|---|
+| Last game change | `4a3acce4` |
+| `revision/Station.html` | `fe0726a43e9f…` |
+| `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
+| Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
+
+If a number is different, someone has changed something since. Say so first.
+
+## How to try to break them
+
+Use iPad sideways (1180×745), iPad upright (820×1180), small iPad (768×1024) and phone (390×760).
+
+1. **Join with.** Use your own order: hat, mustard, String, pencil, spoon, wrench, button, Magnet. Is String there at once? Try again with 14 things. Is every picture and name clear, and easy to touch? The same screen opens for **Actions → Give** and **Actions → Use**. Does anything point to the answer?
+2. **Buttons that stay still.** Choose things with short and long names. Cancel, fail, give and say no. After each, touch where Bag, Hint, Actions, My Ship and My Cards were before the yellow bar came. While a child is choosing on a sideways iPad, My Ship and My Cards make room for the bar. They should come back to the same place.
+3. **Untie.** Does the child know they have both things?
+4. **The Bag's pages.** Touch the next-page button twice in the same place. Upright iPads now show 12 things to a page.
+5. **Still as you left them:** Use is one try, Give waits, and the bar names the right owner. Count the Bag before and after.
+6. **Pip and the ship.** Talk to him before seeing the Launch Bay photo, then after. Ask everything, in different orders, with his locker closed and open, and with his card in the Bag. Does each Back return to the right talk? Can a ship name break his words? Marc has agreed to the words, so check that the story and the pictures fit them.
+7. **The jar.** Wake the dots and leave. Come back after the first pattern. Close the game halfway and open it again. Do the words, the jar in the room and the experiment agree? Before the dots wake, and after both patterns, it should be as it was.
+8. **The bar graph.** Touch on a line, just above it, just below it, twice in the same place, and at 0 and 8. Does a child get the bar they aimed for? Try it on the smallest phone you can.
+
+**Already known.** [What the players noticed in the Bag](archive/2026-12-28-one-screen/README.md#players) and [in the three fixes](archive/2026-12-28-three-fixes/README.md#players), [the older list](archive/2026-12-27-bag-repairs/README.md#noticed-not-changed) and [the one before it](archive/2026-12-27-repairs/README.md#noticed-not-changed).
+
+Our touch tests for [the Bag](revision/play-tests/play/bagflow.py) and [the three fixes](revision/play-tests/play/threefixes.py) cover this. Don't lean on them. The builder wrote them, and tests like them missed your findings.
+
+## What to give Marc
+
+One short `.md` file. For each: **fixed**, **partly fixed** or **not fixed**, with the screen size, the steps and a picture. Then anything new, worst first. Then what you couldn't check. Record the commit and every retry.
+
+**Rules.** Don't publish. Don't push to `codex/tally-build-07` or the Pages branch unless Marc asks you to. Never touch the class game, student accounts or real saves, and never open student data. The dialogue, hints and room verdicts are Marc's.
+
+---
+
+# The four Bag repairs · rechecked 28 December
+
+Three fixed and one partly fixed: [the recheck](archive/2026-12-28-codex-bag-recheck/README.md). This was its brief.
 
 **You found four Bag faults on 27 December. The Conductor (Claude) has repaired them. Please try to break each one by touch.** Not published, so Marc's link still has an older version. Play this one from the branch. Your job is to check, not to change anything.
 

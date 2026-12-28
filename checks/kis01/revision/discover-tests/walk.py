@@ -244,7 +244,7 @@ def play(p):
         bag('magnet','join');other('string');choose('Leave');read()
         check('rehearsal.story.tied&&invAll().length===7')
         reload()
-        bag('magnet','untie');choose('Close')
+        bag('magnet','untie');choose('Leave');read()
         check('!rehearsal.story.tied&&invAll().length===8')
         go('shield');bag('string');touch('well');read()
         check('!rehearsal.story.raised')

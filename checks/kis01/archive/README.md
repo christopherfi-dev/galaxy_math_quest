@@ -1,5 +1,9 @@
 # KIS development history
 
+28 December 2026 · [Three fixes Marc agreed to](2026-12-28-three-fixes/README.md) · Ask Pip about your ship, the jar remembers where you were, and a bar goes to the line you touch. Not published.
+
+28 December 2026 · [Codex's last two Bag findings](2026-12-28-one-screen/README.md) · Join with shows everything on one screen, and no button moves for the yellow bar. What three players found next. Not published.
+
 28 December 2026 · [Independent Bag recheck](2026-12-28-codex-bag-recheck/README.md) · Three fixes passed. String can still be on another page when joining Magnet. No items lost.
 
 28 December 2026 · [A player from the very beginning](2026-12-28-from-the-beginning/README.md) · Two sittings, no instructions, with a diary. What they cared about, where the main story fades, and one fault every saved check had missed. Not published.
