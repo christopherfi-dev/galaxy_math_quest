@@ -15,6 +15,7 @@ CSS = """#aim:has(.aimx){display:flex;flex-wrap:wrap;align-items:center;justify-
 @media(min-width:900px) and (orientation:landscape){
  body.onCase.desk #tbrief:has(#aim:not([hidden]) .aimx) .mbtn{display:none!important}
  body.onCase.desk #tbrief #aim:has(.aimx){grid-column:1/-1;min-height:44px}
+ body.onCase.desk #side #tbrief .mbtn{align-self:end}
  body.onCase.desk #tbrief #aim:not(:has(.aimx)){margin:0;padding:5px 9px;font-size:14px;line-height:1.25}
 }
 body.onCase:has(#stageview:not([hidden])>.invpic) .console>.log{display:none}
@@ -46,6 +47,47 @@ body.onCase #stageview>.invpic.snug{gap:5px;padding-top:8px;padding-bottom:4px}
 }
 @media(max-width:599px) and (orientation:portrait){
  body.onCase:has(#stageview:not([hidden])>.invpic) .console{height:calc(100dvh - 76px)!important}
+ body.onCase:not(.task) #tbrief:not([hidden]){min-height:109px;align-content:start}
+ #aim:has(.aimx){flex-wrap:nowrap;font-size:clamp(13px,4vw,16px)}
+ #aim .aimx{flex:none}
+}
+@media(max-height:499px) and (orientation:landscape){
+ body.onCase:not(.task) #tbrief:not([hidden]){min-height:109px;align-content:start}
+ body.onCase #aim:has(.aimx){flex-wrap:nowrap;padding:5px 9px;column-gap:6px;font-size:14px;line-height:1.25}
+ #aim .aimx{flex:none;padding:3px 8px}
+}
+@media(max-width:374px) and (orientation:portrait){
+ body.onCase #aim:has(.aimx){padding:5px 8px;column-gap:6px;line-height:1.3}
+ #aim .aimx{padding:3px 7px}
+}
+#stageview .invask .invgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+#stageview .invask.many .invgrid{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
+#stageview .invask .invcard{flex-direction:column;justify-content:center;gap:4px;min-height:0;padding:8px 4px;text-align:center}
+#stageview .invask .invcard .invimg{width:72px;height:72px}
+#stageview .invask .invs{display:none}
+#stageview .invask .invtx{width:100%}
+#stageview .invask .invn{display:block;font-size:1rem;line-height:1.15}
+#stageview .invask.snug .invcard .invimg{width:56px;height:56px}
+#stageview .invask.tight .invcard .invimg{width:40px;height:40px}
+@media(max-width:599px){
+ #stageview .invask .invgrid{grid-template-columns:repeat(3,1fr);gap:7px}
+ #stageview .invask.many .invgrid{grid-template-columns:repeat(4,1fr);gap:6px}
+ #stageview .invask .invcard .invimg{width:52px;height:52px}
+ #stageview .invask .invn{font-size:.92rem}
+ #stageview .invask.many .invn{font-size:.82rem}
+ #stageview .invask.snug .invcard{padding:4px 2px;gap:2px}
+ #stageview .invask.snug .invcard .invimg{width:38px;height:38px}
+ #stageview .invask.tight .invcard .invimg{width:24px;height:24px}
+ #stageview .invask.tight .invgrid{gap:4px}
+ #stageview .invask.tight .invcard{padding:3px 1px;gap:1px}
+ #stageview .invask.many.tight .invn{font-size:.74rem;line-height:1.08}
+}
+@media(max-height:499px) and (orientation:landscape){
+ #stageview .invask .invgrid,#stageview .invask.many .invgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}
+ #stageview .invask .invcard{flex-direction:row;justify-content:flex-start;gap:5px;min-height:44px;padding:2px 5px;text-align:left}
+ #stageview .invask .invcard .invimg{width:28px;height:28px}
+ #stageview .invask .invn,#stageview .invask.many .invn{font-size:.8rem;line-height:1.08}
+ #stageview .invask.snug .invcard{min-height:40px}
 }
 """
 
@@ -75,8 +117,8 @@ def apply(html: str) -> str:
     patch("`What will you do with the ${pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?`",
           "`What will you do with ${/^[A-Z]\\w*’s /.test(pick.name) ? pick.name : 'the ' + pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?`")
     # The bag can also ask for one thing (ask): the thing to give or use, or the one to join to another. One touch is enough.
-    patch("function invOpen(sel) {", "function invOpen(sel, ask) {")
-    patch("const all = invAll(), per = invPer(),", "ask = ask || (sel == null && widget && widget.kind === 'inv' ? widget.ask : null); const all = invAll().filter(t => t.id !== ask?.skip || t.id === sel), per = invPer(),")
+    patch("function invOpen(sel) {", "function invOpen(sel, ask, few) {")
+    patch("const all = invAll(), per = invPer(),", "ask = ask || (sel == null && widget && widget.kind === 'inv' ? widget.ask : null); const all = invAll().filter(t => t.id !== ask?.skip || t.id === sel), per = ask ? few || all.length || 1 : invPer(),")
     patch("  widget = { kind: 'inv', page, sel: pick ? pick.id : null };\n", "  widget = { kind: 'inv', page, sel: pick ? pick.id : null, ask };\n")
     patch("${all.length ? (pick ? `What", "${ask ? ask.note : all.length ? (pick ? `What")
     patch("b.onclick = () => { beep(560, .04); invOpen(b.dataset.inv); });",
@@ -85,7 +127,7 @@ def apply(html: str) -> str:
     patch(""" return {join:()=>present(()=>{
    say('What would you like to join to the '+title(k).toLowerCase()+'?',[
      ...others.map(x=>[title(x),()=>{
-""", """ return {join:()=>invOpen(null,{note:'What would you like to join to '+the(k)+'?',skip:'kis:'+k,at:Math.floor(invAll().findIndex(t=>t.id==='kis:'+k)/invPer()),take:id=>present(()=>{
+""", """ return {join:()=>invOpen(null,{note:'What would you like to join to '+the(k)+'?',skip:'kis:'+k,take:id=>present(()=>{
        const x=id.slice(4);
 """)
     patch("""       say(line+' You still have both.',[['Bag',bag],leave]);
@@ -101,15 +143,22 @@ def apply(html: str) -> str:
   const sv = $('stageview'); sv.innerHTML = `<div class="invpic">""", """</div>` : ''}<div class="field"><button class="btn quiet" type="button" id="leave">${ask?.skip ? 'Back' : 'Close'}</button></div>`);
   const sv = $('stageview'); sv.innerHTML = `<div class="invpic">""")
     patch("  $('leave').onclick = () => closeToy(); }\nfunction mark()", "  $('leave').onclick = () => ask?.skip ? invOpen(ask.skip) : closeToy(); }\nfunction mark()")
-    # The other thing is often beside the first one, so joining starts on the same page.
-    patch("let page = w ? Math.min(w.page, pages - 1) : 0;", "let page = Math.min(w ? w.page : ask?.at || 0, pages - 1);")
     # On an iPad the open thing goes under the list, in a place kept for it, so the list never moves. On top, it pushed every card
     # down and the next touch landed on the wrong thing. On a phone the card opens where it is. A big picture on top pushed the last things off the screen.
     patch("<div class=\"invpic\">${pick ? `<div class=\"invdet", "<div class=\"invpic\">${!pick && all.length && window.innerWidth >= 600 ? '<div class=\"invdet haspic invgap\"><i class=\"invbig\"></i></div>' : ''}${pick && window.innerWidth >= 600 ? `<div class=\"invdet")
     patch("<div class=\"invgrid\">${a.map(t => `", "<div class=\"invgrid\">${a.map(t => pick && pick.id === t.id && window.innerWidth < 600 ? `<div class=\"invdet haspic invhere\" data-inv=\"${t.id}\">${invPic(t, 400) ? `<img class=\"invbig\" src=\"${invPic(t, 400)}\" alt=\"\">` : ''}<div><h4>${t.name}</h4><p>${t.look}</p></div></div>` : `")
+    # Choosing one thing (to give, to use, or to join) shows everything at once, as pictures with names. On pages, the String could be out
+    # of sight after Join with…, so a child would think it wasn't there. Pages come back only if a very small screen can't hold them all.
+    patch("  const shown = all.slice(page * per, page * per + per), groups = ['quest', 'other'].map(g => [g, shown.filter(t => t.group === g)]).filter(([, a]) => a.length)",
+          "  const shown = all.slice(page * per, page * per + per), groups = (ask ? ['all'] : ['quest', 'other']).map(g => [g, shown.filter(t => ask || t.group === g)]).filter(([, a]) => a.length)")
+    patch("<div class=\"invpic\">${!pick && all.length && window", "<div class=\"invpic${ask ? ' invask' + (all.length > 12 ? ' many' : '') : ''}\">${!ask && !pick && all.length && window")
+    patch("groups.map(([g, a]) => `<h4 class=\"invh\">", "groups.map(([g, a]) => `${ask ? '' : `<h4 class=\"invh\">")
+    patch("'Quest things' : 'Other things'}</h4><div", "'Quest things' : 'Other things'}</h4>`}<div")
+    patch("page + +b.dataset.ipg)); widget.sel = null; invOpen(); });", "page + +b.dataset.ipg)); widget.sel = null; invOpen(null, ask, ask && per); });")
     # Nothing on the page may hide below the edge. If the page is too tall, the pictures and gaps get smaller.
     patch("  sv.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { beep(560, .04);",
           "  const fit = sv.firstElementChild; for (const c of ['snug', 'tight']) if (fit.scrollHeight > fit.clientHeight + 1) fit.classList.add(c);\n"
+          "  if (ask && per > 1 && fit.scrollHeight > fit.clientHeight + 1) return invOpen(null, ask, per - 1);\n"
           "  sv.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { beep(560, .04);")
     # More things to a page, so fewer hide on the next one, and page buttons that say where they go.
     patch("function invPer() { return window.innerWidth < 600 ? 4 : 6; }", "function invPer() { const w = window.innerWidth, h = window.innerHeight; return h < 720 && (w < 600 || h < 500) ? 3 : w < 600 ? 4 : 9; }")

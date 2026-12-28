@@ -216,6 +216,7 @@ save-store|cd @WORK@/play; @PY@ -B roomsave.py 3202 store
 save14-store|cd @WORK@/play; @PY@ -B roomsave.py 3202 store preaudit.html
 bagflow-land-steps|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow steps
 bagflow-land-bag|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow bag
+bagflow-land-stays|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow stays
 bagflow-land-words|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow words
 bagflow-land-people1|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow people1
 bagflow-land-people2|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow people2
@@ -251,6 +252,7 @@ bagflow-land-safety1|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow
 bagflow-land-safety2|@PY@ -B @WORK@/play/bagflow.py 3202 land @WORK@/out/bagflow safety 2
 bagflow-port-steps|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow steps
 bagflow-port-bag|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow bag
+bagflow-port-stays|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow stays
 bagflow-port-words|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow words
 bagflow-port-people1|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow people1
 bagflow-port-people2|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow people2
@@ -279,6 +281,7 @@ bagflow-port-safety3|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow
 bagflow-port-safety4|@PY@ -B @WORK@/play/bagflow.py 3202 port @WORK@/out/bagflow safety 4
 bagflow-phone-steps|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow steps
 bagflow-phone-bag|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow bag
+bagflow-phone-stays|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow stays
 bagflow-phone-words|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow words
 bagflow-phone-people1|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow people1
 bagflow-phone-people2|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow people2

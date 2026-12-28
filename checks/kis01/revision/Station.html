@@ -3182,6 +3182,7 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 @media(min-width:900px) and (orientation:landscape){
  body.onCase.desk #tbrief:has(#aim:not([hidden]) .aimx) .mbtn{display:none!important}
  body.onCase.desk #tbrief #aim:has(.aimx){grid-column:1/-1;min-height:44px}
+ body.onCase.desk #side #tbrief .mbtn{align-self:end}
  body.onCase.desk #tbrief #aim:not(:has(.aimx)){margin:0;padding:5px 9px;font-size:14px;line-height:1.25}
 }
 body.onCase:has(#stageview:not([hidden])>.invpic) .console>.log{display:none}
@@ -3213,6 +3214,47 @@ body.onCase #stageview>.invpic.snug{gap:5px;padding-top:8px;padding-bottom:4px}
 }
 @media(max-width:599px) and (orientation:portrait){
  body.onCase:has(#stageview:not([hidden])>.invpic) .console{height:calc(100dvh - 76px)!important}
+ body.onCase:not(.task) #tbrief:not([hidden]){min-height:109px;align-content:start}
+ #aim:has(.aimx){flex-wrap:nowrap;font-size:clamp(13px,4vw,16px)}
+ #aim .aimx{flex:none}
+}
+@media(max-height:499px) and (orientation:landscape){
+ body.onCase:not(.task) #tbrief:not([hidden]){min-height:109px;align-content:start}
+ body.onCase #aim:has(.aimx){flex-wrap:nowrap;padding:5px 9px;column-gap:6px;font-size:14px;line-height:1.25}
+ #aim .aimx{flex:none;padding:3px 8px}
+}
+@media(max-width:374px) and (orientation:portrait){
+ body.onCase #aim:has(.aimx){padding:5px 8px;column-gap:6px;line-height:1.3}
+ #aim .aimx{padding:3px 7px}
+}
+#stageview .invask .invgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+#stageview .invask.many .invgrid{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
+#stageview .invask .invcard{flex-direction:column;justify-content:center;gap:4px;min-height:0;padding:8px 4px;text-align:center}
+#stageview .invask .invcard .invimg{width:72px;height:72px}
+#stageview .invask .invs{display:none}
+#stageview .invask .invtx{width:100%}
+#stageview .invask .invn{display:block;font-size:1rem;line-height:1.15}
+#stageview .invask.snug .invcard .invimg{width:56px;height:56px}
+#stageview .invask.tight .invcard .invimg{width:40px;height:40px}
+@media(max-width:599px){
+ #stageview .invask .invgrid{grid-template-columns:repeat(3,1fr);gap:7px}
+ #stageview .invask.many .invgrid{grid-template-columns:repeat(4,1fr);gap:6px}
+ #stageview .invask .invcard .invimg{width:52px;height:52px}
+ #stageview .invask .invn{font-size:.92rem}
+ #stageview .invask.many .invn{font-size:.82rem}
+ #stageview .invask.snug .invcard{padding:4px 2px;gap:2px}
+ #stageview .invask.snug .invcard .invimg{width:38px;height:38px}
+ #stageview .invask.tight .invcard .invimg{width:24px;height:24px}
+ #stageview .invask.tight .invgrid{gap:4px}
+ #stageview .invask.tight .invcard{padding:3px 1px;gap:1px}
+ #stageview .invask.many.tight .invn{font-size:.74rem;line-height:1.08}
+}
+@media(max-height:499px) and (orientation:landscape){
+ #stageview .invask .invgrid,#stageview .invask.many .invgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}
+ #stageview .invask .invcard{flex-direction:row;justify-content:flex-start;gap:5px;min-height:44px;padding:2px 5px;text-align:left}
+ #stageview .invask .invcard .invimg{width:28px;height:28px}
+ #stageview .invask .invn,#stageview .invask.many .invn{font-size:.8rem;line-height:1.08}
+ #stageview .invask.snug .invcard{min-height:40px}
 }
 #toy .stationActions.pickups{display:grid;grid-template-columns:1fr;gap:10px}
 #toy .stationActions.pickups button{white-space:normal;line-height:1.2;min-height:48px;margin:0}
@@ -4761,17 +4803,18 @@ const invPic = (t, size) => { if(window.stationIcons?.[t.id])return stationIcons
 function invAll() { const out = []; INVW.forEach(a => { try { if (a.here()) a.list().forEach(t => { t.group = itemGroup(t); t.w = a.w; out.push(t); }); } catch (e) {} }); return out.filter(t => t.group === 'quest').concat(out.filter(t => t.group !== 'quest')); }      /* quest things first */
 function invPer() { const w = window.innerWidth, h = window.innerHeight; return h < 720 && (w < 600 || h < 500) ? 3 : w < 600 ? 4 : 9; }      /* [149.1] each card carries its short description, so fewer a page */
 function invShort(look) { const ss = String(look || '').match(/[^.!?]+[.!?]+["”]?/g) || [look]; const f = (ss[0] || '').trim(); return (/^(This is|These are)\b/.test(f) && ss[1] ? ss[1] : f).trim(); }      /* [149.1] the card's line: the first sentence, or the second when the first only names the thing ("This is a key card. It says NOK.") */
-function invOpen(sel, ask) { readOk(true); ask = ask || (sel == null && widget && widget.kind === 'inv' ? widget.ask : null); const all = invAll().filter(t => t.id !== ask?.skip || t.id === sel), per = invPer(), pages = Math.max(1, Math.ceil(all.length / per)), w = widget && widget.kind === 'inv' ? widget : null;
-  let page = Math.min(w ? w.page : ask?.at || 0, pages - 1); const pick = sel != null ? all.find(t => t.id === sel) : (w && w.sel ? all.find(t => t.id === w.sel) : null); if (pick) page = Math.floor(all.indexOf(pick) / per);
+function invOpen(sel, ask, few) { readOk(true); ask = ask || (sel == null && widget && widget.kind === 'inv' ? widget.ask : null); const all = invAll().filter(t => t.id !== ask?.skip || t.id === sel), per = ask ? few || all.length || 1 : invPer(), pages = Math.max(1, Math.ceil(all.length / per)), w = widget && widget.kind === 'inv' ? widget : null;
+  let page = w ? Math.min(w.page, pages - 1) : 0; const pick = sel != null ? all.find(t => t.id === sel) : (w && w.sel ? all.find(t => t.id === w.sel) : null); if (pick) page = Math.floor(all.indexOf(pick) / per);
   widget = { kind: 'inv', page, sel: pick ? pick.id : null, ask };
-  const shown = all.slice(page * per, page * per + per), groups = ['quest', 'other'].map(g => [g, shown.filter(t => t.group === g)]).filter(([, a]) => a.length), one = new Set(all.map(t => t.group)).size < 2;
+  const shown = all.slice(page * per, page * per + per), groups = (ask ? ['all'] : ['quest', 'other']).map(g => [g, shown.filter(t => ask || t.group === g)]).filter(([, a]) => a.length), one = new Set(all.map(t => t.group)).size < 2;
   const vb = pick ? pick.w === 'kis' ? [['give', 'Give'], ['use', 'Use'], pick.join && ['join', 'Join with…'], pick.untie && ['untie', 'Untie']].filter(Boolean) : [['look', 'Look'], pick.use && ['use', 'Use'], pick.join && ['join', 'Join with…'], pick.untie && ['untie', 'Untie'], pick.put && ['put', 'Put'], pick.drop && ['drop', 'Drop'], pick.give && ['give', 'Give']].filter(Boolean) : [];
   toy(`<p class="eyebrow">Inventory</p><h3>Your things</h3><p class="note">${ask ? ask.note : all.length ? (pick ? `What will you do with ${/^[A-Z]\w*’s /.test(pick.name) ? pick.name : 'the ' + pick.name.charAt(0).toLowerCase() + pick.name.slice(1)}?` : 'Tap an item to see what you can do with it.') : 'Your bag is empty. You can keep things you find as you explore.'}</p>${vb.length ? `<div class="field">${vb.map(([k, l]) => `<button class="btn" type="button" data-iv="${k}">${l}</button>`).join('')}</div>` : ''}${pages > 1 ? `<div class="field">${page ? `<button class="btn quiet" type="button" data-ipg="-1">◀ Page ${page}</button>` : ''}<span class="note">Page ${page + 1} of ${pages}</span>${page < pages - 1 ? `<button class="btn quiet" type="button" data-ipg="1">Page ${page + 2} ▶</button>` : ''}</div>` : ''}<div class="field"><button class="btn quiet" type="button" id="leave">${ask?.skip ? 'Back' : 'Close'}</button></div>`);
-  const sv = $('stageview'); sv.innerHTML = `<div class="invpic">${!pick && all.length && window.innerWidth >= 600 ? '<div class="invdet haspic invgap"><i class="invbig"></i></div>' : ''}${pick && window.innerWidth >= 600 ? `<div class="invdet${invPic(pick, 400) ? ' haspic' : ''}">${invPic(pick, 400) ? `<img class="invbig" src="${invPic(pick, 400)}" alt="" loading="lazy" decoding="async">` : ''}<div><h4>${pick.name}</h4><p>${pick.look}</p></div></div>` : ''}${all.length ? groups.map(([g, a]) => `<h4 class="invh">${g === 'quest' ? 'Quest things' : 'Other things'}</h4><div class="invgrid">${a.map(t => pick && pick.id === t.id && window.innerWidth < 600 ? `<div class="invdet haspic invhere" data-inv="${t.id}">${invPic(t, 400) ? `<img class="invbig" src="${invPic(t, 400)}" alt="">` : ''}<div><h4>${t.name}</h4><p>${t.look}</p></div></div>` : `<button class="invcard${pick && pick.id === t.id ? ' sel' : ''}${invPic(t, 160) ? ' pic' : ''}" type="button" data-inv="${t.id}">${invPic(t, 160) ? `<img class="invimg" src="${invPic(t, 160)}" alt="" loading="lazy" decoding="async">` : ''}<span class="invtx"><b class="invn">${t.name}</b><small class="invs">${invShort(t.look)}</small></span></button>`).join('')}</div>`).join('') : '<p class="invempty">Your bag is empty. You can keep things you find as you explore.</p>'}</div>`;
+  const sv = $('stageview'); sv.innerHTML = `<div class="invpic${ask ? ' invask' + (all.length > 12 ? ' many' : '') : ''}">${!ask && !pick && all.length && window.innerWidth >= 600 ? '<div class="invdet haspic invgap"><i class="invbig"></i></div>' : ''}${pick && window.innerWidth >= 600 ? `<div class="invdet${invPic(pick, 400) ? ' haspic' : ''}">${invPic(pick, 400) ? `<img class="invbig" src="${invPic(pick, 400)}" alt="" loading="lazy" decoding="async">` : ''}<div><h4>${pick.name}</h4><p>${pick.look}</p></div></div>` : ''}${all.length ? groups.map(([g, a]) => `${ask ? '' : `<h4 class="invh">${g === 'quest' ? 'Quest things' : 'Other things'}</h4>`}<div class="invgrid">${a.map(t => pick && pick.id === t.id && window.innerWidth < 600 ? `<div class="invdet haspic invhere" data-inv="${t.id}">${invPic(t, 400) ? `<img class="invbig" src="${invPic(t, 400)}" alt="">` : ''}<div><h4>${t.name}</h4><p>${t.look}</p></div></div>` : `<button class="invcard${pick && pick.id === t.id ? ' sel' : ''}${invPic(t, 160) ? ' pic' : ''}" type="button" data-inv="${t.id}">${invPic(t, 160) ? `<img class="invimg" src="${invPic(t, 160)}" alt="" loading="lazy" decoding="async">` : ''}<span class="invtx"><b class="invn">${t.name}</b><small class="invs">${invShort(t.look)}</small></span></button>`).join('')}</div>`).join('') : '<p class="invempty">Your bag is empty. You can keep things you find as you explore.</p>'}</div>`;
   sv.dataset.title = 'Inventory'; sv.hidden = false; document.body.classList.add('pictap'); try { setPlace(); } catch (e) {}
   const fit = sv.firstElementChild; for (const c of ['snug', 'tight']) if (fit.scrollHeight > fit.clientHeight + 1) fit.classList.add(c);
+  if (ask && per > 1 && fit.scrollHeight > fit.clientHeight + 1) return invOpen(null, ask, per - 1);
   sv.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { beep(560, .04); if (ask) { const id = b.dataset.inv; closeToy(); invUsed([id]); return ask.take(id); } invOpen(b.dataset.inv); });
-  document.querySelectorAll('#toy [data-ipg]').forEach(b => b.onclick = () => { if (b.disabled) return; widget.page = Math.max(0, Math.min(pages - 1, page + +b.dataset.ipg)); widget.sel = null; invOpen(); });
+  document.querySelectorAll('#toy [data-ipg]').forEach(b => b.onclick = () => { if (b.disabled) return; widget.page = Math.max(0, Math.min(pages - 1, page + +b.dataset.ipg)); widget.sel = null; invOpen(null, ask, ask && per); });
   document.querySelectorAll('#toy [data-iv]').forEach(b => b.onclick = () => { const k = b.dataset.iv; if (k === 'look') { INVSAYING = true; try { say(pick.look); } finally { INVSAYING = false; } return; } const f = pick[k]; closeToy(); if (k === 'use' || k === 'give') invUsed([pick.id]); if (f) f(); });
   $('leave').onclick = () => ask?.skip ? invOpen(ask.skip) : closeToy(); }
 function mark() { const v = $('cmd').value.trim().split(' ')[0].toLowerCase(); $('verbs').querySelectorAll('.word').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
@@ -35492,7 +35535,7 @@ function pairActions(k){
  }};
  const others=s.pocket.filter(x=>x!==k&&!(s.tied&&['string','magnet'].includes(x)));
  if(!others.length)return {};
- return {join:()=>invOpen(null,{note:'What would you like to join to '+the(k)+'?',skip:'kis:'+k,at:Math.floor(invAll().findIndex(t=>t.id==='kis:'+k)/invPer()),take:id=>present(()=>{
+ return {join:()=>invOpen(null,{note:'What would you like to join to '+the(k)+'?',skip:'kis:'+k,take:id=>present(()=>{
        const x=id.slice(4);
        if(!held(k)||!held(x)||s.tied&&[x,k].includes('magnet'))return idle();
        const pair=[k,x];

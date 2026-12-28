@@ -1,5 +1,5 @@
 """Giving, using and joining things from the Bag, by touch.
-bagflow.py PORT DEV OUT steps|bag|words|people1..3|friends|use|share|doors|cancel|menu|join|old|typed|hat|pairs1..7|every1..4|ways1..6|safety [SEED]"""
+bagflow.py PORT DEV OUT steps|bag|stays|words|people1..3|friends|use|share|doors|cancel|menu|join|old|typed|hat|pairs1..7|every1..4|ways1..6|safety [SEED]"""
 import sys,json,random,re; sys.path.insert(0,sys.path[0]); from kit import *
 port,dev,out,part=int(sys.argv[1]),*sys.argv[2:5]; seed=int(sys.argv[5]) if len(sys.argv)>5 else 1
 bad=[]
@@ -124,9 +124,20 @@ def bagview(g):
     g.p.locator('#packBtn').tap(); g.w(300); g.p.locator('[data-inv]').first.tap(); g.w(250); g.shot('open'); want(g.ev("document.documentElement.scrollHeight<=innerHeight+1"),'the page fits the screen',g.ev("[document.documentElement.scrollHeight,innerHeight]"))
     hit=g.ev("[...document.querySelectorAll('#toy button')].filter(b=>{const r=b.getBoundingClientRect();return r.bottom>innerHeight||r.height<40||document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')!==b}).map(b=>b.textContent)"); want(not hit,'every button can be touched',hit)
 def stays(g):
-    """On an iPad the buttons stay where they are when the yellow bar comes and goes."""
-    top=lambda:g.ev("Math.round($('packBtn').getBoundingClientRect().top)")
-    go(g,'mess',['copy'],(1000,760)); a=top(); bag(g,'copy','give'); b=top(); g.tapxy(*box(g,'bea')); g.close(); t=after(g); c=top(); want(t==still('copy') and a==b==c,'the Bag button stays put',(a,b,c,t))
+    """No button moves when the yellow bar comes, changes or goes. On a phone the Bag button dropped 29 pixels and touches missed it."""
+    was=dict(g.p.viewport_size); Q="()=>['#packBtn','#calls','#acts','#m_ship','#m_cards'].map(q=>{const e=document.querySelector(q),b=e?.offsetParent&&e.getBoundingClientRect();return b?[Math.round(b.left),Math.round(b.top)]:null})"
+    for w,h in {'land':((1180,745),(1024,768)),'port':((820,1180),(768,1024)),'phone':((390,760),(360,640),(844,390))}[dev]:
+        g.p.set_viewport_size({'width':w,'height':h}); g.w(400); go(g,'survey',['magnet','string','copy','mustard'],(1000,760),tied=True); rest=g.ev(Q); seen=[]
+        def look(n):
+            now=g.ev(Q); seen.append((n,now)); want(clear(g),f'{w}x{h} {n}: every word of the bar shows')
+        for k in ('magnet','copy'):
+            for v in ('use','give'): bag(g,k,v); look(f'{v} {k}'); cancel(g); seen.append(('cancel',g.ev(Q)))
+        bag(g,'magnet','use'); g.spot('survey_grille'); g.w(900); g.close(); t=after(g); look('still in the bag'); g.shot(f'bar-{w}')
+        bag(g,'mustard','give'); g.spot('kit'); g.choose('Share'); g.w(300); g.close(); u=after(g); look('Leo has it')
+        # While choosing on a sideways iPad, My ship and My cards make room for the bar. They come back to the same place.
+        off=[(n,a,b) for n,now in seen for a,b in zip(rest,now) if a!=b and b is not None]
+        want(rest[0] and not off and all(now[0] for _,now in seen) and t.startswith('The magnet and string') and u.startswith('Leo has'),f'{w}x{h}: no button moves for the yellow bar',(off[:3],t,u))
+    g.p.set_viewport_size(was); g.w(300)
 def words(g):
     """Old words go when something new starts. A tap past the words counts."""
     log=lambda:g.ev("document.getElementById('log').textContent.trim()")
@@ -251,12 +262,20 @@ def sits(g):
     go(g,'mess',['bird']); verb(g,'sit'); g.tapxy(*box(g,'fridge')); g.w(1200); t=told(g); want(t==NEVER,'Sit on the fridge says what happened, and never “You can’t”',t); g.close()
 
 def joins(g):
-    # The string is beside the magnet, so it is there when Join with… opens. No page to turn.
-    go(g,'nav',['bird','ball','cap','pencil','spoon','copy','magnet','string']); g.p.locator('#packBtn').tap(); g.w(300); card(g,'magnet'); g.shot('eight'); near=cards(g); g.p.locator('[data-iv="join"]').tap(); g.w(300); g.shot('eight-join')
-    want('string' in cards(g) and all(k in cards(g) for k in near if k!='magnet') and 'magnet' not in cards(g),'joining starts on the page the thing was on',(near,cards(g))); g.p.locator('#leave').tap(); g.w(250); want(note(g)=='What will you do with the magnet?' and 'string' in cards(g),'  and Back returns to it',(note(g),cards(g)))
-    if dev=='phone': card(g,'magnet'); g.p.locator('[data-iv="join"]').tap(); g.w(250); g.p.locator('[data-ipg="-1"]').tap(); g.w(200); want(cards(g)[0]=='bird','  the other page is still there',cards(g))
-    if g.ev("!!widget"): g.p.locator('#leave').tap(); g.w(150)
-    if g.ev("!!widget"): g.p.locator('#leave').tap(); g.w(150)
+    # Codex, 28 December: picked up in this order, the String was on the page before the Magnet, and Join with… didn't show it.
+    # Now everything else is on one screen, however much the child carries. None of it is cut off, and each is big enough to touch.
+    order='cap mustard string pencil spoon wrench button magnet'.split()
+    ALLIN="""()=>{const v=document.querySelector('.invpic').getBoundingClientRect();return [...document.querySelectorAll('.invcard')].map(e=>{const r=e.getBoundingClientRect(),n=e.querySelector('.invn');
+      return [e.dataset.inv.slice(4),r.top>=v.top-1&&r.bottom<=v.bottom+1&&r.left>=v.left-1&&r.right<=v.right+1&&r.width>=44&&r.height>=44&&n.scrollWidth<=n.clientWidth+1&&document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)?.closest('.invcard')===e]})}"""
+    for n,things in ((8,order),(14,order+'bird ball copy oil bolt badge'.split()),(22,ALL)):
+        go(g,'nav',things); g.p.locator('#packBtn').tap(); g.w(300); card(g,'magnet'); g.p.locator('[data-iv="join"]').tap(); g.w(300); got=g.ev(ALLIN); g.shot(f'join-{n}')
+        want(sorted(x[0] for x in got)==sorted(set(things)-{'magnet'}) and all(x[1] for x in got) and picks(g)==['Back'],f'Join with, {n} things: all the others are there, with no page to turn',[x for x in got if not x[1]] or picks(g))
+        g.p.locator('#leave').tap(); g.w(250); want(note(g)=='What will you do with the magnet?','  and Back returns to the magnet',note(g))
+        if n==8: g.p.locator('[data-iv="join"]').tap(); g.w(250); g.p.locator('[data-inv="kis:string"]').tap(); g.w(300); want('You tie the string' in told(g),'  one touch on String joins them',told(g)); g.close()
+        elif g.ev("!!widget"): g.p.locator('#leave').tap(); g.w(150)
+    for v in ('give','use'):
+        verb(g,v); got=g.ev(ALLIN); want(len(got)==22 and all(x[1] for x in got),f'Actions, {v}: all 22 things on one screen',[x for x in got if not x[1]] or len(got)); g.p.locator('#leave').tap(); g.w(150)
+    go(g,'nav',['bird','ball','cap','pencil','spoon','copy','magnet','string'])
     for other,words in (('copy','You still have both'),('string','You tie the string')):
         bag(g,'magnet','join'); card(g,other); want(words in told(g),f'magnet with {other}',told(g)); g.p.locator('#cardrow [data-tb]').filter(has_text='Bag').tap(); g.w(400); want(g.p.locator('.invdet h4').all_text_contents()==[name(g,'magnet')] and 'Give' in picks(g),'  Bag goes back to the thing they were joining',(g.p.locator('.invdet h4').all_text_contents(),picks(g))); g.p.locator('#leave').tap(); g.w(150)
     home=g.ev("Object.keys(rehearsal.world.rooms).find(r=>rehearsal.world.rooms[r].spots.some(p=>p.id==='well'))")[3:]; go(g,home,['magnet','string','bird'],(1000,840)); bag(g,'bird','join'); g.w(300); want(note(g)=='What would you like to join to the paper bird?' and cards(g)==['magnet','string'] and picks(g)==['Back'],'Join with: the Bag asks for the other thing',(note(g),cards(g),picks(g))); g.shot('join'); g.p.locator('#leave').tap(); g.w(250); want(note(g)=='What will you do with the paper bird?' and picks(g)==['Give','Use','Join with…','Close'],'  Back goes to the thing it came from',(note(g),picks(g))); g.p.locator('[data-iv="join"]').tap(); g.w(250); card(g,'magnet'); t=told(g); g.close(); want(t and sorted(bagged(g))==['bird','magnet','string'],'two things that don’t join stay as they were',t)
@@ -372,7 +391,7 @@ def safety(g):
 
 with sync_playwright() as pw:
     g=Play(pw,dev,out,port=port); g.close()
-    try: {'steps':steps,'bag':lambda g:(bagview(g),stays(g) if dev!='phone' else None),'words':words,'people1':lambda g:people(g,(('engine','Pip'),('nav','Sal'))),'people2':lambda g:people(g,(('weapons','Nia'),('shield','Rae'))),'people3':lambda g:people(g,(('power','the lamp keeper'),('mess','Lou'),('dock','Sam'))),'friends':friends,'use':uses,'share':shares,'doors':doors,'cancel':cancels,'menu':lambda g:(menu(g),sits(g)),'join':joins,'old':olds,'typed':typed,'hat':hat,**{f'pairs{n+1}':lambda g,n=n:pair(g,PAIR[n*3:n*3+3]) for n in range(7)},
+    try: {'steps':steps,'bag':bagview,'stays':stays,'words':words,'people1':lambda g:people(g,(('engine','Pip'),('nav','Sal'))),'people2':lambda g:people(g,(('weapons','Nia'),('shield','Rae'))),'people3':lambda g:people(g,(('power','the lamp keeper'),('mess','Lou'),('dock','Sam'))),'friends':friends,'use':uses,'share':shares,'doors':doors,'cancel':cancels,'menu':lambda g:(menu(g),sits(g)),'join':joins,'old':olds,'typed':typed,'hat':hat,**{f'pairs{n+1}':lambda g,n=n:pair(g,PAIR[n*3:n*3+3]) for n in range(7)},
      **{f'every{n+1}':lambda g,n=n:every(g,ROOMS[n]) for n in range(4)},**{f'ways{n+1}':lambda g,n=n:ways(g,WAYS[n]) for n in range(6)},'safety':safety}[part](g)
     except Exception: g.shot('stopped-'+part); print('    page errors:',g.errors); raise
     want(not g.errors,'no errors',g.errors)
