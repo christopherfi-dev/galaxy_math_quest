@@ -1,5 +1,7 @@
 # KIS development history
 
+28 December 2026 · [A player from the very beginning](2026-12-28-from-the-beginning/README.md) · Two sittings, no instructions, with a diary. What they cared about, where the main story fades, and one fault every saved check had missed. Not published.
+
 27 December 2026 · [Bag repairs after the touch recheck](2026-12-27-bag-repairs/README.md) · Codex's four Bag faults and the same faults elsewhere. Before and after pictures, players and checks. Codex checks them next. Not published.
 
 27 December 2026 · [Independent recheck of the three repairs](2026-12-27-codex-recheck/README.md) · Played the unpublished build at three sizes. Firefly and the tunnel shelf are fixed. Four Bag cases remain.

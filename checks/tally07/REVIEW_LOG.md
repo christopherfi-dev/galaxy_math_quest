@@ -2,7 +2,7 @@
 
 ## Open KIS problems
 
-**27 December 2026 · Bag repairs · waiting for Codex** · [Changes, pictures and checks](../kis01/archive/2026-12-27-bag-repairs/README.md) · game commit `b5d5a71a`, `Station.html` `c0b016d0649a…`, save layout 16. The four Bag findings in [Codex's touch recheck](../kis01/archive/2026-12-27-codex-recheck/README.md), and the same faults at the lift, the hatches, the footprints, Pip's cupboard and on smaller iPads. That recheck closed Firefly's sum and the tunnel shelf. Not published.
+**27 December 2026 · Bag repairs · waiting for Codex** · [Changes, pictures and checks](../kis01/archive/2026-12-27-bag-repairs/README.md) · game commit `8d2abccf`, `Station.html` `cbc6f4e411cd…`, save layout 16. The four Bag findings in [Codex's touch recheck](../kis01/archive/2026-12-27-codex-recheck/README.md), and the same faults at the lift, the hatches, the footprints, Pip's cupboard and on smaller iPads. That recheck closed Firefly's sum and the tunnel shelf. Not published.
 
 **27 December 2026 · Repairs after the recheck · waiting for Codex** · [Changes, pictures and checks](../kis01/archive/2026-12-27-repairs/README.md) · game commit `aaf98146`, `Station.html` `99663c7ddc0f…`, save layout 16. Finding 1 while typing, giving and using things (Marc's new way, in place of Tally's Put and Give), and the Crawl Tunnel shelf leg. A list of older faults is in the same record. Not published.
 

@@ -20,15 +20,17 @@ After joining, **Bag** goes back to the thing the child was joining. It used to 
 
 ## 2. Use gets one answer everywhere, then it is finished
 
+**The words changed on 28 December.** Marc: “It shoud say "that does nothing". Or that didn't work here . Not "you can't do that!!"” So it now says **“That didn’t work here.”** The pictures below show the older words.
+
 **The first floor crate answers like every other crate** until it moves. It no longer gives itself away as the one that hides the stairs.
 
 ![Before, Use was still waiting after Leave. Now it says You can’t use that here, and it is finished.](pictures/crate.jpg)
 
-**Also found: three more places left Use waiting.** Every way out of every room was tried.
+**Also found: four more places left Use waiting, or gave it no answer.** The Observatory grille was missed on 27 December. [A player found it](../2026-12-28-from-the-beginning/README.md) the next day. Every way out of every room has been tried again, with a stricter check.
 
 | Where | Now, with Use |
 |---|---|
-| The lift in Navigation Bay before it is loaded, and the shut hatch in the Old Store | “You can’t use that here.” Finished |
+| The lift in Navigation Bay before it is loaded, the shut hatch in the Old Store, and the shut grille in the Observatory | “That didn’t work here.” Finished |
 | The stairs, the open hatch and the footprints, which ask first | Going through takes the thing along. Staying finishes it |
 | Open doors | The thing goes through with the child, as before |
 
@@ -65,7 +67,13 @@ These fixes came after they played, so no player has tried them. Each ran out of
 
 ## Checks
 
-**Still running:** all 307 saved checks on game commit `b5d5a71a`, `Station.html` `c0b016d0649a…`.
+**All 307 saved checks passed on 28 December** on game commit `b5d5a71a`, `Station.html` `c0b016d0649a…`.
+
+**Then the game changed a little:** the new words, the Observatory grille, and the yellow bar below. The game commit is now `8d2abccf`, `Station.html` `cbc6f4e411cd…`. On that version 134 of the 307 have passed: all 91 Bag checks at the three sizes, the 33 checks from Codex's first audit, and those for hatches, objects and the tunnel. **The other 173 are still running on it.** The walking code still matches Tally's.
+
+**One more fault, found by these checks.** When Pip takes his key card, his battle card opens on top of the yellow bar. The bar's six seconds ran out underneath, so a child who stopped to read the card never saw “Pip has the key card now.” The six seconds now count only while the bar can be seen.
+
+**Two mistakes in the checks, not the game.** The stricter check for ways out didn't know the words “Go down” and “Go in”. It also jumped the cadet back into the tunnel, which no child can do, and then the footprints said “The way is closed.” Walking there works.
 
 **Why our own checks missed these.** They skipped every way out of a room. They expected the hat joke for Give. They looked at the open Bag on iPads only, at one size each. They didn't read the bar after a gift to a person's things. All of that is checked now. The new checks were run on the old version first, and they failed there as they should.
 

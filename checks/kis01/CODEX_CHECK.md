@@ -16,8 +16,8 @@ python3 -B classmates.py --directory . --port 3000   # then open http://127.0.0.
 
 | What | It should be |
 |---|---|
-| Last game change | `b5d5a71a` |
-| `revision/Station.html` | `c0b016d0649a…` |
+| Last game change | `8d2abccf` |
+| `revision/Station.html` | `cbc6f4e411cd…` |
 | `revision/flight.html` | `21ee52fd2b7b…` (not changed) |
 | Marc's link | Still Pages commit `70144916`. Not updated, on purpose |
 
@@ -28,9 +28,10 @@ If a number is different, someone has changed something since. Say so first.
 Use iPad sideways (1180×745), iPad upright (820×1180) and phone (390×760). Try number 1 on a small iPad (768×1024) as well.
 
 1. **The open Bag.** Carry eight things or more. Open each one. Can you always see the rest of that page? On iPad, does the list ever move under your finger? Choose the Magnet, then **Join with…**. Is String there without turning a page? After joining, does **Bag** go back to the right thing?
-2. **Use finishes after one try.** Try it on every way out: the first floor crate before and after it moves, the lift in Navigation Bay before and after it is loaded, the hatch in the Old Store, the footprints, and the blue door locked and unlocked. If the child goes through, the thing should go too. If the child stays, Use should be over. Marc: “You don't keep tapping”.
+2. **Use finishes after one try.** Try it on every way out: the first floor crate before and after it moves, the lift in Navigation Bay before and after it is loaded, the hatch in the Old Store, the footprints, and the blue door locked and unlocked. If the child goes through, the thing should go too. If the child stays, Use should be over. Try the shut grille in the Observatory too. Marc: “You don't keep tapping”.
+   When a try does nothing, the words should be “That didn’t work here.” They changed on 28 December. Marc: “It shoud say "that does nothing". Or that didn't work here . Not "you can't do that!!"”
 3. **Give waits for a person.** Give the woolly hat, then touch your own cadet, a crate, a wall and a door. It should still be waiting. Does the hat joke still work with **Use**?
-4. **The yellow bar.** Give Leo the mustard by touching him, and in another game by touching his lunch. Give Pip the card by touching Pip, and by touching the tool cupboard. Say no first. Is the bar ever missing or wrong?
+4. **The yellow bar.** Give Leo the mustard by touching him, and in another game by touching his lunch. Give Pip the card by touching Pip, and by touching the tool cupboard. Say no first. Is the bar ever missing or wrong? When Pip gives his battle card, read it slowly, then close it. The bar should still be there.
 
 **Then try hardest to lose a thing.** Count the Bag before and after. Leo's string is the newest path: take it, then close the game at once.
 
