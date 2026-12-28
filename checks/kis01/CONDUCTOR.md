@@ -13,6 +13,8 @@ Codex prepared [the isolated fix](https://github.com/christopherfi-dev/galaxy_ma
 
 No additional runs, full suite, new audit or adjacent fixes for this change. Leave the graph and other findings for later. Keep it private. Report the result briefly, then stop.
 
+**28 December · The whole journey, played once.** [What stops a child caring or finishing](archive/2026-12-28-whole-journey/README.md). Leaving and coming home come first. Waiting for Marc's choice. No new checks were run.
+
 **Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The Pip candidate is `ad336112` (`Station.html` is `3b3830bf4696…`). It isn't published. Marc's link still has `ccb604cb`. Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). All are now in the game.
