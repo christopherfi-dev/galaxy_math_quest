@@ -31985,8 +31985,11 @@ function greet(){
    if(mouth()==='engine'){heard=[];return visitPipLocker(answers)}
    if(mouth()==='nav')return visitSal(crew,answers);
    if(mouth()==='weapons'){
+     let hi=s.metNia?'':'Hi, I’m Nia! ';
      if(!s.metNia){s.metNia=true;save();drawStatus()}
+     const niaSays=(news,options)=>{tSay('Nia says, “'+hi+news+'”',options);hi=''};
      const ask=()=>{
+       const others=(...shown)=>moreQuestions(choices.filter(([q])=>!shown.includes(q)),tSay,[['Leave',()=>{}]]);
        const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a,[
          ['Ask Nia again',ask],['Leave',()=>{}]
        ])]);
@@ -31996,22 +31999,25 @@ function greet(){
          const action=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
            [[a.choice?'See my Weapons':'Choose my Weapons',()=>offer(false)]];
          const news=a.choice?weaponsReport():'You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.';
-         return tSay('Nia says, “'+news+'”',[...action,['Why did I earn them?',()=>tSay('“If one cannon runs out, your ship turns. You kept both firing together. And you knew when to stop so our ships could get home.”',[['Back to Nia',ask],['Leave',()=>{}]])],['Other questions',()=>tSay('“What would you like to know?”',[...choices,['Leave',()=>{}]])],['Leave',()=>{}]]);
+         return niaSays(news,[...action,['Why did I earn them?',()=>tSay('“If one cannon runs out, your ship turns. You kept both firing together. And you knew when to stop so our ships could get home.”',[['Back to Nia',ask],['Leave',()=>{}]])],others(),['Leave',()=>{}]]);
        }
        if(racks.locked&&S.done.target){
          const back=[['Back to Nia',ask],['Leave',()=>{}]];
          const line='Our ships fly past the practice targets. Can you hit the targets and keep our ships safe? Try Weapons Coding in Launch Bay.';
-         return tSay('Nia says, “'+line+'”',[
+         return niaSays(line,[
            ['How can I tell them apart?',()=>tSay('“On my screen they all look like dots. Check the number each one sends. Our ships send EVEN codes. Only shoot the ODD ones. Those are targets.”',back)],
            ['Where do I go?',()=>tSay('“Go up to Shield Bay. Go right twice, then up to Launch Bay. Tap the practice cannons on the right.”',back)],
            ['What do I earn?',()=>tSay('“Pass my safety test for your third Weapons card. Come back here and choose the Weapons for your ship!”',back)],
-           ['Other questions',()=>tSay('“What would you like to know?”',[...choices,['Leave',()=>{}]])],['Leave',()=>{}]]);
+           others(),['Leave',()=>{}]]);
        }
        const news=S.done.drones?'Those two gold stars tell me you know when to hold your fire. '+weaponsReport():
          s.testedCannons?'Did you see it fly straight? Both cannons pushed just as hard! '+(racks.locked?'The ammo is packed too.':'Can you pack the ammo next?'):s.cannonTrial?'You passed Target Practice! Each cannon has '+s.cannonTrial.power+' points. Try both on the model. '+(racks.locked?'Your ammo is ready too.':'Can you pack the ammo next?'):
          racks.locked?'Ammo ready! Power my model at the target wall on the right. Stop on an even total from 32 to 40 to share it equally.':
+         hi?'I test the ship’s cannons. My model spun around when one cannon ran out of shots. Can you help me fix that?':
          'Can you help with Ammo Count? My model spun when one cannon ran out! Pack an EVEN number of each colour so both can fire together.';
-       tSay('Nia says, “'+news+'”',[...choices,['Leave',()=>{}]]);
+       const fit=s.cannonTrial&&!s.testedCannons?['What should I watch?',racks.locked?'Why fire together?':'Where’s the ammo?']:
+         [racks.locked?'Why 32 to 40 points?':'Where’s the ammo?','Why fire together?'];
+       niaSays(news,[...fit.map(q=>choices.find(c=>c[0]===q)),others(...fit),['Leave',()=>{}]]);
      };
      return ask();
    }
@@ -33538,6 +33544,10 @@ function salSays(text,answers){
  }
  window.requestAnimationFrame(tick);
 }
+function moreQuestions(list,tell,end){
+ const shown=list.length<=4?list:[...list.slice(0,3),moreQuestions(list.slice(3),tell,end)];
+ return ['Other questions',()=>tell('“What would you like to know?”',[...shown,...end])];
+}
 function visitSal(crew,answers){
  const leave=['Leave',()=>{}];
  const back=[['Ask Sal again',ask],leave];
@@ -33556,15 +33566,18 @@ function visitSal(crew,answers){
    const w=fuelPlan.winner;
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
    const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
-   salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the crates in front of the door to Power Bay.”':line,[
+   const asks=[
      ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['How much can it carry?',reply(liftBalance)],...back])],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
      ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
      ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
-     ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])],
-     leave
-   ]);
+     ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])]
+   ];
+   const [cargo,scout,plan,routes,out,island]=asks;
+   const fit=[...(!S.done.fuel?[plan,routes]:!S.done.hop?[scout,plan]:!s.loaded?[cargo,plan]:[plan,scout]),island];
+   salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the crates in front of the door to Power Bay.”':line,[
+     ...fit,moreQuestions(asks.filter(a=>!fit.includes(a)),salSays,[leave]),leave]);
  }
  ask();
 }

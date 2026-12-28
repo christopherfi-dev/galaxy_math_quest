@@ -3120,3 +3120,5 @@ No record was found of pupils trying the new versions of these tasks.
 - **28 December, the ship parts that hid.** Marc said “Yes” to number 2. **Done, not published:** touching the ship now offers any waiting part first. No new words: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
 
 - **28 December, Pip notices the repair.** Marc: “Yes. Fix that”. **Done, not published:** after a repair Pip talks about it first, and his key card waits on a button. No new words: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md). Number 3 of the six was withdrawn, because the opening story already gives the reason to fix the ship.
+
+- **28 December, Nia says hello.** Marc read her new words and said “Yes” to number 5. **Done, not published:** Nia's hello, and fewer buttons for Nia and Sal: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).

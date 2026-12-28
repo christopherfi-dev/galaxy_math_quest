@@ -47,3 +47,15 @@ If he has already asked for his key card, “About your key card…” is a butt
 ![Pip after the plugs on an iPad, after the pipes on a phone, and his first request the next time](pictures/pip.jpg)
 
 Tried by touch on both screens. Taking the card from the locker and giving it to Pip in Engine Bay were tried on the phone. The repairs themselves were marked as done, not played again.
+
+## Number 5: Nia says hello, and fewer buttons
+
+Marc read Nia's new words and said “Yes”. `Station.html` `dc12a3d55441…`. The code is in `checks/kis01/revision/niahello.py`.
+
+- **First meeting:** “Hi, I’m Nia! I test the ship’s cannons. My model spun around when one cannon ran out of shots. Can you help me fix that?” If the child has already done one of her jobs, she says “Hi, I’m Nia!” and then talks about that job.
+- **After that** she says what she always said.
+- **Buttons:** Nia had seven at once. Now she has four: two that fit the job in hand, “Other questions”, and a goodbye. Sal also had seven. Now he has five, because “About the island” stays in view. Sal has no new words. The opening story already introduces him.
+
+![Nia and Sal on an iPad and a phone](pictures/nia.jpg)
+
+Tried by touch on both screens. For the later talks, jobs were marked as done, not played again.
