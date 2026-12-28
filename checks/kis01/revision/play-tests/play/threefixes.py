@@ -21,17 +21,17 @@ def pip(g):
     for name,extra in (('errand',{}),('note',{'examined':{'launch':['framed photo'],'mess':['folded note']}}),('opened',{'open':True}),('card',{'open':True})):
         go(g,'engine',['pippass'] if name=='card' else [],**{**SEEN,**extra}); person(g); want(Q in g.buttons() and fits(g) is True,name+': the question is there, and every button fits',(g.buttons(),fits(g))); g.shot('pip-'+name)
         first=says(g); tap(g,Q); want(says(g)==HI,'  he says yes',says(g)); want(('Where did the number go?' in g.buttons())==bool(extra.get('open')),'  the number waits for the locker',g.buttons())
-        tap(g,'Back'); want(Q in g.buttons(),'  Back goes to the talk it came from',(first,says(g)))
+        tap(g,'Back'); want(Q in g.buttons() and 'photo' not in says(g),'  Back goes to the talk it came from, and he doesn’t greet the photo twice',(first,says(g)))
 def ship(g):
     SEEN={'examined':{'launch':['framed photo']}}
     go(g,'engine',['pippass'],open=True,**SEEN); person(g); tap(g,'Give Pip the key card'); want('Now I can get my tools.' in says(g),'Pip has his card',says(g)); g.close(); again(g); person(g); want('Your ship needs an engine.' in says(g),'the engine is for the child’s ship',says(g)); want(Q in g.buttons() and fits(g) is True,'the main talk has it too',(g.buttons(),fits(g))); g.shot('pip-main'); want(len(g.buttons())==5,'  five buttons',g.buttons()); tap(g,'What lights up'); want('What about the pipes?' in g.buttons(),'  and the pipes are one touch further',g.buttons()); tap(g,'Ask another question')
     named=g.ev('S.ship'); tap(g,Q); g.shot('pip-yes'); want(g.buttons()[:-1]==['What was wrong with it?','How did I get it?','Where did the number go?','Back'],'three things to ask',g.buttons())
     tap(g,'What was wrong'); want(says(g)==WRONG and g.buttons()[0]=='But it did!' and 'What was wrong with it?' not in g.buttons() and fits(g) is True,'what was wrong',(says(g),g.buttons())); g.shot('pip-wrong')
     tap(g,'But it did!'); want(says(g)==LADDER,'the ladder',says(g)); g.shot('pip-ladder')
-    tap(g,'How did I get it?'); g.shot('pip-how'); one=g.text().split('\n')[0]; want('1 of 2' in g.text(),'  a long answer comes on two cards',g.text()); g.p.locator('#cardok').tap(); g.w(450); g.shot('pip-how2')
+    tap(g,'How did I get it?'); g.shot('pip-how'); one=g.text().split('\n')[0]; want('1 of 2' in g.text(),'  a long answer comes on two cards',g.text()); g.p.locator('#cardok').tap(); g.w(450); g.shot('pip-how2'); want('Jo asked me' in g.text() and 'she picked you' in g.text() and one.endswith('wore out.'),'  Jo and “she” are on the same card',(one,g.text()))
     both=(one+' '+g.text().split('\n')[0]).replace('Pip says, “','').rstrip('”'); want(both==HOW and fits(g) is True,'how the child got it',both)
     tap(g,'Where did the number'); want(says(g)=='I painted over it, so you could choose a name.'+(f' {named}. I like it!' if named else ''),'the number and the child’s own name for the ship',(named,says(g))); g.shot('pip-number')
-    want(g.buttons()[:-1]==['Back'],'nothing is asked twice',g.buttons()); tap(g,'Back'); want(Q in g.buttons(),'and back to Pip',g.buttons())
+    want(g.buttons()[:-1]==['Back'],'nothing is asked twice',g.buttons()); tap(g,'Back'); want(Q not in g.buttons() and len(g.buttons())==5,'and back to Pip, with the whole story told',g.buttons()); g.close(); person(g); want(Q in g.buttons(),'  a child can ask again on the next visit',g.buttons())
 def names(g):
     go(g,'engine',open=True,examined={'launch':['framed photo']}); named=g.ev('S.ship')
     for nm,end in (('Zoom!',' Zoom. I like it!'),('',''),('A&B <3',' A&B <3. I like it!')):

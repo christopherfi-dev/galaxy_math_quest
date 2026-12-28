@@ -7,27 +7,30 @@ Marc, 28 December: "Ok. I agree with your three fixes. Do those". He had read Pi
 """
 
 PIP = r"""// The cadet's ship is the first one Pip ever fixed. The question comes once the cadet has looked at his photo.
+// He doesn't bring it up again in the same visit, and the question goes once every part of the story has been told.
+let heard=[];
 function aboutTheShip(back){
- return s.examined?.launch?.includes('framed photo')?[['Is that my ship in your photo?',()=>shipStory(back)]]:[];
+ const told=heard.includes('What was wrong with it?')&&heard.includes('How did I get it?')&&(!s.open||heard.includes('Where did the number go?'));
+ return s.examined?.launch?.includes('framed photo')&&!told?[['Is that my ship in your photo?',()=>shipStory(back)]]:[];
 }
 function shipStory(back){
- const heard=[];
  const tell=(text,...first)=>pipLine(text,[...first,
    ...asks.filter(([q,,ready=true])=>ready&&!heard.includes(q)).map(([q,answer])=>[q,()=>{heard.push(q);answer()}]),['Back',back]]);
  const asks=[
   ['What was wrong with it?',()=>tell('Everything! It had no lights and a hole in one wing. Everyone said it would never fly again.',
     ['But it did!',()=>tell('It did! I was so excited, I forgot to put the ladder away. It’s still bent.')])],
-  ['How did I get it?',()=>tell('It flew for years, until its parts wore out. Then Jo asked me which ship could look for Earth’s new home. I picked this one, and she picked you.')],
+  ['How did I get it?',()=>tell('It flew for years, until its parts wore out.\fThen Jo asked me which ship could look for Earth’s new home. I picked this one, and she picked you.')],
   // The number was the code for his locker, so this waits until the locker is open.
   ['Where did the number go?',()=>tell('I painted over it, so you could choose a name.'+(S.ship?' '+S.ship.replace(/[.!?]+$/,'')+'. I like it!':'')),!!s.open]
  ];
+ heard.push('hello');
  tell('You noticed! Yes, that’s the first ship I ever fixed.');
 }
 """
 
-CSS = """/* The dots in Sal's jar keep blinking while they wait for an answer. */
+CSS = """/* The dots in Sal's jar keep blinking while they wait for an answer. Awake, they stay bright between blinks. */
 .fixture[data-prop=sample] .jarWait circle{animation:jarWait 2.4s infinite}
-@keyframes jarWait{0%,12%,24%,36%,100%{fill:#4d8e47;stroke:#2a6b48}6%,18%,30%{fill:#f2ff9d;stroke:#fff}}
+@keyframes jarWait{0%,16%,32%,48%,100%{fill:#74d14e;stroke:#e4ffc4}8%,24%,40%{fill:#fbffb0;stroke:#fff}}
 @media(prefers-reduced-motion:reduce){.fixture[data-prop=sample] .jarWait circle{animation:none;fill:#d9f58a}}
 .heatDesk .heatCol>button.level:first-child::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
 """
@@ -41,6 +44,10 @@ def apply(html: str) -> str:
 
     # 1. Pip.
     patch("function visitPip(answers){\n", PIP + "function visitPip(answers){\n")
+    patch("   if(mouth()==='engine')return visitPipLocker(answers);\n", "   if(mouth()==='engine'){heard=[];return visitPipLocker(answers)}\n")
+    patch(" const photo=s.examined?.launch?.includes('framed photo');\n", " const photo=!heard.includes('hello')&&s.examined?.launch?.includes('framed photo');\n")
+    # “She picked you” belongs on the same card as Jo's name. A long speech can now say where its next card starts.
+    patch("function readPages(text) { const all = String(text).trim(); ", "function readPages(text) { const all = String(text).trim(); if (all.includes('\\f')) return all.split('\\f'); ")
     # Five buttons are enough on a phone. While the plugs are in the talk, they lead to the pipes, so the pipes can wait there.
     patch(" pipLine(lead,[['What can I try?',now],...(done?[flight]:[choices[1]]),choices[2],",
           " const ship=aboutTheShip(back);\n pipLine(lead,[['What can I try?',now],...ship,...(done?[flight]:[choices[1]]),...(ship.length&&!done?[]:[choices[2]]),")

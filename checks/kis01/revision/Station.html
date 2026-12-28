@@ -3177,9 +3177,9 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .pilotBook .tjrow .tjminus{min-height:42px;min-width:36px}
 #toy .row.stationActions{display:flex;flex-wrap:wrap;gap:8px}
 #toy .stationActions .btn{min-height:46px}
-/* The dots in Sal's jar keep blinking while they wait for an answer. */
+/* The dots in Sal's jar keep blinking while they wait for an answer. Awake, they stay bright between blinks. */
 .fixture[data-prop=sample] .jarWait circle{animation:jarWait 2.4s infinite}
-@keyframes jarWait{0%,12%,24%,36%,100%{fill:#4d8e47;stroke:#2a6b48}6%,18%,30%{fill:#f2ff9d;stroke:#fff}}
+@keyframes jarWait{0%,16%,32%,48%,100%{fill:#74d14e;stroke:#e4ffc4}8%,24%,40%{fill:#fbffb0;stroke:#fff}}
 @media(prefers-reduced-motion:reduce){.fixture[data-prop=sample] .jarWait circle{animation:none;fill:#d9f58a}}
 .heatDesk .heatCol>button.level:first-child::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
 #aim:has(.aimx){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
@@ -4562,7 +4562,7 @@ function flashLog() { const n = document.querySelector('#log .new'); if (n) { n.
    you read it, you say OK and say OK."] A long text comes a sentence or two at a time. Each card waits to be read, then Next brings the following one.
    Two short messages that come at once still share one card. READ.q is a list of cards; a card is a list of paragraphs. */
 const READW = t => String(t).trim().split(/\s+/).filter(Boolean).length;
-function readPages(text) { const all = String(text).trim(); if (READW(all) <= 30) return [all]; const sents = all.match(/[\s\S]*?[.!?]+["”’')]*(?:\s+|$)|[\s\S]+$/g) || [all], pages = []; let cur = '';
+function readPages(text) { const all = String(text).trim(); if (all.includes('\f')) return all.split('\f'); if (READW(all) <= 30) return [all]; const sents = all.match(/[\s\S]*?[.!?]+["”’')]*(?:\s+|$)|[\s\S]+$/g) || [all], pages = []; let cur = '';
   const aim = READW(all) / Math.ceil(READW(all) / 26); for (const sn of sents) { if (cur && (READW(cur) >= aim - 1 || READW(cur) + READW(sn) > 30)) { pages.push(cur.trim()); cur = ''; } cur += sn; } if (cur.trim()) pages.push(cur.trim());      /* cards of about the same length */
   let open = false; return pages.map(pg => { let t = (open ? '"' : '') + pg; if (((pg.match(/"/g) || []).length) % 2) open = !open; if (open) t += '"'; return t; }); }      /* a speech cut in two keeps its speech marks on both cards */
 function readShow(text) { try { sawWords(text); } catch (e) {} const pg = readPages(text), last = READ.q.length - 1, fresh = !READ.open || !READ.q.length; if (fresh) { READ.q = []; READ.i = 0; }
@@ -31958,7 +31958,7 @@ function greet(){
    if(mouth()==='shield'){visitRae();return}
    if(mouth()==='mess')return meetLou();
    const answers=answersFrom(crew);
-   if(mouth()==='engine')return visitPipLocker(answers);
+   if(mouth()==='engine'){heard=[];return visitPipLocker(answers)}
    if(mouth()==='nav')return visitSal(crew,answers);
    if(mouth()==='weapons'){
      if(!s.metNia){s.metNia=true;save();drawStatus()}
@@ -35132,20 +35132,23 @@ function pipFlight(back,atMap=false){
    go,...(atMap?[]:[['Ask about something else',back]])]);
 }
 // The cadet's ship is the first one Pip ever fixed. The question comes once the cadet has looked at his photo.
+// He doesn't bring it up again in the same visit, and the question goes once every part of the story has been told.
+let heard=[];
 function aboutTheShip(back){
- return s.examined?.launch?.includes('framed photo')?[['Is that my ship in your photo?',()=>shipStory(back)]]:[];
+ const told=heard.includes('What was wrong with it?')&&heard.includes('How did I get it?')&&(!s.open||heard.includes('Where did the number go?'));
+ return s.examined?.launch?.includes('framed photo')&&!told?[['Is that my ship in your photo?',()=>shipStory(back)]]:[];
 }
 function shipStory(back){
- const heard=[];
  const tell=(text,...first)=>pipLine(text,[...first,
    ...asks.filter(([q,,ready=true])=>ready&&!heard.includes(q)).map(([q,answer])=>[q,()=>{heard.push(q);answer()}]),['Back',back]]);
  const asks=[
   ['What was wrong with it?',()=>tell('Everything! It had no lights and a hole in one wing. Everyone said it would never fly again.',
     ['But it did!',()=>tell('It did! I was so excited, I forgot to put the ladder away. It’s still bent.')])],
-  ['How did I get it?',()=>tell('It flew for years, until its parts wore out. Then Jo asked me which ship could look for Earth’s new home. I picked this one, and she picked you.')],
+  ['How did I get it?',()=>tell('It flew for years, until its parts wore out.\fThen Jo asked me which ship could look for Earth’s new home. I picked this one, and she picked you.')],
   // The number was the code for his locker, so this waits until the locker is open.
   ['Where did the number go?',()=>tell('I painted over it, so you could choose a name.'+(S.ship?' '+S.ship.replace(/[.!?]+$/,'')+'. I like it!':'')),!!s.open]
  ];
+ heard.push('hello');
  tell('You noticed! Yes, that’s the first ship I ever fixed.');
 }
 function visitPip(answers){
@@ -35334,7 +35337,7 @@ function visitPipLocker(answers,errand=false){
  if(pipHasCard()||(!errand&&engineCourse.count()===3&&!engineCourse.state().added))return visitPip(answers);
  const asked=!!s.pipAsked;
  const note=s.examined?.mess?.includes('folded note');
- const photo=s.examined?.launch?.includes('framed photo');
+ const photo=!heard.includes('hello')&&s.examined?.launch?.includes('framed photo');
  s.metPip=true;
  s.pipAsked=true;
  s.pipHelping=true;
