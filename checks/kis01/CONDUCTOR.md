@@ -1,5 +1,7 @@
 # KIS Station · Finish the rooms
 
+**28 December · KIS is frozen for a private playtest.** The version is `16a67021`. Change nothing in the game until Marc has watched children play and says what comes next. [What was made, and the play-through's list](playtest/README.md).
+
 **Claude Code · Marc’s current direction · 28 December**
 
 Keep the progress on the Bag and jar. For this pass, fix only Pip repeating “You found my old photo!” Keep small repairs short so the focus stays on the child’s journey from arriving at KIS to repairing the ship and flying home.

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KIS Station playtest</title>
+<meta name="claude:search" content="A space adventure game to play by touch on an iPad. Pick Player 1 to 6, choose a cadet and repair a ship on a space station. Dark blue starry start screen with six large player buttons. Each player's game is saved separately. Also called Galaxy Math Quest.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07142a;color:#eff7ff;font:700 20px/1.3 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07142a}
+main{height:100%;overflow:auto;display:grid;align-content:center;justify-items:center;gap:22px;padding:20px;text-align:center;
+ background:radial-gradient(#b8d8f040 1px,transparent 1.5px) 0 0/67px 61px,radial-gradient(#b8d8f026 1px,transparent 1.5px) 31px 23px/97px 83px,radial-gradient(ellipse at 50% 20%,#1b4569,#07142a 72%)}
+h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.1;color:#ffe08a}
+p{margin:0;font-size:17px;font-weight:600;color:#bcd6ea;max-width:36em}
+#players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(820px,100%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:18px;border:2px solid #5d8db3;background:#17395a;min-height:52px;padding:10px 22px}
+#players button{min-height:128px;display:grid;place-content:center;gap:6px;padding:10px;overflow-wrap:anywhere}
+#players b{font-size:28px;font-weight:800}
+#players span{font-size:17px;color:#9fd9f2}
+#players .on{border-color:#ffd277;background:#22507a}
+#players .on span{color:#ffe08a}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){#players{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#players button{min-height:96px}}
+</style>
+</head>
+<body>
+<main id="home">
+ <h1>Who is playing?</h1>
+ <div id="players"></div>
+ <p id="note" role="status">Looking for saved games…</p>
+ <div id="offline" hidden><button id="retry">Try again</button> <button id="local">Play anyway</button></div>
+</main>
+<script>
+{
+// The game is the frozen build, unchanged. This page only keeps six players' games apart and keeps a copy of each one.
+const COUNT=6, MAIN='gmq-rehearsal-kis-fg-01-station-sketch-v6';
+const $=id=>document.getElementById(id), pre=n=>'kis-playtest:'+n+':', stamp=n=>'kis-playtest-time:'+n;
+const keep={};                       // used only if this browser lets the page store nothing
+const store=(()=>{try{localStorage.setItem('kis-playtest-try','1');localStorage.removeItem('kis-playtest-try');return localStorage}catch{return null}})();
+const keysOf=n=>store?Object.keys(store).filter(k=>k.startsWith(pre(n))).sort():[];
+const read=n=>JSON.stringify(Object.fromEntries(keysOf(n).map(k=>[k.slice(pre(n).length),store.getItem(k)])));
+const timeOf=n=>Number(store?.getItem(stamp(n)))||0;
+const cloud={};                      // player -> {t,data} as the account has it
+let games=null, ready=false, playing=0;
+
+// The newer copy wins, and an empty one never does. It is put in place before the game opens.
+function settle(n){
+ const c=cloud[n];
+ if(!store||!c||(read(n)!=='{}'&&c.t<=timeOf(n)))return;
+ for(const k of keysOf(n))store.removeItem(k);
+ for(const [k,v] of Object.entries(JSON.parse(c.data)))store.setItem(pre(n)+k,v);
+ store.setItem(stamp(n),String(c.t));
+}
+function ship(n){
+ try{const g=JSON.parse(store.getItem(pre(n)+MAIN));return g?(g.ship||'Game started'):''}catch{return ''}
+}
+function draw(){
+ $('players').replaceChildren(...Array.from({length:COUNT},(_,i)=>{
+  const n=i+1,b=document.createElement('button'),name=document.createElement('b'),what=document.createElement('span'),s=ship(n);
+  b.id='player'+n;name.textContent='Player '+n;what.textContent=s||'New game';b.className=s?'on':'';b.disabled=!ready;b.style.opacity=ready?1:.5;
+  b.append(name,what);b.onclick=()=>play(n);return b;
+ }));
+}
+function open(note){ready=true;for(let n=1;n<=COUNT;n++)settle(n);$('note').textContent=note;$('offline').hidden=true;draw()}
+
+function play(n){
+ if(playing)return;playing=n;
+ const f=document.createElement('iframe');
+ f.name='kis-player-'+n;f.title='Galaxy Math Quest';f.allow='autoplay';f.src='kis/Station.html';
+ document.body.append(f);$('home').hidden=true;f.onload=()=>f.contentWindow.focus();
+ watch(n);
+}
+// Copy the game to the account when it changes: at most every five seconds, and at once when the page is put away.
+function watch(n){
+ let last=read(n),sent=cloud[n]?.data??'{}',at=0,busy=false;
+ async function look(now){
+  if(!store)return;
+  const raw=read(n);
+  if(raw==='{}')return;
+  if(raw!==last){last=raw;store.setItem(stamp(n),String(Date.now()))}
+  if(!games||busy||raw===sent||(!now&&Date.now()-at<5000))return;
+  busy=true;at=Date.now();
+  try{await games.doc('player-'+n).set({t:timeOf(n)||Date.now(),data:raw});sent=raw}catch{}
+  busy=false;
+ }
+ setInterval(look,1500);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)look(true)});
+ addEventListener('pagehide',()=>look(true));
+}
+
+let slow;
+async function connect(){
+ $('note').textContent='Looking for saved games…';$('offline').hidden=true;
+ clearTimeout(slow);
+ slow=setTimeout(()=>{if(ready)return;$('note').textContent='The saved games are slow to load. Try again before you start a new game.';$('offline').hidden=false},10000);
+ if(games)return;
+ const [db,user]=await Promise.all(['db','user'].map(x=>window.claude?.use?.(x)??null)).catch(()=>[]);
+ const id=await user?.id?.();
+ if(!db||!id){if(!ready){clearTimeout(slow);open(store?'Your game is saved on this device only.':'This browser cannot save games.')}return}
+ const list=db.collection('data/users/'+id);
+ list.onSnapshot(s=>{
+  if(s.metadata.fromCache||playing)return;
+  for(const d of s.docs){const m=/^player-(\d)$/.exec(d.id),v=d.data();if(m&&v?.data)cloud[m[1]]=v}
+  games=list;clearTimeout(slow);open('Pick your number. Use the same one next time.');
+ },()=>{if(!ready){clearTimeout(slow);open('Your game is saved on this device only.')}});
+}
+$('retry').onclick=()=>location.reload();
+$('local').onclick=()=>open('Your game is saved on this device only.');
+draw();connect();
+}
+</script>
+</body>
+</html>
