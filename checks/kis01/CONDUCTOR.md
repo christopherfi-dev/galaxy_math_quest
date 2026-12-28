@@ -1,10 +1,23 @@
 # KIS Station · Finish the rooms
 
-**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The last game change was `4a3acce4` (`Station.html` is `fe0726a43e9f…`). It isn't published. Marc's link still has `ccb604cb`. Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
+**Claude Code · Marc’s current direction · 28 December**
+
+Keep the progress on the Bag and jar. For this pass, fix only Pip repeating “You found my old photo!” Keep small repairs short so the focus stays on the child’s journey from arriving at KIS to repairing the ship and flying home.
+
+Codex prepared [the isolated fix](https://github.com/christopherfi-dev/galaxy_math_quest/commit/ad3361129dac917d5ce0c275171ddbac6e0dd544) on `codex/kis-pip-greeting` from `af80dbe6`. Use that change once. Pip uses his existing locker request when the player returns. No words changed.
+
+**Stop at two checks total. Both already passed by touch in Chromium with a guest who saw the photo and left the locker shut.**
+
+1. Phone 390×760 · “What’s the code?” → “Which locker?” twice. Pip greeted the photo only on entry.
+2. iPad 820×1180 · Same loop, then “Is that my ship in your photo?” → Back. Pip answered and returned to the locker request.
+
+No additional runs, full suite, new audit or adjacent fixes for this change. Leave the graph and other findings for later. Keep it private. Report the result briefly, then stop.
+
+**Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The Pip candidate is `ad336112` (`Station.html` is `3b3830bf4696…`). It isn't published. Marc's link still has `ccb604cb`. Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
 
 **Pictures for later rooms are here.** [Engine and Weapons](archive/2026-12-24-j/README.md) · [Navigation and Power](archive/2026-12-24-k/README.md). Launch and Trophy are in [H](archive/2026-12-23-h/README.md). All are now in the game.
 
-**Now · 28 December · Codex's last two Bag findings are repaired, and so are three things Marc agreed to: Pip's words about the ship, the jar and the bar graph. Codex checks them next.** [Its recheck](archive/2026-12-28-codex-bag-recheck/README.md) found three of the four fixed and one partly fixed, with nothing lost or doubled. [The Bag](archive/2026-12-28-one-screen/README.md) and [the three fixes](archive/2026-12-28-three-fixes/README.md), with pictures, players and checks · [Brief for Codex](CODEX_CHECK.md) · Save layout 16. Not published.
+**Previous brief · 28 December · Codex's last two Bag findings are repaired, and so are three things Marc agreed to: Pip's words about the ship, the jar and the bar graph. Codex checks them next.** [Its recheck](archive/2026-12-28-codex-bag-recheck/README.md) found three of the four fixed and one partly fixed, with nothing lost or doubled. [The Bag](archive/2026-12-28-one-screen/README.md) and [the three fixes](archive/2026-12-28-three-fixes/README.md), with pictures, players and checks · [Brief for Codex](CODEX_CHECK.md) · Save layout 16. Not published.
 
 **28 December · A player went through the game from the very beginning.** [What they cared about, and where the main story fades](archive/2026-12-28-from-the-beginning/README.md). Marc says this game is not “just about code”, so judge it by what a child wants, understands and cares about. A try that does nothing now says “That didn’t work here.” His choice for the main story: the ship is the first one Pip fixed. Pip's new words wait for his yes. Leave Sal's story alone.
 
