@@ -1,5 +1,7 @@
 # KIS development history
 
+28 December 2026 · [Independent touch recheck of five fixes](2026-12-28-codex-five-recheck/README.md) · Both Bag fixes and the jar passed. The graph can miss zero on a phone. Pip can repeat his greeting.
+
 28 December 2026 · [Three fixes Marc agreed to](2026-12-28-three-fixes/README.md) · Ask Pip about your ship, the jar remembers where you were, and a bar goes to the line you touch. Not published.
 
 28 December 2026 · [Codex's last two Bag findings](2026-12-28-one-screen/README.md) · Join with shows everything on one screen, and no button moves for the yellow bar. What three players found next. Not published.
