@@ -152,7 +152,7 @@ function offerRoutes(first=false){
 }
 function thankForRoute(){
  salSays('Sal says, “Your '+GMQFuel.names[fuelPlan.best]+' route is better than any of ours! That’s the one we’ll use. Thank you, Cadet. Here, this is for you!”',
-   [['Thank you!',()=>awardOnce(routeCard)]]);
+   [['Thank you!',()=>awardOnce(routeCard,'rare')]]);
 }
 function inspectFuel(){
  const d=fuelPlan,done=d.winner!==null,started=d.active!==null||d.flights.some(f=>f.attempts.length);
@@ -238,6 +238,10 @@ def apply(html: str) -> str:
     patch("s.fuelPractice=resume?replay:GMQFuel.fresh();save();open(s.fuelPractice);", "s.fuelPractice=resume?replay:GMQFuel.fresh();save();openFuel(s.fuelPractice);")
     patch("'Try all five routes. Which one leaves the most fuel when you land?'", "'Try all three routes. Which one leaves the most fuel when you land?'")
     patch("return {routes:d.flights.length,route:d.winner,", "return {routes:GMQFuel.count(d),route:d.winner,")
+
+    # Marc, 28 December: "Rare is fine."
+    patch("function awardOnce(why){\n", "function awardOnce(why,kind=null){\n")
+    patch(" if(!S.cards.some(c=>c.why===why))giveCard(null,why);", " if(!S.cards.some(c=>c.why===why))giveCard(kind,why);")
 
     # Sal. He asks once by himself, after the child's battle card or the next time they talk.
     patch("   const a=navigationCourse.state();\n   if(navigationCourse.count()!==3)return questions();\n",

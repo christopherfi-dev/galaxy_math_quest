@@ -81,3 +81,23 @@ Nothing mentions a card before Sal gives it. The next-step box never sends a chi
 **Old saves.** A fuel plan saved with five routes starts again. A finished task and its card stay.
 
 Tried by touch from start to finish on both screens: yes straight away, no and then yes, stopping halfway, a wrong pick, and walking off before telling Sal.
+
+## Number 6, second half: Target Practice in easier words, and Sal's Rare card
+
+Marc: “Rare is fine. For the target practice. If you can make it easier to understand. That's fine”, then “But you. Cannot change the task”. `Station.html` `5bdc781c9f0c…`. The words are in `checks/kis01/revision/targetwords.py`. Only words changed. The lights, numbers, clock, rules and buttons are the same.
+
+| Where | Before | Now |
+|---|---|---|
+| Opening | “Tap any lit number. Add your hits as you go. Each cannon needs 16 to 20 points. Both need the same amount.” | “Tap the lit numbers and add them up. Stop on an even total from 32 to 40.” |
+| Clock | “You have 6 seconds to hit or stop. You can let the lights change once. If time runs out again, the round ends.” | “In a quick round, you get 6 seconds for each tap.” |
+| When the lights change | The usual line about tapping or stopping | “Time ran out! If it runs out again, the round ends.” |
+| Above the wall | “1 wait left”, “No waits left” | “Lights can change once”, “Last chance” |
+| After two misses | “You waited twice.” | “Time ran out twice.” |
+
+The equal share is explained at the end, when the child makes it, as before. Nia still answers “Why 32 to 40 points?”.
+
+Sal's secret card for the best route is now always Rare.
+
+![Target Practice, and Sal's Rare card](pictures/target.jpg)
+
+Tried by touch on both screens: letting the time run out twice, then a full round to the battle card.

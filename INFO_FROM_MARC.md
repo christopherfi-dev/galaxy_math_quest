@@ -3124,3 +3124,5 @@ No record was found of pupils trying the new versions of these tasks.
 - **28 December, Nia says hello.** Marc read her new words and said “Yes” to number 5. **Done, not published:** Nia's hello, and fewer buttons for Nia and Sal: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
 
 - **28 December, fuel routes.** Marc: “We can do A. But have the option. ... after they succeed. There are 2 other possible routes we are considering. Do you want to help out and calculate if they are safe or not? It should be obvious that this is purely optional. But if they do choose to do it, they get a hidden card. A secret card as a thank you because the route that they do find..is always the best of the 5 options”. **Done, not published:** [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
+
+- **28 December, Target Practice and Sal's card.** Marc: “Rare is fine. For the target practice. If you can make it easier to understand. That's fine”, then “But you. Cannot change the task”. **Done, not published:** only the words changed, and Sal's secret card is always Rare: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
