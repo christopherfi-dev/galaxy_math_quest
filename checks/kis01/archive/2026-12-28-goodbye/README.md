@@ -59,3 +59,25 @@ Marc read Nia's new words and said “Yes”. `Station.html` `dc12a3d55441…`. 
 ![Nia and Sal on an iPad and a phone](pictures/nia.jpg)
 
 Tried by touch on both screens. For the later talks, jobs were marked as done, not played again.
+
+## Number 6, first half: three fuel routes, and two for a child who wants to help
+
+Marc: “We can do A. But have the option. ... after they succeed. There are 2 other possible routes we are considering. Do you want to help out and calculate if they are safe or not? It should be obvious that this is purely optional. But if they do choose to do it, they get a hidden card. A secret card as a thank you because the route that they do find..is always the best of the 5 options”. `Station.html` `153122845632…`. The code is in `checks/kis01/revision/threeroutes.py`.
+
+![Sal asks, the two extra routes, the best route, and the card](pictures/routes.jpg)
+
+| When | What happens |
+|---|---|
+| The task | Three routes. Two reach Voltara and one can't reach its pump. 10 sums, down from 18. About 40 touches, down from about 70 |
+| After the battle card | Sal asks once: “Thank you, Cadet! We’re also thinking about two other routes. Do you want to help us check if they’re safe? You don’t have to!” |
+| “No, thanks” | “That’s fine! They’ll be on the fuel gauge if you change your mind.” Sal keeps a button for it too |
+| “Yes, I’ll help” | Two more routes, 8 sums. The child marks each one Safe or Not safe, then picks the best of all. They can stop and come back |
+| Tell Sal | “Your Iris route is better than any of ours! That’s the one we’ll use. Thank you, Cadet. Here, this is for you!” Then a hidden card, “For finding Sal the best route to Voltara.” |
+
+Nothing mentions a card before Sal gives it. The next-step box never sends a child to the extra routes.
+
+**Number rule.** 20,000 random maps: one extra route is always safe and always beats the other four, by 3 to 6 units. The other extra always runs out on the last leg. This check found that a child who closed the game after the extra routes would have lost all five. That is fixed.
+
+**Old saves.** A fuel plan saved with five routes starts again. A finished task and its card stay.
+
+Tried by touch from start to finish on both screens: yes straight away, no and then yes, stopping halfway, a wrong pick, and walking off before telling Sal.

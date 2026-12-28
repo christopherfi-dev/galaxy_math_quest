@@ -26967,49 +26967,58 @@ function mountStarMap(parent,d,ship,persist,engineProgress){
 const GMQFuel=(()=>{
 function fuelChart(random=Math.random) {
   const integer=(lo,hi)=>lo+Math.floor(random()*(hi-lo+1));
-  const rows=[],second=integer(2,12),best=second+integer(2,6);
-  for(let i=0;i<5;i++){
-    const first=integer(33,54), add=integer(31,52);
-    const pump=i===2 ? -integer(1,6) : integer(0,17);
-    // The tempting third plan looks competitive if the pilot counts fuel too early.
-    const balance=i===0?best:i===1?second:i===2?integer(3,18):-integer(1,6);
-    rows.push({cost:[first,100-first-pump,add+pump-balance],add});
-  }
-  for(let i=4;i>0;i--){
-    const j=integer(0,i);
-    [rows[i],rows[j]]=[rows[j],rows[i]];
-  }
-  return rows;
+  const second=integer(2,12),best=second+integer(2,6),extra=best+integer(3,6);
+  const route=(pump,balance)=>{
+    const first=integer(33,54),add=integer(31,52);
+    return {cost:[first,100-first-pump,add+pump-balance],add};
+  };
+  const mix=rows=>{
+    for(let i=rows.length-1;i>0;i--){
+      const j=integer(0,i);
+      [rows[i],rows[j]]=[rows[j],rows[i]];
+    }
+    return rows;
+  };
+  // The route that can't reach its pump looks good if the pilot counts the fuel too early.
+  return [...mix([route(integer(0,17),best),route(integer(0,17),second),route(-integer(1,6),integer(3,18))]),
+    ...mix([route(integer(6,17),extra),route(integer(0,17),-integer(1,6))])];
 }
 
  const names=['Coral','Jade','Amber','Iris','Azure'];
  const stopped=f=>f.stage==='short'||(f.leg<3&&['mark','filed'].includes(f.stage));
  const numeric=f=>['left','fill','short'].includes(f.stage);
- const count=d=>d.flights.filter(f=>f.stage==='filed').length;
- const stage=d=>d.winner!==null?'done':count(d)===5?'best':d.active===null?'choose':d.flights[d.active].stage;
+ const TASK=3;
+ const filed=list=>list.filter(f=>f.stage==='filed').length;
+ const count=d=>filed(d.flights);
+ const tally=d=>d.more?filed(d.flights.slice(TASK))+' of 2 tested':filed(d.flights.slice(0,TASK))+' of 3 tested';
+ const stage=d=>d.active!==null?d.flights[d.active].stage:
+   d.winner===null?(filed(d.flights.slice(0,TASK))===TASK?'best':'choose'):
+   !d.more?'done':filed(d.flights.slice(TASK))<2?'extra':d.best===null?'better':'found';
+ const chosen=d=>d.best===null?d.winner:d.best;
  const blank=()=>({stage:'ask',leg:0,tank:100,short:0,draft:'',helps:[],attempts:[]});
  function start(routes){
-   return {routes,active:null,flights:routes.map(blank),choices:[],winner:null};
+   return {routes,active:null,flights:routes.map(blank),choices:[],winner:null,more:false,finals:[],best:null};
  }
  const fresh=(r=Math.random)=>start(fuelChart(r));
  // Includes a tempting but inaccessible pump, and a landing at zero.
  const example=()=>start([
    {cost:[38,51,37],add:36},{cost:[43,60,22],add:32},
-   {cost:[48,52,29],add:43},{cost:[53,37,46],add:35},{cost:[50,41,52],add:39}
+   {cost:[48,52,29],add:43},{cost:[53,37,46],add:35},{cost:[50,41,27],add:39}
  ]);
  function validMap(rows){
    if(!Array.isArray(rows)||rows.length!==5)return false;
-   const good=[];
-   let blocked=0;
+   const ends=[];
    for(const r of rows){
      if(!r||!Array.isArray(r.cost)||r.cost.length!==3||
         ![...r.cost,r.add].every(x=>Number.isInteger(x)&&x>0&&x<=100))return false;
      const [a,b,c]=r.cost,atPump=100-a-b,left=atPump+r.add-c;
      if(a>=100||atPump+r.add>100)return false;
-     if(atPump<0)blocked++;
-     else if(left>=0)good.push(left);
+     ends.push(atPump<0?'pump':left<0?'last':left);
    }
-   return blocked===1&&good.length===2&&good[0]!==good[1];
+   const safe=list=>list.filter(Number.isInteger),three=ends.slice(0,TASK),two=ends.slice(TASK);
+   const [a,b]=safe(three),best=safe(two);
+   return three.includes('pump')&&safe(three).length===2&&a!==b&&
+     two.includes('last')&&best.length===1&&best[0]>Math.max(a,b);
  }
  const task=f=>f.stage+'-'+f.leg;
  const need=(r,f)=>f.stage==='fill'?r.add:r.cost[f.stage==='left'?f.leg-1:f.leg];
@@ -27047,15 +27056,21 @@ function fuelChart(random=Math.random) {
  }
  function act(d,action,v){
    const phase=stage(d),f=d.flights[d.active],r=d.routes[d.active];
-   if(phase==='done')return;
+   if(phase==='done'){if(action==='more')d.more=true;return}
+   if(phase==='found')return;
    if(action==='map'){d.active=null;return}
    if(action==='route'&&Number.isInteger(v)&&d.flights[v]){
      const flight=d.flights[v];
-     if(phase==='choose'&&flight.stage!=='filed')d.active=v;
+     if((phase==='choose'&&v<TASK||phase==='extra'&&v>=TASK)&&flight.stage!=='filed')d.active=v;
      if(phase==='best'&&flight.leg===3){
        d.choices.push(v);
-       if(d.flights.some(t=>t.leg===3&&t.tank>flight.tank))return 'You can land there. Which tank has more fuel left?';
+       if(d.flights.slice(0,TASK).some(t=>t.leg===3&&t.tank>flight.tank))return 'You can land there. Which tank has more fuel left?';
        d.winner=v;
+     }
+     if(phase==='better'&&flight.leg===3){
+       d.finals.push(v);
+       if(d.flights.some(t=>t.leg===3&&t.tank>flight.tank))return 'You can land there. Which tank has more fuel left?';
+       d.best=v;
      }
      return;
    }
@@ -27080,7 +27095,7 @@ function fuelChart(random=Math.random) {
  // balance or verdict alone. Each route has its own work in progress.
  function restore(d){
    if(!d||!validMap(d.routes)||!Array.isArray(d.flights)||d.flights.length!==5||
-      !Array.isArray(d.choices))return null;
+      !Array.isArray(d.choices)||!Array.isArray(d.finals)||typeof d.more!=='boolean')return null;
    const recovered=start(d.routes);
    for(let i=0;i<5;i++){
      const src=d.flights[i],f=recovered.flights[i];
@@ -27099,16 +27114,23 @@ function fuelChart(random=Math.random) {
         (src.draft&&!numeric(f)))return null;
      f.draft=src.draft;
    }
-   if(d.active!==null)act(recovered,'route',d.active);
-   if(recovered.active!==d.active||recovered.choices.length)return null;
    for(const pick of d.choices){
      const n=recovered.choices.length;
      act(recovered,'route',pick);
      if(recovered.choices.length===n)return null;
    }
-   return recovered.winner===d.winner?recovered:null;
+   if(d.more)act(recovered,'more');
+   if(recovered.more!==d.more||(!d.more&&recovered.flights.slice(TASK).some(f=>f.attempts.length||f.helps.length)))return null;
+   if(d.active!==null)act(recovered,'route',d.active);
+   if(recovered.active!==d.active)return null;
+   for(const pick of d.finals){
+     const n=recovered.finals.length;
+     act(recovered,'route',pick);
+     if(recovered.finals.length===n)return null;
+   }
+   return recovered.winner===d.winner&&recovered.best===d.best?recovered:null;
  }
- return {names,fresh,example,validMap,restore,need,stopped,count,stage,numeric,act};
+ return {names,fresh,example,validMap,restore,need,stopped,count,tally,chosen,stage,numeric,act};
 })();
 if(typeof module==='object'&&module.exports)module.exports=GMQFuel;
 
@@ -27172,7 +27194,7 @@ function mountFuel(parent,d,ship,persist,options={}){
  function say(){
    if(!read)return;
    stop();
-   const words=[box.querySelector('.fuelName').textContent,M.count(d)+' of 5 tested',reading,box.querySelector('.fuelMessage')?.textContent].filter(Boolean).join('. ');
+   const words=[box.querySelector('.fuelName').textContent,M.tally(d),reading,box.querySelector('.fuelMessage')?.textContent].filter(Boolean).join('. ');
    const line=new SpeechSynthesisUtterance(words);
    line.lang='en';line.rate=.9;speaking=true;read.speak(line);
  }
@@ -27186,6 +27208,7 @@ function mountFuel(parent,d,ship,persist,options={}){
    if(leaving)return;
    stop();
    if(action==='collect'||action==='exit'){options.leave();return}
+   if(action==='sal'){options.thank();return}
    const prev=M.stage(d),from=current()?.leg;
    if(action==='help')helping=!helping;
    notice=M.act(d,action,n)||'';
@@ -27223,22 +27246,30 @@ function mountFuel(parent,d,ship,persist,options={}){
    el(tube,'i','needle');
  }
  function flightList(p,phase){
-   const best=phase==='best',done=phase==='done';
+   const best=phase==='best'||phase==='better',done=phase==='done',extra=phase==='extra',found=phase==='found';
    const training=options.pending&&!options.practice;
-   title(p,done?(training?'Fuel Calculation passed!':'Practice plan ready!'):
-     best?'Which route leaves the most fuel?':'Test routes to Voltara');
-   const result=done?(training?'Sal saved the ':'You chose the ')+M.names[d.winner]+' route. With '+units(d.flights[d.winner].tank)+' left, we can keep flying until the pad is free!':'';
-   const sub=el(p,'p','fuelSub',done?result:
-     best?'Two routes reached Voltara. Tap the one that gives us more fuel to wait.':
-     'Try all five routes. Each starts with 100 units of fuel.');
-   reading=p.querySelector('.fuelHeading').textContent+' '+sub.textContent;
+   const [head,line]={
+     choose:['Test routes to Voltara','Try all three routes. Each starts with 100 units of fuel.'],
+     best:['Which route leaves the most fuel?','Two routes reached Voltara. Tap the one that gives us more fuel to wait.'],
+     done:[training?'Fuel Calculation passed!':'Practice plan ready!',done?(training?'Sal saved the ':'You chose the ')+M.names[d.winner]+' route. With '+units(d.flights[d.winner].tank)+' left, we can keep flying until the pad is free!':''],
+     extra:['Are these two routes safe?','You already have a good route. These two are extra, so you can stop any time.'],
+     better:['Which route leaves the most fuel now?','Three routes reach Voltara. Tap the one with the most fuel left.'],
+     found:['You found the best route!',found?M.names[d.best]+' leaves us '+units(d.flights[d.best].tank)+'. That’s the most fuel of all five!':'']
+   }[phase];
+   title(p,head);
+   const sub=el(p,'p','fuelSub',line);
+   reading=head+' '+sub.textContent;
    const list=el(p,'div','flightList');
-   d.flights.forEach((f,i)=>{
+   // The new routes come first. While they're being tested, the saved route stays below them to compare.
+   const rows=extra?[3,4,d.winner]:d.more?[3,4,0,1,2]:[0,1,2];
+   rows.forEach(i=>{
+     const f=d.flights[i];
      const tested=f.stage==='filed',safe=tested&&f.leg===3;
-     const can=best?safe:!tested;
+     const can=best?safe:!done&&!found&&!tested;
+     const kept=done||extra?i===d.winner:found&&i===d.best;
      const b=can?button(list,'fuelPath','','route',i):el(list,'div','fuelPath logged');
      b.style.setProperty('--planet',art.paints[i]);
-     if(done&&i===d.winner)b.classList.add('winner');
+     if(kept)b.classList.add('winner');
      icon(b,'miniMoon',art.moon(i));
      const text=el(b,'span','routeName');
      el(text,'strong','',M.names[i]);
@@ -27262,14 +27293,15 @@ function mountFuel(parent,d,ship,persist,options={}){
        icon(line,'tinyPump',art.pump);
        el(b,'strong','openPath',active?'Resume':'Test');
      }
-     el(b,'span','pointer',can?'›':done&&i===d.winner?'✓':'');
+     el(b,'span','pointer',can?'›':kept?'✓':'');
    });
-   if(!best&&!done)reading+=' '+el(p,'p','fuelTip','We may need to keep flying until the landing pad is free.').textContent;
+   if(phase==='choose')reading+=' '+el(p,'p','fuelTip','We may need to keep flying until the landing pad is free.').textContent;
    if(done&&training){
      const reward=el(p,'div','fuelReward');
      reading+=' '+el(reward,'strong','','Navigation · '+options.count()+' of 3 tasks complete').textContent;
      if(options.pending())button(reward,'fuelGold fuelClaim','Collect my battle card','collect');
    }
+   if(found&&options.tellSal?.())button(el(p,'div','fuelReward'),'fuelGold fuelClaim','Tell Sal','sal');
    if(notice)message(p,notice);
  }
  function scene(p,phase,i,r,f,stops){
@@ -27298,7 +27330,7 @@ function mountFuel(parent,d,ship,persist,options={}){
  function trip(p,phase){
    const i=d.active,r=d.routes[i],f=current();
    const stops=['KIS',M.names[i]+' Moon','Pump','Voltara'],place=stops[f.leg];
-   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:'What should Sal write in the flight log?'};
+   const prompts={ask:'Can you reach the next stop?',left:'How much fuel is left?',fill:'How much fuel is in the tank?',short:'How much fuel is missing?',mark:d.more?'Is this route safe?':'What should Sal write in the flight log?'};
    const help={ask:'Is the number in your tank the same as the fuel you need, or more?',left:'Start with the fuel you had. Count back by the amount you used.',
      fill:'You keep the fuel you had. The pump gives you more.',short:'Count up from what you have to what the flight needs.',
      mark:'Check the map. Did you reach Voltara or need more fuel?'};
@@ -27338,8 +27370,8 @@ function mountFuel(parent,d,ship,persist,options={}){
    button(controls,'',helping?'Hide help':'Help','help');
    if(phase==='ask'||phase==='mark'){
      const mark=phase==='mark';
-     button(controls,'decision',mark?landed:'Yes','decide',true);
-     button(controls,'decision',mark?shortage:'No','decide',false);
+     button(controls,'decision',mark?d.more?'Safe':landed:'Yes','decide',true);
+     button(controls,'decision',mark?d.more?'Not safe':shortage:'No','decide',false);
    }else{
      if(options.leave)button(controls,'fuelExit','Back to room','exit');
      button(controls,'fuelGold','Check','check');
@@ -27352,9 +27384,9 @@ function mountFuel(parent,d,ship,persist,options={}){
    const phase=M.stage(d),f=current();
    box.dataset.phase=phase;
    const head=el(box,'header','fuelHead');
-   const where=f?M.names[d.active]+' route':options.practice?'Practice':'Fuel Calculation';
+   const where=f?M.names[d.active]+' route':options.practice?'Practice':d.more?'Extra routes':'Fuel Calculation';
    el(head,'strong','fuelName',where);
-   el(head,'span','fuelTally',M.count(d)+' of 5 tested');
+   el(head,'span','fuelTally',M.tally(d));
    if(read)button(head,'listen','Read to me','listen');
    const body=el(box,'div','fuelBody');
    if(f)trip(body,phase);else flightList(body,phase);
@@ -29882,7 +29914,7 @@ const jobs={
   drones:['Weapons','Weapons Coding','Practice cannon lock','Light every odd number. What sign appears on the lock?'],
   racks:['Weapons','Ammo Count','Supply racks','The cannons fire in pairs. Which racks need a spare?'],
   target:['Weapons','Target Practice','Target wall','Add each hit to your score. Stop on an even number from 32 to 40. Both ends count.'],
-  fuel:['Navigation','Fuel Calculation','Fuel gauge','Try all five routes. Which one leaves the most fuel when you land?'],
+  fuel:['Navigation','Fuel Calculation','Fuel gauge','Try all three routes. Which one leaves the most fuel when you land?'],
   hop:['Navigation','Coordinate Plotting','Flight map','Follow the moves for each day. Mark where you stop. Where is the hidden star?'],
   cargo:['Navigation','Cargo Load','Cargo trolley','Pack 7 crates. Take both starred crates. The lift needs exactly 30 tons.'],
   board:['Power','Circuit Connection','Wire board','Look at the number. Connect one wire for each place. Try both boards.'],
@@ -33518,15 +33550,15 @@ let fuelView;
 const fuelPlan=s.fuelPlan=GMQFuel.restore(s.fuelPlan)||GMQFuel.fresh();
 const fuelBrief='Sal says, “Voltara’s landing pad gets busy. We might have to fly around and wait. Which route leaves us the most fuel?”';
 function fuelReport(){
- const w=fuelPlan.winner;
+ const w=GMQFuel.chosen(fuelPlan);
  return w===null?'Sal saved your flight plan.':
    'Sal saved the '+GMQFuel.names[w]+' route with '+fuelPlan.flights[w].tank+' units left.';
 }
 function fuelClue(){
  if(fuelPlan.winner!==null)return fuelReport()+' Tap the gauge to look back.';
  const count=GMQFuel.count(fuelPlan);
- if(count===5)return 'All five routes tested. Tap the gauge to choose the one with the most fuel left.';
- return (count?count+' of 5 routes tested. ':'Sal needs fuel to wait for a landing pad. ')+'Tap the fuel gauge just right of the back door.';
+ if(count===3)return 'All three routes tested. Tap the gauge to choose the one with the most fuel left.';
+ return (count?count+' of 3 routes tested. ':'Sal needs fuel to wait for a landing pad. ')+'Tap the fuel gauge just right of the back door.';
 }
 // Show the time left on the existing reading pause. The reader still
 // owns the buttons and decides when they can be used.
@@ -33554,8 +33586,9 @@ function visitSal(crew,answers){
  const reply=text=>()=>salSays('“'+text+'”',back);
  function ask(){
    if(jarAwake()&&!S.cards.some(c=>c.why===jarCard))return salSays('Sal says, “You did it! YOU DID IT! I carried that jar all the way from another planet, and it was full of alien life! Wait until Earth hears about this! Here, you earned it!”',[['Thank you!',()=>awardOnce(jarCard)]]);
+   if(routeThanks())return thankForRoute();
    const a=navigationCourse.state();
-   if(navigationCourse.count()!==3)return questions();
+   if(navigationCourse.count()!==3)return routesOpen()&&!s.routesAsked?offerRoutes(true):questions();
    const offer=replay=>offerPart(navigationCourse,roomArt.B6_1||roomArt.cadet_7_front,navigationReport,replay);
    const actions=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
      [[a.choice?'See my Navigator':'Choose my Navigator',()=>offer(false)]];
@@ -33563,18 +33596,19 @@ function visitSal(crew,answers){
    salSays('Sal says, “'+line+'”',[...actions,['Other questions',questions],leave]);
  }
  function questions(){
-   const w=fuelPlan.winner;
+   const w=GMQFuel.chosen(fuelPlan);
    const line=w===null?fuelBrief:'Sal says, “I saved your '+GMQFuel.names[w]+' route. With '+fuelPlan.flights[w].tank+' units left, we can keep flying if the pad is busy!”';
    const cargoLine=s.loaded?'Both starred crates are aboard. The way to Power Bay is clear.':towerBrief;
    const asks=[
      ['Cargo lift',()=>salSays('“'+cargoLine+'”',[['How much can it carry?',reply(liftBalance)],...back])],
      ['What about Scout?',()=>salSays(S.done.hop?scoutMessage:'“Scout is missing. Tap the flight map left of the back door. Mark each photo so we know where to start looking.”',back)],
-     [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The five little lights show how many routes you’ve checked.')],
-     ['Why test five routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
+     [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The little lights show how many routes you’ve checked.')],
+     ['Why test three routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
      ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
      ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])]
    ];
-   const [cargo,scout,plan,routes,out,island]=asks;
+   if(routesOpen())asks.push(['The two extra routes',()=>offerRoutes()]);
+   const [cargo,scout,start,routes,out,island,extra]=asks,plan=extra||start;
    const fit=[...(!S.done.fuel?[plan,routes]:!S.done.hop?[scout,plan]:!s.loaded?[cargo,plan]:[plan,scout]),island];
    salSays(S.done.fuel&&S.done.hop&&!s.loaded?'Sal says, “'+towerBrief+' Tap the crates in front of the door to Power Bay.”':line,[
      ...fit,moreQuestions(asks.filter(a=>!fit.includes(a)),salSays,[leave]),leave]);
@@ -33582,41 +33616,63 @@ function visitSal(crew,answers){
  ask();
 }
 function gaugeFace(){
- const n=GMQFuel.count(fuelPlan),ready=fuelPlan.winner!==null;
+ const n=GMQFuel.count(fuelPlan),ready=fuelPlan.winner!==null,lamps=fuelPlan.more?5:3,at=Math.round(n*5/lamps);
  return rect(0,0,100,100,'#19384e',10,'#839cb0',4)+
    rect(9,7,82,60,'#07182b',9,'#4894a1',2)+
    path('M19 47A31 23 0 0 1 81 47','none',ready?ice:'#ffc865',5)+
    many(5,i=>path('M'+(20+15*i)+' '+[43,28,25,28,43][i]+'v6','none',white,3))+
-   path('M50 52L'+(23+10*n)+' '+[43,37,32,32,37,43][n],'none','#ff8c74',5)+
-   circle(50,52,6,white)+many(5,i=>rect(9+17*i,75,14,12,i<n?ice:'#0b1d33',3))+
+   path('M50 52L'+(23+10*at)+' '+[43,37,32,32,37,43][at],'none','#ff8c74',5)+
+   circle(50,52,6,white)+many(lamps,i=>rect((lamps===5?9:26)+17*i,75,14,12,i<n?ice:'#0b1d33',3))+
    (ready?path('M32 91L45 97L68 87','none',ice,5):rect(23,90,54,5,'#44566e',2));
+}
+// The extra routes wait on the gauge. Sal asks once, and never puts them in the way of the next job.
+const routeCard='For finding Sal the best route to Voltara.';
+const routesOpen=()=>fuelPlan.winner!==null&&fuelPlan.best===null;
+const routeThanks=()=>fuelPlan.best!==null&&!S.cards.some(c=>c.why===routeCard);
+function openFuel(plan){
+ const practice=plan!==fuelPlan;
+ say('Fuel Calculation');
+ let lights=GMQFuel.count(plan),passed=plan.winner!==null,best=plan.best;
+ fuelView=mountFuel(panel(),plan,roomArt.dockShip,()=>{
+   save();
+   const n=GMQFuel.count(plan),won=plan.winner!==null;
+   if(practice||(n===lights&&won===passed&&best===plan.best))return;
+   if(won&&!passed){
+     creditNavigation();
+     lines=[...lines.slice(-3),{text:'Fuel Calculation passed! '+fuelReport()}];drawLog();
+   }
+   lights=n;passed=won;best=plan.best;
+   drawStatus();drawFurniture('nav',host.engine.roomEls.ks_nav);
+ },{practice,leave:closeLook,count:()=>navigationCourse.count(),pending:()=>S.cards.some(c=>c.task==='fuel'&&c.unseen),
+   tellSal:()=>!practice&&routeThanks(),thank:()=>{closeLook();thankForRoute()}});
+}
+function openExtraRoutes(){
+ s.routesAsked=true;GMQFuel.act(fuelPlan,'more');save();
+ openFuel(fuelPlan);
+}
+function offerRoutes(first=false){
+ s.routesAsked=true;save();
+ salSays('Sal says, “'+(first?'Thank you, Cadet! ':'')+
+   (fuelPlan.more?'You started checking our two other routes. Do you want to keep going? You don’t have to!':
+     (first?'We’re also':'We’re')+' thinking about two other routes. Do you want to help us check if they’re safe? You don’t have to!')+'”',[
+   ['Yes, I’ll help',()=>present(openExtraRoutes)],
+   ['No, thanks',()=>salSays('“That’s fine! They’ll be on the fuel gauge if you change your mind.”',[['Leave',()=>{}]])]]);
+}
+function thankForRoute(){
+ salSays('Sal says, “Your '+GMQFuel.names[fuelPlan.best]+' route is better than any of ours! That’s the one we’ll use. Thank you, Cadet. Here, this is for you!”',
+   [['Thank you!',()=>awardOnce(routeCard)]]);
 }
 function inspectFuel(){
  const d=fuelPlan,done=d.winner!==null,started=d.active!==null||d.flights.some(f=>f.attempts.length);
- const msg=done?'Fuel Calculation passed! '+fuelReport():
+ const msg=done?'Fuel Calculation passed! '+fuelReport()+(routesOpen()?' You can check two more routes for Sal if you want to.':''):
    started?'Sal saved your flights. Which route leaves the most fuel in case the landing pad is busy?':fuelBrief;
- function open(plan){
-   const practice=plan!==fuelPlan;
-   say('Fuel Calculation');
-   let lights=GMQFuel.count(plan);
-   fuelView=mountFuel(panel(),plan,roomArt.dockShip,()=>{
-     save();
-     if(!practice&&(lights!==GMQFuel.count(plan)||plan.winner!==null)){
-       lights=GMQFuel.count(plan);
-       if(plan.winner!==null){
-         creditNavigation();
-         lines=[...lines.slice(-3),{text:'Fuel Calculation passed! '+fuelReport()}];drawLog();
-       }
-       drawStatus();drawFurniture('nav',host.engine.roomEls.ks_nav);
-     }
-   },{practice,leave:closeLook,count:()=>navigationCourse.count(),pending:()=>S.cards.some(c=>c.task==='fuel'&&c.unseen)});
- }
- const options=[[done?'Look back':started?'Keep testing':'Test routes',()=>open(d),true]];
+ const look=[done?'Look back':started?'Keep testing':'Test routes',()=>openFuel(d),true];
+ const options=!routesOpen()?[look]:[[d.more?'Keep checking routes':'Check two more routes',openExtraRoutes],...(d.more?[]:[look])];
  if(done){
    const replay=GMQFuel.restore(s.fuelPractice);
    const resume=replay&&replay.winner===null;
    options.push([resume?'Resume practice':'Try a new map',()=>{
-     s.fuelPractice=resume?replay:GMQFuel.fresh();save();open(s.fuelPractice);
+     s.fuelPractice=resume?replay:GMQFuel.fresh();save();openFuel(s.fuelPractice);
    }]);
  }
  say(msg,[...options,leave]);
@@ -34567,7 +34623,7 @@ function navigationAward(...args){
      why:'For finding the route to Voltara with the most fuel left.',
      evidence:d=>{
        const attempts=d.flights.flatMap(f=>f.attempts);
-       return {routes:d.flights.length,route:d.winner,land:d.flights[d.winner].tank,
+       return {routes:GMQFuel.count(d),route:d.winner,land:d.flights[d.winner].tank,
          tries:attempts.length+d.choices.length,misses:attempts.filter(a=>!a.ok).length+d.choices.length-1,
          help:d.flights.some(f=>f.helps.length>0)};
      }}
@@ -36502,14 +36558,14 @@ function chartDrawer(place,x,y,w,h){
 }
 // The same dial and five lamps, inside the painted gauge.
 function fuelGauge(place,x,y,w,h){
- const n=GMQFuel.count(fuelPlan),ready=fuelPlan.winner!==null;
+ const n=GMQFuel.count(fuelPlan),ready=fuelPlan.winner!==null,lamps=fuelPlan.more?5:3,at=Math.round(n*5/lamps);
  place('fuel',x,y,w,h,429,'<svg width="100" height="100" viewBox="0 0 252 448" preserveAspectRatio="none" style="overflow:visible">'+
    '<rect x="8" y="12" width="246" height="442" rx="26" fill="#10233d" opacity=".3"/><image width="252" height="448" href="'+roomArt.K3_6+'"/>'+
    path('M70 168A51 51 0 0 1 172 168','none',ready?ice:'#ffc865',10)+
    many(5,i=>path('M'+[84,99,121,143,158][i]+' '+[156,136,128,136,156][i]+'l'+[8,5,0,-5,-8][i]+' '+[4,8,9,8,4][i],'none',white,4))+
-   path('M121 172L'+[78,86,107,135,156,164][n]+' '+[158,139,128,128,139,158][n],'none','#ff8c74',9)+circle(121,172,10,white)+
+   path('M121 172L'+[78,86,107,135,156,164][at]+' '+[158,139,128,128,139,158][at],'none','#ff8c74',9)+circle(121,172,10,white)+
    (ready?path('M98 212L115 229L147 199','none',ice,11):'')+
-   many(5,i=>rect(80,346-24*i,82,17,i<n?ice:'#1d3a55',5,i<n?'#d9fffa':'#4b6a86',2))+'</svg>');
+   many(lamps,i=>rect(80,(lamps===5?346:322)-24*i,82,17,i<n?ice:'#1d3a55',5,i<n?'#d9fffa':'#4b6a86',2))+'</svg>');
 }
 function fitLaunch(plan){
  const bay=plan.rooms.ks_launch,find=id=>bay.spots.find(p=>p.id===id);
@@ -37635,6 +37691,11 @@ if(kisTab.current()&&pipHasCard())awardOnce(pipReason);
 if(kisTab.current())restoreFinds();
 if(S.kisOpening==='done')setTimeout(announceAward,500);
 return {...rehearsal,welcomeHome,story:s,repaint:refresh,shipDecals,afterCard(c){
+ if(!c.unseen&&c.task==='fuel'&&s.room==='nav'&&routesOpen()&&!s.routesAsked){
+   if(S.kisNavigation?.notice||READ.open){setTimeout(()=>this.afterCard(c),300);return}
+   if(!widget&&!modal.open&&!MENU.open)offerRoutes(true);
+   return;
+ }
  if(c.unseen||!['core','species'].includes(c.task)||!S.done.core||!S.done.species||S.done.starmap)return;
  if(s.room!=='engine')return;
  if(S.kisEngine?.notice||READ.open){setTimeout(()=>this.afterCard(c),300);return}

@@ -3122,3 +3122,5 @@ No record was found of pupils trying the new versions of these tasks.
 - **28 December, Pip notices the repair.** Marc: “Yes. Fix that”. **Done, not published:** after a repair Pip talks about it first, and his key card waits on a button. No new words: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md). Number 3 of the six was withdrawn, because the opening story already gives the reason to fix the ship.
 
 - **28 December, Nia says hello.** Marc read her new words and said “Yes” to number 5. **Done, not published:** Nia's hello, and fewer buttons for Nia and Sal: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
+
+- **28 December, fuel routes.** Marc: “We can do A. But have the option. ... after they succeed. There are 2 other possible routes we are considering. Do you want to help out and calculate if they are safe or not? It should be obvious that this is purely optional. But if they do choose to do it, they get a hidden card. A secret card as a thank you because the route that they do find..is always the best of the 5 options”. **Done, not published:** [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
