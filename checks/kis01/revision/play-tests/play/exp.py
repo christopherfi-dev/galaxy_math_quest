@@ -53,9 +53,9 @@ with sync_playwright() as pw:
         g.w(250); assert g.p.locator('.jxRow.you i').count()==n; g.shot('x14-send'); B('Send').tap(); g.w(300)
     send(gr[-2]); print('COPY',say()); assert D()['groups']==gr
     send(gr[-1]+1); print('MISS',say()); assert D()['groups']!=gr; g.w(1200); g.shot('x15-miss')
-    # leave in the middle, reload, and come back
-    keep=D(); g.p.reload(timeout=90000); g.w(1500); g.close(); assert D()['groups']==keep['groups']
-    openjar('Go on with the experiment'); print('BACK',say()); B('Watch the dots').tap(); ready('Flash the lamp',30000); gr=D()['groups']; assert marks()==gr[:-1]
+    # leave in the middle, reload, and come back. The jar in the room blinks before the reload too
+    keep=D(); g.close(); assert g.ev("document.querySelectorAll('.jarWait circle').length")==11,'the jar in the room is not blinking'; g.p.reload(timeout=90000); g.w(1500); g.close(); assert D()['groups']==keep['groups']
+    g.spot('sample'); assert g.text().startswith('The dots in Sal’s jar are blinking again.') and g.ev("document.querySelectorAll('.jarWait').length")==1; g.choose('Watch the dots'); g.w(500); print('BACK',say()); ready('Flash the lamp',30000); gr=D()['groups']; assert marks()==gr[:-1]
     send(gr[-1]); print('RIGHT',say()); ready('Watch the new pattern').tap(); ready('Flash the lamp',30000); gr=D()['groups']; print(gr,marks()); assert marks()==gr[:-1] and len(gr)==5; fit('x16-hard')
     n0=g.ev('S.cards.length'); send(gr[-1]); g.w(3600); fit('x17-rainbow'); g.w(3500); print('SAL',g.p.locator('.jxSal').inner_text()); fit('x18-sal'); assert g.ev('S.cards.length')==n0
     g.p.get_by_role('button',name='Back to the room',exact=True).tap(); g.w(700); g.shot('x19-room')

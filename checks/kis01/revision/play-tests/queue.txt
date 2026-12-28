@@ -308,3 +308,16 @@ bagflow-phone-pairs6|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflo
 bagflow-phone-pairs7|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow pairs7
 bagflow-phone-safety5|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow safety 5
 bagflow-phone-safety6|@PY@ -B @WORK@/play/bagflow.py 3202 phone @WORK@/out/bagflow safety 6
+fixes-land-pip|@PY@ -B @WORK@/play/threefixes.py 3202 land @WORK@/out/fixes pip
+fixes-land-ship|@PY@ -B @WORK@/play/threefixes.py 3202 land @WORK@/out/fixes ship
+fixes-land-jar|@PY@ -B @WORK@/play/threefixes.py 3202 land @WORK@/out/fixes jar
+fixes-land-bars|@PY@ -B @WORK@/play/threefixes.py 3202 land @WORK@/out/fixes bars
+fixes-port-pip|@PY@ -B @WORK@/play/threefixes.py 3202 port @WORK@/out/fixes pip
+fixes-port-ship|@PY@ -B @WORK@/play/threefixes.py 3202 port @WORK@/out/fixes ship
+fixes-port-jar|@PY@ -B @WORK@/play/threefixes.py 3202 port @WORK@/out/fixes jar
+fixes-port-bars|@PY@ -B @WORK@/play/threefixes.py 3202 port @WORK@/out/fixes bars
+fixes-phone-pip|@PY@ -B @WORK@/play/threefixes.py 3202 phone @WORK@/out/fixes pip
+fixes-phone-ship|@PY@ -B @WORK@/play/threefixes.py 3202 phone @WORK@/out/fixes ship
+fixes-phone-jar|@PY@ -B @WORK@/play/threefixes.py 3202 phone @WORK@/out/fixes jar
+fixes-phone-bars|@PY@ -B @WORK@/play/threefixes.py 3202 phone @WORK@/out/fixes bars
+fixes-phone-names|@PY@ -B @WORK@/play/threefixes.py 3202 phone @WORK@/out/fixes names

@@ -3177,6 +3177,11 @@ body.tpicking #place, body.tjobbing #place, body.tjobbing .log { visibility: hid
 #tjob .pilotBook .tjrow .tjminus{min-height:42px;min-width:36px}
 #toy .row.stationActions{display:flex;flex-wrap:wrap;gap:8px}
 #toy .stationActions .btn{min-height:46px}
+/* The dots in Sal's jar keep blinking while they wait for an answer. */
+.fixture[data-prop=sample] .jarWait circle{animation:jarWait 2.4s infinite}
+@keyframes jarWait{0%,12%,24%,36%,100%{fill:#4d8e47;stroke:#2a6b48}6%,18%,30%{fill:#f2ff9d;stroke:#fff}}
+@media(prefers-reduced-motion:reduce){.fixture[data-prop=sample] .jarWait circle{animation:none;fill:#d9f58a}}
+.heatDesk .heatCol>button.level:first-child::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
 #aim:has(.aimx){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
 #aim .aimx{margin-left:auto;padding:3px 11px;border-radius:9px;background:#08294b;color:#ffe499;white-space:nowrap}
 @media(min-width:900px) and (orientation:landscape){
@@ -25122,7 +25127,7 @@ function storyProp(type,s){
     stamp('A1_3',0,18,96,82,190/167)+(s.shared?stamp('Jar',66,2,34,49,190/167):'')+
     (t.string?'':stamp('A1_4',3,2,50,38,190/167)):
     stamp('A1_2',0,0,100,100,190/167)+path('M31 74L48 58L68 72L56 71L50 79L44 72Z','none','#58452d',1.5);
- case 'sample':return stamp('A1_5',0,0,100,100,186/253)+(s.tilted?many(11,i=>circle(23+41*i%53,41+31*i%43,3.5,s.jarTest?.part==='done'?['#ff5a5f','#ff9f43','#ffe14d','#5be37d','#4db8ff','#b983ff'][i%6]:'#4d8e47',s.jarTest?.part==='done'?'#fff':'#2a6b48',1)):'');
+ case 'sample':return stamp('A1_5',0,0,100,100,186/253)+(s.tilted?(jarWaits()?'<g class="jarWait">':'<g>')+many(11,i=>circle(23+41*i%53,41+31*i%43,3.5,s.jarTest?.part==='done'?['#ff5a5f','#ff9f43','#ffe14d','#5be37d','#4db8ff','#b983ff'][i%6]:'#4d8e47',s.jarTest?.part==='done'?'#fff':'#2a6b48',1))+'</g>':'');
  case 'well':return rect(0,0,100,100,ink,8,blue,4)+path('M6 2L32 68H73L94 2M32 68L4 97M73 68L94 97','none','#3e5770',3)+
    (t.key?'':s.raised?stamp('A2_3',10,0,75,89,210/146):stamp('A2_3',31,24,38,40,210/146));
  case 'grate':return rect(0,0,100,100,ink,9,blue,4)+(!s.up?stamp('A2_2',22,23,56,60,245/119):'')+
@@ -26166,8 +26171,9 @@ const GMQHeat=(()=>{
    if(task==='help'&&(!cool(d)||asking)&&!d.help.includes(stage))d.help.push(stage);
    if(task==='bar'&&stage==='bars'&&Number.isInteger(n)&&n>=0&&n<32){
      const i=Math.floor(n/8),h=n%8+1;
-     d.bars[i]=d.bars[i]===h?h-1:h;
+     d.bars[i]=h;
    }
+   if(task==='empty'&&stage==='bars'&&Number.isInteger(n)&&n>=0&&n<4)d.bars[n]=0;
    if(task==='check'&&stage==='bars'){
      if(d.bars.includes(0))return 'Make a bar for each pipe first.';
      record([...d.bars]);
@@ -26306,6 +26312,11 @@ function mountHeat(parent,d,persist){
        if(d.stage==='bars'){
          const cell=press(col,cls,'','bar',8*i+k-1);
          cell.setAttribute('aria-label',name+' '+k+(k===1?' drop':' drops'));
+         // The bar goes to the line nearest the finger. The keyboard chooses its own step.
+         cell.onclick=e=>{
+           const box=col.getBoundingClientRect(),line=e.detail?Math.min(8,Math.round((box.bottom-e.clientY)/box.height*8+.02)):k;
+           line>0?handle('bar',8*i+line-1):handle('empty',i);
+         };
          cell.setAttribute('aria-pressed',String(k===d.bars[i]));
        }else el(col,'div',cls);
      }
@@ -26371,10 +26382,10 @@ function mountHeat(parent,d,persist){
    }
    const foot=el(board,'div','heatFoot');
    if(!done)press(foot,'',hint?'Hide help':'Help','help');
-   const help=stage==='bars'?'Tap inside a step to fill it. Tap the top step again to go down one.':
+   const help=stage==='bars'?'The bar goes to the line you tap. Tap a lower line to make it shorter.':
      stage==='first'?'The tallest bar shows which pipe needs the most water.':
      'Count up from the top of the '+b+' bar to the top of the '+a+' bar in '+(step===2?'twos.':'ones.');
-   const text=stage==='bars'?'Tap just below the line you want.':
+   const text=stage==='bars'?'Tap the line you want.':
      stage==='first'?'Tap a bar or the name below it.':
      stage==='gap'?'Compare the two bright bars. Count the drops between their tops.':
      stage==='double'?'The hot spots are the same. This time each spot needs 2 drops.':
@@ -30813,6 +30824,7 @@ function drawnJar(rest){
 const jarCard='For waking the green dots in Sal’s jar.';
 s.jarTest=GMQJar.restore(s.jarTest)||undefined;if(!s.jarTest)delete s.jarTest;
 const jarAwake=()=>s.jarTest?.part==='done';
+const jarWaits=()=>['steady','growing'].includes(s.jarTest?.part);
 const rainbow=['#ff5a5f','#ff9f43','#ffe14d','#5be37d','#4db8ff','#b983ff'];
 // After the experiment the jar keeps its colors, in every picture of it.
 const jarLook=jar=>jarAwake()?{glow:()=>.7,dark:.3,color:i=>rainbow[(i+Math.floor(jar.time*1.6))%6]}:{};
@@ -30824,7 +30836,7 @@ function jarThing(id){
   cool:'<path d="M50 8V84M17 27L83 65M83 27L17 65" stroke="#a8e4ff" stroke-width="6" stroke-linecap="round"/><path d="M40 14L50 24L60 14M40 78L50 68L60 78M20 38L33 36L29 23M80 54L67 56L71 69M80 38L67 36L71 23M20 54L33 56L29 69" stroke="#a8e4ff" stroke-width="4" fill="none" stroke-linecap="round"/>',
   red:lamp('#ff5b57'),yellow:lamp('#ffe056'),blue:lamp('#4fa8ff')}[id])+'</svg>';
 }
-function jarExperiment(){
+function jarExperiment(straight){
  const d=s.jarTest??=GMQJar.fresh();s.tilted=true;save();
  say('Sal’s jar');
  const root=document.createElement('section');root.className='jx';$('actions').append(root);
@@ -30911,7 +30923,7 @@ function jarExperiment(){
   const l=picked.filter(p=>tint[p]);
   if(l.length){color=l.length===2?{red_yellow:'#ff9a3c',red_blue:'#b06bff',yellow_blue:'#5fdc8a'}[GMQJar.key(l).replace('+','_')]:tint[l[0]];to.light=1}
   if(r.shake){if(!calm)jar.tip([.1,-.3],[.45,.3],[.8,-.26],[1.15,.2],[1.5,0]);to.low=.15;if(!r.heat)at(2,()=>to.low=1)}
-  if(r.wake){at(1.2,()=>{to.low=0});at(2,()=>{to.dark=.72;to.blink=1});at(2.5,()=>to.blink=0)}
+  if(r.wake){drawFurniture('survey',host.engine.roomEls.ks_survey);at(1.2,()=>{to.low=0});at(2,()=>{to.dark=.72;to.blink=1});at(2.5,()=>to.blink=0)}
   else{
    if(r.heat)at(1.1,()=>{to.low=.45});
    if(r.light)at(1.9,()=>{to.flick=1;at(.28,()=>to.flick=0)});
@@ -30980,6 +30992,7 @@ function jarExperiment(){
  }
  if(d.part==='done'){Object.assign(now,{rainbow:1,low:0,dark:.6});finish(false)}
  else if(d.part==='try'){if(GMQJar.singles(d).length>=3)wonder();else choose(1)}
+ else if(straight===true)Object.assign(now,{low:0,dark:.72}),listen();
  else put(btn('Watch the dots',()=>listen(),'jxGold')),Object.assign(now,{low:0,dark:.72}),Object.assign(to,{low:0,dark:.72}),tell('The dots are still awake.','They want to tell us something.');
  show();window.requestAnimationFrame(frame);
 }
@@ -31015,16 +31028,17 @@ function askSal(){
  const reply=jarAwake()?'Aliens! In MY jar! I still can’t sit still! I have to go back and say hello.':salReplies[s.report]||'I brought that jar back from the island. I’m checking the map now.';
  say('Sal calls from Navigation Bay. “'+reply+'”',[
    ['Is the water safe?',()=>say('“I don’t know yet. I tested only one spot by the shore. The water might be different on the other side.”',[['Back',fieldReport],leave])],
-   ['See the shore',seeShore],['Tilt the jar',tiltJar],['Back',fieldReport],leave]);
+   ['See the shore',seeShore],toJar(),['Back',fieldReport],leave]);
 }
+const toJar=()=>jarWaits()?['Watch the dots',()=>jarExperiment(true)]:['Tilt the jar',tiltJar];
 function fieldReport(){
  if(!s.kisSalVisit){s.kisSalVisit=true;save()}
  const call=jarAwake()?'Rainbow colors glow in Sal’s jar. It’s alien life from another planet!':s.kisQuestion==='hill'?'Sal calls from Navigation Bay. “You asked about the hill. What can you see on it from the shore?”':
    s.kisQuestion==='water'?'Sal calls from Navigation Bay. “You asked about the water. I brought some back from that planet in this jar! What happens when you tilt it?”':
    'Sal brought this water back from another planet! It came from the island in these photos. There’s something in it. Tilt the jar and take a look.';
  const choices=Object.keys(salReplies).filter(line=>s.tilted||line!=='I see green dots.');
- say(s.report?'Your note to Sal says “'+s.report+'”':call,[
-   ['Tilt the jar',tiltJar],['See the shore',seeShore],['Ask Sal',askSal],
+ say(jarWaits()?'The dots in Sal’s jar are blinking again. They’re waiting for you!':s.report?'Your note to Sal says “'+s.report+'”':call,[
+   toJar(),['See the shore',seeShore],['Ask Sal',askSal],
    [s.report?'Change my note':'Leave a note',()=>{
      say('Which note will you send to Sal?',[...choices.map(line=>[line,()=>{
        s.report=line;save();askSal();
@@ -35117,6 +35131,23 @@ function pipFlight(back,atMap=false){
      ['Do they all add heat?',stars],go])],
    go,...(atMap?[]:[['Ask about something else',back]])]);
 }
+// The cadet's ship is the first one Pip ever fixed. The question comes once the cadet has looked at his photo.
+function aboutTheShip(back){
+ return s.examined?.launch?.includes('framed photo')?[['Is that my ship in your photo?',()=>shipStory(back)]]:[];
+}
+function shipStory(back){
+ const heard=[];
+ const tell=(text,...first)=>pipLine(text,[...first,
+   ...asks.filter(([q,,ready=true])=>ready&&!heard.includes(q)).map(([q,answer])=>[q,()=>{heard.push(q);answer()}]),['Back',back]]);
+ const asks=[
+  ['What was wrong with it?',()=>tell('Everything! It had no lights and a hole in one wing. Everyone said it would never fly again.',
+    ['But it did!',()=>tell('It did! I was so excited, I forgot to put the ladder away. It’s still bent.')])],
+  ['How did I get it?',()=>tell('It flew for years, until its parts wore out. Then Jo asked me which ship could look for Earth’s new home. I picked this one, and she picked you.')],
+  // The number was the code for his locker, so this waits until the locker is open.
+  ['Where did the number go?',()=>tell('I painted over it, so you could choose a name.'+(S.ship?' '+S.ship.replace(/[.!?]+$/,'')+'. I like it!':'')),!!s.open]
+ ];
+ tell('You noticed! Yes, that’s the first ship I ever fixed.');
+}
 function visitPip(answers){
  if(!s.metPip){s.metPip=true;save();drawStatus()}
  const a=engineCourse.state();
@@ -35153,11 +35184,12 @@ function talkToPip(answers){
  const lead=done?flightHome():S.done.core&&S.done.species?'Let’s test the engine on the Star Map. What else would you like to know?':
    S.done.core?'The test light is on! But I can feel the heat from here. Can you cool those pipes?':
    S.done.species?'The pipes are cool now. I still need a hand with the plugs before we test the engine.':
-   'The engine needs plugs to start and water to stay cool. Can you help me get it running?';
+   'Your ship needs an engine. This one needs plugs to start and water to stay cool. Can you help me get it running?';
  // Keep the main conversation short enough for a phone. The photo and
  // the story of the bolts are still available away from the workbench talk.
  const stories=()=>pipLine('You should have seen me on my first day here.',[choices[0],...choices.slice(3),['Back',back]]);
- pipLine(lead,[['What can I try?',now],...(done?[flight]:[choices[1]]),choices[2],['Tell me a story.',stories]]);
+ const ship=aboutTheShip(back);
+ pipLine(lead,[['What can I try?',now],...ship,...(done?[flight]:[choices[1]]),...(ship.length&&!done?[]:[choices[2]]),['Tell me a story.',stories]]);
 }
 
 // Story owns the discoveries. The guest movement host owns the current room,
@@ -35309,25 +35341,26 @@ function visitPipLocker(answers,errand=false){
  save();
  drawStatus();
  const training=['Engine training',()=>{pausePipErrand();visitPip(answers)}];
+ const myShip=aboutTheShip(()=>visitPipLocker(answers,errand));
  if(held('pippass')){
    const line=asked?'That’s my key card!':'You found my key card before I even asked!';
    return pipLine(line+' Can I have it back? I need to open the tool cupboard.',[
-     ['Give Pip the key card',givePipPass],training
+     ['Give Pip the key card',givePipPass],...myShip,training
    ]);
  }
  const why=['Why do you need it?',()=>pipLine('It opens my tool cupboard. I need my tools, but I can’t leave the engines.',[training])];
- if(s.open)return pipLine('You’ve already opened my moon locker! My key card is still on the shelf at the Arrival Dock. Can you bring it to me?',[why,training]);
+ if(s.open)return pipLine('You’ve already opened my moon locker! My key card is still on the shelf at the Arrival Dock. Can you bring it to me?',[why,...myShip,training]);
  if(note){
    const hello=photo?'You found my note and the photo!':'Hey, you found my note!';
    const which=photo?'The number on that ship':'The number I wrote about';
-   return pipLine(hello+' '+which+' opens my moon locker at the Arrival Dock. Can you get my key card from it?',[why,training]);
+   return pipLine(hello+' '+which+' opens my moon locker at the Arrival Dock. Can you get my key card from it?',[why,...myShip,training]);
  }
  const request=photo?'You found my old photo! I need my key card for the tool cupboard. Can you get it from the moon locker at the Arrival Dock?':
    'I have to watch the engines. My key card for the tool cupboard is in the moon locker at the Arrival Dock. Can you get it for me?';
  const ask=()=>pipLine(request,[
    ['What’s the code?',()=>pipLine('I always forget! I wrote myself a reminder at lunch. I left it in the Dining Hall.',[
       ['Which locker?',ask],training
-   ])],training
+   ])],...myShip,training
  ]);
  ask();
 }
