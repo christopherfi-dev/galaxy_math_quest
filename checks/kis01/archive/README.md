@@ -1,5 +1,7 @@
 # KIS development history
 
+28 December 2026 · [Two KIS players from the first tap to lift-off](2026-12-28-codex-from-start/README.md) · Independent touch play on `16a67021`. Eight findings, screenshots and a comparison with the departure notes. Review only.
+
 28 December 2026 · [Finishing the ship, leaving, and coming home](2026-12-28-goodbye/README.md) · Jo, Pip, the take-off and the welcome.
 
 28 December 2026 · [The whole journey, played once](2026-12-28-whole-journey/README.md) · From arriving to flying home. What stops a child caring or finishing. Number 3 was withdrawn. Nothing changed.
