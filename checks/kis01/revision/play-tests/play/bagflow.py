@@ -319,7 +319,7 @@ def ways(g,rooms):
             if id in SHUT: go(g,room,['bird'],**{SHUT[id]:opened})
             for v in ('use','give'):
                 cancel(g) if aim(g) else None; g.ev("r=>rehearsal.engine.place('ks_'+r,1000,840,'down')",room); g.w(150); bag(g,'bird',v); g.spot(id); g.w(700); g.settle(); n+=1; moved=g.ev("S.tally.room")!='ks_'+room; t=told(g); name=f"{room} {id}{'' if id not in SHUT else ' open' if opened else ' shut'}: {v}"
-                if moved: g.close(); want(opened and aim(g).startswith(v.title()+' the paper bird'),name+' goes through too',aim(g)); continue
+                if moved: g.close(); want(opened and aim(g).startswith(v.title()+' the paper bird'),name+' goes through too',aim(g)); go(g,room,['bird']); continue  # come back properly, not by a jump the story hasn't heard about
                 if not opened: want(t==(NEVER if v=='use' else WHO if id=='dock_tunnel' else t),name+' gets its answer',t[:70])
                 if opened and v=='use': want(len(g.buttons())>1 and any(re.match('Go|Climb|Crawl|Follow|Walk|Ride|Open',b) for b in g.buttons()),name+' offers the way through, or belongs in SHUT',(t[:60],g.buttons()))
                 g.close(); want(bool(t) and (aim(g).startswith('Give the paper bird') if v=='give' else not aim(g) and after(g)==still('bird')),name+(' keeps waiting' if v=='give' else ' is finished after Leave'),(t[:50],aim(g))); g.w(300); want(aim(g).startswith('Give')==(v=='give'),'  and it stays that way',aim(g))
