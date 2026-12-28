@@ -35260,6 +35260,11 @@ function talkToPip(answers){
  // the story of the bolts are still available away from the workbench talk.
  const stories=()=>pipLine('You should have seen me on my first day here.',[choices[0],...choices.slice(3),['Back',back]]);
  const ship=aboutTheShip(back);
+ if(pipWaits()&&s.pipAsked&&engineCourse.count()<3){
+   const question=ship.length?ship:!S.done.core?[choices[1]]:!S.done.species?[choices[2]]:[];
+   return pipLine(lead,[['What can I try?',now],...question,
+     ['About your key card…',()=>visitPipLocker(answers,true)],['Tell me a story.',stories]]);
+ }
  pipLine(lead,[['What can I try?',now],...ship,...(done?[flight]:[choices[1]]),...(ship.length&&!done?[]:[choices[2]]),['Tell me a story.',stories]]);
 }
 
@@ -35401,7 +35406,10 @@ function pausePipErrand(){
 }
 // Reuse the inventory of things this cadet actually inspected. Passing
 // through a room does not mean they noticed a photo or read a piece of paper.
+const pipWaits=()=>engineCourse.count()>0&&!engineCourse.state().added&&!pipHasCard();
 function visitPipLocker(answers,errand=false){
+ const jobs=engineCourse.count();
+ if(!errand&&pipWaits()&&!s.pipHelping&&!held('pippass')&&(s.pipAsked||s.pipSaw!==jobs)){s.pipSaw=jobs;save();return visitPip(answers)}
  if(pipHasCard()||(!errand&&engineCourse.count()===3&&!engineCourse.state().added))return visitPip(answers);
  const asked=!!s.pipAsked;
  const note=s.examined?.mess?.includes('folded note');

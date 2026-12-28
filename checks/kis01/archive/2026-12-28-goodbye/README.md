@@ -31,3 +31,19 @@ With the Power Module or the Navigator fitted, touching the ship only talked abo
 ![Two parts waiting on an iPad, and five waiting on a phone](pictures/parts.jpg)
 
 Tried by touch to the end: two waiting parts on the iPad, and all five on the phone. Each time Jo then tapped the finished ship.
+
+## Number 4: Pip notices the repair
+
+Marc: “Yes. Fix that”. `Station.html` `4041eed36a16…`. The code is in `checks/kis01/revision/pipnotices.py`. No new words.
+
+| The child comes back after | Pip starts with |
+|---|---|
+| The plugs | “The test light is on! But I can feel the heat from here. Can you cool those pipes?” |
+| The pipes | “The pipes are cool now. I still need a hand with the plugs before we test the engine.” |
+| Both | “The pipes are cool here. Let’s try five practice flights on the Star Map…” |
+
+If he has already asked for his key card, “About your key card…” is a button. If he hasn't, he asks the next time the child talks to him. If the card is in the Bag, he asks for it straight away, as before.
+
+![Pip after the plugs on an iPad, after the pipes on a phone, and his first request the next time](pictures/pip.jpg)
+
+Tried by touch on both screens. Taking the card from the locker and giving it to Pip in Engine Bay were tried on the phone. The repairs themselves were marked as done, not played again.
