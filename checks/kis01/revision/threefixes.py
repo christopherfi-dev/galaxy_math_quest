@@ -59,7 +59,11 @@ def apply(html: str) -> str:
     patch("['Give Pip the key card',givePipPass],training\n", "['Give Pip the key card',givePipPass],...myShip,training\n")
     patch("Can you bring it to me?',[why,training]);", "Can you bring it to me?',[why,...myShip,training]);")
     patch("Can you get my key card from it?',[why,training]);", "Can you get my key card from it?',[why,...myShip,training]);")
-    patch("      ['Which locker?',ask],training\n   ])],training\n ]);\n ask();\n", "      ['Which locker?',ask],training\n   ])],...myShip,training\n ]);\n ask();\n")
+    # Only the opening request can greet the photo. Returning from the code uses Pip's ordinary request.
+    patch(" const request=photo?", " const ask=greet=>pipLine(greet?")
+    patch("Can you get it for me?';\n const ask=()=>pipLine(request,[", "Can you get it for me?',[")
+    patch("      ['Which locker?',ask],training\n   ])],training\n ]);\n ask();\n",
+          "      ['Which locker?',()=>ask(false)],training\n   ])],...myShip,training\n ]);\n ask(photo);\n")
 
     # 2. The jar. The dots wait for an answer from the moment they wake until the second pattern is solved.
     patch("const jarAwake=()=>s.jarTest?.part==='done';\n", "const jarAwake=()=>s.jarTest?.part==='done';\nconst jarWaits=()=>['steady','growing'].includes(s.jarTest?.part);\n")

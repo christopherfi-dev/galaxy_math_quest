@@ -35358,14 +35358,13 @@ function visitPipLocker(answers,errand=false){
    const which=photo?'The number on that ship':'The number I wrote about';
    return pipLine(hello+' '+which+' opens my moon locker at the Arrival Dock. Can you get my key card from it?',[why,...myShip,training]);
  }
- const request=photo?'You found my old photo! I need my key card for the tool cupboard. Can you get it from the moon locker at the Arrival Dock?':
-   'I have to watch the engines. My key card for the tool cupboard is in the moon locker at the Arrival Dock. Can you get it for me?';
- const ask=()=>pipLine(request,[
+ const ask=greet=>pipLine(greet?'You found my old photo! I need my key card for the tool cupboard. Can you get it from the moon locker at the Arrival Dock?':
+   'I have to watch the engines. My key card for the tool cupboard is in the moon locker at the Arrival Dock. Can you get it for me?',[
    ['What’s the code?',()=>pipLine('I always forget! I wrote myself a reminder at lunch. I left it in the Dining Hall.',[
-      ['Which locker?',ask],training
+      ['Which locker?',()=>ask(false)],training
    ])],...myShip,training
  ]);
- ask();
+ ask(photo);
 }
 function givePipPass(){
  if(!kisTab.current()||mouth()!=='engine'||!held('pippass')||pipHasCard())return;
