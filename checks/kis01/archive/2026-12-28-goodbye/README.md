@@ -21,3 +21,13 @@ Marc, the same day: “Don't fix voltara. Or space. We are only doing KIS statio
 ## Tried
 
 By touch on a sideways iPad (1180×745) and an upright phone (390×760). The full saved checks were not run. Three of them still expect the old docking words: `verify.py`, `play-tests/play/verify_page.py` and `play-tests/play/vp2.py`. Update those lines before the next full run. Giving Pip his key card in Launch Bay was built but not tried.
+
+## Number 2: the ship parts that hid
+
+Marc said “Yes” the same day. `Station.html` `a09a8416830a…`. The code is in `checks/kis01/revision/partsfirst.py`.
+
+With the Power Module or the Navigator fitted, touching the ship only talked about that part. Any others still waiting were behind “Other ship parts”. Now the waiting parts come first, up to four at once, with the words each part already had. Parts already fitted can still be tested under “Other ship parts”.
+
+![Two parts waiting on an iPad, and five waiting on a phone](pictures/parts.jpg)
+
+Tried by touch to the end: two waiting parts on the iPad, and all five on the phone. Each time Jo then tapped the finished ship.

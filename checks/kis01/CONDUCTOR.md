@@ -15,7 +15,7 @@ No additional runs, full suite, new audit or adjacent fixes for this change. Lea
 
 **28 December · KIS station only.** Marc: “Do not touch anything outside from here on as we will be updating all of that anyways”. Leave space, Voltara and `flight.html` alone.
 
-**28 December · Leaving and coming home.** [Jo, Pip, the take-off and the welcome](archive/2026-12-28-goodbye/README.md). The first of the six is done, in the private version. Marc wants them one at a time.
+**28 December · Leaving and coming home.** [Jo, Pip, the take-off and the welcome](archive/2026-12-28-goodbye/README.md). Numbers 1 and 2 of the six are done, in the private version. Number 2: ship parts that are waiting come first. Marc wants them one at a time.
 
 **28 December · The whole journey, played once.** [What stops a child caring or finishing](archive/2026-12-28-whole-journey/README.md). No new checks were run.
 
