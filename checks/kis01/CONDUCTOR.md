@@ -13,7 +13,11 @@ Codex prepared [the isolated fix](https://github.com/christopherfi-dev/galaxy_ma
 
 No additional runs, full suite, new audit or adjacent fixes for this change. Leave the graph and other findings for later. Keep it private. Report the result briefly, then stop.
 
-**28 December · The whole journey, played once.** [What stops a child caring or finishing](archive/2026-12-28-whole-journey/README.md). Leaving and coming home come first. Waiting for Marc's choice. No new checks were run.
+**28 December · KIS station only.** Marc: “Do not touch anything outside from here on as we will be updating all of that anyways”. Leave space, Voltara and `flight.html` alone.
+
+**28 December · Leaving and coming home.** [Jo, Pip, the take-off and the welcome](archive/2026-12-28-goodbye/README.md). The first of the six is done, in the private version. Marc wants them one at a time.
+
+**28 December · The whole journey, played once.** [What stops a child caring or finishing](archive/2026-12-28-whole-journey/README.md). No new checks were run.
 
 **Private development only.** Use the latest `codex/tally-build-07` in `christopherfi-dev/galaxy_math_quest`. The Pip candidate is `ad336112` (`Station.html` is `3b3830bf4696…`). It isn't published. Marc's link still has `ccb604cb`. Follow [AGENTS.md](../../AGENTS.md) and the [reading order](NEW_THREAD.md#read-first), including [Chat total](../tally07/CONVERSATION.md). [Run the private game](revision/README.md#build-and-run) from `checks/kis01/revision/`. Keep the public tests, class game, accounts and saves untouched.
 
