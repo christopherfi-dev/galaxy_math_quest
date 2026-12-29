@@ -3,7 +3,7 @@
 **The game is frozen at commit `16a67021`.** `Station.html` `5bdc781c9f0c…`, `flight.html` `21ee52fd2b7b…`. Marc will watch children play it before anything else changes. The class game is not changed.
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
-- [make.py](make.py) builds the play copy: `python3 -B make.py OUT`. It puts one small script in front of the frozen game and checks that nothing else differs.
+- [make.py](make.py) builds the play copy, and only from the frozen version: `python3 -B make.py OUT`. For a new build, see [where things stand](../CONDUCTOR.md#working-on-it). It puts one small script in front of the frozen game and checks that nothing else differs.
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `9fe55139`).
 - Each game is saved on that device and in that browser only. Its saves have their own names, apart from the class game's.
 - An earlier copy sits privately on Marc's Claude account. It also keeps a second copy of each game there. The two links don't share games.

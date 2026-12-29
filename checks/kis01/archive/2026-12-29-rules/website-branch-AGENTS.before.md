@@ -1,0 +1,7 @@
+# Galaxy Math Quest
+
+**Start with [the student game and what must carry over](README.md#keep-what-students-already-use).** Before proposing or changing a feature, compare the same action in the current class client and the trial with isolated test saves. Record the versions, visible controls, outcome and return. Use the [whole preservation checklist](README.md#what-every-contributor-must-preserve) from the opening and 15 jobs through the ship, exploration, cards, both battle modes, flight, return and classroom use. Tally guides how rooms feel. A missing trial feature remains open until restored or Marc decides otherwise. Keep real accounts and class data untouched.
+
+For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Verify mechanics with the two-room example before starting world or character production. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
+
+See [project guidance](CLAUDE.md) and the active assignment’s handoff. For KIS or Tally review, start with the [review branch handoff](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/NEW_THREAD.md) and its linked register and constraints.

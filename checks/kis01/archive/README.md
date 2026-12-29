@@ -2,7 +2,9 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
-29 December 2026 · [The rules, cut down](2026-12-29-rules/README.md) · A new thread now reads two pages, about 1,400 words, instead of about 100,000. Marc passed on Codex's corrections. Originals kept. Game unchanged.
+29 December 2026 · [Four corrections to the rules](2026-12-29-rules/README.md#after-codexs-review) · Codex approved the cleanup. The website branch now points to the rules here. Documents only.
+
+29 December 2026 · [The rules, cut down](2026-12-29-rules/README.md) · A new thread now reads two pages, about 1,500 words, instead of about 100,000. Marc passed on Codex's corrections. Originals kept. Game unchanged.
 
 29 December 2026 · [A play link that needs no account](../playtest/README.md) · https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · Marc: “Not everyone can access Claude. Can you not make this as playable through the GITHEB?” Same frozen game. Class game unchanged.
 

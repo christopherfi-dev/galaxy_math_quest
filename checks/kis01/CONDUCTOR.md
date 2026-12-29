@@ -30,7 +30,8 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 ## Working on it
 
 - Branch `codex/tally-build-07`, folder [checks/kis01/revision](revision/). Build with `python3 -B build.py`. Never edit `Station.html` by hand.
-- To play your build from the opening, use [make.py](playtest/make.py). Opened straight from `/Station.html`, the game skips the opening story.
+- **To open a new build:** in that folder, run `python3 -B classmates.py --directory . --port 3000`, then open `http://127.0.0.1:3000/`. Use that plain address. `/Station.html` skips the opening story.
+- [make.py](playtest/make.py) is only for the frozen playtest. It refuses any other version, on purpose.
 - Save layout 16.
 - Before the next full run, update the checks that expect five fuel routes or the old Target Practice words.
 - The class game is `docs/index.html` on `claude/trusting-edison-vl78nc`, the branch the website uses. A push there is public.

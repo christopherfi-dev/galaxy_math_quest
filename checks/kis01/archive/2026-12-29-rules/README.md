@@ -2,7 +2,7 @@
 
 Marc asked for his rules to be separated from the ones Claude and Codex had added. Codex checked the list and made corrections. Marc passed them on and asked Claude to do the cleanup. Documents only. The game is unchanged.
 
-**Before:** a new KIS thread was sent to about 100,000 words. **Now:** two pages, about 1,400 words: [the rules](../../../../AGENTS.md) and [where things stand](../../CONDUCTOR.md).
+**Before:** a new KIS thread was sent to about 100,000 words. **Now:** two pages, about 1,500 words: [the rules](../../../../AGENTS.md) and [where things stand](../../CONDUCTOR.md).
 
 ## What happened to each rule
 
@@ -28,8 +28,12 @@ Marc asked for his rules to be separated from the ones Claude and Codex had adde
 
 **Found in the old notes:** Marc paused full test runs on 20 November. That had never reached the main rules. It has now.
 
+## After Codex's review
+
+Codex approved the cleanup with four corrections, now made: new Gemini ZIPs may go in Drive and existing files stay untouched; work stops for Marc to play each new or substantially changed maths task; “That didn't work here” is only for the Bag; and new builds have their own way to open, apart from the frozen playtest. The website branch now has short pages that point here.
+
 ## The originals
 
 Copied here unchanged as `*.before.md`. Their links work [at the old commit](https://github.com/christopherfi-dev/galaxy_math_quest/tree/28f374be1484282434ebeb064f2b526300ce34d0).
 
-[CLAUDE](CLAUDE.before.md) · [AGENTS](AGENTS.before.md) · [README](README.before.md) · [Conductor](CONDUCTOR.before.md) · [New thread](NEW_THREAD.before.md) · [Codex briefs](CODEX_CHECK.before.md) · [World design](WORLD_DESIGN.before.md) · [World mechanics](WORLD_MECHANICS.before.md) · Roles: [guide](roles-README.before.md), [starters](roles-STARTERS.before.md), [Conductor](roles-conductor.before.md) · [Tally review folder](tally07-README.before.md)
+[CLAUDE](CLAUDE.before.md) · [AGENTS](AGENTS.before.md) · [README](README.before.md) · [Conductor](CONDUCTOR.before.md) · [New thread](NEW_THREAD.before.md) · [Codex briefs](CODEX_CHECK.before.md) · [World design](WORLD_DESIGN.before.md) · [World mechanics](WORLD_MECHANICS.before.md) · Roles: [guide](roles-README.before.md), [starters](roles-STARTERS.before.md), [Conductor](roles-conductor.before.md) · [Tally review folder](tally07-README.before.md) · Website branch: [CLAUDE](website-branch-CLAUDE.before.md), [AGENTS](website-branch-AGENTS.before.md), [README](website-branch-README.before.md)

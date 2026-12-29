@@ -17,7 +17,8 @@ Marc teaches Grade 3. His students play on iPads. A child becomes a cadet at KIS
 - **The world is real.** Anything named or drawn can be looked at. Things sit where they really would. Children can take things. People remember.
 - **Secrets stay secret.** They are optional. Missing one is fine.
 - **Tally Station sets the feel:** walking, doors, camera, menus, people, things to find, coming back. One exception, the Bag: touch the thing, then Give, Use or Join with. No Put, no Drop.
-- **Write for real Grade 3 readers.** Full sentences, longer stories, jokes, interesting words, talks worth having. A failed try says "That didn't work here", never "You can't do that".
+- **Write for real Grade 3 readers.** Full sentences, longer stories, jokes, interesting words, talks worth having.
+- **When something from the Bag does nothing,** say "That didn't work here", never "You can't do that". That line is only for the Bag. A wrong maths answer gets real feedback about what it did.
 - **Cards and battles are what they love most.** Keep the card spin and every card earned.
 - **Quality before speed.** Marc's 2023 tasks are the floor. His samples inspire and aren't copied. Every name, place and character is his or original. Borrow from other games only for a reason that fits his students. If you took a shortcut, say so.
 - iPad first, both ways up. Then phone.
@@ -32,6 +33,7 @@ Marc: "We do not suggest any more what it should do. We constrain them."
 ## Who does what
 
 - **Marc** is the creative director and makes the final decisions. Only he changes a task, the dialogue, the battle rules or what is public. Show him old and new words before changing dialogue. Give choices with their cost and your recommendation. Only he can call something finished. "Continue" doesn't mean he played it.
+- **Stop after each new or substantially changed maths task.** Give Marc a link that opens on his phone and say where to find the task. Wait for him to play and approve it before starting the next one.
 - **Claude** is the Conductor: builds, maintains, keeps these pages true, does focused checks.
 - **Codex** reviews independently: plays significant builds, challenges design, watches for drift from Marc's vision. One review, not a cycle.
 
@@ -56,13 +58,13 @@ Marc: "We do not suggest any more what it should do. We constrain them."
 
 - **Never open, copy or quote student data:** "Users Info", "Galaxy Math Quest - Users", anything in "Math Assessment Test", or any file with student names, passwords or results. If you find one, tell Marc.
 - **No API keys or passwords** in any output. Don't open "API information".
-- **Don't touch** the files in Marc's Google Drive, his live server, real accounts or real saves. Students' cards and progress must stay safe.
+- **Don't touch** Marc's live server, real accounts or real saves. Students' cards and progress must stay safe.
 - **This repository is public.** No student names or stories, no private links.
 - **Nothing goes public or into the class game without Marc's yes.** Private previews for him are fine.
 - **Save to GitHub as you go,** on `codex/tally-build-07`. If a push fails, say so. Saving is not publishing. Each change gets one line in [the history](checks/kis01/archive/README.md), with Marc's words if he decided it. Archive what you replace.
 - **Replacing something the class game already has?** Try the same action in both, and lose nothing on [the list](README.md#what-every-contributor-must-preserve).
 - **New room, or a change to shared controls?** Start with [Tally's mechanics](WORLD_MECHANICS.md).
-- **Gemini pictures:** one ZIP per batch, added to Drive, with a copy on GitHub.
+- **Marc's Google Drive:** you may add new Gemini ZIPs, one per batch, with a copy on GitHub. Never change, move or delete a file that is already there.
 - **Older documents:** work out the maths again, because some answer keys are wrong. If Marc's sources disagree, show him. Say what you couldn't read.
 - **Talk to Marc** in short, plain messages. He's usually on his phone. Bring your own view, and say what could prove it wrong.
 

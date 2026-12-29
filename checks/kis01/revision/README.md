@@ -17,7 +17,7 @@ python3 -B build.py
 python3 -B classmates.py --directory . --port 3000
 ```
 
-Open the local server on port 3000. Use two separate browser profiles for two anonymous players. Two tabs of the same profile share a pilot and pause if one falls behind. Classmate play uses the original PHP battle rules with temporary seats. The server serves the two game pages and the local images needed for flight. It stores no class logins. A standalone static copy has computer play only. Keep both HTML files together. An authenticated preview is for Marc alone.
+Open `http://127.0.0.1:3000/`. Use that plain address, because `/Station.html` skips the opening story. Use two separate browser profiles for two anonymous players. Two tabs of the same profile share a pilot and pause if one falls behind. Classmate play uses the original PHP battle rules with temporary seats. The server serves the two game pages and the local images needed for flight. It stores no class logins. A standalone static copy has computer play only. Keep both HTML files together. An authenticated preview is for Marc alone.
 
 ## Source and responsibilities
 
