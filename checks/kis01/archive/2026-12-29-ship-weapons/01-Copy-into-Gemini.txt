@@ -1,0 +1,23 @@
+Paint ONE high-resolution landscape image for Galaxy Math Quest, a space adventure for eight-year-olds. Make a single 2 × 2 sheet of four different spaceship cannons, one complete gadget per quarter. Each will be cut out and mounted on a ship. Paint each design ONCE.
+
+Use 01-Ship.png for the camera angle, materials and lighting. Show the near side and a little of the top. In every quarter the rear is on the LEFT and the tip points RIGHT and gently DOWN, about 12° below horizontal. Follow the shallow slope of the orange stripe under the cockpit. Keep the four centre lines parallel.
+
+Use 02-Four-weapons.png for the shapes, signature colours and details only. Ignore the upward tilt, stands, heavy outlines, flat shading and navy background. Move its four designs from left to right into these positions.
+
+TOP LEFT — Pulsar Phaser. Red. One slim barrel with a red end cap, a small rounded housing and a round red glass lens on the visible side.
+
+TOP RIGHT — Standard Arsenal. Green. Two parallel barrels stacked vertically, with both green tips clearly visible. Sturdy boxy casing, two short vent slots and a round green glass lens.
+
+BOTTOM LEFT — Proton Launcher. Light blue. A single fat rocket tube with a rounded silver nose, short swept fins and a round light-blue glass lens.
+
+BOTTOM RIGHT — Supernova Arsenal. Gold. Two stacked barrels with gold tips, pointed gold fins and a large round dark-blue hub bearing a crisp white FOUR-point star. Make the star easy to see at small size.
+
+Match the ship's fine dark contours, softly shaded curves, small panel seams and lightly worn metal. Light from the upper left. Use mostly slate-blue and grey metal, with bold colour on the main armour panels. Keep the shapes chunky, playful and unmistakable at a glance. Avoid realistic firearms.
+
+Give all four the same overall length, about one cockpit window long when fitted. Keep the profile low. Tuck a short metal mounting bracket against the hull-facing side in the same position on each. No pedestal, feet, ship, hull pieces or scenery.
+
+Use a wide 16:9 canvas at the highest available resolution, preferably PNG. Centre each whole gadget in its own equal quarter, spanning about 76% of that quarter's width. Leave at least 12% clear space on every side within each quarter. Keep all tips, brackets and fins inside their own area.
+
+Fill all empty space, including gaps and through-holes, with solid opaque magenta #FF00FF. Shade only the gadgets. No pink on the metal, colour spill, cast shadows on the background, glow, flames, trails, texture on the background, dividers, labels, letters or numbers.
+
+Return just the finished image. Check the four positions, the downward angle and the barrel counts before sending.

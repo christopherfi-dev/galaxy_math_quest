@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+29 December 2026 · [Ship weapons Gemini ZIP](2026-12-29-ship-weapons/KIS-Gemini-Ship-Weapons.zip) · Marc asked for “the complete zip file”. The [prompt](2026-12-29-ship-weapons/01-Copy-into-Gemini.txt) and both original references are ready in the kit. One sheet of four weapons. Check the fit at the Dock with Marc before requesting the other 16 pictures.
+
 29 December 2026 · [The first crew's star projector](2026-12-29-star-projector/README.md) · **Not released.** Both star chips light a colander projector in the Old Store, and the child flies the Flying Pan with a dinner plate. Marc passed on “Yes, I approve the colander projector and using both star chips” and asked for “a private version for me to play”.
 
 29 December 2026 · [The crew cheer after three jobs](../playtest/README.md#what-the-playtest-found) · Game `8b8bc0f4`, live on the play link. Marc: “Nia doesn't really notice when you get all 3 tasks.” Then: “make sure each person responds correctly and with excitement”. Also his yes to “There must be a light switch somewhere!”
