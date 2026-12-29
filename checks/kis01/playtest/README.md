@@ -17,7 +17,7 @@ From Marc, 29 December:
 1. **Target Practice** brought up the iPad's big keyboard. **Fixed:** a [number pad](../revision/targetpad.py) on the panel, for both questions.
 2. **The dark steps.** Children pushed the crate, chose “Go down” and were told it's too dark. The second time, the words came up only as small text, so they kept trying. **Fixed:** [the pop-up comes back every time](../revision/blockedways.py), and now ends “There must be a light switch somewhere!”
 3. **The weapons on the ship** look pasted on. [Request for painted ones](../archive/2026-12-29-ship-weapons/README.md).
-4. **“Nia doesn't really notice when you get all 3 tasks.”** All five crew members waited for a tap, and Rae said nothing even then. **Fixed:** [each one hops and speaks first](../revision/proudcrew.py), once, when the child is in the room with all three jobs done. Marc approved Nia's words, then asked that “each person responds correctly and with excitement”. The new words for Rae, Pip, Sal and Lamp Bot were sent to him with the update.
+4. **“Nia doesn't really notice when you get all 3 tasks.”** All five crew members waited for a tap, and Rae said nothing even then. **Fixed:** [each one hops and speaks first](../revision/proudcrew.py), once, when the child is in the room with all three jobs done. Marc approved Nia's words, then asked that “each person responds correctly and with excitement”. He saw the new words for Rae, Pip, Sal and Lamp Bot and said, “keep the new words for all four”.
 
 **Not changed:** other replies without a choice also go to small text once a child has read them.
 
