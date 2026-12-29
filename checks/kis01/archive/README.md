@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+29 December 2026 · [The crew cheer after three jobs](../playtest/README.md#what-the-playtest-found) · Game `8b8bc0f4`, live on the play link. Marc: “Nia doesn't really notice when you get all 3 tasks.” Then: “make sure each person responds correctly and with excitement”. Also his yes to “There must be a light switch somewhere!”
+
 29 December 2026 · [Gemini request: the four ship weapons](2026-12-29-ship-weapons/README.md) · Marc: “it just looks kinda like a cartoon pasted in there? Should we have Gemini make these different things to add to the ship?” Weapons first, then he decides on the rest.
 
 29 December 2026 · [Two faults from the playtest](../playtest/README.md#what-the-playtest-found) · Game `11c0e2de`, live on the play link. Marc: “It pulls up the giant keyboard”, and on the dark steps, “the kids get stuck in the loop.” Words and tasks unchanged.

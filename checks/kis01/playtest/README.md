@@ -1,6 +1,6 @@
 # Private playtest of KIS Station · 28 December 2026
 
-**The game was frozen at commit `16a67021`.** Now it is `11c0e2de`, `Station.html` `00fb5c0873bc…`, `flight.html` `21ee52fd2b7b…`, with two faults from the playtest fixed on 29 December (below). The class game is not changed.
+**The game was frozen at commit `16a67021`.** Now it is `8b8bc0f4`, `Station.html` `e28addc6dff1…`, `flight.html` `21ee52fd2b7b…`, with three faults from the playtest fixed on 29 December (below). The class game is not changed.
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
 - [make.py](make.py) builds the play copy, and only from the frozen version: `python3 -B make.py OUT`. For a new build, see [where things stand](../CONDUCTOR.md#working-on-it). It puts one small script in front of the frozen game and checks that nothing else differs.
@@ -15,8 +15,9 @@ Tried in a browser with touch, at iPad size both ways: the opening, a reload, cl
 From Marc, 29 December:
 
 1. **Target Practice** brought up the iPad's big keyboard. **Fixed:** a [number pad](../revision/targetpad.py) on the panel, for both questions.
-2. **The dark steps.** Children pushed the crate, chose “Go down” and were told it's too dark. The second time, the words came up only as small text, so they kept trying. **Fixed:** [the pop-up comes back every time](../revision/blockedways.py). The words are the same.
+2. **The dark steps.** Children pushed the crate, chose “Go down” and were told it's too dark. The second time, the words came up only as small text, so they kept trying. **Fixed:** [the pop-up comes back every time](../revision/blockedways.py), and now ends “There must be a light switch somewhere!”
 3. **The weapons on the ship** look pasted on. [Request for painted ones](../archive/2026-12-29-ship-weapons/README.md).
+4. **“Nia doesn't really notice when you get all 3 tasks.”** All five crew members waited for a tap, and Rae said nothing even then. **Fixed:** [each one hops and speaks first](../revision/proudcrew.py), once, when the child is in the room with all three jobs done. Marc approved Nia's words, then asked that “each person responds correctly and with excitement”. The new words for Rae, Pip, Sal and Lamp Bot were sent to him with the update.
 
 **Not changed:** other replies without a choice also go to small text once a child has read them.
 

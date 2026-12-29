@@ -7,7 +7,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 **Children are playing KIS Station.** It stays frozen, except for what stops them playing and what Marc says yes to. He sends faults as they come up.
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
-- **Version:** `11c0e2de`. Since the freeze: a number pad in Target Practice, and the dark steps say why every time. [How the play copy is made](playtest/README.md).
+- **Version:** `8b8bc0f4`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, and each crew member cheers when their three jobs are done. [How the play copy is made](playtest/README.md).
 - **KIS only.** Marc: "Do not touch anything outside from here on as we will be updating all of that anyways". Leave space, Voltara and `flight.html` alone.
 
 ## Next
