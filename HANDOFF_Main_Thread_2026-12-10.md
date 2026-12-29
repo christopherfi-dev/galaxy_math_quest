@@ -1,5 +1,7 @@
 # Handoff: the main thread (conductor), 10 December 2026
 
+**History since 29 December 2026. Don't follow the steps below.** [AGENTS.md](AGENTS.md) has the rules and [this page](checks/kis01/CONDUCTOR.md) says where things stand.
+
 **For:** the next main thread.
 **From:** the main thread of 3 to 9 December (session `session_0175gYCWiETTR8dvt8EJ3WSL`, branch `claude/charming-darwin-bm6rjs`).
 **Now held by:** the main thread from 10 December (session `session_0175gYCWnqmhimTPLRgn4xeh`, work branch `claude/laughing-meitner-hyofwx`). When a newer main thread takes over, it uses its own branch as the work branch and tells the builders.

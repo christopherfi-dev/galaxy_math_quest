@@ -1,5 +1,7 @@
 # KIS Station · 23 December 2026
 
+**Ideas and earlier plans. Look things up here.** Nothing on this page is an assignment. [Where things stand](CONDUCTOR.md) says what is happening now. Do only what Marc picks.
+
 [Student game](https://christopherfi-dev.github.io/galaxy_math_quest/) · [F/G trial](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/fg/?v=973a4518) · [Ordinary guest](https://christopherfi-dev.github.io/galaxy_math_quest/kis-dev/?v=9c5953d) · [Decisions](direction/README.md) · [Problems](../tally07/REVIEW_LOG.md#open-kis-problems) · [Conductor](CONDUCTOR.md)
 
 <a id="exploration-comes-next"></a>
@@ -26,7 +28,7 @@
 2. Check Marc’s experience of the drains, passage and ordinary objects. Keep optional names, directions and typing consistent.
 3. In the private build, replay the floor cargo and chair, the 18 finds and both kinds of battle. Compare visible changes and walking before commissioning art.
 
-Codex coordinates design, code, testing and records. An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
+An independent designer can challenge a puzzle. The [fresh player](archive/2026-12-23-crate/player/README.md) explored the isolated guest without hints. Keep discovery optional. No extra handoff needed.
 
 ### The moon locker
 
@@ -52,7 +54,7 @@ Take one packet to reveal a rare card, or leave and come back. One per saved tes
 
 ## Keep the class game working
 
-[Repository starting point](../../README.md#keep-what-students-already-use) · [Student and public F/G comparison](archive/2026-12-23-student/README.md) · [Private implementation and evidence by feature](revision/README.md). KIS-09 and KIS-11 remain open until the device and classroom checks are complete. Keep this table as a regression checklist.
+[Repository starting point](../../README.md#keep-what-students-already-use) · [Student and public F/G comparison](archive/2026-12-23-student/README.md) · [Private implementation and evidence by feature](revision/README.md). KIS-09 and KIS-11 remain open until the device and classroom checks are complete. Use this table before a classroom release, and the rows your change touches before then.
 
 **[What the children get to figure out](archive/2026-12-23-keep/README.md)** · [Marc’s direction](direction/README.md#let-children-discover-things--23-december-2026). Keep all 15 approved jobs. Check movement and what changes in the room before painting. The private build includes floor cargo and a movable chair. Both await review.
 

@@ -1,5 +1,7 @@
 # The checks: what each one is, and how to run them all
 
+**You rarely need all of these.** [How much to check](../AGENTS.md#how-much-to-check). Marc paused full runs on 20 November. Run everything only before a classroom release, or when he asks.
+
 Run from the top folder of the project.
 
 ```

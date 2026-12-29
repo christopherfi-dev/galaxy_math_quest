@@ -4,9 +4,9 @@ This review branch starts at `d805edcf1956abf2e914f050da5304bbbbb9d1c6`. The sev
 
 ## Review log
 
-[Read and update the Tally review log](REVIEW_LOG.md) before and after a review or fix. Reuse the finding ID, include the build and evidence, and record any outstanding device or classroom checks. Keep reports from automated tests separate from observations of children playing.
+Search [the Tally review log](REVIEW_LOG.md) for the finding you are working on. [AGENTS.md](../../AGENTS.md) says how much to check and where to record it. Keep reports from automated tests separate from observations of children playing.
 
-[Start or resume a Tally role](roles/README.md) · [Copy a starter for a new thread](roles/STARTERS.md) · [Current handoff](roles/STATE.md)
+[Start or resume a Tally role](roles/README.md) · [Copy a starter for a new thread](roles/STARTERS.md) · [Where things stand](../kis01/CONDUCTOR.md)
 
 ## Review the game
 

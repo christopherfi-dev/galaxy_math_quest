@@ -1,6 +1,6 @@
 ---
 name: look-checker
-description: Checks how the rooms of KIS Station look, and nothing else. Use it on screenshots of every room before Marc is sent a build. It reports faults and never changes files.
+description: Checks how the rooms of KIS Station look, and nothing else. Use it on screenshots of a new or repainted room before Marc sees it. It reports faults and never changes files.
 tools: Read, Grep, Glob, Bash
 ---
 

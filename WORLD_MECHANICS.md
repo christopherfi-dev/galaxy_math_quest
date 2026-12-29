@@ -8,7 +8,7 @@
 
 A child who knows Tally should be able to walk into a new world, explore it and leave without a controls lesson. They should still have to work out what to do there.
 
-**Current decision.** Keep world and character production on hold during mechanics checks. Use existing paintings and a test cadet. A route match alone cannot settle whether a learner understands it. [See the side-by-side review and open checks](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/README.md).
+**When to use this page.** For a new room, or a change to the shared controls. A repair inside a finished room doesn't need it. Choose your checks from [the table in AGENTS.md](AGENTS.md#how-much-to-check).
 
 ## Start here
 

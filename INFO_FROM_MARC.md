@@ -3128,3 +3128,5 @@ No record was found of pupils trying the new versions of these tasks.
 - **28 December, Target Practice and Sal's card.** Marc: “Rare is fine. For the target practice. If you can make it easier to understand. That's fine”, then “But you. Cannot change the task”. **Done, not published:** only the words changed, and Sal's secret card is always Rare: [the record](checks/kis01/archive/2026-12-28-goodbye/README.md).
 
 - **28 December, KIS is frozen for a private playtest.** Marc passed on: “Do not make further improvements to the dialogue, storyline, artwork, maths, rewards or mechanics today.” “We will decide the next improvements after watching real children play.” **Done:** a private play copy of `16a67021` with six separate players. The game is unchanged: [the record](checks/kis01/playtest/README.md).
+
+**From 29 December 2026, new entries go in [the history](checks/kis01/archive/README.md).** Search this file for what Marc said before then.

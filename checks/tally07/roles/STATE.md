@@ -1,5 +1,7 @@
 # KIS Station history
 
+**History. Not the current status.** [Where things stand](../../kis01/CONDUCTOR.md).
+
 **Room handoff** · [Next assignment and open decisions](../../kis01/CONDUCTOR.md). The private build at `51bfa388` includes Marc’s [six changes](../../kis01/revision/review/README.md). Earlier audit stops applied to those assignments.
 
 **Current · 23 December 2026** · Marc authorised private implementation after the audit. [Development source and checks](../../kis01/revision/README.md) · [Open issues](../REVIEW_LOG.md#open-kis-problems). Preserve 15 approved jobs and Pip. Do not publish the private guest or connect to class data.

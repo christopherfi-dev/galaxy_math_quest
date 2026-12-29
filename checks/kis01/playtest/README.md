@@ -1,13 +1,14 @@
 # Private playtest of KIS Station · 28 December 2026
 
-**The game is frozen at commit `16a67021`.** `Station.html` `5bdc781c9f0c…`, `flight.html` `21ee52fd2b7b…`. Marc will watch children play it before anything else changes. The class game and the public site are not changed.
+**The game is frozen at commit `16a67021`.** `Station.html` `5bdc781c9f0c…`, `flight.html` `21ee52fd2b7b…`. Marc will watch children play it before anything else changes. The class game is not changed.
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
 - [make.py](make.py) builds the play copy: `python3 -B make.py OUT`. It puts one small script in front of the frozen game and checks that nothing else differs.
-- Each game is saved on the device, with a second copy in the private store of the page. The newer copy wins.
-- The copy is hosted privately on Marc's Claude account. Marc has the link.
+- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `9fe55139`).
+- Each game is saved on that device and in that browser only. Its saves have their own names, apart from the class game's.
+- An earlier copy sits privately on Marc's Claude account. It also keeps a second copy of each game there. The two links don't share games.
 
-Tried in a browser with touch, at iPad size both ways: the opening, a reload, closing and reopening, two players open side by side, a wiped browser getting its game back, and a finished ship lifting off. **Not tried:** a real iPad.
+Tried in a browser with touch, at iPad size both ways: the opening, a reload, closing and reopening, two players open side by side, a wiped browser getting its game back, and a finished ship lifting off. The GitHub link was tried the same way on 29 December: pick a cadet, close, reopen, a second player. **Not tried:** a real iPad.
 
 ## What the Conductor's play-through found
 

@@ -10,10 +10,12 @@ A child who has played Tally should already know how to walk, talk, open the Bag
 
 Open `christopherfi-dev/galaxy_math_quest` on `codex/tally-build-07`. Use the current branch head and record its commit. This is the review branch. The published game, a local study and the editable release source can all differ. Identify which one you are looking at before drawing conclusions.
 
-1. Read [AGENTS.md](AGENTS.md), the [register](checks/tally07/REVIEW_LOG.md), [role guide](checks/tally07/roles/README.md), [current state](checks/tally07/roles/STATE.md) and the assigned role. The [Conductor](checks/tally07/roles/conductor.md) coordinates decisions and evidence.
-2. Read the world's current handoff. Find the last verified work, the unresolved findings and the next question. Distinguish **owner decision**, **proposal**, **observed behaviour** and **unknown**. Check original decisions when records conflict. A working experiment confers no release approval.
+1. Read [AGENTS.md](AGENTS.md) and [where things stand](checks/kis01/CONDUCTOR.md).
+2. Look up the last verified work on this world and its open questions. Distinguish **owner decision**, **proposal**, **observed behaviour** and **unknown**. A working experiment confers no release approval.
 3. Name the choice the child should still have. Try that action in Tally and the candidate. Record what was visible before the tap, where the cadet stood, the response, what could be declined and what changed on return. Try a reasonable action the designer did not expect. Use the [comparison checklist](checks/kis01/TALLY_PARITY.md).
 4. For a new world, write a short playable day in words first. Why are we here? What goes on while we are elsewhere? Draw the public routes, secret routes and job locations separately. Try more than one route. Prove the [two-room example](WORLD_MECHANICS.md) and a connected walk with temporary scenery before committing to artwork. A returning team can reuse existing evidence for unchanged parts.
+
+Marc's earlier rules for quests and secrets are in [section 3 of an old handoff](HANDOFF_2026-11-20.md#3-marcs-rules-learned-the-hard-way). His newer words win: help now comes after a miss, and stories can be longer.
 
 Preserve Tally's walking, camera, doors, menus, reading time, help, Bag and recovery. Check refusal, interruption, reload, setbacks and return where applicable. Record missing shared behaviour explicitly. Keep room-specific stories, gates and clues in the world without forking the walker. The [KIS walk](checks/kis01/connected/README.md) shows how to assemble and test a study.
 
@@ -91,14 +93,12 @@ Play from arrival to departure, including a detour, a skipped conversation and a
 | Evidence | Tally comparison, unexpected action, failed attempt, fix, retest, who observed it |
 | Handoff | Next smallest question, what would change the decision, existing IDs and links |
 
-## Leave a usable handoff
+## Leave it easy to pick up
 
-Append findings to the [register](checks/tally07/REVIEW_LOG.md). Update the world's current handoff and [shared state](checks/tally07/roles/STATE.md). Link the working files, commands, tested revision and limitations. Keep the old findings and mark superseded next steps as history. Record what was actually pushed and where. Preserve relevant decisions and reasons without copying a whole private chat.
+Update [where things stand](checks/kis01/CONDUCTOR.md) and add one line to [the history](checks/kis01/archive/README.md). Say what remains uncertain.
 
 **A fresh thread should be able to answer four questions from the repository.** What can I play? What has the owner decided? What remains uncertain? What is the next small comparison I can run without changing the release?
 
-## Preserve every milestone in GitHub
+## Save to GitHub
 
-Marc requires a repository copy of every project deliverable. Keep the editable source, prompts and references, exports, diagrams, conclusions, useful failures, test evidence and rebuild instructions with the work. Add a dated entry to the [history](checks/kis01/archive/README.md) or the new world's equivalent. Record the starting revision, alternatives, what changed and why, unresolved evidence and the location of the exact files. Use the register for observations and the handoff for the next decision.
-
-Save before switching threads. Put new snapshots in their own directory, preserve filenames, and index any exact matches already tracked. Verify the archive from the committed files, push to the authorised development branch, confirm the remote SHA and provide GitHub links alongside any convenience downloads. If access or size prevents this, record the precise gap and report it. Local paths and Library links alone cannot satisfy the owner's instruction. Keep secrets and individual student information out of the record. Saving on GitHub and deploying to pupils are separate actions.
+Keep the source, prompts, pictures and useful failures with the work. Archive what you replace. Push, and say so if it fails. Keep secrets and student information out. Saving on GitHub and putting something in front of pupils are separate actions.

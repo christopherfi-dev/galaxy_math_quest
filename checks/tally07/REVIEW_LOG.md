@@ -1,5 +1,7 @@
 # Tally Station review log
 
+**Look things up here by ID. Don't read it through.** It is a record of what was found, newest first. [Where things stand](../kis01/CONDUCTOR.md) is the current status.
+
 ## Open KIS problems
 
 **28 December 2026 · Join with on one screen, buttons that stay still, and three fixes Marc agreed to · waiting for Codex** · [The Bag](../kis01/archive/2026-12-28-one-screen/README.md) · [Pip's ship, the jar and the bar graph](../kis01/archive/2026-12-28-three-fixes/README.md) · game commit `4a3acce4`, `Station.html` `fe0726a43e9f…`, save layout 16. The two things left open by [Codex's Bag recheck](../kis01/archive/2026-12-28-codex-bag-recheck/README.md), and what three players found after that. Not published.
