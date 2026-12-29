@@ -66,7 +66,7 @@ This is the first thing a child sees. Two of its seven screens already have pain
 ## Not needed
 
 - **Already painted, but not used yet:** the cooling fan (J3, number 6) for Power Bay and the silver bolt (K3, number 5) for the Bag. The Conductor can put these in. The Power star chip can use the painted Dock one in another colour.
-- **Staying in code:** task boards, gauges, lights, batteries, crate labels and part pictures. They change with the child’s numbers or choices.
+- **Staying in code:** task boards, gauges, lights, batteries, crate labels and part pictures. **Changed on 29 December:** the parts on the ship will be painted, [weapons first](../2026-12-29-ship-weapons/README.md). They change with the child’s numbers or choices.
 
 ## Marc decides
 

@@ -2,6 +2,10 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+29 December 2026 · [Gemini request: the four ship weapons](2026-12-29-ship-weapons/README.md) · Marc: “it just looks kinda like a cartoon pasted in there? Should we have Gemini make these different things to add to the ship?” Weapons first, then he decides on the rest.
+
+29 December 2026 · [Two faults from the playtest](../playtest/README.md#what-the-playtest-found) · Game `11c0e2de`, live on the play link. Marc: “It pulls up the giant keyboard”, and on the dark steps, “the kids get stuck in the loop.” Words and tasks unchanged.
+
 29 December 2026 · [Four corrections to the rules](2026-12-29-rules/README.md#after-codexs-review) · Codex approved the cleanup. The website branch now points to the rules here. Documents only.
 
 29 December 2026 · [The rules, cut down](2026-12-29-rules/README.md) · A new thread now reads two pages, about 1,500 words, instead of about 100,000. Marc passed on Codex's corrections. Originals kept. Game unchanged.

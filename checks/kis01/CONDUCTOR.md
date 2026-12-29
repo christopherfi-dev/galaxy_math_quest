@@ -4,10 +4,10 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 
 ## Now
 
-**KIS Station is frozen while children play it.** Change nothing in the game until Marc has watched them and says what comes next.
+**Children are playing KIS Station.** It stays frozen, except for what stops them playing and what Marc says yes to. He sends faults as they come up.
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
-- **Version:** `16a67021`. [How the play copy is made](playtest/README.md).
+- **Version:** `11c0e2de`. Since the freeze: a number pad in Target Practice, and the dark steps say why every time. [How the play copy is made](playtest/README.md).
 - **KIS only.** Marc: "Do not touch anything outside from here on as we will be updating all of that anyways". Leave space, Voltara and `flight.html` alone.
 
 ## Next
@@ -15,6 +15,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 1. Marc says what the children did.
 2. Compare it with [Claude's list](playtest/README.md#what-the-conductors-play-through-found) and [Codex's list](https://github.com/christopherfi-dev/galaxy_math_quest/blob/52e1eabc37abaee3b09d7af60fdbc44e124fc8cd/checks/kis01/archive/2026-12-28-codex-from-start/README.md). Nothing on either list is fixed.
 3. Marc picks what to change.
+4. **Painted ship weapons.** Marc said yes. [The request](archive/2026-12-29-ship-weapons/README.md) is with Codex for the Gemini prompts. Put the four on the ship and show him before asking for the other parts.
 
 ## Built
 
