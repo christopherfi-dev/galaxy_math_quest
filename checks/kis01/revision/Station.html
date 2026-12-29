@@ -30418,7 +30418,7 @@ function show(){
 function stopped(text){READFORCE=true;say(text)}
 function go(spot){
  const to=spot.exit.to;
- if(to==='tunnel'&&s.room==='dock'&&(!s.light||!s.moved))return stopped('You put one foot on the top step. It’s too dark to see the next one. You climb back up.');
+ if(to==='tunnel'&&s.room==='dock'&&(!s.light||!s.moved))return stopped('You put one foot on the top step. It’s too dark to see the next one. You climb back up. There must be a light switch somewhere!');
  if(to==='power'&&!s.loaded)return stopped('The trolley is in the way. The lift is still here.');
  if(!world.canPass(spot.id)||to==='club'&&!s.unlocked)return stopped('It’s locked.');
  goThere(spot.id);
@@ -32021,6 +32021,31 @@ function greet(){
      if(pipHere()&&k==='pippass')return givePipPass();
      return noThanks();
    }
+   talk(crew);
+ });
+}
+// The first time a cadet is here with all three jobs done, the crew member speaks first.
+const proudOf=()=>{
+ const course={shield:shieldCourse,engine:engineCourse,nav:navigationCourse,weapons:weaponsCourse,power:powerCourse}[s.room];
+ return course?.count()===3&&!course.state().choice?course:null;
+};
+const cheerWaits=()=>!!proudOf()&&!s.cheered?.includes(s.room);
+let cheerTimer;
+function cheer(hopped=false){
+ clearTimeout(cheerTimer);
+ if(!cheerWaits())return;
+ const again=(hopped,ms)=>{cheerTimer=setTimeout(cheer,ms,hopped)};
+ if(READ.open||widget||MENU.open||modal.open||coachOpen()||GMQCards.isOpen()||window.document.querySelector('dialog[open]')||
+    host.engine.busy||host.engine.walking)return again(hopped,300);
+ if(GMQCards.unseen(S.cards).length&&!window.GMQ_NO_CARDPOP){cardNow();return again(hopped,300)}
+ if(hopped)return talk(cast[s.room]);
+ const crew=host.engine.roomEls[destination(s.room)].querySelector('.mate img');
+ if(crew&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+   crew.animate([{translate:'0 0'},{translate:'0 -9%'},{translate:'0 0'}],{duration:320,iterations:2,easing:'ease-out'});
+ again(true,700);
+}
+function talk(crew){
+   if(cheerWaits()){(s.cheered??=[]).push(s.room);save()}
    if(mouth()==='power')return visitLamp();
    if(mouth()==='shield'){visitRae();return}
    if(mouth()==='mess')return meetLou();
@@ -32028,7 +32053,8 @@ function greet(){
    if(mouth()==='engine'){heard=[];return visitPipLocker(answers)}
    if(mouth()==='nav')return visitSal(crew,answers);
    if(mouth()==='weapons'){
-     let hi=s.metNia?'':'Hi, I’m Nia! ';
+     const met=s.metNia;
+     let hi=met?'':'Hi, I’m Nia! ';
      if(!s.metNia){s.metNia=true;save();drawStatus()}
      const niaSays=(news,options)=>{tSay('Nia says, “'+hi+news+'”',options);hi=''};
      const ask=()=>{
@@ -32041,7 +32067,7 @@ function greet(){
          const offer=replay=>offerPart(weaponsCourse,roomArt.A5_3||roomArt.cadet_3_front,weaponsReport,replay);
          const action=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
            [[a.choice?'See my Weapons':'Choose my Weapons',()=>offer(false)]];
-         const news=a.choice?weaponsReport():'You gave both cannons equal shots and power. Then you spotted our EVEN codes and held your fire. Our ships got home safely! Choose your Weapons.';
+         const news=a.choice?weaponsReport():'You did it! All three jobs! '+(met?'When we met, my':'My')+' model ship kept spinning around. Now both cannons are ready, and you kept our own ships safe too. Come and choose the Weapons for your ship!';
          return niaSays(news,[...action,['Why did I earn them?',()=>tSay('“If one cannon runs out, your ship turns. You kept both firing together. And you knew when to stop so our ships could get home.”',[['Back to Nia',ask],['Leave',()=>{}]])],others(),['Leave',()=>{}]]);
        }
        if(racks.locked&&S.done.target){
@@ -32066,7 +32092,6 @@ function greet(){
    }
    const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
    tSay(crew.name+' says, '+crew.question,[...choices,['Leave',()=>{}]]);
- });
 }
 
 // The earlier walking study always drew 3 × 3. Preserve that puzzle for
@@ -33603,7 +33628,7 @@ function visitSal(crew,answers){
    const offer=replay=>offerPart(navigationCourse,roomArt.B6_1||roomArt.cadet_7_front,navigationReport,replay);
    const actions=a.added?(a.choice.how==='draw'?[['Watch again',()=>offer(true)]]:[]):
      [[a.choice?'See my Navigator':'Choose my Navigator',()=>offer(false)]];
-   const line=a.choice?navigationReport():'Congratulations! You planned a route, mapped Scout’s trail and packed the tower supplies. Choose a Navigator to guide your ship to Voltara.';
+   const line=a.choice?navigationReport():'Wow! You finished all three jobs! You planned a route, mapped Scout’s trail and packed the tower supplies. Now choose a Navigator to guide your ship to Voltara!';
    salSays('Sal says, “'+line+'”',[...actions,['Other questions',questions],leave]);
  }
  function questions(){
@@ -34906,7 +34931,7 @@ function visitLamp(){
      if(!a.added)actions.push([a.choice?'See my Power Module':'Choose my Power Module',offer,true]);
      else if(a.choice.how==='draw')actions.push(['Watch again',offer]);
    }
-   const message=powerCourse.count()===3&&!a.choice?'Congratulations! You lit the runway, called Earth and kept the air moving. Choose your Power Module.':powerStep();
+   const message=powerCourse.count()===3&&!a.choice?'Hooray! Three jobs done! You lit the runway, '+(S.kisClasswork?.alloc?'powered four systems':'called Earth')+' and kept the air moving. Choose your Power Module!':powerStep();
    salSays('Lamp Bot says, “'+message+'”',[...actions,
      ['Why spare batteries?',answer('If the main power fails, life support needs spare power to clean our air. The pumps move that air around the ship.')],
      ['How do I help?',answer(S.done.blocks?'You started both systems. The moving ribbon shows air is flowing.':'Tap the fan on the right. Read the numbers on the batteries. I’ll pack the tray and you can help me finish it.')],
@@ -34971,7 +34996,7 @@ function weaponsReport(){
  return 'Try Weapons Coding at the practice cannons in Launch Bay.';
 }
 function ammoClue(){
- if(weaponsCourse.count()===3)return weaponsReport();
+ if(weaponsCourse.count()===3)return weaponsCourse.state().choice?weaponsReport():'Talk to Nia to choose your Weapons.';
  if(S.done.target&&racks.locked)return (s.testedCannons?'The model flew straight! ':'')+weaponsReport();
  if(S.done.target)return 'Target Practice passed! Pack the ammo on the coloured racks left of the door.';
  if(!racks.locked)return racks.started||s.metNia?'Tap the coloured racks left of the door. Pack an EVEN number of shots in each colour.':'Meet Nia for Ammo Count. Tap the lights on the right for Target Practice.';
@@ -35103,9 +35128,10 @@ function announceAward(){
  const weapons=!engine&&!shield&&!!S.kisWeapons?.notice;
  const nav=!engine&&!shield&&!weapons&&!!S.kisNavigation?.notice;
  const power=!engine&&!shield&&!weapons&&!nav;
- const n=(power?powerCourse:nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse).acknowledge();
+ const course=power?powerCourse:nav?navigationCourse:weapons?weaponsCourse:engine?engineCourse:shieldCourse,n=course.acknowledge();
  if(!n)return;
  drawStatus();
+ if(n===3&&proudOf()===course){cheer();if(pending())setTimeout(announceAward,500);return}
  const part=power?'Power':nav?'Navigation':weapons?'Weapons':engine?'Engine Core':'Shield Generator';
  const news=power?(n===3?'Congratulations! ':'')+powerReport():nav?navigationNews(n):weapons?weaponsNews(n):n===3?'Congratulations! You earned your '+part+'. See '+(engine?'Pip in Engine Bay.':'Coach Rae in Shield Bay.'):
    engine?engineClue():n===2?'One more task to earn this part.':'Two more tasks to earn this part.';
@@ -35149,11 +35175,12 @@ function raeRequest(){
  return rescueStarted()?'“Both ships here are safe. The Firefly still needs you! You can finish that repair on Jo’s monitor in the Arrival Dock.”':
     '“You helped both crews here! A pilot just called Jo. Go through the door on the right and ask her about the Firefly.”';
 }
+const aboutShields=()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”');
 function helpRae(){
  const replies=[];
  if(!S.done.battle)replies.push(['The little ship',()=>tSay('“See the rocks on the left screen? The pilot can see them coming. Can you get the shield ready in time?”')]);
  if(!S.done.grid)replies.push(['The mechanic',()=>tSay('“See those blue lights on the right? Each one powers part of the shield. Tap that screen to talk to the mechanic.”')]);
- replies.push(['What are those pictures?',()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”')],
+ replies.push(['What are those pictures?',aboutShields],
    ['Leave',()=>{}]);
  tSay('Coach Rae says, '+raeRequest(),replies);
 }
@@ -35183,8 +35210,9 @@ function visitRae(){
    return;
  }
  if(shieldCourse.count()===3){
-   offerPart(shieldCourse,coachPortrait(),shieldReport);
-   return;
+   const choose=()=>offerPart(shieldCourse,coachPortrait(),shieldReport);
+   if(a.choice)return choose();
+   return tSay('Coach Rae says, “Three out of three! You saved the Firefly, stopped those rocks and kept the mechanic’s shield on. I’m so proud of you! Choose your own shield!”',[['Choose my shield',choose,true],['What are those pictures?',aboutShields],['Leave',()=>{}]]);
  }
  helpRae();
 }
@@ -35306,7 +35334,7 @@ function visitPip(answers){
  if(engineCourse.count()===3&&!a.added){
    const choose=()=>offerPart(engineCourse,roomArt.A5_2||roomArt['cadet_'+(myCadet()===5?1:5)+'_front'],engineReport);
    return tSay('Pip says, “'+(a.choice?'I saved your Engine Core for you.':
-     (S.kisLastPart==='Engine Core'&&GMQRoutes.flown(trip)?flightHome()+' ':'')+'Three jobs done! You earned your Engine Core!')+'”',[
+     'You did it! '+(S.kisLastPart==='Engine Core'&&GMQRoutes.flown(trip)?flightHome()+' ':'')+'Three jobs done! You earned your Engine Core!')+'”',[
      [a.choice?'See my engine':'Choose my engine',choose,true],
      ...(pipHasCard()?[]:[[held('pippass')?'I found your key card':s.pipAsked?'About your key card…':'Need a hand?',()=>visitPipLocker(answers,true)]]),
      ['About the Star Map…',()=>pipFlight(chat)],['Talk to Pip',chat],['Leave',()=>{}]]);
@@ -36981,6 +37009,7 @@ function closeLook(){
  selected=null;clearPick();
  leaveSpare();
  announceAward();
+ cheer();
 }
 modal.oncancel=e=>{e.preventDefault();closeLook()};
 closeButton.onclick=closeLook;
@@ -37316,7 +37345,7 @@ const connection={
    if(s.room!=='launch')joWaits=false;
    if(s.room==='store')recordFind('store');
    if(!s.seen.includes(s.room))s.seen.push(s.room);
-   save();refresh();startShift(s.room);drawStatus();dockWords();
+   save();refresh();startShift(s.room);drawStatus();dockWords();cheer();
  },
  crew(rid){startShift(local(rid));paintArm(rid)},
  shut(id){
@@ -37700,10 +37729,10 @@ dockWords();
 // Resume if the page was closed between the story save and the pilot save.
 if(kisTab.current()&&pipHasCard())awardOnce(pipReason);
 if(kisTab.current())restoreFinds();
-if(S.kisOpening==='done')setTimeout(announceAward,500);
+if(S.kisOpening==='done')setTimeout(()=>{announceAward();cheer()},500);
 return {...rehearsal,welcomeHome,story:s,repaint:refresh,shipDecals,afterCard(c){
  if(!c.unseen&&c.task==='fuel'&&s.room==='nav'&&routesOpen()&&!s.routesAsked){
-   if(S.kisNavigation?.notice||READ.open){setTimeout(()=>this.afterCard(c),300);return}
+   if(S.kisNavigation?.notice||READ.open||cheerWaits()||coachOpen()){setTimeout(()=>this.afterCard(c),300);return}
    if(!widget&&!modal.open&&!MENU.open)offerRoutes(true);
    return;
  }
