@@ -1,7 +1,21 @@
 # Galaxy Math Quest
 
-**Start with [the student game and what must carry over](README.md#keep-what-students-already-use).** Before proposing or changing a feature, compare the same action in the current class client and the trial with isolated test saves. Record the versions, visible controls, outcome and return. Use the [whole preservation checklist](README.md#what-every-contributor-must-preserve) from the opening and 15 jobs through the ship, exploration, cards, both battle modes, flight, return and classroom use. Tally guides how rooms feel. A missing trial feature remains open until restored or Marc decides otherwise. Keep real accounts and class data untouched.
+**The rules and the current work are on another branch, `codex/tally-build-07`.** This branch publishes the website, including the class game.
 
-For any new painted world or change to shared controls, read [Tally’s shared mechanics](WORLD_MECHANICS.md) before coding. Verify mechanics with the two-room example before starting world or character production. Start from [the room data](mechanics/example.json) and reuse the shared station engine and dock. Run the mechanics tests and check the same actions visually against Tally. Keep existing stakes, saves and story decisions intact. Record missing evidence, including any iPad or pupil checks still needed.
+Read these two pages before any work:
 
-See [project guidance](CLAUDE.md) and the active assignment’s handoff. For KIS or Tally review, start with the [review branch handoff](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/NEW_THREAD.md) and its linked register and constraints.
+1. [The rules](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/AGENTS.md)
+2. [Where things stand](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/CONDUCTOR.md)
+
+From a checkout:
+
+```sh
+git fetch origin codex/tally-build-07
+git show FETCH_HEAD:AGENTS.md
+git show FETCH_HEAD:checks/kis01/CONDUCTOR.md
+```
+
+- Work on that branch. Don't merge it into this one.
+- A push here can reach students at once. It needs Marc's yes.
+- Never open student data, or files with student names, passwords or keys.
+- The `HANDOFF_*.md` files here are history, not instructions.
