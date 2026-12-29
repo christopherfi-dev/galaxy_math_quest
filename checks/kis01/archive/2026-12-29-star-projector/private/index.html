@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KIS star projector</title>
+<meta name="claude:search" content="A private test copy of a space station adventure game played by touch. Pick one of three places to start, then explore the rooms, find two star chips and light up a homemade star projector. Dark blue starry start screen with three large buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07142a;color:#eff7ff;font:700 20px/1.3 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07142a}
+main{height:100%;overflow:auto;display:grid;align-content:center;justify-items:center;gap:22px;padding:20px;text-align:center;
+ background:radial-gradient(#b8d8f040 1px,transparent 1.5px) 0 0/67px 61px,radial-gradient(#b8d8f026 1px,transparent 1.5px) 31px 23px/97px 83px,radial-gradient(ellipse at 50% 20%,#1b4569,#07142a 72%)}
+h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.1;color:#ffe08a}
+#starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(960px,100%);align-items:start}
+#starts>div{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:18px;border:2px solid #5d8db3;background:#17395a;min-height:48px;padding:10px 18px}
+.go{min-height:176px;display:grid;place-content:center;gap:8px}
+.go b{font-size:25px;font-weight:800}
+.go span{font-size:17px;font-weight:600;color:#b9dcef}
+.go i{font-style:normal;font-size:17px;color:#ffe08a}
+.again{font-size:16px;background:none;border-color:#3d6686}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){main{align-content:start;padding-block:32px}#starts{grid-template-columns:minmax(0,1fr)}.go{min-height:118px}}
+</style>
+</head>
+<body>
+<main id="home"><h1>Where do you want to start?</h1><div id="starts"></div></main>
+<script>
+{
+const STARTS=/*STARTS*/;
+const home=document.getElementById('home'),pre=n=>'kis-projector:'+n+':';
+const store=(()=>{try{localStorage.setItem('kis-projector-try','1');localStorage.removeItem('kis-projector-try');return localStorage}catch{return null}})();
+const saved=n=>store?Object.keys(store).filter(k=>k.startsWith(pre(n))):[];
+const rows=[
+ ['Power Bay','You’re next to the loose floor plate. The wrench is in your bag.'],
+ ['Old Store','You already have both star chips.'],
+ ['A new game','Start at the very beginning.']
+];
+function play(n,fresh){
+ if(fresh)for(const k of saved(n))store.removeItem(k);
+ if(store&&!saved(n).length)for(const [k,v] of Object.entries(STARTS[n]||{}))store.setItem(pre(n)+k,v);
+ const f=document.createElement('iframe');
+ f.name='kis-projector-'+n;f.title='Galaxy Math Quest';f.allow='autoplay';f.src='kis/Station.html';
+ document.body.append(f);home.hidden=true;f.onload=()=>f.contentWindow.focus();
+}
+document.getElementById('starts').append(...rows.map(([name,what],i)=>{
+ const n=i+1,box=document.createElement('div'),go=document.createElement('button'),begun=saved(n).length>0;
+ go.className='go';go.id='start'+n;
+ for(const [tag,text] of [['b',name],['span',what],...(begun?[['i','Carry on']]:[])]){const el=document.createElement(tag);el.textContent=text;go.append(el)}
+ go.onclick=()=>play(n);box.append(go);
+ if(begun){const again=document.createElement('button');again.className='again';again.textContent='Start this again';again.onclick=()=>play(n,true);box.append(again)}
+ return box;
+}));
+}
+</script>
+</body>
+</html>

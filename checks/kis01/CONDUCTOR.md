@@ -8,6 +8,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
 - **Version:** `8b8bc0f4`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, and each crew member cheers when their three jobs are done. [How the play copy is made](playtest/README.md).
+- **Waiting for Marc to play:** [the star projector](archive/2026-12-29-star-projector/README.md), in a private copy. Not in the children's version.
 - **KIS only.** Marc: "Do not touch anything outside from here on as we will be updating all of that anyways". Leave space, Voltara and `flight.html` alone.
 
 ## Next
