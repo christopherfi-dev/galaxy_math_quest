@@ -1,16 +1,12 @@
 # Tess, the Trophy Room and the inside of the ship
 
-**Proposal for Marc · 30 December 2026.** Nothing here is built, and the children's version is untouched. Every quoted line is a draft for Marc to change.
+**History: the first proposal, 30 December 2026.** Don't build from this page. The private version Marc can play is described [here](../archive/2026-12-30-tess-and-ship/README.md).
 
-> **Changed later on 30 December.** Marc passed on a review. The ship's inside, with real personalising, goes into the **first** playable version. Tess v3 is source material and may be rethought: keep her personality, her brother Milo and what makes her interesting. Not every mystery has to lead to Tess or to paper ships. Keep the spy holes, the message under the door, the weapons button and the cockpit waking up.
->
-> **What the Conductor would now change (Marc hasn't answered yet):**
-> - The cockpit is open from the start. A little door at the back of it is locked, and that's the key Tess has. Everybody gets their ship, so the key on the wing isn't needed.
-> - What you do in the cockpit gets an answer outside the window. The first is a horn with a sound the child picks: Jo jumps, and somebody honks back from the vent.
-> - Tess is somebody to play with. She gets to the Dock before you, which is how you learn there's a passage. Later she can look after your ship, if you let her.
-> - The hooks, paper bird, napkins and boot prints are not hers.
->
-> Where the sections below disagree with this box, the box wins.
+> **What Marc decided after reading it (30 December):**
+> - The cockpit stays locked, and Tess has the key. The child first meets her inside the locked Trophy Room. There is no second locked door or cabin.
+> - None of it depends on ship parts, conversations or clues. **The key never appears by itself**, so the key on the wing below is dropped. A child can launch without ever meeting Tess.
+> - Keep the voice, the paper ship, the spy holes, the weapons button and the ship coming alive. Tess has a life of her own and is somebody to play with. Not everything is about folded paper.
+> - Personalising the ship belongs in the first version, and it must be fun with no equipment.
 
 **The first idea:** your cockpit is locked and the key is missing. Behind the locked blue door, somebody is counting down. They always stop at two.
 

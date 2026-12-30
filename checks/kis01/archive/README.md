@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+30 December 2026 · [Tess, the Trophy Room and your ship](2026-12-30-tess-and-ship/README.md) · **Not released.** A private version with temporary art. Marc passed on “The cockpit stays locked” and “Tess has the cockpit key.” It never depends on ship parts, and the key never appears by itself.
+
 30 December 2026 · [Four painted weapons on the Dock ship](2026-12-29-ship-weapons/fit/README.md) · Marc sent the Gemini sheet for review. Original and fit previews saved. Waiting for his verdict. The game is unchanged.
 
 30 December 2026 · [Gemini kit for the 26 remaining pictures](2026-12-30-gemini-26/README.md) · Marc asked for “those 26” too. Two messages request eight files covering the rooms, Bag and opening. Ship weapons remain separate.

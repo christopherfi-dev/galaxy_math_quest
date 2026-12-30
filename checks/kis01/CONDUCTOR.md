@@ -27,7 +27,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
 - His words for the two rescued pilots.
-- **The next big KIS job:** [Tess, the Trophy Room and the inside of the ship](story/TESS_AND_THE_SHIP.md). Design only, so nothing is built. The ship's inside comes first, and Tess may be rethought. Read the box at the top before the rest.
+- **Tess, the Trophy Room and the inside of the ship.** A private version is ready for him to play: [what it is](archive/2026-12-30-tess-and-ship/README.md). The cockpit stays locked, Tess has the key, and nothing about it depends on ship parts. Not released.
 
 ## Working on it
 

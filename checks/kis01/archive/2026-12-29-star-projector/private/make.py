@@ -1,6 +1,6 @@
-"""Make the private copy of everything waiting for Marc's yes, with four places to start.
+"""Make the private copy of everything waiting for Marc's yes, with places to start.
 
-    python3 -B ../../../revision/build.py --next flyingpan --next paintings --out BUILD
+    python3 -B ../../../revision/build.py --next flyingpan --next paintings --next tess --out BUILD
     python3 -B make.py BUILD OUT
 
 It doesn't touch the play link. Its games have their own names, so they never mix with anyone's saves.
@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FIRST = '<meta charset="utf-8">'
 APART = """<script>(()=>{
-const who=/^kis-projector-([1-4])$/.exec(window.name),pre='kis-projector:'+(who?who[1]:0)+':';
+const who=/^kis-projector-([1-8])$/.exec(window.name),pre='kis-projector:'+(who?who[1]:0)+':';
 if(!who)location.replace('../index.html');
 for(const f of ['getItem','setItem','removeItem']){const real=Storage.prototype[f];Storage.prototype[f]=function(k,...v){return real.call(this,pre+k,...v)}}
 const Channel=window.BroadcastChannel;if(Channel)window.BroadcastChannel=class extends Channel{constructor(name){super(pre+name)}};
