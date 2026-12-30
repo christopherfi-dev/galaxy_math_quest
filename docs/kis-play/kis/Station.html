@@ -32034,7 +32034,7 @@ const proudOf=()=>{
  const course={shield:shieldCourse,engine:engineCourse,nav:navigationCourse,weapons:weaponsCourse,power:powerCourse}[s.room];
  return course?.count()===3&&!course.state().choice?course:null;
 };
-const cheerWaits=()=>!!proudOf()&&!s.cheered?.includes(s.room);
+const cheerWaits=()=>!!proudOf()&&![s.proud,s.cheered].flat().includes(s.room);
 let cheerTimer;
 function cheer(hopped=false){
  clearTimeout(cheerTimer);
@@ -32050,7 +32050,7 @@ function cheer(hopped=false){
  again(true,700);
 }
 function talk(crew){
-   if(cheerWaits()){(s.cheered??=[]).push(s.room);save()}
+   if(cheerWaits()){(s.proud??=[]).push(s.room);save()}
    if(mouth()==='power')return visitLamp();
    if(mouth()==='shield'){visitRae();return}
    if(mouth()==='mess')return meetLou();
@@ -32316,7 +32316,7 @@ function inspectShip(){
 // A field test is optional and can be replayed without earning anything.
 // The fifth part finishes the ship. Jo has seen every repair, so she is the one who says so.
 const shipReady=()=>'“All five parts! '+(S.ship?S.ship.replace(/[.!?]+$/,''):'Your ship')+' is ready to fly.”';
-const uncheered=()=>!s.cheered&&!S.launched&&!!batShip();
+const uncheered=()=>s.cheered!==true&&!S.launched&&!!batShip();
 const stepBack=()=>uncheered()?['Leave',finishedShip]:leave;
 function finishedShip(){
  s.cheered=true;save();drawStatus();
