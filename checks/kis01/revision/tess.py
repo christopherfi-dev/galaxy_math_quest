@@ -5,7 +5,7 @@ ship parts." "No automatic appearance of the cockpit key." The way there is the 
 key, Trophy Room. A child can also finish the station and launch without any of this. No cards, no hints and no maths.
 
 tess.js has Tess, her mystery and the passage. myship.js is the inside of the ship. tess.css is for both.
-The art is temporary: archive/2026-12-30-tess-and-ship/paint.py makes the two rooms from pictures already in the game.
+The art is temporary: archive/2026-12-30-tess-and-ship/paint.py makes the four rooms from pictures already in the game.
 """
 from pathlib import Path
 import base64, json
@@ -24,23 +24,23 @@ def apply(html: str) -> str:
     patch(before, (HERE / "tess.css").read_text().strip() + "\n" + before)
     art = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted(ART.glob("*.webp"))}
     pictures = ("Object.assign(roomArt," + json.dumps(art) + ");\nObject.assign(roomArt.sizes," +
-                json.dumps({k: [2000, 1125] for k in art}) + ");\n")
+                json.dumps({k: [2000, 1125] for k in art if not k.endswith('_trim')}) + ");\n")
     patch("installFinds(plan);\ninstallDisplayWalls(plan);",
           pictures + (HERE / "tess.js").read_text() + (HERE / "myship.js").read_text() +
           "installTess(plan);\ninstallFinds(plan);\ninstallDisplayWalls(plan);")
 
     patch("el('.dm-where').textContent='You are in the '+current().name;",
-          "el('.dm-where').textContent='You are '+({'Your Ship':'in your ship','Behind the Wall':'behind the wall'}[current().name]||'in the '+current().name);")
+          "el('.dm-where').textContent='You are '+({'Your Ship':'in your ship','Your Kitchen':'in your kitchen','Your Bedroom':'in your bedroom','Behind the Wall':'behind the wall'}[current().name]||'in the '+current().name);")
     # Two rooms that only a secret way leads to, and the key that Tess has.
-    patch("tunnel:'Crawl Tunnel',store:'Old Store'};", "tunnel:'Crawl Tunnel',store:'Old Store',cabin:'Your Ship',wall:'Behind the Wall'};")
-    patch("  power:[['board','Wire board','grid',27,63,187,165],", "  cabin:[],wall:[],\n  power:[['board','Wire board','grid',27,63,187,165],")
-    patch("const layout={\n dock:{wing:", "const layout={\n cabin:{},wall:{},\n dock:{wing:")
-    patch("const decor={\n dock:", "const decor={\n cabin:['#ee8436','docking','Make yourself at home.'],\n wall:['#7a5a3c','living','Somebody has been here a lot.'],\n dock:")
-    patch("rooms.club.mapHidden=rooms.tunnel.mapHidden=", "rooms.cabin.mapHidden=rooms.wall.mapHidden=rooms.club.mapHidden=rooms.tunnel.mapHidden=")
+    patch("tunnel:'Crawl Tunnel',store:'Old Store'};", "tunnel:'Crawl Tunnel',store:'Old Store',cabin:'Your Ship',wall:'Behind the Wall',kitchen:'Your Kitchen',bed:'Your Bedroom'};")
+    patch("  power:[['board','Wire board','grid',27,63,187,165],", "  cabin:[],wall:[],kitchen:[],bed:[],\n  power:[['board','Wire board','grid',27,63,187,165],")
+    patch("const layout={\n dock:{wing:", "const layout={\n cabin:{},wall:{},kitchen:{},bed:{},\n dock:{wing:")
+    patch("const decor={\n dock:", "const decor={\n cabin:['#ee8436','docking','Make yourself at home.'],\n wall:['#7a5a3c','living','Somebody has been here a lot.'],\n kitchen:['#ee8436','living','Something smells of toast.'],\n bed:['#ee8436','living','Your bed looks very comfy.'],\n dock:")
+    patch("rooms.club.mapHidden=rooms.tunnel.mapHidden=", "rooms.cabin.mapHidden=rooms.kitchen.mapHidden=rooms.bed.mapHidden=rooms.wall.mapHidden=rooms.club.mapHidden=rooms.tunnel.mapHidden=")
     patch("spec=withWorkshop(definition())", "spec=withTess(withWorkshop(definition()))")
     patch("for (const id of reachable) for (const s of Object.values(edges[id]))\n        if (s.exit.shortcut!==true && (",
           "for (const id of reachable) for (const s of [...Object.values(edges[id]),...shortcuts[id].filter(s=>s.exit.only)])\n        if ((s.exit.shortcut!==true || s.exit.only) && (")
-    patch("club:'H3',tunnel:'G2',store:'G3'}[id];", "club:'H3',tunnel:'G2',store:'G3',cabin:'Cabin',wall:'Behind_wall'}[id];")
+    patch("club:'H3',tunnel:'G2',store:'G3'}[id];", "club:'H3',tunnel:'G2',store:'G3',cabin:'Cabin',wall:'Behind_wall',kitchen:'Kitchen',bed:'Bedroom'}[id];")
     patch(" drawFinds(id,place,host);", " drawFinds(id,place,host);\n drawTess(id,place,host);")
 
     # Everything new answers a tap in the same way as the rest of the station.
@@ -55,6 +55,17 @@ def apply(html: str) -> str:
     # A treasure on a shelf in the ship isn't in the Bag.
     patch(" const rows=s.pocket.filter(k=>!s.tied || k!=='string').map(", " const rows=s.pocket.filter(k=>(!s.tied || k!=='string')&&!onShelf(k)).map(")
 
+    # The blue door slides open in front of the child.
+    patch(" if(k==='key'&&id==='door'){\n   s.unlocked=true;show();return touch('door');\n }", " if(k==='key'&&id==='door'){\n   s.unlocked=true;show();return slideDoor();\n }")
+    patch("say('The door is open.',[['Go in',()=>go(world.here('launch_club'))],leave])", "say('The blue door is wide open.',[['Go in',()=>go(world.here('launch_club'))],leave])")
+    # The ship always offers its cockpit first, wherever on the ship the child taps.
+    start = html.index("function inspectShip(){\n if(uncheered())"); end = html.index("\n}\n", start)
+    body = html[start:end]
+    assert body.count("say(identity+") == 8, body.count("say(identity+")
+    html = html[:start] + body.replace("say(identity+", "hullSay(identity+") + html[end:]
+    # Redrawing a room leaves the picture of another room inside it alone.
+    patch("function drawFurniture(id,host) {\n host.querySelectorAll('.fixture').forEach(el=>el.remove());", "function drawFurniture(id,host) {\n host.querySelectorAll('.fixture').forEach(el=>{if(!el.closest('.roomCopy'))el.remove()});")
+
     # Tess stands in the rooms as the other cadets do.
     patch(" engine.setMates([]);\n if(!crew)return;\n", " engine.setMates([]);\n if(!crew){engine.setMates(tessMates(id));dressTess(id);return}\n")
     patch("x:crew.x,y,face,tall:tall[id]}]);\n", "x:crew.x,y,face,tall:tall[id]},...tessMates(id)]);\n   dressTess(id);\n")
@@ -67,7 +78,7 @@ def apply(html: str) -> str:
     patch(" w=w.replace(/^(?:cadet|coach) /,'');\n", " w=w.replace(/^(?:cadet|coach) /,'');\n if(w==='tess'&&tessHere())return meetTess;\n")
     patch("const someoneHere=()=>", "const someoneHere=()=>tessHere()||")
     patch("   save();refresh();startShift(s.room);drawStatus();dockWords();cheer();\n", "   save();refresh();startShift(s.room);drawStatus();dockWords();cheer();tessArrives(s.room);\n")
-    patch("const rehearsal=startWorld(plan,connection);\ndockWords();\n", "const rehearsal=startWorld(plan,connection);\ndockWords();\nwatchTess();wear();if(s.room==='cabin')refresh();\n")
+    patch("const rehearsal=startWorld(plan,connection);\ndockWords();\n", "const rehearsal=startWorld(plan,connection);\ndockWords();\nwatchTess();wear();if(aboardShip(s.room))refresh();\n")
 
     # What everybody says about Tess: one question each, among the ones they already have.
     patch(" return s.seenPhoto&&crew.memory?[...crew.answers,[s.newPhoto?'Our new photo':'The old photo',crew.memory]]:crew.answers.slice();",

@@ -4,7 +4,7 @@
 
 30 December 2026 · [Two AI players try Tess and the cockpit](2026-12-30-tess-play/README.md) · One got aboard before doing any jobs. The other reached the blue door. Review only.
 
-30 December 2026 · [Tess, the Trophy Room and your ship](2026-12-30-tess-and-ship/README.md) · **Not released.** A private version with temporary art. Marc passed on “The cockpit stays locked” and “Tess has the cockpit key.” It never depends on ship parts, and the key never appears by itself.
+30 December 2026 · [Tess, the Trophy Room and your ship](2026-12-30-tess-and-ship/README.md) · **Not released.** A private version with temporary art. Marc passed on “The cockpit stays locked” and “Tess has the cockpit key.” It never depends on ship parts, and the key never appears by itself. Marc played it the same day. His changes are in, with a kitchen, a bedroom and colours to choose on the first visit.
 
 30 December 2026 · [Four painted weapons on the Dock ship](2026-12-29-ship-weapons/fit/README.md) · Marc sent the Gemini sheet for review. Original and fit previews saved. Waiting for his verdict. The game is unchanged.
 

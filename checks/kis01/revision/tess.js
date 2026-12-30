@@ -6,19 +6,24 @@
 // tess.wall    the secret door is open. It opens from the Trophy Room, or from the Old Store once she isn't there to hold it shut
 // mine.open    the cockpit is unlocked. Everything the child chooses inside is in mine too
 const tess=s.tess??={},mine=s.myShip??={};
+const SHIP=['cabin','kitchen','bed'],aboardShip=(room=mouth())=>SHIP.includes(room);
 const chat=(text,...choices)=>tSay(text,[...choices,['Leave',()=>{}]]);
+// Who the child has met. Nobody talks about someone the child doesn't know as if they did.
+const met=(room,name)=>!!s.examined?.[room]?.includes(name);
+const knows={bea:()=>met('mess','bea'),lou:()=>met('mess','cadet lou'),sal:()=>met('nav','sal'),leo:()=>met('survey','leo'),lamp:()=>met('power','lamp bot')};
 // The next line of a few each time. "stay" keeps the last one, and "round" starts again.
 const stay=(key,list)=>{const i=tess[key]??0;tess[key]=i+1;save();return list[Math.min(i,list.length-1)]};
 const round=(key,list)=>{const i=tess[key]??0;tess[key]=i+1;save();return list[i%list.length]};
 const tessDoors={
  dock_cabin:()=>!!mine.open,cabin_dock:()=>true,
- club_wall:()=>!!tess.wall,wall_club:()=>true,store_wall:()=>!!tess.wall,wall_store:()=>true
+ club_wall:()=>!!tess.wall,wall_club:()=>true,store_wall:()=>!!tess.wall,wall_store:()=>true,
+ cabin_kitchen:()=>true,kitchen_cabin:()=>true,kitchen_bed:()=>true,bed_kitchen:()=>true
 };
 
-// ---- Two more places ----
-// Neither one is on the map. Each is reached by a way that only it has, so the map check counts those ways.
+// ---- The three rooms of the ship, and the place behind the wall ----
+// None of them is on the map. Each is reached by a way that only it has, so the map check counts those ways.
 function withTess(spec){
- const TESS_WAYS=[['dock','cabin',1,0],['club','wall',0,-1],['store','wall',1,0]];
+ const TESS_WAYS=[['dock','cabin',1,0],['club','wall',0,-1],['store','wall',1,0],['cabin','kitchen',1,0],['kitchen','bed',1,0]];
  labels.wings='Cockpit key';
  spec.rooms.club.spots.push({id:'tess_key',name:'Cockpit key',item:'wings',label:labels.wings,text:'A little key with wings.',empty:'Empty.',box:[1,1,25,25],stand:[300,420]});
  for(const [from,to,dx,dy] of TESS_WAYS){
@@ -36,8 +41,9 @@ function withTess(spec){
 function installTess(plan){
  const at=id=>plan.rooms[destination(id)];
  const block=(id,x,y,w,h)=>{at(id).blocks.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);at(id).furniture.push([x,y,x+w,y+h])};
- for(const id of ['cabin','wall'])at(id).mapHidden=true;
- at('cabin').floor=[[330,600],[1670,600],[1880,958],[120,958]];
+ for(const id of [...SHIP,'wall'])at(id).mapHidden=true;
+ for(const id of SHIP)at(id).floor=[[330,600],[1670,600],[1880,958],[120,958]];
+ at('kitchen').start={x:700,y:800,face:'back'};at('bed').start={x:700,y:800,face:'back'};
  at('cabin').start={x:900,y:850,face:'back'};
  block('cabin',650,700,220,52);block('cabin',1130,700,220,52);
  at('wall').start={x:1000,y:850,face:'back'};
@@ -48,6 +54,10 @@ function installTess(plan){
  const ways=[
    ['dock',way('dock','cabin','cockpit',['cockpit','cockpit door','glass door','ship door','keyhole'],[1436,585,1690,722],[1470,607],'right',1,0,[560,840],{inside:'calib'})],
    ['cabin',way('cabin','dock','way out',['door','dock','outside'],[70,160,440,880],[430,690],'left',-1,0,[1400,592])],
+   ['cabin',way('cabin','kitchen','kitchen door',['kitchen'],[1580,160,1930,880],[1570,690],'right',1,0,[600,760])],
+   ['kitchen',way('kitchen','cabin','cockpit door',['cockpit'],[70,160,420,880],[430,690],'left',-1,0,[1420,760])],
+   ['kitchen',way('kitchen','bed','bedroom door',['bedroom'],[1580,160,1930,880],[1570,690],'right',1,0,[600,760])],
+   ['bed',way('bed','kitchen','kitchen door',['kitchen'],[70,160,420,880],[430,690],'left',-1,0,[1420,760])],
    ['club',way('club','wall','wooden wall',['wall','panel','secret door'],[706,110,858,452],[786,560],'back',0,-1,[1000,851])],
    ['wall',way('wall','club','way to the Trophy Room',['trophy room'],[808,880,1192,1125],[1000,960],'front',0,1,[786,680])],
    ['store',way('store','wall','wall',['wall','little door','secret door'],[694,262,806,452],[752,520],'back',1,0,[640,705])],
@@ -71,6 +81,22 @@ function installTess(plan){
  spot('wall',{id:'nest',name:'cushion',words:['cushion','crumbs','torch','jar'],box:[1330,600,1600,790],stand:[1270,760],face:'right'});
  block('wall',1350,690,230,60);
  // Your cockpit
+ spot('cabin',{id:'shipname',name:'name plate',words:['name','plate'],box:[884,484,1116,548],stand:[1000,625]});
+ spot('cabin',{id:'paintpot',name:'paint pot',words:['paint','brush'],box:[1384,470,1500,596],stand:[1430,650]});
+ // Your kitchen
+ spot('kitchen',{id:'snack',name:'bread board',words:['sandwich','snack','board','bread'],box:[880,290,1160,470],stand:[1020,650]});
+ spot('kitchen',{id:'icebox',name:'fridge',words:[],box:[1366,116,1545,545],stand:[1430,640]});
+ spot('kitchen',{id:'porthole',name:'round window',words:['window','earth'],box:[480,96,700,316],stand:[600,640]});
+ spot('kitchen',{id:'cactus',name:'cactus',words:['plant'],box:[966,60,1078,190],stand:[1020,640]});
+ spot('kitchen',{id:'jars',name:'jars',words:['jar','shelf'],box:[734,106,1306,216],stand:[900,640]});
+ spot('kitchen',{id:'tiles',name:'tiles',words:['wall'],box:[740,216,1300,392],stand:[800,640]});
+ spot('kitchen',{id:'cupboards',name:'cupboards',words:['cupboard','drawers'],box:[698,452,1342,598],stand:[1150,650]});
+ // Your bedroom
+ spot('bed',{id:'under',name:'under the bed',words:['tiny door','under bed'],box:[566,540,1040,606],stand:[880,650]});
+ spot('bed',{id:'bunk_mine',name:'my bed',words:['bed','bunk','blanket','pillow'],box:[560,330,1040,540],stand:[760,650]});
+ spot('bed',{id:'bunk_top',name:'top bunk',words:['ladder','top bed'],box:[560,80,1130,330],stand:[1010,650]});
+ spot('bed',{id:'lamp_bed',name:'lamp',words:['light','table'],box:[1176,300,1340,566],stand:[1257,640]});
+ spot('bed',{id:'poster_bed',name:'poster',words:['picture'],box:[1366,90,1530,320],stand:[1440,640]});
  spot('cabin',{id:'cord',name:'cord',words:['lights','light','string','light cord'],box:[1296,40,1384,322],stand:[1340,625]});
  spot('cabin',{id:'hanger',name:'hanging hook',words:['hook','decoration'],box:[800,40,900,236],stand:[850,625]});
  spot('cabin',{id:'seat_mine',name:'my seat',words:['seat','pilot’s seat',"pilot's seat",'chair'],box:[640,440,880,756],stand:[760,800]});
@@ -94,6 +120,7 @@ function tone(from,to,secs,type='sine',vol=.06,wait=0){
 }
 const clang=()=>{tone(1250,1180,.5,'triangle',.08);tone(830,790,.7,'square',.03,.02);tone(1250,1200,.25,'triangle',.05,.34)};
 const swish=()=>tone(900,2600,.18,'sine',.03);
+const whoosh=()=>{tone(90,60,.3,'square',.05);tone(240,900,.55,'sawtooth',.03,.22);tone(900,300,.3,'sine',.04,.7)};
 const clunk=()=>{tone(150,70,.18,'square',.07);tone(95,60,.25,'triangle',.09,.16)};
 const hiss=()=>{for(let i=0;i<9;i++)tone(3200+i*170,2100+i*90,.7,'sawtooth',.004,i*.03)};
 
@@ -158,13 +185,16 @@ const tessReady=Promise.all(['front','left','right'].flatMap(face=>[
 ])).then(()=>{if(host)refresh();dressTess()},()=>{});
 
 // ---- Where she is ----
-const TESS_AT={club:[1215,640],dock:[1000,650],cabin:[1470,680],wall:[1120,650]};
+// Two places in each room. If the child stops where she is, she goes to the other one.
+const TESS_AT={club:[[1215,640],[1420,790]],dock:[[1000,650],[700,650]],wall:[[1120,650],[860,760]],
+ cabin:[[1040,850],[1470,770]],kitchen:[[800,790],[1240,800]],bed:[[1130,800],[680,850]]};
+let tessSpot=0;
 // The next room is drawn before the child is in it, so the room can be named.
-const tessHere=(room=mouth())=>!!tess.met&&!tess.gone&&(tess.at||'club')===room;
+const tessHere=(room=mouth())=>!!tess.met&&!tess.gone&&((tess.at||'club')===room||tess.at==='cabin'&&aboardShip(room));
 let tessFace='front',statueFace='front';
 const tessMates=(room=mouth())=>{
  if(!tessHere(room))return [];
- const [x,y]=TESS_AT[room];
+ const [x,y]=TESS_AT[room][tessSpot];
  return [{id:'tess',look:6,name:'Tess',room:destination(room),x,y,face:tessFace,tall:.98}];
 };
 function dressTess(room=mouth()){
@@ -176,7 +206,7 @@ function dressTess(room=mouth()){
 let lookTimer=0,still=0;
 function watchTess(){
  clearInterval(lookTimer);tessFace=statueFace='front';still=0;
- if(!['club','dock','cabin','wall'].includes(mouth()))return;
+ if(!TESS_AT[mouth()])return;
  lookTimer=setInterval(()=>{
    const a=host.world.state;
    if(mouth()==='club'&&!tess.met){
@@ -187,7 +217,12 @@ function watchTess(){
      return;
    }
    if(!tessHere())return;
-   const x=TESS_AT[mouth()][0],face=Math.abs(a.x-x)<110?'front':a.x<x?'left':'right';
+   // Standing just in front of the child hides them, too.
+   const near=([x,y])=>Math.abs(a.x-x)<125&&a.y-y<120&&y-a.y<270;
+   if(!host.engine.walking&&!READ.open&&near(TESS_AT[mouth()][tessSpot])&&!near(TESS_AT[mouth()][1-tessSpot])){
+     tessSpot=1-tessSpot;tessFace='';
+   }
+   const x=TESS_AT[mouth()][tessSpot][0],face=Math.abs(a.x-x)<110?'front':a.x<x?'left':'right';
    if(face!==tessFace){
      tessFace=face;
      if(!cast[mouth()]){host.engine.setMates(tessMates());dressTess()}
@@ -205,18 +240,19 @@ function whenCalm(fn,tries=40){
 }
 function tessArrives(room){
  // She waits where she said she'd be. After that she goes home the secret way while the child is somewhere else. Now and then she's at the spy holes.
- if(tess.met&&!tess.due&&!['dock','cabin','club','wall'].includes(room)){
+ const from=tess.last;tess.last=room;tess.since=true;tessSpot=0;
+ if(tess.met&&!tess.due&&!['dock','club','wall',...SHIP].includes(room)){
    tess.gone=false;
    tess.trips=(tess.trips??0)+1;
    tess.at=held('wings')&&tess.wall&&tess.trips%4===3?'wall':'club';
    save();
  }
- if(room!=='dock'&&room!=='cabin'&&mine.visits){mine.away=true;mine.from=room;save()}
+ if(room!=='dock'&&!aboardShip(room)&&mine.visits){mine.away=true;mine.from=room;save()}
  if(room==='dock'&&mine.visits)cabinLeft();
  watchTess();
  if(room==='club'&&!tess.met&&!tess.inside){
    tess.inside=true;save();
-   return whenCalm(()=>tSay('“Four… three… t—” The counting stops. You step inside. There’s nobody here. Just some old trophies.'));
+   return whenCalm(()=>tSay('You step inside. Silver cups. Old photos. There’s nobody here. So who was counting?'));
  }
  if(room==='club'&&tess.gone)return;
  if(room==='dock'&&tess.at==='dock'&&!tess.raced){
@@ -227,42 +263,66 @@ function tessArrives(room){
    tess.behind=true;save();
    return whenCalm(()=>tSay('It’s narrow and dusty behind the wall. Three spots of light shine through the wood.'));
  }
- if(room==='cabin')return cabinArrives();
+ if(room==='cabin')return cabinArrives(from);
+ if(room==='kitchen')return kitchenArrives();
+ if(room==='bed')return bedArrives();
  clothesTalk(room);
 }
 
 // ---- The blue door, before it opens ----
+// The child stays at the door, as with somebody they're talking to, until they leave.
 function blueDoor(){
  if(s.unlocked)return null;
  const first=!tess.door;
- const heard=fn=>()=>{
-   fn();
-   if((tess.door=(tess.door??0)+1)===2&&!tess.who){tess.note='out';refresh()}
-   save();
+ const heard=(key,lines,noise)=>()=>{
+   noise?.();
+   const line=stay(key,lines),n=tess.door=(tess.door??0)+1;
+   // The paper ship slides out while the child is reading, so the words and the picture agree.
+   const out=!tess.who&&tess.note!=='out';
+   if(out){tess.note='out';swish()}
+   save();refresh();
+   atDoor(line+(out?' Swish! A paper spaceship slides out from under the door.':''));
  };
  return ['A small cup is carved above the keyhole.'+(first?' Somebody is talking behind the door.':''),{
    ...(tess.note==='out'?{'Pick up the paper ship':paperShip}:{}),
-   Listen:heard(()=>doorSays(stay('listened',['“Five… four… three… two…” It goes quiet. “Oh, bother,” says the voice.','“Five… four… three… two… Nope!”','You hear humming. Then CRASH! Then a small voice. “I’m fine!”','Somebody is snoring. Then somebody says, “I’m not asleep, I’m practising.”']))),
-   Knock:heard(()=>{tone(180,120,.09,'square',.06);tone(180,120,.09,'square',.06,.2);
-     doorSays(stay('knocked',['Everything goes quiet. “Nobody’s in here!” says a voice.','“STILL nobody!”','“Knock, knock,” says the voice. It waits. “You’re meant to say, ‘Who’s there?’”','“This is a cupboard! It’s full of mops!”']))}),
-   'Peek through the keyhole':heard(()=>doorSays(stay('peeked',['It’s very dark in there. Then the dark blinks.','You see something silver. It moves away, fast.','A tiny bit of paper is stuck over the keyhole. It says, “NO PEEKING”.'])))
+   Listen:heard('listened',['“Five… four… three… two…” It goes quiet. “Oh, bother,” says the voice.','“Five… four… three… two… Nope!”','You hear humming. Then CRASH! Then a small voice. “I’m fine!”','Somebody is snoring. Then somebody says, “I’m not asleep, I’m practising.”']),
+   Knock:heard('knocked',['Everything goes quiet. “Nobody’s in here!” says a voice.','“STILL nobody!”','“Knock, knock,” says the voice. It waits. “You’re meant to say, ‘Who’s there?’”','“This is a cupboard! It’s full of mops!”'],()=>{tone(180,120,.09,'square',.06);tone(180,120,.09,'square',.06,.2)}),
+   'Peek through the keyhole':heard('peeked',['It’s very dark in there. Then the dark blinks.','You see something silver. It moves away, fast.','A tiny bit of paper is stuck over the keyhole. It says, “NO PEEKING”.'])
  }];
 }
-// The paper ship slides out while the child is reading, so the words and the picture agree.
-function doorSays(line){
- const out=(tess.door??0)===1&&!tess.who&&tess.note!=='out';
- if(out)swish();
- tSay(line+(out?' Swish! A paper spaceship slides out from under the door.':''),out?[['Pick it up',paperShip],['Leave',()=>{}]]:[]);
+function atDoor(line){
+ if(s.unlocked)return tSay(line);
+ const [,choices]=blueDoor(),[paper]=Object.keys(choices);
+ tSay(line,[...Object.entries(choices).map(([name,act])=>[name,act,name===paper&&paper!=='Listen']),['Leave',()=>{}]]);
 }
 function paperShip(){
  const send=who=>()=>{
    tess.who=who;tess.note='';save();refresh();swish();
    const back={pilot:'PILOTS DON’T KNOCK. THEY LAND.',monster:'GOOD. I LIKE MONSTERS.',nobody:'THEN WHO IS HOLDING MY CRAYON?'}[who];
    chat('You slide it back under the door. Scribble, scribble. Swish! Now it says, “'+back+'”',
-     ['Write “Can I come in?”',()=>{swish();tSay('Scribble, scribble. Swish! “SORRY. TROPHIES ONLY.”')}]);
+     ['Write “Can I come in?”',()=>{swish();atDoor('Scribble, scribble. Swish! “SORRY. TROPHIES ONLY.”')}],['Listen',()=>blueDoor()[1].Listen()],['Knock',()=>blueDoor()[1].Knock()]);
  };
  chat('You unfold the paper ship. A purple crayon rolls out. Somebody has written, “WHO ARE YOU?”',
    ['Write “A pilot”',send('pilot')],['Write “A monster”',send('monster')],['Write “Nobody”',send('nobody')]);
+}
+// The steel key turns, and the blue door slides up into the wall while the child watches.
+function slideDoor(){
+ clunk();whoosh();
+ say('CLUNK! The steel key turns. The wall starts to hum. SWOOOOSH! The blue door slides open!'+(tess.door&&!tess.met?' Behind it, the counting stops.':''),
+   [['Go in!',()=>go(world.here('launch_club')),true],leave]);
+ // The room is drawn again straight after this, with the door open. The shut one goes on top, and slides away.
+ requestAnimationFrame(()=>{
+   const room=host.engine.roomEls.ks_launch,door=window.document.createElement('div');
+   door.className='slidingDoor';door.innerHTML='<img alt="" src="'+roomArt.Door_shut+'">';
+   room.append(door);puff(room,1720,560,9);
+   setTimeout(()=>door.remove(),noMotion()?500:1700);
+ });
+}
+function puff(room,x,y,n){
+ if(noMotion())return;
+ const box=window.document.createElement('div');box.className='puffs';box.style.cssText='left:'+x+'px;top:'+y+'px';
+ box.innerHTML=many(n,i=>'<i style="--a:'+Math.round(i*360/n)+'deg;--d:'+(i%3)*.12+'s"></i>');
+ room.append(box);setTimeout(()=>box.remove(),2200);
 }
 
 // ---- What everyone says about her ----
@@ -310,8 +370,19 @@ function shipDoor(){
    Knock:again('Tap, tap. Nobody’s home. It’s your ship, so you’re the one who should be in there.')
  }];
 }
+// Tapping the ship offers the cockpit first. Five buttons fit, so anything after that moves one step away.
+function hullSay(text,choices){
+ const door=mine.open?['Climb in',()=>present(()=>goThere('dock_cabin')),true]:held('wings')?['Use the cockpit key',()=>openShip(),true]:['Try the cockpit door',()=>tryObject({id:'dock_cabin'})];
+ const back=choices[choices.length-1],rest=choices.slice(0,-1),list=[door,...rest];
+ if(list.length>4){
+   const more=list.find(c=>c[0]==='More options'),others=list.filter(c=>c!==more),later=others.splice(3);
+   list.splice(0,9,...others,['More options',()=>later.length?say('What else would you like to try?',[...later,...(more?[['Something else',more[1]]]:[]),back]):more[1]()]);
+ }
+ say(text,[...list,back]);
+}
 function openShip(){
  mine.open=true;mine.light??='warm';save();refresh();hiss();clunk();
+ requestAnimationFrame(()=>puff(host.engine.roomEls.ks_dock,1565,660,10));
  tSay('The tiny wings turn. Click! Hisssss… The glass door lifts all by itself.'+(tessHere()?' “Ooooh,” says Tess.':''),[['Climb in',()=>present(()=>goThere('dock_cabin')),true],['Not yet',()=>{}]]);
 }
 
@@ -321,10 +392,10 @@ function trophyCup(){
  return ['Someone filled a silver trophy with pencils. There’s even a pen in there!',{
    'Look closer':again('It’s for “BEST AT KEEPING SECRETS”. The trophy is screwed to the table. That’s odd.'),
    'Take a pencil':again('Every pencil has been chewed. You put it back and wipe your fingers.'),
-   'Tip it':()=>{
-     if(tess.wall)return tSay('Clunk. The trophy tips and springs back. The wall is already open.');
+   'Tilt it':()=>{
+     if(tess.wall)return tSay('Clunk. The trophy tilts and springs back. The wall is already open.');
      openWall();
-     tSay('The trophy tips over like a handle. CLUNK! Part of the wall swings open!'+(tess.met?'':' “Oh no,” says somebody.'),
+     tSay('The trophy tilts over like a handle. CLUNK! Part of the wall swings open!'+(tess.met?'':' “Oh no,” says somebody.'),
        [['Go in',()=>present(()=>goThere('club_wall'))],['Leave',()=>{}]]);
    }
  }];
@@ -347,10 +418,10 @@ function hooksOptions(){
  }];
 }
 function pullHook(){
- if(tess.wall){clunk();return tSay('Click! The hook springs back. The little door is already open.')}
+ if(tess.wall){clunk();return tSay('Click! The hook moves down and springs back. The little door is already open.')}
  if(tess.met){openWall();return tSay('Click! The hook tips down. CLUNK! A little door swings open in the wall!',[['Go in',()=>present(()=>goThere('store_wall'))],['Leave',()=>{}]])}
  clunk();
- const no=text=>()=>{clunk();tSay(text+' The little door bangs shut.')};
+ const no=text=>()=>{clunk();chat(text+' The little door bangs shut.',['Pull the hook again',pullHook])};
  chat('Click! A little door opens in the wall, as wide as your thumb. Then it stops. “What’s the password?” says the wall.',
    ['“Please.”',no('“Ooh, good manners. But no.”')],['“Sausages!”',no('“So close! No.”')],['“Who are you?”',no('“That’s a very long password. No.”')]);
 }
@@ -389,18 +460,27 @@ function sneeze(line){
  tSay((line?line+' ':'')+'AAAA-CHOO! The pot falls off. CLANG! “Oh, bother,” says the trophy. It’s a girl!',[['“You’re not a trophy!”',firstTalk,true]]);
 }
 const shipKnown=()=>S.ship?'You’re the pilot of '+S.ship+'!':'You’re the pilot of the ship with no name!';
+// Each answer keeps the other questions, so the child can ask them all.
 function firstTalk(){
+ tess.hello=true;save();
  const who={monster:'“Wait. Are you the MONSTER?” She looks very pleased. ',nobody:'“Oh! You’re Nobody! I’ve heard so much about you.” ',pilot:'“You’re the one who knocked!” '}[tess.who]||'';
- const twin=myCadet()===6?' Hey! You’ve got my hair!':'';
- tSay(who+'“I’m Tess. I was SO good at it. '+shipKnown()+twin+'”',[
-   ['How do you know my ship?',()=>tSay('“I can see it from—” Tess puts both hands over her mouth. “Nothing. Never mind. Look! A key!”',[['What key?',keyTalk,true]])],
-   ['This room was locked!',()=>tSay('“I know. Isn’t it good? Nobody comes in. Apart from you. Oh! I’ve got something for you.”',[['What is it?',keyTalk,true]])],
-   ['What’s that on your finger?',keyTalk]]);
+ const twin=myCadet()===6?' Hey! You’ve got my hair!':'',done=new Set();
+ const asks=[
+   ['Why were you a trophy?','“I heard the door, so I froze! I can stand still for nine whole minutes. Then my nose itches.”'],
+   ['How do you know my ship?','“I can see it from—” Tess puts both hands over her mouth. “Nothing. Never mind. Look! A key!”'],
+   ['This room was locked!','“I know. Isn’t it good? Nobody comes in. Apart from you.”']
+ ];
+ const next=line=>tSay(line,[...asks.filter(([q])=>!done.has(q)).map(([q,a])=>[q,()=>{done.add(q);next(a)}]),['What’s that on your finger?',keyTalk,done.size>0]]);
+ next(who+'“I’m Tess! '+shipKnown()+twin+'”');
 }
 function keyTalk(){
- tSay('A little key with wings spins round her finger. “It was just sitting in your ship’s door! Anybody could have flown off. So I locked up and kept it safe.”',[
-   ['Why didn’t you give it to me?',()=>tSay('“I was going to. I walked right up to you. Then my legs walked off again.” She holds out the key.',[['Take the key',takeKey,true]])],
-   ['Thank you!',()=>tSay('“You’re welcome. Is it true there’s a big red button in there? I didn’t press it. I looked at it a LOT.”',[['Take the key',takeKey,true]])]]);
+ const done=new Set();
+ const asks=[
+   ['Why didn’t you give it to me?','“I wanted to! But I’m shy with new people. So I hid in here and practised being a trophy instead.”'],
+   ['Did you go inside?','“No! It’s YOUR ship. I looked through the glass. There’s a big red button in there. I looked at it a LOT.”']
+ ];
+ const next=line=>tSay(line,[...asks.filter(([q])=>!done.has(q)).map(([q,a])=>[q,()=>{done.add(q);next(a)}]),['Take the key',takeKey,true]]);
+ next('A little key with wings spins round her finger. “It was stuck in your ship’s door! So I locked up and kept it safe.”');
 }
 function takeKey(){
  if(!held('wings')&&!world.take('tess_key'))return;
@@ -412,50 +492,81 @@ function takeKey(){
      tSay('You look at the door. It hasn’t moved. When you turn round, Tess has gone.');
      setTimeout(()=>{tess.gone=false;save()},50);
    },true],
-   ['Wait! I’ve got questions.',()=>tessHome()]]);
+   ['Wait! I’ve got questions.',()=>tessHome('“Ask me anything! Well, nearly anything.”')]]);
 }
-function raceTalk(){
+function raceTalk(line='Tess is leaning on your ship. There’s a cobweb on her helmet. “What took you so long?”',done=[]){
  facePart({person:true});
- tSay('Tess is leaning on your ship. There’s a cobweb on her helmet. “What took you so long?”',[
-   ['How did you beat me?',()=>chat('“I can’t tell you. It’s a secret. It’s a very DUSTY secret.”',['Give me a clue!',clue])],
-   ['Do you want to come inside?',()=>tSay('“You go first. It’s your ship.” She whispers, “Tell me if the seats bounce.”')],
-   ['See you in there!',()=>{}]]);
+ const asks=[['How did you beat me?','“I can’t tell you. It’s a secret. It’s a very DUSTY secret.”'],['Give me a clue!',CLUE],
+   ['Do you want to come inside?','“You go first. It’s your ship.” She whispers, “Tell me if the seats bounce.”']]
+   .filter(([q])=>!done.includes(q)&&(q!=='Give me a clue!'||done.includes('How did you beat me?')));
+ tSay(line,[...asks.map(([q,a])=>[q,()=>raceTalk(a,[...done,q])]),...(mine.open?[]:[['Open my ship!',openShip,true]]),['Leave',()=>{}]]);
 }
-function clue(){tSay('“I never touch the door. Ask the trophy that’s good at keeping secrets.”')}
+const CLUE='“I never touch the door. Ask the trophy that’s good at keeping secrets.”';
 
 // ---- Tess, once you know her ----
-const tessTopics=[
- {id:'count',q:'Why do you stop at two?',run:()=>tSay('“Because that’s where Milo shouts ‘LIFT OFF!’ He can’t wait for one. So I leave him a gap.”',[
-   ['Who’s Milo?',()=>{tess.milo=true;save();chat('“My little brother. He’s five. He’s at home on Earth. So now I get to two and it just goes quiet.”',
-     ['I could shout it.',()=>{tess.shout=true;save();tSay('“Would you? You’d have to be REALLY loud. Milo once scared a pigeon off a different roof.”')}],
-     ['Do you miss him?',()=>tSay('“Mostly at two.”')])}],
-   ['What’s wrong with one?',()=>tSay('“Nothing happens at one. Say it. One. See?”')],['Leave',()=>{}]])},
- {id:'secret',q:'How do you get in and out?',run:()=>tess.wall?chat('“You found it! Did you look in all three holes? Sal sings when nobody’s looking. Sal is REALLY loud.”',['Who made the tunnel?',()=>tSay('“I don’t know! It was here before me. So was the cushion.”')]):clue()},
- {id:'hide',q:'Why do you hide in here?',run:()=>chat('“I’ve been here nineteen days. On day one I practised saying hello. By the time I was ready, it was day four. Then it felt too late.”',
-   ['You said hello to me.',()=>tSay('“No, I sneezed at you. That’s different. It’s much easier.”')],
-   ['It’s not too late!',()=>tSay('“That’s what Lou said. Lou was wearing one boot. So maybe it’s fine not to be ready.”')])},
- {id:'pot',q:'Is that Bea’s pot?',run:()=>chat('“I’m testing it. So far it’s good for rain, soup and asteroids.”',
-   ['Bea wants it back.',()=>tSay('“Tell her it’s nearly at Jupiter.”')],['Does it hurt when it falls off?',()=>tSay('“Only the floor.”')])},
- {id:'honk',q:'Did you honk back at me?',when:()=>mine.answered,run:()=>chat('“That wasn’t me! I thought it was YOU.”',['It wasn’t me.',()=>tSay('You both look at the wall. The wall doesn’t say anything.')])},
- {id:'mark',q:'Who made the highest mark?',when:()=>tess.high,run:()=>tSay('“You saw that? It’s taller than Jo. It’s taller than the DOOR. I always walk past that bit quickly.”')},
- {id:'facts',q:'Tell me a secret.',again:true,run:()=>tSay(round('fact',['“Lamp Bot can dance. It’s very good. Don’t say I told you.”','“Jo says good night to your ship. Every night.”','“If you sniff the third pencil in that trophy, it smells of bananas.”','“Leo’s cheese was delicious.”']))}
+// Every question stays until it has been asked, however the child gets back to it. "then" holds what an answer makes you wonder.
+const TALK=[
+ {id:'two',q:'Why do you stop at two?',a:'“Because that’s where Milo shouts ‘LIFT OFF!’ He can’t wait for one. So I leave him a gap.”',then:[
+   {id:'milo',q:'Who’s Milo?',a:'“My little brother. He’s five. He’s at home on Earth. So now I get to two and it just goes quiet.”',run:()=>tess.milo=true,then:[
+     {id:'shout',q:'I could shout it.',a:'“Would you? You’d have to be REALLY loud. Milo once scared a pigeon off a different roof.”',run:()=>tess.shout=true},
+     {id:'miss',q:'Do you miss him?',a:'“Mostly at two.”'}]},
+   {id:'one',q:'What’s wrong with one?',a:'“Nothing happens at one. Say it. One. See?”'}]},
+ {id:'way',q:'How do you get in and out?',a:()=>tess.wall?'“You found it! Did you look in all three holes? '+(knows.sal()?'Sal sings when nobody’s looking. Sal is REALLY loud.”':'There’s a pilot who sings into a pencil. REALLY loudly.”'):CLUE,stays:()=>!tess.wall,then:[
+   {id:'made',q:'Who made the tunnel?',when:()=>tess.wall,a:'“I don’t know! It was here before me. So was the cushion.”'}]},
+ {id:'hide',q:'Why do you hide in here?',a:'“I’ve been here nineteen days. On day one I practised saying hello. By the time I was ready, it was day four. Then it felt too late.”',then:[
+   {id:'hello',q:'You said hello to me.',a:'“No, I sneezed at you. That’s different. It’s much easier.”'},
+   {id:'late',q:'It’s not too late!',a:()=>knows.lou()?'“That’s what Lou said. Lou was wearing one boot. So maybe it’s fine not to be ready.”':'“What if I say it wrong?” She tries it. “Hello. HELLO! Hell-O.” She thinks. “No, you’re right. It’s quite easy.”'}]},
+ {id:'pot',q:()=>knows.bea()?'Is that Bea’s pot?':'Why did you wear a pot?',a:()=>(knows.bea()?'“I’m testing it.':'“I borrowed it from Bea. She’s the cook. She makes soup in the Dining Hall. I’m testing it.')+' So far it’s good for rain, soup and asteroids.”',then:[
+   {id:'back',q:()=>knows.bea()?'Bea wants it back.':'Does Bea know?',a:()=>knows.bea()?'“Tell her it’s nearly at Jupiter.”':'“I left her a note. It says I’ve gone to Jupiter.”'},
+   {id:'hurt',q:'Does it hurt when it falls off?',a:'“Only the floor.”'}]},
+ {id:'honk',q:'Did you honk back at me?',when:()=>mine.answered,a:'“That wasn’t me! I thought it was YOU.” You both look at the wall. The wall doesn’t say anything.'},
+ {id:'tiny',q:'Who lives under my bed?',when:()=>mine.tiny,a:'“Someone lives UNDER YOUR BED?” Tess thinks about it. “Do they pay you?”'},
+ {id:'mark',q:'Who made the highest mark?',when:()=>tess.high,a:'“You saw that? It’s taller than Jo. It’s taller than the DOOR. I always walk past that bit quickly.”'}
 ];
-function tessHome(){
+// These never run out.
+const MORE=[
+ {id:'about',q:'Tell me about Milo.',when:()=>tess.milo,a:()=>round('miloSaid',['“Milo puts ketchup on bananas. He says it’s space food.”','“Milo thinks the Moon follows him home. He waves at it.”','“Milo’s ship is a cardboard box. It’s got a real steering wheel. I’m only allowed to be the engine.”','“Milo can burp nearly the whole alphabet. He gets stuck at Q.”'])},
+ {id:'fact',q:'Tell me a secret.',a:()=>round('fact',['“Jo says good night to your ship. Every night.”',...(knows.lamp()?['“Lamp Bot can dance. It’s very good. Don’t say I told you.”']:[]),'“If you sniff the third pencil in that silver trophy, it smells of bananas.”',...(knows.leo()?['“Leo’s cheese was delicious.”']:[]),'“I’m wearing odd socks. One of them isn’t even mine.”'])}
+];
+(function join(list,up){for(const t of list){t.up=up;join(t.then||[],t)}})(TALK);
+const said=v=>typeof v==='function'?v():v;
+const wasAsked=t=>(tess.asked??=[]).includes(t.id)&&!t.stays?.();
+const stillToAsk=list=>list.filter(t=>!t.when||t.when()).flatMap(t=>wasAsked(t)?stillToAsk(t.then||[]):[t]);
+const askRow=t=>[said(t.q),()=>answer(t)];
+function answer(t){
+ t.run?.();
+ if(!MORE.includes(t)&&!tess.asked.includes(t.id))tess.asked.push(t.id);
+ save();
+ const line=said(t.a),next=stillToAsk(t.then||[]);
+ for(let up=t.up;up;up=up.up)for(const o of stillToAsk(up.then))if(o!==t&&!next.includes(o))next.push(o);
+ tSay(line,[...next.slice(0,3).map(askRow),...(MORE.includes(t)?[['Another one!',()=>answer(t)]]:[]),['Something else',()=>tessHome(round('go',['“Go on, then.”','“I know lots of things. Some of them are true.”','“What else?”']))],['Leave',()=>{}]]);
+}
+function tessHome(line=''){
  if(!tess.met)return;
  facePart({person:true});
  if(!held('wings')&&!world.items.wings)return;
- if(!held('wings'))return keyTalk();
- const aboard=mouth()==='cabin',open=tessTopics.filter(t=>(!t.when||t.when())&&!(tess.asked??[]).includes(t.id));
- const topics=[...open,...tessTopics.filter(t=>t.again&&!open.includes(t))].slice(0,2)
-   .map(t=>[t.q,()=>{if(!t.again&&!(tess.asked??=[]).includes(t.id)){tess.asked.push(t.id);save()}t.run()}]);
- const invite=mine.open&&mine.visits&&!aboard?[['Come aboard my ship!',inviteTess,true]]:[];
- const line=aboard?round('aboard',['“Does it always smell like toast in here?”','“I’m not touching anything. I’m only touching this one thing.”','“If I press nothing, can I stay for ever?”']):
-   mouth()==='wall'?round('peeking','“Shh! It’s nearly the best bit of the potato song.”|“Lamp Bot is doing a spin!”'.split('|')):
-   mouth()==='dock'?(mine.open?'“Your ship’s got a nice face,” says Tess. “Have you noticed?”':'“Go ON! Open it!” Tess is bouncing on her toes.'):
+ if(!held('wings'))return tess.hello?keyTalk():firstTalk();
+ const room=mouth(),aboard=aboardShip(),since=tess.since;
+ const together={cabin:['Sit down with me!',sitDown,true],kitchen:['Make a snack with me!',()=>makeSnack(true),true],bed:['Pillow fight!',pillowFight,true]}[room]||
+   (mine.open&&mine.visits?['Come aboard my ship!',inviteTess,true]:null);
+ const first=[...(together?[together]:[]),['Let’s play statues!',playStatues]],last=[['Leave',()=>{}]];
+ // Milo stays near the top once the child has heard of him. The rest are one step away.
+ const [about,secret]=MORE,left=stillToAsk(TALK),topics=[...left.slice(0,1),...(about.when()?[about]:[]),...left.slice(1),secret],room4=5-first.length-last.length;
+ const shown=topics.length>room4?[...topics.slice(0,room4-1).map(askRow),['More questions',()=>moreTopics(topics.slice(room4-1))]]:topics.map(askRow);
+ if(!line)line=!since?round('still',['“Yes? I’m still here.”','“I was just thinking about toast.”','“Boo. Sorry. I’ve been saving that.”']):
+   room==='cabin'?round('aboard',['“Does it always smell like toast in here?”','“I’m not touching anything. I’m only touching this one thing.”','“If I press nothing, can I stay for ever?”']):
+   room==='kitchen'?round('hungry',['“Is it lunch? It feels like lunch.”','“What’s in the fridge? No, don’t tell me. Yes, do.”']):
+   room==='bed'?round('sleepy',['“This bed is very bouncy. I’m guessing. I haven’t bounced on it. Much.”','“Do you snore? I don’t. I asked myself once, and I said no.”']):
+   room==='wall'?round('peeking',[knows.sal()?'“Shh! It’s nearly the best bit of the potato song.”':'“Shh! Somebody is singing about a potato.”',knows.lamp()?'“Lamp Bot is doing a spin!”':'“There’s a robot dancing! Quick!”']):
+   room==='dock'?(mine.open?'“Your ship’s got a nice face,” says Tess. “Have you noticed?”':'“Go ON! Open it!” Tess is bouncing on her toes.'):
    !tess.chats?'“You came back! I practised what to say. I’ve forgotten it.”':
    round('hi',['“I thought it was you. Your boots squeak.”','“Quick! Pretend we’re trophies! No? All right.”','“I was just counting. I got all the way to two.”','“Guess what I’m thinking. No. It’s a duck in a bath.”']);
- tess.chats=(tess.chats??0)+1;save();
- tSay(line,[...invite,...(aboard?[['Sit down with me!',sitDown,true]]:[]),['Let’s play statues!',playStatues],...topics,['Leave',()=>{}]].slice(-5));
+ tess.since=false;if(since)tess.chats=(tess.chats??0)+1;save();
+ tSay(line,[...first,...shown,...last]);
+}
+function moreTopics(list){
+ const some=list.length>4?list.slice(0,3):list;
+ tSay('“Ask me anything! Well, nearly anything.”',[...some.map(askRow),...(some.length<list.length?[['More questions',()=>moreTopics(list.slice(some.length))]]:[]),['Leave',()=>{}]]);
 }
 function inviteTess(){
  tess.at='cabin';tess.due=true;tess.invited=(tess.invited??0)+1;tess.gone=mouth()==='club'||mouth()==='wall';save();
@@ -465,16 +576,16 @@ function inviteTess(){
  tSay(tess.invited===1?'“Me? In a REAL one?” Tess looks at her boots. Then she grins. “Last one there is a mop!” And she’s gone.':'“Last one there is a mop!” Tess has gone before you can answer.');
 }
 function tessGift(k){
- if(k==='wings')return tSay('“No, you keep it! I’d only lock somebody in.”');
- if(k==='bird')return tSay('“It’s beautiful! Does it fly?” Tess throws it. It lands on her head. “It does!” She gives it back.');
- if(k==='mustard')return tSay('“Mustard! All I need is somebody’s cheese.” She gives it back. “Don’t tell Leo I said that.”');
- return tSay('“For me? You keep it. My pockets are full of crumbs.”');
+ tessHome({wings:'“No, you keep it! I’d only lock somebody in.”',
+   bird:'“It’s beautiful! Does it fly?” Tess throws it. It lands on her head. “It does!” She gives it back.',
+   mustard:'“Mustard! All I need is somebody’s cheese.” She gives it back.'+(knows.leo()?' “Don’t tell Leo I said that.”':'')
+ }[k]||'“For me? You keep it. My pockets are full of crumbs.”');
 }
 function meetTess(){
  const engine=host.engine,person=engine.matesAt().find(m=>m.id==='tess');
  if(!person||engine.busy||READ.open)return;
  rememberName('tess');facePart({person:true});
- const right=host.world.state.x>person.x&&mouth()!=='cabin',x=person.x+(right?150:-150);
+ const right=host.world.state.x>person.x&&person.x<1400,x=person.x+(right?150:-150);
  engine.walkTo(x,person.y,()=>{
    host.world.state.face=right?'left':'right';
    if(selected){const k=selected;clearPick();tellWhere(k,'Tess');return tessGift(k)}
@@ -486,10 +597,10 @@ function meetTess(){
 const HOLES={
  hole_a:{room:'dock',x:1290,y:560,r:520,who:'jo',see:'You’re looking down at the Dock. There’s your ship!',
    more:['Jo looks left. Jo looks right. Then she gives your ship a hug.','“Good ship,” Jo whispers. “Best ship.”','Jo rubs a smudge off your ship with her sleeve.'],boo:'Jo jumps. “I was checking for dust!” she tells the ship.'},
- hole_b:{room:'nav',x:930,y:600,r:430,who:'sal',see:'It’s Navigation Bay. Sal is singing into a pencil.',
-   more:['“Po-ta-to, po-ta-to, floating in the sky!”','“Po-ta-to, po-ta-to, please don’t ask me why!”','Sal stops to bow to the trolley.'],boo:'Sal freezes. Then Sal bows to the wall. “Thank you! One more song?”'},
- hole_c:{room:'power',x:1190,y:690,r:400,who:'lamp',see:'It’s Power Bay. Lamp Bot is dancing!',
-   more:['Step, step, spin. Step, step, beep.','Lamp Bot tries the splits. Lamp Bot gets stuck.','Lamp Bot high-fives a battery.'],boo:'Lamp Bot stops. “BEEP. I AM WORKING. THIS IS WORK.” One foot keeps tapping.'}
+ hole_b:{room:'nav',x:930,y:600,r:430,who:'sal',see:()=>'It’s Navigation Bay. '+(knows.sal()?'Sal':'A pilot')+' is singing into a pencil.',
+   more:['“Po-ta-to, po-ta-to, floating in the sky!”','“Po-ta-to, po-ta-to, please don’t ask me why!”',()=>(knows.sal()?'Sal':'The pilot')+' stops to bow to the trolley.'],boo:()=>(knows.sal()?'Sal':'The pilot')+' freezes. Then there’s a bow to the wall. “Thank you! One more song?”'},
+ hole_c:{room:'power',x:1190,y:690,r:400,who:'lamp',see:()=>'It’s Power Bay. '+(knows.lamp()?'Lamp Bot':'A robot')+' is dancing!',
+   more:['Step, step, spin. Step, step, beep.','The robot tries the splits. The robot gets stuck.','The robot high-fives a battery.'],boo:'The robot stops. “BEEP. I AM WORKING. THIS IS WORK.” One foot keeps tapping.'}
 };
 // The real room, as it is now, seen from somewhere else. The ship has the parts the child has earned.
 function roomCopy(id,without=''){
@@ -517,11 +628,11 @@ function look(id){
  page.body.append(box);
  const fit=()=>{const w=box.clientWidth,h=box.clientHeight,R=Math.min(w*.47,h*.37),k=R/hole.r;copy.style.transform='translate('+(w/2-hole.x*k)+'px,'+(h*.4-hole.y*k)+'px) scale('+k+')';box.style.setProperty('--r',R+'px')};
  const words=box.querySelector('p');let n=0,timer=0;
- words.textContent=hole.see;
- const next=()=>{words.textContent=hole.more[n++%hole.more.length]};
+ words.textContent=said(hole.see);
+ const next=()=>{words.textContent=said(hole.more[n++%hole.more.length])};
  timer=setInterval(next,4200);
  box.querySelector('.boo').onclick=()=>{
-   words.textContent=hole.boo;tone(330,240,.25,'sine',.05);
+   words.textContent=said(hole.boo);tone(330,240,.25,'sine',.05);
    if(actor.animate)actor.animate([{translate:'0 0'},{translate:'0 -16%'},{translate:'0 0'}],{duration:360,easing:'ease-out'});
    actor.classList.add('caught');clearInterval(timer);
    timer=setTimeout(()=>{actor.classList.remove('caught');next();timer=setInterval(next,4200)},4600);
@@ -535,7 +646,7 @@ function wallOptions(id){
  const again=text=>()=>tryObject({id},'',text);
  if(id==='marks')return ['Someone has scratched lines on the post, with names. Jo. Pip. Nia. Bea. They used to be so small!',{
    'Look up':()=>{tess.high=true;save();again('There’s one more line, right up near the ceiling. It’s much higher than Jo. It doesn’t have a name.')()},
-   ...(tess.mark?{}:{'Add my own line':()=>{tess.mark=true;save();refresh();again('You stand up very straight and scratch a line above your helmet. You’re exactly as tall as Nia was!')()}})
+   ...(tess.mark?{}:{'Add my own line':()=>{tess.mark=true;save();refresh();again('You stand up very straight and scratch a line above your helmet. You come out right in the middle!')()}})
  }];
  return ['A squashed cushion, a jar and lots of crumbs. Somebody sits here a lot.',{
    'Look in the jar':again('It’s full of tiny bits of silver paint. And one very old piece of cheese.'),
@@ -596,11 +707,14 @@ const tessThings={
  launch_club:blueDoor,dock_cabin:shipDoor,club_wall:woodenWall,store_wall:plainWall,cups:trophyCup,hooks:hooksOptions,statue:statueOptions,
  marks:()=>wallOptions('marks'),nest:()=>wallOptions('nest'),
  plinth:()=>['The stand is empty. The sign has a new bit of paper on it. “TROPHY ON HOLIDAY.”',{}],
- seat_mine:()=>mine.left==='pot'?surpriseOptions():seatOptions('mine'),seat_other:()=>seatOptions('other'),surprise:surpriseOptions
+ seat_mine:()=>mine.left==='pot'?surpriseOptions():seatOptions('mine'),seat_other:()=>seatOptions('other'),surprise:surpriseOptions,
+ shipname:()=>[S.ship?'The sign says '+S.ship.toUpperCase()+'. Somebody has polished it.':'A shiny sign with nothing on it yet. Your ship needs a name!',{[S.ship?'Change the name':'Name my ship']:()=>kisNames()}],
+ icebox:fridgeOptions,porthole:portholeOptions,jars:jarOptions,cactus:cactusOptions,cupboards:cupboardOptions,under:underBed,bunk_mine:bunkMine,bunk_top:bunkTop
 };
 // These open at once. There's nothing to choose first.
 const tessNow={hole_a:()=>look('hole_a'),hole_b:()=>look('hole_b'),hole_c:()=>look('hole_c'),doornote:paperShip,
- controls:()=>sitDown(),cord:pullCord,hanger:chooseHang,wardrobe:lockerDoor,shelf_mine:shelfDoor};
+ controls:()=>sitDown(),cord:pullCord,hanger:()=>fitOut('hang'),wardrobe:lockerDoor,shelf_mine:shelfDoor,paintpot:()=>fitOut('paint'),
+ snack:()=>makeSnack(),tiles:()=>fitOut('tiles'),lamp_bed:bedLamp,poster_bed:()=>fitOut('poster')};
 
 function namePlaces(){
  for(const [room,id,shutName,openName] of [['club','club_wall','wooden wall','secret door'],['store','store_wall','wall','secret door']]){
@@ -634,7 +748,10 @@ function drawTess(id,place,node){
    place('shiplock',1470,694,38,38,917,board(38,38,'<circle cx="19" cy="19" r="16" fill="'+(mine.open?'#7fe3b0':'#f4d47a')+'" stroke="#1d2c44" stroke-width="3"/><path d="M19 17C14 8 6 9 3 12C8 14 8 18 11 21C14 22 17 21 19 19C21 21 24 22 27 21C30 18 30 14 35 12C32 9 24 8 19 17Z" fill="#fff8e0" stroke="#1d2c44" stroke-width="1.800"/><path d="M19 17V27" stroke="#1d2c44" stroke-width="4.500" stroke-linecap="round"/>'));
  }
  if(id==='wall')drawBehind(place);
+ if(aboardShip(id))paintTrim(id,node);
  if(id==='cabin')drawCabin(place,node);
+ if(id==='kitchen')drawKitchen(place,node);
+ if(id==='bed')drawBed(place,node);
 }
 function drawBehind(place){
  for(const [x,y,r] of [[660,308,34],[990,280,34],[1332,262,34]]){
