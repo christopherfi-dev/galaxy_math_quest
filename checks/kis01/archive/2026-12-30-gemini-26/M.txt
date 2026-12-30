@@ -1,0 +1,46 @@
+Generate FOUR separate downloadable images in this order — M1, M2, M3, M4. Return each code as its own full-size original image in this conversation. Multiple cut-outs within a code belong together on one sheet. Never combine different codes into a single image. Write each code in the chat outside the artwork. If limited, stop after the last complete image.
+
+M1, M2 and M4 are full-width paintings. Only M3 has a pink background. Use C5.jpg and CadetShip.png only for M3.
+
+Paint original opening art for Galaxy Math Quest, a space adventure for eight-year-olds. Follow Dining.jpeg for the illustration style only. Fine dark edges, warm light from the upper left, cool shadows, rounded equipment and softly painted depth. Keep each subject legible on a tablet. Use calm, cinematic compositions. Show the world of the story without choosing a player character. Keep text, letters, numbers, interface elements, signs and watermarks out of all images. Use the highest available resolution, preferably PNG. Keep all file codes outside the artwork.
+
+M1 — Earth needs your help!
+References — Dining.jpeg
+Paint a single continuous 16:9 landscape illustration, ideally 2560 × 1440 or larger. Fill the frame to all four edges. Keep important details away from the edges. Use natural colours throughout the painting. No magenta background, text, panels, frame or labels.
+Show Earth in 2028 in one believable riverside landscape. From the edge of a farm above the sea, look past a patch of cracked dry soil and a few struggling food plants in the foreground. A river curves through the middle distance into a coastal inlet. Its murky water has a few recognisable pieces of floating plastic caught at a barrier. Across the water, apartment buildings crowd close together up the hillside. A small clean-up crew is lifting a discarded bottle out of the water while a gardener tends a seedling nearby.
+
+Make the dry crops, polluted water and crowded city visible at a glance, connected by the same winding river. Use warm sunlight on the leaves and roof edges, muted blue-green water and dusty ochres. Stay hopeful and grounded. No disasters, collage, icons, captions, space view or planet in the sky.
+
+M2 — Project Second Home
+References — Dining.jpeg
+Paint a single continuous 16:9 landscape illustration, ideally 2560 × 1440 or larger. Fill the frame to all four edges. Keep important details away from the edges. Use natural colours throughout the painting. No magenta background, text, panels, frame or labels.
+At an Earth flight school, two adult explorers in practical blue and cream flight suits are getting ready to find out whether people could live on a distant world. At a workbench, one fits a sample jar into an open padded field case. The other compares two unlabelled photographic prints of the same unknown planet, one from orbit and one close to its rugged coast. Give their faces a look of shared curiosity. A helmet waits beside the case.
+
+Beyond the wide window, morning light falls on a winding river, a coastal city and a hangar being readied for departure. Make the explorers and their preparations the focus. Use the painted metal, rounded trim and window lighting from Dining.jpeg. Keep the equipment sparse, the hands believable and the photographs clearly on the workbench. No visible child protagonist, classroom signs, readable screens, inset panels, ship portraits or launch in progress.
+
+M3 — KIS Station, Jo’s shuttle and Earth
+References — Dining.jpeg, C5.jpg, CadetShip.png
+Match C5.jpg for the clean edges and shading of separate objects. Copy none of its props.
+Each cut-out needs clean edges. Fill all unused space and every through-hole with solid opaque magenta #FF00FF. Shade only the objects. No magenta on them, pink reflections, drop shadows, floor, scenery, glow, wisps outside the silhouette, checkerboard, borders or dividing lines. Keep at least 12% clear space on every side INSIDE each cell, including the outer margins. Keep the entire object in its own cell.
+One high-resolution SQUARE cut-out sheet, ideally 3072 × 3072 or larger. Split the square into two equal horizontal halves. Use the WHOLE top half as one wide cell. Divide ONLY the bottom half into two equal squares. Exactly three isolated objects. Leave generous pink gutters between all three. The game moves these pieces independently.
+
+TOP HALF, FULL WIDTH · KIS Station alone. Look directly along the axle. One perfectly circular pearl metal wheel with a central round docking hub. Exactly FOUR spokes at twelve, three, six and nine o’clock. Leave four open magenta gaps between the spokes. A short horizontal support on each side leads to exactly TWO blue rectangular solar panels, one on the left and one on the right. Match the panels, centre the hub, and use small warm window panes around the rim. Keep the ring a true circle, with the whole station level and about twice as wide as it is tall. No tilt, perspective, lettering, ship, docking trail or planet in this cell.
+
+BOTTOM LEFT · Jo’s passenger shuttle alone, seen from directly above its roof, nose pointing straight UP and tail straight DOWN. A broad white cabin for several passengers, a deep blue stripe, short swept fins, a dark curved cockpit and a row of little round passenger windows on each side. Show a compact engine pair at the tail. Use CadetShip.png for paint and metal only. Give Jo a distinctive white and blue passenger craft, clearly different from the small orange winged cadet ship. No passengers visible, landing stand, jets or trail.
+
+BOTTOM RIGHT · The complete circular globe of Earth seen from space. Blue oceans, recognisable green and tan continents and soft white weather systems, with sunrise from the upper left. Keep the silhouette perfectly round, solid and crisp. Paint the atmosphere inside the rim with no exterior halo. No satellites, stars or space background.
+
+M4 — Five galaxies
+References — Dining.jpeg
+Paint a single continuous 16:9 landscape illustration, ideally 2560 × 1440 or larger. Fill the frame to all four edges. Keep important details away from the edges. Use natural colours throughout the painting. No magenta background, text, panels, frame or labels.
+Paint a deep navy star field for the flight school map. Give it a fine painted texture with a few quiet distant pinpricks of light. Exactly five distinct galaxies float in it. Follow the locations below so the game can put the correct names beneath them. The first percentage is distance from the left edge and the second is distance down from the top. Use those as invisible centre points.
+
+Upper left (20%, 37%) — warm amber spiral with two curling arms.
+Top, just right of centre (60%, 22%) — compact coral cloud of stars.
+Upper right (84%, 41%) — faint lavender spiral with three arms.
+Lower left (22%, 77%) — tilted emerald ring of stars.
+Lower right (78%, 76%) — cool blue barred spiral.
+
+Keep each galaxy compact, roughly one tenth of the picture width. Leave quiet dark space beneath each for labels added later. Reserve open dark sky at the centre, especially around the halfway point horizontally and 56% down. A separate moving station will go there. No sixth cluster, central light source, planet, station, ship, printed names, connecting lines, grid, percentages, map frame or screen bezel.
+
+Before sending, check the layout and object count for each code. Keep the four files separate and preserve their full margins.

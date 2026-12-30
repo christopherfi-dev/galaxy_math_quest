@@ -1,0 +1,74 @@
+Generate FOUR separate downloadable images in this order — L1, L2, L3, L4. Return each code as its own full-size original image in this conversation. Multiple cut-outs within a code belong together on one sheet. Never combine different codes into a single image. Write each code in the chat outside the artwork. If limited, stop after the last complete image.
+
+All four images are cut-out sheets on solid magenta.
+
+Paint original Galaxy Math Quest art for KIS Station, a space adventure for eight-year-olds on iPad. Use Dining.jpeg for the warm upper-left light, cool shadows and rounded engineering. Match the fine dark contours, soft shading and lightly worn metal in C5.jpg. Keep each silhouette easy to recognise at small size. Treat all attachments as references. Do not reproduce any rooms, props or layouts from them except the specific designs requested below.
+
+Show the front and a little of the top, with level bases, except where a straight-on view is specified. No people. Each cut-out needs clean edges. Fill all unused space and every through-hole with solid opaque magenta #FF00FF. Shade only the objects. No magenta on them, pink reflections, drop shadows, floor, scenery, glow, wisps outside the silhouette, checkerboard, borders or dividing lines. Keep at least 12% clear space on every side INSIDE each cell, including the outer margins. Keep the entire object in its own cell.
+
+Keep the camera, scale, colour, lighting and alignment identical within each pair. Match the position of the unchanged body or frame relative to its cell, even when an arm, blade or lid moves. Leave enough headroom in both states. The game will switch them in place.
+
+Return original images at the highest available resolution, preferably PNG. Keep the picture free of writing, numbers, logos, arrows and interface elements. Leave out status lights, counts, effects and puzzle answers that the game adds. Keep any requested eye and lamp colours inside the glass. Keep all codes outside the artwork.
+
+L1 — Weapons Bay
+References — Dining.jpeg, C5.jpg
+One 3:2 landscape sheet, ideally 2496 × 1664 or larger. Three equal columns and two equal rows of square cells, read left to right. Use the positions below. The grid is invisible.
+Five cut-outs. Leave the bottom-right cell entirely magenta. Use the same size for both drones and the same box footprint in both states.
+
+TOP LEFT · A small old practice drone resting on two metal feet. Rounded, dented, rusty orange body, dark glass front window and two switched-off grey eyes behind the glass. One propeller on top with two blades. One blade is straight, the other clearly bent upward. It looks old but friendly.
+
+TOP MIDDLE · The very same drone. Both propeller blades are now straight. Its two eyes are soft blue and awake. Preserve its dents, paint and feet.
+
+TOP RIGHT · A sturdy dark green metal ammo box, shut, twice as wide as it is tall. A carrying handle on top and two silver front latches. Along the front edge of the lid put exactly five round painted dots in this order from left to right — red, yellow, teal, blue, purple.
+
+BOTTOM LEFT · The green box from the TOP RIGHT with its lid tilted back, clear of the tray. Inside are five separate sections of small round game counters in the same five colours and order. Show just the tops of the counters. No printed values or lights.
+
+BOTTOM MIDDLE · A little demonstration spaceship, straight from the FRONT, exactly symmetrical. Short cream body with an orange nose cap, a dark blue oval window and small orange fins. One stubby navy toy cannon on each side with a plain dark end, both facing us. Leave the underside clear. The game already has its stand. No pedestal, lights, shots, flames or detached parts.
+
+BOTTOM RIGHT · Leave completely empty and pink.
+
+L2 — Power Bay and Engine Bay
+References — Dining.jpeg, C5.jpg, LampBot.png
+One 3:2 landscape sheet, ideally 2496 × 1664 or larger. Three equal columns and two equal rows of square cells, read left to right. Use the positions below. The grid is invisible.
+Six separate cut-outs. Use LampBot.png for the shape, colours and face of the first two only. Repaint its flat outlines in the style of C5.jpg. Leave the tummy display empty in BOTH pictures, even though the reference has four green squares.
+
+TOP LEFT · Lamp Bot standing, facing us, lamp off. Round lamp of dull grey glass on its head, two open pale blue oval eyes in its navy visor, a small smile, golden casing and short dark feet. The little rectangular tummy window is plain dark glass.
+
+TOP MIDDLE · Same Lamp Bot with the lamp on. Bright yellow glass with no rays or halo. The eyes are two happy curves as in LampBot.png. Keep both feet, hands and the blank tummy window in exactly the same places.
+
+TOP RIGHT · One upright life support tank with a clear cylindrical vessel, blue-grey glass shading, a brushed metal cap at each end and one simple unlit pale blue plus sign on its front. Make the glass body solid enough for a clean cut-out. No liquid line, hose or gauge.
+
+BOTTOM LEFT · A small pale green steel wall box for fuses, straight from the front. Rounded corners, open face, empty uninterrupted dark rectangular recess. No door, fuses, contacts, lights or dividers. The game draws the contents.
+
+BOTTOM MIDDLE · Copper steam pipe. A round steel wall plate at its upper left feeds a level pipe extending right, bending down to a round steel foot. One round red handwheel faces us halfway down the upright section. No steam or paper attached.
+
+BOTTOM RIGHT · One separate thick rising puff of steam. A single connected white cloud with soft pale blue shading and a crisp, opaque edge all the way round. No pipe or detached droplets.
+
+L3 — Launch, Shield, Old Store and Navigation
+References — Dining.jpeg, C5.jpg, RepairBot.png, Trolley.webp
+One 3:2 landscape sheet, ideally 2496 × 1664 or larger. Three equal columns and two equal rows of square cells, read left to right. Use the positions below. The grid is invisible.
+Six separate cut-outs. RepairBot.png supplies the actual painted body for the two repair states. Trolley.webp supplies the trolley materials and design. Change its viewing angle.
+
+TOP LEFT · A single practice target stand. Two round red and cream targets, one above the other, on one slim steel pole with a round navy foot. Turn both slightly towards our left so we see the thickness of their right edges. Plain concentric rings. No hit marks, stars or holes.
+
+TOP MIDDLE · Match RepairBot.png closely. Keep its three-quarter angle, domed white shell, treads and dark visor. Show it awake with two open cyan eyes, a little smile and a green lamp tip on the antenna. Add one slim metal arm with a round brass shoulder screw on the viewer’s RIGHT and a small blunt two-pronged claw. Its joint is loose. The attached arm droops down almost to the floor.
+
+TOP RIGHT · Same complete robot, identical face, lamp, shell, shoulder screw and treads. The very same arm now bends up and out to the viewer’s RIGHT in a friendly wave. Change only the arm pose. Keep the whole claw visible in both states.
+
+BOTTOM LEFT · Closed steel wall hatch viewed absolutely straight on. Level top, parallel vertical sides, four corner bolts. Five narrow horizontal vent slats across the upper half. A blank cream scrap of paper with a folded corner low on the left and a small yellow rocker switch low on the right. No wall, text or perspective skew.
+
+BOTTOM MIDDLE · Same straight-on hatch in exactly the same frame, now open. The cover has slid completely away. A short upright metal ladder with four rungs is visible inside a dark navy shaft. Keep the opening dark. Paint only the frame and the shaft with its ladder. The game tilts both views to fit the wall.
+
+BOTTOM RIGHT · The empty steel cargo trolley from Trolley.webp turned squarely towards us. Look slightly down at the flat deck. Centre the push rail at the back. The two front wheels are equally large, at the same height. Both front corners are equally near us, with the front edge perfectly horizontal. Show the four casters where visible. No crates, marks, labels, cargo or diagonal pose.
+
+L4 — Three things for the Bag
+References — Dining.jpeg, C5.jpg
+One wide 3:1 strip, ideally 3072 × 1024 or larger. Three equal square cells in ONE row. Three separate cut-outs with large, clean shapes that read as small inventory pictures. No people.
+
+LEFT · A small square handheld star chart, face towards us, rounded blue-grey metal rim around a deep navy glass screen. A scattering of tiny coloured stars, with thin pale lines joining a few into a simple angular constellation. No grid, routes, labels or controls.
+
+MIDDLE · A squat orange oil can with a small handle on the left, gold pump cap and one long slender silver spout angled up to the right. One painted amber droplet on the body. No oil coming out.
+
+RIGHT · One unbroken spare glass fuse leaning diagonally from lower left to upper right. A short pale aqua glass tube with a warm brass cap at each end and a single continuous bent metal wire visible inside. Use opaque painted glass highlights and a clean edge. No sparks, light or holder.
+
+Before sending, check the layout and object count for each code. Keep the four files separate and preserve their full margins.
