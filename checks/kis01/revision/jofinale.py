@@ -2,7 +2,7 @@
 
 proudcrew.py (29 December) saved which crew members had cheered as s.cheered. farewell.py already used that name for Jo's
 "All five parts!" moment, so one cheer in any bay hid it. The crew's list is now s.proud. A save with the old list still works.
-Not released: it waits for Marc's yes.
+On the children's play link since 30 December.
 """
 
 
