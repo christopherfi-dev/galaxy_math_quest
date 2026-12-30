@@ -1,0 +1,184 @@
+{
+ "Drone_rusty": [
+  340,
+  292
+ ],
+ "Drone_awake": [
+  340,
+  292
+ ],
+ "Ammo_shut": [
+  320,
+  292
+ ],
+ "Ammo_open": [
+  320,
+  292
+ ],
+ "Model_ship": [
+  260,
+  207
+ ],
+ "LampBot_off": [
+  460,
+  402
+ ],
+ "LampBot_on": [
+  460,
+  402
+ ],
+ "Tank": [
+  170,
+  289
+ ],
+ "Fuse_box": [
+  220,
+  229
+ ],
+ "Steam_pipe": [
+  380,
+  438
+ ],
+ "Steam": [
+  230,
+  332
+ ],
+ "Targets": [
+  160,
+  429
+ ],
+ "Bot_body": [
+  400,
+  415
+ ],
+ "Bot_arm_loose": [
+  170,
+  225
+ ],
+ "Bot_arm_loose_from": [
+  -0.04,
+  -3.35,
+  23.87,
+  30.39
+ ],
+ "Bot_arm_mended": [
+  170,
+  235
+ ],
+ "Bot_arm_mended_from": [
+  0.23,
+  -27.83,
+  23.87,
+  31.83
+ ],
+ "Bot_shoulder": [
+  89.92,
+  57.89
+ ],
+ "Hatch_at": [
+  -2.4,
+  -4.0,
+  139.5,
+  235.6
+ ],
+ "Hatch_shut": [
+  279,
+  471
+ ],
+ "Hatch_open": [
+  279,
+  471
+ ],
+ "Trolley": [
+  560,
+  549
+ ],
+ "Star_chart": [
+  260,
+  260
+ ],
+ "Oil_can": [
+  260,
+  260
+ ],
+ "Fuse": [
+  260,
+  260
+ ],
+ "Earth_help": [
+  1600,
+  900
+ ],
+ "Second_home": [
+  1600,
+  900
+ ],
+ "Station_wheel": [
+  560,
+  560
+ ],
+ "Station_panels": [
+  1190,
+  559
+ ],
+ "Shuttle": [
+  460,
+  476
+ ],
+ "Earth": [
+  820,
+  821
+ ],
+ "Galaxy_numerix": [
+  340,
+  340
+ ],
+ "Galaxy_databa": [
+  340,
+  340
+ ],
+ "Galaxy_patternox": [
+  340,
+  340
+ ],
+ "Galaxy_geometrica": [
+  340,
+  340
+ ],
+ "Galaxy_metrica": [
+  340,
+  340
+ ],
+ "Weapon_0": [
+  420,
+  196
+ ],
+ "Weapon_0_far": [
+  118,
+  196
+ ],
+ "Weapon_1": [
+  420,
+  196
+ ],
+ "Weapon_1_far": [
+  118,
+  196
+ ],
+ "Weapon_2": [
+  420,
+  232
+ ],
+ "Weapon_2_far": [
+  118,
+  232
+ ],
+ "Weapon_3": [
+  420,
+  234
+ ],
+ "Weapon_3_far": [
+  118,
+  235
+ ]
+}

@@ -1,5 +1,9 @@
 # KIS Station · 26 pictures for Gemini
 
+**The pictures came back and are fitted, in a private copy only (30 December).** The opening paintings M1 and M2 were made twice; `originals/` holds the final ones. `cut.py` cuts everything out, with the four [ship weapons](../2026-12-29-ship-weapons/README.md), and `../../revision/paintings.py` puts them in the game. No words, sums, cards, finds or saves change. It waits for Marc's yes, with the [star projector](../2026-12-29-star-projector/README.md) and `../../revision/jofinale.py`.
+
+What was adjusted: the targets are turned to face the cannons. The robot's arm hangs, then lifts and waves. The hatch's yellow switch is larger. Each galaxy sits above its own name. The painted weapons also show on Nia's wall and where a child chooses, so the choice matches the ship.
+
 [Download the Mac kit](KIS-Gemini-26.zip) · [Rooms and Bag prompt](L.txt) · [Opening prompt](M.txt) · [Numbered list](../2026-12-27-gemini-list/README.md) · [Current pictures](../2026-12-27-gemini-list/now.jpg)
 
 Unzip and open `START.html`. In one Gemini conversation, attach all five pictures from `L-Attach`, click **Copy L** and paste the message. Then do the same with the three pictures from `M-Attach` and **Copy M**. Each message requests four separate files. Open a row to get the prompt for just that file. Plain text is also in `Messages` and `Retry`.
