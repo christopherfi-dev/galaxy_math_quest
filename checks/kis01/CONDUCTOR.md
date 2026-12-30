@@ -27,7 +27,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
 - His words for the two rescued pilots.
-- Tess: he said "Seems good" to the trial. Her words aren't approved.
+- **The next big KIS job:** [Tess, the Trophy Room and the inside of the ship](story/TESS_AND_THE_SHIP.md). A proposal with five questions for him. Design only, so nothing is built. Tess's v3 words still aren't approved.
 
 ## Working on it
 
