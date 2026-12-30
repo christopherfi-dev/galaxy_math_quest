@@ -7,8 +7,8 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 **Children are playing KIS Station.** It stays frozen, except for what stops them playing and what Marc says yes to. He sends faults as they come up.
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
-- **Version:** `8b8bc0f4`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, and each crew member cheers when their three jobs are done. [How the play copy is made](playtest/README.md).
-- **Waiting for Marc to play, in one private copy:** [the star projector](archive/2026-12-29-star-projector/README.md), [the painted pictures and ship weapons](archive/2026-12-30-gemini-26/README.md), and a fix so Jo celebrates the finished ship again (`revision/jofinale.py`). None of it is in the children's version.
+- **Version:** `87c72c3a`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, and Jo celebrates the finished ship. [How the play copy is made](playtest/README.md).
+- **Waiting for Marc to play, in one private copy:** [the star projector](archive/2026-12-29-star-projector/README.md) and [the painted pictures and ship weapons](archive/2026-12-30-gemini-26/README.md). Neither is in the children's version.
 - **KIS only.** Marc: "Do not touch anything outside from here on as we will be updating all of that anyways". Leave space, Voltara and `flight.html` alone.
 
 ## Next
@@ -27,7 +27,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
 - His words for the two rescued pilots.
-- **The next big KIS job:** [Tess, the Trophy Room and the inside of the ship](story/TESS_AND_THE_SHIP.md). A proposal with five questions for him. Design only, so nothing is built. Tess's v3 words still aren't approved.
+- **The next big KIS job:** [Tess, the Trophy Room and the inside of the ship](story/TESS_AND_THE_SHIP.md). Design only, so nothing is built. The ship's inside comes first, and Tess may be rethought. Read the box at the top before the rest.
 
 ## Working on it
 

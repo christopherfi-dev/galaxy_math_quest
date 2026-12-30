@@ -1,10 +1,10 @@
 # Private playtest of KIS Station · 28 December 2026
 
-**The game was frozen at commit `16a67021`.** Now it is `8b8bc0f4`, `Station.html` `e28addc6dff1…`, `flight.html` `21ee52fd2b7b…`, with three faults from the playtest fixed on 29 December (below). The class game is not changed.
+**The game was frozen at commit `16a67021`.** Now it is `87c72c3a`, `Station.html` `295d1b3e4da5…`, `flight.html` `21ee52fd2b7b…`, with three faults from the playtest fixed on 29 December and one of the Conductor's on 30 December (below). The class game is not changed.
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
 - [make.py](make.py) builds the play copy, and only from the frozen version: `python3 -B make.py OUT`. For a new build, see [where things stand](../CONDUCTOR.md#working-on-it). It puts one small script in front of the frozen game and checks that nothing else differs.
-- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `9fe55139`).
+- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `547afbee`).
 - Each game is saved on that device and in that browser only. Its saves have their own names, apart from the class game's.
 - An earlier copy sits privately on Marc's Claude account. It also keeps a second copy of each game there. The two links don't share games.
 
@@ -18,6 +18,8 @@ From Marc, 29 December:
 2. **The dark steps.** Children pushed the crate, chose “Go down” and were told it's too dark. The second time, the words came up only as small text, so they kept trying. **Fixed:** [the pop-up comes back every time](../revision/blockedways.py), and now ends “There must be a light switch somewhere!”
 3. **The weapons on the ship** look pasted on. [Request for painted ones](../archive/2026-12-29-ship-weapons/README.md).
 4. **“Nia doesn't really notice when you get all 3 tasks.”** All five crew members waited for a tap, and Rae said nothing even then. **Fixed:** [each one hops and speaks first](../revision/proudcrew.py), once, when the child is in the room with all three jobs done. Marc approved Nia's words, then asked that “each person responds correctly and with excitement”. He saw the new words for Rae, Pip, Sal and Lamp Bot and said, “keep the new words for all four”.
+
+5. **Jo didn't celebrate the finished ship.** The Conductor's own mistake: the crew cheers added in point 4 hid it. **Fixed on 30 December:** [jofinale.py](../revision/jofinale.py). Children who had already finished see it the next time they tap their ship.
 
 **Not changed:** other replies without a choice also go to small text once a child has read them.
 
