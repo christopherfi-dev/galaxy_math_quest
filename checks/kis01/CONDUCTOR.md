@@ -16,7 +16,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 1. Marc says what the children did.
 2. Compare it with [Claude's list](playtest/README.md#what-the-conductors-play-through-found) and [Codex's list](https://github.com/christopherfi-dev/galaxy_math_quest/blob/52e1eabc37abaee3b09d7af60fdbc44e124fc8cd/checks/kis01/archive/2026-12-28-codex-from-start/README.md). Nothing on either list is fixed.
 3. Marc picks what to change.
-4. **Painted ship weapons.** The [Gemini ZIP](archive/2026-12-29-ship-weapons/KIS-Gemini-Ship-Weapons.zip) is ready. When Marc returns the sheet, [fit the four choices at the Dock](archive/2026-12-29-ship-weapons/README.md#when-the-picture-comes-back) and show him before asking for the other 16 pictures.
+4. **Painted ship weapons.** Marc sent the sheet. [See all four on the Dock ship](archive/2026-12-29-ship-weapons/fit/README.md). Wait for his verdict before fitting them in the game or requesting more parts.
 
 ## Built
 
