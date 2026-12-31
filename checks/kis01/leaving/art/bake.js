@@ -74,17 +74,33 @@ const TALLY = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" wid
 <path d="M126 176H274V352H126Z" fill="url(#m)"/><path d="M116 214H284V234H116zM116 296H284V316H116z" fill="url(#d)"/>
 <path d="M138 352H262L244 420H156Z" fill="url(#d)"/><path d="M172 420H228V462H172Z" fill="url(#m)"/><path d="M184 462H216L200 500Z" fill="#27495a"/>
 </g>
-<g fill="#ffbf57" stroke="#12172c" stroke-width="3"><rect x="146" y="188" width="20" height="16" rx="4" opacity=".95"/><rect x="178" y="188" width="20" height="16" rx="4" fill="#1d3345"/><rect x="210" y="188" width="20" height="16" rx="4" fill="#1d3345"/>
-<rect x="146" y="250" width="22" height="30" rx="5" fill="#1d3345"/><rect x="184" y="250" width="22" height="30" rx="5"/><rect x="222" y="250" width="22" height="30" rx="5" fill="#1d3345"/><rect x="168" y="368" width="16" height="14" rx="3" fill="#1d3345"/><rect x="194" y="368" width="16" height="14" rx="3" fill="#1d3345"/></g>
+<g fill="#ffbf57" stroke="#12172c" stroke-width="3"><rect x="146" y="188" width="20" height="16" rx="4" fill="#1d3345"/><rect x="178" y="188" width="20" height="16" rx="4" fill="#1d3345"/><rect x="210" y="188" width="20" height="16" rx="4" fill="#1d3345"/>
+<rect x="146" y="250" width="22" height="30" rx="5" fill="#1d3345"/><rect x="184" y="250" width="22" height="30" rx="5" fill="#1d3345"/><rect x="222" y="250" width="22" height="30" rx="5" fill="#1d3345"/><rect x="168" y="368" width="16" height="14" rx="3" fill="#1d3345"/><rect x="194" y="368" width="16" height="14" rx="3" fill="#1d3345"/></g>
 <g fill="#cfe6e4" opacity=".65"><circle cx="134" cy="184" r="2.400"/><circle cx="134" cy="206" r="2.400"/><circle cx="134" cy="244" r="2.400"/><circle cx="134" cy="286" r="2.400"/><circle cx="134" cy="326" r="2.400"/><circle cx="134" cy="342" r="2.400"/></g>
 <path d="M150 330L262 330" stroke="#f1954a" stroke-width="7"/>
 <g transform="translate(256 84) rotate(28)" stroke="#12172c" stroke-width="4" stroke-linejoin="round"><path d="M-8 24L-32 66L-14 72L10 30Z" fill="url(#d)"/><ellipse cx="0" cy="0" rx="86" ry="42" fill="url(#d)"/><ellipse cx="2" cy="-7" rx="80" ry="34" fill="url(#b)"/><path d="M-46 -20L6 -62L46 -22" fill="none" stroke-width="3"/><circle cx="6" cy="-64" r="8" fill="#ff7b5c"/><ellipse cx="2" cy="-5" rx="34" ry="13" fill="none" stroke="#4c7480" stroke-width="2"/></g></svg>`;
+// The trade beacon: a buoy with a gem on it, because gems are what traders pay with. The game adds the blinking lamp.
+const BEACON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300"><defs>
+<linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".4" stop-color="#e2a94a"/><stop offset="1" stop-color="#8a5a24"/></linearGradient>
+<linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#7c879c"/><stop offset="1" stop-color="#39435a"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fbff"/><stop offset=".5" stop-color="#7fe3ff"/><stop offset="1" stop-color="#2d8fc0"/></linearGradient></defs>
+<g stroke="#12172c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 168H100M270 168H320" stroke-width="15"/><path d="M150 168H100M270 168H320" stroke="#7c879c" stroke-width="6"/>
+<path d="M12 128H100V208H12zM320 128H408V208H320z" fill="#24466f"/><path d="M41 128V208M71 128V208M12 168H100M349 128V208M379 128V208M320 168H408" stroke="#7fb0d6" stroke-width="3"/>
+<path d="M210 84V46" stroke-width="13"/><path d="M210 84V46" stroke="#c9d3e2" stroke-width="4"/><circle cx="210" cy="34" r="15" fill="#5a4a2c"/>
+<path d="M168 92Q210 66 252 92V106H168Z" fill="url(#d)"/>
+<path d="M156 104H264L282 168L264 232H156L138 168Z" fill="url(#m)"/>
+<path d="M170 232H250L236 262H184Z" fill="url(#d)"/><path d="M196 262H224L210 288Z" fill="#39435a"/>
+<circle cx="210" cy="168" r="44" fill="#1a2a48"/>
+<path d="M186 150H234L248 168L210 206L172 168Z" fill="url(#g)" stroke-width="4"/><path d="M172 168H248M186 150L198 168L210 206L222 168L234 150M198 168L210 150L222 168" fill="none" stroke-width="2.500"/></g>
+<g fill="#fff4cf" opacity=".8"><circle cx="164" cy="118" r="3.500"/><circle cx="256" cy="118" r="3.500"/><circle cx="164" cy="218" r="3.500"/><circle cx="256" cy="218" r="3.500"/></g></svg>`;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { throw e; });
   await p.setContent('<body></body>'); await p.evaluate(page);
   const load = (k, src) => p.evaluate(([k, s]) => new Promise((r, no) => { const i = new Image(); i.onload = () => { window[k] = i; r(); }; i.onerror = no; i.src = s; }), [k, src]);
   await load('five', uri(KIS + '/originals/M4.jpg')); await load('ship', fs.readFileSync(path.join(__dirname, '../../revision/Station.html'), 'utf8').match(/dockShip"?: ?["'](data:image\/[^"']+)/)[1]); await load('wheel', uri(KIS + '/textures/Station_wheel.webp')); await load('panels', uri(KIS + '/textures/Station_panels.webp'));
   await load('tally', 'data:image/svg+xml;base64,' + Buffer.from(TALLY).toString('base64'));
+  await load('beacon', 'data:image/svg+xml;base64,' + Buffer.from(BEACON).toString('base64'));
   for (const n of ['numerix', 'metrica', 'geometrica', 'databa', 'patternox']) await load('g_' + n, uri(KIS + '/textures/Galaxy_' + n + '.webp'));
   const jobs = {};
   for (const n of ['voltara', 'chronosia', 'xylophora', 'brindaro', 'tamber', 'closed']) jobs[n] = [`planet('${n}',${n === 'voltara' ? 560 : n === 'tamber' || n === 'closed' ? 280 : 400})`, .86];
@@ -93,7 +109,7 @@ const TALLY = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" wid
   for (const [n, x, y, w] of [['numerix', .2, .31, 720], ['metrica', .735, .755, 700], ['geometrica', .243, .745, 720], ['databa', .598, .212, 680]]) jobs['in_' + n] = [`inside(five,${2720 * x},${1530 * y},${w},1000,900)`, .62];
   for (const n of ['numerix', 'metrica', 'geometrica', 'databa', 'patternox']) jobs['g_' + n] = [`shrink(g_${n},340)`, .8];
   jobs.ship = ['shrink(ship,480)', .86]; jobs.mate = [`(()=>{const [c,g]=sheet(200,Math.round(200*ship.naturalHeight/ship.naturalWidth));g.imageSmoothingQuality='high';g.filter='hue-rotate(185deg) saturate(.9)';g.drawImage(ship,0,0,c.width,c.height);return c})()`, .84];      // other cadets' ships are blue
-  jobs.wheel = ['shrink(wheel,260)', .84]; jobs.panels = ['shrink(panels,480)', .84]; jobs.tally = ['shrink(tally,300)', .88];
+  jobs.wheel = ['shrink(wheel,260)', .84]; jobs.panels = ['shrink(panels,480)', .84]; jobs.tally = ['shrink(tally,300)', .88]; jobs.beacon = ['shrink(beacon,240)', .88];
   let all = 0; for (const [n, [js, q]] of Object.entries(jobs)) { const u = await p.evaluate(`${js}.toDataURL('image/webp',${q})`), bytes = Buffer.from(u.split(',')[1], 'base64'); all += bytes.length; fs.writeFileSync(path.join(__dirname, n + '.webp'), bytes); console.log(n, Math.round(bytes.length / 1024) + ' KB'); }
   console.log('all', Math.round(all / 1024) + ' KB'); await b.close();
 })();
