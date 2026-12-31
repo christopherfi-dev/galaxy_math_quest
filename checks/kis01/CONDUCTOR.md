@@ -7,8 +7,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 **Children are playing KIS Station.** It stays frozen, except for what stops them playing and what Marc says yes to. He sends faults as they come up.
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
-- **Version:** `b351f34a`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. [How the play copy is made](playtest/README.md).
-- **Waiting for Marc's yes:** [smoother.py](revision/smoother.py), because on an older iPad "it moves a bit slowish". It is in the build here, not on the play link.
+- **Version:** `8474215d`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. On 31 December the target wall opened again, the game got [smoother on older iPads](revision/smoother.py), and the player screen got a loading bar. [How the play copy is made](playtest/README.md).
 - **Saves:** older games open in this version. A game saved in it may not open in an older version.
 - **KIS only.** Marc: "Do not touch anything outside from here on as we will be updating all of that anyways". Leave space, Voltara and `flight.html` alone.
 

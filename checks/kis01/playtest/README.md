@@ -1,10 +1,10 @@
 # Private playtest of KIS Station · 28 December 2026
 
-**The game was frozen at commit `16a67021`.** Now it is `b351f34a`, `Station.html` `35644f51120e…`, `flight.html` `21ee52fd2b7b…`. That has four faults fixed on 29 and 30 December (below) and, since 31 December, [Tess and your ship](../archive/2026-12-30-tess-and-ship/README.md), the [star projector](../archive/2026-12-29-star-projector/README.md) and the [painted pictures](../archive/2026-12-30-gemini-26/README.md). The class game is not changed.
+**The game was frozen at commit `16a67021`.** Now it is `8474215d`, `Station.html` `7f39a547cb81…`, `flight.html` `21ee52fd2b7b…`. That has four faults fixed on 29 and 30 December (below) and, since 31 December, [Tess and your ship](../archive/2026-12-30-tess-and-ship/README.md), the [star projector](../archive/2026-12-29-star-projector/README.md) and the [painted pictures](../archive/2026-12-30-gemini-26/README.md). The class game is not changed.
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
 - [make.py](make.py) builds the play copy, and only from the frozen version: `python3 -B make.py OUT`. For a new build, see [where things stand](../CONDUCTOR.md#working-on-it). It puts one small script in front of the frozen game and checks that nothing else differs.
-- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `34c2501b`).
+- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `145a1471`).
 - Each game is saved on that device and in that browser only. Its saves have their own names, apart from the class game's.
 - An earlier copy sits privately on Marc's Claude account. It also keeps a second copy of each game there. The two links don't share games.
 
@@ -20,6 +20,9 @@ From Marc, 29 December:
 4. **“Nia doesn't really notice when you get all 3 tasks.”** All five crew members waited for a tap, and Rae said nothing even then. **Fixed:** [each one hops and speaks first](../revision/proudcrew.py), once, when the child is in the room with all three jobs done. Marc approved Nia's words, then asked that “each person responds correctly and with excitement”. He saw the new words for Rae, Pip, Sal and Lamp Bot and said, “keep the new words for all four”.
 
 5. **Jo didn't celebrate the finished ship.** The Conductor's own mistake: the crew cheers added in point 4 hid it. **Fixed on 30 December:** [jofinale.py](../revision/jofinale.py). Children who had already finished see it the next time they tap their ship.
+6. **The target wall was dead.** From the 31 December update, “Try it”, “Play again” and “See my round” in Weapons Bay did nothing, so nobody could do Target Practice. The Conductor's own mistake: [Tess's secret wall](../revision/tess.js) had a function with the same name, so each tap opened that wall instead. **Fixed the same day.** The build now stops if two functions share a name, the wall shuts again for anyone who hasn't really found it, and a round that ran out before a single hit offers “Try again”.
+7. **On an older iPad “it moves a bit slowish”.** It did hidden work on every frame. **Fixed:** [smoother.py](../revision/smoother.py). In a browser slowed four times, walking in the dock went from 38 to 56 frames a second. An older iPad has not been measured.
+8. **The game took so long to load that a child thought it was stuck.** It is one big download. The [player screen](index.html) now has a loading bar.
 
 **Not changed:** other replies without a choice also go to small text once a child has read them.
 
