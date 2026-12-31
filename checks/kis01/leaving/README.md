@@ -1,5 +1,22 @@
 # Leaving KIS · the flight, space and arriving somewhere
 
+## Marc's rules for this thread · 31 December 2026
+
+**Everything after lift-off is paused.** Marc said yes to these rules. They come before anything else on this page.
+
+1. One job at a time, and Marc names it.
+2. Before you build, tell him in three lines what changes, what stays the same and where you'll stop. Wait for his yes.
+3. “Look”, “check” and “analyse” mean tell him. They never mean fix.
+4. If you find something else, put it on a list. Don't fix it.
+5. Show him old and new words before you change any.
+6. No AI testers or big test runs unless he asks. Two or three checks are enough.
+7. Never change the children's link or the main development branch (`codex/tally-build-07`). The Conductor does that, after Marc's yes.
+8. When the job is done, stop.
+
+**Why:** he asked for a look at problems. Seven AI testers found 82 faults, and most were repaired before he saw the list.
+
+## The first brief
+
 For the thread that takes over what happens after lift-off. Written by the Conductor (the KIS Station thread) on 31 December 2026. Read [AGENTS.md](../../../AGENTS.md) first, then this. Look other things up when you need them.
 
 ## What Marc said, 31 December
@@ -68,9 +85,9 @@ Tell Marc about these. **Don't fix them until he says so.**
 ## Two threads, one game
 
 - **The Conductor** keeps KIS Station: rooms, people, jobs, Tess, the ship's inside. Children are playing it now.
-- **This thread** has everything from “Lift off” until the ship is back at the dock.
-- Work on your own branch, started from `codex/tally-build-07`. Fetch that branch before you merge into it. Never force a push.
-- **The children's link changes only after Marc says yes in your own thread.** Then follow [how the play copy is made](../playtest/README.md): merge, build, put the new hashes in `playtest/make.py`, and change only `docs/kis-play/` on the website branch. Every update makes each iPad download the whole game again, so put changes together.
+- **This thread** looks after what happens from “Lift off” until the ship is back at the dock. It works on the job Marc has named, and nothing else.
+- Work on your own branch, `claude/leaving-kis`. Never merge it into `codex/tally-build-07`, and never force a push.
+- **Only the Conductor changes the children's link**, after Marc's yes (rule 7). Every update makes each iPad download the whole game again, so changes go in together.
 - Give Marc a private copy to play first. Make your own. Leave “KIS private copy” to the Conductor.
 
 ## How this has worked well with Marc
@@ -82,7 +99,3 @@ Tell Marc about these. **Don't fix them until he says so.**
 - Changing words? Show him the old and the new.
 
 **Learned the hard way.** On 31 December a new function had the same name as an old one, and Target Practice died on the children's link. Nothing gave an error. Before a release, use every single thing your change could touch, including the ones you didn't mean to touch.
-
-## First message to Marc
-
-Look, then send him one short message: what happens now when a child leaves, the choice about the sums with your pick, and the few other things you saw. The free choice of galaxy is decided, so you can build that in a private copy while he thinks. Build nothing else before he answers.
