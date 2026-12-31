@@ -14380,7 +14380,7 @@ function tOfferChoices(btns){
   const taking=labels.some(s=>/^(Take |Pick up )/i.test(s));
   if(labels.some(s=>/^(Leave |Step back|Not now|Never mind|Back$|Close|Goodbye|Keep exploring|Keep looking|Keep in bag|Cancel|Stay here)/i.test(s)))return btns;
   if(taking)return btns.concat([['Leave it here',()=>tSay('You leave it where it is. You can come back for it.'),0]]);
-  if(btns.length===1 && !/^(Continue|Next|Done|OK|Go on|Read on|Finish|Return|Play again|Resume)/i.test(labels[0]))
+  if(btns.length===1 && !/^(Let’s go|Continue|Next|Done|OK|Go on|Read on|Finish|Return|Play again|Resume)/i.test(labels[0]))
     return btns.concat([['Not now',()=>{},0]]);
   return btns;
 }
@@ -24650,7 +24650,7 @@ function partingWord(text,labels){
   const p=parting.facing;
   if(labels.some(w=>/^(Go down|Go up|Climb (up|down))$/.test(w)))return 'Not now';
   if(p?.crate)return 'Leave';
-  if(labels.some(w=>/^(Take|Pick up)( |$)/.test(w)))return 'Leave it there';
+  if(!p?.person&&labels.some(w=>/^(Take|Pick up)( |$)/.test(w)))return 'Leave it there';
   if(p?.person||/^[A-Z][\w ]* (says|asks), “/.test(text))return parting.word;
   // "Back" is already there. Two backs side by side look like the same button.
   return labels.includes('Back')?'':'Step back';
@@ -24721,7 +24721,8 @@ function roomControls() {
           const asked=lines[lines.length-1];
           readOk(true);
           refresh();
-          answer();
+          answering=true;
+          try { answer(); } finally { answering=false; }
           if(!READ.open&&!SAYQ.length&&lines[lines.length-1]===asked){lines.length=0;drawLog()}
         };
         row.append(b);
@@ -24742,8 +24743,15 @@ function roomControls() {
   window.addEventListener('click',e=>{
     if(!e.target.closest?.('dialog,.rm-stage'))parting.facing=null;
   },true);
+  let answering=false;
   tSay=(text,buttons)=>{
-    if(!buttons?.length || TAUTO || widget || typeof text!=='string') return speak(text,buttons);
+    const plain=typeof text==='string' && !TAUTO && !widget;
+    if(plain && !buttons?.length && answering && parting.facing?.person) buttons=[['Leave',()=>{}]];
+    if(!buttons?.length || !plain) {
+      speak(text,buttons);
+      if(plain && answering && !READ.open) { readShow(text); clearTimeout(READ.tm); ok.disabled=false; }
+      return;
+    }
     speak(text);
     // Repeated questions still need their text beside the choices. The guest
     // suppresses the card for a previously read line, so don't delay it twice.
@@ -24754,7 +24762,7 @@ function roomControls() {
     }
     choices=buttons.some(([word])=>word==='Leave')?buttons:tOfferChoices(buttons);
     const out=partingWord(text,choices.map(([word])=>word));
-    choices=choices.map(([word,...rest])=>[word==='Leave'?out:word,...rest]).filter(([word])=>word);
+    choices=choices.map(([word,go,...rest])=>word==='Leave'?[out,()=>{parting.facing=null;go()},...rest]:[word,go,...rest]).filter(([word])=>word);
     refresh();
   };
 }
@@ -30614,7 +30622,7 @@ function say(text,choices=[]){
  $('msg').textContent=text;$('actions').replaceChildren();
  for(const [label,act,gold] of choices)button(label,act,undefined,gold);
 }
-function idle(){say('Tap something you notice.')}
+function idle(){parting.facing=null;say('Tap something you notice.')}
 const leave=['Leave',idle];
 function show(){
  save();
@@ -30689,6 +30697,7 @@ function bag(){
 $('bag').onclick=bag;
 function choose(k){invOpen('kis:'+k)}
 function give(id,k){
+ facing();
  say(id==='jo'?'Jo looks at the card. “My moon card! I’ve been looking everywhere for it.”':'Share the mustard with Leo?');
  const choice=world.propose(k,id,'give','to');
  if(choice.error)return say(choice.error);
@@ -30696,28 +30705,26 @@ function give(id,k){
    if(!choice.commit())return idle();
    if(id==='kit'){
      s.shared=true;
-     if(s.unwrapped){show();return say(s.heardLunch?'Leo grins. “You remembered! I’ll save half of my sandwich for you.”':'“How did you know I love mustard? I’ll save half of my sandwich for you.”')}
+     if(s.unwrapped){show();return say(s.heardLunch?'Leo grins. “You remembered! I’ll save half of my sandwich for you.”':'“How did you know I love mustard? I’ll save half of my sandwich for you.”',[['Back',talkToLeo],leave])}
      s.unwrapped=true;show();
-     say('Leo unties the bag. “Thanks for the mustard! Would you like the string? I’m finished with it.”',[
-       ['Take',()=>{world.take('parcel');show();say('You put the string in your bag.')}],
-       ['Leave',()=>say('Leo leaves the string by the sandwich.')]]);
+     leoString('Leo unties the bag. “Thanks for the mustard! Would you like the string? I’m finished with it.”');
    }else{
-     show();say('“It’s my favourite. Thank you for bringing it back.”',[['Tell me about it',memory],['See you',idle]]);
+     show();say('“It’s my favourite. Thank you for bringing it back.”',[['Tell me about it',memory],['Back',meetJo],leave]);
    }
  },undefined,true);
- button('Not now',idle);
+ button('Not now',()=>id==='jo'?meetJo(true,'“What would you like to know?”'):talkToLeo());
 }
 function joCard(){
  if(world.at('jo'))return {line:'“I still have my moon card.”',choice:['Tell me about it',memory]};
- if(s.gift)return {line:'“I hope our moon card gets to fly over Voltara with you.”',choice:['What should I look for?',()=>say('“Look for the river. From the sky it looks like a silver ribbon!”')]};
+ if(s.gift)return {line:'“I hope our moon card gets to fly over Voltara with you.”',choice:['What should I look for?',()=>say('“Look for the river. From the sky it looks like a silver ribbon!”',[['Back',meetJo],leave])]};
 }
 function memory(){
  say('“A pilot gave me this on my first flight. May I give it to you for yours?”',[
    ['Yes, please',()=>{
      if(world.retrieve(world.at('jo'))){
-       s.gift=true;show();say('Jo puts the card in your hand. “It’s yours. Tell me where you take it.”');
+       s.gift=true;show();say('Jo puts the card in your hand. “It’s yours. Tell me where you take it.”',[['Back',meetJo],leave]);
      }
-   }],['Keep it, Jo',()=>say('Jo slips the card into her pocket. “I’ll keep it safe.”')]]);
+   }],['Keep it, Jo',()=>say('Jo slips the card into her pocket. “I’ll keep it safe.”',[['Back',meetJo],leave])]]);
 }
 function wrenchReply(id){
  return id==='locker'?'The wrench bumps against the keypad. There’s no bolt to turn.':
@@ -30732,8 +30739,8 @@ function use(k,id){
  if(k==='copy'&&id==='bea')return camera();
  if(k==='copy'&&id==='jo')return joPhoto();
  if(k==='mustard'&&['kit','parcel'].includes(id))return give('kit',k);
- if(k==='keepsake'&&id==='jo')return s.gift?say('“It’s yours now, Cadet. You can take it on your first flight.”'):give('jo',k);
- if(k==='keepsake'&&id==='kit')return say('“It’s not mine. Who wears a pot on their head?”');
+ if(k==='keepsake'&&id==='jo')return s.gift?say('“It’s yours now, Cadet. You can take it on your first flight.”',[['Back',meetJo],leave]):give('jo',k);
+ if(k==='keepsake'&&id==='kit')return say('“It’s not mine. Who wears a pot on their head?”',[['Back',talkToLeo],leave]);
  if(k==='card'&&id==='drawer'){s.drawer=true;show();recordFind('drawer');return touch('drawer')}
  if(k==='chart'&&id==='console'){
    s.scanned=true;show();recordFind('course');return say('The desk reads your chart and gives it back. A star marks a room with more to discover.',[['Map',$('map').onclick]]);
@@ -30795,11 +30802,11 @@ function touch(id){
    say('This photo is from another planet! It’s on its side. Leo wrote “Trees?” on the back.',[['Rotate the photo',()=>{say('You’re looking down at an island on another planet. See the green patch on the hill? Is something growing there?');picture(art('photo',s))}],leave]);
    return picture('<g transform="rotate(90 50 50)">'+art('photo',s)+'</g>');
  case 'kit':{
-   const island=s.aerial?[['Why did you write “Trees”?',()=>say('“If those are trees, things can grow on that planet. Maybe we could grow food there, too!”',[leave])]]:[];
-   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...tessAsk('leo',text=>say(text,[leave])),...island,['Can we fly the Star Map?',inspectStars],leave]);
+   const island=s.aerial?[['Why did you write “Trees”?',()=>say('“If those are trees, things can grow on that planet. Maybe we could grow food there, too!”',[['Back',talkToLeo],leave])]]:[];
+   if(s.shared)return say('“I saved half of my sandwich for you. It tastes much better with mustard!”',[['What are you drawing?',drawing],...tessAsk('leo',text=>say(text,[['Back',talkToLeo],leave])),...island,['Can we fly the Star Map?',inspectStars],leave]);
    const sketch=s.snackSeat?'Leo points to the seat you suggested. “I hope my lunch likes flying!”':
      s.unwrapped?'Leo smooths out the drawing on the paper beside the sandwich.':'Leo draws a wing on a little ship on the lunch bag. “I think I forgot something.”';
-   return say(sketch,[['What’s for lunch?',lunch],...tessAsk('leo',text=>say(text,[leave])),['Can I see your drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);
+   return say(sketch,[['What’s for lunch?',lunch],...tessAsk('leo',text=>say(text,[['Back',talkToLeo],leave])),['Can I see your drawing?',drawing],...island,['Can we fly the Star Map?',inspectStars],leave]);
  }
  case 'parcel':
    if(s.unwrapped)return s.taken.string?say(s.shared?'Leo has saved the other half of the sandwich for you.':'Leo’s cheese sandwich is still on the paper. You kept the blue string.'):offer(id,'Leo left the blue string beside the sandwich. You could take it with you.');
@@ -30829,15 +30836,21 @@ function touch(id){
  }
  }
 }
-function lunch(){s.heardLunch=true;save();say('Leo says, “This is my third cheese sandwich this week. I wish I had some mustard to put on it.”',[['Can I see your drawing?',drawing],leave])}
+function talkToLeo(){facing();touch('kit')}
+function lunch(){facing();s.heardLunch=true;save();say('Leo says, “This is my third cheese sandwich this week. I wish I had some mustard to put on it.”',[['Can I see your drawing?',drawing],['Back',talkToLeo],leave])}
+function leoString(line){
+ const more=[['Back',talkToLeo],leave];
+ say(line,[['Take',()=>{world.take('parcel');show();say('You put the string in your bag.',more)},true],['No, thanks',()=>say('Leo leaves the string by the sandwich.',more)]]);
+}
 function knot(){
+ facing();
  say('Leo says, “I tied a knot I can open with one hand. All I have to do is pull this loop.”',[
-   ['Can I have the string?',()=>{s.unwrapped=true;show();offer('parcel','Leo pulls the loop and the bag opens. “Sure, you can keep the string.”')}],leave]);
+   ['Can I have the string?',()=>{s.unwrapped=true;show();leoString('Leo pulls the loop and the bag opens. “Sure, you can keep the string.”')}],['Back',talkToLeo],leave]);
 }
 function drawing(){
  const snack=path('M38 64L49 52L62 64Z',sun,red,2)+path('M38 69H62','none',red,3);
  say(s.snackSeat?'“Your idea! Now my sandwich has its own seat. I hope it likes flying.”':'Leo shows you the drawing. “I gave my ship two wings and one seat. What else does it need?”',
-   s.snackSeat?[leave]:[['A seat for your lunch!',()=>{s.snackSeat=true;save();drawing()}],leave]);
+   [...(s.snackSeat?[]:[['A seat for your lunch!',()=>{s.snackSeat=true;save();drawing()}]]),['Back',talkToLeo],leave]);
  picture(rect(1,2,98,96,paper)+path('M36 72L8 83L12 61L35 47M64 72L92 83L88 61L65 47M35 78Q26 36 50 10Q74 36 65 78Z','none',blue,3)+circle(50,35,8,'none',blue,3)+(s.snackSeat?snack:''));
 }
 // The lift unlocks the existing route to Power. New totals and snapshots
@@ -30889,26 +30902,30 @@ function steps(){
  say(s.light?'Light falls on the steps beside the crate.':'Steps go down through the floor.',[['Go down',()=>go(world.here('dock_tunnel'))],leave]);
 }
 function mugChoice(){
+ facing();
  if(s.mug){
    if(s.full){
      say('Your '+s.mug.toLowerCase()+' mug is full of water. Tiny drops run down the outside.',[['Drink the water',()=>{
-       s.full=false;show();say('You take a long drink and set your empty mug back on the counter.');picture(mug(s.mug));
-     }],leave]);
+       s.full=false;show();say('You take a long drink and set your empty mug back on the counter.',[thanksBea,leave]);picture(mug(s.mug));
+     }],['Back',beaAgain],leave]);
      return picture(mug(s.mug,true));
    }
-   say('Bea says, “I kept your '+s.mug.toLowerCase()+' mug right here. Would you like some cold water?”',[['Yes, please',()=>{s.full=true;show();say('Bea fills your mug with cold water and slides it across the counter.');picture(mug(s.mug,true))}],leave]);
+   say('Bea says, “I kept your '+s.mug.toLowerCase()+' mug right here. Would you like some cold water?”',[['Yes, please',()=>{s.full=true;show();say('Bea fills your mug with cold water and slides it across the counter.',[thanksBea,leave]);picture(mug(s.mug,true))}],['No, thanks',beaAgain],leave]);
    return picture(mug(s.mug));
  }
  say('Bea says, “On my first day, I used Jo’s mug by mistake. Which picture will help you spot your own mug?”',[...['Rocket','Fish','Sun'].map(symbol=>[symbol,()=>{
-   s.mug=symbol;show();say('Bea paints a '+symbol.toLowerCase()+' on your mug and sets it beside the other four.');picture(mug(symbol));
- }]),['Not now',idle]]);
+   s.mug=symbol;show();say('Bea paints a '+symbol.toLowerCase()+' on your mug and sets it beside the other four.',[thanksBea,leave]);picture(mug(symbol));
+ }]),['Not now',beaAgain]]);
 }
-function bea(){
+const beaAgain=()=>bea('“What would you like to know?”');
+const thanksBea=['Thanks, Bea!',()=>bea('“I can always tell which mug is yours now!”')];
+function bea(line){
+ facing();
  const photos=s.seenPhoto?[[s.newPhoto?'Our new photo':'The old photo',camera]]:[];
- say(s.newPhoto?'Bea grins. “I finally got to fly the ship, and you sat right beside me!”':
+ say(line?line:s.newPhoto?'Bea grins. “I finally got to fly the ship, and you sat right beside me!”':
    s.mug?'Bea waves as you come in. “I can always tell which mug is yours now!”':
    'Bea sets down her towel. “I saved that present with the red bow for you.”',[
-   [s.mug?'My mug':'The parcel',mugChoice],...tessAsk('bea',text=>say(text,[['Back',bea],leave])),['Which mug is yours?',()=>say('“Jo picked the star for her mug. See the three little dots on the last mug? That one’s mine.”')],...(photos.length?[['Something else',()=>say('“What would you like to know?”',[...photos,['What about Scout?',askBeaAboutSignal],['Back',bea],leave])]]:[['What about Scout?',askBeaAboutSignal]]),leave]);
+   [s.mug?'My mug':'The parcel',mugChoice],...tessAsk('bea',text=>say(text,[['Back',beaAgain],leave])),['Which mug is yours?',()=>say('“Jo picked the star for her mug. See the three little dots on the last mug? That one’s mine.”',[['Back',beaAgain],leave])],...(photos.length?[['Something else',()=>say('“What would you like to know?”',[...photos,['What about Scout?',askBeaAboutSignal],['Back',beaAgain],leave])]]:[['What about Scout?',askBeaAboutSignal]]),leave]);
 }
 function oldPhoto(){
  s.seenPhoto=true;save();
@@ -30917,12 +30934,13 @@ function oldPhoto(){
    if(world.take('print')){show();say('The old photo stays here. You have a copy.')}
  }]);
  if(s.newPhoto)choices.push(['New photo',newPhoto]);
+ if(mouth()==='mess')choices.push(['Back',beaAgain]);
  say('Someone wrote “Our first crew” on the back of this photo. The children look like they’re ready to fly.',[...choices,leave]);
  picture(family(false,s));
 }
 function joPhoto(){
  say('“That’s me wearing the cooking pot! Pip and Nia got to the helmets before I did.”',[
-   ['Who took the picture?',()=>say(s.newPhoto?'“Bea did. I’m glad she got to steer in our new photo!”':'“Bea took that photo. She wanted a turn at the wheel, but someone had to hold the camera!”')],leave]);
+   ['Who took the picture?',()=>say(s.newPhoto?'“Bea did. I’m glad she got to steer in our new photo!”':'“Bea took that photo. She wanted a turn at the wheel, but someone had to hold the camera!”',[['Back',meetJo],leave])],['Back',meetJo],leave]);
 }
 function camera(){
  if(s.newPhoto)return newPhoto();
@@ -30930,12 +30948,12 @@ function camera(){
    ['Can I take your picture?',()=>{say('“Then you’ll be missing from the photo! Let’s set the timer so we can both get in.”',[
      ['Set the timer',()=>{
        s.newPhoto=true;save();newPhoto(true);
-     }],['Maybe later',idle]]);
+     }],['Maybe later',beaAgain]]);
      if(typeof stamp==='function')picture(stamp('A1_6'));
-   }],leave]);
+   }],['Back',beaAgain],leave]);
 }
 function newPhoto(first=false){
- say(first===true?'Bea calls the old crew over. She sets the timer and grabs the plate. You slip into the other seat just as the camera clicks!':'This time Bea is flying the ship, and you’re right beside her.',[['Old photo',oldPhoto],leave]);
+ say(first===true?'Bea calls the old crew over. She sets the timer and grabs the plate. You slip into the other seat just as the camera clicks!':'This time Bea is flying the ship, and you’re right beside her.',[['Old photo',oldPhoto],...(mouth()==='mess'?[['Back',beaAgain]]:[]),leave]);
  picture(family(true,s));
 }
 
@@ -32074,7 +32092,7 @@ const cast={
  power:{name:'Lamp Bot',look:1,x:1190,answers:[]},
  shield:{name:'Coach Rae',look:6,x:764},
  dock:{name:'Cadet Sam',look:2,x:829,question:'“I still feel like I’m flying!”',answers:[
-   ['Why?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
+   ['Why do you feel like you’re flying?', '“My feet are on the floor. My tummy is still on the shuttle!”'],
    ['Your first day?', '“Yes! I was on your shuttle. I held on to my seat the whole way here!”']]},
  engine:{name:'Pip',look:5,x:1200,question:'“My tin rolled away again. I could hear everything inside it rattling as it went!”',answers:[
    ['Have you ever lost anything?', '“My tin of bolts rolled away once. I found it by following the rattle!”'],
@@ -32092,19 +32110,31 @@ const cast={
    memory:()=>s.newPhoto?'“Jo was laughing so hard that she shut her eyes. I’m glad Bea was flying the ship!”':'“Pip and I got the helmets. Jo got the pot. Every time she nodded, it went CLANG!”'},
  mess:{name:'Cadet Lou',look:4,x:1280}
 };
+// ---- Staying in a talk ----
+// Each answer keeps the questions that haven't been asked, and can bring new ones. An answer is words, or a function that gives words.
+// A function that gives nothing opens something else instead.
+const facing=()=>{if(!parting.facing?.person)facePart({person:true})};
+function talkOn(line,asks,tell=tSay,end=[['Leave',()=>{}]],done=new Set()){
+ const left=(typeof asks==='function'?asks(done):asks).filter(([q])=>!done.has(q));
+ tell(line,[...left.map(([q,a,gold])=>[q,()=>{
+   done.add(q);
+   const next=typeof a==='function'?a():a;
+   if(typeof next==='string')talkOn(next,asks,tell,end,done);
+ },gold]),...end]);
+}
+const mayAsk=again=>[...(again?[['Can I ask you something?',again]]:[]),['Leave',()=>{}]];
 function meetLou(){
- if(s.boot==='told')return tSay('Lou grins. “I’ll check the dock. I hope that boot fits!”',[...tessAsk('mess',chat),['Leave',()=>{}]]);
- if(s.boot==='found')return tSay('Lou stamps twice. “Two boots! Thanks to you, I can run all the way to class without slipping.”',[
-   ['Where was it?',()=>tSay('“It was under my seat on the shuttle. You’ll never guess what I found inside it. A piece of toast!”')],...tessAsk('mess',chat),['Leave',()=>{}]]);
- const news=s.boot==='heard'?[['They found a boot at the dock!',()=>{
-   s.boot='told';save();
-   tSay('“That sounds like my boot! I’ll run over to the dock. Well, maybe I’ll hop.”');
- }]]:[];
- tSay('Lou looks down at one blue sock. “Have you seen my other boot? I had two when I left home.”',[...news,
-   ['Where did you leave it?',()=>tSay('“I took it off on the shuttle to get a stone out. My right boot has a red lace.”')],
-   ['What happened?',()=>tSay('“I was late for breakfast. I got here in one boot and one sock!”')],
-   ...tessAsk('mess',chat),
-   ['Leave',()=>{}]]);
+ // Lou's questions name the boot, because they can come after a word about Tess.
+ const boot=()=>s.boot==='found'?[['Where was your boot?','“It was under my seat on the shuttle. You’ll never guess what I found inside it. A piece of toast!”']]:[
+   ...(s.boot==='heard'?[['They found a boot at the dock!',()=>{
+     s.boot='told';save();
+     return '“That sounds like my boot! I’ll run over to the dock. Well, maybe I’ll hop.”';
+   }]]:[]),
+   ['Where did you leave your boot?','“I took it off on the shuttle to get a stone out. My right boot has a red lace.”'],
+   ['What happened to your boot?','“I was late for breakfast. I got here in one boot and one sock!”']];
+ talkOn(s.boot==='told'?'Lou grins. “I’ll check the dock. I hope that boot fits!”':
+   s.boot==='found'?'Lou stamps twice. “Two boots! Thanks to you, I can run all the way to class without slipping.”':
+   'Lou looks down at one blue sock. “Have you seen my other boot? I had two when I left home.”',()=>[...boot(),...tessAsk('mess')]);
 }
 // How tall each person is beside a cadet. Sam and Lou are cadets.
 const tall={launch:1.22,nav:1.3,weapons:1.26,shield:1.24,engine:1.22,power:0.56};
@@ -32174,7 +32204,7 @@ function knockBack(){
    [['Why two taps?',()=>{s.knowsKnock=true;save();return '“My pilot did that for me. It means ‘Come back safe.’”'}]];
 }
 function welcomeHome(){
- tSay('Jo taps twice. '+homeAgain,[...knockBack().map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]),['Leave',()=>{}]]);
+ facing();talkOn('Jo taps twice. '+homeAgain,knockBack);
 }
 let paceTimer,paceHeld=false;
 function startShift(id){
@@ -32240,7 +32270,7 @@ function greet(){
      tellWhere(k,workerName());
      if(mouth()==='dock'&&belongings[k])return showSam(k);
      if(pipHere()&&k==='pippass')return givePipPass();
-     return noThanks();
+     return noThanks(crew.answers?.length||mouth()!=='launch'?()=>talk(crew):null);
    }
    talk(crew);
  });
@@ -32266,6 +32296,7 @@ function cheer(hopped=false){
  again(true,700);
 }
 function talk(crew){
+   facing();
    if(cheerWaits()){(s.proud??=[]).push(s.room);save()}
    if(mouth()==='power')return visitLamp();
    if(mouth()==='shield'){visitRae();return}
@@ -32311,8 +32342,7 @@ function talk(crew){
      };
      return ask();
    }
-   const choices=answers.map(([q,a])=>[q,()=>tSay(typeof a==='function'?a():a)]);
-   tSay(crew.name+' says, '+crew.question,[...choices,['Leave',()=>{}]]);
+   talkOn(crew.name+' says, '+crew.question,()=>answersFrom(cast[mouth()]||crew));
 }
 
 // The earlier walking study always drew 3 × 3. Preserve that puzzle for
@@ -32348,24 +32378,23 @@ function offerRescue(){
    ['Help the Firefly',()=>{
       s.joRescue=true;save();drawStatus();
       pointToMonitor();
-   },true],['Maybe later',idle]]);
+   },true],['Maybe later',()=>meetJo(true,'“What would you like to know?”')]]);
 }
 const monitorCall='Jo says, “See the glowing screen beside me? When you’re ready, tap the little spaceship to talk to the pilot.”';
 function pointToMonitor(){
  say(monitorCall,[
    ['Got it',idle,true],['Other questions',meetJo]]);
 }
-function meetJo(showCheck=true){
- const ship=['What was your first ship?',()=>say('“The Flying Pan! We made it out of two chairs.”',[
-   ['Did it fly?',()=>say('“We pretended it could fly. My helmet was a pot!”',[['Back',meetJo],leave])],
-   ['Who flew with you?',()=>say('“Pip and Nia. They got the two real helmets!”',[['Back',meetJo],leave])],
-   ['Back',meetJo],leave])];
- const lesson=['How can I fly my ship?',()=>say('“You need five parts to fly. Finish three tasks to earn each part.”',[
-   ['Why train here?',()=>say('“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”',[['Back',meetJo],leave])],
-   ['How do I earn an engine?',()=>say(engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in the Observatory. Those are your three tasks.”',[['Back',meetJo],leave])],
-   ['What about my shield?',()=>say(joShieldAnswer(),[
-     ...(!S.done.calib&&!rescueStarted()?[['How can I help?',offerRescue]]:[]),['Back',meetJo],leave])],
-   ['Back',meetJo],leave])];
+function meetJo(showCheck=true,line=''){
+ const askHow=!S.done.calib&&!rescueStarted();
+ const more=[['Back',meetJo],leave];
+ const ship=['What was your first ship?',()=>talkOn('“The Flying Pan! We made it out of two chairs.”',[
+   ['Did it fly?','“We pretended it could fly. My helmet was a pot!”'],
+   ['Who flew with you?','“Pip and Nia. They got the two real helmets!”']],say,more)];
+ const lesson=['How can I fly my ship?',()=>talkOn('“You need five parts to fly. Finish three tasks to earn each part.”',[
+   ['Why train here?','“You can call me from space. But I can’t pass you a wrench through the radio! Let’s practise here together.”'],
+   ['How do I earn an engine?',()=>engineCourse.count()?engineClue():'“Test the plugs and cool the pipes in Engine Bay. Fly the Star Map in the Observatory. Those are your three tasks.”'],
+   ['What about my shield?',joShieldAnswer]],say,more)];
  const knock=['Why two taps?',()=>{
    s.knowsKnock=true;save();
    say('“My pilot did that for me. It means ‘Come back safe.’”',[['Back',meetJo],leave]);
@@ -32410,13 +32439,16 @@ function meetJo(showCheck=true){
  // separate turn. Even with every topic found, each page has five choices.
  const inside=askJoInside();
  if(choices.length)choices.push(['More questions',()=>say(card&&progress?progress:'“What would you like to know?”',[inside,ship,knock,lesson,leave])]);
+ else if(askHow)choices.push(inside,ship,['More questions',()=>say('“What would you like to know?”',[knock,lesson,['Back',meetJo],leave])]);
  else choices.push(inside,ship,knock,lesson);
+ // The Firefly still needs help, whatever the child asks about first.
+ if(askHow&&choices.length<4)choices.unshift(['How can I help?',offerRescue,true]);
  if(showCheck&&S.done.calib){
    if(choices.length>3)choices.splice(0,4,['Other questions',()=>meetJo(false)]);
-   choices.unshift(['Check the Firefly',()=>say('Jo says, “Tap the monitor beside me. The green tick means the Firefly is safe.”',[['Got it',idle]])]);
+   choices.unshift(['Check the Firefly',()=>say('Jo says, “Tap the monitor beside me. The green tick means the Firefly is safe.”',[['Other questions',()=>meetJo(false)],['Got it',idle]])]);
  }
  const greeting=card?.line||progress||(s.knocked?'“Come back safe, Cadet.”':'“Every pilot remembers their first ship.”');
- say('Jo taps her screen twice. '+greeting,[...choices,leave]);
+ say(line||'Jo taps her screen twice. '+greeting,[...choices,leave]);
 }
 const fireflyCall='The Firefly’s pilot calls on the radio. “We’re flying through a field of rocks. Can you fix our shield before the next rock hits?”';
 function inspectPad(){
@@ -32461,7 +32493,7 @@ function inspectShip(){
  const choices=[['Look under the wing',wingDoor],['Practise sharing',inspectSharing]];
  if(s.knowsKnock)choices.push(['Knock twice',()=>{
    s.knocked=true;save();signalJo();
-   say('Tap, tap. Jo smiles and taps twice, too.');
+   say('Tap, tap. Jo smiles and taps twice, too.',[['Back',inspectShip],leave]);
  }]);
  const a=shieldCourse.state(),b=engineCourse.state();
  const w=weaponsCourse.state();
@@ -32776,12 +32808,12 @@ function inspectVent(){
    ['Try to open it',()=>say('The bolt is tight. You can’t turn it with your fingers.',[leave])],leave]);
 }
 function talkRobot(){
- if(s.armFixed)return say('“Look! I can wave again!”',[
-   ['How does it feel?',()=>say('“Much better! I can bend my arm now.”')],leave]);
- say('The robot beeps. “Hello! My arm won’t lift.”',[
-   ['Look at the arm',()=>say('The arm hangs down. A bolt sticks out at the top.',[
-     ['Can you move?',()=>say('“I can roll. I can’t wave.”')],leave])],
-   ['What happened to your arm?',()=>say('“I waved at every ship today. Then my arm went clunk!”')],leave]);
+ facing();
+ if(s.armFixed)return talkOn('“Look! I can wave again!”',[['How does it feel?','“Much better! I can bend my arm now.”']],say,[leave]);
+ talkOn('The robot beeps. “Hello! My arm won’t lift.”',done=>[
+   ['Look at the arm','The arm hangs down. A bolt sticks out at the top.'],
+   ...(done.has('Look at the arm')?[['Can you move?','“I can roll. I can’t wave.”']]:[]),
+   ['What happened to your arm?','“I waved at every ship today. Then my arm went clunk!”']],say,[leave]);
 }
 function workshopAction(id){
  const action={wing:wingDoor,dockvent:inspectVent,robot:talkRobot}[id];
@@ -32796,14 +32828,14 @@ function workshopAction(id){
    if(tool!=='wrench'||id==='wing')return use(tool,id);
    if(!held(tool))return idle();
    if(id==='robot'){
-     if(s.armFixed)return say('The bolt is tight. The robot waves.');
+     if(s.armFixed){facing();return say('The bolt is tight. The robot waves.',mayAsk(talkRobot))}
      s.armFixed=true;save();recordFind('bot');
      const a=host.world.state;
      // Start an empty trail right here. Replaying footsteps from before the
      // repair would drag the robot back towards the door.
      host.engine.place(a.room,a.x,a.y,a.face);
      a.robotAwake=true;host.store();
-     say('You tighten the bolt. The robot lifts its arm. “Thanks! I’ll come with you.”');
+     say('You tighten the bolt. The robot lifts its arm. “Thanks! I’ll come with you.”',[['Let’s go!',idle]]);
      awardOnce(repairReason);
      return;
    }
@@ -33794,8 +33826,8 @@ function inspectStars(){
    'Leo says, “'+(s.pipIdea?idea:'Pip needs to know if the engine stays cool near stars. Each star adds heat.')+' Let’s fly five practice flights. Stay at 40 heat points or less.”';
  say(message,[...options,['Ask Leo',()=>{
    // Leave the paper-story button wrapper idle while Leo uses the reading card.
-   idle();pipFlight(()=>present(launch),true);
- }],leave]);
+   const who=parting.facing;idle();parting.facing=who;facing();pipFlight(()=>present(launch),true);
+ }],...(parting.facing?.person?[['Back',talkToLeo]]:[]),leave]);
 }
 
 // A practice plan cannot spend real fuel or launch the real ship.
@@ -33838,7 +33870,7 @@ function visitSal(crew,answers){
  const back=[['Ask Sal again',ask],leave];
  const reply=text=>()=>salSays('“'+text+'”',back);
  function ask(){
-   if(jarAwake()&&!S.cards.some(c=>c.why===jarCard))return salSays('Sal says, “You did it! YOU DID IT! I carried that jar all the way from another planet, and it was full of alien life! Wait until Earth hears about this! Here, you earned it!”',[['Thank you!',()=>awardOnce(jarCard)]]);
+   if(jarAwake()&&!S.cards.some(c=>c.why===jarCard))return salSays('Sal says, “You did it! YOU DID IT! I carried that jar all the way from another planet, and it was full of alien life! Wait until Earth hears about this! Here, you earned it!”',[['Thank you!',()=>{awardOnce(jarCard);salAgain()}],leave]);
    if(routeThanks())return thankForRoute();
    const a=navigationCourse.state();
    if(navigationCourse.count()!==3)return routesOpen()&&!s.routesAsked?offerRoutes(true):questions();
@@ -33858,7 +33890,7 @@ function visitSal(crew,answers){
      [w===null?'Where do I start?':'Where’s my plan?',reply('Tap the fuel gauge just right of the back door. The little lights show how many routes you’ve checked.')],
      ['Why test three routes?',reply('The moons are different distances away. Some pumps give more fuel than others. Test each route so we can compare what’s left.')],
      ['What if I run out?',reply('These are practice flights. If you can’t reach the next stop, work out how much more you need. Each route starts with a full tank.')],
-     ['About the island',()=>salSays('Sal says, '+crew.question,[...answers.map(([q,a])=>[q,()=>salSays(typeof a==='function'?a():a,back)]),...back])]
+     ['About the island',()=>talkOn('Sal says, '+crew.question,answers,salSays,back)]
    ];
    if(routesOpen())asks.push(['The two extra routes',()=>offerRoutes()]);
    const [cargo,scout,start,routes,out,island,extra]=asks,plan=extra||start;
@@ -33905,17 +33937,20 @@ function openExtraRoutes(){
  openFuel(fuelPlan);
 }
 function offerRoutes(first=false){
- s.routesAsked=true;save();
+ s.routesAsked=true;save();facing();
  salSays('Sal says, “'+(first?'Thank you, Cadet! ':'')+
    (fuelPlan.more?'You started checking our two other routes. Do you want to keep going? You don’t have to!':
      (first?'We’re also':'We’re')+' thinking about two other routes. Do you want to help us check if they’re safe? You don’t have to!')+'”',[
    ['Yes, I’ll help',()=>present(openExtraRoutes)],
-   ['No, thanks',()=>salSays('“That’s fine! They’ll be on the fuel gauge if you change your mind.”',[['Leave',()=>{}]])]]);
+   ['No, thanks',()=>salSays('“That’s fine! They’ll be on the fuel gauge if you change your mind.”',mayAsk(()=>talk(cast.nav)))]]);
 }
 function thankForRoute(){
+ facing();
  salSays('Sal says, “Your '+GMQFuel.names[fuelPlan.best]+' route is better than any of ours! That’s the one we’ll use. Thank you, Cadet. Here, this is for you!”',
-   [['Thank you!',()=>awardOnce(routeCard,'rare')]]);
+   [['Thank you!',()=>{awardOnce(routeCard,'rare');salAgain()}],['Leave',()=>{}]]);
 }
+// Sal has more to say after the card, once the child has put it away.
+const salAgain=()=>whenCalm(()=>talk(cast.nav),1200);
 function inspectFuel(){
  const d=fuelPlan,done=d.winner!==null,started=d.active!==null||d.flights.some(f=>f.attempts.length);
  const msg=done?'Fuel Calculation passed! '+fuelReport()+(routesOpen()?' You can check two more routes for Sal if you want to.':''):
@@ -33974,7 +34009,7 @@ function askBeaAboutSignal(){
  const line=GMQSignal.remaining(d)?
    '“Our little drone Scout sent us a photo every month. You can see the last one on the flight map in Navigation Bay. I keep hoping another one will come.”':
    '“You found the star in Galaxy Patternox! I’ll keep listening for Scout until you can go and look.”';
- say(line,[['Back',bea],leave]);
+ say(line,[['Back',beaAgain],leave]);
 }
 
 // A separate trial. Legacy powerBench work is never converted into robot answers.
@@ -35362,6 +35397,7 @@ function announceAward(){
  // A recovered notice may already be in the reading history. Show it even on that return path.
  if(READ.on)READFORCE=true;
  const speak=nav||power?salSays:tSay;
+ parting.facing=null;
  speak(part+' · '+n+' of 3 tasks complete. '+news);
  if(nav&&READ.open){
    const latest=S.kisNavigation.latest;
@@ -35399,14 +35435,12 @@ function raeRequest(){
  return rescueStarted()?'“Both ships here are safe. The Firefly still needs you! You can finish that repair on Jo’s monitor in the Arrival Dock.”':
     '“You helped both crews here! A pilot just called Jo. Go through the door on the right and ask her about the Firefly.”';
 }
-const aboutShields=()=>tSay('“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”');
+const aboutShields='“Those are four kinds of shields. Tap the pictures on the left to compare them before you choose.”';
 function helpRae(){
- const replies=[];
- if(!S.done.battle)replies.push(['The little ship',()=>tSay('“See the rocks on the left screen? The pilot can see them coming. Can you get the shield ready in time?”')]);
- if(!S.done.grid)replies.push(['The mechanic',()=>tSay('“See those blue lights on the right? Each one powers part of the shield. Tap that screen to talk to the mechanic.”')]);
- replies.push(...tessAsk('shield',chat),['What are those pictures?',aboutShields],
-   ['Leave',()=>{}]);
- tSay('Coach Rae says, '+raeRequest(),replies);
+ talkOn('Coach Rae says, '+raeRequest(),()=>[
+   ...(S.done.battle?[]:[['The little ship','“See the rocks on the left screen? The pilot can see them coming. Can you get the shield ready in time?”']]),
+   ...(S.done.grid?[]:[['The mechanic','“See those blue lights on the right? Each one powers part of the shield. Tap that screen to talk to the mechanic.”']]),
+   ...tessAsk('shield'),['What are those pictures?',aboutShields]]);
 }
 function showSam(item){
  selected=null;
@@ -35419,24 +35453,20 @@ function showSam(item){
    ball:'Sam eyes the ball. “Last time I bounced one in here, it landed in a pilot’s lunch.”',
    pencil:'“I wore out my last pencil drawing spaceships,” says Sam. “Mostly the eraser.”'
  };
- tSay(answers[item]||'Sam shakes his head. “You hang on to that.”');
+ tSay(answers[item]||'Sam shakes his head. “You hang on to that.”',mayAsk(()=>talk(cast.dock)));
 }
 
 function visitRae(){
  const a=shieldCourse.state();
  if(a.added){
    const news='“Your '+PVER.Shield[a.choice.i][0]+' is on your ship. Now you can test it at the dock!”';
-   if(a.choice.how==='draw')tSay(news,[
-     ['Watch again',()=>offerPart(shieldCourse,coachPortrait(),shieldReport,true)],
-     ...tessAsk('shield',chat),['Leave',()=>{}]
-   ]);
-   else tSay(news,[...tessAsk('shield',chat),['Leave',()=>{}]]);
+   talkOn(news,()=>[...(a.choice.how==='draw'?[['Watch again',()=>{offerPart(shieldCourse,coachPortrait(),shieldReport,true)}]]:[]),...tessAsk('shield')]);
    return;
  }
  if(shieldCourse.count()===3){
    const choose=()=>offerPart(shieldCourse,coachPortrait(),shieldReport);
-   if(a.choice)return choose();
-   return tSay('Coach Rae says, “Three out of three! You saved the Firefly, stopped those rocks and kept the mechanic’s shield on. I’m so proud of you! Choose your own shield!”',[['Choose my shield',choose,true],['What are those pictures?',aboutShields],['Leave',()=>{}]]);
+   if(a.choice)return talkOn('Coach Rae says, “'+shieldReport()+'”',()=>[['See my shield',()=>{choose()},true],...tessAsk('shield')]);
+   return talkOn('Coach Rae says, “Three out of three! You saved the Firefly, stopped those rocks and kept the mechanic’s shield on. I’m so proud of you! Choose your own shield!”',()=>[['Choose my shield',()=>{choose()},true],['What are those pictures?',aboutShields],...tessAsk('shield')]);
  }
  helpRae();
 }
@@ -35486,6 +35516,7 @@ function flightHome(){
    (heat===40?'Right on the limit!':'You stayed below 40!');
 }
 function pipFlight(back,atMap=false){
+ const leo=()=>present(talkToLeo);
  const line=(text,options)=>atMap?tSay('Leo says, “'+text+'”',[...options,['Leave',()=>{}]]):pipLine(text,options);
  const ready=S.done.core&&S.done.species;
  const replay=S.done.starmap;
@@ -35512,12 +35543,12 @@ function pipFlight(back,atMap=false){
  function remember(idea){
    s.pipIdea=idea;save();
    line((idea==='sum'?(atMap?'You work out the heat. I’ll watch the gauge as we fly.':'You work out the heat. Leo will watch the gauge as you fly.'):'You watch the gauge. First, predict how high it will go.')+' Let’s see if they match!',[
-     go,['What’s the limit?',gauge],...(atMap?[]:[['Talk about something else',back]])]);
+     go,['What’s the limit?',gauge],['Talk about something else',atMap?leo:back]]);
  }
  if(resumed){
    const at=current.log.length,next=at===4?'Now find a safe path home.':'Let’s try the flight to the '+GMQRoutes.portName(current,at).toLowerCase()+'.';
    return line(current.log.length?(atMap?'I saved your flight log. ':'Leo saved your flight log. ')+next:'Your practice flight is still on the Star Map. '+(atMap?'Want to try it together?':'Leo can help you finish it.'),[
-     ['Remind me about the heat.',gauge],[atMap?'Did Pip ever get stuck?':'Did you ever get stuck?',mistake],go,...(atMap?[]:[['Back',back]])]);
+     ['Remind me about the heat.',gauge],[atMap?'Did Pip ever get stuck?':'Did you ever get stuck?',mistake],go,['Back',atMap?leo:back]]);
  }
  const opener=atMap?'Let’s try five flights on this screen. Near stars the engine heats up. Think the pipes can handle it?':replay?'Want to fly the Star Map again? Picture us flying close to a star. What happens to the engine?':
    ready?'The pipes are cool here. Let’s try five practice flights on the Star Map. Can the pipes handle the heat near stars?':
@@ -35529,7 +35560,7 @@ function pipFlight(back,atMap=false){
    ['It might get too hot.',()=>line(atMap?'That’s what worries Pip. Let’s test five flights on the Star Map. Which stars should we watch?':'That’s what worries me. Test five flights on the Star Map with Leo. Which stars should you watch?',[
      ['The big blue ones?',()=>plan('Good eye! One blue giant adds 25 points. Above 40 we’re in trouble.')],
      ['Do they all add heat?',stars],go])],
-   go,...(atMap?[]:[['Ask about something else',back]])]);
+   go,['Ask about something else',atMap?leo:back]]);
 }
 // The cadet's ship is the first one Pip ever fixed. The question comes once the cadet has looked at his photo.
 // He doesn't bring it up again in the same visit, and the question goes once every part of the story has been told.
@@ -35759,7 +35790,7 @@ function visitPipLocker(answers,errand=false){
      ['Give Pip the key card',givePipPass],...myShip,training
    ]);
  }
- const why=['Why do you need it?',()=>pipLine('It opens my tool cupboard. I need my tools, but I can’t leave the engines.',[training])];
+ const why=['Why do you need it?',()=>pipLine('It opens my tool cupboard. I need my tools, but I can’t leave the engines.',[...myShip,training])];
  if(s.open)return pipLine('You’ve already opened my moon locker! My key card is still on the shelf at the Arrival Dock. Can you bring it to me?',[why,...myShip,training]);
  if(note){
    const hello=photo?'You found my note and the photo!':'Hey, you found my note!';
@@ -35769,7 +35800,7 @@ function visitPipLocker(answers,errand=false){
  const ask=greet=>pipLine(greet?'You found my old photo! I need my key card for the tool cupboard. Can you get it from the moon locker at the Arrival Dock?':
    'I have to watch the engines. My key card for the tool cupboard is in the moon locker at the Arrival Dock. Can you get it for me?',[
    ['What’s the code?',()=>pipLine('I always forget! I wrote myself a reminder at lunch. I left it in the Dining Hall.',[
-      ['Which locker?',()=>ask(false)],training
+      ['Which locker?',()=>ask(false)],...myShip,training
    ])],...myShip,training
  ]);
  ask(photo);
@@ -35783,7 +35814,7 @@ function givePipPass(){
  refresh();
  const gift=s.taken.magnet?'You can keep the magnet, Cadet.':'You can keep the magnet in my locker, Cadet.';
  const thanks=s.pipAsked?'You found it!':'You found my key card before I even asked!';
- tSay('Pip says, “'+thanks+' Now I can get my tools. '+gift+' And here’s a battle card for helping me!”');
+ tSay('Pip says, “'+thanks+' Now I can get my tools. '+gift+' And here’s a battle card for helping me!”',mouth()==='engine'?mayAsk(()=>talk(cast.engine)):[['Leave',()=>{}]]);
  awardOnce(pipReason);
 }
 function takeFromShelf(pass,mag){
@@ -37703,46 +37734,54 @@ function sneeze(line){
  tSay((line?line+' ':'')+'AAAA-CHOO! The pot falls off. CLANG! “Oh, bother,” says the trophy. It’s a girl!',[['“You’re not a trophy!”',firstTalk,true]]);
 }
 const shipKnown=()=>S.ship?'You’re the pilot of '+S.ship+'!':'You’re the pilot of the ship with no name!';
-// Each answer keeps the other questions, so the child can ask them all.
+// The questions from the first meeting. Each one stays until it has been asked, and any left over can be asked later.
+const FIRST=[
+ {id:'shy',q:'Why didn’t you give me the key?',a:'“I wanted to! But I’m shy with new people. So I hid in here and practised being a trophy instead.”',key:true,club:true},
+ {id:'inside',q:'Did you go inside my ship?',a:'“No! It’s YOUR ship. I looked through the glass. There’s a big red button in there. I looked at it a LOT.”',key:true},
+ {id:'trophy',q:'Why were you a trophy?',a:'“I heard the door, so I froze! I can stand still for nine whole minutes. Then my nose itches.”'},
+ {id:'ship',q:'How do you know my ship?',a:()=>'“I can see it from—” Tess puts both hands over her mouth. “Nothing. Never mind.'+(held('wings')?'':' Look! A key!')+'”'},
+ {id:'locked',q:'This room was locked!',a:'“I know. Isn’t it good? Nobody comes in. Apart from you.”',club:true}
+];
+for(const t of FIRST)t.when=()=>!!tess.left?.includes(t.id)&&(!t.club||mouth()==='club')&&!(t.id==='inside'&&tess.invited);
+function firstAsks(key,next){
+ return FIRST.filter(t=>(key||!t.key)&&!wasAsked(t)).slice(0,3).map(t=>[t.q,()=>{tess.asked.push(t.id);save();next(said(t.a))}]);
+}
 function firstTalk(){
  tess.hello=true;save();
  const who={monster:'“Wait. Are you the MONSTER?” She looks very pleased. ',nobody:'“Oh! You’re Nobody! I’ve heard so much about you.” ',pilot:'“You’re the one who knocked!” '}[tess.who]||'';
- const twin=myCadet()===6?' Hey! You’ve got my hair!':'',done=new Set();
- const asks=[
-   ['Why were you a trophy?','“I heard the door, so I froze! I can stand still for nine whole minutes. Then my nose itches.”'],
-   ['How do you know my ship?','“I can see it from—” Tess puts both hands over her mouth. “Nothing. Never mind. Look! A key!”'],
-   ['This room was locked!','“I know. Isn’t it good? Nobody comes in. Apart from you.”']
- ];
- const next=line=>tSay(line,[...asks.filter(([q])=>!done.has(q)).map(([q,a])=>[q,()=>{done.add(q);next(a)}]),['What’s that on your finger?',keyTalk,done.size>0]]);
+ const twin=myCadet()===6?' Hey! You’ve got my hair!':'';
+ facePart({person:true});
+ const next=line=>{const asks=firstAsks(false,next);tSay(line,[...asks,['What’s that on your finger?',()=>keyTalk(),asks.length<3],['Leave',()=>{}]])};
  next(who+'“I’m Tess! '+shipKnown()+twin+'”');
 }
-function keyTalk(){
- const done=new Set();
- const asks=[
-   ['Why didn’t you give it to me?','“I wanted to! But I’m shy with new people. So I hid in here and practised being a trophy instead.”'],
-   ['Did you go inside?','“No! It’s YOUR ship. I looked through the glass. There’s a big red button in there. I looked at it a LOT.”']
- ];
- const next=line=>tSay(line,[...asks.filter(([q])=>!done.has(q)).map(([q,a])=>[q,()=>{done.add(q);next(a)}]),['Take the key',takeKey,true]]);
- next('A little key with wings spins round her finger. “It was stuck in your ship’s door! So I locked up and kept it safe.”');
+function keyTalk(line=''){
+ const next=line=>tSay(line,[...firstAsks(true,next),['Take the key',takeKey,true],['Leave',()=>{}]]);
+ next(line||'A little key with wings spins round her finger. “It was stuck in your ship’s door! So I locked up and kept it safe.”');
 }
 function takeKey(){
  if(!held('wings')&&!world.take('tess_key'))return;
+ tess.left=FIRST.filter(t=>!wasAsked(t)).map(t=>t.id);
  save();show();drawBag();chime();
  tSay('You put the cockpit key in your bag. It’s still warm. “I’ll race you to your ship!” says Tess.',[
    ['Ready, steady, GO!',()=>{
      tess.at='dock';tess.due=true;tess.gone=true;tess.raced=false;save();
      host.engine.setMates([]);clunk();
-     tSay('You look at the door. It hasn’t moved. When you turn round, Tess has gone.');
+     parting.facing=null;sayCard('You look at the door. It hasn’t moved. When you turn round, Tess has gone.');
      setTimeout(()=>{tess.gone=false;save()},50);
    },true],
    ['Wait! I’ve got questions.',()=>tessHome('“Ask me anything! Well, nearly anything.”')]]);
 }
-function raceTalk(line='Tess is leaning on your ship. There’s a cobweb on her helmet. “What took you so long?”',done=[]){
+// After the race. She waits by the ship, so these can still be asked there until it's open.
+const RACE=[
+ {id:'beat',q:'How did you beat me?',a:'“I can’t tell you. It’s a secret. It’s a very DUSTY secret.”'},
+ {id:'comein',q:'Do you want to come inside?',a:'“You go first. It’s your ship.” She whispers, “Tell me if the seats bounce.”'}
+];
+for(const t of RACE)t.when=()=>mouth()==='dock'&&!mine.open;
+function raceTalk(line='Tess is leaning on your ship. There’s a cobweb on her helmet. “What took you so long?”',clue=false){
  facePart({person:true});
- const asks=[['How did you beat me?','“I can’t tell you. It’s a secret. It’s a very DUSTY secret.”'],['Give me a clue!',CLUE],
-   ['Do you want to come inside?','“You go first. It’s your ship.” She whispers, “Tell me if the seats bounce.”']]
-   .filter(([q])=>!done.includes(q)&&(q!=='Give me a clue!'||done.includes('How did you beat me?')));
- tSay(line,[...asks.map(([q,a])=>[q,()=>raceTalk(a,[...done,q])]),...(mine.open?[]:[['Open my ship!',openShip,true]]),['Leave',()=>{}]]);
+ const asks=RACE.filter(t=>!wasAsked(t)).map(t=>[t.q,()=>{tess.asked.push(t.id);save();raceTalk(t.a,clue)}]);
+ if(wasAsked(RACE[0])&&!clue)asks.unshift(['Give me a clue!',()=>raceTalk(CLUE,true)]);
+ tSay(line,[...asks,...(mine.open?[]:[['Open my ship!',openShip,true]]),['Leave',()=>{}]]);
 }
 const CLUE='“I never touch the door. Ask the trophy that’s good at keeping secrets.”';
 
@@ -37756,7 +37795,7 @@ const TALK=[
    {id:'one',q:'What’s wrong with one?',a:'“Nothing happens at one. Say it. One. See?”'}]},
  {id:'way',q:'How do you get in and out?',a:()=>tess.wall?'“You found it! Did you look in all three holes? '+(knows.sal()?'Sal sings when nobody’s looking. Sal is REALLY loud.”':'There’s a pilot who sings into a pencil. REALLY loudly.”'):CLUE,stays:()=>!tess.wall,then:[
    {id:'made',q:'Who made the tunnel?',when:()=>tess.wall,a:'“I don’t know! It was here before me. So was the cushion.”'}]},
- {id:'hide',q:'Why do you hide in here?',a:'“I’ve been here nineteen days. On day one I practised saying hello. By the time I was ready, it was day four. Then it felt too late.”',then:[
+ {id:'hide',q:()=>mouth()==='club'?'Why do you hide in here?':'Why do you hide in the Trophy Room?',a:'“I’ve been here nineteen days. On day one I practised saying hello. By the time I was ready, it was day four. Then it felt too late.”',then:[
    {id:'hello',q:'You said hello to me.',a:'“No, I sneezed at you. That’s different. It’s much easier.”'},
    {id:'late',q:'It’s not too late!',a:()=>knows.lou()?'“That’s what Lou said. Lou was wearing one boot. So maybe it’s fine not to be ready.”':'“What if I say it wrong?” She tries it. “Hello. HELLO! Hell-O.” She thinks. “No, you’re right. It’s quite easy.”'}]},
  {id:'pot',q:()=>knows.bea()?'Is that Bea’s pot?':'Why did you wear a pot?',a:()=>(knows.bea()?'“I’m testing it.':'“I borrowed it from Bea. She’s the cook. She makes soup in the Dining Hall. I’m testing it.')+' So far it’s good for rain, soup and asteroids.”',then:[
@@ -37788,13 +37827,13 @@ function tessHome(line=''){
  if(!tess.met)return;
  facePart({person:true});
  if(!held('wings')&&!world.items.wings)return;
- if(!held('wings'))return tess.hello?keyTalk():firstTalk();
+ if(!held('wings'))return tess.hello?keyTalk(line):firstTalk();
  const room=mouth(),aboard=aboardShip(),since=tess.since;
  const together={cabin:['Sit down with me!',sitDown,true],kitchen:['Make a snack with me!',()=>makeSnack(true),true],bed:['Pillow fight!',pillowFight,true]}[room]||
    (mine.open&&mine.visits?['Come aboard my ship!',inviteTess,true]:null);
  const first=[...(together?[together]:[]),['Let’s play statues!',playStatues]],last=[['Leave',()=>{}]];
  // Milo stays near the top once the child has heard of him. The rest are one step away.
- const [about,secret]=MORE,left=stillToAsk(TALK),topics=[...left.slice(0,1),...(about.when()?[about]:[]),...left.slice(1),secret],room4=5-first.length-last.length;
+ const [about,secret]=MORE,left=stillToAsk([...FIRST,...RACE,...TALK]),topics=[...left.slice(0,1),...(about.when()?[about]:[]),...left.slice(1),secret],room4=5-first.length-last.length;
  const shown=topics.length>room4?[...topics.slice(0,room4-1).map(askRow),['More questions',()=>moreTopics(topics.slice(room4-1))]]:topics.map(askRow);
  if(!line)line=!since?round('still',['“Yes? I’m still here.”','“I was just thinking about toast.”','“Boo. Sorry. I’ve been saving that.”']):
    room==='cabin'?round('aboard',['“Does it always smell like toast in here?”','“I’m not touching anything. I’m only touching this one thing.”','“If I press nothing, can I stay for ever?”']):
@@ -37816,7 +37855,7 @@ function inviteTess(){
  if(mouth()==='dock')host.engine.setMates([]),startShift('dock');
  else host.engine.setMates([]);
  tess.gone=false;save();
- tSay(tess.invited===1?'“Me? In a REAL one?” Tess looks at her boots. Then she grins. “Last one there is a mop!” And she’s gone.':'“Last one there is a mop!” Tess has gone before you can answer.');
+ parting.facing=null;sayCard(tess.invited===1?'“Me? In a REAL one?” Tess looks at her boots. Then she grins. “Last one there is a mop!” And she’s gone.':'“Last one there is a mop!” Tess has gone before you can answer.');
 }
 function tessGift(k){
  tessHome({wings:'“No, you keep it! I’d only lock somebody in.”',
@@ -38370,8 +38409,8 @@ function seatOptions(which){
 }
 function wakeLou(){
  tSay('“I’M AWAKE!” Lou sits up. “Oh! Is this YOUR ship? The door was open. It looked so comfy.”',[
-   ['You can stay!',()=>tSay('“Really? I’ll be your co-pilot! I’m very good at one bit. It’s the snoring.” Lou is asleep again already.')],
-   ['That’s my friend’s seat.',()=>{mine.lou='';save();refresh();tSay('“Good seat. Nine out of ten.” Lou yawns and wanders off to find breakfast.')}]]);
+   ['You can stay!',()=>sayCard('“Really? I’ll be your co-pilot! I’m very good at one bit. It’s the snoring.” Lou is asleep again already.')],
+   ['That’s my friend’s seat.',()=>{mine.lou='';save();refresh();sayCard('“Good seat. Nine out of ten.” Lou yawns and wanders off to find breakfast.')}]]);
 }
 function surpriseOptions(){
  const kind=mine.left,done=()=>{mine.left='';save();refresh()};
@@ -38833,11 +38872,12 @@ function pillowFight(){
  const go=(key,list)=>()=>{
    n++;tone(260,120,.12,'triangle',.1);feathers();
    const line=round(key,list);
-   if(n>3){n=0;mine.feathers=true;save();return tSay(line+' “TRUCE!” shouts Tess. She has a feather up her nose.',[['Never! Again!',next(''),true],['Truce',()=>tSay('“Same time tomorrow?” says Tess. She shakes her helmet. More feathers fall out.')]])}
+   if(n>3){n=0;mine.feathers=true;save();return tSay(line+' “TRUCE!” shouts Tess. She has a feather up her nose.',[['Never! Again!',start,true],['Truce',()=>tessHome('“Same time tomorrow?” says Tess. She shakes her helmet. More feathers fall out.')]])}
    next(line)();
  };
- const next=line=>()=>tSay(line,[['WHACK!',go('whack',['FLUMP! Right in the helmet! “Mmmf!” says Tess.','FLUMP! Tess spins round twice.','You miss. You hit the bed. The bed doesn’t mind.','FLUMP! “That tickles!” says Tess.']),true],['Duck!',go('ducks',['A pillow goes over your head. It hits the lamp.','You duck. So does Tess. Nobody throws anything.','You duck too late. FLUMP!'])],['Hide under the blanket',go('hides',['“Where did you go?” says Tess. “Oh. That lump’s giggling.”','It’s dark. It’s quiet. FLUMP!','You hide. A tiny voice says, “This one’s taken.”'])],['Stop',()=>tSay('“I was winning,” says Tess. “I think.”')]]);
- next('Tess picks up a pillow. She’s smiling. That’s not a good sign.')();
+ const next=line=>()=>tSay(line,[['WHACK!',go('whack',['FLUMP! Right in the helmet! “Mmmf!” says Tess.','FLUMP! Tess spins round twice.','You miss. You hit the bed. The bed doesn’t mind.','FLUMP! “That tickles!” says Tess.']),true],['Duck!',go('ducks',['A pillow goes over your head. It hits the lamp.','You duck. So does Tess. Nobody throws anything.','You duck too late. FLUMP!'])],['Hide under the blanket',go('hides',['“Where did you go?” says Tess. “Oh. That lump’s giggling.”','It’s dark. It’s quiet. FLUMP!','You hide. A tiny voice says, “This one’s taken.”'])],['Stop',()=>tessHome('“I was winning,” says Tess. “I think.”')]]);
+ const start=next('Tess picks up a pillow. She’s smiling. That’s not a good sign.');
+ start();
 }
 function feathers(){
  if(noMotion())return;
@@ -39049,7 +39089,7 @@ const someoneHere=()=>tessHere()||room().spots.some(p=>FRIENDS[p.id])||host.engi
 const CANT='That didn’t work here.';
 // Words about the chosen thing always come on a card, even if the child has read them before.
 const sayCard=text=>{tSay(text);if(!READ.open)readShow(text);return true};
-const noThanks=()=>{clearPick();return sayCard('“No thanks. You keep it.”')};
+const noThanks=again=>{clearPick();facing();tSay('“No thanks. You keep it.”',mayAsk(again));return true};
 const askWho=()=>sayCard(someoneHere()?'Tap the person you want to give it to.':'There’s no one here. Find someone to give it to.');
 function aimBar(words,cancel){
  const aim=window.document.getElementById('aim');
@@ -39059,7 +39099,7 @@ function aimBar(words,cancel){
 const aimWords=(k,verb)=>(verb==='give'?'Give ':'Use ')+the(k)+' · '+(verb!=='give'?'Tap a person or thing':someoneHere()?'Tap a person':'Find a person');
 // Old words are about something else. Clear them, so the next answer is easy to see.
 const freshWords=()=>{lines.length=0;drawLog()};
-function begin(k,verb){freshWords();aimTool(k,verb)}
+function begin(k,verb){parting.facing=null;freshWords();aimTool(k,verb)}
 
 // Afterwards the yellow bar says who has the thing, always in the same place.
 let telling=0;
@@ -39134,7 +39174,7 @@ const passing=p=>p.exit&&!(shut(p)&&(doing!=='give'||p.id==='dock_tunnel'));
 function carried(p){
  const k=selected;
  if(!k||pairs(k,p.id))return null;
- if(FRIENDS[p.id])return noThanks();
+ if(FRIENDS[p.id])return noThanks(()=>connection.meet(p));
  if(passing(p)){clearPick();return null}
  if(doing==='give')return askWho();
  if(findProps[p.id]||OWN.includes(p.id))return null;
@@ -39148,7 +39188,7 @@ function interactWith(p){
  return done;
 }
 function robotTap(){
- const k=selected,done=k&&doing==='give'&&!pairs(k,'robot')?noThanks():workshopAction('robot');
+ const k=selected,done=k&&!pairs(k,'robot')?noThanks(()=>workshopAction('robot')):workshopAction('robot');
  if(k&&!selected)tellWhere(k,'The robot');
  return done;
 }
@@ -39313,7 +39353,7 @@ const connection={
  hidden(id){return !!gates[id]&&!s.seen.includes(id.split('_')[1])},
  paused(){return passDialog.open||modal.open||exhibitOpen()||coachOpen()},
  arrive(rid){
-   permit=null;selected=null;
+   permit=null;selected=null;parting.facing=null;
    // Close the previous room’s caption without interrupting a reading card
    // or discarding a message that has another page.
    if(roomArt.sizes && !READ.open && !SAYQ.length){
