@@ -41,7 +41,7 @@ So the reasons behind them still matter: maths should not be easy to skip, and b
 
 | | What changes | Cost |
 |---|---|---|
-| **A. Flying is free. The rocks become a place you choose to go** (my pick) | Tap and fly. Fly into the rocks when you want a card, credit or a battle. `practice` already does this, but only by typing or from Actions. | Small. Some children will fly past the maths, though each world has its own. |
+| **A. Flying is free. The rocks become a place you choose to go** (my pick) | Tap and fly. Fly into the rocks when you want a card, credit or a battle. `practice` already does this, but only by typing it, or from Actions at Galaxy Numerix. | Small. Some children will fly past the maths, though each world has its own. |
 | **B. Only the first trip to each galaxy** | Four belts in all, then free. | Small. The first trip still feels like a toll. |
 | **C. A real pilot's decision instead** | For example, a route with enough fuel. | Bigger. It's a new maths task, so Marc has to play and approve it. |
 
@@ -53,7 +53,6 @@ Tell Marc about these. **Don't fix them until he says so.**
 
 - After lift-off the game drops from the painted full-screen station to the old look: a typing box, a side desk and a “Mission report” table listing the maths and the corrections.
 - The Bag says “Empty”, though the child packed things at KIS.
-- “Through the asteroid belt…” is still in the way after landing on Voltara.
 - On 11 December he asked to zoom into each galaxy and tap a planet, with the ship getting smaller as it flies in. No answer to the plan is on record. Search `INFO_FROM_MARC.md` for “zoom into each galaxy”.
 
 **Not checked:** a phone, a real iPad, and whether every other world opens from the children's link and lets a child get home. Check the worlds before you open the gate. Children will go straight there.
