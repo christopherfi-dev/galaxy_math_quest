@@ -4,6 +4,8 @@ For the thread that takes over what happens after lift-off. Written by the Condu
 
 ## Now · 31 December
 
+**Paused by Marc on 31 December. The full account, with what is still wrong, is in [REVIEW.md](REVIEW.md). Change nothing until he says so.**
+
 **In a private copy, waiting for Marc. The children's link is unchanged.** Made with [private/make.py](private/make.py). It has two starts: a finished ship, and a child already in space under the old rule.
 
 Marc chose **A, “for now”**: flying is free, and the rocks are a place to choose. He also asked for planets inside each galaxy, a repair of “getting a leaving places”, a look at Voltara, and a way from KIS to Tally Station.
@@ -18,7 +20,9 @@ Marc chose **A, “for now”**: flying is free, and the rocks are a place to ch
 | Voltara | Signs and things answer where you touch them. Pick the fruit and give it to the Gumblefish by touch. The river is no longer covered. | [space.py](../revision/space.py), `vHand` |
 | The other worlds' paintings | Chronosia, Tamber and Tally Station are black screens on the children's link. The game looked in a folder that isn't there. **Release this together with the free choice, never the choice alone.** | [flight.py](../revision/flight.py) |
 
-The planets' own jobs, sums, cards, saves and the battle rules are as they were. Pictures are in [art/](art/): galaxies and interiors are cut from Gemini's `M4.jpg`, the ship is the one from the Dock, and [bake.js](art/bake.js) draws the planets, rocks and a stand-in for Tally Station.
+The planets' own jobs, sums, cards, saves and the battle rules are as they were. Pictures are in [art/](art/): galaxies and interiors are cut from Gemini's `M4.jpg`, the ship is the one from the Dock, and [bake.js](art/bake.js) draws the planets, the rocks, the trade beacon and a stand-in for Tally Station. The child's own painted ship stands on Voltara, Brindaro, Xylophora and the small worlds, instead of a red and white rocket. Chronosia and Tamber show no ship.
+
+**Checked by AI players, not by children, and never on a real iPad.** Two rounds, by touch, at iPad size both ways up and at phone size. Games saved in the children's version were opened in this one, also in the middle of a flight, in the belt and on Voltara: nothing was lost. The repairs are the last part of [space.py](../revision/space.py).
 
 ### Words that changed. Marc hasn't approved them yet
 
@@ -29,7 +33,13 @@ The planets' own jobs, sums, cards, saves and the battle rules are as they were.
 | Belt | An asteroid belt rings every galaxy, all the way round. The only way in is through it. | Fly through the rocks? You don’t have to go in. Pilots fly through the belt to win cards and credits. |
 | Leaving | To leave, type: fly. | Fly away from Voltara? You can come back any time. Everything here will be as you left it. |
 | Zephyron | One planet waits here: Zephyron. It is not built yet. | Thick clouds hide Zephyron. Nobody can land there yet. |
-| Planet lines | (none) | A city without light. · The sun has stopped. · Everything is measured. · A land of squares. · A small, cold moon. · Dark and quiet. |
+| Planet lines | (none) | A city without light. · The sun has stopped. · Everything is measured. · A land of squares. · Its long day is ending. · Dark and quiet. After the child has helped: The city shines again. · The lights are on again. |
+| Leaving Tally Station | Fly away | Fly home to KIS Station · Fly out to space · Stay here |
+| Leaving a cave on Tamber | (none) | Way out |
+| Bag, on a planet | Empty. Find things and take them. | Nothing from here yet. Your things from KIS are safe on your ship. |
+| After the belt | You turn back. · The rocks close in. | You turn back to Galaxy Metrica. · The rocks close in. Your ship is pushed back to Galaxy Metrica. · Through the asteroid belt, in 31 seconds! You come out by Galaxy Metrica. |
+| Small worlds | Planet B | Veta (Planet B) |
+| A place in another galaxy | (it landed somewhere else) | Voltara is in Galaxy Numerix. Fly there first. |
 
 ### Is Voltara's side view right?
 
@@ -41,7 +51,17 @@ The planets' own jobs, sums, cards, saves and the battle rules are as they were.
 - **Battles.** Free flight means fewer forced sums, so children who skip the belt earn fewer battles. The rule itself is unchanged.
 - **Two sums on Voltara have two meanings.** 750 to the nearest hundred, and a fourth river stone that is always exactly halfway.
 - **Zephyron.** The 2023 site puts it in Geometrica. On 1 December he moved it to the measurement galaxy.
-- **Orrindell** was added by AI and has no pictures, so nothing offers it any more. Typing its name still works.
+- **Orrindell** was added by AI and has no pictures, so nothing opens it any more, except the teacher's own switch.
+
+### Seen, and left alone
+
+Older than this work, and mostly his to decide:
+
+- **Voltara:** two stones are blank though the words promise two numbers. The rock moves only for “push”. The zoo, park and pool are drawn as tower blocks.
+- **Belt:** a wrong answer gets “Not that. Try again.” and no help. Touching every number in turn wins cards. Nothing says that a battle was earned.
+- **The worlds:** Chronosia, Tamber and Tally are pictures in a black box, small on a phone. Xylophora and Brindaro look unfinished beside the painted planets.
+- **Bag:** each world has its own. Things from KIS can't be used on a planet.
+- **At KIS (the Conductor's):** the words at the runway window still speak of Voltara. Closing the game during Jo's welcome loses it. Rooms on the station map touch the edge.
 
 ## What Marc said, 31 December
 

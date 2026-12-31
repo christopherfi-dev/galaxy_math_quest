@@ -4,6 +4,8 @@
 
 31 December 2026 · [Planets inside the galaxies, one way out, and Tally from KIS](../leaving/README.md) · Private copy only, waiting for Marc. “I think we do A for now.” “We should be able to fly into the galaxy.” “Getting a leaving places is also messed up. We need to fix that.” “We should be able to access tally station from the KIA station.”
 
+31 December 2026 · [After lift-off is paused for a review](../leaving/REVIEW.md) · Marc: “I don't think I told you to start changing everything”. He asked for a full update and for Codex to look. Tamber and Chronosia have no pictures on the children's link. The one-line repair waits for his yes.
+
 31 December 2026 · [Children choose where to fly](../leaving/README.md) · Private copy only, waiting for Marc. “I don't think they should have to go voltara rigth away.” The other worlds' missing paintings are repaired in it too.
 
 31 December 2026 · [What happens after lift-off gets its own thread](../leaving/README.md) · Marc: “I don't think they should have to go voltara rigth away”, and the sums on every flight are “kind of annoying”. This replaces Voltara first (21 November) and the belt nobody can bypass (28 November). Nothing is changed in the game yet.
