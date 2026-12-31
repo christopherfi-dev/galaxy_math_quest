@@ -6,6 +6,8 @@
 // tess.wall    the secret door is open. It opens from the Trophy Room, or from the Old Store once she isn't there to hold it shut
 // mine.open    the cockpit is unlocked. Everything the child chooses inside is in mine too
 const tess=s.tess??={},mine=s.myShip??={};
+// On 31 December the Target Practice buttons opened this wall by mistake. Close it for anyone who hasn't been behind it or met the trophy.
+if(tess.wall&&!s.seen.includes('club')&&!s.seen.includes('wall'))tess.wall=false;
 const SHIP=['cabin','kitchen','bed'],aboardShip=(room=mouth())=>SHIP.includes(room);
 const chat=(text,...choices)=>tSay(text,[...choices,['Leave',()=>{}]]);
 // Who the child has met. Nobody talks about someone the child doesn't know as if they did.
@@ -394,13 +396,13 @@ function trophyCup(){
    'Take a pencil':again('Every pencil has been chewed. You put it back and wipe your fingers.'),
    'Tilt it':()=>{
      if(tess.wall)return tSay('Clunk. The trophy tilts and springs back. The wall is already open.');
-     openWall();
+     openSecretWall();
      tSay('The trophy tilts over like a handle. CLUNK! Part of the wall swings open!'+(tess.met?'':' “Oh no,” says somebody.'),
        [['Go in',()=>present(()=>goThere('club_wall'))],['Leave',()=>{}]]);
    }
  }];
 }
-function openWall(){tess.wall=true;save();clunk();refresh();namePlaces()}
+function openSecretWall(){tess.wall=true;save();clunk();refresh();namePlaces()}
 function woodenWall(){
  if(tess.wall)return null;
  const again=text=>()=>tryObject({id:'club_wall'},'',text);
@@ -419,7 +421,7 @@ function hooksOptions(){
 }
 function pullHook(){
  if(tess.wall){clunk();return tSay('Click! The hook moves down and springs back. The little door is already open.')}
- if(tess.met){openWall();return tSay('Click! The hook tips down. CLUNK! A little door swings open in the wall!',[['Go in',()=>present(()=>goThere('store_wall'))],['Leave',()=>{}]])}
+ if(tess.met){openSecretWall();return tSay('Click! The hook tips down. CLUNK! A little door swings open in the wall!',[['Go in',()=>present(()=>goThere('store_wall'))],['Leave',()=>{}]])}
  clunk();
  const no=text=>()=>{clunk();chat(text+' The little door bangs shut.',['Pull the hook again',pullHook])};
  chat('Click! A little door opens in the wall, as wide as your thumb. Then it stops. “What’s the password?” says the wall.',

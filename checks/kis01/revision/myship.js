@@ -40,7 +40,7 @@ function patternArt(kind,dark){
 }
 const WOW={cow:'Moo.',spots:'Very spotty. Very smart.',stripes:'It looks faster already.',stars:'Twinkle!',zigzag:'Zig! And also zag.',plain:'Nice and neat.'};
 let seatN=0;
-function seatArt(which){
+function cabinSeat(which){
  const {colour,pattern}={...{colour:which==='mine'?'orange':'blue',pattern:'plain'},...(which==='mine'?mine.seat:mine.seat2)},c=SEATS[colour]||SEATS.orange,id='seat'+(++seatN);
  return board(240,316,'<defs><clipPath id="'+id+'"><path d="M46 214L34 62Q34 16 82 14H158Q206 16 206 62L194 214Z"/></clipPath><linearGradient id="'+id+'g" x2="1"><stop stop-color="#000" stop-opacity=".28"/><stop offset=".28" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>'+
    '<ellipse cx="120" cy="300" rx="104" ry="15" fill="#0a2036" opacity=".38"/><path d="M104 236H136V286H104Z" fill="#7c8a99" stroke="#1d2c44" stroke-width="5"/><path d="M52 292Q120 262 188 292Q120 312 52 292Z" fill="#5a6878" stroke="#1d2c44" stroke-width="5"/>'+
@@ -275,8 +275,8 @@ function drawCabin(place,node,glass){
  // Paint, for changing anything.
  const wet=paint()==='rainbow'?'url(#wet)':PAINTS[paint()];
  place('paintpot',1390,484,104,108,590,board(104,108,'<defs><linearGradient id="wet"><stop stop-color="#ff6b5e"/><stop offset=".35" stop-color="#ffe44d"/><stop offset=".65" stop-color="#58c97a"/><stop offset="1" stop-color="#a07be6"/></linearGradient></defs><ellipse cx="50" cy="100" rx="52" ry="8" fill="#0a2036" opacity=".35"/><path d="M14 40H82V92Q82 100 74 100H22Q14 100 14 92Z" fill="#cfd9e1" stroke="#1d2c44" stroke-width="4"/><ellipse cx="48" cy="40" rx="34" ry="11" fill="'+wet+'" stroke="#1d2c44" stroke-width="4"/><path d="M22 46V66Q22 74 29 74T36 66V50M52 51V60Q52 66 57 66T62 60V50" fill="'+wet+'" stroke="#1d2c44" stroke-width="3"/><path d="M52 38L84 4" stroke="#1d2c44" stroke-width="15" stroke-linecap="round"/><path d="M52 38L84 4" stroke="#d79a5f" stroke-width="8" stroke-linecap="round"/><path d="M44 46L58 32" stroke="'+(wet.startsWith('url')?'#ff6b5e':wet)+'" stroke-width="15"/>'));
- place('seat_mine',640,440,240,316,752,seatArt('mine'));
- place('seat_other',1120,440,240,316,752,seatArt('other'));
+ place('seat_mine',640,440,240,316,752,cabinSeat('mine'));
+ place('seat_other',1120,440,240,316,752,cabinSeat('other'));
  if(mine.lou==='asleep')drawLou(place,tag);
  if(mine.left==='pot')place('surprise',672,410,176,96,753,stamp('A3_2',0,0,100,100,176/96));
  if(['milo','letter'].includes(mine.left))place('surprise',690,800,130,96,860,'<ellipse cx="50" cy="90" rx="48" ry="9" fill="#0a2036" opacity=".35"/><g transform="rotate(-7 50 50)"><rect x="8" y="12" width="84" height="74" fill="#fffdf4" stroke="#4a3a78" stroke-width="3"/>'+(mine.left==='milo'?'<svg x="8" y="12" width="84" height="74" viewBox="0 0 100 100" preserveAspectRatio="none">'+photoArt.milo()+'</svg>':'<path d="M20 32H80M20 48H72M20 64H60" stroke="#8f62d6" stroke-width="5" stroke-linecap="round"/>')+'</g>');

@@ -7,6 +7,7 @@ key, Trophy Room. A child can also finish the station and launch without any of 
 tess.js has Tess, her mystery and the passage. myship.js is the inside of the ship. tess.css is for both.
 The art is temporary: archive/2026-12-30-tess-and-ship/paint.py makes the four rooms from pictures already in the game.
 """
+import re
 from pathlib import Path
 import base64, json
 
@@ -104,4 +105,9 @@ def apply(html: str) -> str:
     patch(" if(choices.length)choices.push(['More questions',()=>say(card&&progress?progress:'“What would you like to know?”',[ship,knock,lesson,['Back',meetJo],leave])]);\n else choices.push(ship,knock,lesson);",
           " const inside=askJoInside();\n if(choices.length)choices.push(['More questions',()=>say(card&&progress?progress:'“What would you like to know?”',[inside,ship,knock,lesson,leave])]);\n else choices.push(inside,ship,knock,lesson);")
     patch("   if(choices.length===4)choices.splice(0,4,", "   if(choices.length>3)choices.splice(0,4,")
+    # Two functions with one name don't cause an error: the later one silently takes over. That broke Target Practice on 31 December.
+    mine = html.index((HERE / "tess.js").read_text()[:400])
+    names = re.findall(r"^function (\w+)\(", html[html.rindex("<script", 0, mine):html.index("</script>", mine)], re.M)
+    twice = {n for n in names if names.count(n) > 1}
+    assert not twice, twice
     return html

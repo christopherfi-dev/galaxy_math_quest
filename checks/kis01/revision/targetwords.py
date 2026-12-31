@@ -19,4 +19,9 @@ def apply(html: str) -> str:
     patch("s.refreshes?'1 wait left':'No waits left'", "s.refreshes?'Lights can change once':'Last chance'")
     patch("     put('note',paused?(s.quick?", "     put('note',!paused&&waited?'Time ran out! If it runs out again, the round ends.':paused?(s.quick?")
     patch("'You waited twice. Try a round without a timer.'", "'Time ran out twice. Try a round without a timer.'")
+    # A round that ran out before a single hit has no hits to look back at. It offers a fresh go instead.
+    patch("function inspectTarget(){\n const phase=s.targetRound?.phase;\n",
+          "function inspectTarget(){\n const phase=s.targetRound?.phase;\n"
+          " if(phase==='over'&&!s.targetRound.hits.length)return say('Time ran out before you hit a light. Nia says, “Have another go!”',[\n"
+          "   ['Try again',()=>{s.targetRound=null;targetHost=null;openWall()},true],leave]);\n")
     return html

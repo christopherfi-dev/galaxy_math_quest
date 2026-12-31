@@ -6,11 +6,12 @@ The script gives each player their own saves. Nothing else in the game changes, 
 The game sits in kis/ because at /Station.html it would skip the opening story.
 """
 import hashlib
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GAME = {"Station.html": "bb9e2bc9be3ac3d8537c1e20c9403e1942932256fc6a70f2056036f7f37551a3",
+GAME = {"Station.html": "7f39a547cb81d5d988a6daa47979a59822f4e57748302cb8740cda8806f2b74b",
         "flight.html": "21ee52fd2b7bd86bba5d06b000a5f015bb0aa2a2fb16cac8fa1e34ea97931105"}
 FIRST = '<meta charset="utf-8">'
 # Also keeps the game from asking another open tab for a save that belongs to someone else.
@@ -23,7 +24,6 @@ const Channel=window.BroadcastChannel;if(Channel)window.BroadcastChannel=class e
 
 out = Path(sys.argv[1])
 (out / "kis").mkdir(parents=True, exist_ok=True)
-(out / "index.html").write_text((HERE / "index.html").read_text(encoding="utf8"), encoding="utf8")
 for name, want in GAME.items():
     raw = (HERE.parent / "revision" / name).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == want, name + " is not the frozen build"
@@ -33,3 +33,8 @@ for name, want in GAME.items():
     assert made.replace(APART, "", 1) == page
     (out / "kis" / name).write_bytes(made.encode("utf8"))
     print(name, len(made.encode("utf8")))
+    if name == "Station.html":  # how much script and style there is, for the loading bar
+        size = sum(len(m[1].encode("utf-16-le")) // 2 for m in re.finditer(r"<(?:script|style)\b[^>]*>(.*?)</(?:script|style)>", made, re.S))
+first = (HERE / "index.html").read_text(encoding="utf8")
+assert first.count("SIZE=/*SIZE*/0") == 1
+(out / "index.html").write_text(first.replace("SIZE=/*SIZE*/0", f"SIZE={size}"), encoding="utf8")
