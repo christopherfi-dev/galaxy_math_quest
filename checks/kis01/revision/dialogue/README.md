@@ -590,7 +590,7 @@ To fly, fit [missing parts] at the Dock.
 
 **Private**
 
-Your ship is ready to fly to Galaxy Numerix.
+Your ship is ready to fly.
 
 The list uses Engine Core, Navigation, Shield, Weapons and Power, omitting fitted parts.
 
@@ -618,13 +618,9 @@ Launch requires all five fitted parts. Map requires a scanned chart.
 
 **Private**
 
-Fly to Galaxy Numerix, then land on Voltara.
-
-**Private**
-
 Choose a galaxy on the space map.
 
-The first version is for the first flight. The second is for a returning pilot. With the timed belt enabled I added the following warning.
+With the timed belt enabled I added the following warning.
 
 **Private**
 

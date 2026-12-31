@@ -66,7 +66,7 @@ function flightDesk(){
  const fitted=batShip();
  const chart=s.scanned?'The desk has read your chart. A star marks a room with more to discover.':'A thin slot runs under the star.';
  const missing=PARTS.filter(p=>!S.pv?.[p]);
- const info=fitted?'Your ship is ready to fly to Galaxy Numerix.':'To fly, fit '+missing.join(', ')+' at the Dock.';
+ const info=fitted?'Your ship is ready to fly.':'To fly, fit '+missing.join(', ')+' at the Dock.';
  const choices=[];
  if(fitted)choices.push(['Launch my ship',confirmFlight]);
  choices.push(['Practice battles',()=>batPanel()]);
@@ -75,7 +75,7 @@ function flightDesk(){
  tSay(chart+' '+info,choices);
 }
 function confirmFlight(){
- const route=S.v?'Choose a galaxy on the space map.':'Fly to Galaxy Numerix, then land on Voltara.';
+ const route='Choose a galaxy on the space map.';
  const belt=HAZON.on?' An asteroid belt guards the galaxy. You’ll have two minutes for ten sums. The clock starts when you press Go.':'';
  tSay(route+belt,[['Lift off',depart],['Stay at KIS',()=>{}]]);
 }
@@ -84,7 +84,7 @@ function depart(){
  // Commit the complete pilot once. A failed write must leave the room playable.
  const away={...S,kisHome:S.tally,tally:S.kisAway||null,ended:true,launched:true,
     mode:'space',at:'station',t:Date.now()};
- if(!S.v)away.vFirst=true;
+ delete away.vFirst;
  delete away.kisAway;
  const raw=JSON.stringify(away);
  try {

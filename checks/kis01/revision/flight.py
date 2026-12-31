@@ -19,7 +19,15 @@ def client(original, station):
     patch('let S, widget = null;',guard+'let S, widget = null;')
     patch("S = load(); if (S.mode === 'star')", """S = load();
 if(!S.kisHome)location.replace('Station.html'+(REALON.on?'?real':''));
+delete S.vFirst;
 if (S.mode === 'star')""")
+    # Marc, 31 December: "I don't think they should have to go voltara rigth away." The child picks the galaxy.
+    # A child who is already in space with the old rule in the saved game is free too.
+    gate=html.index("  if (S.vFirst && id !== 'numerix' && id !== 'station') return out(")
+    html=html[:gate]+html[html.index('\n',gate)+1:]
+    # The other worlds' paintings are in the website's own rooms folder, two folders up from the children's copy.
+    # Without this, Chronosia, Tamber and Tally Station open as a black screen.
+    patch(": 'rooms/img/';", r""": /\/kis-play\/kis\//.test(location.pathname) ? '../../rooms/img/' : 'rooms/img/';""")
     # An outdated tab must never write back over a later checkpoint in either direction.
     html=html.replace('localStorage.setItem(KEY, j);', 'if(!kisTab.store(KEY,j))return;')
     patch('function save() { if (S && !saveFresh', 'function save() { if (!S?.kisHome||!kisTab.current())return; if (S && !saveFresh')

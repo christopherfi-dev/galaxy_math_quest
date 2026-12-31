@@ -4927,7 +4927,6 @@ function dockStation(out) {
 }
 function flyTo(id, out) {
   if (id === 'patternox') return out('The wormhole to Patternox is broken. It is closed for now.');
-  if (S.vFirst && id !== 'numerix' && id !== 'station') return out('Voltara is waiting for you. Fly to Galaxy Numerix first, and land on Planet Voltara.');      /* [Marc, 2026-11-21, agreed] Voltara first, then free */
   if (id === 'station' && S.at === 'station' && !SP.to) return dockStation(out);
   if (id === S.at && !SP.to) return out('You are here already.');
   if (HAZON.on && id !== 'station') {      /* [v107] the asteroid belt rings every galaxy: there is no way round it [Source: Marc, 28 November]. The way home to the station is always clear [Proposal] */
@@ -10414,7 +10413,7 @@ function drawLen(dt) { const c = LEN(), w = vw, h = Math.max(220, vh), hz = h * 
    [Main thread, 30 November: the power comes back in 113 only by the Teacher's "Tally: power back" (review only); 113 and 114 are not for the class.]
    Play test: checks/tally_test.js.
    ===================================================================== */
-const TALLY_IMG = /\/prototypes\//.test(location.pathname) ? '../docs/rooms/img/' : /\/next\/(index\.html)?$/.test(location.pathname) ? '../rooms/img/' : 'rooms/img/';   /* [v113] the preview link (/next/) is one folder down */
+const TALLY_IMG = /\/prototypes\//.test(location.pathname) ? '../docs/rooms/img/' : /\/next\/(index\.html)?$/.test(location.pathname) ? '../rooms/img/' : /\/kis-play\/kis\//.test(location.pathname) ? '../../rooms/img/' : 'rooms/img/';   /* [v113] the preview link (/next/) is one folder down */
 const TROOMS = ['observatory', 'listening', 'control', 'power', 'greenhouse', 'living', 'common', 'engine', 'water', 'galley', 'entry', 'fuel', 'sickbay', 'food', 'docking', 'hangar'];
 const TNAME = { observatory: 'Observatory', listening: 'Listening Room', control: 'Control Room', power: 'Power Room', greenhouse: 'Greenhouse', living: 'Living Quarters', common: 'Common Room', engine: 'Engine Room',
   water: 'Water Room', galley: 'Galley', entry: 'Entry Hall', fuel: 'Fuel Store', sickbay: 'Sick Bay', food: 'Food Storage', docking: 'Docking Bay', hangar: 'Hangar' };
@@ -17825,6 +17824,7 @@ cv.addEventListener('pointerdown', e => {
    ===================================================================== */
 S = load();
 if(!S.kisHome)location.replace('Station.html'+(REALON.on?'?real':''));
+delete S.vFirst;
 if (S.mode === 'star') S.mode = 'tally';      /* [v113] the six-room ship is replaced: a cadet saved there comes back to Tally Station; cards, log and quest marks stay (main thread, 30 November) */
 if (S.c && Array.isArray(S.c.sub)) { const [w, x, y] = S.c.sub; if (S.mode === 'chrono' && S.c.at === 'map' && S.c.x === x && S.c.y === y && CSC[w]) S.c.at = w; delete S.c.sub; }
 if (S.mode === 'space') { if (!S.at || !GAL[S.at]) S.at = S.fly && GAL[S.fly] ? S.fly : 'station'; const g = GAL[S.at], o = S.at === 'station' ? 0 : 1; SP.x = g.x + .06 * o; SP.y = g.y + .04 * o; } delete S.fly;      /* [v107] the ship is drawn where the game says it is (it was drawn at the station). A game closed on the way arrives: its belt was passed. A game closed inside a belt opens where the ship set off */

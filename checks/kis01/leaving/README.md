@@ -2,6 +2,23 @@
 
 For the thread that takes over what happens after lift-off. Written by the Conductor (the KIS Station thread) on 31 December 2026. Read [AGENTS.md](../../../AGENTS.md) first, then this. Look other things up when you need them.
 
+## Now · 31 December
+
+**In a private copy, waiting for Marc. The children's link is unchanged.** Made with [private/make.py](private/make.py). It has two starts: a finished ship, and a child already in space under the old rule.
+
+- **Any open galaxy first.** The gate is gone, also for children already in space. The ten sums are still there. What replaces them is Marc's choice.
+- **Words at the flight desk.** “Your ship is ready to fly to Galaxy Numerix.” is now “Your ship is ready to fly.” “Fly to Galaxy Numerix, then land on Voltara.” is now “Choose a galaxy on the space map.” A returning pilot already heard that one.
+- **The other worlds have their paintings.** On the children's link, Chronosia, Tamber and Tally Station are black screens, because the game looks for `rooms/img/` in a folder that isn't there. `flight.py` now points to the website's own folder. **Release this together with the free choice, never the choice alone.**
+
+Tried in a browser: Voltara, Chronosia, Tamber, Xylophora, Brindaro and Tally Station all open, reopen and get home. Spread over iPad size both ways and a phone, not every world on every size. A second trip keeps the station and Tally progress. **Not tried:** a real iPad. The private copy uses the smaller paintings.
+
+Seen, not fixed:
+
+- **Leaving a world is hidden.** Tapping the ship on Voltara only describes it. The way out is under Actions, or typing “fly”. At Galaxy Numerix the way home is under Actions too.
+- **A pretend cadet's ship can drift over a galaxy** and catch the tap: “Another cadet.” It happened at Databa.
+- **Galaxy Geometrica** says its planet isn't built yet, but Actions offers “land on Orrindell”, an unpainted placeholder.
+- The child's own painted ship becomes a plain red and white rocket in space.
+
 ## What Marc said, 31 December
 
 > We need to fix the flying universal. I don't think they should have to go voltara rigth away. I made it every time they fly through space like do you like some addition problems it's kind of annoying. Should I can you start another thread and explain what it should do everything after they leave the KIS station what needs to look for the rules everything you understand make sure it understands. And easy work and the same way we've been doing even doing a good job lately fixing the right things and not doing too much make it so new thread. Start looojg at what happens when we leave. You can advise if if needed
