@@ -1,5 +1,6 @@
 """Keep the student flight, planets, return trip and guest save in the same isolated origin."""
 import re
+import space
 
 def client(original, station):
     # Same pilot key as F/G. Keep the visited Tally world separate from KIS's room renderer.
@@ -54,6 +55,7 @@ if (S.mode === 'star')""")
     # The old restart would discard just one of this guest's two save records.
     patch('<button class="btn quiet" type="button" id="again">Play again</button>', '')
     patch("$('again').onclick = () => askRestart($('again'));","")
+    html=space.add(html)
     head, tail=html.split('function batLeft() {')
     part,tail=tail.split('function batHalf(deck)')
     part=part.replace('NET.on ? NET.liveUsed || 0 : 0','guestBattles()')

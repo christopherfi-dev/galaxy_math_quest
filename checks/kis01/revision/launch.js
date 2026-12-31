@@ -75,16 +75,18 @@ function flightDesk(){
  tSay(chart+' '+info,choices);
 }
 function confirmFlight(){
- const route='Choose a galaxy on the space map.';
- const belt=HAZON.on?' An asteroid belt guards the galaxy. You’ll have two minutes for ten sums. The clock starts when you press Go.':'';
- tSay(route+belt,[['Lift off',depart],['Stay at KIS',()=>{}]]);
+ // Marc, 31 December: "We should be able to access tally station" from KIS. A finished ship can go straight there.
+ const route='Where will you fly? Lift off to the space map and choose a galaxy.'+
+   (S.kisAway?' Or fly straight to Tally Station.':' Or fly straight to Tally Station. It has gone quiet. Nobody answers its radio.');
+ tSay(route,[['Lift off',()=>depart()],['Fly to Tally Station',()=>depart('tally')],['Stay at KIS',()=>{}]]);
 }
-function depart(){
+function depart(to){
  if(!kisTab.current()||!batShip())return;
  // Commit the complete pilot once. A failed write must leave the room playable.
  const away={...S,kisHome:S.tally,tally:S.kisAway||null,ended:true,launched:true,
-    mode:'space',at:'station',t:Date.now()};
+    mode:to==='tally'?'tally':'space',at:to==='tally'?'databa':'station',t:Date.now()};
  delete away.vFirst;
+ delete away.card;
  delete away.kisAway;
  const raw=JSON.stringify(away);
  try {

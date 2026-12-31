@@ -186,10 +186,8 @@ def apply(html: str) -> str:
     patch("return {...rehearsal,story:s,", "return {...rehearsal,welcomeHome,story:s,")
 
     # 3. The goodbye and the take-off.
-    patch("' An asteroid belt guards the galaxy. You’ll have two minutes for ten sums. The clock starts when you press Go.'",
-          "' Space rocks are in the way! Each right answer gets you past some. Be quick!'")
-    patch(" tSay(route+belt,[['Lift off',depart]", " tSay((launchGuest()==='pip'?'Pip says, '+goodbyeShip+'\\f':'')+route+belt,[['Lift off',depart]")
-    patch("function depart(){\n", TAKEOFF + "function depart(){\n")
+    patch(" tSay(route,[['Lift off',()=>depart()]", " tSay((launchGuest()==='pip'?'Pip says, '+goodbyeShip+'\\f':'')+route,[['Lift off',()=>depart()]")
+    patch("function depart(to){\n", TAKEOFF + "function depart(to){\n")
     patch(" S.kisHome=S.tally;\n location.replace('flight.html'+(REALON.on?'?real':''));\n",
           " S.kisHome=S.tally;\n // The flight is saved. Closing the game during the take-off opens it in space.\n"
           " takeOff(()=>location.replace('flight.html'+(REALON.on?'?real':'')));\n")

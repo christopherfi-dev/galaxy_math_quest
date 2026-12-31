@@ -413,7 +413,8 @@ def flight():
     tap('#acts');tap('#writeBtn');command('launch')
     until("READ.open")
     choose('Launch my ship')
-    assert 'two minutes' in p.inner_text('#cardtext')
+    for button in ('Lift off','Fly to Tally Station','Stay at KIS'):
+        assert p.get_by_role('button',name=button,exact=True).count(),button
     picture('warning')
     choose('Stay at KIS')
     assert ev("TS().room==='ks_launch' && !S.kisHome")
@@ -430,7 +431,8 @@ def flight():
     p.wait_for_url('**/flight.html',timeout=90000)
     wait(1350)
     read()
-    command('fly to numerix')
+    # The belt is a place to choose. It gives its card, and the way to every galaxy is clear.
+    command('practice')
     until("widget?.kind==='haz'")
     picture('belt')
     tap('#hzgo')
@@ -441,7 +443,9 @@ def flight():
     wait(3300)
     read()
     tap('#gmqc-add:enabled')
-    until("S.at==='numerix' && !SP.to")
+    read()
+    command('fly to numerix')
+    until("S.at==='numerix' && !SP.to && !widget")
     read()
     command('land on voltara')
     until("S.mode==='planet'")
