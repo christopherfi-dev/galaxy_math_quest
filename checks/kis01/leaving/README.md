@@ -6,18 +6,42 @@ For the thread that takes over what happens after lift-off. Written by the Condu
 
 **In a private copy, waiting for Marc. The children's link is unchanged.** Made with [private/make.py](private/make.py). It has two starts: a finished ship, and a child already in space under the old rule.
 
-- **Any open galaxy first.** The gate is gone, also for children already in space. The ten sums are still there. What replaces them is Marc's choice.
-- **Words at the flight desk.** “Your ship is ready to fly to Galaxy Numerix.” is now “Your ship is ready to fly.” “Fly to Galaxy Numerix, then land on Voltara.” is now “Choose a galaxy on the space map.” A returning pilot already heard that one.
-- **The other worlds have their paintings.** On the children's link, Chronosia, Tamber and Tally Station are black screens, because the game looks for `rooms/img/` in a folder that isn't there. `flight.py` now points to the website's own folder. **Release this together with the free choice, never the choice alone.**
+Marc chose **A, “for now”**: flying is free, and the rocks are a place to choose. He also asked for planets inside each galaxy, a repair of “getting a leaving places”, a look at Voltara, and a way from KIS to Tally Station.
 
-Tried in a browser: Voltara, Chronosia, Tamber, Xylophora, Brindaro and Tally Station all open, reopen and get home. Spread over iPad size both ways and a phone, not every world on every size. A second trip keeps the station and Tally progress. **Not tried:** a real iPad. The private copy uses the smaller paintings.
+| Part | What a child gets | Code |
+|---|---|---|
+| Space map | Five galaxies that look different. Tap one and fly in. The child's own painted ship does the flying. | [space.js](space.js) |
+| Inside a galaxy | Its planets, each with its own look, name and one line. Tap one and the ship shrinks towards it. “Space map” goes back. | `SPIN` in space.js |
+| Asteroid belt | One more place on the map. Ten sums, for those who want them. It gives what a forced flight used to give. | `spBelt` |
+| Leaving | “Fly away” in the same corner on every world. Touching the ship asks the same question. | `wayWhat`, `wayAsk` |
+| Tally Station | “Fly to Tally Station” at the flight desk. “Fly home to KIS Station” at Tally. | `depart` in [launch.js](../revision/launch.js), `tallyHome` |
+| Voltara | Signs and things answer where you touch them. Pick the fruit and give it to the Gumblefish by touch. The river is no longer covered. | [space.py](../revision/space.py), `vHand` |
+| The other worlds' paintings | Chronosia, Tamber and Tally Station are black screens on the children's link. The game looked in a folder that isn't there. **Release this together with the free choice, never the choice alone.** | [flight.py](../revision/flight.py) |
 
-Seen, not fixed:
+The planets' own jobs, sums, cards, saves and the battle rules are as they were. Pictures are in [art/](art/): galaxies and interiors are cut from Gemini's `M4.jpg`, the ship is the one from the Dock, and [bake.js](art/bake.js) draws the planets, rocks and a stand-in for Tally Station.
 
-- **Leaving a world is hidden.** Tapping the ship on Voltara only describes it. The way out is under Actions, or typing “fly”. At Galaxy Numerix the way home is under Actions too.
-- **A pretend cadet's ship can drift over a galaxy** and catch the tap: “Another cadet.” It happened at Databa.
-- **Galaxy Geometrica** says its planet isn't built yet, but Actions offers “land on Orrindell”, an unpainted placeholder.
-- The child's own painted ship becomes a plain red and white rocket in space.
+### Words that changed. Marc hasn't approved them yet
+
+| Where | Old | New |
+|---|---|---|
+| Flight desk | Your ship is ready to fly to Galaxy Numerix. | Your ship is ready to fly. |
+| Before lift-off | Fly to Galaxy Numerix, then land on Voltara. Space rocks are in the way! Each right answer gets you past some. Be quick! | Where will you fly? Lift off to the space map and choose a galaxy. Or fly straight to Tally Station. It has gone quiet. Nobody answers its radio. |
+| Belt | An asteroid belt rings every galaxy, all the way round. The only way in is through it. | Fly through the rocks? You don’t have to go in. Pilots fly through the belt to win cards and credits. |
+| Leaving | To leave, type: fly. | Fly away from Voltara? You can come back any time. Everything here will be as you left it. |
+| Zephyron | One planet waits here: Zephyron. It is not built yet. | Thick clouds hide Zephyron. Nobody can land there yet. |
+| Planet lines | (none) | A city without light. · The sun has stopped. · Everything is measured. · A land of squares. · A small, cold moon. · Dark and quiet. |
+
+### Is Voltara's side view right?
+
+**Keep it.** It fills the screen better than any other world, also on a phone. What let it down was touch and leaving, and those are repaired in the private copy. Next, in this order: make the energy plan in the picture, let night fall with only the chosen places lit, then paint one street as a sample before painting the rest. What could prove this wrong: children still hardly touch anything there.
+
+### Needs Marc
+
+- **The Tally Station here is the old class one:** a small picture beside a typing box. His full-screen Build 07 has never been in this version. A trial showed that it can open with a KIS game and fly home. Real work is left: cards, battles and saves between the two, iPad upright, phone, and a bigger download.
+- **Battles.** Free flight means fewer forced sums, so children who skip the belt earn fewer battles. The rule itself is unchanged.
+- **Two sums on Voltara have two meanings.** 750 to the nearest hundred, and a fourth river stone that is always exactly halfway.
+- **Zephyron.** The 2023 site puts it in Geometrica. On 1 December he moved it to the measurement galaxy.
+- **Orrindell** was added by AI and has no pictures, so nothing offers it any more. Typing its name still works.
 
 ## What Marc said, 31 December
 

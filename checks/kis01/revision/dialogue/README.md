@@ -618,13 +618,7 @@ Launch requires all five fitted parts. Map requires a scanned chart.
 
 **Private**
 
-Choose a galaxy on the space map.
-
-With the timed belt enabled I added the following warning.
-
-**Private**
-
-An asteroid belt guards the galaxy. You’ll have two minutes for ten sums. The clock starts when you press Go.
+Where will you fly? Lift off to the space map and choose a galaxy. Or fly straight to Tally Station. It has gone quiet. Nobody answers its radio.
 
 **Private**
 
@@ -632,7 +626,13 @@ Lift off
 
 **Private**
 
+Fly to Tally Station
+
+**Private**
+
 Stay at KIS
+
+A cadet who has been to Tally Station before hears only “Or fly straight to Tally Station.”
 
 _Beta 35119–35139   •   launch.js_
 
