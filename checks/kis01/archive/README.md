@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+31 December 2026 · [Talks stay open](2026-12-31-stay-in-the-talk/README.md) · **Not on the play link yet.** Marc: “Her responses are small text at bottom. We don't stay in the chat. We need to check every person we talk to and make sure that does not happen”. Every answer now stays on the card with the questions left to ask. The old and new words are listed for his yes.
+
 31 December 2026 · [What happens after lift-off gets its own thread](../leaving/README.md) · Marc: “I don't think they should have to go voltara rigth away”, and the sums on every flight are “kind of annoying”. This replaces Voltara first (21 November) and the belt nobody can bypass (28 November). Nothing is changed in the game yet.
 
 30 December 2026 · [Two AI players try Tess and the cockpit](2026-12-30-tess-play/README.md) · One got aboard before doing any jobs. The other reached the blue door. Review only.

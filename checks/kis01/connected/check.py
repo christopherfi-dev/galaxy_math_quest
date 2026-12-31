@@ -1204,7 +1204,7 @@ def play(p,opts):
             peer=e("rehearsal.engine.matesAt().find(m=>m.id==='worker')")
             assert peer and peer['h']>0
             edge(peer['x'],peer['y']-peer['h']/2);photo('cadets')
-            btn('Why?');finish_text()
+            btn('Why do you feel like you’re flying?');finish_text()
             # Rightmost lip of the loose crate must still beat the nearby cadet.
             edge(750,768);btn('Leave')
             touch('jo');photo('pilot')

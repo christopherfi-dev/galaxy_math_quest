@@ -23,6 +23,8 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- **His yes to put [talks that stay open](archive/2026-12-31-stay-in-the-talk/README.md) on the play link**, with the new words listed there.
+- Whether KIS jobs should offer a smaller example after a second miss, as [our rule](../../AGENTS.md) says.
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
 - His words for the two rescued pilots.

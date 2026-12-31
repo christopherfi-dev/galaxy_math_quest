@@ -24,7 +24,11 @@ From Marc, 29 December:
 7. **On an older iPad “it moves a bit slowish”.** It did hidden work on every frame. **Fixed:** [smoother.py](../revision/smoother.py). In a browser slowed four times, walking in the dock went from 38 to 56 frames a second. An older iPad has not been measured.
 8. **The game took so long to load that a child thought it was stuck.** It is one big download. The [player screen](index.html) now has a loading bar.
 
-**Not changed:** other replies without a choice also go to small text once a child has read them.
+9. **Cadet Sam's answers were “small text at bottom. We don't stay in the chat.”** Most of the crew had the same fault somewhere. **Fixed, not on the play link yet:** [talks stay open](../archive/2026-12-31-stay-in-the-talk/README.md). It waits for Marc's yes to the new words.
+
+**Not changed:** things to tap, not people, can still leave their words in small text the second time.
+
+**Reported on 31 December, not fixed:** no KIS job offers a smaller example after a second miss, which [our own rule](../../../AGENTS.md) asks for. Seen in the Firefly job. For the other 14 it was only read in the code. Marc decides.
 
 ## What the Conductor's play-through found
 

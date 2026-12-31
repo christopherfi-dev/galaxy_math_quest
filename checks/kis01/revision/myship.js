@@ -361,8 +361,8 @@ function seatOptions(which){
 }
 function wakeLou(){
  tSay('“I’M AWAKE!” Lou sits up. “Oh! Is this YOUR ship? The door was open. It looked so comfy.”',[
-   ['You can stay!',()=>tSay('“Really? I’ll be your co-pilot! I’m very good at one bit. It’s the snoring.” Lou is asleep again already.')],
-   ['That’s my friend’s seat.',()=>{mine.lou='';save();refresh();tSay('“Good seat. Nine out of ten.” Lou yawns and wanders off to find breakfast.')}]]);
+   ['You can stay!',()=>sayCard('“Really? I’ll be your co-pilot! I’m very good at one bit. It’s the snoring.” Lou is asleep again already.')],
+   ['That’s my friend’s seat.',()=>{mine.lou='';save();refresh();sayCard('“Good seat. Nine out of ten.” Lou yawns and wanders off to find breakfast.')}]]);
 }
 function surpriseOptions(){
  const kind=mine.left,done=()=>{mine.left='';save();refresh()};
@@ -824,11 +824,12 @@ function pillowFight(){
  const go=(key,list)=>()=>{
    n++;tone(260,120,.12,'triangle',.1);feathers();
    const line=round(key,list);
-   if(n>3){n=0;mine.feathers=true;save();return tSay(line+' “TRUCE!” shouts Tess. She has a feather up her nose.',[['Never! Again!',next(''),true],['Truce',()=>tSay('“Same time tomorrow?” says Tess. She shakes her helmet. More feathers fall out.')]])}
+   if(n>3){n=0;mine.feathers=true;save();return tSay(line+' “TRUCE!” shouts Tess. She has a feather up her nose.',[['Never! Again!',start,true],['Truce',()=>tessHome('“Same time tomorrow?” says Tess. She shakes her helmet. More feathers fall out.')]])}
    next(line)();
  };
- const next=line=>()=>tSay(line,[['WHACK!',go('whack',['FLUMP! Right in the helmet! “Mmmf!” says Tess.','FLUMP! Tess spins round twice.','You miss. You hit the bed. The bed doesn’t mind.','FLUMP! “That tickles!” says Tess.']),true],['Duck!',go('ducks',['A pillow goes over your head. It hits the lamp.','You duck. So does Tess. Nobody throws anything.','You duck too late. FLUMP!'])],['Hide under the blanket',go('hides',['“Where did you go?” says Tess. “Oh. That lump’s giggling.”','It’s dark. It’s quiet. FLUMP!','You hide. A tiny voice says, “This one’s taken.”'])],['Stop',()=>tSay('“I was winning,” says Tess. “I think.”')]]);
- next('Tess picks up a pillow. She’s smiling. That’s not a good sign.')();
+ const next=line=>()=>tSay(line,[['WHACK!',go('whack',['FLUMP! Right in the helmet! “Mmmf!” says Tess.','FLUMP! Tess spins round twice.','You miss. You hit the bed. The bed doesn’t mind.','FLUMP! “That tickles!” says Tess.']),true],['Duck!',go('ducks',['A pillow goes over your head. It hits the lamp.','You duck. So does Tess. Nobody throws anything.','You duck too late. FLUMP!'])],['Hide under the blanket',go('hides',['“Where did you go?” says Tess. “Oh. That lump’s giggling.”','It’s dark. It’s quiet. FLUMP!','You hide. A tiny voice says, “This one’s taken.”'])],['Stop',()=>tessHome('“I was winning,” says Tess. “I think.”')]]);
+ const start=next('Tess picks up a pillow. She’s smiling. That’s not a good sign.');
+ start();
 }
 function feathers(){
  if(noMotion())return;

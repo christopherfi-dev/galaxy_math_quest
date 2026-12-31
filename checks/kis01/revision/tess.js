@@ -462,46 +462,54 @@ function sneeze(line){
  tSay((line?line+' ':'')+'AAAA-CHOO! The pot falls off. CLANG! “Oh, bother,” says the trophy. It’s a girl!',[['“You’re not a trophy!”',firstTalk,true]]);
 }
 const shipKnown=()=>S.ship?'You’re the pilot of '+S.ship+'!':'You’re the pilot of the ship with no name!';
-// Each answer keeps the other questions, so the child can ask them all.
+// The questions from the first meeting. Each one stays until it has been asked, and any left over can be asked later.
+const FIRST=[
+ {id:'shy',q:'Why didn’t you give me the key?',a:'“I wanted to! But I’m shy with new people. So I hid in here and practised being a trophy instead.”',key:true,club:true},
+ {id:'inside',q:'Did you go inside my ship?',a:'“No! It’s YOUR ship. I looked through the glass. There’s a big red button in there. I looked at it a LOT.”',key:true},
+ {id:'trophy',q:'Why were you a trophy?',a:'“I heard the door, so I froze! I can stand still for nine whole minutes. Then my nose itches.”'},
+ {id:'ship',q:'How do you know my ship?',a:()=>'“I can see it from—” Tess puts both hands over her mouth. “Nothing. Never mind.'+(held('wings')?'':' Look! A key!')+'”'},
+ {id:'locked',q:'This room was locked!',a:'“I know. Isn’t it good? Nobody comes in. Apart from you.”',club:true}
+];
+for(const t of FIRST)t.when=()=>!!tess.left?.includes(t.id)&&(!t.club||mouth()==='club')&&!(t.id==='inside'&&tess.invited);
+function firstAsks(key,next){
+ return FIRST.filter(t=>(key||!t.key)&&!wasAsked(t)).slice(0,3).map(t=>[t.q,()=>{tess.asked.push(t.id);save();next(said(t.a))}]);
+}
 function firstTalk(){
  tess.hello=true;save();
  const who={monster:'“Wait. Are you the MONSTER?” She looks very pleased. ',nobody:'“Oh! You’re Nobody! I’ve heard so much about you.” ',pilot:'“You’re the one who knocked!” '}[tess.who]||'';
- const twin=myCadet()===6?' Hey! You’ve got my hair!':'',done=new Set();
- const asks=[
-   ['Why were you a trophy?','“I heard the door, so I froze! I can stand still for nine whole minutes. Then my nose itches.”'],
-   ['How do you know my ship?','“I can see it from—” Tess puts both hands over her mouth. “Nothing. Never mind. Look! A key!”'],
-   ['This room was locked!','“I know. Isn’t it good? Nobody comes in. Apart from you.”']
- ];
- const next=line=>tSay(line,[...asks.filter(([q])=>!done.has(q)).map(([q,a])=>[q,()=>{done.add(q);next(a)}]),['What’s that on your finger?',keyTalk,done.size>0]]);
+ const twin=myCadet()===6?' Hey! You’ve got my hair!':'';
+ facePart({person:true});
+ const next=line=>{const asks=firstAsks(false,next);tSay(line,[...asks,['What’s that on your finger?',()=>keyTalk(),asks.length<3],['Leave',()=>{}]])};
  next(who+'“I’m Tess! '+shipKnown()+twin+'”');
 }
-function keyTalk(){
- const done=new Set();
- const asks=[
-   ['Why didn’t you give it to me?','“I wanted to! But I’m shy with new people. So I hid in here and practised being a trophy instead.”'],
-   ['Did you go inside?','“No! It’s YOUR ship. I looked through the glass. There’s a big red button in there. I looked at it a LOT.”']
- ];
- const next=line=>tSay(line,[...asks.filter(([q])=>!done.has(q)).map(([q,a])=>[q,()=>{done.add(q);next(a)}]),['Take the key',takeKey,true]]);
- next('A little key with wings spins round her finger. “It was stuck in your ship’s door! So I locked up and kept it safe.”');
+function keyTalk(line=''){
+ const next=line=>tSay(line,[...firstAsks(true,next),['Take the key',takeKey,true],['Leave',()=>{}]]);
+ next(line||'A little key with wings spins round her finger. “It was stuck in your ship’s door! So I locked up and kept it safe.”');
 }
 function takeKey(){
  if(!held('wings')&&!world.take('tess_key'))return;
+ tess.left=FIRST.filter(t=>!wasAsked(t)).map(t=>t.id);
  save();show();drawBag();chime();
  tSay('You put the cockpit key in your bag. It’s still warm. “I’ll race you to your ship!” says Tess.',[
    ['Ready, steady, GO!',()=>{
      tess.at='dock';tess.due=true;tess.gone=true;tess.raced=false;save();
      host.engine.setMates([]);clunk();
-     tSay('You look at the door. It hasn’t moved. When you turn round, Tess has gone.');
+     parting.facing=null;sayCard('You look at the door. It hasn’t moved. When you turn round, Tess has gone.');
      setTimeout(()=>{tess.gone=false;save()},50);
    },true],
    ['Wait! I’ve got questions.',()=>tessHome('“Ask me anything! Well, nearly anything.”')]]);
 }
-function raceTalk(line='Tess is leaning on your ship. There’s a cobweb on her helmet. “What took you so long?”',done=[]){
+// After the race. She waits by the ship, so these can still be asked there until it's open.
+const RACE=[
+ {id:'beat',q:'How did you beat me?',a:'“I can’t tell you. It’s a secret. It’s a very DUSTY secret.”'},
+ {id:'comein',q:'Do you want to come inside?',a:'“You go first. It’s your ship.” She whispers, “Tell me if the seats bounce.”'}
+];
+for(const t of RACE)t.when=()=>mouth()==='dock'&&!mine.open;
+function raceTalk(line='Tess is leaning on your ship. There’s a cobweb on her helmet. “What took you so long?”',clue=false){
  facePart({person:true});
- const asks=[['How did you beat me?','“I can’t tell you. It’s a secret. It’s a very DUSTY secret.”'],['Give me a clue!',CLUE],
-   ['Do you want to come inside?','“You go first. It’s your ship.” She whispers, “Tell me if the seats bounce.”']]
-   .filter(([q])=>!done.includes(q)&&(q!=='Give me a clue!'||done.includes('How did you beat me?')));
- tSay(line,[...asks.map(([q,a])=>[q,()=>raceTalk(a,[...done,q])]),...(mine.open?[]:[['Open my ship!',openShip,true]]),['Leave',()=>{}]]);
+ const asks=RACE.filter(t=>!wasAsked(t)).map(t=>[t.q,()=>{tess.asked.push(t.id);save();raceTalk(t.a,clue)}]);
+ if(wasAsked(RACE[0])&&!clue)asks.unshift(['Give me a clue!',()=>raceTalk(CLUE,true)]);
+ tSay(line,[...asks,...(mine.open?[]:[['Open my ship!',openShip,true]]),['Leave',()=>{}]]);
 }
 const CLUE='“I never touch the door. Ask the trophy that’s good at keeping secrets.”';
 
@@ -515,7 +523,7 @@ const TALK=[
    {id:'one',q:'What’s wrong with one?',a:'“Nothing happens at one. Say it. One. See?”'}]},
  {id:'way',q:'How do you get in and out?',a:()=>tess.wall?'“You found it! Did you look in all three holes? '+(knows.sal()?'Sal sings when nobody’s looking. Sal is REALLY loud.”':'There’s a pilot who sings into a pencil. REALLY loudly.”'):CLUE,stays:()=>!tess.wall,then:[
    {id:'made',q:'Who made the tunnel?',when:()=>tess.wall,a:'“I don’t know! It was here before me. So was the cushion.”'}]},
- {id:'hide',q:'Why do you hide in here?',a:'“I’ve been here nineteen days. On day one I practised saying hello. By the time I was ready, it was day four. Then it felt too late.”',then:[
+ {id:'hide',q:()=>mouth()==='club'?'Why do you hide in here?':'Why do you hide in the Trophy Room?',a:'“I’ve been here nineteen days. On day one I practised saying hello. By the time I was ready, it was day four. Then it felt too late.”',then:[
    {id:'hello',q:'You said hello to me.',a:'“No, I sneezed at you. That’s different. It’s much easier.”'},
    {id:'late',q:'It’s not too late!',a:()=>knows.lou()?'“That’s what Lou said. Lou was wearing one boot. So maybe it’s fine not to be ready.”':'“What if I say it wrong?” She tries it. “Hello. HELLO! Hell-O.” She thinks. “No, you’re right. It’s quite easy.”'}]},
  {id:'pot',q:()=>knows.bea()?'Is that Bea’s pot?':'Why did you wear a pot?',a:()=>(knows.bea()?'“I’m testing it.':'“I borrowed it from Bea. She’s the cook. She makes soup in the Dining Hall. I’m testing it.')+' So far it’s good for rain, soup and asteroids.”',then:[
@@ -547,13 +555,13 @@ function tessHome(line=''){
  if(!tess.met)return;
  facePart({person:true});
  if(!held('wings')&&!world.items.wings)return;
- if(!held('wings'))return tess.hello?keyTalk():firstTalk();
+ if(!held('wings'))return tess.hello?keyTalk(line):firstTalk();
  const room=mouth(),aboard=aboardShip(),since=tess.since;
  const together={cabin:['Sit down with me!',sitDown,true],kitchen:['Make a snack with me!',()=>makeSnack(true),true],bed:['Pillow fight!',pillowFight,true]}[room]||
    (mine.open&&mine.visits?['Come aboard my ship!',inviteTess,true]:null);
  const first=[...(together?[together]:[]),['Let’s play statues!',playStatues]],last=[['Leave',()=>{}]];
  // Milo stays near the top once the child has heard of him. The rest are one step away.
- const [about,secret]=MORE,left=stillToAsk(TALK),topics=[...left.slice(0,1),...(about.when()?[about]:[]),...left.slice(1),secret],room4=5-first.length-last.length;
+ const [about,secret]=MORE,left=stillToAsk([...FIRST,...RACE,...TALK]),topics=[...left.slice(0,1),...(about.when()?[about]:[]),...left.slice(1),secret],room4=5-first.length-last.length;
  const shown=topics.length>room4?[...topics.slice(0,room4-1).map(askRow),['More questions',()=>moreTopics(topics.slice(room4-1))]]:topics.map(askRow);
  if(!line)line=!since?round('still',['“Yes? I’m still here.”','“I was just thinking about toast.”','“Boo. Sorry. I’ve been saving that.”']):
    room==='cabin'?round('aboard',['“Does it always smell like toast in here?”','“I’m not touching anything. I’m only touching this one thing.”','“If I press nothing, can I stay for ever?”']):
@@ -575,7 +583,7 @@ function inviteTess(){
  if(mouth()==='dock')host.engine.setMates([]),startShift('dock');
  else host.engine.setMates([]);
  tess.gone=false;save();
- tSay(tess.invited===1?'“Me? In a REAL one?” Tess looks at her boots. Then she grins. “Last one there is a mop!” And she’s gone.':'“Last one there is a mop!” Tess has gone before you can answer.');
+ parting.facing=null;sayCard(tess.invited===1?'“Me? In a REAL one?” Tess looks at her boots. Then she grins. “Last one there is a mop!” And she’s gone.':'“Last one there is a mop!” Tess has gone before you can answer.');
 }
 function tessGift(k){
  tessHome({wings:'“No, you keep it! I’d only lock somebody in.”',
