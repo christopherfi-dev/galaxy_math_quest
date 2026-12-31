@@ -20,6 +20,9 @@ def client(original, station):
     patch("S = load(); if (S.mode === 'star')", """S = load();
 if(!S.kisHome)location.replace('Station.html'+(REALON.on?'?real':''));
 if (S.mode === 'star')""")
+    # The other worlds' paintings are in the website's own rooms folder, two folders up from the children's copy.
+    # Without this, Chronosia, Tamber and Tally Station opened as a black screen there.
+    patch(": 'rooms/img/';", r": /\/kis-play\/kis\//.test(location.pathname) ? '../../rooms/img/' : 'rooms/img/';")
     # An outdated tab must never write back over a later checkpoint in either direction.
     html=html.replace('localStorage.setItem(KEY, j);', 'if(!kisTab.store(KEY,j))return;')
     patch('function save() { if (S && !saveFresh', 'function save() { if (!S?.kisHome||!kisTab.current())return; if (S && !saveFresh')
