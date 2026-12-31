@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GAME = {"Station.html": "295d1b3e4da5d720faa672faec5a12563be4aa71a3ed4147c8d3087cff3fff7e",
+GAME = {"Station.html": "35644f51120e901c1ccd31a7feb8467e1094963e5dfc1a406708b56e300e2fc6",
         "flight.html": "21ee52fd2b7bd86bba5d06b000a5f015bb0aa2a2fb16cac8fa1e34ea97931105"}
 FIRST = '<meta charset="utf-8">'
 # Also keeps the game from asking another open tab for a save that belongs to someone else.

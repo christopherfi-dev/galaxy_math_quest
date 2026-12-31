@@ -1,4 +1,4 @@
-"""The first crew's homemade star projector, in the Old Store. Not released: Marc plays it first.
+"""The first crew's homemade star projector, in the Old Store. Released with Tess.
 
 Marc, 29 December, about the chip under the floor plate: "And then there's just a star chip ? What is that? What do they do with it?"
 He approved a projector the first crew made from a colander and a lamp. It takes both star chips. He asked for sockets that match the

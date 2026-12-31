@@ -72,7 +72,7 @@ function pickPanel({name,wide,picture,rows,tabs,start,first,live,then}){
  if(live)view.append(live.node);
  const aim=()=>{
    if(!live)return;
-   const [x,y,w,h]=PARTS[tab].box,W=view.clientWidth,H=view.clientHeight,k=Math.max(Math.min(W/w,H/h),W/2000,H/1125);
+   const [x,y,w,h]=SHIP_PARTS[tab].box,W=view.clientWidth,H=view.clientHeight,k=Math.max(Math.min(W/w,H/h),W/2000,H/1125);
    const X=Math.max(W-2000*k,Math.min(0,W/2-(x+w/2)*k)),Y=Math.max(H-1125*k,Math.min(0,H/2-(y+h/2)*k));
    live.node.style.transform='translate('+X+'px,'+Y+'px) scale('+k+')';
  };
@@ -80,7 +80,7 @@ function pickPanel({name,wide,picture,rows,tabs,start,first,live,then}){
    const top=list.scrollTop;
    if(live){live.draw();aim()}else Promise.resolve(picture()).then(html=>{if(html!=null)view.innerHTML=html});
    if(tabs)q('.tabs').replaceChildren(...tabs.map(id=>{
-     const b=page.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',id===tab);b.textContent=PARTS[id].name;
+     const b=page.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',id===tab);b.textContent=SHIP_PARTS[id].name;
      b.onclick=()=>show(id);return b;
    }));
    const last=!first||tab===tabs[tabs.length-1];
@@ -116,7 +116,7 @@ const cloth=(key,colour,label='Colour')=>()=>{
    {label:'Pattern',options:Object.entries(PATTERNS).map(([id,name])=>({name,words:true,say:WOW[id],art:mini('<rect width="230" height="230" fill="'+SEATS[get().colour]+'"/>'+patternArt(id,get().colour==='black'),230,180),on:get().pattern===id,pick:()=>{mine[key]={...get(),pattern:id}}}))}];
 };
 const pictures=(key,label,set,size=[100,100])=>()=>[{label,options:Object.entries(set()).map(([id,h])=>({name:h.name,words:true,say:h.say,art:mini(h.art||nothing,...(h.art?size:[100,100])),on:(mine[key]||'none')===id,pick:()=>{mine[key]=id}}))}];
-const PARTS={
+const SHIP_PARTS={
  seat:{name:'My seat',box:[590,360,380,420],rows:cloth('seat','orange')},
  seat2:{name:'Friend’s seat',box:[1050,360,380,420],rows:cloth('seat2','blue')},
  paint:{name:'Paint',box:[60,0,1500,900],rows:()=>[{label:'What colour are the edges?',small:true,options:Object.entries(PAINTS).map(([id,c])=>({name:id[0].toUpperCase()+id.slice(1),colour:c,on:paint()===id,say:{rainbow:'You couldn’t choose. So you chose everything!',black:'Very mysterious.',white:'Don’t touch it with jammy fingers.'}[id],pick:()=>{mine.paint=id}}))}]},
@@ -148,7 +148,7 @@ function roomPicture(id){
 }
 function fitOut(start,first=false){
  const id=mouth();if(!TABS[id])return;
- pickPanel({name:first?'Make it yours':'Choose how it looks',tabs:TABS[id].filter(t=>!first||t!=='seat2'),start,first,live:roomPicture(id),rows:t=>PARTS[t].rows(),
+ pickPanel({name:first?'Make it yours':'Choose how it looks',tabs:TABS[id].filter(t=>!first||t!=='seat2'),start,first,live:roomPicture(id),rows:t=>SHIP_PARTS[t].rows(),
    then:first?()=>tSay('You step back and look. Now it really is YOUR ship.'+(tessHere()?' “Ooooh,” says Tess. “Fancy.”':''),[['Sit in the pilot’s seat',()=>sitDown(),true],['Look around',()=>{}]]):null});
 }
 const makeItYours=()=>fitOut('seat',true);

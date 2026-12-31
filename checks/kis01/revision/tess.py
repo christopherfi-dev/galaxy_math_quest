@@ -1,4 +1,4 @@
-"""Tess, the locked Trophy Room, the way behind the wall, and the inside of the child's ship. Not released: Marc plays it first.
+"""Tess, the locked Trophy Room, the way behind the wall, and the inside of the child's ship. Released with Tess.
 
 Marc, 30 December: "The cockpit stays locked." "The child first discovers Tess inside the locked Trophy Room." "No minimum number of
 ship parts." "No automatic appearance of the cockpit key." The way there is the one the station already had: magnet and string, steel

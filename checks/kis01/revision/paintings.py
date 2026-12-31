@@ -1,6 +1,6 @@
 """Put Gemini's 26 pictures and four ship weapons in KIS.
 
-Marc, 30 December: "Updated images". "Add them in." Not released: he plays a private copy first.
+Marc, 30 December: "Updated images". "Add them in." Released with Tess.
 The words, sums, cards, finds, tap areas and saves stay as they are. archive/2026-12-30-gemini-26/cut.py makes the pictures.
 Build it last.
 """
