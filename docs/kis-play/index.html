@@ -24,6 +24,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 #players .on span{color:#ffe08a}
 button:active{transform:translateY(2px)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#loading{position:fixed;inset:0;align-content:center}
+#bar{width:min(520px,86%);height:26px;border-radius:13px;border:2px solid #5d8db3;background:#0b2039;overflow:hidden}
+#bar i{display:block;height:100%;width:3%;border-radius:11px;background:#ffd277;transition:width .4s linear}
 @media(max-width:600px){#players{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#players button{min-height:96px}}
 </style>
 </head>
@@ -33,6 +36,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
  <div id="players"></div>
  <p id="note" role="status">Looking for saved games…</p>
  <div id="offline" hidden><button id="retry">Try again</button> <button id="local">Play anyway</button></div>
+</main>
+<main id="loading" hidden>
+ <h1>Getting your ship ready…</h1>
+ <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+ <p id="loadnote" role="status">0%</p>
 </main>
 <script>
 {
@@ -71,8 +79,26 @@ function play(n){
  if(playing)return;playing=n;
  const f=document.createElement('iframe');
  f.name='kis-player-'+n;f.title='Galaxy Math Quest';f.allow='autoplay';f.src='kis/Station.html';
- document.body.append(f);$('home').hidden=true;f.onload=()=>f.contentWindow.focus();
+ document.body.insertBefore(f,$('loading'));$('home').hidden=true;f.onload=()=>f.contentWindow.focus();
+ loading(f);
  watch(n);
+}
+// The game is one big file. This only looks at how much of it has arrived: it starts no download of its own and changes nothing.
+const SIZE=13127935;
+function loading(f){
+ let best=0,moved=Date.now();
+ $('loading').hidden=false;
+ const done=()=>{clearInterval(timer);$('loading').hidden=true};
+ const look=()=>{
+  let got=0;
+  try{for(const el of f.contentDocument.querySelectorAll('script,style'))for(const t of el.childNodes)got+=t.length||0}catch{}
+  if(got>best){best=got;moved=Date.now()}
+  const n=SIZE?Math.min(99,Math.floor(100*best/SIZE)):0,still=Date.now()-moved>20000;
+  $('bar').firstElementChild.style.width=Math.max(3,n)+'%';$('bar').setAttribute('aria-valuenow',n);
+  $('loadnote').textContent=n+'%'+(still?'. The internet is very slow or has stopped. Check the Wi-Fi, then reload the page.':'');
+ };
+ const timer=setInterval(look,300);
+ f.addEventListener('load',done,{once:true});
 }
 // Copy the game to the account when it changes: at most every five seconds, and at once when the page is put away.
 function watch(n){
