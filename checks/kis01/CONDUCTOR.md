@@ -1,4 +1,4 @@
-# Where things stand · 30 December 2026
+# Where things stand · 31 December 2026
 
 Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't add to them.
 
@@ -7,8 +7,8 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 **Children are playing KIS Station.** It stays frozen, except for what stops them playing and what Marc says yes to. He sends faults as they come up.
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
-- **Version:** `87c72c3a`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, and Jo celebrates the finished ship. [How the play copy is made](playtest/README.md).
-- **Waiting for Marc to play, in one private copy:** [the star projector](archive/2026-12-29-star-projector/README.md) and [the painted pictures and ship weapons](archive/2026-12-30-gemini-26/README.md). Neither is in the children's version.
+- **Version:** `b351f34a`. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. [How the play copy is made](playtest/README.md).
+- **Saves:** older games open in this version. A game saved in it may not open in an older version.
 - **KIS only.** Marc: "Do not touch anything outside from here on as we will be updating all of that anyways". Leave space, Voltara and `flight.html` alone.
 
 ## Next
@@ -16,7 +16,6 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 1. Marc says what the children did.
 2. Compare it with [Claude's list](playtest/README.md#what-the-conductors-play-through-found) and [Codex's list](https://github.com/christopherfi-dev/galaxy_math_quest/blob/52e1eabc37abaee3b09d7af60fdbc44e124fc8cd/checks/kis01/archive/2026-12-28-codex-from-start/README.md). Nothing on either list is fixed.
 3. Marc picks what to change.
-4. **Painted ship weapons.** Marc sent the sheet. [See all four on the Dock ship](archive/2026-12-29-ship-weapons/fit/README.md). Wait for his verdict before fitting them in the game or requesting more parts.
 
 ## Built
 
@@ -27,7 +26,6 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
 - His words for the two rescued pilots.
-- **Tess, the Trophy Room and the inside of the ship.** A private version is ready for him to play: [what it is](archive/2026-12-30-tess-and-ship/README.md). The cockpit stays locked, Tess has the key, and nothing about it depends on ship parts. Not released.
 
 ## Working on it
 

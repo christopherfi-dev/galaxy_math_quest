@@ -1,8 +1,6 @@
 # Tess, the Trophy Room and your ship · 30 December 2026
 
-**Not released.** This is a private playable version for Marc, with temporary art. The children's play link, the class game, everybody's saves, `Station.html` and `flight.html` are unchanged. It goes into a scratch build only:
-
-    python3 -B build.py --next flyingpan --next paintings --next tess --out BUILD
+**On the children's play link since 31 December 2026**, with temporary art. Marc played a private copy, had it changed, then asked to add it so that “their progress has been saved”. Game commit `b351f34a`, website commit `34c2501b`. The class game and `flight.html` are unchanged.
 
 **The direction Marc passed on:** "The cockpit stays locked." "The child first discovers Tess inside the locked Trophy Room. Don't introduce another locked cabin." "No minimum number of ship parts." "No required conversations or clues." "No artificial delays." "No automatic appearance of the cockpit key." A child can still finish KIS and launch without meeting Tess.
 
@@ -57,6 +55,8 @@ Every new line is a draft. They're all in [tess.js](../../revision/tess.js) (the
 
 First version: the Conductor played the main path, the Old Store first, and the locked cockpit first. Then Marc played it.
 
-After his changes, the Conductor looked at the blue door, Tess's talk, all three ship rooms and going back in with no parts and with all five. This was in a browser at iPad and phone sizes, not on a real iPad. The saved checks were not run. Marc hasn't played the changed version yet.
+After his changes, the Conductor looked at the blue door, Tess's talk, all three ship rooms and going back in with no parts and with all five. This was in a browser at iPad and phone sizes, not on a real iPad. The saved checks were not run. 
+
+Before release, five games saved in the older version were opened in this one: a new game, the steel key in the Bag, both star chips, the Trophy Room already open, and a finished ship. Rooms, cards, Bags and ship names stayed the same. A new player went through the opening, and a finished ship lifted off. **That lift-off found a fault:** the ship chooser had a list with the same name as the game's own list of ship parts, so a finished ship couldn't fly. It was fixed before release. A game saved in this version may not open in an older one.
 
 The private page's starting places are made by [starts.js and make.py](../2026-12-29-star-projector/private/).

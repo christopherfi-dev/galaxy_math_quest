@@ -1,6 +1,6 @@
 # KIS Station · 26 pictures for Gemini
 
-**The pictures came back and are fitted, in a private copy only (30 December).** The opening paintings M1 and M2 were made twice; `originals/` holds the final ones. `cut.py` cuts everything out, with the four [ship weapons](../2026-12-29-ship-weapons/README.md), and `../../revision/paintings.py` puts them in the game. No words, sums, cards, finds or saves change. It waits for Marc's yes, with the [star projector](../2026-12-29-star-projector/README.md) and `../../revision/jofinale.py`.
+**The pictures came back and are fitted (30 December). On the children's play link since 31 December.** The opening paintings M1 and M2 were made twice; `originals/` holds the final ones. `cut.py` cuts everything out, with the four [ship weapons](../2026-12-29-ship-weapons/README.md), and `../../revision/paintings.py` puts them in the game. No words, sums, cards, finds or saves change. It waits for Marc's yes, with the [star projector](../2026-12-29-star-projector/README.md) and `../../revision/jofinale.py`.
 
 What was adjusted: the targets are turned to face the cannons. The robot's arm hangs, then lifts and waves. The hatch's yellow switch is larger. Each galaxy sits above its own name. The painted weapons also show on Nia's wall and where a child chooses, so the choice matches the ship.
 

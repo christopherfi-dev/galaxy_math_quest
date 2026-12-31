@@ -1,10 +1,10 @@
 # Private playtest of KIS Station · 28 December 2026
 
-**The game was frozen at commit `16a67021`.** Now it is `87c72c3a`, `Station.html` `295d1b3e4da5…`, `flight.html` `21ee52fd2b7b…`, with three faults from the playtest fixed on 29 December and one of the Conductor's on 30 December (below). The class game is not changed.
+**The game was frozen at commit `16a67021`.** Now it is `b351f34a`, `Station.html` `35644f51120e…`, `flight.html` `21ee52fd2b7b…`. That has four faults fixed on 29 and 30 December (below) and, since 31 December, [Tess and your ship](../archive/2026-12-30-tess-and-ship/README.md), the [star projector](../archive/2026-12-29-star-projector/README.md) and the [painted pictures](../archive/2026-12-30-gemini-26/README.md). The class game is not changed.
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
 - [make.py](make.py) builds the play copy, and only from the frozen version: `python3 -B make.py OUT`. For a new build, see [where things stand](../CONDUCTOR.md#working-on-it). It puts one small script in front of the frozen game and checks that nothing else differs.
-- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `547afbee`).
+- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `34c2501b`).
 - Each game is saved on that device and in that browser only. Its saves have their own names, apart from the class game's.
 - An earlier copy sits privately on Marc's Claude account. It also keeps a second copy of each game there. The two links don't share games.
 

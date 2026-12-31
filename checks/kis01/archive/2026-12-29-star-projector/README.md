@@ -1,8 +1,6 @@
 # The first crew's star projector · 29 December 2026
 
-**Not released.** Marc plays a private copy first. The play link and the class game are unchanged, and so are `Station.html` and `flight.html` in [revision](../../revision/). The work is in [flyingpan.py](../../revision/flyingpan.py) and goes into a scratch build only:
-
-    python3 -B build.py --next flyingpan --out BUILD
+**On the children's play link since 31 December 2026**, with [Tess and your ship](../2026-12-30-tess-and-ship/README.md), which is built on it. The class game is unchanged. The work is in [flyingpan.py](../../revision/flyingpan.py).
 
 **Why.** Marc, about the chip under the floor plate: “And then there's just a star chip ? What is that? What do they do with it?” He turned down a treasure tin, because it repeated Bea's mugs and Jo's moon card. He passed on Codex's words: “Yes, I approve the colander projector and using both star chips.” With three refinements: sockets that match the chips when examined “without giving the answer away”, steering the stars with the dinner plate from the pilot's seat, and switching it on and off “whenever they return”. “Temporary artwork is fine.” “Don't expand the story further or publish anything yet.”
 
@@ -44,10 +42,8 @@ Both chips now have the same painted picture in the Bag. The Power one used to b
 
 By touch, at iPad and phone size: Power Bay, the Dock vent, the dark stairs, the tunnel, the lamp, both chips and the flight. Also either chip first, the badge, switching off and on, closing the page and coming back, the child's own mug shape, and an older game with boots where the lamp now stands. The flight was also tried on an upright iPad size. No page errors. **Not tried:** a real iPad, and whether a child holding a chip thinks of the gaps.
 
-## Before it goes to children
+## Still temporary
 
-- Marc plays it and says yes, to the words too.
-- Painted art for the lamp, the gaps and the gloves. Everything is drawn in code now, except the chip, plate, curtain and Earth.
-- Then move `flyingpan` from `NEXT` into the build list, and follow the [release steps](../../CONDUCTOR.md#working-on-it).
+The lamp, the gaps and the gloves are drawn in code. They could have painted art later.
 
 [private/](private/) makes Marc's copy, with three places to start.

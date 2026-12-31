@@ -4,7 +4,7 @@
 
 30 December 2026 · [Two AI players try Tess and the cockpit](2026-12-30-tess-play/README.md) · One got aboard before doing any jobs. The other reached the blue door. Review only.
 
-30 December 2026 · [Tess, the Trophy Room and your ship](2026-12-30-tess-and-ship/README.md) · **Not released.** A private version with temporary art. Marc passed on “The cockpit stays locked” and “Tess has the cockpit key.” It never depends on ship parts, and the key never appears by itself. Marc played it the same day. His changes are in, with a kitchen, a bedroom and colours to choose on the first visit.
+30 December 2026 · [Tess, the Trophy Room and your ship](2026-12-30-tess-and-ship/README.md) · **On the play link since 31 December.** A private version with temporary art. Marc passed on “The cockpit stays locked” and “Tess has the cockpit key.” It never depends on ship parts, and the key never appears by itself. Marc played it the same day. His changes are in, with a kitchen, a bedroom and colours to choose on the first visit.
 
 30 December 2026 · [Four painted weapons on the Dock ship](2026-12-29-ship-weapons/fit/README.md) · Marc sent the Gemini sheet for review. Original and fit previews saved. Waiting for his verdict. The game is unchanged.
 
@@ -12,7 +12,7 @@
 
 29 December 2026 · [Ship weapons Gemini ZIP](2026-12-29-ship-weapons/KIS-Gemini-Ship-Weapons.zip) · Marc asked for “the complete zip file”. The [prompt](2026-12-29-ship-weapons/01-Copy-into-Gemini.txt) and both original references are ready in the kit. One sheet of four weapons. Check the fit at the Dock with Marc before requesting the other 16 pictures.
 
-29 December 2026 · [The first crew's star projector](2026-12-29-star-projector/README.md) · **Not released.** Both star chips light a colander projector in the Old Store, and the child flies the Flying Pan with a dinner plate. Marc passed on “Yes, I approve the colander projector and using both star chips” and asked for “a private version for me to play”.
+29 December 2026 · [The first crew's star projector](2026-12-29-star-projector/README.md) · **On the play link since 31 December.** Both star chips light a colander projector in the Old Store, and the child flies the Flying Pan with a dinner plate. Marc passed on “Yes, I approve the colander projector and using both star chips” and asked for “a private version for me to play”.
 
 29 December 2026 · [The crew cheer after three jobs](../playtest/README.md#what-the-playtest-found) · Game `8b8bc0f4`, live on the play link. Marc: “Nia doesn't really notice when you get all 3 tasks.” Then: “make sure each person responds correctly and with excitement”. Also his yes to “There must be a light switch somewhere!”
 
