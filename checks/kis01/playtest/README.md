@@ -4,7 +4,7 @@
 
 - [The player screen](index.html) asks who is playing: Player 1 to 6. Each one starts at “Pick your cadet” and has their own game.
 - [make.py](make.py) builds the play copy, and only from the frozen version: `python3 -B make.py OUT`. For a new build, see [where things stand](../CONDUCTOR.md#working-on-it). It puts one small script in front of the frozen game and checks that nothing else differs.
-- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `145a1471`).
+- **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · since 29 December, because Marc's players don't all have Claude accounts. No account needed. The website has it in `docs/kis-play/` (commit `fde9d28e`).
 - Each game is saved on that device and in that browser only. Its saves have their own names, apart from the class game's.
 - An earlier copy sits privately on Marc's Claude account. It also keeps a second copy of each game there. The two links don't share games.
 
@@ -24,11 +24,16 @@ From Marc, 29 December:
 7. **On an older iPad “it moves a bit slowish”.** It did hidden work on every frame. **Fixed:** [smoother.py](../revision/smoother.py). In a browser slowed four times, walking in the dock went from 38 to 56 frames a second. An older iPad has not been measured.
 8. **The game took so long to load that a child thought it was stuck.** It is one big download. The [player screen](index.html) now has a loading bar.
 
-9. **Cadet Sam's answers were “small text at bottom. We don't stay in the chat.”** Most of the crew had the same fault somewhere. **Fixed, not on the play link yet:** [talks stay open](../archive/2026-12-31-stay-in-the-talk/README.md). It waits for Marc's yes to the new words.
+9. **Cadet Sam's answers were “small text at bottom. We don't stay in the chat.”** Most of the crew had the same fault somewhere. **Fixed:** [talks stay open](../archive/2026-12-31-stay-in-the-talk/README.md).
+10. **Chronosia, Tamber and Tally Station were black screens** on the play link, because the game looked for their paintings in a folder that isn't there. Found by the thread for the flight. **Fixed:** one line in [flight.py](../revision/flight.py). Nothing else after lift-off changed.
 
 **Not changed:** things to tap, not people, can still leave their words in small text the second time.
 
-**Reported on 31 December, not fixed:** no KIS job offers a smaller example after a second miss, which [our own rule](../../../AGENTS.md) asks for. Seen in the Firefly job. For the other 14 it was only read in the code. Marc decides.
+**Help after two misses, not changed.** [Our rule](../../../AGENTS.md) asks for a smaller example together after a second miss. Codex played all 15 jobs on 31 December and none of them does it. In eight the help is useful anyway, four could be better and three need attention. It said to leave them alone for now:
+
+1. **Target Practice.** After one hit of 9, the game asks the child to group numbers to make 10. There's only one number.
+2. **Cargo Load.** Two different wrong totals get the same vague words about checking the weights.
+3. **Heat Scan.** “Zero bars match” doesn't show a child how to make one.
 
 ## What the Conductor's play-through found
 

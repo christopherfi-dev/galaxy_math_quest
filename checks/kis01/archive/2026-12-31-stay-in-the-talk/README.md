@@ -1,6 +1,6 @@
 # Talks stay open
 
-31 December 2026 · built, **not on the children's play link yet.** It waits for Marc's yes.
+31 December 2026 · **on the children's play link** since the same day (website commit `fde9d28e`). Codex checked it and Marc passed on its approval.
 
 Marc: “Cadet sam. Same chat problems. Her responses are small text at bottom. We don't stay in the chat. We need to check every person we talk to and make sure that does not happen”.
 
@@ -34,6 +34,9 @@ By touch in a Chromium browser, at iPad and phone size: every person above, aski
 
 ## Seen, not changed
 
-- **Lamp Bot:** “How do I help?” is answered about the batteries, even while he's talking about the wire board.
+Codex played all 15 jobs and talked to all 12 characters. It said to leave these alone for now.
+
+- **Lamp Bot gives the wrong instructions.** He asks for help with the runway lights. “How do I help?” then answers about the batteries.
+- **Sal, Nia and Bea** sometimes need one more tap before the other questions show.
 - **Pip and Leo:** when they explain a job step by step, one question can still take the place of another. There is always a way back.
 - **Things** (not people) can still leave their words in small text the second time.
