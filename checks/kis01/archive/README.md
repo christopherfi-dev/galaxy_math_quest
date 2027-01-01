@@ -2,6 +2,12 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [The trips are in the main build, switched off](../revision/trips.py) · **Not on the play link.** The flight thread's trips to every galaxy, and going inside the ship while flying, with the KIS words for them. Marc passed on: “Integrate the trips into the main build behind the switch. Keep them off for children. Verify cross-device saving and correct location reporting before enabling them.” A child inside the ship in space was reported “at the station”. Now classmates and the class see the right galaxy, and a second iPad opens in the same place. Tried in a browser, not on an iPad.
+
+1 January 2027 · [Three lines in Voltara's morning report](../revision/voltarawords.py) · **On the play link**, with Marc's yes. The report could ask how much the tower should hold and want more than the tower can hold. Now it asks “How much energy is that altogether?” The numbers and answers are the same. The class game still has the old lines.
+
+1 January 2027 · [Seeing each other in KIS, and battles from Launch Bay](../revision/seeing.py) · **On the play link**, with Marc's yes. Children who have joined the class see each other in nine KIS rooms, and the training screen offers “Battle a classmate”. Four more rooms wait for [one small file](../../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md) on Marc's server.
+
 1 January 2027 · [Inside the ship while flying](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/leaving-kis/checks/kis01/leaving/trip/README.md) · **Private copy only**, on `claude/leaving-kis`. It waits for Marc to play. What it adds to the save also travels to the class. Before a release it has to be fitted to the new Tally version.
 
 1 January 2027 · [One page on Voltara](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/ONE_PAGE.md) · That thread played all of it and changed nothing. Its first pick is a night view where the lights the child chose come on. Marc decides there.
