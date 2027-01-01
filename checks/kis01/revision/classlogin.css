@@ -1,0 +1,32 @@
+#kisClass{box-sizing:border-box;width:min(880px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 16px);overflow:auto;padding:clamp(14px,3vmin,28px);border:2px solid #5d8db3;border-radius:24px;
+ background:radial-gradient(ellipse at 46% 0%,#1b4569,#0a1d37 70%);color:#eff7ff;font:600 clamp(17px,2.3vmin,20px)/1.35 system-ui,sans-serif;text-align:center}
+#kisClass::backdrop{background:#061225e6}
+#kisClass h2{margin:0 0 .35em;font:800 clamp(25px,3.9vmin,36px)/1.15 system-ui,sans-serif;color:#ffe299}
+#kisClass p{font:inherit;margin:.45em 0;color:#e3f2ff}
+#kisClass .small{font-size:.86em;color:#bcd6ea}
+#kisClass .bad{min-height:1.35em;color:#ffc2ad}
+#kisClass .two{display:grid;gap:14px 30px}
+@media(min-width:700px){#kisClass .two{grid-template-columns:1fr 1fr;align-items:center}}
+#kisClass .game{display:block;margin:.5em auto;padding:10px 14px;max-width:340px;border-radius:14px;border:1px solid #6f9ec0;background:#12324f}
+#kisClass .game b{display:block;font-size:1.2em;color:#ffe08a}
+#kisClass .game span{display:block;font-size:.9em;color:#bfe4f5}
+#kisClass label{display:block;margin:10px auto;max-width:340px;text-align:left;font-size:.9em;color:#bfe4f5}
+#kisClass input{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px 14px;min-height:50px;font:700 22px/1.2 system-ui,sans-serif;color:#10243d;background:#f4f9ff;border:3px solid #7fb3d3;border-radius:12px}
+#kisClass input:focus{outline:3px solid #ffd277;outline-offset:1px}
+#kisClass .pinname{margin:0 0 .3em}
+#kisClass .pin{display:flex;justify-content:center;gap:10px}
+#kisClass .pin b{display:grid;place-items:center;width:52px;height:56px;font-size:30px;color:#10243d;background:#f4f9ff;border:3px solid #7fb3d3;border-radius:12px}
+#kisClass .pin .next{border-color:#ffd277}
+#kisClass .keys{display:grid;grid-template-columns:repeat(3,76px);justify-content:center;gap:8px;margin:12px 0 4px}
+#kisClass button{font:700 clamp(17px,2.3vmin,21px)/1.2 system-ui,sans-serif;min-height:52px;padding:8px 20px;color:#f6fbff;background:#1a3d5a;border:1px solid #82a8c5;border-radius:14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#kisClass .keys button{padding:0;font-size:24px}
+#kisClass button.gold{color:#11243b;background:linear-gradient(#ffe99d,#ffbd51);border-color:#ffedae}
+#kisClass button:disabled{opacity:.6}
+#kisClass button:active{transform:translateY(2px)}
+#kisClass button:focus-visible{outline:3px solid #acf8ef;outline-offset:2px}
+#kisClass .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+#kisClass .pick .game{background:none;border:0;margin:0;padding:4px}
+#kisClass .pick .game b,#kisClass .pick .game span{color:inherit}
+#kisClass:focus{outline:none}
+/* On a phone the buttons stay in view. */
+@media(max-width:699px){#kisClass .row{position:sticky;bottom:calc(-1*clamp(14px,3vmin,28px));margin:8px 0 calc(-1*clamp(14px,3vmin,28px));padding:10px 0 14px;background:#0a1d37}#kisClass .keys{gap:6px;margin-top:8px}#kisClass .keys button{min-height:46px}}
