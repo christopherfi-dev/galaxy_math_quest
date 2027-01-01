@@ -1,4 +1,4 @@
-# Where things stand · 31 December 2026
+# Where things stand · 1 January 2027
 
 Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't add to them.
 
@@ -7,7 +7,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 **Children are playing KIS Station.** It stays frozen, except for what stops them playing and what Marc says yes to. He sends faults as they come up.
 
 - **Play:** https://christopherfi-dev.github.io/galaxy_math_quest/kis-play/ · no account needed · players 1 to 6 · each game is saved on that device.
-- **Version:** `658a7233`. The newest change: [talks stay open](archive/2026-12-31-stay-in-the-talk/README.md), and the pictures on Chronosia, Tamber and Tally Station load. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. On 31 December the target wall opened again, the game got [smoother on older iPads](revision/smoother.py), and the player screen got a loading bar. [How the play copy is made](playtest/README.md).
+- **Version:** `89fd5a52`. The newest change: [it opens faster](revision/quickopen.py), and the test world Orrindell is closed. Before that, [talks stay open](archive/2026-12-31-stay-in-the-talk/README.md), and the pictures on Chronosia, Tamber and Tally Station load. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. On 31 December the target wall opened again, the game got [smoother on older iPads](revision/smoother.py), and the player screen got a loading bar. [How the play copy is made](playtest/README.md).
 - **Saves:** older games open in this version. A game saved in it may not open in an older version.
 - **After lift-off has its own thread**: the flight, space and landing. It works under [Marc's rules](leaving/README.md), one job at a time. Now: going inside the ship while flying, private copy only. Its work is on `claude/leaving-kis` and isn't merged. Only the Conductor changes the children's link. [Voltara](../../design/voltara/README.md) has a thread that looks and writes one page. It builds nothing. The other worlds wait until Marc asks.
 
@@ -23,7 +23,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
-- The [trip to Galaxy Metrica](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/trip), to play. If he keeps it, release it together with the KIS words: `build.py --next freeflight`.
+- The [trip to Galaxy Metrica](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/trip), to play. If he keeps it, release it together with the KIS words: `build.py --next freeflight`. Both the trip and `flight.py` now close Orrindell, so take that block out of one of them.
 - Better help in [three jobs](playtest/README.md#what-the-playtest-found): Target Practice, Cargo Load and Heat Scan. Left alone for now.
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
