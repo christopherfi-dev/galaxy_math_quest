@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Zephyron has a strange sound, and a silent beacon invites nobody](../leaving/trip/README.md) · Private copy only. Two points from Codex's review. Marc read the words first and said “Yes”. The singing grass is from his 2023 page.
+
 1 January 2027 · [Nobody can visit Orrindell](../leaving/trip/README.md) · Private copy only. Marc: “Orindell shouldn't be a place we can visit right now.” Codex had typed “land on Zephyron” and landed there. The children's game still has the way in.
 
 1 January 2027 · [Zephyron is a possible planet](../leaving/trip/README.md) · Private copy only. It was lit. Marc: “No. I don't think it should be lit. Maybe have an exclamation warning symbol. It says like "possible planet. We are currently running tests" or something”.

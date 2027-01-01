@@ -15,10 +15,11 @@ const KTW = {
   space: 'You are in space. Earth needs a new home, and your ship can search for one. Tap a galaxy to fly there.',
   worm: 'Hold on! The wormhole pulls you in.',
   metrica: 'Galaxy Metrica. Your ship scans every planet. The ones that light up have air you can breathe and ground you can walk on.',
-  numerix: 'Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land, or tap the trade beacon to trade.',
+  numerix: 'Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land.',
+  numerixOpen: 'Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land, or tap the trade beacon to trade.',
   databa: 'Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock.',
   geometrica: "Galaxy Geometrica. Your ship scans every planet, and none of them light up. But one is a possible planet: Zephyron. You can't land yet.",
-  zephyron: "Zephyron might be safe. We are currently running tests, so you can't land yet.",
+  zephyron: "Your radio picks up a strange sound from Zephyron. Is that singing? Your scanner finds huge fields of grass, waving in the wind. We are currently running tests, so you can't land yet.",
   sign: ['Possible planet', 'We are currently running tests.'],
   hint: { metrica: 'Tap a planet that is lit up to land on it.', numerix: 'Tap Voltara to land.', numerixOpen: 'Tap the trade beacon to trade. Or tap Voltara to land.', databa: 'Tap Tally Station to dock.', geometrica: "You can't land here yet." },
   back: ' To see all the galaxies, tap Space map.',
@@ -107,7 +108,7 @@ function ktFly(R, dt) { let dx = 1, dy = -.3, W = R * 1.02, flame = false, ox = 
   if (S.ship && !KT.hop && !SP.to) { cx.font = `italic 700 ${Math.max(13, Math.min(16, vw * .016))}px "Andika", "Trebuchet MS", sans-serif`; cx.textAlign = 'center'; const tw = cx.measureText(S.ship).width / 2, x = Math.max(tw + 4, Math.min(vw - tw - 4, X)), free = y => !SPHIT.some(h => (h.box || []).some(b => b && x + tw > b[0] && x - tw < b[2] && y + 5 > b[1] && y - 13 < b[3])), y = [Y - R * .36, Y + R * .5].find(free);
     if (y) { cx.lineJoin = 'round'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(6,9,18,.85)'; cx.strokeText(S.ship, x, y); cx.fillStyle = '#ffd98a'; cx.fillText(S.ship, x, y); } } }
 function ktArrive() { const id = SP.to; SP.to = null; SP.out = false; S.at = id; delete S.fly; save(); beep(520, .15); drawWords();
-  say(id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : KTW[id]); }
+  say(id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : KTW[id === 'numerix' && tradeOpen() ? 'numerixOpen' : id]); }      /* no invitation to trade while the beacon is silent */
 
 /* ---- the wormholes. Each one shows what its galaxy is about: measuring tapes for Metrica, the numbers 1 to 100 for Numerix, bar graphs for Databa, shapes for
    Geometrica. cols: deep, bright, second colour, ridges, ring, light at the end, flash. glow and haze: the mouth on the map. V: how long the picture on the walls is,

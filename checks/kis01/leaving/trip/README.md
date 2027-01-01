@@ -28,15 +28,15 @@ Zephyron's picture follows Marc's 2023 page: fields of singing grass, and a drin
 
 ## Words that are new
 
-Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip.py`. Marc has agreed to the belt's first line, and said go to Numerix's words. He has seen the rest and hasn't said yet.
+Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip.py`. Marc has agreed to the belt's first line, and said yes to what Numerix says on arrival and what Zephyron says when tapped. He has seen the rest and hasn't said yet.
 
 | Where | Old | New |
 |---|---|---|
-| Arriving at Numerix | Galaxy Numerix. One planet shines here: Voltara. A trade beacon floats beside it. Tap the planet to land. Or tap the beacon to trade. | Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land, or tap the trade beacon to trade. |
+| Arriving at Numerix | Galaxy Numerix. One planet shines here: Voltara. A trade beacon floats beside it. Tap the planet to land. Or tap the beacon to trade. | Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land. With the beacon open, the end is: Tap it to land, or tap the trade beacon to trade. |
 | Arriving at Databa | Galaxy Databa. A maze bursting with cosmic facts! Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the galaxy again to dock. Or type: dock. | Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock. |
 | Arriving at Geometrica | Galaxy Geometrica. A universe of wild shapes! One planet waits here: Zephyron. It is not built yet. | Galaxy Geometrica. Your ship scans every planet, and none of them light up. But one is a possible planet: Zephyron. You can't land yet. |
 | On Zephyron | (nothing) | Possible planet. We are currently running tests. |
-| Tapping Zephyron | (nothing) | Zephyron might be safe. We are currently running tests, so you can't land yet. |
+| Tapping Zephyron | (nothing) | Your radio picks up a strange sound from Zephyron. Is that singing? Your scanner finds huge fields of grass, waving in the wind. We are currently running tests, so you can't land yet. |
 | Hint at Numerix | Tap the planet to land on Voltara. With the beacon open: Tap the trade beacon to trade. Or tap the planet to land on Voltara. | Tap Voltara to land. With the beacon open: Tap the trade beacon to trade. Or tap Voltara to land. |
 | Hint at Databa | Tap the galaxy again to dock. Or tap another galaxy to fly there. | Tap Tally Station to dock. |
 | Hint at Geometrica | Tap a galaxy to fly there. | You can't land here yet. |
@@ -76,14 +76,14 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 **Metrica:** the trip out, all four dark planets, landing on all four worlds and leaving again, flying home and docking, Skip, the Menu and cards, closing the game in the wormhole and on Tamber, and the belt. After the belt's words changed: one look at the belt and one at the flight desk in KIS.
 
-**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy.
+**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy. After the new words: Zephyron's on an upright iPad and three phone sizes, and Numerix's with the beacon silent and open.
 
 ## Written down, not fixed
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
 - **The children's game still has the way in to Orrindell.** In Geometrica, typing “land” or “land on Zephyron” goes there, and so does the Actions list. The Conductor changes that game, after Marc's yes.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
-- From Codex's review, waiting for Marc's yes to the words: Zephyron could give a discovery from space, like the singing grass on his 2023 page. At Numerix, the arrival words invite a child to trade while the trade beacon is still silent.
+- An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.
 - From Codex's review, for later: the dark planets are the same four kinds in every galaxy. Each galaxy could have its own strange reasons.
 - After a child has mended Tally Station's power, the words in space still say it is dark and quiet.
 - In the children's game, Voltara's city lights show from space even while the city is dark.
