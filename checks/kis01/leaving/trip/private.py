@@ -22,7 +22,10 @@ page = swap((OLD / "index.html").read_text(encoding="utf8"), [
     ("Lift off in a finished ship, choose any galaxy, land on a world and fly home.", "Fly from KIS Station through a wormhole to any galaxy. In each one, only what is safe lights up."),
     ("<h1>Where will you fly?</h1>", "<h1>Fly to any galaxy</h1>"),
     (" [1,'Lift off','Your ship is finished. Go to Launch Bay and tap the star on the flight desk.'],\n [2,'Already in space','You left KIS before the change. Now you can fly anywhere.']",
-     " [2,'In space, beside KIS','Start here. Tap any galaxy.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']")])
+     " [2,'In space, beside KIS','Start here. Tap any galaxy.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']"),
+    # The game keeps a second copy of the save for the open tab. "Start this again" has to clear that one too, or the old game comes back.
+    ("if(fresh)for(const k of saved(n))store.removeItem(k);",
+     "if(fresh){for(const k of saved(n))store.removeItem(k);try{for(const k of Object.keys(sessionStorage))if(k.startsWith(pre(n)))sessionStorage.removeItem(k)}catch{}}")])
 make = swap((OLD / "make.py").read_text(encoding="utf8"), [
     ("HERE = Path(__file__).resolve().parent", f"HERE = Path({str(OLD)!r})"), ("kis-leaving", "kis-trip"),
     ('page = (HERE / "index.html").read_text(encoding="utf8")', "page = PAGE")])
