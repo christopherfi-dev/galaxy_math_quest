@@ -15,7 +15,7 @@ let php,web,browser;
   fs.copyFileSync(path.join(ROOT,'docs/battle/cards.json'),T+'/server/api/cards.json');
   fs.writeFileSync(T+'/server/api/config.php',`<?php return ['data_dir'=>'${T}/data','setup_code'=>'madeupword','session_hours'=>10,'allow_origin'=>'${WEB}','ai'=>['provider'=>'','key'=>'']];`);
   php=spawn('php',['-S','127.0.0.1:3561','-t',T+'/server'],{stdio:'ignore',env:{...process.env,PHP_CLI_SERVER_WORKERS:'4'}});
-  execFileSync('python3',['-B',path.join(__dirname,'build.py'),'--out',T+'/web/kis','--next','classlogin'],{env:{...process.env,KIS_CLASS_API:API}});
+  execFileSync('python3',['-B',path.join(__dirname,'build.py'),'--out',T+'/web/kis'],{env:{...process.env,KIS_CLASS_API:API}});
   web=http.createServer((q,r)=>{const f=path.join(T,'web',path.normalize(new URL(q.url,WEB).pathname));if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':/html$/.test(f)?'text/html; charset=utf-8':'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(3562,'127.0.0.1');
   await until(()=>ask({action:'load'}));
   await ask({action:'t_setup',setup_code:'madeupword',password:'madeup-teacher'});
