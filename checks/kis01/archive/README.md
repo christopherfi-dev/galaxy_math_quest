@@ -6,7 +6,7 @@
 
 1 January 2027 · [Three lines in Voltara's morning report](../revision/voltarawords.py) · **On the play link**, with Marc's yes. The report could ask how much the tower should hold and want more than the tower can hold. Now it asks “How much energy is that altogether?” The numbers and answers are the same. The class game still has the old lines.
 
-1 January 2027 · [Seeing each other in KIS, and battles from Launch Bay](../revision/seeing.js) · **On the play link**, with Marc's yes. Children who have joined the class see each other in nine KIS rooms, and the training screen offers “Battle a classmate”. Four more rooms wait for [one small file](../../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md) on Marc's server.
+1 January 2027 · [Seeing each other in KIS, and battles from Launch Bay](../revision/seeing.py) · **On the play link**, with Marc's yes. Children who have joined the class see each other in nine KIS rooms, and the training screen offers “Battle a classmate”. Four more rooms wait for [one small file](../../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md) on Marc's server.
 
 1 January 2027 · [Inside the ship while flying](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/leaving-kis/checks/kis01/leaving/trip/README.md) · **Private copy only**, on `claude/leaving-kis`. It waits for Marc to play. What it adds to the save also travels to the class. Before a release it has to be fitted to the new Tally version.
 
