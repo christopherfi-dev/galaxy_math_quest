@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Your own ship flies to the new Tally Station](../revision/tallynew.py) · **On the play link.** A child keeps the ship, cards, parts and Bag, can close the game on Tally and come back, and can fly home. Any galaxy can be first. The whole Tally story was played through inside it in a browser, twice, not on an iPad. Marc: “She wants to keep her ship. And fly to tally.”
+
 1 January 2027 · [KIS opens faster](../revision/quickopen.py), and the test world Orrindell is closed · **On the play link.** The wait at the start is less than half as long, measured in a browser and not on an iPad. Marc said “Yeah” to putting both on the children's link. On Orrindell: “Orindell shouldn't be a place we can visit right now.”
 
 1 January 2027 · [Voltara gets its own thread](../../../design/voltara/README.md) · It looks and writes one page. It builds nothing. Marc: “I'm afraid it may be disappointing”, “The ending is not very clear.”
