@@ -78,30 +78,43 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 **Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy. After the new words: Zephyron's on an upright iPad and three phone sizes, and Numerix's with the beacon silent and open.
 
-## Next, waiting for Marc's yes: Tally Station beside KIS
+## Next, waiting for Marc's yes: the ship's menu
 
-Nothing here is built. Marc, 1 January: “tally station should be a direct link when we leave KIS station”, with a message from there, a distress signal or “help or something”, and it should appear as “a Tiny thing in the galaxy where the KIS station is”.
+Nothing here is built. Marc, 1 January:
 
-- **Changes:** Tally Station leaves Galaxy Databa and sits beside KIS, tiny, with a flashing red light. A child who leaves KIS gets its distress signal. One tap flies straight there, with no wormhole. The light stops when the child gets Tally's power back on.
-- **Stays the same:** everything inside Tally Station, the wormholes, the other galaxies and the children's game. A child can still choose a galaxy first.
-- **Stop** when Marc can fly from KIS to Tally Station and back in his private copy.
-- **The cost:** Galaxy Databa has only dark planets for now. Marc's 2023 page put Operation Stardust in Galaxy Databa. The end of Tally's story still points there (the pull, and the crew's journey home), so those words can stay.
+- “We could have [Tally] station be in databa. And that's a direct button they can click?” The menu in the ship “needs to be the simalar menu as when they're on KIS station”. “So they get messages and they could choose to go there then”.
+- “Or do they need. Separate ship menu. should everything just be a direct travel with a button?”
+- “Or should it be like a scan and then choose to see like there's like a [comet] coming or asteroids and they choose to go there or avoid them?” “And then be like little stories each time”.
+- “Or they could choose to go to directly to a certain galaxy and explore”, or go straight to a known place because “I've sent their coordinates”, and “it'll tell you you are taking the worm hole to databa to go follow the coordinate points to tally station”.
 
-| When | Now | New |
-|---|---|---|
-| Leaving KIS, until the child has been to Tally Station | You are in space. Earth needs a new home, and your ship can search for one. Tap a galaxy to fly there. | Your radio picks up a distress signal. A computer voice says, "Help! This is Tally Station. Help!" You call back, but nobody answers. Tap Tally Station to fly there. Or tap a galaxy to search for Earth's new home. |
-| Arriving in Galaxy Databa | Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock. | Galaxy Databa. Your ship scans every planet, and not one of them is safe. You can't land here yet. |
-| The hint in Galaxy Databa | Tap Tally Station to dock. | You can't land here yet. |
-| Leaving Tally Station | You undock from Tally Station. Galaxy Databa glows around you. | You undock from Tally Station. The KIS Station is close by. |
-| The hint beside KIS | Tap the KIS Station to dock. Or tap a galaxy to fly there. | Tap the KIS Station or Tally Station to dock. Or tap a galaxy to fly there. |
-| Typing “dock” in a galaxy | Tally Station is in Galaxy Databa. Fly there first. To go into the KIS Station, fly there and dock. | Tally Station is close to the KIS Station. Fly to the KIS Station first. Then dock. |
+Today the ship has one Menu button. It opens the class game's old white panel, with the mission report in it. KIS has a dark bar: My ship, My cards, Bag, Call Control, Hint, Actions and ☰.
 
-A computer voice calls, because Tally's own story says the station went quiet two days ago and nobody answers. On the smallest phones the new message covers the two lower galaxies, so that needs care.
+**The proposal:** the same bar in the same place, with the ship's own buttons. Messages takes the place of Call Control. Coordinates and Scan are new. Actions, the word book, sound, music, typing and the mission report go under ☰. A child explores by tapping a galaxy, as now. A button goes only to a place that somebody sent or the child has landed on, so exploring still matters.
+
+**Job 1: the bar, Messages and Coordinates**
+
+- **Changes:** the bar replaces the Menu button and the white panel. The first time a child leaves KIS, Tally Station's distress signal comes in, with a button that flies there. “Not now” leaves it under Messages. Coordinates lists KIS Station, Voltara, Tally Station and every planet the child has landed on. One tap takes the right wormhole and goes straight there.
+- **Stays the same:** Tally Station stays in Galaxy Databa. The galaxies, the wormholes, the asteroid belt, all the old words and the children's game.
+- **Stop** when Marc can leave KIS, get the message, fly to Tally Station from it and come home from Coordinates.
+
+| When | New words |
+|---|---|
+| Leaving KIS for the first time | Your radio picks up a distress signal. A computer voice says, "Help! This is Tally Station, in Galaxy Databa. Help!" You call back, but nobody answers. (Fly to Tally Station · Not now) |
+| On the way | You are taking the wormhole to Galaxy Databa. Then your ship will follow the coordinates to Tally Station. |
+| Opening Coordinates | Your ship knows the way to these places. |
+| Opening Messages when there are none | No new messages. |
+
+A computer voice calls, because Tally's own story says the station went quiet two days ago and nobody answers.
+
+**Job 2, later: Scan.** It shows what is around the ship: a comet, asteroids, somebody to save, something strange. Each one is a little story, and the child goes closer or stays away. Marc sees the stories first.
+
+An earlier idea from the same day, a tiny Tally Station beside KIS, gave way to this one.
 
 ## Written down, not fixed
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
 - **The children's game still has the way in to Orrindell.** In Geometrica, typing “land” or “land on Zephyron” goes there, and so does the Actions list. The Conductor changes that game, after Marc's yes.
+- The Tally Station a child reaches from the ship is the class game's version, with the old white menu. The Tally demo has the KIS bar.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
 - An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.
 - From Codex's review, for later: the dark planets are the same four kinds in every galaxy. Each galaxy could have its own strange reasons.
