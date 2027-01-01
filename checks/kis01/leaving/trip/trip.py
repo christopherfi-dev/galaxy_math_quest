@@ -14,6 +14,12 @@ CHILDREN = "fc542726"      # codex/tally-build-07. The children play 658a7233, a
 OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber", "voltara", "beacon", "tally"] + [f"rock{i}" for i in range(5)]
 
 
+# The ship's bar. It has the same place and the same look as the one on KIS: what the child has on top, what the ship can do below
+DOCK = """<nav id="ktdock" aria-label="Your ship's menu"><div><button type="button" id="ktb_bag" data-kt="bag">Bag</button><button type="button" id="ktb_ship" data-kt="ship">My ship</button><button type="button" id="ktb_cards" data-kt="cards">My cards</button></div><div><button type="button" data-kt="messages">Messages<i id="ktdot" hidden>1</i></button><button type="button" data-kt="coords">Coordinates</button><button type="button" data-kt="hint">Hint</button><button type="button" id="ktb_more" data-kt="more" aria-label="More options">☰</button></div></nav>
+<div id="ktcard" role="dialog" aria-live="polite" hidden><div id="ktbox"></div></div>
+"""
+
+
 def fly(html):
     def patch(before, after, times=1):
         nonlocal html
@@ -38,11 +44,11 @@ def fly(html):
     cut("function spaceHint() {", "function actSpace(text, out) {")
     cut("function tapSpace(e) {", "/* =====================================================================\n   GALACTIC TRADE")
     cut("function nearZoomAvoid() {", "/* one classmate's ship:")
-    html = html.replace("/* SPACE HAZARDS: quick sums on the way.", "const SPPIC = " + json.dumps(art) + ";\n" + (HERE / "trip.js").read_text() + "/* SPACE HAZARDS: quick sums on the way.", 1)
+    html = html.replace("/* SPACE HAZARDS: quick sums on the way.", "const SPPIC = " + json.dumps(art) + ";\nconst KTTHINGS = " + (HERE / "things.json").read_text() + ";\n" + (HERE / "trip.js").read_text() + "/* SPACE HAZARDS: quick sums on the way.", 1)
 
     # KIS in the middle, and the five galaxies around it
     for name, old, new in [("station", "x: .5,  y: .6", "x: .5,  y: .45"), ("numerix", "x: .2,  y: .38", "x: .17, y: .3"), ("patternox", "x: .84, y: .42", "x: .83, y: .3"),
-                           ("metrica", "x: .78, y: .8", "x: .8,  y: .7"), ("geometrica", "x: .22, y: .82", "x: .2,  y: .7"), ("databa", "x: .6,  y: .22", "x: .5,  y: .13")]:
+                           ("metrica", "x: .78, y: .8", "x: .8,  y: .67"), ("geometrica", "x: .22, y: .82", "x: .2,  y: .67"), ("databa", "x: .6,  y: .22", "x: .5,  y: .13")]:
         a = html.index("const GAL = {")
         b = html.index("};", a)
         block = html[a:b]
@@ -53,8 +59,9 @@ def fly(html):
     # The screen
     patch("tNow += dt; zap = Math.max(0, zap - dt); setPlace();", "tNow += dt; zap = Math.max(0, zap - dt); setPlace(); ktTick();")
     patch("(widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space')", "(widget && widget.kind === 'haz' ? 'Asteroid Belt' : ktIn() ? GAL[S.at].name : 'Deep Space')")
-    patch('<div class="wrap">\n  <p id="netbar"', '<div id="ktbar"><button type="button" class="ktb" id="ktmap" hidden>Space map</button><button type="button" class="ktb" id="ktmenu" aria-expanded="false" hidden>Menu</button></div><button type="button" class="ktb" id="ktskip" hidden>Skip</button>\n<div class="wrap">\n  <p id="netbar"')
+    patch('<div class="wrap">\n  <p id="netbar"', '<div id="ktbar"><button type="button" class="ktb" id="ktmap" hidden>Space map</button></div><button type="button" class="ktb" id="ktskip" hidden>Skip</button>\n' + DOCK + '<div class="wrap">\n  <p id="netbar"')
     html = html.replace("</style>", (HERE / "trip.css").read_text() + "</style>", 1)
+    patch('<div id="side">', '<div id="side">\n  <section id="ktbag"></section>')
     # In space the words sit on the picture. A card used to cover the flight and wait for OK.
     patch("if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') {", "if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive' && S.mode !== 'space') {")
     patch("S.ended ? 'You are in space. Tap a galaxy to fly there.'", "S.ended ? (S.at === 'station' ? KTW.space : 'You are in space. ' + spaceHint())")

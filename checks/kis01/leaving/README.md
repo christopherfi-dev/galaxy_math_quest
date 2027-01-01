@@ -4,7 +4,7 @@ For the thread that takes over what happens after lift-off. Written by the Condu
 
 ## Now · 1 January
 
-**One job: [the trips from KIS to every galaxy](trip/README.md).** Metrica came first. Marc played it, asked for a number of planets in each galaxy with only one lit and named, and said “Go. Do that for every galaxy.” It is a private copy, waiting for him to play. Patternox stays shut. Everything below stays paused.
+**One job: [the trips from KIS to every galaxy](trip/README.md).** Metrica came first. Marc played it, asked for a number of planets in each galaxy with only one lit and named, and said “Go. Do that for every galaxy.” Then the ship got KIS's menu, with Messages and Coordinates: “Yes please. Continue”. It is a private copy, waiting for him to play. Patternox stays shut. Everything below stays paused.
 
 ## Now · 31 December
 

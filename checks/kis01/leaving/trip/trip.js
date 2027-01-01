@@ -24,6 +24,10 @@ const KTW = {
   hint: { metrica: 'Tap a planet that is lit up to land on it.', numerix: 'Tap Voltara to land.', numerixOpen: 'Tap the trade beacon to trade. Or tap Voltara to land.', databa: 'Tap Tally Station to dock.', geometrica: "You can't land here yet." },
   back: ' To see all the galaxies, tap Space map.',
   map: 'Tap a galaxy to fly there.',
+  sos: 'Your radio picks up a distress signal. A computer voice says, "Help! This is Tally Station, in Galaxy Databa. Help!" You call back, but nobody answers.',
+  way: (galaxy, place) => `You are taking the wormhole to ${galaxy}. Then your ship will follow the coordinates to ${place}.`,
+  coords: 'Your ship knows the way to these places.',
+  quiet: 'No new messages.',
   airless: "There is no air here. You can't land.",
   molten: "The ground is melted rock. Your ship would sink. You can't land.",
   cloudy: "This planet is all cloud. There is no ground to stand on. You can't land.",
@@ -63,7 +67,7 @@ const KTG = {
 const spSpot = o => { const a = spTall() ? o.tall : o.wide, m = Math.min(vw, vh); return { x: a[0] * vw, y: a[1] * vh, r: (a[2] || 0) * m }; };
 const SPMODE = { planet: 'voltara', world: 'beacon', chrono: 'chronosia', xylo: 'xylophora', len: 'brindaro', tamber: 'tamber', tally: 'tally', star: 'tally' };      /* which planet the ship rises from */
 const SPBELT = { x: .5, y: .735 };      /* the belt is one more place on the map, for those who want it */
-const KT = { g: 'metrica', worm: null, scan: null, hop: null, in: 0, ask: null, menu: false, full: null };
+const KT = { g: 'metrica', worm: null, scan: null, hop: null, in: 0, ask: null, full: null, dest: null, card: null, tray: null, free: 0 };
 const ktIn = () => S.mode === 'space' && !!KTG[S.at] && !SP.to && !SP.out;      /* inside a galaxy. KT.g: the one that is on the screen */
 const ktDone = () => !KT.scan || tNow - KT.scan.t0 > KT.scan.t;
 const spBusy = () => !!(widget && widget.kind !== 'nearask');
@@ -96,7 +100,7 @@ function ktMap(R, dt) { const S0 = GAL.station, live = KT.in === 0 && !KT.worm;
     gr.addColorStop(0, 'rgba(190,90,255,.45)'); gr.addColorStop(1, 'rgba(190,90,255,0)'); cx.fillStyle = gr; circ(X, Y, rz); cx.fill(); cx.setLineDash([4, 6]); cx.strokeStyle = 'rgba(220,170,255,.8)'; cx.lineWidth = 2; circ(X, Y, rz * .8); cx.stroke(); cx.setLineDash([]); cx.font = `${Math.max(12, vw * .016)}px "Andika", sans-serif`; cx.fillStyle = '#e9d6ff'; cx.textAlign = 'center'; cx.fillText('the pull', X, Y + 5); }
   if (!live) return;
   for (const [id, g] of Object.entries(GAL)) { const X = g.x * vw, Y = g.y * vh, ly = ktFloor(Y + R * (id === 'station' ? .84 : .98), vw >= 520 ? 42 : 18), box = [spName(g.name, X, ly)]; if (vw >= 520) box.push(spLine(g.line, X, ly + 27)); SPHIT.push({ kind: 'galaxy', id, x: X, y: Y, r: R * (id === 'station' ? .85 : 1.1), box }); }
-  if (HAZON.on) { const X = SPBELT.x * vw, Y = SPBELT.y * vh; SPHIT.push({ kind: 'belt', id: 'belt', x: X, y: Y, r: Math.max(28, R * .7), box: [spName('Asteroid belt', X, ktFloor(Y + R * .62 + 6, 18), Math.max(13, Math.min(16, vw * .0155)))] }); } }
+  if (HAZON.on) { const X = SPBELT.x * vw, Y = SPBELT.y * vh; SPHIT.push({ kind: 'belt', id: 'belt', x: X, y: Y, r: Math.max(28, R * .7), box: [spName('Asteroid belt', X, vw < 520 ? Y - R * .6 : ktFloor(Y + R * .62 + 6, 18), Math.max(13, Math.min(16, vw * .0155)))] }); } }
 const spPark = id => id === 'station' ? (spTall() ? [.26, .5] : [.35, .38]) : [GAL[id].x + (GAL[id].x > .7 ? -.09 : .09) * (spTall() ? 1.25 : 1), GAL[id].y + .045];      /* the ship waits beside a place, never on top of it */
 function ktFly(R, dt) { let dx = 1, dy = -.3, W = R * 1.02, flame = false, ox = 0, oy = 0; const w = KT.worm;
   if (w) { const q = w.mouth ? spEase(w.q) : 0; if (!w.mouth) return; dx = w.left ? -1 : 1; dy = .3; const a = q * 2.2, L = Math.hypot(w.sx - w.x, w.sy - w.y) * (1 - q), A = Math.atan2(w.sy - w.y, w.sx - w.x) + a; return spShip(w.x + Math.cos(A) * L, w.y + Math.sin(A) * L, W * (1 - .93 * q), spTilt(dx, dy), dx < 0, true); }
@@ -108,6 +112,7 @@ function ktFly(R, dt) { let dx = 1, dy = -.3, W = R * 1.02, flame = false, ox = 
   if (S.ship && !KT.hop && !SP.to) { cx.font = `italic 700 ${Math.max(13, Math.min(16, vw * .016))}px "Andika", "Trebuchet MS", sans-serif`; cx.textAlign = 'center'; const tw = cx.measureText(S.ship).width / 2, x = Math.max(tw + 4, Math.min(vw - tw - 4, X)), free = y => !SPHIT.some(h => (h.box || []).some(b => b && x + tw > b[0] && x - tw < b[2] && y + 5 > b[1] && y - 13 < b[3])), y = [Y - R * .36, Y + R * .5].find(free);
     if (y) { cx.lineJoin = 'round'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(6,9,18,.85)'; cx.strokeText(S.ship, x, y); cx.fillStyle = '#ffd98a'; cx.fillText(S.ship, x, y); } } }
 function ktArrive() { const id = SP.to; SP.to = null; SP.out = false; S.at = id; delete S.fly; save(); beep(520, .15); drawWords();
+  if (KT.dest === id) { KT.dest = null; return dockStation(say); } if (KT.dest) return;      /* home from Coordinates: straight inside */
   say(id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : KTW[id === 'numerix' && tradeOpen() ? 'numerixOpen' : id]); }      /* no invitation to trade while the beacon is silent */
 
 /* ---- the wormholes. Each one shows what its galaxy is about: measuring tapes for Metrica, the numbers 1 to 100 for Numerix, bar graphs for Databa, shapes for
@@ -185,12 +190,13 @@ function ktCockpit(al, t) { const j = calm ? 0 : Math.sin(t * 23) * 1.6 + Math.s
   cx.restore(); }
 /* in: from the map into a galaxy. out: from a galaxy back to KIS */
 function ktWorm(way) { const g = way === 'in' ? SP.to : SP.from, seen = !!(S.worm || {})[g], R = Math.min(vw, vh) * .135, X = (way === 'in' ? GAL[g].x : SP.x) * vw, Y = (way === 'in' ? GAL[g].y : SP.y) * vh, b = calm ? .9 : seen ? 2.6 : 4.2, far = KTHOLE[g].len; ktWall(g, way === 'out');
-  const sp = far ? far[seen ? 1 : 0] / (b * 2.85) : 1;      /* 2.85: how far the ship flies in a second, on average */ KT.worm = { g, way, t0: tNow, a: calm ? .01 : 1.25, b, sp, mouth: true, q: 0, x: X, y: Y, sx: way === 'in' ? KT.px : X - R * 1.4, sy: way === 'in' ? KT.py : Y, left: way === 'in' && X < KT.px, z: far && !calm ? -1.25 * .9 * sp : 0, seen }; TRAIL.length = 0; say(KTW.worm); beep(90, 1.1, 'sawtooth'); }
+  const sp = far ? far[seen ? 1 : 0] / (b * 2.85) : 1;      /* 2.85: how far the ship flies in a second, on average */ KT.worm = { g, way, t0: tNow, a: calm ? .01 : 1.25, b, sp, mouth: true, q: 0, x: X, y: Y, sx: way === 'in' ? KT.px : X - R * 1.4, sy: way === 'in' ? KT.py : Y, left: way === 'in' && X < KT.px, z: far && !calm ? -1.25 * .9 * sp : 0, seen }; TRAIL.length = 0; if (!ktPlace(KT.dest)) say(KTW.worm);      /* on a direct trip the words about where it goes stay up, so there is time to read them */
+  beep(90, 1.1, 'sawtooth'); }
 function ktWormDraw(dt) { const w = KT.worm, t = tNow - w.t0, H0 = KTHOLE[w.g]; KTGL.slow = KTGL.slow * .9 + dt * .1; if (KTGL.slow > .036 && KTGL.px > 500) KTGL.px = 500; if (w.skip || t >= w.a + w.b) return ktWormEnd(); w.q = Math.min(1, t / w.a); w.mouth = w.q < 1; const u = Math.max(0, (t - w.a) / w.b); w.z += dt * w.sp * (.9 + 2.6 * spStep(0, .5, u)); if (calm) w.z = 0;
   const end = spStep(.74, 1, u), m = Math.min(vw, vh) * .49, k = .03 + .97 * spStep(0, .78, w.q), f = spStep(.62, 1, w.q), r = m * k + (Math.hypot(vw, vh) * .51 - m) * f * k, X = w.x + (vw / 2 - w.x) * k, Y = w.y + (vh / 2 - w.y) * k, W = vw * (k + .25 * f * (1 - k)), H = vh * (k + .25 * f * (1 - k));
   if (w.mouth) { const gl = cx.createRadialGradient(X, Y, r * .8, X, Y, r * 1.25 + 14); gl.addColorStop(0, `rgba(${H0.glow},.85)`); gl.addColorStop(1, `rgba(${H0.haze},0)`); cx.fillStyle = gl; circ(X, Y, r * 1.25 + 14); cx.fill(); cx.save(); circ(X, Y, r); cx.clip(); ktTunnel(X - W / 2, Y - H / 2, W, H, t, w, 0); cx.restore(); } else { ktTunnel(0, 0, vw, vh, t, w, end); ktCockpit(spStep(0, .1, u), t); } }
 function ktWormEnd() { const w = KT.worm; KT.worm = null; (S.worm || (S.worm = {}))[w.g] = 1; KT.glow = tNow; KT.flash = KTHOLE[w.g].flash; beep(620, .35);
-  if (w.way === 'in') { ktArrive(); const p = spPark(w.g); SP.x = p[0]; SP.y = p[1]; KT.g = w.g; KT.in = 1; KT.scan = { t0: tNow + (calm ? 0 : .5), t: calm ? .01 : w.seen ? 1.5 : 3.4 }; return; }
+  if (w.way === 'in') { ktArrive(); const p = spPark(w.g); SP.x = p[0]; SP.y = p[1]; KT.g = w.g; KT.in = 1; if (!KT.dest) KT.scan = { t0: tNow + (calm ? 0 : .5), t: calm ? .01 : w.seen ? 1.5 : 3.4 }; return; }
   const p = spPark('station'); SP.x = p[0]; SP.y = p[1]; KT.in = 0; if (SP.to === 'station') return ktArrive(); save(); }
 const ktGlow = () => { const k = KT.glow == null ? 1 : (tNow - KT.glow) / .7; if (k >= 1) return; cx.fillStyle = `rgba(${KT.flash},${(1 - spEase(k)) * .95})`; cx.fillRect(0, 0, vw, vh); };
 
@@ -228,7 +234,7 @@ function ktOwn(k, list, at) { const h = ktHome(), hop = KT.hop; let x = h[0], y 
   spShip(x, y, w, spTilt(dx, dy), dx < 0, !!hop || k < 1); if (!hop && k > .9) SPHIT.push({ kind: 'ship', id: 'ship', x, y, r: w * .42 }); }
 
 /* classmates' ships park near the child's own ship, clear of the planets, the names, the buttons and the words */
-function nearZoomAvoid() { const h = ktHome(), c = cv.getBoundingClientRect(), bars = ['ktbar', 'log'].map(id => document.getElementById(id)).filter(e => e && e.offsetWidth).map(e => { const a = e.getBoundingClientRect(); return [a.left - c.left, a.top - c.top, a.right - c.left, a.bottom - c.top]; });
+function nearZoomAvoid() { const h = ktHome(), c = cv.getBoundingClientRect(), bars = ['ktbar', 'log', 'ktdock'].map(id => document.getElementById(id)).filter(e => e && e.offsetWidth).map(e => { const a = e.getBoundingClientRect(); return [a.left - c.left, a.top - c.top, a.right - c.left, a.bottom - c.top]; });
   return [SPHIT.filter(q => q.kind !== 'ship').map(q => [q.x, q.y, q.r * 1.1 + 14]), nearTitle().concat([[h[0] - h[2] / 2, h[1] - h[2] * .3, h[0] + h[2] / 2, h[1] + h[2] * .3]], bars, SPHIT.flatMap(q => q.box || []))]; }
 
 /* ---- one frame of space ---- */
@@ -236,12 +242,13 @@ function drawSpace(dt) {
   if (widget && widget.kind === 'haz') return drawBelt(dt);
   if (widget && widget.kind === 'market') return GMQTrade.frame(dt);
   if (widget && widget.kind === 'trade') return drawTrade(dt);
-  if (SP.seen == null || tNow - SP.seen > .4) { const from = SP.seen == null ? null : KT.last; SP.out = false; KT.hop = null; KT.worm = null; KT.scan = null; KT.ask = null; KT.in = ktIn() ? 1 : 0; if (KT.in && SPMODE[from]) KT.hop = { id: SPMODE[from], t0: tNow, t: calm ? .5 : 1.3, back: true }; KT.last = null; if (KTG[SP.to] && !S.at) { S.at = SP.to; SP.to = null; delete S.fly; KT.in = 1; } if (KTG[S.at]) KT.g = S.at; }      /* back in space from a world: open inside the galaxy, with the ship rising from it */
+  if (SP.seen == null || tNow - SP.seen > .4) { const from = SP.seen == null ? null : KT.last; SP.out = false; KT.hop = null; KT.worm = null; KT.scan = null; KT.ask = null; KT.dest = null; KT.in = ktIn() ? 1 : 0; if (KT.in && SPMODE[from]) KT.hop = { id: SPMODE[from], t0: tNow, t: calm ? .5 : 1.3, back: true }; KT.last = null; if (KTG[SP.to] && !S.at) { S.at = SP.to; SP.to = null; delete S.fly; KT.in = 1; } if (KTG[S.at]) KT.g = S.at; }      /* back in space from a world: open inside the galaxy, with the ship rising from it */
   SP.seen = tNow; SPHIT = []; const R = Math.min(vw, vh) * .135;
   if (KT.worm && !KT.worm.mouth) { ktWormDraw(dt); return ktGlow(); }
   if (ktIn()) KT.g = S.at; KT.in = SP.zoom = Math.max(0, Math.min(1, KT.in + (ktIn() ? 1.3 : -1.7) * (calm ? 3 : 1) * dt)); const k = KT.in;
   if (k < 1) { spSky(); cx.save(); if (k > 0) { const e = spEase(k), z = 1 + e * 3.4, X = GAL[KT.g].x * vw, Y = GAL[KT.g].y * vh; cx.translate(X + (vw / 2 - X) * e, Y + (vh / 2 - Y) * e); cx.scale(z, z); cx.translate(-X, -Y); } ktMap(R, dt); if (k === 0 && !KT.worm) nearDraw(R, dt); if (KT.worm) ktWormDraw(dt); if (k < .3) ktFly(R, dt); cx.restore(); }
   if (k > 0) { NEAR.drawn = []; ktInside(k, dt); if (k > .9 && ktIn() && !KT.scan) nearDrawZoom(); }
+  if (KT.dest && KT.in === 1 && ktIn() && !KT.hop && !KT.worm && !spBusy()) { const a = ktPlace(KT.dest); KT.dest = null; if (a && a.g === S.at) { KT.scan = null; beep(200, .4, 'sawtooth'); KT.hop = { id: a.o.id, t0: tNow, t: calm ? .5 : 1.6, done: a.o.go }; } }
   ktGlow(); const hop = KT.hop; if (hop && tNow - hop.t0 >= hop.t) { KT.hop = null; if (!hop.back && hop.done) hop.done(); } }
 
 /* ---- choosing ---- */
@@ -260,7 +267,7 @@ function tapSpace(e) { const r = cv.getBoundingClientRect(), px = (e.clientX - r
   if (widget && widget.kind === 'market') return GMQTrade.tap(px, py);
   if (widget && widget.kind === 'trade') return tradeTap(px / vw, py / vh);
   if (widget && widget.kind === 'haz') return;
-  if (KT.worm || (KT.hop && !KT.hop.back)) return;
+  if (KT.worm || (KT.hop && !KT.hop.back) || performance.now() - (KT.shut || 0) < 400) return;      /* the touch that closes a tray does nothing else */
   if (ktIn() && KT.scan) { KT.scan.t0 = tNow - KT.scan.t; return beep(520, .04); }      /* a touch finishes the scan */
   const own = spHit(px, py), sure = own && (own.kind === 'planet' || Math.hypot(px - own.x, py - own.y) < own.r * .6), mate = sure ? null : nearHit(px, py);
   if (mate) { if (mate.chip) { beep(520, .04); return say(nearChipWords(mate)); } NEAR.sel = mate.id; beep(520, .04); say(nearAbout(mate)); if (nearCanAsk(mate)) nearAsk(mate); return; }      /* [124.18] a classmate's ship; at my galaxy: ask for a battle */
@@ -276,10 +283,43 @@ function spaceHint() { if (SP.to) return 'Your ship is on its way. Wait until it
   if (ktIn()) return KTW.hint[S.at === 'numerix' && tradeOpen() ? 'numerixOpen' : S.at] + KTW.back;
   return S.at === 'station' ? 'Tap the KIS Station to dock. Or tap a galaxy to fly there.' : KTW.map; }
 
-/* ---- the picture fills the screen while you fly. Everything that was beside it is behind Menu ---- */
-function ktTick() { if (KT.full && !((KT.n = (KT.n | 0) + 1) % 8)) { const l = document.getElementById('log'); KT.cap = l && l.offsetHeight ? cv.getBoundingClientRect().bottom - l.getBoundingClientRect().top + 6 : 20; } if (S.mode !== 'space') KT.last = S.mode; const full = S.mode === 'space' && !widget && !FLY, b = document.body; if (KT.full !== full) { KT.full = full; if (full && READ.open) readOk(true); b.classList.toggle('trip', full); if (!full) KT.menu = false; try { fit(); } catch (e) {} }
-  if (b.classList.contains('tripmenu') !== (full && KT.menu)) { b.classList.toggle('tripmenu', full && KT.menu); $('ktmenu').textContent = KT.menu ? 'Close' : 'Menu'; $('ktmenu').setAttribute('aria-expanded', String(KT.menu)); }
-  const show = (id, on) => { const el = $(id); if (el.hidden === on) el.hidden = !on; }, w = KT.worm; show('ktmenu', full && !w); show('ktmap', full && !w && !(KT.hop && !KT.hop.back) && ktIn()); show('ktskip', full && !!w && w.seen); if (b.classList.contains('tripworm') !== !!w) b.classList.toggle('tripworm', !!w); }
-$('ktmenu').addEventListener('click', () => { KT.menu = !KT.menu; beep(420, .05); });
-$('ktmap').addEventListener('click', () => { KT.menu = false; ktOut(); });
+/* ---- the picture fills the screen while you fly. The bar is the one KIS has, in the same place, with the ship's own buttons. Marc, 1 January: "When they['re in] their ship, it needs to be the
+   similar menu as when they're on KIS station". On a wide screen it sits beside the words. On a narrow one it sits under the picture ---- */
+function ktTick() { if (S.mode !== 'space') { KT.last = S.mode; const id = SPMODE[S.mode]; if (ktPlace(id) && !(S.been || {})[id]) { (S.been || (S.been = {}))[id] = 1; save(); } }      /* S.been: the worlds this child has landed on */
+  const full = S.mode === 'space' && !widget && !FLY, b = document.body, w = KT.worm; if (KT.full !== full) { KT.full = full; if (full && READ.open) readOk(true); b.classList.toggle('trip', full); if (!full) ktShut(); KT.size = ''; }
+  if (full) { const wide = innerWidth >= 900 && innerHeight > 560, d = $('ktdock'), size = innerWidth + 'x' + innerHeight + 'x' + d.offsetHeight; if (KT.size !== size) { KT.size = size; b.classList.toggle('tripwide', wide); document.documentElement.style.setProperty('--ktd', $('ktdock').offsetHeight + 'px'); try { fit(); } catch (e) {} if (vw !== cv.clientWidth || vh !== cv.clientHeight) window.dispatchEvent(new Event('resize')); }
+    if (!((KT.n = (KT.n | 0) + 1) % 8)) { const low = cv.getBoundingClientRect().bottom, l = $('log'); KT.cap = Math.max(20, ...[l, wide && d].filter(e => e && e.offsetHeight).map(e => low - e.getBoundingClientRect().top + 6)); }
+    if (!S.at || SP.to || w || KT.hop || KT.scan || KT.card || KT.tray || NETGATE.on) KT.free = tNow; else if (!S.sos && !(S.tally && S.tally.told) && tNow - KT.free > 1) { S.sos = 1; save(); beep(880, .1); setTimeout(() => beep(880, .1), 170); setTimeout(() => beep(880, .1), 340); ktMessage(true); }      /* the first time out, Tally Station's distress signal comes in */
+    if ((SP.to || (KT.hop && !KT.hop.back)) && (KT.tray || KT.card)) ktShut();
+    const wait = ktWaiting(); if ($('ktdot').hidden === wait) $('ktdot').hidden = !wait; if ($('ktb_cards').classList.contains('new') !== $('m_cards').classList.contains('new')) $('ktb_cards').classList.toggle('new'); }
+  const show = (id, on) => { const el = $(id); if (el.hidden === on) el.hidden = !on; }; show('ktmap', full && !w && !(KT.hop && !KT.hop.back) && ktIn() && !KT.tray); show('ktskip', full && !!w && w.seen); if (b.classList.contains('tripworm') !== !!w) b.classList.toggle('tripworm', !!w); }
+$('ktmap').addEventListener('click', () => { ktShut(); ktOut(); });
 $('ktskip').addEventListener('click', () => { if (KT.worm) KT.worm.skip = true; });
+
+/* ---- Messages and Coordinates ---- */
+const ktPlace = id => { for (const g in KTG) { const o = KTG[g].here.find(o => o.id === id && o.go); if (o) return { g, o }; } return null; };
+const ktWaiting = () => !!S.sos && !(S.tally && S.tally.told);      /* the message waits until the child has been to Tally Station */
+/* a place is on the list when somebody has sent it (KIS and Voltara from the start, Tally Station with its message) or when the child has landed there */
+function ktKnown() { const old = { chronosia: S.c && S.c.seen, xylophora: S.xy && S.xy.seen, brindaro: S.ln, tamber: S.tam, tally: S.sos || (S.tally && S.tally.told), voltara: true }, been = S.been || {}; return ['voltara', 'tally', 'chronosia', 'brindaro', 'xylophora', 'tamber'].filter(id => been[id] || old[id]); }
+function ktGo(id) { ktShut(); if (spBusy()) return say('You are in the middle of a task. Finish it first.'); if (!S.at || SP.to || KT.worm || (KT.hop && !KT.hop.back)) return say(spaceHint());
+  if (id === 'station') { if (S.at === 'station') return dockStation(say); KT.dest = id; return flyTo(id, say); }
+  const a = ktPlace(id); KT.dest = id; if (S.at === a.g) { KT.scan = null; if (SP.out) { SP.out = false; drawWords(); } return; }
+  flyTo(a.g, () => say(KTW.way(GAL[a.g].name, a.o.name))); }
+function ktCard(kind, html) { ktShut(); KT.card = kind; $('ktbox').innerHTML = html; $('ktcard').hidden = false; $('ktdock').querySelector(`[data-kt="${kind}"]`).classList.add('on'); $('ktbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { beep(420, .05); ktGo(b.dataset.go); }); $('ktbox').querySelectorAll('[data-shut]').forEach(b => b.onclick = ktShut); }
+function ktMessage(first) { if (!ktWaiting()) return ktCard('messages', `<p>${KTW.quiet}</p><div class="ktrow"><button type="button" class="ktq" data-shut>Close</button></div>`);
+  ktCard('messages', `<p>${esc(KTW.sos)}</p><div class="ktrow"><button type="button" data-go="tally">Fly to Tally Station</button><button type="button" class="ktq" data-shut>Not now</button></div>`);
+  if (!first || !READ.on) return; const bs = [...$('ktbox').querySelectorAll('button')], box = $('ktbox').firstChild; bs.forEach(b => b.disabled = true); KT.hold = true; setTimeout(() => { KT.hold = false; if (box.isConnected) bs.forEach(b => b.disabled = false); }, Math.min(3500, 500 + READW(KTW.sos) * 160)); }      /* the same pause to read as every other card in the game */
+function ktCoords() { const row = (id, name, where) => `<button type="button" class="ktp" data-go="${id}"><b>${esc(name)}</b><span>${esc(where)}</span></button>`;
+  ktCard('coords', `<h3>Coordinates</h3><p>${KTW.coords}</p><div class="ktlist">${row('station', 'KIS Station', 'Home')}${ktKnown().map(id => { const a = ktPlace(id); return row(id, a.o.name, GAL[a.g].name); }).join('')}</div><div class="ktrow"><button type="button" class="ktq" data-shut>Close</button></div>`); }
+
+/* ---- the trays: Bag, My ship, My cards and More open above the bar ---- */
+function ktShut() { KT.card = KT.tray = null; $('ktcard').hidden = true; delete document.body.dataset.kt; document.querySelectorAll('#ktdock .on').forEach(b => b.classList.remove('on')); if (MENU.open) menuOpen(null); }
+function ktTray(k) { const was = KT.tray; ktShut(); if (was === k) return; KT.tray = k; document.body.dataset.kt = k; $('ktb_' + k).classList.add('on'); if (k === 'bag') ktBag(); if (k === 'ship' || k === 'cards') menuOpen(k); $('side').scrollTop = 0; setTimeout(() => { $('side').scrollTop = 0; }, 60); }      /* again after menuOpen has scrolled */
+/* the Bag shows what the child carries, from KIS too. KIS keeps its own things in its own save, so their names and pictures come from things.json */
+function ktBag() { let kis = []; try { const s = JSON.parse(localStorage.getItem('kis-fg-story-01')) || {}; kis = (s.pocket || []).filter(k => !(s.tied && k === 'string') && !(s.shelf || []).includes(k)).map(k => KTTHINGS[k === 'magnet' && s.tied ? 'magnet-tied' : k]).filter(Boolean); } catch (e) {}
+  const plain = n => [String(n).charAt(0).toUpperCase() + String(n).slice(1), '', ''], more = (S.inv || []).filter(i => ITEMS[i]).map(i => plain(ITEMS[i])).concat(((S.tally || {}).pocket || []).map(k => plain(TPOCKET[k] || k)), ((S.tam || {}).bag || []).map(k => plain(tmItemName(k).replace(/^(a|an|the) /, ''))), S.xy && S.xy.bag ? [plain('square leaves × ' + S.xy.bag)] : []), all = kis.concat(more);
+  $('ktbag').innerHTML = `<h3>Your things</h3>${all.length ? `<div class="ktthings">${all.map(t => `<div>${t[2] ? `<img src="${t[2]}" alt="">` : ''}<p><b>${esc(t[0])}</b>${t[1] ? `<br>${esc(t[1])}` : ''}</p></div>`).join('')}</div>` : '<p>Your bag is empty. You can keep things you find as you explore.</p>'}`; }
+$('ktdock').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || KT.worm || KT.hold) return; beep(420, .05); const k = b.dataset.kt; if (k === 'hint') { ktShut(); say(spaceHint()); return flashLog(); } if (KT.card === k) return ktShut(); if (k === 'messages') return ktMessage(); if (k === 'coords') return ktCoords(); ktTray(k); });
+document.addEventListener('pointerdown', e => { if (!KT.full || KT.hold || !(KT.tray || KT.card) || !e.target.closest('.stage, .log, #ktcard') || e.target.closest('#ktbox')) return; KT.shut = performance.now(); ktShut(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && KT.full && !KT.hold) ktShut(); });
+$('say').addEventListener('submit', () => { if (KT.full) ktShut(); });

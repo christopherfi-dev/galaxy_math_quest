@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [The ship gets KIS's menu, with Messages and Coordinates](../leaving/trip/README.md) · Private copy only, waiting for Marc. The ship's menu “needs to be the simalar menu as when they're on KIS station”. “So they get messages and they could choose to go there then”. He saw the plan, a drawing and the words: “Yes please. Continue”. It replaces the Menu button and the white panel.
+
 1 January 2027 · [Zephyron has a strange sound, and a silent beacon invites nobody](../leaving/trip/README.md) · Private copy only. Two points from Codex's review. Marc read the words first and said “Yes”. The singing grass is from his 2023 page.
 
 1 January 2027 · [Nobody can visit Orrindell](../leaving/trip/README.md) · Private copy only. Marc: “Orindell shouldn't be a place we can visit right now.” Codex had typed “land on Zephyron” and landed there. The children's game still has the way in.

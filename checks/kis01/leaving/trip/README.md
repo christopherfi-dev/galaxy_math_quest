@@ -28,7 +28,7 @@ Zephyron's picture follows Marc's 2023 page: fields of singing grass, and a drin
 
 ## Words that are new
 
-Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip.py`. Marc has agreed to the belt's first line, and said yes to what Numerix says on arrival and what Zephyron says when tapped. He has seen the rest and hasn't said yet.
+Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip.py`. Marc has agreed to the belt's first line, and said yes to what Numerix says on arrival, what Zephyron says when tapped, and the ship menu's four (message, flying straight, Coordinates, no messages). He has seen the rest and hasn't said yet.
 
 | Where | Old | New |
 |---|---|---|
@@ -40,6 +40,10 @@ Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip
 | Hint at Numerix | Tap the planet to land on Voltara. With the beacon open: Tap the trade beacon to trade. Or tap the planet to land on Voltara. | Tap Voltara to land. With the beacon open: Tap the trade beacon to trade. Or tap Voltara to land. |
 | Hint at Databa | Tap the galaxy again to dock. Or tap another galaxy to fly there. | Tap Tally Station to dock. |
 | Hint at Geometrica | Tap a galaxy to fly there. | You can't land here yet. |
+| The first time in space, and under Messages | (nothing) | Your radio picks up a distress signal. A computer voice says, "Help! This is Tally Station, in Galaxy Databa. Help!" You call back, but nobody answers. (Fly to Tally Station · Not now) |
+| Flying straight to a place | (nothing) | You are taking the wormhole to Galaxy Databa. Then your ship will follow the coordinates to Tally Station. |
+| Opening Coordinates | (nothing) | Your ship knows the way to these places. |
+| Opening Messages when there are none | (nothing) | No new messages. |
 | After every hint inside a galaxy | (nothing) | To see all the galaxies, tap Space map. |
 
 The dark planets say one of four things, the same in every galaxy: no air, melted ground, all cloud, or frozen air.
@@ -68,7 +72,9 @@ KIS has its own new words for this, written by the Conductor: `checks/kis01/revi
 
 `trip.py` starts from the children's version (`fc542726`), not from this branch's paused work, so nothing else comes along. KIS is used exactly as it is given. Without `--station` it is the children's KIS. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The planets are drawn by code. Voltara, Tally Station and the beacon come from `../art`.
 
-The save gets one new mark, `S.worm`: which wormholes this child has been through.
+`things.js` asks KIS for the name, the one line and the picture of everything a child can carry, and writes `things.json` for the ship's Bag. Run it again when KIS gets new things: `node things.js NEW/Station.html`.
+
+The save gets three new marks. `S.worm`: which wormholes this child has been through. `S.sos`: the distress signal has come in. `S.been`: the planets this child has landed on. The ship's Bag only reads what KIS saved. It never writes there.
 
 ## What was checked
 
@@ -78,37 +84,36 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 **Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy. After the new words: Zephyron's on an upright iPad and three phone sizes, and Numerix's with the beacon silent and open.
 
-## Next, waiting for Marc's yes: the ship's menu
+**The ship's menu:** lifting off from inside KIS and getting the message. From the message to Tally Station and out again, then Coordinates to Voltara and home to KIS, on an iPad. Every button at five screen sizes. Also: “Not now”, tapping the sky while something is open, closing the game and coming back, Coordinates during a scan and from another galaxy, a planet joining the list after landing, a typed word, and the belt. No errors came up. On the map, no name sits under the words or the buttons at any of the five sizes. On the smallest phone, Zephyron's name still touches a dark planet and the ship. Classmates' ships drift, so their names can cross a galaxy's name for a moment.
 
-Nothing here is built. Marc, 1 January:
+## The ship's menu
+
+Marc asked for it on 1 January:
 
 - “We could have [Tally] station be in databa. And that's a direct button they can click?” The menu in the ship “needs to be the simalar menu as when they're on KIS station”. “So they get messages and they could choose to go there then”.
 - “Or do they need. Separate ship menu. should everything just be a direct travel with a button?”
-- “Or should it be like a scan and then choose to see like there's like a [comet] coming or asteroids and they choose to go there or avoid them?” “And then be like little stories each time”.
 - “Or they could choose to go to directly to a certain galaxy and explore”, or go straight to a known place because “I've sent their coordinates”, and “it'll tell you you are taking the worm hole to databa to go follow the coordinate points to tally station”.
 
-Today the ship has one Menu button. It opens the class game's old white panel, with the mission report in it. KIS has a dark bar: My ship, My cards, Bag, Call Control, Hint, Actions and ☰.
+He saw the plan, a drawing and the words, and answered: “Yes please. Continue”. An earlier idea from the same day, a tiny Tally Station beside KIS, gave way to this one.
 
-**The proposal:** the same bar in the same place, with the ship's own buttons. Messages takes the place of Call Control. Coordinates and Scan are new. Actions, the word book, sound, music, typing and the mission report go under ☰. A child explores by tapping a galaxy, as now. A button goes only to a place that somebody sent or the child has landed on, so exploring still matters.
+**What a child sees:** KIS's dark bar, in the same place, with the ship's own buttons. It replaces the Menu button and the class game's white panel.
 
-**Job 1: the bar, Messages and Coordinates**
-
-- **Changes:** the bar replaces the Menu button and the white panel. The first time a child leaves KIS, Tally Station's distress signal comes in, with a button that flies there. “Not now” leaves it under Messages. Coordinates lists KIS Station, Voltara, Tally Station and every planet the child has landed on. One tap takes the right wormhole and goes straight there.
-- **Stays the same:** Tally Station stays in Galaxy Databa. The galaxies, the wormholes, the asteroid belt, all the old words and the children's game.
-- **Stop** when Marc can leave KIS, get the message, fly to Tally Station from it and come home from Coordinates.
-
-| When | New words |
+| Button | What it does |
 |---|---|
-| Leaving KIS for the first time | Your radio picks up a distress signal. A computer voice says, "Help! This is Tally Station, in Galaxy Databa. Help!" You call back, but nobody answers. (Fly to Tally Station · Not now) |
-| On the way | You are taking the wormhole to Galaxy Databa. Then your ship will follow the coordinates to Tally Station. |
-| Opening Coordinates | Your ship knows the way to these places. |
-| Opening Messages when there are none | No new messages. |
+| Bag | Shows what the child is carrying, with KIS's own pictures. In space they can only look. Before, it said “Empty” even with a full bag |
+| My ship · My cards | The same as before, in KIS's colours |
+| Messages | Tally Station's distress signal. It comes in by itself the first time a child is in space. “Not now” leaves it here with a red 1, until the child has docked at Tally Station |
+| Coordinates | KIS Station, Voltara, Tally Station, and every planet the child has landed on. One tap takes the right wormhole and goes straight there |
+| Hint | The same hint as before |
+| ☰ | Typing, Actions, the word book, sound, music and the mission report |
 
-A computer voice calls, because Tally's own story says the station went quiet two days ago and nobody answers.
+To explore, a child still taps a galaxy. A button goes only to a place that somebody sent or the child has landed on, so exploring still matters. A computer voice calls, because Tally's own story says the station went quiet two days ago and nobody answers.
 
-**Job 2, later: Scan.** It shows what is around the ship: a comet, asteroids, somebody to save, something strange. Each one is a little story, and the child goes closer or stays away. Marc sees the stories first.
+To make room for the bar, Metrica and Geometrica moved up a little on the map.
 
-An earlier idea from the same day, a tiny Tally Station beside KIS, gave way to this one.
+## Next, waiting for Marc's yes: Scan
+
+Nothing of it is built. Marc: “Or should it be like a scan and then choose to see like there's like a [comet] coming or asteroids and they choose to go there or avoid them?” “And then be like little stories each time”. It would show what is around the ship: a comet, asteroids, somebody to save, something strange. Each one is a little story, and the child goes closer or stays away. Marc sees the stories first.
 
 ## Written down, not fixed
 
