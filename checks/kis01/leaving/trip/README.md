@@ -20,7 +20,7 @@ KIS is in the middle with five galaxies round it. Tap any of them and fly: no su
 | Geometrica | cut glass. Every ring of shapes has one side more, from 3 to 10 | Zephyron. It isn't built, so nobody can land |
 | Patternox | none: its wormhole is broken and stays shut | nothing yet |
 
-Zephyron's picture follows Marc's 2023 page: fields of singing grass, and a drink that changes from mango to blueberry. Classmates' ships are inside the galaxies too, so a child can still ask for a battle there. The asteroid belt is still on the map, for those who want it.
+Zephyron's picture follows Marc's 2023 page: fields of singing grass, and a drink that changes from mango to blueberry. Classmates' ships are inside the galaxies too, so a child can still ask for a battle there. Voltara's city lights show from space only after the child has turned some on. The asteroid belt is still on the map, for those who want it.
 
 ## Words that are new
 
@@ -71,11 +71,12 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 **Metrica:** the trip out, all four dark planets, landing on all four worlds and leaving again, flying home and docking, Skip, the Menu and cards, closing the game in the wormhole and on Tamber, and the belt. After the belt's words changed: one look at the belt and one at the flight desk in KIS.
 
-**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. Cards, KIS, the Bag and the ship stayed the same.
+**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same.
 
 ## Written down, not fixed
 
 - In Geometrica, the Actions list in the Menu still offers “land on Orrindell”, and typing “land” goes there. It is an unfinished test world, not Zephyron.
 - After a child has mended Tally Station's power, the words in space still say it is dark and quiet.
+- In the children's game, Voltara's city lights show from space even while the city is dark.
 - At Voltara, the Actions list still calls the belt “belt practice”.
 - The belt still shows the old drawn rocket, not the child's painted ship. The film of landing on Voltara shows the old trade beacon.

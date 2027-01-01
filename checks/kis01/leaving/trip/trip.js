@@ -209,9 +209,9 @@ function ktInside(k, dt) { const bg = spImg('in_' + KT.g); cx.globalAlpha = spSt
   cx.restore(); cx.globalAlpha = 1;
   if (k > .9) list.forEach((o, i) => { const p = at[i]; if (o.dark) { if (ktReach(p) >= 1) SPHIT.push({ kind: 'dark', id: o.id, o, x: p.x, y: p.y, r: Math.max(30, p.r * 1.25) }); return; } const q = o.open ? 1 : ktReach(p); if (q < 1) return; SPHIT.push({ kind: 'planet', id: o.id, o, x: p.x, y: p.y, r: Math.max(30, p.r * 1.08), box: [spName(typeof o.name === 'function' ? o.name() : o.name, p.x, ktFloor(p.y + p.r + 20, 20))] }); });
   ktOwn(k, list, at); }
-/* the small moving things on them, as they were: the lights of Voltara's city on its night side, and the lamp of the trade beacon */
+/* the small moving things on them: the lights of Voltara's city on its night side, once the child has turned some on (until then the words say the city is dark), and the lamp of the trade beacon */
 const KTON = {
-  voltara(X, Y, W) { const A = cx.globalAlpha; for (let i = 0; i < 26; i++) { const an = .2 + (i * .37 % 1) * 1.1, r = W / 2 * (.62 + (i * .61 % 1) * .3); cx.fillStyle = `rgba(255,225,140,${A * (.5 + (calm ? 0 : .4 * Math.sin(tNow * 2 + i)))})`; cx.fillRect(X + Math.cos(an) * r, Y + Math.sin(an) * r, 2.2, 2.2); } },
+  voltara(X, Y, W) { if (!S.v || !(lastDay() || V().plan)) return; const A = cx.globalAlpha; for (let i = 0; i < 26; i++) { const an = .2 + (i * .37 % 1) * 1.1, r = W / 2 * (.62 + (i * .61 % 1) * .3); cx.fillStyle = `rgba(255,225,140,${A * (.5 + (calm ? 0 : .4 * Math.sin(tNow * 2 + i)))})`; cx.fillRect(X + Math.cos(an) * r, Y + Math.sin(an) * r, 2.2, 2.2); } },
   beacon(X, Y, W) { if (!tradeOpen()) return; const y = Y - W * .276, on = calm || Math.sin(tNow * 5) > 0; cx.fillStyle = on ? '#ffe58a' : '#a8862f'; circ(X, y, W * .034); cx.fill(); if (!on) return; cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,229,138,.35)'; circ(X, y, W * .12); cx.fill(); cx.globalCompositeOperation = 'source-over'; } };
 /* the ship in the galaxy: it waits low on the left, shrinks as it flies to a planet, and grows as it comes back from one */
 function ktOwn(k, list, at) { const h = ktHome(), hop = KT.hop; let x = h[0], y = h[1] + (calm ? 0 : Math.sin(tNow * .6) * 3), w = h[2], dx = 1, dy = -.45, q0 = spStep(.3, 1, k); if (q0 <= 0) return;
