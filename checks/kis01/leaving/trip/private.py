@@ -1,0 +1,33 @@
+"""Marc's private copy of the trip.    python3 -B trip.py BUILD   then   python3 -B private.py BUILD OUT
+
+The same page as ../private, with its own two starts and its own saves, so it never mixes with anyone's game or with the older private copy.
+"""
+from pathlib import Path
+import runpy, sys, tempfile
+
+HERE = Path(__file__).resolve().parent
+OLD = HERE.parent / "private"
+
+
+def swap(text, pairs):
+    for before, after in pairs:
+        assert before in text, before
+        text = text.replace(before, after)
+    return text
+
+
+page = swap((OLD / "index.html").read_text(encoding="utf8"), [
+    ("kis-leaving", "kis-trip"),
+    ("<title>KIS flight private copy</title>", "<title>KIS to Metrica</title>"),
+    ("Lift off in a finished ship, choose any galaxy, land on a world and fly home.", "Fly from KIS Station through a wormhole to Galaxy Metrica, where the safe planets light up."),
+    ("<h1>Where will you fly?</h1>", "<h1>Fly to Galaxy Metrica</h1>"),
+    (" [1,'Lift off','Your ship is finished. Go to Launch Bay and tap the star on the flight desk.'],\n [2,'Already in space','You left KIS before the change. Now you can fly anywhere.']",
+     " [2,'In space, beside KIS','Start here. Tap Galaxy Metrica.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']")])
+make = swap((OLD / "make.py").read_text(encoding="utf8"), [
+    ("HERE = Path(__file__).resolve().parent", f"HERE = Path({str(OLD)!r})"), ("kis-leaving", "kis-trip"),
+    ('page = (HERE / "index.html").read_text(encoding="utf8")', "page = PAGE")])
+with tempfile.TemporaryDirectory() as tmp:
+    script = Path(tmp) / "make.py"
+    script.write_text("PAGE = " + repr(page) + "\n" + make, encoding="utf8")
+    sys.argv[0] = str(script)
+    runpy.run_path(str(script), run_name="__main__")

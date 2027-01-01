@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [The trip from KIS Station to Galaxy Metrica](../leaving/trip/README.md) · Private copy only, waiting for Marc. “KIS station should be in the middle.” “Each galaxy should have its own planets.” The ones “safe for humans to walk on and breathe are able to be tapped or lit up”. Then: “Yeha. Do so”.
+
 31 December 2026 · [Planets inside the galaxies, one way out, and Tally from KIS](../leaving/README.md) · Private copy only, waiting for Marc. “I think we do A for now.” “We should be able to fly into the galaxy.” “Getting a leaving places is also messed up. We need to fix that.” “We should be able to access tally station from the KIA station.”
 
 31 December 2026 · [After lift-off is paused for a review](../leaving/REVIEW.md) · Marc: “I don't think I told you to start changing everything”. He asked for a full update and for Codex to look. Tamber and Chronosia have no pictures on the children's link. The one-line repair waits for his yes.

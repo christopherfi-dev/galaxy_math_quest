@@ -2,6 +2,10 @@
 
 For the thread that takes over what happens after lift-off. Written by the Conductor (the KIS Station thread) on 31 December 2026. Read [AGENTS.md](../../../AGENTS.md) first, then this. Look other things up when you need them.
 
+## Now · 1 January
+
+**One job: [the trip from KIS to Galaxy Metrica](trip/README.md).** Marc said yes to it. It is a private copy, waiting for him to play. Everything below stays paused.
+
 ## Now · 31 December
 
 **Paused by Marc on 31 December. The full account, with what is still wrong, is in [REVIEW.md](REVIEW.md). Change nothing until he says so.**
