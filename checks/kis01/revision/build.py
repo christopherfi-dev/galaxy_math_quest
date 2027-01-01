@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, importlib
 from flight import client
 from station import restore
-import doorways, survey, tallynew, classlogin, seeing, voltarawords
+import doorways, survey, tallynew, classlogin, seeing, voltarawords, voltarashare
 
 HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
@@ -36,7 +36,7 @@ def build(target, omit=(), extra=()):
     for marker, payload in art.items():
         assert html.count(marker)==1
         html=html.replace(marker,payload)
-    flight, station = voltarawords.apply(classlogin.flight(client(tallynew.base(),html))), seeing.station(classlogin.station(html))
+    flight, station = voltarashare.apply(voltarawords.apply(classlogin.flight(client(tallynew.base(),html)))), seeing.station(classlogin.station(html))
     if "trips" in extra:
         import trips
         flight, station = trips.flight(flight), trips.station(station)
