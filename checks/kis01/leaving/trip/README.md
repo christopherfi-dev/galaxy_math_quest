@@ -111,7 +111,35 @@ To explore, a child still taps a galaxy. A button goes only to a place that some
 
 To make room for the bar, Metrica and Geometrica moved up a little on the map.
 
-## Next, waiting for Marc's yes: Scan
+## Next, waiting for Marc's yes: inside the ship while flying
+
+Nothing of it is built. Marc, 1 January: “Would be pretty cool if they could collect things from from their bag and stick them around their ship or pick up things from different planets and put them somewhere in their ship?” He would also like children to walk around their own ship and look at things.
+
+**Half of it is already there.** At KIS the ship has a cockpit, a kitchen and a bedroom ([30 December](../../archive/2026-12-30-tess-and-ship/README.md)). Two shelves hold four things from the Bag. The door opens with Tess's key. What is missing: getting in while flying, more places for things, and things from the planets.
+
+**Job 1: go inside while flying**
+
+- **Changes:** tap your ship, or My ship, and then Go inside. The same three rooms, with the same paint, seats and shelves. The front window shows the galaxy the ship is in. Sit in the pilot's seat, or tap Fly, to fly again. Everybody can go in, because they are already flying it.
+- **Stays the same:** KIS, Tess and her key at the Dock, everything in the three rooms, and the children's game.
+- **Stop** when Marc can go inside in space, walk through the three rooms and fly on.
+
+| Where | Old words | New words |
+|---|---|---|
+| Buttons | (nothing) | Go inside · Fly |
+| The way out, in space | (it leads to the Dock) | There’s only space out there. The door stays shut. |
+| The round window, in another galaxy | Earth! Everybody you know is on there. They all look very small. | Stars! Earth is too far away to see. |
+| Drawing on the round window there | Haaaah. You draw a face in the mist. Now Earth is smiling. | Haaaah. You draw a face in the mist. Now the stars are smiling. |
+| The pink light | Click! Pink! Jo looks over and raises one eyebrow. | Click! Pink! Everything looks like bubble gum. |
+
+The rest of the words in the three rooms work in space as they are. The buttons at the pilot's seat don't: Jo and Sam react to them through the window. So in space the seat goes straight to flying. Nobody else is aboard in space.
+
+**Job 2, after that: put things up anywhere.** Touch a thing in the Bag, then the place: a wall, the furniture or the floor. Tap it to take it back. This works for things from KIS and from the planets. On 27 December Marc decided that the Bag has no Put and no Drop. The child's own ship would be the one exception, so he has to say so.
+
+Things a child can already pick up, with a painting: glow stone (Voltara), warm stone, Long Spring and the note in a bottle (Chronosia), the mended lantern, and the badge, walking stick, cocoa and star map (Tally Station). Some are needed later: the glow stone for the lantern and the warm stone for the tortoise. So a thing that is put up must be easy to take back, and a hint must not ask for it without saying it is in the ship. The leaf-print stone (Xylophora) and the FlavorBurst (Voltara) have no painting.
+
+**How long it takes to step inside.** The ship's rooms are in the KIS page. That page takes about 3 seconds to open on a fast computer and about 15 on one slowed down four times. More than two thirds of it is `verifyRoutes`, a check of every walking route in every room, which runs each time KIS opens. Without it: 0.8 and 3 seconds. It only guards against mistakes in the maps, so it could run when KIS is built. This is the Conductor's code. Nothing was changed.
+
+## Later: Scan
 
 Nothing of it is built. Marc: “Or should it be like a scan and then choose to see like there's like a [comet] coming or asteroids and they choose to go there or avoid them?” “And then be like little stories each time”. It would show what is around the ship: a comet, asteroids, somebody to save, something strange. Each one is a little story, and the child goes closer or stays away. Marc sees the stories first.
 
@@ -119,6 +147,7 @@ Nothing of it is built. Marc: “Or should it be like a scan and then choose to 
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
 - **The children's game still has the way in to Orrindell.** In Geometrica, typing “land” or “land on Zephyron” goes there, and so does the Actions list. The Conductor changes that game, after Marc's yes.
+- **KIS could open about four times faster.** See “How long it takes to step inside”, above.
 - The Tally Station a child reaches from the ship is the class game's version, with the old white menu. The Tally demo has the KIS bar.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
 - An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.
