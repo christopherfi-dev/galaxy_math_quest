@@ -93,7 +93,7 @@ function flyOn(){
  tess.last='space';save();
  const raw=JSON.stringify(away);
  try{if(!kisTab.store(KEY,raw))return}
- catch{deck?.close();return tSay('There is no room to save. Make some space before you fly.')}
+ catch{deck?.close();return tSay('Your game couldn’t save. Ask a grown-up for help, then try again.')}
  try{sessionStorage.setItem(KEY,raw)}catch{}
  S.kisHome=S.tally;
  window.document.documentElement.classList.add('boarding');deck?.classList.add('go');

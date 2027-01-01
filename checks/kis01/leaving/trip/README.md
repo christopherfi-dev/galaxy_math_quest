@@ -8,7 +8,7 @@ A private copy for Marc to play. It is **not** in the children's game.
 
 **Then Zephyron.** It was lit at first. Asked if it should stay lit, he wrote: “No. I don't think it should be lit. Maybe have an exclamation warning symbol. It says like "possible planet. We are currently running tests" or something”.
 
-**Then Orrindell.** Codex played `53d4cfb6`, typed “land on Zephyron” and landed on Orrindell, an unfinished test world made by AI. Marc: “Orindell shouldn't be a place we can visit right now.” In this copy every way in is shut: typed words, the Actions list, the teacher's button and the teacher's typed shortcut. A game saved on Orrindell opens in space, in the same galaxy, with everything kept. It is one block in `trip.py`. Take the block out to open Orrindell again.
+**Then Orrindell.** Codex played `53d4cfb6`, typed “land on Zephyron” and landed on Orrindell, an unfinished test world made by AI. Marc: “Orindell shouldn't be a place we can visit right now.” The Conductor shut every way in, in the children's game too: `flight.py` on `codex/tally-build-07`. A game saved on Orrindell opens in space, in the same galaxy, with everything kept.
 
 His eight rules for this thread are in [the page above](../README.md) on the main development branch. Read them before the next job.
 
@@ -66,12 +66,12 @@ KIS has its own new words for this, written by the Conductor: `checks/kis01/revi
 
 ## How to make it
 
-    python3 -B build.py --next freeflight --out NEW      in checks/kis01/revision at b9c786d7: KIS with its new words
+    python3 -B build.py --next freeflight --out NEW      in checks/kis01/revision at d381a0a8: KIS with its new words
     python3 -B trip.py BUILD --station NEW/Station.html  the children's own version, with the trip put in
     python3 -B private.py BUILD OUT      Marc's private page, with its own saves
     node window.js BUILD                 only when a galaxy changes: what the ship's window shows. Then trip.py again
 
-`trip.py` starts from the children's version (`fc542726`), not from this branch's paused work, so nothing else comes along. KIS is used as it is given, and only the ship's rooms change while the ship is in space. Without `--station` it is the children's KIS. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The planets are drawn by code. Voltara, Tally Station and the beacon come from `../art`.
+`trip.py` starts from the children's version (`CHILDREN`, now `d381a0a8`), not from this branch's paused work, so nothing else comes along. When the children get a newer game, change that one line. If the game changed in a place the trip joins, the builder stops there and shows it. The new Tally Station's 47 pictures travel as files and load when a child gets there. KIS is used as it is given, and only the ship's rooms change while the ship is in space. Without `--station` it is the children's KIS. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The planets are drawn by code. Voltara, Tally Station and the beacon come from `../art`.
 
 `things.js` asks KIS for the name, the one line and the picture of everything a child can carry, and writes `things.json` for the ship's Bag. Run it again when KIS gets new things: `node things.js NEW/Station.html`.
 
@@ -94,6 +94,17 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 3. *Closing and opening again.* Inside the ship, in the kitchen, and after flying on.
 
 Also a child who never met Tess: going inside gives no key and starts nothing, and the cockpit at the Dock is still locked. And an iPad slowed down four times: a turning light shows while the ship opens.
+
+**On the children's newest game:** one look at the end, on an iPad both ways up and a phone. From Launch Bay into space, the distress signal, the new Tally Station, out again by the ship, first time inside the ship, the pilot's seat, Fly, and home to Jo. Two games saved in the earlier private copy: one left at the old Tally Station, one closed inside the ship. Cards, rooms, people, the Bag and the ship stayed the same. All 47 new pictures load. On a full iPad both save lines show, nothing is lost, and the next try works.
+
+## One game again
+
+Codex, 1 January 2027: this copy was built on the older game, and the children had the new full-screen Tally Station. 54 of the 62 places where the trip joins the game still fitted. The other 8 did what the Conductor had already done, so they are gone. Marc's plan:
+
+1. **Done:** this copy stands on the children's newest game. “Yes”.
+2. The Conductor puts the trip into the main build as a switch, off for the children. From then on there is one game, and a clash shows at once.
+3. The Conductor tries the class log-in with it: ship, shelf and cards must come back on another iPad. From the code, the whole save travels: `S.worm`, `S.sos`, `S.been`, `S.kisAboard` and `myShip.space` too.
+4. After Marc's yes it goes on for the children.
 
 ## The ship's menu
 
@@ -145,20 +156,28 @@ Marc has agreed to these words:
 | Drawing on that window | Haaaah. You draw a face in the mist. Now Earth is smiling. | Haaaah. You draw a face in the mist. Now the stars are smiling. |
 | The pink light | Click! Pink! Jo looks over and raises one eyebrow. | Click! Pink! Everything looks like bubble gum. |
 
-These came while building. He hasn't seen them yet:
+These came while building. Codex approved them. The plan for the newest game said these three stay as they are, and Marc answered “Yes”:
 
 | Where | Old | New |
 |---|---|---|
 | Tapping the ship | (nothing) | Your ship, the Speedy Moon. (Go inside · Not now) |
 | Above the buttons, and under Hint | The next job at KIS | Your ship, the Speedy Moon. Sit in the pilot’s seat to fly again. |
 | The first time in the pilot's seat | You can see the whole Dock from up here. Jo hasn’t noticed you yet. | You can see Galaxy Metrica from up here. (or KIS Station) |
-| No room to save | There is no room to save. Make some space before you fly. | There is no room to save. Make some space, then tap your ship again. |
+
+Codex didn't want eight-year-olds clearing an iPad's storage, and wrote a better line. Marc saw old and new, and answered “Yes”:
+
+| Where | Old | New |
+|---|---|---|
+| A full iPad: going inside | There is no room to save. Make some space, then tap your ship again. | Your game couldn’t save. Ask a grown-up for help, then try again. |
+| A full iPad: flying on | There is no room to save. Make some space before you fly. | The same line |
+
+KIS says something like the old line in two more places: lifting off (“There is no room to save. Make some space before you fly.”) and docking (“There is no room to save. Make some space, then tap the station again.”). Those are the Conductor's.
 
 At the pilot's seat, Jo and Sam answer through the window at KIS. In space the same lines stop before they come in.
 
 **How it works.** The ship's rooms are in KIS's page, so Go inside opens that page. `aboard.js` and `aboard.css` are the part that wakes up there. `trip.py` puts them in, with each place where they join. They sleep until the save has `S.kisAboard`: where the ship is, and where the child stood at KIS before lift-off. Flying on takes it out again. `myShip.space` counts the turns of the seat's buttons in space, so KIS goes on where it was. `window.js` takes the five window pictures from the real flight: `node window.js BUILD`.
 
-KIS checks every walking route of the station each time it opens. That is most of the wait. Inside the flying ship it is left out, so stepping in takes about 2 seconds on a fast computer and 6 on one slowed down four times. Nobody has timed a real iPad.
+KIS used to check every walking route of the station each time it opened. That was most of the wait, and the Conductor took it out for everyone: `quickopen.py`. Stepping in takes about 2 seconds on a fast computer and 6 on one slowed down four times. Nobody has timed a real iPad.
 
 ## Next, waiting for Marc's yes: put things up anywhere
 
@@ -175,15 +194,14 @@ Nothing of it is built. Marc: “Or should it be like a scan and then choose to 
 ## Written down, not fixed
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
-- **The children's game still has the way in to Orrindell.** In Geometrica, typing “land” or “land on Zephyron” goes there, and so does the Actions list. The Conductor changes that game, after Marc's yes.
-- **KIS could open about four times faster.** More than two thirds of its opening time is `verifyRoutes`, the check of every walking route. About 3 seconds became 0.8 without it, and 15 became 3 on a computer slowed down four times. It only guards against mistakes in the maps, so it could run when KIS is built. This is the Conductor's code. Only the flying ship leaves it out.
 - From Codex's review, for the pilot's seat later: reading messages, choosing coordinates and scanning. Planets seen through the window can't be tapped yet.
 - While a child is inside the ship, classmates see them at KIS.
 - If Tess is waiting in the cockpit and the child lifts off without going in, she isn't aboard in space. Her story waits at KIS.
 - KIS's own Bag doesn't show things from the planets. Typing their names inside the ship isn't understood. Tapping them is.
 - The suit a child picks in the ship's locker may not show on the planets.
 - The ship's name is a little too long for its plate in the cockpit. Inside the ship, Practice under My cards only says how to fly again.
-- The Tally Station a child reaches from the ship is the class game's version, with the old white menu. The Tally demo has the KIS bar.
+- In space the ship is always cream and orange, also when the child painted it green or purple inside. Code can do this, without a new picture.
+- Marc, 1 January: “Do we need any more images from Gemini?” In space, yes. Tally Station and the trade beacon are flat drawings by code, beside painted galaxies, a painted KIS and a painted ship. The planets are code too, and small (220 to 560 pixels). Gemini could paint Tally Station dark and lit, the beacon, the six worlds and the four dark planets. If planets should turn slowly one day, ask for each surface as a flat map, which the game wraps round a ball. Nothing is ordered yet.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
 - An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.
 - From Codex's review, for later: the dark planets are the same four kinds in every galaxy. Each galaxy could have its own strange reasons.

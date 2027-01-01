@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [The trips stand on the children's newest game](../leaving/trip/README.md#one-game-again) · Private copy only, waiting for Marc. Codex found that it still used the older game. Marc read the plan and said “Yes”. It now has the full-screen Tally Station, any galaxy first and the faster opening. A full iPad says: “Your game couldn’t save. Ask a grown-up for help, then try again.”
+
 1 January 2027 · [Inside the ship while flying](../leaving/trip/README.md) · Private copy only, waiting for Marc. He read the plan and said “Yes”, with Codex's conditions: Tess's key and the locked cockpit stay as they are, the pilot's seat gives a choice to fly on, and everything a child changes stays as they left it. A thing on the ship's shelf no longer comes back in the Bag in space.
 
 1 January 2027 · [The ship gets KIS's menu, with Messages and Coordinates](../leaving/trip/README.md) · Private copy only, waiting for Marc. The ship's menu “needs to be the simalar menu as when they're on KIS station”. “So they get messages and they could choose to go there then”. He saw the plan, a drawing and the words: “Yes please. Continue”. It replaces the Menu button and the white panel.

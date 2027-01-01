@@ -11,7 +11,7 @@ from pathlib import Path
 import base64, json, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
-CHILDREN = "fc542726"      # codex/tally-build-07. The children play 658a7233, and the game is the same in both
+CHILDREN = "d381a0a8"      # codex/tally-build-07: what the children play since 1 January 2027, with the new full-screen Tally Station
 OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber", "voltara", "beacon", "tally"] + [f"rock{i}" for i in range(5)]
 
 
@@ -38,9 +38,6 @@ def aboard(html):
     html = html.replace("<style>", f"""<script>try{{if((localStorage.getItem('{key}')||'').includes('"kisAboard":{{'))document.documentElement.className='inSpace boarding';setTimeout(()=>document.documentElement.classList.remove('boarding'),30000)}}catch{{}}</script>
       <style>""" + (HERE / "aboard.css").read_text(), 1)
     patch("const rehearsal=startWorld(plan,connection);\ndockWords();\nwatchTess();wear();", "const rehearsal=startWorld(plan,connection);\ndressBar();\ndockWords();\nwatchTess();wear();")
-    # KIS walks every path of the station each time it opens, to check them. That is most of the wait, and the ship has three small rooms
-    patch("    settleSave(world,engine);\n    verifyRoutes(world,engine);\n", "    settleSave(world,engine);\n    if(!S.kisAboard)verifyRoutes(world,engine);\n")
-
     # The bar, the typed words and the Bag
     patch("    if (text==='map') return showDeck();", "    if (scene?.aboard?.(text)) return;\n    if (text==='map') return showDeck();")
     patch(" reminder:pipReminder,", " reminder:()=>inSpace()?flyWords():pipReminder(),\n aboard:text=>inSpace()&&aboardWords(text),")
@@ -150,20 +147,12 @@ def fly(html):
     # The film of the landing on Voltara began with the old drawn rocket fading out of the old close view. That view is gone, so it isn't there
     patch("al = first ? 1 - ss(0, .5, T) : 1 - ss(1.7, 2.1, T)", "al = first ? 0 : 1 - ss(1.7, 2.1, T)")
 
-    # Orrindell is an unfinished test world made by AI. Marc, 1 January: "Orindell shouldn't be a place we can visit right now." Every way in is shut here: typed words, the Actions
-    # list, the teacher's button and the teacher's typed shortcut. A game saved on Orrindell opens in space, in the same galaxy, and keeps everything but the story card that was open there (S.card). To open Orrindell again, take this block out.
-    # Typing "land on Zephyron" used to land on Orrindell. Now it says what a tap on Zephyron says
-    cut("  if (S.at === 'geometrica' && !SP.to && (tk.includes('orrindell')", "  if (S.at === 'metrica' && !SP.to && (tk.includes('land') || tk.includes('chronosia'))")
-    patch("  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']", "  if (/^((go|get|walk|climb) )?((in|into|inside|aboard|enter|board)( of)? )?((my|the) )?(ship|cockpit)$/.test(text) || (S.at !== 'station' && /^(go )?inside$/.test(text))) return ktAboard();\n  if (tk.includes('orrindell')) return out(spaceHint());\n"
-          "  if (tk.includes('zephyron') || (S.at === 'geometrica' && tk.includes('land'))) return out(S.at === 'geometrica' && !SP.to ? KTW.zephyron : spaceHint());\n"
+    # The children's game shuts the unfinished world Orrindell itself. Its words for Zephyron were "It is not built yet". Here, typing says what a tap on Zephyron says
+    patch("  if (S.at === 'geometrica' && !SP.to && (tk.includes('land') || tk.includes('zephyron'))) return out('One planet waits here: Zephyron. It is not built yet.');\n",
+          "  if (tk.includes('zephyron') || (S.at === 'geometrica' && tk.includes('land'))) return out(S.at === 'geometrica' && !SP.to ? KTW.zephyron : spaceHint());\n")
+    # Going inside the ship can be typed too
+    patch("  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']", "  if (/^((go|get|walk|climb) )?((in|into|inside|aboard|enter|board)( of)? )?((my|the) )?(ship|cockpit)$/.test(text) || (S.at !== 'station' && /^(go )?inside$/.test(text))) return ktAboard();\n"
           "  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']")
-    patch(", orrindell: ['geometrica', 'Orrindell']", "")
-    patch("S.at === 'geometrica' && !SP.to ? [['land orrindell', 'land on Orrindell']] : ", "")
-    patch("|tamber|orrindell|ossaline)$/.test(text)) return readNudge();", "|tamber|ossaline)$/.test(text)) return readNudge();")
-    cut("  if (text === 'teacher orrindell')", "  if (text === 'teacher ossaline')")
-    patch('<button class="word" type="button" id="t_orr">Go to Orrindell</button>', "")
-    patch("$('t_orr').onclick = goOrrindell; ", "")
-    patch("if (S.mode === 'star') S.mode = 'tally';", "if (S.mode === 'orrindell') { S.mode = 'space'; S.at = 'geometrica'; delete S.card; }\nif (S.mode === 'star') S.mode = 'tally';")
 
     # Other cadets fly painted ships too
     patch("  rocket(x, y, s, ang, { flame: fly && !calm, col: '#c4cfdf', col2: '#5f7aa8' });", "  spShip(x, y, s * 1.25, fly ? spTilt(Math.cos(ang), Math.sin(ang)) : -.2, fly && Math.cos(ang) < 0, fly && !calm, 'mate');")

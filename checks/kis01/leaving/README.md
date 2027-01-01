@@ -4,7 +4,7 @@ For the thread that takes over what happens after lift-off. Written by the Condu
 
 ## Now · 1 January
 
-**One job: [the trips from KIS to every galaxy](trip/README.md).** Metrica came first. Marc played it, asked for a number of planets in each galaxy with only one lit and named, and said “Go. Do that for every galaxy.” Then the ship got KIS's menu, with Messages and Coordinates: “Yes please. Continue”. Then a child could go inside the ship while flying: “Yes”, with Codex's conditions. It is a private copy, waiting for him to play both. Patternox stays shut. Everything below stays paused.
+**One job: [the trips from KIS to every galaxy](trip/README.md).** Metrica came first. Marc played it, asked for a number of planets in each galaxy with only one lit and named, and said “Go. Do that for every galaxy.” Then the ship got KIS's menu, with Messages and Coordinates: “Yes please. Continue”. Then a child could go inside the ship while flying: “Yes”, with Codex's conditions. Then all of it moved onto the children's newest game, with the full-screen Tally Station: “Yes”. It is a private copy, waiting for him to play. [What comes next to make it one game](trip/README.md#one-game-again). Patternox stays shut. Everything below stays paused.
 
 ## Now · 31 December
 

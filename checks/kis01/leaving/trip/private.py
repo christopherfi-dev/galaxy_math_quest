@@ -3,7 +3,7 @@
 The same page as ../private, with its own two starts and its own saves, so it never mixes with anyone's game or with the older private copy.
 """
 from pathlib import Path
-import runpy, sys, tempfile
+import runpy, shutil, sys, tempfile
 
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "private"
@@ -34,3 +34,9 @@ with tempfile.TemporaryDirectory() as tmp:
     script.write_text("PAGE = " + repr(page) + "\n" + make, encoding="utf8")
     sys.argv[0] = str(script)
     runpy.run_path(str(script), run_name="__main__")
+
+# The new Tally Station's pictures travel as files of their own, in a folder with the website's name. They load when a child gets there, so nobody waits for them at the start
+kis = Path(sys.argv[2]) / "kis"
+shutil.copytree(HERE.parents[3] / "docs/rooms/img/tally", kis / "tally-demo/art", dirs_exist_ok=True)
+(kis / "flight.html").write_text(swap((kis / "flight.html").read_text(encoding="utf8"), [
+    ("(/\\/kis-play\\/kis\\//.test(location.pathname) ? '../../tally-demo/art/' : TALLY_IMG + 'tally/')", "'tally-demo/art/'")]), encoding="utf8")
