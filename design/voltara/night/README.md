@@ -86,25 +86,13 @@ Not checked: a real iPad, and real children.
 - Afterwards the streets look as they did before: a sunset, and no people.
 - Everything is drawn in code. It could be painted later.
 
+## Repaired since: the morning report
+
+Codex found this on 1 January 2027. The plan table says, "The tower is full at 2,000." But the morning report asked how much energy the tower should hold, and the answer it wanted could be more than 2,000. A child who answered 2,000 was told it was too low.
+
+The Conductor changed three lines, after Marc said yes in the KIS thread. They are in `checks/kis01/revision/voltarawords.py` on `codex/tally-build-07`, and on the children's play link since 1 January 2027. The students' class game still has the old lines. So does Marc's private copy of the first night, because it was made earlier.
+
 ## Seen, not fixed
-
-### The morning report asks for more than the tower can hold
-
-Codex found this on 1 January 2027, and the code shows the same. It's in the class game, and it's older than this work.
-
-The plan table says, "The tower is full at 2,000." But the morning report asks how much energy the tower should hold, and the answer it wants can be more than 2,000. Codex answered 2,000 and was told it was too low: the game wanted 2,840. Then the game said that the tower is full at 2,000 and 840 energy was lost.
-
-Any first plan with both the Factory and the Solar Power Plant has this problem, and many other plans do too. The next question has it as well. It can say that the tower "holds only 2,390".
-
-Suggested words, **not changed yet.** They need Marc's yes. The sums and the answers stay the same.
-
-| Where | Now | Suggested |
-|---|---|---|
-| The first energy question | How much energy should the tower hold this morning? | How much energy is that altogether? |
-| After a first miss | 2,000 is less than the tower should hold. | 2,000 is less than all of it together. |
-| The next question | The tower should hold 2,630. But it holds only 2,390. How much is missing? | That makes 2,630. But the tower log counted only 2,390. How much is missing? |
-
-### Smaller things
 
 - "The people are not happy" when 650 people are happy and 80 are not. Codex: name the Council target that was missed. Needs old and new words for Marc first.
 - After the trade, the game says the tower "will not grow weaker now", but 240 still goes missing each night until the Council's choice.
