@@ -32,7 +32,7 @@ body.trip[data-kt="bag"] #ktbag, body.trip[data-kt="more"] #side > #say:not([hid
 body.trip[data-kt="more"] #side > .words:not([hidden], #bag, #sbtns, #tradio) { display: flex; } body.trip.wfold #side > #verbs, body.trip.wfold #side > #dirs, body.trip.wfold #side > #nouns { display: none !important; }
 body.trip[data-kt="ship"] #panels, body.trip[data-kt="cards"] #panels, body.trip[data-kt="more"] #panels { display: flex; } body.trip #report { order: 9; }
 body.trip #side .word { font: 700 15px system-ui; color: #ffe9b3; background: #192f50; border: 1px solid #7e8390; min-height: 44px; border-radius: 12px; padding: 7px 10px; }
-body.trip[data-kt="ship"] #side > #ktgoin { display: block; min-height: 48px; background: #ffd57d; color: #132134; border-color: #ffd57d; font-size: 17px; }
+body.trip[data-kt="ship"] #side > #ktgoin { display: block; min-height: 48px; background: #ffd57d; color: #132134; border-color: #ffd57d; font-size: 17px; text-transform: none; letter-spacing: 0; }
 #ktbag h3 { margin: 0 0 8px; color: #ffd98a; font-size: 1.1rem; } #ktbag p { margin: 0; line-height: 1.3; }
 .ktthings { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; } .ktthings > div { display: flex; gap: 8px; align-items: center; padding: 7px; min-height: 58px; border: 1px solid #546885; border-radius: 12px; background: #152943; font-size: .88rem; } .ktthings img { width: 48px; height: 48px; flex: none; }
 /* going inside: the picture moves in on the ship, and the lights go out until the page with the rooms is there */

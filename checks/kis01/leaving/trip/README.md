@@ -69,12 +69,13 @@ KIS has its own new words for this, written by the Conductor: `checks/kis01/revi
     python3 -B build.py --next freeflight --out NEW      in checks/kis01/revision at b9c786d7: KIS with its new words
     python3 -B trip.py BUILD --station NEW/Station.html  the children's own version, with the trip put in
     python3 -B private.py BUILD OUT      Marc's private page, with its own saves
+    node window.js BUILD                 only when a galaxy changes: what the ship's window shows. Then trip.py again
 
-`trip.py` starts from the children's version (`fc542726`), not from this branch's paused work, so nothing else comes along. KIS is used exactly as it is given. Without `--station` it is the children's KIS. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The planets are drawn by code. Voltara, Tally Station and the beacon come from `../art`.
+`trip.py` starts from the children's version (`fc542726`), not from this branch's paused work, so nothing else comes along. KIS is used as it is given, and only the ship's rooms change while the ship is in space. Without `--station` it is the children's KIS. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The planets are drawn by code. Voltara, Tally Station and the beacon come from `../art`.
 
 `things.js` asks KIS for the name, the one line and the picture of everything a child can carry, and writes `things.json` for the ship's Bag. Run it again when KIS gets new things: `node things.js NEW/Station.html`.
 
-The save gets three new marks. `S.worm`: which wormholes this child has been through. `S.sos`: the distress signal has come in. `S.been`: the planets this child has landed on. The ship's Bag only reads what KIS saved. It never writes there.
+The save gets four new marks. `S.worm`: which wormholes this child has been through. `S.sos`: the distress signal has come in. `S.been`: the planets this child has landed on. `S.kisAboard`: the child is inside the ship in space. The ship's Bag only reads what KIS saved. It never writes there.
 
 ## What was checked
 
@@ -85,6 +86,14 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 **Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy. After the new words: Zephyron's on an upright iPad and three phone sizes, and Numerix's with the beacon silent and open.
 
 **The ship's menu:** lifting off from inside KIS and getting the message. From the message to Tally Station and out again, then Coordinates to Voltara and home to KIS, on an iPad. Every button at five screen sizes. Also: “Not now”, tapping the sky while something is open, closing the game and coming back, Coordinates during a scan and from another galaxy, a planet joining the list after landing, a typed word, and the belt. A game saved in the earlier private copy opens in this one. “Start this again” on the private page used to bring the old game back when the page was opened twice in one tab. It starts again now. No errors came up. On the map, no name sits under the words or the buttons at any of the five sizes. On the smallest phone, Zephyron's name still touches a dark planet and the ship. Classmates' ships drift, so their names can cross a galaxy's name for a moment.
+
+**Inside the ship:** the three checks Codex asked for, on an iPad both ways up and a phone.
+
+1. *Going in and flying on.* From beside KIS and from all four galaxies. All three rooms, the shut door, both windows, the light, the Bag, Hint and every button at the pilot's seat. Fly comes back to the same place.
+2. *Everything stays.* A spoon and a ball put on the shelf at KIS, then lift-off: not in the Bag in space, still on the shelf. Colours and the shelf changed in space, then another galaxy, then home to the cockpit at KIS: all as left. A spoon taken off the shelf is back in the Bag. By way of Tally Station: what the child took there, cards, secrets and coins were the same before and after.
+3. *Closing and opening again.* Inside the ship, in the kitchen, and after flying on.
+
+Also a child who never met Tess: going inside gives no key and starts nothing, and the cockpit at the Dock is still locked. And an iPad slowed down four times: a turning light shows while the ship opens.
 
 ## The ship's menu
 
@@ -101,7 +110,7 @@ He saw the plan, a drawing and the words, and answered: “Yes please. Continue�
 | Button | What it does |
 |---|---|
 | Bag | Shows what the child is carrying, with KIS's own pictures. In space they can only look. Before, it said “Empty” even with a full bag |
-| My ship · My cards | The same as before, in KIS's colours |
+| My ship · My cards | The same as before, in KIS's colours. My ship also has Go inside |
 | Messages | Tally Station's distress signal. It comes in by itself the first time a child is in space. “Not now” leaves it here with a red 1, until the child has docked at Tally Station |
 | Coordinates | KIS Station, Voltara, Tally Station, and every planet the child has landed on. One tap takes the right wormhole and goes straight there |
 | Hint | The same hint as before |
@@ -111,33 +120,53 @@ To explore, a child still taps a galaxy. A button goes only to a place that some
 
 To make room for the bar, Metrica and Geometrica moved up a little on the map.
 
-## Next, waiting for Marc's yes: inside the ship while flying
+## Inside the ship while flying
 
-Nothing of it is built. Marc, 1 January: “Would be pretty cool if they could collect things from from their bag and stick them around their ship or pick up things from different planets and put them somewhere in their ship?” He would also like children to walk around their own ship and look at things.
+Marc, 1 January: children should be able to walk around their own ship and look at things. He saw the plan and the words, and answered “Yes”. With it he passed on Codex's conditions:
 
-**Half of it is already there.** At KIS the ship has a cockpit, a kitchen and a bedroom ([30 December](../../archive/2026-12-30-tess-and-ship/README.md)). Two shelves hold four things from the Bag. The door opens with Tess's key. What is missing: getting in while flying, more places for things, and things from the planets.
+- Tess's key and the locked cockpit at KIS stay as they are. Nobody gets the key for free, and Tess's story isn't finished for them.
+- The pilot's seat stays interactive. Sitting down gives a choice to fly on. No extra controls yet.
+- Everything a child changes stays exactly as they left it, wherever they travel.
+- A spoon on the ship's shelf must not come back in the Bag in space. Codex found that fault.
 
-**Job 1: go inside while flying**
+**What a child sees:** tap your ship, or My ship, and then Go inside. It is the same ship as at KIS: cockpit, kitchen and bedroom, with their own paint, seats and shelves. The big window shows the galaxy they are in, or KIS if they are beside it. The way out is shut, because there is only space out there. In another galaxy the kitchen's round window shows stars. At the pilot's seat every button works, and Fly goes back to flying, at the same place. A game closed inside the ship opens inside the ship. Nobody needs Tess's key for this, because they are already flying. At KIS the cockpit is as locked as it was.
 
-- **Changes:** tap your ship, or My ship, and then Go inside. The same three rooms, with the same paint, seats and shelves. The front window shows the galaxy the ship is in. Sit in the pilot's seat, or tap Fly, to fly again. Everybody can go in, because they are already flying it.
-- **Stays the same:** KIS, Tess and her key at the Dock, everything in the three rooms, and the children's game.
-- **Stop** when Marc can go inside in space, walk through the three rooms and fly on.
+**What stays at KIS:** Tess, her surprises and her story don't move on while the ship is in space. Jo, Sam and Lou aren't aboard. Call Control and the station's map aren't in the ship's bar.
 
-| Where | Old words | New words |
+**The Bag.** In space it showed things that stand on the ship's shelf. That was this thread's own mistake: it looked for the shelf in the wrong place in the save. Now both Bags show the same things, also the ones from planets. Inside the ship a child can only look at those.
+
+Marc has agreed to these words:
+
+| Where | Old | New |
 |---|---|---|
 | Buttons | (nothing) | Go inside · Fly |
 | The way out, in space | (it leads to the Dock) | There’s only space out there. The door stays shut. |
 | The round window, in another galaxy | Earth! Everybody you know is on there. They all look very small. | Stars! Earth is too far away to see. |
-| Drawing on the round window there | Haaaah. You draw a face in the mist. Now Earth is smiling. | Haaaah. You draw a face in the mist. Now the stars are smiling. |
+| Drawing on that window | Haaaah. You draw a face in the mist. Now Earth is smiling. | Haaaah. You draw a face in the mist. Now the stars are smiling. |
 | The pink light | Click! Pink! Jo looks over and raises one eyebrow. | Click! Pink! Everything looks like bubble gum. |
 
-The rest of the words in the three rooms work in space as they are. The buttons at the pilot's seat don't: Jo and Sam react to them through the window. So in space the seat goes straight to flying. Nobody else is aboard in space.
+These came while building. He hasn't seen them yet:
 
-**Job 2, after that: put things up anywhere.** Touch a thing in the Bag, then the place: a wall, the furniture or the floor. Tap it to take it back. This works for things from KIS and from the planets. On 27 December Marc decided that the Bag has no Put and no Drop. The child's own ship would be the one exception, so he has to say so.
+| Where | Old | New |
+|---|---|---|
+| Tapping the ship | (nothing) | Your ship, the Speedy Moon. (Go inside · Not now) |
+| Above the buttons, and under Hint | The next job at KIS | Your ship, the Speedy Moon. Sit in the pilot’s seat to fly again. |
+| The first time in the pilot's seat | You can see the whole Dock from up here. Jo hasn’t noticed you yet. | You can see Galaxy Metrica from up here. (or KIS Station) |
+| No room to save | There is no room to save. Make some space before you fly. | There is no room to save. Make some space, then tap your ship again. |
 
-Things a child can already pick up, with a painting: glow stone (Voltara), warm stone, Long Spring and the note in a bottle (Chronosia), the mended lantern, and the badge, walking stick, cocoa and star map (Tally Station). Some are needed later: the glow stone for the lantern and the warm stone for the tortoise. So a thing that is put up must be easy to take back, and a hint must not ask for it without saying it is in the ship. The leaf-print stone (Xylophora) and the FlavorBurst (Voltara) have no painting.
+At the pilot's seat, Jo and Sam answer through the window at KIS. In space the same lines stop before they come in.
 
-**How long it takes to step inside.** The ship's rooms are in the KIS page. That page takes about 3 seconds to open on a fast computer and about 15 on one slowed down four times. More than two thirds of it is `verifyRoutes`, a check of every walking route in every room, which runs each time KIS opens. Without it: 0.8 and 3 seconds. It only guards against mistakes in the maps, so it could run when KIS is built. This is the Conductor's code. Nothing was changed.
+**How it works.** The ship's rooms are in KIS's page, so Go inside opens that page. `aboard.js` and `aboard.css` are the part that wakes up there. `trip.py` puts them in, with each place where they join. They sleep until the save has `S.kisAboard`: where the ship is, and where the child stood at KIS before lift-off. Flying on takes it out again. `myShip.space` counts the turns of the seat's buttons in space, so KIS goes on where it was. `window.js` takes the five window pictures from the real flight: `node window.js BUILD`.
+
+KIS checks every walking route of the station each time it opens. That is most of the wait. Inside the flying ship it is left out, so stepping in takes about 2 seconds on a fast computer and 6 on one slowed down four times. Nobody has timed a real iPad.
+
+## Next, waiting for Marc's yes: put things up anywhere
+
+Nothing of it is built. Marc, 1 January: “Would be pretty cool if they could collect things from from their bag and stick them around their ship or pick up things from different planets and put them somewhere in their ship?”
+
+Touch a thing in the Bag, then the place: a wall, the furniture or the floor. Tap it to take it back. This works for things from KIS and from the planets. On 27 December Marc decided that the Bag has no Put and no Drop. The child's own ship would be the one exception, so he has to say so. Codex suggests one special action, Display in my ship, only inside the ship, and a clear difference between treasures and things a child still needs for a problem.
+
+Two shelves already hold four things from the KIS Bag. Things from planets that already have a painting: glow stone (Voltara), warm stone, Long Spring and the note in a bottle (Chronosia), the mended lantern, and the badge, walking stick, cocoa and star map (Tally Station). Some are needed later: the glow stone for the lantern and the warm stone for the tortoise. So a thing that is put up must be easy to take back, and a hint must not ask for it without saying it is in the ship. The leaf-print stone (Xylophora) and the FlavorBurst (Voltara) have no painting.
 
 ## Later: Scan
 
@@ -147,7 +176,13 @@ Nothing of it is built. Marc: “Or should it be like a scan and then choose to 
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
 - **The children's game still has the way in to Orrindell.** In Geometrica, typing “land” or “land on Zephyron” goes there, and so does the Actions list. The Conductor changes that game, after Marc's yes.
-- **KIS could open about four times faster.** See “How long it takes to step inside”, above.
+- **KIS could open about four times faster.** More than two thirds of its opening time is `verifyRoutes`, the check of every walking route. About 3 seconds became 0.8 without it, and 15 became 3 on a computer slowed down four times. It only guards against mistakes in the maps, so it could run when KIS is built. This is the Conductor's code. Only the flying ship leaves it out.
+- From Codex's review, for the pilot's seat later: reading messages, choosing coordinates and scanning. Planets seen through the window can't be tapped yet.
+- While a child is inside the ship, classmates see them at KIS.
+- If Tess is waiting in the cockpit and the child lifts off without going in, she isn't aboard in space. Her story waits at KIS.
+- KIS's own Bag doesn't show things from the planets. Typing their names inside the ship isn't understood. Tapping them is.
+- The suit a child picks in the ship's locker may not show on the planets.
+- The ship's name is a little too long for its plate in the cockpit. Inside the ship, Practice under My cards only says how to fly again.
 - The Tally Station a child reaches from the ship is the class game's version, with the old white menu. The Tally demo has the KIS bar.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
 - An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.

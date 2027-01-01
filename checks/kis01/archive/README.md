@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Inside the ship while flying](../leaving/trip/README.md) · Private copy only, waiting for Marc. He read the plan and said “Yes”, with Codex's conditions: Tess's key and the locked cockpit stay as they are, the pilot's seat gives a choice to fly on, and everything a child changes stays as they left it. A thing on the ship's shelf no longer comes back in the Bag in space.
+
 1 January 2027 · [The ship gets KIS's menu, with Messages and Coordinates](../leaving/trip/README.md) · Private copy only, waiting for Marc. The ship's menu “needs to be the simalar menu as when they're on KIS station”. “So they get messages and they could choose to go there then”. He saw the plan, a drawing and the words: “Yes please. Continue”. It replaces the Menu button and the white panel.
 
 1 January 2027 · [Zephyron has a strange sound, and a silent beacon invites nobody](../leaving/trip/README.md) · Private copy only. Two points from Codex's review. Marc read the words first and said “Yes”. The singing grass is from his 2023 page.
