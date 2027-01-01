@@ -1,7 +1,6 @@
-"""The KIS words that go with the free trip into space.    python3 -B build.py --next freeflight --out DIR
+"""The KIS words that go with the free trip into space. They come with the trips: trips.py.
 
 Not in the children's version yet: there, every flight still goes through the asteroid belt. Any galaxy first is already in: freechoice.py.
-Put this in the build on the day the trip (../leaving/trip on claude/leaving-kis) goes on the children's link, never before.
 
 Marc agreed to the belt's new words on 1 January 2027: "You don't have to go in. Pilots fly through the belt to win cards and
 credits." Then: "Update Anything that contradicts it".
