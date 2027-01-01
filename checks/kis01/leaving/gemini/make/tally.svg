@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-125 -160 1450 1933" width="1200" height="1600">
+<defs>
+<linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#a3cdd0"/><stop offset=".35" stop-color="#6fa3ad"/><stop offset=".8" stop-color="#3f6c7d"/><stop offset="1" stop-color="#2b4d61"/></linearGradient>
+<linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#5f909b"/><stop offset=".6" stop-color="#34596b"/><stop offset="1" stop-color="#20394c"/></linearGradient>
+<radialGradient id="b" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#f1f6f2"/><stop offset=".55" stop-color="#b4cdcc"/><stop offset="1" stop-color="#5b838e"/></radialGradient>
+<radialGradient id="g" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#eaf8ff"/><stop offset=".5" stop-color="#86b3cb"/><stop offset="1" stop-color="#2f5a7d"/></radialGradient><radialGradient id="gh" cx=".4" cy=".5" r=".9"><stop offset="0" stop-color="#eefaf0"/><stop offset=".55" stop-color="#a9d0bd"/><stop offset="1" stop-color="#4f8a86"/></radialGradient>
+<linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#d9785a"/><stop offset=".5" stop-color="#b04a38"/><stop offset="1" stop-color="#6d2a2a"/></linearGradient>
+<linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc07a"/><stop offset=".5" stop-color="#e58a3c"/><stop offset="1" stop-color="#9c5221"/></linearGradient>
+<linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#a8eef2"/><stop offset=".5" stop-color="#55b9c9"/><stop offset="1" stop-color="#236d86"/></linearGradient>
+<pattern id="h" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#f4c33f"/><rect width="22" height="44" fill="#27303c"/></pattern>
+</defs>
+<rect x="-130" y="-165" width="1460" height="1945" fill="#ff00ff"/>
+<g stroke="#14202f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<!-- left: greenhouse and water tanks. right: engine and fuel tanks -->
+<path d="M150 690Q150 585 262 585H420V820H150Z" fill="url(#gh)"/><path d="M176 772H408V816H176Z" fill="#7f969c" stroke-width="5"/><path d="M182 772Q230 756 290 768T402 768V784H182Z" fill="#7b5132" stroke-width="4"/><path d="M210 604V772M268 588V772M326 588V772M382 588V772M156 690H418" stroke="#f4fbff" stroke-width="8" fill="none"/><path d="M296 592q10 26-4 46q-10 22 4 44M352 592q-10 20 4 40q8 16-2 32M238 594q8 16-2 34" stroke="#4d8a52" stroke-width="6" fill="none"/>
+<rect x="196" y="862" width="92" height="206" rx="44" fill="url(#w)"/><rect x="300" y="862" width="92" height="206" rx="44" fill="url(#w)"/><path d="M196 965H288M300 965H392" stroke-width="6"/>
+<path d="M790 600H900V800H790Z" fill="url(#d)"/><ellipse cx="962" cy="700" rx="86" ry="128" fill="url(#r)"/><ellipse cx="972" cy="700" rx="60" ry="96" fill="#7d8f96"/><path d="M972 604V796M914 676L1030 724M914 724L1030 676M936 624L1008 776M1008 624L936 776" stroke-width="6"/><ellipse cx="974" cy="700" rx="24" ry="38" fill="#a9b8bc"/>
+<rect x="806" y="866" width="96" height="204" rx="42" fill="url(#o)"/><rect x="914" y="866" width="96" height="204" rx="42" fill="url(#o)"/><path d="M806 930H902M806 1006H902M914 930H1010M914 1006H1010" stroke-width="6"/>
+<!-- the decks -->
+<path d="M390 420H810V590H390Z" fill="url(#m)"/><path d="M360 590H840V830H360Z" fill="url(#m)"/><path d="M360 830H840V1080H360Z" fill="url(#m)"/>
+<path d="M210 1080H1030V1370Q1030 1400 1000 1400H240Q210 1400 210 1370Z" fill="url(#m)"/>
+<path d="M340 568H860V612H340zM340 810H860V852H340zM188 1060H1052V1106H188z" fill="url(#d)"/>
+<path d="M330 1400H870L800 1480H400Z" fill="url(#d)"/><path d="M520 1480H680L640 1545H560Z" fill="#34596b"/>
+<!-- the glass dome, with a brass telescope, and the dish -->
+<path d="M352 420Q352 250 478 250Q604 250 604 420Z" fill="url(#g)"/><path d="M478 250V420M400 300Q382 350 380 420M556 300Q574 350 576 420M362 350H594" stroke="#a3cdd0" stroke-width="6" fill="none"/><path d="M452 404L530 306L556 326L486 414Z" fill="#c8943f" stroke-width="5"/>
+<path d="M706 420L724 300H760L786 420Z" fill="url(#d)"/>
+<g transform="translate(752 236) rotate(24)"><ellipse cx="0" cy="16" rx="236" ry="112" fill="url(#d)"/><ellipse cx="0" cy="-6" rx="222" ry="96" fill="url(#b)"/><ellipse cx="0" cy="0" rx="104" ry="42" fill="none" stroke="#7fa2a9" stroke-width="5"/><path d="M-130-50L8-166L130-56" fill="none" stroke-width="7"/><circle cx="8" cy="-172" r="20" fill="#e2664e"/></g>
+<!-- control room window, crew windows, hall -->
+<circle cx="490" cy="496" r="58" fill="#8ea6ae"/><circle cx="490" cy="496" r="42" fill="#fff6e0"/><rect x="632" y="468" width="60" height="54" rx="14" fill="#fff1cf"/><rect x="716" y="468" width="60" height="54" rx="14" fill="#fff1cf"/>
+<g fill="#fff1cf"><circle cx="436" cy="706" r="32"/><circle cx="530" cy="706" r="32"/><circle cx="624" cy="706" r="32"/><rect x="684" y="664" width="116" height="84" rx="20" fill="#ffcf74"/><rect x="404" y="912" width="62" height="74" rx="14"/><rect x="492" y="912" width="62" height="74" rx="14"/><rect x="646" y="912" width="62" height="74" rx="14"/><rect x="734" y="912" width="62" height="74" rx="14"/></g>
+<path d="M368 1030H832" stroke="#e58a3c" stroke-width="14"/>
+<g stroke="#14202f" stroke-width="5"><g fill="#f4fbff"><ellipse cx="592" cy="496" rx="13" ry="20"/><ellipse cx="704" cy="1160" rx="13" ry="20"/><ellipse cx="863" cy="1118" rx="20" ry="10"/></g></g><g stroke="#a9f0ff" stroke-width="9" stroke-linecap="round" fill="none"><path d="M356 590H844M356 831H844M206 1083H1034"/></g>
+<!-- sick bay window, docking ring, hangar doors -->
+<rect x="250" y="1170" width="120" height="84" rx="18" fill="#d6f6dd"/><path d="M250 1300H372" stroke="#a7d3b4" stroke-width="16"/>
+<circle cx="560" cy="1244" r="122" fill="url(#h)"/><circle cx="560" cy="1244" r="90" fill="url(#d)"/><circle cx="560" cy="1244" r="62" fill="#7b98a3"/><path d="M560 1182V1306M498 1244H622" stroke-width="6"/>
+<rect x="738" y="1136" width="250" height="226" rx="14" fill="url(#h)"/><rect x="764" y="1162" width="198" height="186" fill="#6c8d99"/><path d="M863 1162V1348M764 1224H962M764 1286H962" stroke-width="6"/>
+</g></svg>

@@ -200,12 +200,12 @@ Nothing of it is built. Marc: “Or should it be like a scan and then choose to 
 - KIS's own Bag doesn't show things from the planets. Typing their names inside the ship isn't understood. Tapping them is.
 - The suit a child picks in the ship's locker may not show on the planets.
 - The ship's name is a little too long for its plate in the cockpit. Inside the ship, Practice under My cards only says how to fly again.
-- In space the ship is always cream and orange, also when the child painted it green or purple inside. Code can do this, without a new picture.
-- Marc, 1 January: “Do we need any more images from Gemini?” In space, yes. Tally Station and the trade beacon are flat drawings by code, beside painted galaxies, a painted KIS and a painted ship. The planets are code too, and small (220 to 560 pixels). Gemini could paint Tally Station dark and lit, the beacon, the six worlds and the four dark planets. If planets should turn slowly one day, ask for each surface as a flat map, which the game wraps round a ball. Nothing is ordered yet.
+- **Important, says Codex:** in space the ship is always cream and orange, also when the child painted it green or purple inside. Code can probably do this without a new picture. That isn't tried yet.
+- The space pictures: [ten are ready to order from Gemini](../gemini/README.md), Tally Station, Brindaro and Xylophora first. Fitting them is a job of its own, and the cockpit window pictures are taken again after it. Codex: a turning planet needs its own test on the older iPad, because the November test showed a flat scene. Try one planet first.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
 - An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.
 - From Codex's review, for later: the dark planets are the same four kinds in every galaxy. Each galaxy could have its own strange reasons.
-- After a child has mended Tally Station's power, the words in space still say it is dark and quiet.
+- After a child has mended Tally Station's power, the words in space still say it is dark and quiet. The lit picture (S1) needs new words with it. Marc sees them first.
 - In the children's game, Voltara's city lights show from space even while the city is dark.
 - At Voltara, the Actions list still calls the belt “belt practice”.
 - The belt still shows the old drawn rocket, not the child's painted ship. The film of landing on Voltara shows the old trade beacon.

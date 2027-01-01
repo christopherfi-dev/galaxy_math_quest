@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Ten space pictures to make in Gemini](../leaving/gemini/README.md) · A ZIP for Marc. No game changes. Marc passed on Codex's order: Tally Station, Brindaro and Xylophora first, flat maps that could turn later, and no 3D yet.
+
 1 January 2027 · [The trips stand on the children's newest game](../leaving/trip/README.md#one-game-again) · Private copy only, waiting for Marc. Codex found that it still used the older game. Marc read the plan and said “Yes”. It now has the full-screen Tally Station, any galaxy first and the faster opening. A full iPad says: “Your game couldn’t save. Ask a grown-up for help, then try again.”
 
 1 January 2027 · [Inside the ship while flying](../leaving/trip/README.md) · Private copy only, waiting for Marc. He read the plan and said “Yes”, with Codex's conditions: Tess's key and the locked cockpit stay as they are, the pilot's seat gives a choice to fly on, and everything a child changes stays as they left it. A thing on the ship's shelf no longer comes back in the Bag in space.

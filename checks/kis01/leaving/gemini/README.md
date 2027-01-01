@@ -1,0 +1,52 @@
+# Space pictures for Gemini
+
+**The ZIP is ready. Nothing in the game has changed.** Marc makes the pictures in Gemini. He passed on Codex's order for them on 1 January.
+
+[Download the kit](GMQ-Gemini-Space.zip) · [Today and the plan](Today-and-plan.jpg) · [The ten prompts](PROMPTS.md)
+
+![Today's pictures beside the rough plans](Today-and-plan.jpg)
+
+Unzip it and open `START.html`. There are four cards, the most important first. Each card says what to attach and has a button to copy the message. Every picture also has its own complete prompt, in case one fails.
+
+| File | Picture | Codex's order | Kept from the world | The game still adds |
+|---|---|---|---|---|
+| S1, S2 | Tally Station, power on and off | Replace | One tall tower with a listening dish, never a wheel. Everything outside comes from a room inside: glass dome and telescope, the Listening Room's round window, greenhouse with bare soil, rust-red engine, water and fuel tanks, docking ring, hangar door. The lamps are white with power and amber without, as in the rooms | |
+| S3 | Brindaro | Replace, the ruler looks stuck on | Everything is measured: one canyon with side canyons at even steps, every fifth one longer | |
+| S4 | Xylophora | Replace, keep the squares, make it a landscape | Squares, rectangles, triangles, round cactus gardens, pine woods, the clay Building Ground | |
+| S5 | Voltara | Improve | The rainbow, the glowing leaves, the sparkling river, one dark city | The city's lights |
+| S6 | Chronosia | Improve | Eight times of day side by side, the slow river, the Backward Mountain | The crack in the sky, so it can mend |
+| S7 | Tamber | Improve | Cracked plates, rust-red dust, sunpines with glowsap, the frost that comes | |
+| S8 | Zephyron | Later | The singing grass, one sea from mango to blueberry, five towns | |
+| S9 | The trade beacon | Lower | The same design | The blinking lamp |
+| S10 | Four unsafe planets on one sheet | Lowest | No air, melted, all cloud, frozen air | The ring, and the colours for each galaxy |
+
+## Why the planets are flat
+
+Gemini paints each planet as a flat map. The game wraps it round a ball, with its own light. That works for a still picture now, and the same map can go on a turning ball later. Nothing 3D is built.
+
+- A 16:9 picture holds the whole planet in the middle 89% of its height, so a square in the picture stays a square on the planet.
+- From the front a child sees only the middle half, left to right. What matters sits there.
+- A map 2,720 pixels wide gives a ball of about 860 pixels. Today's balls are 220 to 560.
+
+**Not known yet:** how well a turning planet runs on the older iPad. The test on an iPad in November showed a flat scene. Codex is right that this needs its own test. Start with one planet.
+
+## When the pictures come back
+
+1. Keep the originals in `originals/`, with their real extensions.
+2. Wrap each map with `ball()` in `make/plans.py`. It has the light the game uses now. If the left and right edges don't meet, blend them.
+3. Lay S2 over S1. The windows must match. If they don't, make the dark one from S1 by code.
+4. Put the city lights, the crack, the ring and the blinking lamp where the new pictures have room for them.
+5. Show Tally lit or dark by whether the child has restored the power. Its words in space still say “dark and quiet” afterwards. Marc sees old and new words first.
+6. **Take the cockpit window pictures again** with `../trip/window.js`. They are photographs of the real flight, so they need no Gemini picture.
+
+Each of these waits for Marc's yes.
+
+## Checked
+
+The unzipped kit, offline: every copy button against its file, every link, every picture named in a prompt, the ticks, and a phone. Each position in the prompts was marked on its plan. No real Gemini picture has been made with it yet.
+
+The ZIP is here and was sent to Marc in the chat. **It isn't on Drive:** it is 7.9 MB, and the connection to Drive carries about 7.5 MB at a time. Marc decides whether he wants a lighter one there.
+
+ZIP SHA-256 `34c4fad9692a861281e009e817b73d6c40786595ed2deb71ed782b0370f9987d`
+
+`make/make.py` builds everything again. `make/words.py` holds every word. `make/check.js` tries the kit.
