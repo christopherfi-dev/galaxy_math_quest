@@ -18,11 +18,15 @@ Marc, 1 January 2027: “I think we ready to update the main game with our curre
 
 1. **Tally from your own ship.** On the play link.
 2. **Class log-in and saving.** On the play link, with Marc's yes. [classlogin.js](revision/classlogin.js) says what it does and what it never does. A child joins with the class code, a first name and a 4-digit number, or taps “Not now” and plays on. The whole game goes to his server and comes back on any iPad. Tried in a browser against private copies of his server (0.4.4, and the repo's 0.4.5), not on an iPad.
-   - After any change to saving, in KIS or in flight: `node checks/kis01/revision/classlogin_try.js`. It takes under a minute and can't reach the real server.
+   - After any change to saving, in KIS or in flight: `node checks/kis01/revision/classlogin_try.js`. It takes about a minute and can't reach the real server.
    - **Whatever a child makes or wins has to be in one of the two saves** (`…-station-sketch-v6` or `kis-fg-story-01`). Anything kept elsewhere doesn't travel to the class.
    - A game from the older class page is left alone. Joining with that name changes nothing. Step 4 has to settle what happens to those games.
    - A misspelt name: remove it on the Desk, then the child joins again and keeps the game.
-3. **Seeing each other.** Space and Tally work with his server as it is, once the Desk switch is on. Two children who have joined can already battle at Tally's table, also against the class page: 147.6 and 150.6 have the same battle rules. The new KIS rooms need a small server file that he uploads.
+3. **Seeing each other.** Needs “Seeing each other” (and “Live battles”) switched on at the Desk.
+   - On the play link: in space and on Tally, for children who have joined. They can battle in space and at Tally's table.
+   - Built, and waiting for Marc's yes: the KIS rooms, and “Battle a classmate” on Launch Bay's training screen. [seeing.js](revision/seeing.js) says how. Build it with `build.py --next seeing`. Tried in a browser with two to four made-up children against a private copy of his server: every room, a whole friendly battle, one iPad closed in the middle, “reduce motion”. Not tried on an iPad.
+   - His server knows nine of the rooms. The Dining Hall, the Observatory, the Trophy Room and the way behind its wall need one small file that he uploads: [the steps](../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md). Until then nobody is drawn in those four.
+   - **When he says yes:** put `seeing` in the normal build, and take `--next seeing` out of `classlogin_try.js`.
 4. **The students' class link**, after the children have tried the joined game and he says yes.
 
 ## Next
