@@ -1,6 +1,9 @@
 # The first night on Voltara, and the sharing fix
 
-**State:** built in Marc's private copy on 1 January 2027. Codex played both starts the same day. **Next, Marc plays it himself. Nothing more is built before that.** Nothing here is in the class game or on the children's link, and `build.py` is unchanged.
+**State, 1 January 2027**
+
+- **The first night** is only in Marc's private copy. "Keep the first night private until I've played it." Nothing more is built before that.
+- **The sharing fix** goes to the children's play link by itself. "Yes, coordinate with the Conductor to release the sharing fix independently on the children's link." It is one commit, `checks/kis01/revision/voltarashare.py`, and the Conductor releases it. [What the children have now](../../../checks/kis01/CONDUCTOR.md).
 
 Marc passed on Codex's review on 1 January 2027 and asked for two things:
 
@@ -29,7 +32,7 @@ It lasts about 20 seconds with 13 places. A tap wakes the next place at once. It
 - A game where the child shared before this fix gets Nomad Hollow ticked once, at the next visit to the plan table.
 - **Keep it all for the city** works as before.
 
-It can be released by itself: `add.py BUILD --only sharing`.
+It is in the normal build: [voltarashare.py](../../../checks/kis01/revision/voltarashare.py).
 
 ## Codex's review
 
@@ -41,7 +44,7 @@ Codex also switched Nomad Hollow off and on again. The plan went from 1,410 to 1
 
 ## Words, old and new
 
-All new lines are drafts for Marc.
+The first four rows belong to the night view and are drafts for Marc. The last three belong to the sharing fix, which he approved for release.
 
 | Where | Old | New |
 |---|---|---|
@@ -59,7 +62,7 @@ The 21 sentences about the places are the game's own, unchanged.
 
 | File | What it is |
 |---|---|
-| `add.py` | Puts both changes into a built copy. Each change must match the game exactly once, or it stops. |
+| `add.py` | Puts the night view into a built copy. Each change must match the game exactly once, or it stops. |
 | `places.js` | The 21 places and the people, drawn in code. Each place has a dark and a lit look. |
 | `night.js`, `night.css` | The night view. |
 | `private.py`, `private/` | Makes Marc's private copy: only Voltara, two starting points, its own saves, no class log-in. |
@@ -80,7 +83,7 @@ Claude played it on a computer, by touch, at iPad and phone sizes. No AI testers
 
 Not checked: a real iPad, and real children.
 
-## Limits
+## Limits of the night view
 
 - Only a child's very first plan shows it. A game that already has a plan never will.
 - Afterwards the streets look as they did before: a sunset, and no people.
@@ -102,6 +105,7 @@ The Conductor changed three lines, after Marc said yes in the KIS thread. They a
 
 **Use this city again.** From the message Marc sent on 1 January 2027: "My longer-term direction is to reuse this city for subsequent nights, the four endings and possibly the actual energy planning. Don't build those yet. Let me play this version first."
 
+- **Visit the city whenever they want.** "For later, I want children to be able to revisit their city voluntarily. Skipping a repeated animation doesn't necessarily mean they dislike the city." So the thing to watch is whether children come back by themselves to see what their decisions changed.
 - **Later nights:** children can visit the city after every plan. After the first night they can skip the animation.
 - **The four endings** happen in this city.
 - **Perhaps the planning too:** children touch the buildings to give them energy, in place of the long list.
