@@ -23,6 +23,23 @@ if (S.mode === 'star')""")
     # The other worlds' paintings are in the website's own rooms folder, two folders up from the children's copy.
     # Without this, Chronosia, Tamber and Tally Station opened as a black screen there.
     patch(": 'rooms/img/';", r": /\/kis-play\/kis\//.test(location.pathname) ? '../../rooms/img/' : 'rooms/img/';")
+    # Orrindell is an unfinished test world. Marc: "Orindell shouldn't be a place we can visit right now." Every way in is shut.
+    # A game saved there opens in space, in the same galaxy. To open it again, take this block out.
+    # The trip (../leaving/trip/trip.py) has the same block: when the trip is released, one of the two goes.
+    start = html.index("  if (S.at === 'geometrica' && !SP.to && (tk.includes('orrindell')")
+    end = html.index("  if (S.at === 'metrica' && !SP.to && (tk.includes('land')", start)
+    html = html[:start] + html[end:]
+    patch("  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']", "  if (tk.includes('orrindell')) return out(spaceHint());\n"
+          "  if (S.at === 'geometrica' && !SP.to && (tk.includes('land') || tk.includes('zephyron'))) return out('One planet waits here: Zephyron. It is not built yet.');\n"
+          "  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']")
+    patch(", orrindell: ['geometrica', 'Orrindell']", "")
+    patch("S.at === 'geometrica' && !SP.to ? [['land orrindell', 'land on Orrindell']] : ", "")
+    patch("|tamber|orrindell|ossaline)$/.test(text)) return readNudge();", "|tamber|ossaline)$/.test(text)) return readNudge();")
+    start = html.index("  if (text === 'teacher orrindell')")
+    html = html[:start] + html[html.index("  if (text === 'teacher ossaline')", start):]
+    patch('<button class="word" type="button" id="t_orr">Go to Orrindell</button>', "")
+    patch("$('t_orr').onclick = goOrrindell; ", "")
+    patch("if (S.mode === 'star') S.mode = 'tally';", "if (S.mode === 'orrindell') { S.mode = 'space'; S.at = 'geometrica'; delete S.card; }\nif (S.mode === 'star') S.mode = 'tally';")
     # An outdated tab must never write back over a later checkpoint in either direction.
     html=html.replace('localStorage.setItem(KEY, j);', 'if(!kisTab.store(KEY,j))return;')
     patch('function save() { if (S && !saveFresh', 'function save() { if (!S?.kisHome||!kisTab.current())return; if (S && !saveFresh')

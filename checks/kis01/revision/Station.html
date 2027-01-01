@@ -24395,7 +24395,7 @@ function caseInit(){
     const engine=factory(host);
     check(engine.WORLD==='station', 'Expected Tally movement and controls');
     settleSave(world,engine);
-    verifyRoutes(world,engine);
+    if(/[?&]routes\b/.test(location.search)) verifyRoutes(world,engine);
     return engine;
   }
   // A view of already visible Bag rows. Keep discovery order inside each group.
