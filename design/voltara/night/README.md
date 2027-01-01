@@ -3,7 +3,7 @@
 **State, 1 January 2027**
 
 - **The first night** is only in Marc's private copy. "Keep the first night private until I've played it." Nothing more is built before that.
-- **The sharing fix** goes to the children's play link by itself. "Yes, coordinate with the Conductor to release the sharing fix independently on the children's link." It is one commit, `checks/kis01/revision/voltarashare.py`, and the Conductor releases it. [What the children have now](../../../checks/kis01/CONDUCTOR.md).
+- **The sharing fix** is on the children's play link by itself, since 1 January 2027, 22:35 UTC. "Yes, coordinate with the Conductor to release the sharing fix independently on the children's link." He said yes to its three new lines in the KIS thread. The code is `checks/kis01/revision/voltarashare.py`. The students' class game doesn't have it. [What the children have now](../../../checks/kis01/CONDUCTOR.md).
 
 Marc passed on Codex's review on 1 January 2027 and asked for two things:
 
