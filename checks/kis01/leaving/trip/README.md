@@ -101,7 +101,7 @@ Also a child who never met Tess: going inside gives no key and starts nothing, a
 
 Codex, 1 January 2027: this copy was built on the older game, and the children had the new full-screen Tally Station. 54 of the 62 places where the trip joins the game still fitted. The other 8 did what the Conductor had already done, so they are gone. Marc's plan:
 
-1. **Done:** this copy stands on the children's newest game. “Yes”.
+1. **Done:** this copy stands on the children's newest game, `d381a0a8`. “Yes”. While it was being built, the class log-in went on their link (`2d4fd2a9`). The trip builds on that version too, without a clash. The log-in is left out of the private copy, which must never reach the class server.
 2. The Conductor puts the trip into the main build as a switch, off for the children. From then on there is one game, and a clash shows at once.
 3. The Conductor tries the class log-in with it: ship, shelf and cards must come back on another iPad. From the code, the whole save travels: `S.worm`, `S.sos`, `S.been`, `S.kisAboard` and `myShip.space` too.
 4. After Marc's yes it goes on for the children.
