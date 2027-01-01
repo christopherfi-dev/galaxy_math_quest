@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [KIS words for the free trip into space](../revision/freeflight.py) · **Not on the play link.** It goes there together with the trip, never before: in the children's version the belt is still a must. Marc agreed to “You don't have to go in. Pilots fly through the belt to win cards and credits.” Then: “Update Anything that contradicts  it”. The flight desk no longer says “Fly to Galaxy Numerix, then land on Voltara. Space rocks are in the way! Each right answer gets you past some. Be quick!” It says “Choose a galaxy on the space map.”
+
 31 December 2026 · [Eight rules for the thread after lift-off](../leaving/README.md) · Marc: “How do we prevent the other thread from just changing and breaking” things? He said yes to the rules. The thread is paused, and only the Conductor changes the children's link.
 
 31 December 2026 · [Talks stay open](2026-12-31-stay-in-the-talk/README.md) · **On the play link**, with the picture repair for Chronosia and Tamber. Marc: “Her responses are small text at bottom. We don't stay in the chat. We need to check every person we talk to and make sure that does not happen”. Every answer now stays on the card with the questions left to ask. The old and new words are listed there.

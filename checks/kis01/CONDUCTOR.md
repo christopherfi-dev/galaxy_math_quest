@@ -23,6 +23,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- The [trip to Galaxy Metrica](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/trip), to play. If he keeps it, release it together with the KIS words: `build.py --next freeflight`.
 - Better help in [three jobs](playtest/README.md#what-the-playtest-found): Target Practice, Cargo Load and Heat Scan. Left alone for now.
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
