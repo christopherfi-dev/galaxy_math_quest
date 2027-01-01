@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 
 # Work Marc hasn't been sent yet. Only a scratch build may hold it.
-NEXT = ("freeflight", "classlogin")
+NEXT = ("freeflight",)
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -31,20 +31,17 @@ def build(target, omit=(), extra=()):
             html = importlib.import_module(name).apply(html)
     html = restore(html)
     for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", "doorwalk",
-                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", "lookfix", "crewsize", "cardfirst", "auditfix", "shelffix", "bagflow", "threefixes", "farewell", "partsfirst", "pipnotices", "niahello", "threeroutes", "targetwords", "targetpad", "blockedways", "proudcrew", "jofinale", "flyingpan", "paintings", "tess", "smoother", "staytalk", "quickopen", "freechoice", *(name for name in extra if name != "classlogin")):
+                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", "lookfix", "crewsize", "cardfirst", "auditfix", "shelffix", "bagflow", "threefixes", "farewell", "partsfirst", "pipnotices", "niahello", "threeroutes", "targetwords", "targetpad", "blockedways", "proudcrew", "jofinale", "flyingpan", "paintings", "tess", "smoother", "staytalk", "quickopen", "freechoice", *extra):
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1
         html=html.replace(marker,payload)
     original = tallynew.base()
     target.mkdir(exist_ok=True, parents=True)
-    pages = {"flight.html": client(original, html), "Station.html": html}
-    if "classlogin" in extra:
-        pages = {"flight.html": classlogin.flight(pages["flight.html"]), "Station.html": classlogin.station(html)}
-    for name, body in pages.items():
+    for name, body in (("flight.html",classlogin.flight(client(original,html))), ("Station.html",classlogin.station(html))):
         path=target/name
         assert not path.is_symlink() and not (path.exists() and path.samefile(FG))
-        assert "classlogin" in extra or "tools.constraintlayer.ai" not in body
+        assert body.count("tools.constraintlayer.ai") == (0 if "127.0.0.1" in classlogin.API else 2)   # where it may talk to, and the log-in
         path.write_text(body)
         print(name,hashlib.sha256(body.encode()).hexdigest())
 
