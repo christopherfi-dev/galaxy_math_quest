@@ -78,6 +78,26 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 **Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy. After the new words: Zephyron's on an upright iPad and three phone sizes, and Numerix's with the beacon silent and open.
 
+## Next, waiting for Marc's yes: Tally Station beside KIS
+
+Nothing here is built. Marc, 1 January: “tally station should be a direct link when we leave KIS station”, with a message from there, a distress signal or “help or something”, and it should appear as “a Tiny thing in the galaxy where the KIS station is”.
+
+- **Changes:** Tally Station leaves Galaxy Databa and sits beside KIS, tiny, with a flashing red light. A child who leaves KIS gets its distress signal. One tap flies straight there, with no wormhole. The light stops when the child gets Tally's power back on.
+- **Stays the same:** everything inside Tally Station, the wormholes, the other galaxies and the children's game. A child can still choose a galaxy first.
+- **Stop** when Marc can fly from KIS to Tally Station and back in his private copy.
+- **The cost:** Galaxy Databa has only dark planets for now. Marc's 2023 page put Operation Stardust in Galaxy Databa. The end of Tally's story still points there (the pull, and the crew's journey home), so those words can stay.
+
+| When | Now | New |
+|---|---|---|
+| Leaving KIS, until the child has been to Tally Station | You are in space. Earth needs a new home, and your ship can search for one. Tap a galaxy to fly there. | Your radio picks up a distress signal. A computer voice says, "Help! This is Tally Station. Help!" You call back, but nobody answers. Tap Tally Station to fly there. Or tap a galaxy to search for Earth's new home. |
+| Arriving in Galaxy Databa | Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock. | Galaxy Databa. Your ship scans every planet, and not one of them is safe. You can't land here yet. |
+| The hint in Galaxy Databa | Tap Tally Station to dock. | You can't land here yet. |
+| Leaving Tally Station | You undock from Tally Station. Galaxy Databa glows around you. | You undock from Tally Station. The KIS Station is close by. |
+| The hint beside KIS | Tap the KIS Station to dock. Or tap a galaxy to fly there. | Tap the KIS Station or Tally Station to dock. Or tap a galaxy to fly there. |
+| Typing “dock” in a galaxy | Tally Station is in Galaxy Databa. Fly there first. To go into the KIS Station, fly there and dock. | Tally Station is close to the KIS Station. Fly to the KIS Station first. Then dock. |
+
+A computer voice calls, because Tally's own story says the station went quiet two days ago and nobody answers. On the smallest phones the new message covers the two lower galaxies, so that needs care.
+
 ## Written down, not fixed
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
