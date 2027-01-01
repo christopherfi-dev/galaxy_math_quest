@@ -109,6 +109,7 @@ function ktFly(R, dt) { let dx = 1, dy = -.3, W = R * 1.02, flame = false, ox = 
   else if (S.at) { const h = KT.hop && KT.hop.id === 'belt' ? KT.hop : null, p = h ? [SPBELT.x, SPBELT.y] : spPark(S.at), q = Math.min(1, dt * (h ? 3.2 : 4)); if (h) { dx = (p[0] - SP.x) * vw; dy = (p[1] - SP.y) * vh; flame = true; W *= 1 - .75 * spEase(Math.min(1, (tNow - h.t0) / h.t)); } SP.x += (p[0] - SP.x) * q; SP.y += (p[1] - SP.y) * q; }
   cx.globalCompositeOperation = 'lighter'; for (const t of TRAIL) { t[2] -= dt * .9; cx.fillStyle = `rgba(255,190,90,${Math.max(0, t[2]) * .6})`; circ(t[0] * vw, t[1] * vh, R * .045 * (1.4 - t[2])); cx.fill(); } cx.globalCompositeOperation = 'source-over'; while (TRAIL.length && TRAIL[0][2] <= 0) TRAIL.shift();
   const X = KT.px = SP.x * vw + ox, Y = KT.py = SP.y * vh + oy; if (SP.to) TRAIL.push([X / vw, Y / vh, 1]); spShip(X, Y, W, spTilt(dx, dy), dx < 0, flame);
+  if (S.at && !SP.to && !KT.hop && KT.in === 0) SPHIT.push({ kind: 'ship', id: 'ship', x: X, y: Y, r: Math.max(30, W * .5) });
   if (S.ship && !KT.hop && !SP.to) { cx.font = `italic 700 ${Math.max(13, Math.min(16, vw * .016))}px "Andika", "Trebuchet MS", sans-serif`; cx.textAlign = 'center'; const tw = cx.measureText(S.ship).width / 2, x = Math.max(tw + 4, Math.min(vw - tw - 4, X)), free = y => !SPHIT.some(h => (h.box || []).some(b => b && x + tw > b[0] && x - tw < b[2] && y + 5 > b[1] && y - 13 < b[3])), y = [Y - R * .36, Y + R * .5].find(free);
     if (y) { cx.lineJoin = 'round'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(6,9,18,.85)'; cx.strokeText(S.ship, x, y); cx.fillStyle = '#ffd98a'; cx.fillText(S.ship, x, y); } } }
 function ktArrive() { const id = SP.to; SP.to = null; SP.out = false; S.at = id; delete S.fly; save(); beep(520, .15); drawWords();
@@ -273,7 +274,7 @@ function tapSpace(e) { const r = cv.getBoundingClientRect(), px = (e.clientX - r
   if (mate) { if (mate.chip) { beep(520, .04); return say(nearChipWords(mate)); } NEAR.sel = mate.id; beep(520, .04); say(nearAbout(mate)); if (nearCanAsk(mate)) nearAsk(mate); return; }      /* [124.18] a classmate's ship; at my galaxy: ask for a battle */
   if (!own) { if (!NEAR.live && KT.in === 0 && GHOSTS.some(g => { const [gx, gy] = ghostPos(g); return Math.hypot(px - gx * vw, py - gy * vh) < 28; })) say("Another cadet. Battles with other cadets come later. A practice battle waits in the station's Launch Bay."); return; }
   if (spBusy()) return say('You are in the middle of a task. Finish it first.');
-  if (own.kind === 'ship') return say(`Your ship${S.ship ? ', the ' + S.ship : ''}. ` + spaceHint());
+  if (own.kind === 'ship') { beep(520, .04); return ktShip(); }
   if (own.kind === 'dark') { KT.ask = { id: own.id, t0: tNow }; beep(180, .18); return say(KTW[own.o.dark]); }
   if (own.kind === 'belt') return SP.to ? say(spaceHint()) : ktBelt();
   if (own.kind === 'galaxy') return flyTo(own.id, say);
@@ -295,6 +296,7 @@ function ktTick() { if (S.mode !== 'space') { KT.last = S.mode; const id = SPMOD
   const show = (id, on) => { const el = $(id); if (el.hidden === on) el.hidden = !on; }; show('ktmap', full && !w && !(KT.hop && !KT.hop.back) && ktIn() && !KT.tray); show('ktskip', full && !!w && w.seen); if (b.classList.contains('tripworm') !== !!w) b.classList.toggle('tripworm', !!w); }
 $('ktmap').addEventListener('click', () => { ktShut(); ktOut(); });
 $('ktskip').addEventListener('click', () => { if (KT.worm) KT.worm.skip = true; });
+$('ktgoin').addEventListener('click', () => ktAboard());
 
 /* ---- Messages and Coordinates ---- */
 const ktPlace = id => { for (const g in KTG) { const o = KTG[g].here.find(o => o.id === id && o.go); if (o) return { g, o }; } return null; };
@@ -305,7 +307,15 @@ function ktGo(id) { ktShut(); if (spBusy()) return say('You are in the middle of
   if (id === 'station') { if (S.at === 'station') return dockStation(say); KT.dest = id; return flyTo(id, say); }
   const a = ktPlace(id); KT.dest = id; if (S.at === a.g) { KT.scan = null; if (SP.out) { SP.out = false; drawWords(); } return; }
   flyTo(a.g, () => say(KTW.way(GAL[a.g].name, a.o.name))); }
-function ktCard(kind, html) { ktShut(); KT.card = kind; $('ktbox').innerHTML = html; $('ktcard').hidden = false; $('ktdock').querySelector(`[data-kt="${kind}"]`).classList.add('on'); $('ktbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { beep(420, .05); ktGo(b.dataset.go); }); $('ktbox').querySelectorAll('[data-shut]').forEach(b => b.onclick = ktShut); }
+function ktCard(kind, html) { ktShut(); KT.card = kind; $('ktbox').innerHTML = html; $('ktcard').hidden = false; $('ktdock').querySelector(`[data-kt="${kind}"]`)?.classList.add('on'); $('ktbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { beep(420, .05); ktGo(b.dataset.go); }); $('ktbox').querySelectorAll('[data-shut]').forEach(b => b.onclick = ktShut); }
+/* ---- Going inside the ship. Marc said yes on 1 January. The rooms are on KIS's page, so this changes the page through the saved game, the way docking does. S.kisAboard says where the ship is and where the
+   child stood at KIS, so nothing at KIS moves. aboard.js is the other half: the rooms in space, and the pilot's seat to fly again ---- */
+function ktShip() { ktCard('in', `<p>Your ship${S.ship ? ', the ' + esc(S.ship) : ''}.</p><div class="ktrow"><button type="button" data-in>Go inside</button><button type="button" class="ktq" data-shut>Not now</button></div>`); $('ktbox').querySelector('[data-in]').onclick = ktAboard; }
+function ktAboard() { ktShut(); if (spBusy()) return say('You are in the middle of a task. Finish it first.'); if (!S.kisHome || !kisTab.current()) return; if (!S.at || SP.to || KT.worm || (KT.hop && !KT.hop.back)) return say(spaceHint());
+  const spot = ktIn() ? ktHome() : [KT.px, KT.py], { room, x, y, face } = S.kisHome, home = { ...S, mode: 'tally', at: 'station', kisAway: S.tally, tally: { ...S.kisHome, room: 'ks_cabin', x: 900, y: 850, face: 'back' }, kisAboard: { at: S.at, room, x, y, face }, t: Date.now() }; delete home.kisHome; delete home.fly;
+  const raw = JSON.stringify(home); try { if (!kisTab.store(KEY, raw)) return; } catch (e) { return say('There is no room to save. Make some space, then tap your ship again.'); } try { sessionStorage.setItem(KEY, raw); } catch (e) {}
+  delete S.kisHome; KT.hold = true; try { speechSynthesis.cancel(); } catch (e) {} beep(300, .3); cv.style.transformOrigin = `${spot[0]}px ${spot[1]}px`; document.documentElement.classList.add('ktin'); if (calm) document.documentElement.classList.add('ktcalm');
+  setTimeout(() => location.replace('Station.html' + (REALON.on ? '?real' : '')), calm ? 60 : 520); }
 function ktMessage(first) { if (!ktWaiting()) return ktCard('messages', `<p>${KTW.quiet}</p><div class="ktrow"><button type="button" class="ktq" data-shut>Close</button></div>`);
   ktCard('messages', `<p>${esc(KTW.sos)}</p><div class="ktrow"><button type="button" data-go="tally">Fly to Tally Station</button><button type="button" class="ktq" data-shut>Not now</button></div>`);
   if (!first || !READ.on) return; const bs = [...$('ktbox').querySelectorAll('button')], box = $('ktbox').firstChild; bs.forEach(b => b.disabled = true); KT.hold = true; setTimeout(() => { KT.hold = false; if (box.isConnected) bs.forEach(b => b.disabled = false); }, Math.min(3500, 500 + READW(KTW.sos) * 160)); }      /* the same pause to read as every other card in the game */
@@ -315,8 +325,8 @@ function ktCoords() { const row = (id, name, where) => `<button type="button" cl
 /* ---- the trays: Bag, My ship, My cards and More open above the bar ---- */
 function ktShut() { KT.card = KT.tray = null; $('ktcard').hidden = true; delete document.body.dataset.kt; document.querySelectorAll('#ktdock .on').forEach(b => b.classList.remove('on')); if (MENU.open) menuOpen(null); }
 function ktTray(k) { const was = KT.tray; ktShut(); if (was === k) return; KT.tray = k; document.body.dataset.kt = k; $('ktb_' + k).classList.add('on'); if (k === 'bag') ktBag(); if (k === 'ship' || k === 'cards') menuOpen(k); $('side').scrollTop = 0; setTimeout(() => { $('side').scrollTop = 0; }, 60); }      /* again after menuOpen has scrolled */
-/* the Bag shows what the child carries, from KIS too. KIS keeps its own things in its own save, so their names and pictures come from things.json */
-function ktBag() { let kis = []; try { const s = JSON.parse(localStorage.getItem('kis-fg-story-01')) || {}; kis = (s.pocket || []).filter(k => !(s.tied && k === 'string') && !(s.shelf || []).includes(k)).map(k => KTTHINGS[k === 'magnet' && s.tied ? 'magnet-tied' : k]).filter(Boolean); } catch (e) {}
+/* the Bag shows what the child carries, from KIS too. KIS keeps its own things in its own save, so their names and pictures come from things.json. What stands on the ship's shelves isn't in the Bag */
+function ktBag() { let kis = []; try { const s = JSON.parse(localStorage.getItem('kis-fg-story-01')) || {}; kis = (s.pocket || []).filter(k => !(s.tied && k === 'string') && !((s.myShip || {}).shelf || []).includes(k)).map(k => KTTHINGS[k === 'magnet' && s.tied ? 'magnet-tied' : k]).filter(Boolean); } catch (e) {}
   const plain = n => [String(n).charAt(0).toUpperCase() + String(n).slice(1), '', ''], more = (S.inv || []).filter(i => ITEMS[i]).map(i => plain(ITEMS[i])).concat(((S.tally || {}).pocket || []).map(k => plain(TPOCKET[k] || k)), ((S.tam || {}).bag || []).map(k => plain(tmItemName(k).replace(/^(a|an|the) /, ''))), S.xy && S.xy.bag ? [plain('square leaves × ' + S.xy.bag)] : []), all = kis.concat(more);
   $('ktbag').innerHTML = `<h3>Your things</h3>${all.length ? `<div class="ktthings">${all.map(t => `<div>${t[2] ? `<img src="${t[2]}" alt="">` : ''}<p><b>${esc(t[0])}</b>${t[1] ? `<br>${esc(t[1])}` : ''}</p></div>`).join('')}</div>` : '<p>Your bag is empty. You can keep things you find as you explore.</p>'}`; }
 $('ktdock').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || KT.worm || KT.hold) return; beep(420, .05); const k = b.dataset.kt; if (k === 'hint') { ktShut(); say(spaceHint()); return flashLog(); } if (KT.card === k) return ktShut(); if (k === 'messages') return ktMessage(); if (k === 'coords') return ktCoords(); ktTray(k); });

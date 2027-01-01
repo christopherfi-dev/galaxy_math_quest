@@ -3,7 +3,8 @@
     python3 -B trip.py OUT                      (from the children's version, CHILDREN below)
     python3 -B trip.py OUT --flight a.html --station b.html
 
-It takes the children's version of the game out of git, changes the flight, and leaves KIS as it is. OUT gets Station.html and flight.html.
+It takes the children's version of the game out of git, changes the flight, and lets a child go inside the ship while flying. The rest of KIS stays as it is:
+aboard.js sleeps there until the save says the ship is in space. OUT gets Station.html and flight.html.
 Nothing here is on the children's link, and the older work in ../space.js isn't in it. Marc's eight rules are in this folder's README.
 """
 from pathlib import Path
@@ -18,6 +19,60 @@ OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber", "volt
 DOCK = """<nav id="ktdock" aria-label="Your ship's menu"><div><button type="button" id="ktb_bag" data-kt="bag">Bag</button><button type="button" id="ktb_ship" data-kt="ship">My ship</button><button type="button" id="ktb_cards" data-kt="cards">My cards</button></div><div><button type="button" data-kt="messages">Messages<i id="ktdot" hidden>1</i></button><button type="button" data-kt="coords">Coordinates</button><button type="button" data-kt="hint">Hint</button><button type="button" id="ktb_more" data-kt="more" aria-label="More options">☰</button></div></nav>
 <div id="ktcard" role="dialog" aria-live="polite" hidden><div id="ktbox"></div></div>
 """
+
+
+def aboard(html):
+    """Inside the ship while flying: aboard.js and aboard.css, and the places in KIS's page where they join in. Each one asks inSpace() first."""
+    def patch(before, after):
+        nonlocal html
+        assert html.count(before) == 1, (html.count(before), before[:140])
+        html = html.replace(before, after)
+
+    view = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((HERE / "window").glob("*.webp"))}
+    ship, seat = (HERE / "aboard.js").read_text().split("/* ==== the pilot's seat: this part goes inside sitDown, where its buttons are made ==== */\n")
+    patch("function depart(){", "const SPACE_WINDOW=" + json.dumps(view) + ";\n" + ship + "function depart(){")
+    patch(" box.addEventListener('click',ev=>{\n   const b=ev.target.closest('[data-do]');if(!b)return;", seat + " box.addEventListener('click',ev=>{\n   const b=ev.target.closest('[data-do]');if(!b)return;")
+
+    # The page opens dark when the ship is in space, before anything is drawn
+    key = html[html.index("\nconst KEY = '") + 14:].split("'", 1)[0]
+    html = html.replace("<style>", f"""<script>try{{if((localStorage.getItem('{key}')||'').includes('"kisAboard":{{'))document.documentElement.className='inSpace boarding';setTimeout(()=>document.documentElement.classList.remove('boarding'),30000)}}catch{{}}</script>
+      <style>""" + (HERE / "aboard.css").read_text(), 1)
+    patch("const rehearsal=startWorld(plan,connection);\ndockWords();\nwatchTess();wear();", "const rehearsal=startWorld(plan,connection);\ndressBar();\ndockWords();\nwatchTess();wear();")
+    # KIS walks every path of the station each time it opens, to check them. That is most of the wait, and the ship has three small rooms
+    patch("    settleSave(world,engine);\n    verifyRoutes(world,engine);\n", "    settleSave(world,engine);\n    if(!S.kisAboard)verifyRoutes(world,engine);\n")
+
+    # The bar, the typed words and the Bag
+    patch("    if (text==='map') return showDeck();", "    if (scene?.aboard?.(text)) return;\n    if (text==='map') return showDeck();")
+    patch(" reminder:pipReminder,", " reminder:()=>inSpace()?flyWords():pipReminder(),\n aboard:text=>inSpace()&&aboardWords(text),")
+    patch("function missionText(){", "function missionText(){\n if(inSpace())return flyWords();")
+    patch("  INVW.splice(0,INVW.length,{w:'tally',here:()=>true,", "  INVW.all=INVW.slice();\n  INVW.splice(0,INVW.length,{w:'tally',here:()=>true,")
+    patch("   invAll=heldRows;\n", "   invAll=()=>inSpace()?[...heldRows(),...planetRows()]:heldRows();\n")
+    patch("     const rows=heldRows(), row=", "     const rows=invAll(), row=")
+    patch(" if(!heldRows().length)return tSay(", " if(!invAll().length)return tSay(")
+    patch("take:id=>begin(id.slice(4),verb)", "take:id=>id.startsWith('kis:')?begin(id.slice(4),verb):tSay(CANT)")
+
+    # Tess stays at KIS, and so do her key and her story
+    patch("   if(!s.seen.includes(s.room))s.seen.push(s.room);\n", "   if(!inSpace()&&!s.seen.includes(s.room))s.seen.push(s.room);\n")
+    patch("const tessHere=(room=mouth())=>!!tess.met&&", "const tessHere=(room=mouth())=>!inSpace()&&!!tess.met&&")
+    patch("function tessArrives(room){", "function tessArrives(room){\n if(inSpace())return aboardArrives(room);")
+    patch(" dock_cabin:()=>!!mine.open,cabin_dock:()=>true,", " dock_cabin:()=>!!mine.open,cabin_dock:()=>!inSpace(),")
+    patch("launch_club:blueDoor,dock_cabin:shipDoor,", "launch_club:blueDoor,dock_cabin:shipDoor,cabin_dock:()=>inSpace()?['There’s only space out there. The door stays shut.',{}]:null,")
+
+    # What is outside
+    patch("function dockCopy(){", "function dockCopy(){\n if(inSpace())return spaceView();")
+    for room, head in (("cabin", "function drawCabin(place,node,glass){\n if(!host||!host.engine.roomEls.ks_dock)return;\n const tag=tagger(node);\n"), ("kitchen", "function drawKitchen(place,node){\n const tag=tagger(node);\n"),
+                       ("bed", "function drawBed(place,node){\n const tag=tagger(node),lamp=mine.lamp||'off';\n")):
+        patch(head, head + f" if(inSpace())drawOutside('{room}',tag);\n")
+    patch("function portholeOptions(){", "function portholeOptions(){\n if(inSpace()&&S.kisAboard.at!=='station')return starOptions();")
+    patch("say:'Click! Pink! Jo looks over and raises one eyebrow.'", "get say(){return inSpace()?'Click! Pink! Everything looks like bubble gum.':'Click! Pink! Jo looks over and raises one eyebrow.'}")
+
+    # The pilot's seat: the same desk, the galaxy outside, and Fly beside Get up
+    patch("aboard=tess.at==='cabin'&&!!tess.met,lou=louDozes()&&!aboard;", "aboard=!inSpace()&&tess.at==='cabin'&&!!tess.met,lou=louDozes()&&!aboard;")
+    patch("""'<button type="button" class="end">Get up</button>';""", """(inSpace()?'<button type="button" class="fly">Fly</button>':'')+'<button type="button" class="end">Get up</button>';""")
+    patch("(aboard||lou?1330:1210)-w/2));oy=Math.min(DOCK_VIEW.y+DOCK_VIEW.h-h,250);", "(inSpace()?DOCK_VIEW.x+WINDOW_AT[S.kisAboard.at]*DOCK_VIEW.w:aboard||lou?1330:1210)-w/2));oy=inSpace()?DOCK_VIEW.y+(DOCK_VIEW.h-h)/2:Math.min(DOCK_VIEW.y+DOCK_VIEW.h-h,250);")
+    patch("   if(mine.left==='moustache')mine.sawTache=true;", "   if(mine.left==='moustache'&&!inSpace())mine.sawTache=true;")
+    patch(" set(lou?'Lou is snoring in the seat beside you.", " if(inSpace())return set(seatWords());\n set(lou?'Lou is snoring in the seat beside you.")
+    return html
 
 
 def fly(html):
@@ -61,7 +116,7 @@ def fly(html):
     patch("(widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space')", "(widget && widget.kind === 'haz' ? 'Asteroid Belt' : ktIn() ? GAL[S.at].name : 'Deep Space')")
     patch('<div class="wrap">\n  <p id="netbar"', '<div id="ktbar"><button type="button" class="ktb" id="ktmap" hidden>Space map</button></div><button type="button" class="ktb" id="ktskip" hidden>Skip</button>\n' + DOCK + '<div class="wrap">\n  <p id="netbar"')
     html = html.replace("</style>", (HERE / "trip.css").read_text() + "</style>", 1)
-    patch('<div id="side">', '<div id="side">\n  <section id="ktbag"></section>')
+    patch('<div id="side">', '<div id="side">\n  <section id="ktbag"></section>\n  <button type="button" class="word" id="ktgoin">Go inside</button>')
     # In space the words sit on the picture. A card used to cover the flight and wait for OK.
     patch("if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive') {", "if (READ.on && S && !widget && S.mode !== 'intro' && S.mode !== 'arrive' && S.mode !== 'space') {")
     patch("S.ended ? 'You are in space. Tap a galaxy to fly there.'", "S.ended ? (S.at === 'station' ? KTW.space : 'You are in space. ' + spaceHint())")
@@ -99,7 +154,7 @@ def fly(html):
     # list, the teacher's button and the teacher's typed shortcut. A game saved on Orrindell opens in space, in the same galaxy, and keeps everything but the story card that was open there (S.card). To open Orrindell again, take this block out.
     # Typing "land on Zephyron" used to land on Orrindell. Now it says what a tap on Zephyron says
     cut("  if (S.at === 'geometrica' && !SP.to && (tk.includes('orrindell')", "  if (S.at === 'metrica' && !SP.to && (tk.includes('land') || tk.includes('chronosia'))")
-    patch("  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']", "  if (tk.includes('orrindell')) return out(spaceHint());\n"
+    patch("  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']", "  if (/^((go|get|walk|climb) )?((in|into|inside|aboard|enter|board)( of)? )?((my|the) )?(ship|cockpit)$/.test(text) || (S.at !== 'station' && /^(go )?inside$/.test(text))) return ktAboard();\n  if (tk.includes('orrindell')) return out(spaceHint());\n"
           "  if (tk.includes('zephyron') || (S.at === 'geometrica' && tk.includes('land'))) return out(S.at === 'geometrica' && !SP.to ? KTW.zephyron : spaceHint());\n"
           "  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']")
     patch(", orrindell: ['geometrica', 'Orrindell']", "")
@@ -121,7 +176,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for name, flag in (("flight.html", "--flight"), ("Station.html", "--station")):
         game = Path(args[flag]).read_bytes() if flag in args else subprocess.run(["git", "show", f"{CHILDREN}:checks/kis01/revision/{name}"], cwd=HERE, check=True, capture_output=True).stdout
-        (out / name).write_bytes(fly(game.decode()).encode() if name == "flight.html" else game)
+        (out / name).write_bytes((fly if name == "flight.html" else aboard)(game.decode()).encode())
     print("made", out, {n: (out / n).stat().st_size for n in ("flight.html", "Station.html")})
 
 
