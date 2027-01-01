@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voltara’s first night</title>
+<meta name="claude:search" content="A private test copy of one planet in a maths adventure game for children, played by touch. Choose which places in a dark alien city get energy, pull the switch at the top of the power tower, and watch those places come alive. A night city picture with two large buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05051c;color:#fff;font:600 17px/1.35 system-ui,-apple-system,sans-serif}
+[hidden]{display:none!important}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#05051c}
+main{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,5vh,48px) 16px 18px;text-align:center;background:#0c0b2b url(city-wide.webp) 50% 100%/cover no-repeat}
+h1{margin:0;font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;color:#ffe08a;text-shadow:0 2px 14px #05051c}
+.starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(820px,100%);margin:0 auto;align-items:start}
+.starts>div{display:grid;gap:8px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:18px;min-height:48px;padding:12px 18px}
+.go{display:grid;align-content:center;gap:5px;min-height:128px;border:1.5px solid #b59a63;background:#13254af2;color:#fff}
+.go b{font-size:24px;font-weight:800;color:#ffe08a}
+.first .go{background:#ffcf5a;border-color:#ffcf5a;color:#1b1640}
+.first .go b,.first .go i{color:#1b1640}
+.go i{font-style:normal;color:#ffe08a;text-decoration:underline}
+.again{font-size:16px;min-height:44px;padding:8px 16px;color:#fff;background:#0c0b2bd9;border:1.5px solid #7f93b8}
+p{margin:12px 0 0;font-size:15px;color:#d5def2;text-shadow:0 1px 6px #05051c}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-aspect-ratio:1/1){main{background-image:url(city-tall.webp)}}
+@media(max-width:640px){.starts{grid-template-columns:minmax(0,1fr)}.go{min-height:104px}}
+</style>
+</head>
+<body>
+<main id="home"><h1>Voltara’s first night</h1><div><div class="starts" id="starts"></div><p>A private copy. Nothing here is in the class game.</p></div></main>
+<script>
+{
+const STARTS=/*STARTS*/;
+const pre=n=>'kis-voltara:'+n+':';
+const store=(()=>{try{localStorage.setItem('kis-voltara-try','1');localStorage.removeItem('kis-voltara-try');return localStorage}catch{return null}})();
+const saved=(n,where=store)=>where?Object.keys(where).filter(k=>k.startsWith(pre(n))):[];
+function play(n,fresh){
+ if(fresh)for(const where of [store,sessionStorage])for(const k of saved(n,where))where.removeItem(k);
+ if(store&&!saved(n).length)for(const [k,v] of Object.entries(STARTS[n]))store.setItem(pre(n)+k,v);
+ const f=document.createElement('iframe');
+ f.name='kis-voltara-'+n;f.title='Galaxy Math Quest';f.allow='autoplay';f.src='game/flight.html';
+ document.body.append(f);document.getElementById('home').hidden=true;f.onload=()=>f.contentWindow.focus();
+}
+document.getElementById('starts').append(...[
+ [1,'Switch on the city','Choose places at the plan table. Then pull the big switch.'],
+ [2,'Share with the Nomads','Talk to the Council and choose Share. Then look at the plan table.']
+].map(([n,name,what])=>{
+ const box=document.createElement('div'),go=document.createElement('button'),begun=saved(n).length>0;
+ if(n===1)box.className='first';go.className='go';go.id='start'+n;
+ for(const [tag,text] of [['b',name],['span',what],...(begun?[['i','Carry on']]:[])]){const el=document.createElement(tag);el.textContent=text;go.append(el)}
+ go.onclick=()=>play(n);box.append(go);
+ if(begun){const again=document.createElement('button');again.className='again';again.textContent='Start this again';again.onclick=()=>play(n,true);box.append(again)}
+ return box;
+}));
+}
+</script>
+</body>
+</html>

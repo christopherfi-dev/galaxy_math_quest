@@ -40,7 +40,7 @@ I worked out the numbers again, and they're right. The streets need 750 + 880 + 
 | **9. The choice:** share 240, or don't | The Nomads need light | **Yes,** but "Share" lights nothing |
 | **10. Meet both goals** | No new reason | **Weak.** It feels like doing it again |
 
-**The biggest hole in the story.** KIS says, "Voltara can repair its power tower when you arrive." The child packs the spare parts and power cells. Then nobody on Voltara asks for them. **Proposal (small):** the child gives them to Lumi. The tower stops getting weaker, but it still can't light everything. Now there's a reason to share.
+**The biggest hole in the story.** KIS says, "Voltara can repair its power tower when you arrive." The child packs the spare parts and power cells. Then nobody on Voltara asks for them. My first proposal was that they mend the tower. **That was wrong:** the supplies from the trade beacon already do. The game then says, "The tower is mended." **New idea, not built:** the KIS parts mend the big switch at the top of the tower, the one the child pulls.
 
 **Words with two meanings:**
 
