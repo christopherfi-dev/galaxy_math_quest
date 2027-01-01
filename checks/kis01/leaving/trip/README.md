@@ -8,6 +8,8 @@ A private copy for Marc to play. It is **not** in the children's game.
 
 **Then Zephyron.** It was lit at first. Asked if it should stay lit, he wrote: “No. I don't think it should be lit. Maybe have an exclamation warning symbol. It says like "possible planet. We are currently running tests" or something”.
 
+**Then Orrindell.** Codex played `53d4cfb6`, typed “land on Zephyron” and landed on Orrindell, an unfinished test world made by AI. Marc: “Orindell shouldn't be a place we can visit right now.” In this copy every way in is shut: typed words, the Actions list, the teacher's button and the teacher's typed shortcut. A game saved on Orrindell opens in space, in the same galaxy, with everything kept. It is one block in `trip.py`. Take the block out to open Orrindell again.
+
 His eight rules for this thread are in [the page above](../README.md) on the main development branch. Read them before the next job.
 
 ## What a child sees
@@ -74,12 +76,15 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 **Metrica:** the trip out, all four dark planets, landing on all four worlds and leaving again, flying home and docking, Skip, the Menu and cards, closing the game in the wormhole and on Tamber, and the belt. After the belt's words changed: one look at the belt and one at the flight desk in KIS.
 
-**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix.
+**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. A game saved in the first private copy opens in this one: inside Numerix, inside Metrica and on Voltara. Cards, KIS, the Bag and the ship stayed the same. After Zephyron got its sign: how it looks and what a tap says at five screen sizes, and one look at Numerix. After Orrindell was shut: eight typed tries in Geometrica, two in each other galaxy and at KIS, the Actions list, the teacher's buttons, and a game saved on Orrindell in the first private copy.
 
 ## Written down, not fixed
 
 - When Zephyron is built, its sign goes and it lights up like the others: take `sign` and `dark` off its row in `KTG`, and give it a name, a colour and a landing.
-- In Geometrica, the Actions list in the Menu still offers “land on Orrindell”, and typing “land” goes there. It is an unfinished test world, not Zephyron.
+- **The children's game still has the way in to Orrindell.** In Geometrica, typing “land” or “land on Zephyron” goes there, and so does the Actions list. The Conductor changes that game, after Marc's yes.
+- Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
+- From Codex's review, waiting for Marc's yes to the words: Zephyron could give a discovery from space, like the singing grass on his 2023 page. At Numerix, the arrival words invite a child to trade while the trade beacon is still silent.
+- From Codex's review, for later: the dark planets are the same four kinds in every galaxy. Each galaxy could have its own strange reasons.
 - After a child has mended Tally Station's power, the words in space still say it is dark and quiet.
 - In the children's game, Voltara's city lights show from space even while the city is dark.
 - At Voltara, the Actions list still calls the belt “belt practice”.

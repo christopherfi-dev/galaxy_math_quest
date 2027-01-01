@@ -88,6 +88,21 @@ def fly(html):
     # The film of the landing on Voltara began with the old drawn rocket fading out of the old close view. That view is gone, so it isn't there
     patch("al = first ? 1 - ss(0, .5, T) : 1 - ss(1.7, 2.1, T)", "al = first ? 0 : 1 - ss(1.7, 2.1, T)")
 
+    # Orrindell is an unfinished test world made by AI. Marc, 1 January: "Orindell shouldn't be a place we can visit right now." Every way in is shut here: typed words, the Actions
+    # list, the teacher's button and the teacher's typed shortcut. A game saved on Orrindell opens in space, in the same galaxy, and keeps everything but the story card that was open there (S.card). To open Orrindell again, take this block out.
+    # Typing "land on Zephyron" used to land on Orrindell. Now it says what a tap on Zephyron says
+    cut("  if (S.at === 'geometrica' && !SP.to && (tk.includes('orrindell')", "  if (S.at === 'metrica' && !SP.to && (tk.includes('land') || tk.includes('chronosia'))")
+    patch("  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']", "  if (tk.includes('orrindell')) return out(spaceHint());\n"
+          "  if (tk.includes('zephyron') || (S.at === 'geometrica' && tk.includes('land'))) return out(S.at === 'geometrica' && !SP.to ? KTW.zephyron : spaceHint());\n"
+          "  if (S.at === 'databa' && !SP.to && ['dock', 'land', 'stardust', 'board', 'tally']")
+    patch(", orrindell: ['geometrica', 'Orrindell']", "")
+    patch("S.at === 'geometrica' && !SP.to ? [['land orrindell', 'land on Orrindell']] : ", "")
+    patch("|tamber|orrindell|ossaline)$/.test(text)) return readNudge();", "|tamber|ossaline)$/.test(text)) return readNudge();")
+    cut("  if (text === 'teacher orrindell')", "  if (text === 'teacher ossaline')")
+    patch('<button class="word" type="button" id="t_orr">Go to Orrindell</button>', "")
+    patch("$('t_orr').onclick = goOrrindell; ", "")
+    patch("if (S.mode === 'star') S.mode = 'tally';", "if (S.mode === 'orrindell') { S.mode = 'space'; S.at = 'geometrica'; delete S.card; }\nif (S.mode === 'star') S.mode = 'tally';")
+
     # Other cadets fly painted ships too
     patch("  rocket(x, y, s, ang, { flame: fly && !calm, col: '#c4cfdf', col2: '#5f7aa8' });", "  spShip(x, y, s * 1.25, fly ? spTilt(Math.cos(ang), Math.sin(ang)) : -.2, fly && Math.cos(ang) < 0, fly && !calm, 'mate');")
     patch("rocket(gx * vw, gy * vh, R * .42, dir > 0 ? .3 : Math.PI - .3, { flame: true, col: '#c4cfdf', col2: '#5f7aa8' });", "spShip(gx * vw, gy * vh, R * .55, .1, dir < 0, true, 'mate');")

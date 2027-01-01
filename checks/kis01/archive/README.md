@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Nobody can visit Orrindell](../leaving/trip/README.md) · Private copy only. Marc: “Orindell shouldn't be a place we can visit right now.” Codex had typed “land on Zephyron” and landed there. The children's game still has the way in.
+
 1 January 2027 · [Zephyron is a possible planet](../leaving/trip/README.md) · Private copy only. It was lit. Marc: “No. I don't think it should be lit. Maybe have an exclamation warning symbol. It says like "possible planet. We are currently running tests" or something”.
 
 1 January 2027 · [Every galaxy gets its own wormhole and planets](../leaving/trip/README.md) · Private copy only, waiting for Marc. He played the trip to Metrica, then wrote “Numerix took me straight to voltara ?”, “the galaxy should have like a number of planets, but only one of them is lit  up with the name on it” and “Go. Do that for every galaxy.” Patternox stays shut.

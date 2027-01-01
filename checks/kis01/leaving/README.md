@@ -55,7 +55,7 @@ The planets' own jobs, sums, cards, saves and the battle rules are as they were.
 - **Battles.** Free flight means fewer forced sums, so children who skip the belt earn fewer battles. The rule itself is unchanged.
 - **Two sums on Voltara have two meanings.** 750 to the nearest hundred, and a fourth river stone that is always exactly halfway.
 - **Zephyron.** The 2023 site puts it in Geometrica. On 1 December he moved it to the measurement galaxy.
-- **Orrindell** was added by AI and has no pictures, so nothing opens it any more, except the teacher's own switch.
+- **Orrindell** was added by AI and has no pictures, so nothing opens it any more, except the teacher's own switch. Marc, 1 January: “Orindell shouldn't be a place we can visit right now.” In [the trips](trip/README.md) that switch is gone too. The children's game still has a way in.
 
 ### Seen, and left alone
 
