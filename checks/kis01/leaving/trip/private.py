@@ -18,11 +18,11 @@ def swap(text, pairs):
 
 page = swap((OLD / "index.html").read_text(encoding="utf8"), [
     ("kis-leaving", "kis-trip"),
-    ("<title>KIS flight private copy</title>", "<title>KIS to Metrica</title>"),
-    ("Lift off in a finished ship, choose any galaxy, land on a world and fly home.", "Fly from KIS Station through a wormhole to Galaxy Metrica, where the safe planets light up."),
-    ("<h1>Where will you fly?</h1>", "<h1>Fly to Galaxy Metrica</h1>"),
+    ("<title>KIS flight private copy</title>", "<title>KIS to every galaxy</title>"),
+    ("Lift off in a finished ship, choose any galaxy, land on a world and fly home.", "Fly from KIS Station through a wormhole to any galaxy. In each one, only what is safe lights up."),
+    ("<h1>Where will you fly?</h1>", "<h1>Fly to any galaxy</h1>"),
     (" [1,'Lift off','Your ship is finished. Go to Launch Bay and tap the star on the flight desk.'],\n [2,'Already in space','You left KIS before the change. Now you can fly anywhere.']",
-     " [2,'In space, beside KIS','Start here. Tap Galaxy Metrica.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']")])
+     " [2,'In space, beside KIS','Start here. Tap any galaxy.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']")])
 make = swap((OLD / "make.py").read_text(encoding="utf8"), [
     ("HERE = Path(__file__).resolve().parent", f"HERE = Path({str(OLD)!r})"), ("kis-leaving", "kis-trip"),
     ('page = (HERE / "index.html").read_text(encoding="utf8")', "page = PAGE")])

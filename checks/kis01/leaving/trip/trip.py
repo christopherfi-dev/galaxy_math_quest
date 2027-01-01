@@ -1,4 +1,4 @@
-"""One trip, for Marc to try: KIS to Galaxy Metrica through a wormhole, with the safe planets lit.
+"""The trips from KIS to every galaxy, for Marc to try: each through its own wormhole, with only the safe planets lit.
 
     python3 -B trip.py OUT                      (from the children's version, CHILDREN below)
     python3 -B trip.py OUT --flight a.html --station b.html
@@ -11,7 +11,7 @@ import base64, json, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
 CHILDREN = "fc542726"      # codex/tally-build-07. The children play 658a7233, and the game is the same in both
-OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber"] + [f"rock{i}" for i in range(5)]
+OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber", "voltara", "beacon", "tally"] + [f"rock{i}" for i in range(5)]
 
 
 def fly(html):
@@ -32,14 +32,13 @@ def fly(html):
     art = [HERE.parent / "art" / f"{n}.webp" for n in OLD_ART] + sorted((HERE / "art").glob("*.webp"))
     art = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in art}
 
-    # The map, the flight, the wormhole and the inside of Metrica. The close view of Voltara stays as it was.
-    was = cut("function drawSpace(dt) {", "/* SPACE HAZARDS: quick sums on the way.")
-    near = was[was.index("  if (SP.zoom > 0) { const k ="):was.rindex("}")]
+    # The map, the flight, the wormholes and the insides of the galaxies
+    cut("function drawSpace(dt) {", "/* SPACE HAZARDS: quick sums on the way.")
     cut("function flyTo(id, out) {", "/* ===== GMQ FLY-IN: start =====")
     cut("function spaceHint() {", "function actSpace(text, out) {")
     cut("function tapSpace(e) {", "/* =====================================================================\n   GALACTIC TRADE")
-    html = html.replace("/* SPACE HAZARDS: quick sums on the way.", "const SPPIC = " + json.dumps(art) + ";\n" + (HERE / "trip.js").read_text() +
-                        "/* the close view of Voltara and the trade beacon, as it was */\nfunction ktNumerix() {\n" + near + "}\n/* SPACE HAZARDS: quick sums on the way.", 1)
+    cut("function nearZoomAvoid() {", "/* one classmate's ship:")
+    html = html.replace("/* SPACE HAZARDS: quick sums on the way.", "const SPPIC = " + json.dumps(art) + ";\n" + (HERE / "trip.js").read_text() + "/* SPACE HAZARDS: quick sums on the way.", 1)
 
     # KIS in the middle, and the five galaxies around it
     for name, old, new in [("station", "x: .5,  y: .6", "x: .5,  y: .45"), ("numerix", "x: .2,  y: .38", "x: .17, y: .3"), ("patternox", "x: .84, y: .42", "x: .83, y: .3"),
@@ -52,10 +51,8 @@ def fly(html):
         html = html[:a] + block.replace(row, row.replace(old, new)) + html[b:]
 
     # The screen
-    patch("pill('Planet Voltara', vw * .56, vh * .5 + m * .41, true); pill('Tap the planet, or type: land', vw * .56, vh * .5 + m * .41 + 32);",
-          "{ const y = ktFloor(vh * .5 + m * .41, 74); pill('Planet Voltara', vw * .56, y, true); pill('Tap the planet, or type: land', vw * .56, y + 32); }")
     patch("tNow += dt; zap = Math.max(0, zap - dt); setPlace();", "tNow += dt; zap = Math.max(0, zap - dt); setPlace(); ktTick();")
-    patch("(widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space')", "(widget && widget.kind === 'haz' ? 'Asteroid Belt' : ktIn() ? 'Galaxy Metrica' : 'Deep Space')")
+    patch("(widget && widget.kind === 'haz' ? 'Asteroid Belt' : 'Deep Space')", "(widget && widget.kind === 'haz' ? 'Asteroid Belt' : ktIn() ? GAL[S.at].name : 'Deep Space')")
     patch('<div class="wrap">\n  <p id="netbar"', '<div id="ktbar"><button type="button" class="ktb" id="ktmap" hidden>Space map</button><button type="button" class="ktb" id="ktmenu" aria-expanded="false" hidden>Menu</button></div><button type="button" class="ktb" id="ktskip" hidden>Skip</button>\n<div class="wrap">\n  <p id="netbar"')
     html = html.replace("</style>", (HERE / "trip.css").read_text() + "</style>", 1)
     # In space the words sit on the picture. A card used to cover the flight and wait for OK.
@@ -75,6 +72,21 @@ def fly(html):
     patch("Fly to Galaxy Numerix and land on Voltara.</li>", "Choose any galaxy to fly to.</li>")
     patch("On, every flight to a galaxy passes through 10 quick questions in 2 minutes, at the level the cadet is ready for (to Galaxy Numerix, adding within 20 at most). The way home to the station is always clear. Off, on this iPad only: flights skip the belt.",
           "On, it is a place on the space map: 10 quick questions in 2 minutes, at the level the cadet is ready for. Nobody has to fly through it. Off, on this iPad only: it isn’t on the map.")
+
+    # Classmates' ships in every galaxy, not only Numerix: a child can still ask for a battle there. Where they park is in trip.js
+    a = html.index("function nearDrawZoom()")
+    b = html.index("\nfunction nearHit(", a)
+    zoom = html[a:b]
+    for before, after, n in [("m.g === 'numerix'", "m.g === S.at", 2), ("key = `${vw}x${vh}:z:", "h = ktHome(), key = `${vw}x${vh}:z:${S.at}:${Math.round(h[1] / 30)}:", 1), ("nearSpots(vw * .17, vh * .76,", "nearSpots(h[0], h[1],", 2),
+                             ("const x = vw * .17 + mm * .2, y = vh * .76 - mm * .1;", "const x = h[0] + mm * .03, y = h[1] - mm * .17;", 1)]:
+        assert zoom.count(before) == n, (zoom.count(before), before)
+        zoom = zoom.replace(before, after)
+    html = html[:a] + zoom + html[b:]
+    patch("body({ x: SP.zoom > .6 ? vw * .17 : SP.x * vw, y: SP.zoom > .6 ? vh * .76 : SP.y * vh,", "body({ x: SP.zoom > .6 ? ktHome()[0] : SP.x * vw, y: SP.zoom > .6 ? ktHome()[1] : SP.y * vh,")
+    patch("busy: !!((widget && widget.kind !== 'nearask') || SP.to) }; }", "busy: !!((widget && widget.kind !== 'nearask') || SP.to || (KT.hop && !KT.hop.back)) }; }")
+
+    # The film of the landing on Voltara began with the old drawn rocket fading out of the old close view. That view is gone, so it isn't there
+    patch("al = first ? 1 - ss(0, .5, T) : 1 - ss(1.7, 2.1, T)", "al = first ? 0 : 1 - ss(1.7, 2.1, T)")
 
     # Other cadets fly painted ships too
     patch("  rocket(x, y, s, ang, { flame: fly && !calm, col: '#c4cfdf', col2: '#5f7aa8' });", "  spShip(x, y, s * 1.25, fly ? spTilt(Math.cos(ang), Math.sin(ang)) : -.2, fly && Math.cos(ang) < 0, fly && !calm, 'mate');")

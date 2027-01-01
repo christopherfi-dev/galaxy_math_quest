@@ -1,22 +1,43 @@
-# The trip: KIS Station to Galaxy Metrica
+# The trips: KIS Station to every galaxy
 
-The first galaxy trip, as a private copy for Marc to play. It is **not** in the children's game. He named this job on 31 December 2026 and said yes to these three lines:
+A private copy for Marc to play. It is **not** in the children's game.
 
-1. **What changes:** the space map, one wormhole, and Metrica with its four safe planets lit and a few dark ones. The picture fills the screen while you fly.
-2. **What stays the same:** KIS, the worlds themselves, cards, battles and the children's link.
-3. **Where it stops:** new words shown first, then a private copy to play. No other galaxy until he has tried it.
+**Metrica came first.** Marc named that job on 31 December 2026 and said yes to the plan: a new space map, one wormhole, and Metrica with its four safe planets lit and a few dark ones.
+
+**Then every galaxy.** After playing it, on 1 January 2027, he wrote: “Numerix took me straight to voltara ?” and “But the galaxy should have like a number of planets, but only one of them is lit  up with the name on it”. He read the plan for Numerix and answered: “Go. Do that for every galaxy.” The worlds themselves, KIS, cards, battles and the children's link stay as they are.
 
 His eight rules for this thread are in [the page above](../README.md) on the main development branch. Read them before the next job.
 
 ## What a child sees
 
-KIS is in the middle with five galaxies round it. Tap any of them and fly: no sums on the way. Metrica's wormhole pulls the ship in and measuring tapes wind along its walls. Then the ship scans the galaxy. Chronosia, Brindaro, Xylophora and Tamber light up, because people can breathe and walk there. Four other planets stay dark. Tap one and it says why nobody can land. The first wormhole takes about five seconds. After that it is shorter and has a Skip button.
+KIS is in the middle with five galaxies round it. Tap any of them and fly: no sums on the way. The galaxy's wormhole pulls the ship in. Then the ship scans the galaxy. What is safe lights up and shows its name. Four other planets stay dark. Tap one and it says why nobody can land. The first time through a wormhole takes about five seconds. After that it is shorter and has a Skip button. The way home goes through the same wormhole.
 
-Patternox's wormhole stays broken. The asteroid belt is still there, for those who want it.
+| Galaxy | On the walls of its wormhole | Lit, with its name |
+|---|---|---|
+| Metrica | measuring tapes | Chronosia, Brindaro, Xylophora and Tamber, as Marc played it |
+| Numerix | 1 to 100, ten numbers in every ring. On the way home they go down | Voltara. The trade beacon floats near it |
+| Databa | bar graphs. The tally marks under each bar say the same number | Tally Station. No planet there is safe |
+| Geometrica | cut glass. Every ring of shapes has one side more, from 3 to 10 | Zephyron. It isn't built, so nobody can land |
+| Patternox | none: its wormhole is broken and stays shut | nothing yet |
+
+Zephyron's picture follows Marc's 2023 page: fields of singing grass, and a drink that changes from mango to blueberry. Classmates' ships are inside the galaxies too, so a child can still ask for a battle there. The asteroid belt is still on the map, for those who want it.
 
 ## Words that are new
 
-Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip.py`. Marc has agreed to the belt's first line. He hasn't said yet about the other new words.
+Most of them are in `KTW` at the top of `trip.js`. The belt's words are in `trip.py`. Marc has agreed to the belt's first line, and said go to Numerix's words. He has seen the rest and hasn't said yet.
+
+| Where | Old | New |
+|---|---|---|
+| Arriving at Numerix | Galaxy Numerix. One planet shines here: Voltara. A trade beacon floats beside it. Tap the planet to land. Or tap the beacon to trade. | Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land, or tap the trade beacon to trade. |
+| Arriving at Databa | Galaxy Databa. A maze bursting with cosmic facts! Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the galaxy again to dock. Or type: dock. | Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock. |
+| Arriving at Geometrica | Galaxy Geometrica. A universe of wild shapes! One planet waits here: Zephyron. It is not built yet. | Galaxy Geometrica. Your ship scans every planet. Only Zephyron lights up. It is not built yet, so you can't land. |
+| Tapping Zephyron | (nothing) | Zephyron is not built yet. You can't land. |
+| Hint at Numerix | Tap the planet to land on Voltara. With the beacon open: Tap the trade beacon to trade. Or tap the planet to land on Voltara. | Tap Voltara to land. With the beacon open: Tap the trade beacon to trade. Or tap Voltara to land. |
+| Hint at Databa | Tap the galaxy again to dock. Or tap another galaxy to fly there. | Tap Tally Station to dock. |
+| Hint at Geometrica | Tap a galaxy to fly there. | You can't land here yet. |
+| After every hint inside a galaxy | (nothing) | To see all the galaxies, tap Space map. |
+
+The dark planets say one of four things, the same in every galaxy: no air, melted ground, all cloud, or frozen air.
 
 On 1 January he typed: "I agreed to this 'One example is the asteroid belt, which now says "You don't have to go in. Pilots fly through the belt to win cards and credits."' Update Anything that contradicts it". So these changed too, because they said the belt is in the way, or only practice:
 
@@ -40,18 +61,21 @@ KIS has its own new words for this, written by the Conductor: `checks/kis01/revi
     python3 -B trip.py BUILD --station NEW/Station.html  the children's own version, with the trip put in
     python3 -B private.py BUILD OUT      Marc's private page, with its own saves
 
-`trip.py` starts from the children's version (`fc542726`), not from this branch's paused work, so nothing else comes along. KIS is used exactly as it is given. Without `--station` it is the children's KIS. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The four dark planets are drawn by code, the same way as the planets a child can land on.
+`trip.py` starts from the children's version (`fc542726`), not from this branch's paused work, so nothing else comes along. KIS is used exactly as it is given. Without `--station` it is the children's KIS. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `bake.js` makes the pictures in `art/`. The galaxies and KIS are cut from the Gemini paintings of 30 December. The planets are drawn by code. Voltara, Tally Station and the beacon come from `../art`.
 
-The save gets one new mark, `S.worm`: this child has been through that wormhole.
+The save gets one new mark, `S.worm`: which wormholes this child has been through.
 
 ## What was checked
 
-On a computer pretending to be an iPad (both ways up) and a phone (both ways up), 1 January 2027: the trip out, all four dark planets, landing on all four worlds and leaving again, flying home and docking, Skip, the Menu and cards, closing the game in the wormhole and on Tamber, the belt, and the other four galaxies. Cards, KIS and the ship stayed the same. Not checked: a real iPad, and children.
+On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked: a real iPad, and children.
 
-After the belt's words changed: one look at the belt (open it, turn back) and one at the flight desk in KIS.
+**Metrica:** the trip out, all four dark planets, landing on all four worlds and leaving again, flying home and docking, Skip, the Menu and cards, closing the game in the wormhole and on Tamber, and the belt. After the belt's words changed: one look at the belt and one at the flight desk in KIS.
+
+**Numerix, Databa and Geometrica:** how each looks at six screen sizes. Flying to each and home, landing on Voltara and leaving, docking at Tally Station and leaving, the trade beacon silent and open, a small trade world, a dark planet, Zephyron, classmates' ships (pretend ones: no class server), reduced motion, and closing the game in the wormhole. Cards, KIS, the Bag and the ship stayed the same.
 
 ## Written down, not fixed
 
-- At Voltara, the Actions list still calls the belt "belt practice".
-- Voltara's close view and the belt still show the old drawn rocket, not the child's painted ship.
-- Geometrica has no planet to land on yet.
+- In Geometrica, the Actions list in the Menu still offers “land on Orrindell”, and typing “land” goes there. It is an unfinished test world, not Zephyron.
+- After a child has mended Tally Station's power, the words in space still say it is dark and quiet.
+- At Voltara, the Actions list still calls the belt “belt practice”.
+- The belt still shows the old drawn rocket, not the child's painted ship. The film of landing on Voltara shows the old trade beacon.
