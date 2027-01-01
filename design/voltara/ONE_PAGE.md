@@ -100,6 +100,16 @@ KIS has one dark bar and a full-screen picture. So does the ship, in the flight 
 - **The Bag** shows the child's KIS things, and works the way it does at KIS.
 - **Proposal:** a Map button like KIS's, for the streets the child has visited.
 
+**Walking, menu and Bag next to KIS and Tally.** Marc asked on 1 January 2027: "is it connected to the same as KIS and the tally station about the mechanics about how the students astronaut is walking around? And the menu and will there be a bag, etc.? Does this work for my side view?" Played at iPad size. Nothing is changed or decided.
+
+| | KIS and Tally | Voltara now | With a side view? |
+|---|---|---|---|
+| **Walking** | The legs take steps. The cadet walks to the back of the room and behind people | The same cadet, but it only slides left and right | Steps: yes. Walking to the back: no, that needs a floor with depth |
+| **Menu** | One dark bar on a full-screen picture | The old white panel beside a smaller picture | Yes |
+| **Bag** | KIS: Use, Give, Join with. Follow this one. Tally still has Put and Drop | Look and Use. Things from KIS don't show | Yes |
+
+KIS and Tally aren't seen from above. They are painted from the front, with a floor to walk on. Voltara's places could be painted that way too: the same sky and buildings, with a street that has depth. That needs a new picture for each of its nine places.
+
 ## 6. Mysteries
 
 You're right that this is one small area. After the tiny town, there's little left to find.
@@ -129,7 +139,7 @@ These are your own words. Tell me the number of any that's out of date.
 5. **The numbers, 17 November:** "You don't need to keep the numbers I had. You can play with them and mix them around". *I kept yours. They're the same for every child, so friends can share answers.*
 6. **What to teach, 29 November:** "all Picks. You're in charge." *One pick made your 2023 plan the map and AERO the checklist. That's why I say place value.*
 7. **Mud rats.** 18 November: "a band of mud rats attack you from the dark." 19 November: "Let's try wisps for now." *They're built, and switched off. I'd keep the eyes in the dark and leave out the timed sums.*
-8. **The Bag, 27 December:** "I could choose to give or use an item and touch the thing." *Voltara's Bag can't do this yet.*
+8. **The Bag, 27 December:** "I could choose to give or use an item and touch the thing." *I first wrote that Voltara's Bag can't do this. That was wrong: Use, then touch the thing, works. Give and Join with aren't there yet, and things from KIS don't show.*
 9. **The size, 23 November:** "this could be one of the small worlds". *The three later ideas would make it bigger.*
 
 ## Seen, not fixed
