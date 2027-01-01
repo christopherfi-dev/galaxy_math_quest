@@ -2,6 +2,10 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Inside the ship while flying](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/leaving-kis/checks/kis01/leaving/trip/README.md) · **Private copy only**, on `claude/leaving-kis`. It waits for Marc to play. What it adds to the save also travels to the class. Before a release it has to be fitted to the new Tally version.
+
+1 January 2027 · [One page on Voltara](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/ONE_PAGE.md) · That thread played all of it and changed nothing. Its first pick is a night view where the lights the child chose come on. Marc decides there.
+
 1 January 2027 · [Class log-in and saving](../revision/classlogin.js) · **Not on the play link yet.** A child can join the class, and the whole game goes to Marc's own server: cards, ship, parts, Bag, people and Tally. It opens on any iPad. Nobody has to join. Marc asked that everything the children have done is saved before they see each other on the server, then said “Begin”.
 
 1 January 2027 · [Your own ship flies to the new Tally Station](../revision/tallynew.py) · **On the play link.** A child keeps the ship, cards, parts and Bag, can close the game on Tally and come back, and can fly home. Any galaxy can be first. The whole Tally story was played through inside it in a browser, twice, not on an iPad. Marc: “She wants to keep her ship. And fly to tally.”
