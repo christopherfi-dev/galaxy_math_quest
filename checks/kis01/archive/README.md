@@ -2,7 +2,7 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
-1 January 2027 · [The trip from KIS Station to Galaxy Metrica](../leaving/trip/README.md) · Private copy only, waiting for Marc. “KIS station should be in the middle.” “Each galaxy should have its own planets.” The ones “safe for humans to walk on and breathe are able to be tapped or lit up”. Then: “Yeha. Do so”.
+1 January 2027 · [The trip from KIS Station to Galaxy Metrica](../leaving/trip/README.md) · Private copy only, waiting for Marc. “KIS station should be in the middle.” “Each galaxy should have its own planets.” The ones “safe for humans to walk on and breathe are able to be tapped or lit up”. Then: “Yeha. Do so”. The belt's other words now agree with “You don't have to go in”, which he agreed to: “Update Anything that contradicts  it”.
 
 31 December 2026 · [Planets inside the galaxies, one way out, and Tally from KIS](../leaving/README.md) · Private copy only, waiting for Marc. “I think we do A for now.” “We should be able to fly into the galaxy.” “Getting a leaving places is also messed up. We need to fix that.” “We should be able to access tally station from the KIA station.”
 

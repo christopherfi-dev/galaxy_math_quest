@@ -168,7 +168,7 @@ function flyTo(id, out) {
   const from = S.at; widget = null; closeToy(); KT.hop = null; KT.ask = null; SP.out = false; hazFly(id); save(); drawWords(); out(`You fly to ${galName(id)}.`); if (from === 'metrica') ktWorm('out'); }
 function hazFly(id) { SP.from = S.at || SP.from || null; SP.to = id; S.at = null; S.fly = id; beep(200, .4, 'sawtooth'); }      /* S.fly: where the ship is going, so a game closed on the way opens there */
 function ktOut() { if (!(ktIn() || ktNear()) || spBusy() || (KT.hop && !KT.hop.back)) return; KT.hop = null; KT.scan = null; KT.ask = null; SP.out = true; const p = spPark(S.at); SP.x = p[0]; SP.y = p[1]; drawWords(); beep(320, .12); say(KTW.map); }
-function ktBelt() { beep(200, .4, 'sawtooth'); KT.hop = { id: 'belt', t0: tNow, t: calm ? .4 : 1.2, done: () => { say('You steer into the asteroid belt, for practice.'); startHaz(BELT().lvl, null); } }; }
+function ktBelt() { beep(200, .4, 'sawtooth'); KT.hop = { id: 'belt', t0: tNow, t: calm ? .4 : 1.2, done: () => { say('You fly to the asteroid belt.'); startHaz(BELT().lvl, null); } }; }
 function tapSpace(e) { const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * vw, py = (e.clientY - r.top) / r.height * vh;
   if (widget && widget.kind === 'market') return GMQTrade.tap(px, py);
   if (widget && widget.kind === 'trade') return tradeTap(px / vw, py / vh);

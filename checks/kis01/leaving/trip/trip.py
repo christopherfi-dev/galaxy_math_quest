@@ -64,6 +64,17 @@ def fly(html):
 
     # The belt is a place to choose now, so its first words can't say it is the only way in.
     patch("'<p>An asteroid belt rings every galaxy, all the way round. The only way in is through it.</p>'", "'<p>You don’t have to go in. Pilots fly through the belt to win cards and credits.</p>'")
+    # Marc agreed to that line on 1 January, and asked to update anything that contradicts it: old and new are in README.md
+    patch(": 'A practice run'}</h3>`", ": 'Fly through the rocks?'}</h3>`")
+    patch("  { const t = w.dest ? '→ ' + GAL[w.dest].name : 'Practice run'; cx.font", "  if (w.dest) { const t = '→ ' + GAL[w.dest].name; cx.font")
+    patch("out('You steer into the asteroid belt, for practice.'); return startHaz(", "out('You fly to the asteroid belt.'); return startHaz(")
+    patch(": 'You leave the practice run.'); }", ": 'You turn back.'); }")
+    patch("'An asteroid belt is in the way. Tap Go!, or Turn back.'", "'You are at the asteroid belt. Tap Go!, or Turn back.'")
+    patch("To fly in for practice, type: practice.", "To fly in, type: practice.")
+    # The page for grown-ups: the same words as KIS has in revision/freeflight.py
+    patch("Fly to Galaxy Numerix and land on Voltara.</li>", "Choose any galaxy to fly to.</li>")
+    patch("On, every flight to a galaxy passes through 10 quick questions in 2 minutes, at the level the cadet is ready for (to Galaxy Numerix, adding within 20 at most). The way home to the station is always clear. Off, on this iPad only: flights skip the belt.",
+          "On, it is a place on the space map: 10 quick questions in 2 minutes, at the level the cadet is ready for. Nobody has to fly through it. Off, on this iPad only: it isn’t on the map.")
 
     # Other cadets fly painted ships too
     patch("  rocket(x, y, s, ang, { flame: fly && !calm, col: '#c4cfdf', col2: '#5f7aa8' });", "  spShip(x, y, s * 1.25, fly ? spTilt(Math.cos(ang), Math.sin(ang)) : -.2, fly && Math.cos(ang) < 0, fly && !calm, 'mate');")
