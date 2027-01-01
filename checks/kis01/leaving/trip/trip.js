@@ -17,8 +17,9 @@ const KTW = {
   metrica: 'Galaxy Metrica. Your ship scans every planet. The ones that light up have air you can breathe and ground you can walk on.',
   numerix: 'Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land, or tap the trade beacon to trade.',
   databa: 'Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock.',
-  geometrica: "Galaxy Geometrica. Your ship scans every planet. Only Zephyron lights up. It is not built yet, so you can't land.",
-  zephyron: "Zephyron is not built yet. You can't land.",
+  geometrica: "Galaxy Geometrica. Your ship scans every planet, and none of them light up. But one is a possible planet: Zephyron. You can't land yet.",
+  zephyron: "Zephyron might be safe. We are currently running tests, so you can't land yet.",
+  sign: ['Possible planet', 'We are currently running tests.'],
   hint: { metrica: 'Tap a planet that is lit up to land on it.', numerix: 'Tap Voltara to land.', numerixOpen: 'Tap the trade beacon to trade. Or tap Voltara to land.', databa: 'Tap Tally Station to dock.', geometrica: "You can't land here yet." },
   back: ' To see all the galaxies, tap Space map.',
   map: 'Tap a galaxy to fly there.',
@@ -28,7 +29,7 @@ const KTW = {
   frozen: "It is so cold here that the air has frozen. You can't land." };
 
 /* ---- what is in each galaxy. "wide" is for a screen on its side, "tall" for one held upright: across, down, size. The dark ones come in four kinds, and
-   the kind says why nobody can land. stay: a touch is answered from where the ship is. open: nothing to scan, it is always bright. soft: it isn't round, so its light has no edge ---- */
+   the kind says why nobody can land. stay: a touch is answered from where the ship is. open: nothing to scan, it is always bright. soft: it isn't round, so its light has no edge. sign: dark, but it might be safe, so it carries a warning sign ---- */
 const KTG = {
   metrica: { wide: [.13, .79], tall: [.2, .8], here: [
     { id: 'chronosia', name: 'Chronosia', rim: '#ffc9b0', wide: [.31, .33, .15], tall: [.29, .25, .175], go: () => landChrono() },
@@ -55,9 +56,9 @@ const KTG = {
   geometrica: { wide: [.13, .79], tall: [.2, .8], here: [
     { id: 'geometrica_cloudy', dark: 'cloudy', span: 1.9, wide: [.27, .32, .085], tall: [.26, .22, .085] },
     { id: 'geometrica_frozen', dark: 'frozen', wide: [.86, .27, .065], tall: [.84, .22, .075] },
-    { id: 'geometrica_airless', dark: 'airless', wide: [.79, .71, .075], tall: [.85, .62, .08] },
+    { id: 'geometrica_airless', dark: 'airless', wide: [.79, .71, .075], tall: [.85, .67, .08] },
     { id: 'geometrica_molten', dark: 'molten', wide: [.39, .7, .05], tall: [.15, .56, .06] },
-    { id: 'zephyron', name: 'Zephyron', rim: '#d0ff9f', stay: true, wide: [.58, .42, .19], tall: [.54, .41, .225], go: () => say(KTW.zephyron) }] } };
+    { id: 'zephyron', dark: 'zephyron', sign: true, wide: [.58, .42, .19], tall: [.54, .41, .225] }] } };
 const spSpot = o => { const a = spTall() ? o.tall : o.wide, m = Math.min(vw, vh); return { x: a[0] * vw, y: a[1] * vh, r: (a[2] || 0) * m }; };
 const SPMODE = { planet: 'voltara', world: 'beacon', chrono: 'chronosia', xylo: 'xylophora', len: 'brindaro', tamber: 'tamber', tally: 'tally', star: 'tally' };      /* which planet the ship rises from */
 const SPBELT = { x: .5, y: .735 };      /* the belt is one more place on the map, for those who want it */
@@ -204,11 +205,18 @@ function ktInside(k, dt) { const bg = spImg('in_' + KT.g); cx.globalAlpha = spSt
   list.forEach((o, i) => { const p = at[i], W = p.r * 2 * (o.span || 1), Y = p.y + (calm ? 0 : Math.sin(tNow * .5 + p.x) * 2.2), q = o.open ? 1 : ktReach(p), lit = o.dark ? 0 : spEase(q), im = spImg(o.id), dk = o.open ? null : ktDark(o.id); if (!im) return; const H = W * im.naturalHeight / im.naturalWidth;
     if (lit > 0 && o.rim) { const pu = calm ? 1 : 1 + .1 * Math.sin(tNow * 1.7 + i), R1 = p.r * (1.5 + .25 * (1 - lit)) * pu, g = cx.createRadialGradient(p.x, Y, o.soft ? 0 : p.r * .85, p.x, Y, R1); g.addColorStop(0, rgba(o.rim, .62 * lit)); if (o.soft) g.addColorStop(.45, rgba(o.rim, .3 * lit)); g.addColorStop(1, rgba(o.rim, 0)); cx.fillStyle = g; circ(p.x, Y, R1); cx.fill(); }
     if (dk && lit < 1) cx.drawImage(dk, p.x - W / 2, Y - H / 2, W, H); const ask = KT.ask && KT.ask.id === o.id ? 1 - Math.min(1, (tNow - KT.ask.t0) / 5) : 0, al = k * (o.dark ? .5 * spStep(0, .25, ask) : lit); if (al > 0) { const A = cx.globalAlpha; cx.globalAlpha = A * al; cx.drawImage(im, p.x - W / 2, Y - H / 2, W, H); if (KTON[o.id]) KTON[o.id](p.x, Y, W); cx.globalAlpha = A; }
-    if (KT.scan && q > 0 && q < 1 || ask > .8) { const z = ask > .8 ? (1 - ask) * 5 : q; cx.strokeStyle = o.dark ? `rgba(190,205,240,${.8 * (1 - z)})` : rgba(o.rim, .95 * (1 - z)); cx.lineWidth = 3; circ(p.x, Y, p.r * (1.05 + .4 * z)); cx.stroke(); } });
+    if (KT.scan && q > 0 && q < 1 || ask > .8) { const z = ask > .8 ? (1 - ask) * 5 : q; cx.strokeStyle = o.dark ? `rgba(190,205,240,${.8 * (1 - z)})` : rgba(o.rim, .95 * (1 - z)); cx.lineWidth = 3; circ(p.x, Y, p.r * (1.05 + .4 * z)); cx.stroke(); }
+    if (o.sign && q > 0) ktSign(p.x, Y, p.r * .62 * (.5 + .5 * spEase(q)) * (calm ? 1 : 1 + .035 * Math.sin(tNow * 2.4)), k * spEase(q)); });
   if (KT.scan) { const s = KT.scan, h = ktHome(), far = Math.hypot(vw, vh), r = far * (tNow - s.t0) / s.t; if (r > 0) { const g = cx.createRadialGradient(h[0], h[1], Math.max(0, r - far * .13), h[0], h[1], r); g.addColorStop(0, 'rgba(110,235,200,0)'); g.addColorStop(1, 'rgba(140,255,220,.3)'); cx.fillStyle = g; circ(h[0], h[1], r); cx.fill(); cx.strokeStyle = 'rgba(190,255,232,.85)'; cx.lineWidth = 2.5; circ(h[0], h[1], r); cx.stroke(); } }
   cx.restore(); cx.globalAlpha = 1;
-  if (k > .9) list.forEach((o, i) => { const p = at[i]; if (o.dark) { if (ktReach(p) >= 1) SPHIT.push({ kind: 'dark', id: o.id, o, x: p.x, y: p.y, r: Math.max(30, p.r * 1.25) }); return; } const q = o.open ? 1 : ktReach(p); if (q < 1) return; SPHIT.push({ kind: 'planet', id: o.id, o, x: p.x, y: p.y, r: Math.max(30, p.r * 1.08), box: [spName(typeof o.name === 'function' ? o.name() : o.name, p.x, ktFloor(p.y + p.r + 20, 20))] }); });
+  if (k > .9) list.forEach((o, i) => { const p = at[i]; if (o.dark) { if (ktReach(p) < 1) return; const ly = ktFloor(p.y + p.r + 20, 44); SPHIT.push({ kind: 'dark', id: o.id, o, x: p.x, y: p.y, r: Math.max(30, p.r * (o.sign ? 1.08 : 1.25)), box: o.sign ? ktSaid(p.x, ly) : [] }); return; } const q = o.open ? 1 : ktReach(p); if (q < 1) return; SPHIT.push({ kind: 'planet', id: o.id, o, x: p.x, y: p.y, r: Math.max(30, p.r * 1.08), box: [spName(typeof o.name === 'function' ? o.name() : o.name, p.x, ktFloor(p.y + p.r + 20, 20))] }); });
   ktOwn(k, list, at); }
+/* a planet that might be safe stays dark and carries this. Marc, 1 January: "Maybe have an exclamation warning symbol. It says like possible planet. We are currently running tests" */
+const ktSaid = (X, Y) => { const m = Math.min(vw, vh); return [spName(KTW.sign[0], X, Y, Math.max(16, Math.min(21, m * .025))), spTag(KTW.sign[1], X, Y + Math.max(25, Math.min(30, m * .036)), Math.max(14, Math.min(17, m * .0205)), false, 'rgba(6,9,18,.72)', '#ffe9b0')]; };
+let KTSIGN = null;
+function ktSign(X, Y, s, al) { if (!KTSIGN) { const k = KTSIGN = document.createElement('canvas'), c = k.getContext('2d'), a = 200, h = a * .88, dot = (x, y, r, from, to) => c.arc(x, y, r, from, to); k.width = k.height = 280; c.translate(140, 148); c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, -h * .56); c.lineTo(a * .5, h * .44); c.lineTo(-a * .5, h * .44); c.closePath(); c.strokeStyle = '#0b1026'; c.lineWidth = a * .3; c.stroke(); c.strokeStyle = c.fillStyle = '#ffc93c'; c.lineWidth = a * .2; c.stroke(); c.fill();
+    c.fillStyle = '#20183a'; c.beginPath(); dot(0, -h * .25, a * .066, Math.PI, 0); dot(0, h * .13, a * .04, 0, Math.PI); c.closePath(); c.fill(); c.beginPath(); dot(0, h * .32, a * .066, 0, 7); c.fill(); }
+  const A = cx.globalAlpha, W = s * 1.4; cx.globalAlpha = A * al; cx.drawImage(KTSIGN, X - W / 2, Y - W * .53, W, W); cx.globalAlpha = A; }
 /* the small moving things on them: the lights of Voltara's city on its night side, once the child has turned some on (until then the words say the city is dark), and the lamp of the trade beacon */
 const KTON = {
   voltara(X, Y, W) { if (!S.v || !(lastDay() || V().plan)) return; const A = cx.globalAlpha; for (let i = 0; i < 26; i++) { const an = .2 + (i * .37 % 1) * 1.1, r = W / 2 * (.62 + (i * .61 % 1) * .3); cx.fillStyle = `rgba(255,225,140,${A * (.5 + (calm ? 0 : .4 * Math.sin(tNow * 2 + i)))})`; cx.fillRect(X + Math.cos(an) * r, Y + Math.sin(an) * r, 2.2, 2.2); } },
