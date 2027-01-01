@@ -21,7 +21,8 @@ const NEAR_PARTS = ['Engine Core', 'Navigation', 'Shield', 'Weapons', 'Power'];
 /* [0.4.4, places: Marc, 6 December, decisions 2 and 3 (a)] the rooms of the places where classmates are drawn, as the game names them; and the size of each picture.
    Tally Station: painted rooms, 2000 x 1125. The KIS Station: tiles. [0.4.4, every place] Voltara, the small worlds, Brindaro and Chronosia's scenes: a scene and x along the ground; Chronosia's map, Xylophora and the mission ship: tiles. All here now, so no later place needs a server update. */
 const NEAR_ROOMS = ['tally' => ['observatory', 'listening', 'control', 'power', 'greenhouse', 'living', 'common', 'engine', 'water', 'galley', 'entry', 'fuel', 'sickbay', 'food', 'docking', 'hangar'],
-    'station' => ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel'],
+    'station' => ['dock', 'shield', 'nav', 'launch', 'engine', 'weapons', 'power', 'store', 'tunnel',
+        'mess', 'survey', 'club', 'wall'],      // [1 January 2027] the painted station's Dining Hall, Observatory, Trophy Room and the way behind its wall; the painted rooms use the same 37 by 20
     'planet' => ['meadow', 'river', 'plaza', 'homes', 'shops', 'works', 'hall', 'tunnel', 'hollow'],      // Voltara's scenes (VSC); x is a part of the width, 0 to 1
     'world' => ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T'],      // the 20 small worlds, one scene each
     'len' => ['strip', 'shop', 'hall', 'matrix', 'rift'],      // Brindaro's scenes (LSC)
