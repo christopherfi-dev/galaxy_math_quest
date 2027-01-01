@@ -30,6 +30,18 @@ Gemini paints each planet as a flat map. The game wraps it round a ball, with it
 
 **Not known yet:** how well a turning planet runs on the older iPad. The test on an iPad in November showed a flat scene. Codex is right that this needs its own test. Start with one planet.
 
+## Cards 1 and 2 first
+
+Codex's advice, passed on by Marc on 1 January: make S1 to S4, then look at those four at the size children see before making the rest. On an iPad on its side that is:
+
+| | Points | On the glass |
+|---|---|---|
+| Tally Station | 271 × 352 | about 7 cm tall |
+| Brindaro | 189 | under 4 cm |
+| Xylophora | 230 | a little over 4 cm |
+
+Upright they are up to a sixth larger, and on a phone about half. Two things to watch: Brindaro's canyons look carved by water, and Xylophora doesn't look like a quilt.
+
 ## When the pictures come back
 
 1. Keep the originals in `originals/`, with their real extensions.
@@ -45,7 +57,7 @@ Each of these waits for Marc's yes.
 
 The unzipped kit, offline: every copy button against its file, every link, every picture named in a prompt, the ticks, and a phone. Each position in the prompts was marked on its plan. No real Gemini picture has been made with it yet.
 
-The ZIP is here and was sent to Marc in the chat. **It isn't on Drive:** it is 7.9 MB, and the connection to Drive carries about 7.5 MB at a time. Marc decides whether he wants a lighter one there.
+The ZIP is here and was sent to Marc in the chat. **It isn't on Drive:** it is 7.9 MB, and the connection to Drive carries about 7.5 MB at a time. No second ZIP is needed: Codex downloaded this one from GitHub and it works.
 
 ZIP SHA-256 `34c4fad9692a861281e009e817b73d6c40786595ed2deb71ed782b0370f9987d`
 
