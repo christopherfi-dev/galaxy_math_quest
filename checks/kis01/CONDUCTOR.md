@@ -10,15 +10,20 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 - **Version:** `d381a0a8`, since 1 January 2027, 12:21 UTC. The newest change: children fly their own ship to the new full-screen Tally Station, [keep everything and fly home](revision/tallynew.py), and may go to [any galaxy first](revision/freechoice.py). Before that, [it opens faster](revision/quickopen.py), the test world Orrindell is closed, [talks stay open](archive/2026-12-31-stay-in-the-talk/README.md), and the pictures on Chronosia, Tamber and Tally Station load. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. On 31 December the target wall opened again, the game got [smoother on older iPads](revision/smoother.py), and the player screen got a loading bar. [How the play copy is made](playtest/README.md).
 - **After lift-off** the game is now built from `revision/tally-base.html` (the class game 150.6 with the new Tally), not from 147.6. The flight thread's work has to be fitted to it. The space rocks on the way are unchanged.
 - **Saves:** older games open in this version. A game saved in it may not open in an older version.
-- **After lift-off has its own thread**: the flight, space and landing. It works under [Marc's rules](leaving/README.md), one job at a time. Now: going inside the ship while flying, private copy only. Its work is on `claude/leaving-kis` and isn't merged. Only the Conductor changes the children's link. [Voltara](../../design/voltara/README.md) has a thread that looks and writes one page. It builds nothing. The other worlds wait until Marc asks.
+- **After lift-off has its own thread**: the flight, space and landing. It works under [Marc's rules](leaving/README.md), one job at a time. Now: going inside the ship while flying, private copy only. Its work is on `claude/leaving-kis` and isn't merged. Only the Conductor changes the children's link. [Voltara](../../design/voltara/README.md) had a thread that looked and wrote [one page](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/ONE_PAGE.md). It builds nothing. The page waits for Marc. The other worlds wait until Marc asks.
 
 ## Joining KIS, Tally and the class
 
 Marc, 1 January 2027: “I think we ready to update the main game with our current KIS station”, “have the Tally connected to that as well”, everything the children have done is saved, and they see each other on the server. He said “Begin”. The children who are testing may join the same class as the students. In this order:
 
 1. **Tally from your own ship.** On the play link.
-2. **Class log-in and saving**, on the play link first. Being built. The station's second save (`kis-fg-story-01`) has to travel inside the main one. His server runs 0.4.4. It takes a ship's name away on the first save unless the name was registered with it first.
-3. **Seeing each other.** Space and Tally work with his server as it is, once the Desk switch is on. The new KIS rooms need a small server file that he uploads.
+2. **Class log-in and saving.** Built, not on the play link: it waits for Marc's yes. [classlogin.js](revision/classlogin.js) says what it does and what it never does. A child joins with the class code, a first name and a 4-digit number, or taps “Not now” and plays on. The whole game goes to his server and comes back on any iPad. Tried in a browser against private copies of his server (0.4.4, and the repo's 0.4.5), not on an iPad.
+   - Build: `python3 -B build.py --out DIR --next classlogin`. To release it, move it out of `NEXT` in `build.py`.
+   - After any change to saving, in KIS or in flight: `node checks/kis01/revision/classlogin_try.js`. It takes under a minute and can't reach the real server.
+   - **Whatever a child makes or wins has to be in one of the two saves** (`…-station-sketch-v6` or `kis-fg-story-01`). Anything kept elsewhere doesn't travel to the class.
+   - A game from the older class page is left alone. Joining with that name changes nothing. Step 4 has to settle what happens to those games.
+   - A misspelt name: remove it on the Desk, then the child joins again and keeps the game.
+3. **Seeing each other.** Space and Tally work with his server as it is, once the Desk switch is on. Two children who have joined can already battle at Tally's table, also against the class page: 147.6 and 150.6 have the same battle rules. The new KIS rooms need a small server file that he uploads.
 4. **The students' class link**, after the children have tried the joined game and he says yes.
 
 ## Next
@@ -33,6 +38,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- His yes to putting the class log-in on the children's play link.
 - The [trip to Galaxy Metrica](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/trip), to play. If he keeps it, release it together with the KIS words: `build.py --next freeflight`. Both the trip and `flight.py` now close Orrindell, so take that block out of one of them.
 - Better help in [three jobs](playtest/README.md#what-the-playtest-found): Target Practice, Cargo Load and Heat Scan. Left alone for now.
 - His verdict on the rooms, and how the Dock crates are grouped.

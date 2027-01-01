@@ -133,15 +133,16 @@ async function call(body){
 async function settle(r,note='',code){
   const d=dev(),here=mine(),s=r.state,who=(code||d.code||'')+'/'+String(r.name).toLowerCase();
   const same=d.who===who,others=!!d.who&&!same;
-  if(code)d.code=code;
-  d.name=r.name;keep(d);
+  if(code){d.code=code;keep(d)}
+  d.name=r.name;                                                         // kept once it is settled whose game this is
   if(r.newest===false)return elsewhere();
   // A game from the older class page isn't this game. Leave both alone.
   if(s&&!s.kis&&weigh(s))return leave(`<h2>${esc(r.name)} already has a class game.</h2><p>It is on the class link. Nothing was changed, here or there. Ask your Commander which one to use.</p>`);
   if(same&&(r.rev===(d.rev||0)||own(r,d))){d.rev=r.rev;keep(d);return inClass(r)}
   if(!s?.kis){
     if(!r.first&&!r.bring&&same)return take(r,d,who,note||'Your Commander changed your game.');
-    if(here)return others?take(r,d,who,note):bring(r,d,who);
+    // Under a new name too. The class knows whose game this is, and says so if it is somebody else's.
+    if(here)return bring(r,d,who);
     Object.assign(d,{who,rev:r.rev||0});keep(d);
     return inClass(r,true);
   }
@@ -156,7 +157,7 @@ async function settle(r,note='',code){
 // Nothing joined, nothing changed.
 async function leave(html){
   await call({action:'logout'});
-  const d=dev();delete d.name;d.later=true;keep(d);
+  const d=dev();d.later=true;keep(d);
   says('');
   page(html,[['Back to my game',shut,1]]);
 }
@@ -170,7 +171,7 @@ async function bring(r,d,who,chosen=false){
   if(chosen&&r.state)copy('the game in the class, packed, before this iPad’s game took its place',JSON.stringify(r.state));
   const n=d.n+1,x=await call({action:'save',state:{...pack(here.g,json(here.story)),net:{d:d.id,n,t:here.g.t}},rev:r.rev||0,caps:['rev','cards']});
   if(!x||(!x.ok&&x.http>=500))return noAnswer(()=>bring(r,d,who,chosen));
-  if(x.claimed)return leave(`<h2>This game belongs to somebody else in your class.</h2><p>Nothing was changed. To play your own game, open the page again and pick your own player.</p>`);
+  if(x.claimed)return leave(`<h2>This game is in your class already, with another name.</h2><p>Is it yours? Join with that name. Is it somebody else’s? Open the page again and pick your own player. Nothing was changed.</p>`);
   if(!x.ok)return page(`<h2>That didn’t work.</h2><p>${esc(x.error||'')} Your game is still here on this iPad.</p>`,[['Back to my game',shut,1]]);
   Object.assign(d,{who,rev:x.rev,n,ok:n,later:false});keep(d);
   inClass({...r,...x,name:r.name},true);
