@@ -3917,7 +3917,7 @@ body:has(#closeLook[open] .sr) #side,
       <li>The ship cannot launch until all five parts are fitted.</li>
       <li>A Hint button gives the next thing to try, so no one stays stuck.</li>
       <li>Maths is staged in the world. Asteroids drift in rows outside the Shield Bay windows. Crates stack on the cargo scale. The locker code is the number of stacked crates, and each player gets a different stack.</li>
-      <li>After launch you fly across a galaxy map and see other cadets’ ships. Fly to Galaxy Numerix and land on Voltara.</li>
+      <li>After launch you fly across a galaxy map and see other cadets’ ships. Choose any galaxy to fly to.</li>
       <li>Voltara is one whole quest across nine places: a meadow, a river, a plaza, three streets, the Council Hall, a tunnel and a hidden town. It is drawn from your own words: rainbow skies, cotton-candy clouds, glowing trees, a sparkling river, a Gumblefish, FlavorBursts. The 21 city places and their needs are from your City List.</li>
       <li>On Voltara the maths is how you get on. You round to cross the river. You regroup crystals to count the tower. You add to learn what each street needs. You estimate, then subtract, to find the shortage. Each one first shows the idea, then asks.</li>
       <li>A plan lasts one day, and the choice matters. Every place uses energy and makes people happy. Some make people unhappy if they stay dark. The Solar Power Plant and the Factory give energy for tomorrow, but the Factory's smoke makes more people unhappy each day it runs. There are two goals: 600 more happy people than unhappy, and 1,650 or more in the tower next morning. The tower is full at 2,000. So a student can leave Voltara shining, happy but short of power, with power but not happy, or worse off. Flying away shows that as a summary</li>
@@ -37141,7 +37141,7 @@ function flightDesk(){
  const fitted=batShip();
  const chart=s.scanned?'The desk has read your chart. A star marks a room with more to discover.':'A thin slot runs under the star.';
  const missing=PARTS.filter(p=>!S.pv?.[p]);
- const info=fitted?'Your ship is ready to fly to Galaxy Numerix.':'To fly, fit '+missing.join(', ')+' at the Dock.';
+ const info=fitted?'Your ship is ready to fly.':'To fly, fit '+missing.join(', ')+' at the Dock.';
  const choices=[];
  if(fitted)choices.push(['Launch my ship',confirmFlight]);
  choices.push(['Practice battles',()=>batPanel()]);
@@ -37150,7 +37150,7 @@ function flightDesk(){
  tSay(chart+' '+info,choices);
 }
 function confirmFlight(){
- const route=S.v?'Choose a galaxy on the space map.':'Fly to Galaxy Numerix, then land on Voltara.';
+ const route='Choose a galaxy on the space map.';
  const belt=HAZON.on?' Space rocks are in the way! Each right answer gets you past some. Be quick!':'';
  tSay((launchGuest()==='pip'?'Pip says, '+goodbyeShip+'\f':'')+route+belt,[['Lift off',depart],['Stay at KIS',()=>{}]]);
 }

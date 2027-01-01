@@ -23,6 +23,9 @@ if (S.mode === 'star')""")
     # The other worlds' paintings are in the website's own rooms folder, two folders up from the children's copy.
     # Without this, Chronosia, Tamber and Tally Station opened as a black screen there.
     patch(": 'rooms/img/';", r": /\/kis-play\/kis\//.test(location.pathname) ? '../../rooms/img/' : 'rooms/img/';")
+    # Any galaxy first. Marc: "I don't think they should have to go voltara rigth away." The words are in freechoice.py
+    start = html.index("  if (S.vFirst && id !== 'numerix' && id !== 'station') return out(")
+    html = html[:start] + html[html.index("\n", start) + 1:]
     # Orrindell is an unfinished test world. Marc: "Orindell shouldn't be a place we can visit right now." Every way in is shut.
     # A game saved there opens in space, in the same galaxy. To open it again, take this block out.
     # The trip (../leaving/trip/trip.py) has the same block: when the trip is released, one of the two goes.
@@ -42,7 +45,7 @@ if (S.mode === 'star')""")
     patch("if (S.mode === 'star') S.mode = 'tally';", "if (S.mode === 'orrindell') { S.mode = 'space'; S.at = 'geometrica'; delete S.card; }\nif (S.mode === 'star') S.mode = 'tally';")
     # An outdated tab must never write back over a later checkpoint in either direction.
     html=html.replace('localStorage.setItem(KEY, j);', 'if(!kisTab.store(KEY,j))return;')
-    patch('function save() { if (S && !saveFresh', 'function save() { if (!S?.kisHome||!kisTab.current())return; if (S && !saveFresh')
+    patch('function save() { try { invCheckUse(); } catch (e) {} if (S && !saveFresh', 'function save() { if (!S?.kisHome||!kisTab.current())return; try { invCheckUse(); } catch (e) {} if (S && !saveFresh')
     start=html.index('function dockStation(out) {')
     end=html.index('function flyTo(id, out)',start)
     html=html[:start]+"""function dockStation(out) {
