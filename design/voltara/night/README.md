@@ -1,6 +1,6 @@
 # The first night on Voltara, and the sharing fix
 
-**State:** built in Marc's private copy on 1 January 2027. **Waiting for Marc to play it.** Nothing here is in the class game or on the children's link, and `build.py` is unchanged.
+**State:** built in Marc's private copy on 1 January 2027. Codex played both starts the same day. **Next, Marc plays it himself. Nothing more is built before that.** Nothing here is in the class game or on the children's link, and `build.py` is unchanged.
 
 Marc passed on Codex's review on 1 January 2027 and asked for two things:
 
@@ -30,6 +30,14 @@ It lasts about 20 seconds with 13 places. A tap wakes the next place at once. It
 - **Keep it all for the city** works as before.
 
 It can be released by itself: `add.py BUILD --only sharing`.
+
+## Codex's review
+
+Marc passed it on, on 1 January 2027:
+
+> "Codex independently played both starts. Keep the first night. The sharing repair works. I particularly like the people, the individual buildings and the unexplained light under the hill. Preserve those."
+
+Codex also switched Nomad Hollow off and on again. The plan went from 1,410 to 1,170, and then back up by exactly 240.
 
 ## Words, old and new
 
@@ -80,11 +88,37 @@ Not checked: a real iPad, and real children.
 
 ## Seen, not fixed
 
-- "The people are not happy" when 410 or 650 people are happy and 90 are not. Codex: name the Council target that was missed. Needs old and new words for Marc first.
+### The morning report asks for more than the tower can hold
+
+Codex found this on 1 January 2027, and the code shows the same. It's in the class game, and it's older than this work.
+
+The plan table says, "The tower is full at 2,000." But the morning report asks how much energy the tower should hold, and the answer it wants can be more than 2,000. Codex answered 2,000 and was told it was too low: the game wanted 2,840. Then the game said that the tower is full at 2,000 and 840 energy was lost.
+
+Any first plan with both the Factory and the Solar Power Plant has this problem, and many other plans do too. The next question has it as well. It can say that the tower "holds only 2,390".
+
+Suggested words, **not changed yet.** They need Marc's yes. The sums and the answers stay the same.
+
+| Where | Now | Suggested |
+|---|---|---|
+| The first energy question | How much energy should the tower hold this morning? | How much energy is that altogether? |
+| After a first miss | 2,000 is less than the tower should hold. | 2,000 is less than all of it together. |
+| The next question | The tower should hold 2,630. But it holds only 2,390. How much is missing? | That makes 2,630. But the tower log counted only 2,390. How much is missing? |
+
+### Smaller things
+
+- "The people are not happy" when 650 people are happy and 80 are not. Codex: name the Council target that was missed. Needs old and new words for Marc first.
 - After the trade, the game says the tower "will not grow weaker now", but 240 still goes missing each night until the Council's choice.
 - After the trade it also says "our city needs a plan for its lights", to a child who already has one.
 
 ## Kept for later (Marc: "Keep those recommendations recorded")
+
+**Use this city again.** From the message Marc sent on 1 January 2027: "My longer-term direction is to reuse this city for subsequent nights, the four endings and possibly the actual energy planning. Don't build those yet. Let me play this version first."
+
+- **Later nights:** children can visit the city after every plan. After the first night they can skip the animation.
+- **The four endings** happen in this city.
+- **Perhaps the planning too:** children touch the buildings to give them energy, in place of the long list.
+
+Other recommendations:
 
 - Keep the four endings. Some of ending B's personal consequences go into A later.
 - Bring place value back. Keep the automatic totals while children experiment.
@@ -95,4 +129,4 @@ Not checked: a real iPad, and real children.
 
 The trade already mends the tower. "Supplies for Voltara" costs 500 gems at the trade beacon, and then the game says "The tower is mended" and "It will not grow weaker now." So the energy cells and spare parts from KIS can't mend the same thing.
 
-**Idea, not built:** the KIS parts mend the big switch at the top of the tower. Then the cargo is why the child can pull it, and the trade supplies still do their own job.
+**Idea, not built:** the KIS parts mend the big switch at the top of the tower. Then the cargo is why the child can pull it, and the trade supplies still do their own job. From the same message on 1 January 2027: "I also like the idea of the KIS cargo repairing the big switch."
