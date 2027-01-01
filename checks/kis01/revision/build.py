@@ -1,16 +1,15 @@
 """Rebuild Marc's private station from the published trial and class client, offline."""
 from pathlib import Path
-import argparse, hashlib, importlib, subprocess
+import argparse, hashlib, importlib
 from flight import client
 from station import restore
-import doorways, survey
+import doorways, survey, tallynew, classlogin
 
 HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
-CLASS = "ec5b5dc72ecd731cfc5640b777db55c516c01249"
 
 # Work Marc hasn't been sent yet. Only a scratch build may hold it.
-NEXT = ("freeflight",)
+NEXT = ("freeflight", "classlogin")
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -32,17 +31,20 @@ def build(target, omit=(), extra=()):
             html = importlib.import_module(name).apply(html)
     html = restore(html)
     for name in ("looks", "photowords", "launchbay", "battlelook", "niawords", "routes", "mapfit", "doorwalk",
-                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", "lookfix", "crewsize", "cardfirst", "auditfix", "shelffix", "bagflow", "threefixes", "farewell", "partsfirst", "pipnotices", "niahello", "threeroutes", "targetwords", "targetpad", "blockedways", "proudcrew", "jofinale", "flyingpan", "paintings", "tess", "smoother", "staytalk", *extra):
+                 "trophyroom", "enginebay", "weaponsbay", "navigation", "powerbay", "lookfix", "crewsize", "cardfirst", "auditfix", "shelffix", "bagflow", "threefixes", "farewell", "partsfirst", "pipnotices", "niahello", "threeroutes", "targetwords", "targetpad", "blockedways", "proudcrew", "jofinale", "flyingpan", "paintings", "tess", "smoother", "staytalk", "quickopen", "freechoice", *(name for name in extra if name != "classlogin")):
         html = importlib.import_module(name).apply(html)
     for marker, payload in art.items():
         assert html.count(marker)==1
         html=html.replace(marker,payload)
-    original = subprocess.check_output(["git", "cat-file", "blob", CLASS], cwd=HERE).decode()
+    original = tallynew.base()
     target.mkdir(exist_ok=True, parents=True)
-    for name, body in (("flight.html",client(original,html)), ("Station.html",html)):
+    pages = {"flight.html": client(original, html), "Station.html": html}
+    if "classlogin" in extra:
+        pages = {"flight.html": classlogin.flight(pages["flight.html"]), "Station.html": classlogin.station(html)}
+    for name, body in pages.items():
         path=target/name
         assert not path.is_symlink() and not (path.exists() and path.samefile(FG))
-        assert "tools.constraintlayer.ai" not in body
+        assert "classlogin" in extra or "tools.constraintlayer.ai" not in body
         path.write_text(body)
         print(name,hashlib.sha256(body.encode()).hexdigest())
 

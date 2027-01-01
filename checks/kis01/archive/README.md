@@ -2,6 +2,18 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Inside the ship while flying](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/leaving-kis/checks/kis01/leaving/trip/README.md) · **Private copy only**, on `claude/leaving-kis`. It waits for Marc to play. What it adds to the save also travels to the class. Before a release it has to be fitted to the new Tally version.
+
+1 January 2027 · [One page on Voltara](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/ONE_PAGE.md) · That thread played all of it and changed nothing. Its first pick is a night view where the lights the child chose come on. Marc decides there.
+
+1 January 2027 · [Class log-in and saving](../revision/classlogin.js) · **Not on the play link yet.** A child can join the class, and the whole game goes to Marc's own server: cards, ship, parts, Bag, people and Tally. It opens on any iPad. Nobody has to join. Marc asked that everything the children have done is saved before they see each other on the server, then said “Begin”.
+
+1 January 2027 · [Your own ship flies to the new Tally Station](../revision/tallynew.py) · **On the play link.** A child keeps the ship, cards, parts and Bag, can close the game on Tally and come back, and can fly home. Any galaxy can be first. The whole Tally story was played through inside it in a browser, twice, not on an iPad. Marc: “She wants to keep her ship. And fly to tally.”
+
+1 January 2027 · [KIS opens faster](../revision/quickopen.py), and the test world Orrindell is closed · **On the play link.** The wait at the start is less than half as long, measured in a browser and not on an iPad. Marc said “Yeah” to putting both on the children's link. On Orrindell: “Orindell shouldn't be a place we can visit right now.”
+
+1 January 2027 · [Voltara gets its own thread](../../../design/voltara/README.md) · It looks and writes one page. It builds nothing. Marc: “I'm afraid it may be disappointing”, “The ending is not very clear.”
+
 1 January 2027 · [KIS words for the free trip into space](../revision/freeflight.py) · **Not on the play link.** It goes there together with the trip, never before: in the children's version the belt is still a must. Marc agreed to “You don't have to go in. Pilots fly through the belt to win cards and credits.” Then: “Update Anything that contradicts  it”. The flight desk no longer says “Fly to Galaxy Numerix, then land on Voltara. Space rocks are in the way! Each right answer gets you past some. Be quick!” It says “Choose a galaxy on the space map.”
 
 31 December 2026 · [Eight rules for the thread after lift-off](../leaving/README.md) · Marc: “How do we prevent the other thread from just changing and breaking” things? He said yes to the rules. The thread is paused, and only the Conductor changes the children's link.
