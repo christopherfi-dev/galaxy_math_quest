@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, importlib
 from flight import client
 from station import restore
-import doorways, survey, tallynew, classlogin, seeing
+import doorways, survey, tallynew, classlogin, seeing, voltarawords
 
 HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
@@ -38,7 +38,7 @@ def build(target, omit=(), extra=()):
         html=html.replace(marker,payload)
     original = tallynew.base()
     target.mkdir(exist_ok=True, parents=True)
-    for name, body in (("flight.html",classlogin.flight(client(original,html))), ("Station.html",seeing.station(classlogin.station(html)))):
+    for name, body in (("flight.html",voltarawords.apply(classlogin.flight(client(original,html)))), ("Station.html",seeing.station(classlogin.station(html)))):
         path=target/name
         assert not path.is_symlink() and not (path.exists() and path.samefile(FG))
         assert body.count("tools.constraintlayer.ai") == (0 if "127.0.0.1" in classlogin.API else 2)   # where it may talk to, and the log-in
