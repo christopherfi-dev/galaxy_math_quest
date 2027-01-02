@@ -1924,6 +1924,7 @@ function drawBag() { { const sb = $('sbtns'); if (sb) sb.classList.toggle('keep'
    Nothing here gives an answer away: a thing's own look line, or a short plain one (INVDESC: written for 149, DRAFT, listed in HANDOFF);
    no totals, no "you need this for", no card faces.
    ===================================================================== */
+const TMAPBOTH = ' It fits your other half. The whole map: the crew\'s names for the stars, and an arrow marked "the hum". On the back: "Put your ear where the engine sings."';
 const INVDESC = {
   tally: { handbook: 'This is the Station Handbook. It tells new crew how Tally Station works.', battery: 'This is a spare battery. It hums in your hand.', keycard: 'This is a key card. It says NOK.',
     stick: 'This is a walking stick. It is smooth where a hand holds it.', firstaid: 'This is a first-aid kit. It has a red cross on its lid.', cocoa: 'This is a tin of cocoa. Its label says: "For the crew\'s big night."',
@@ -1980,7 +1981,7 @@ const INVW = [
     list: () => S.inv.filter(k => ITEMS[k]).map(k => ({ id: 'i:' + k, name: INVCAP(ITEMS[k]), look: ITEM_LOOK[k] || INVDESC.shared[k] || `This is your ${ITEMS[k]}.`,
       use: () => act('use ' + ITEM_WORDS[k][0]), drop: ['station', 'world', 'len'].includes(S.mode) ? () => act('drop ' + ITEM_WORDS[k][0]) : null })) },
   { w: 'tally', here: () => !!(S.tally && S.tally.pocket && (S.mode === 'tally' || S.tally.pocket.length)),      /* Tally Station and Operation Stardust: S.tally.pocket */
-    list: () => S.tally.pocket.map(k => ({ id: 'tp:' + k, name: INVCAP(k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k), look: k === 'cup' ? (S.tally.cup === 'empty' ? 'This is Nok\'s grey cup. It is empty now.' : 'This is Nok\'s grey cup. It is still half full of cold cocoa.') : INVDESC.tally[k] || (k==='pens'?'These pens have blue ink.':`This is ${tPName(k)}.`),
+    list: () => S.tally.pocket.map(k => ({ id: 'tp:' + k, name: INVCAP(k === 'cup' && S.tally.cup === 'empty' ? 'Nok\'s empty cup' : k === 'cup' ? 'Nok\'s cup of cocoa' : TPOCKET[k] || k), look: k === 'cup' ? (S.tally.cup === 'empty' ? 'This is Nok\'s grey cup. It is empty now.' : 'This is Nok\'s grey cup. It is still half full of cold cocoa.') : ['mapA', 'mapB'].includes(k) && ['mapA', 'mapB'].every(m => S.tally.pocket.includes(m)) ? TMAPBOTH.trim() : INVDESC.tally[k] || (k==='pens'?'These pens have blue ink.':`This is ${tPName(k)}.`),
       use: S.mode === 'tally' ? () => k==='handbook'?tjHandbookMenu():TVFREAD[k]||['note','diary','clipboard'].includes(k)?tBagItem(k):aimAt(k) : null, put: S.mode === 'tally' ? () => aimAt(k,'put') : null, drop: S.mode === 'tally' ? () => tPut(k,null,null,tSay) : null,
       give: S.mode === 'tally' && ((TTHINGS.chief && TTHINGS.chief.room === TS().room) || (TS().room === 'observatory' && TS().chief !== 'free')) ? () => tGiveTo(k, 'chief', tSay) : null })) },
   { w: 'xylophora', here: () => !!((S.mode === 'xylo' || S.mode === 'tally') && S.xy && S.xy.bag),      /* Xylophora's square leaves: a count, S.xy.bag */
@@ -11078,7 +11079,7 @@ function tSpot(id0) {
     case 'emptyBed': if (!t.planted && (t.pocket || []).length) B.push(['Try something from your Bag', tBedPick, 1]); break;      /* [v128] choice A (was "Plant the apple seeds") */
     case 'underBunk': if (!t.found.tin) B.push(['Lift the loose panel', () => { tFind('tin'); tSay('Under the bunk, a loose panel. Behind it: the crew\'s hidden snack tin! Crumbs, and a sticky note: "Teo\'s card is in the hangar. Don\'t tell him."'); }, 1]); else return out('The loose panel. Only crumbs behind it now.'), true; break;
     case 'ceiling': if (t.found.stars || tStarsShow()) { tFind('stars'); return out('Glow-in-the-dark stars on the ceiling! The crew\'s four names are written in stars: RAVI, ADA, TEO, NOK. And a line of stars makes an arrow, pointing down at Ravi\'s bunk.'), true; } break;
-    case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => tOfferFind('mapA','the map piece','Half a star map is tucked under the mattress.',()=>{ tGive('mapA'); tSay('Under the mattress: half a star map. On the back: "The other half is where we eat."'); }), 1]); break;
+    case 'ravisBunk': if (t.found.stars && !t.taken.mapA) B.push(['Look under the mattress', () => tOfferFind('mapA','the map piece','Half a star map is tucked under the mattress.',()=>{ tGive('mapA'); tSay('Under the mattress: half a star map.' + (tHas('mapB') ? TMAPBOTH : ' On the back: "The other half is where we eat."')); }), 1]); break;
     case 'chiefLocker': if(t.gave.locker&&tLockerCell())return nokLocker(),true; if (!t.gave.locker && (t.pocket || []).length) B.push(['Try something from your Bag', tLockerPick, 1]); break;      /* [v125.1] a clear secret: the child chooses (Marc, 8 December, late) */
     case 'bike': B.push(['Pedal the bike', tFilm, 1]); break;
     case 'cardTable': break;
@@ -11086,7 +11087,7 @@ function tSpot(id0) {
     case 'speakingPipe': B.push(['Put your ear to it', () => { tFind('pipe'); tSay('A faint sound comes up the pipe: beep… beep… beep… It comes from under the Hangar floor.'); }, 1], ['Speak into it', () => tSay(t.chief === 'free' ? 'Your voice echoes down the pipes. Nobody answers. The Chief is with you now.' : 'You call into the pipe. Far away, a voice: "Hello? Who\'s that? I\'m stuck in the Observatory! Find a way to me!"'), 0]); break;
     case 'drain': if (!t.found.badge) { if (t.robotAwake && t.robotRoom === t.room) B.push(['Ask Mop to help', () => tOfferFind('badge','the badge','Mop lifts a shiny badge from the grate and holds it out to you.',()=>{ tFind('badge'); tGive('badge'); tSay('Mop beeps as you put the station badge in your Bag.'); }), 1]); else return out(tWords('drain')), true; } else return out('The drain grate.'), true; break;
     case 'tinShelf': if (!t.found.cocoa) B.push(['Reach to the back', () => tOfferFind('cocoa','the cocoa tin','There’s a tin of cocoa at the back of the shelf.',()=>{ tFind('cocoa'); tGive('cocoa'); tSay('At the back of the high shelf: a tin of cocoa. Its label: "For the crew\'s big night." You take it.'); }), 1]); break;
-    case 'wallPanel': if (!t.found.panel) B.push(['Pull the corner', () => tOfferFind('mapB','the map piece','You find half a star map behind the loose panel.',()=>{ tFind('panel'); tGive('mapB'); let w = 'The panel comes loose. Behind it: half a star map!'; if (tHas('mapA')) w += ' It fits your other half. The whole map: the crew\'s names for the stars, and an arrow marked "the hum". On the back: "Put your ear where the engine sings."'; tSay(w); }), 1]); else return out('The loose wall panel.'), true; break;
+    case 'wallPanel': if (!t.found.panel) B.push(['Pull the corner', () => tOfferFind('mapB','the map piece','You find half a star map behind the loose panel.',()=>{ tFind('panel'); tGive('mapB'); let w = 'The panel comes loose. Behind it: half a star map!'; if (tHas('mapA')) w += TMAPBOTH; tSay(w); }), 1]); else return out('The loose wall panel.'), true; break;
     case 'drumGap': return tMop(), true;
     case 'underBed': if (!t.found.notebook) B.push(['Look under the bed', () => { tFind('notebook'); tSay('In the dark under the bed: Ravi\'s notebook. "Before takeoff. The first signal has bursts of different lengths. Could they make a picture?" And a page for Nok: "Clue 1. Look up, in the dark, where we sleep."'); }, 1]); else return out('Under the bed. Dust.'), true; break;
     case 'heightChart': if (!t.found.height) { B.push(['Look closely', () => { tFind('height'); tSay('You lean close. Faint pencil marks, one for each of the crew, too light to see from far away. And one more, very low down: "Mop, age 1. Charges in the Power Room!"'); }, 1]); return out('A tall measuring chart on the wall, with lines like a ruler.', B), true; } return out('You lean close. Faint pencil marks, one for each of the crew, too light to see from far away. And one more, very low down: "Mop, age 1. Charges in the Power Room!"'), true;
@@ -16813,6 +16814,8 @@ var GMQRoomsMake = function (HOST_IN) {   // [126] a factory: the game runs one 
       if(table && inBox(x,y,table.box)){tapSpot(table);return}
     }
     if(stationWalk && S.room==='listening'){
+      const radio=spots.find(p=>p.id==='radio');
+      if(radio && inBox(x,y,TVISBY.listening.radio.box)){tapSpot(radio);return}
       const dish=spots.find(p=>p.id==='dish');
       if(dish && inDishRing(dish.box,x,y)){tapSpot(dish);return}
     }
@@ -20639,6 +20642,8 @@ function applyItem(k,verb,id,requested=null,out=tSay){
     (!requested||['on','in'].includes(requested)))return tjTable();
  if(k==='keycard'&&room==='living'&&['chiefLocker','v:padlock'].includes(id)&&requested!=='under')return nokLocker();
  if(k==='seeds'&&room==='greenhouse'&&id==='emptyBed'&&!t.planted&&(!requested||requested==='in'||requested==='on'))return tPlantSeeds();
+ if(verb==='use'&&k==='recorder'&&room==='listening'&&tAlias(id)==='radio')return TJ().done.j13&&t.power?tjRaviStart():tSpot('radio');
+ if(verb==='use'&&k==='can'&&room==='greenhouse'&&/^(bed[123]|emptyBed)$/.test(tAlias(id)))return tAlias(id)==='emptyBed'?tSpot('emptyBed'):tjJ14Start();
  if(verb==='put')return tPut(k,{id},requested,out);
  return out('That doesn’t work here. You keep it in your Bag.')
 }
