@@ -39,6 +39,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- **Giving things from the talk**, to play in his private copy: [Leo and Pip's cupboard only](revision/fromtalk.py). He said yes to this trial on 2 January. It is off for the children. If he likes it, every person gets the button, and every thing that is locked, broken, stuck or has a slot. Each person then needs a line or two of their own, and he reads those first.
 - **The trips and the ship**, to play in the flight thread's private copy. They stay off for the children until he says so. Then put `trips` and `freeflight` in the normal build, and run `node checks/kis01/revision/classlogin_try.js trips` first. Saving and places were tried in a browser with made-up children against a private copy of his server, not on an iPad: a second iPad opens inside the same ship in the same galaxy, and classmates see the ship where it is.
 - **Voltara's first night**, to play in its own thread.
 - One small file for his server, so that classmates show in four more KIS rooms: [the steps](../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md).
