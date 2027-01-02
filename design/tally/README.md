@@ -2,15 +2,19 @@
 
 Written by the Conductor (the KIS Station thread) on 2 January 2027, for the Tally thread. Read [AGENTS.md](../../AGENTS.md) first, then this.
 
-**Nothing to do now.** Both jobs are done: [the page comparing Tally with KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md), and the three repairs below. They are in the main build, off for the children, and wait for Marc's yes.
+**Nothing to do now.** Both jobs are done: [the page comparing Tally with KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md), and the three repairs below. They are on the children's play link since 2 January 2027, with Marc's yes.
 
 After trying them, the Conductor changed two things in `tallyfix.py`. Take that file from `codex/tally-build-07` before the next job.
 - **The can works on every bed with plants.** The brief said "what touching that bed does now". That was the Conductor's mistake: watering the seedlings would have asked about the grow-light or the ruler.
 - **The whole painted radio is the radio.** Its top half counted as the round window above it, so the recorder still got a no there.
 
-**Seen, not fixed:** on a phone, "tap to add a mark" is printed over "1 beep", "2 beeps" and so on, on Ravi's tally sheet. On an iPad it's fine.
+## A repair of its own, for later: the tally marks on a phone
 
-The next job comes after Marc's yes to [one Bag for every place](../../WORLD_MECHANICS.md#one-bag-everywhere).
+Marc passed on, 2 January: “five tally marks on Ravi's phone screen are almost impossible to distinguish. Record that as a separate usability repair.”
+
+- On a phone, the marks on Ravi's tally sheet are about four pixels tall. Codex tapped five and the game counted five, but a child can hardly tell them apart.
+- On the same sheet, "tap to add a mark" is printed over "1 beep", "2 beeps" and so on.
+- On an iPad both are fine. It waits for Marc to name it as a job.
 
 ## What Marc said, 2 January 2027
 

@@ -2,7 +2,7 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
-2 January 2027 · [Three places on Tally where the right idea got a no](../revision/tallyfix.py) · **Off for the children.** Ravi's recorder works on the radio, the watering can works on the plants, and the star map's clue shows whichever half comes second. Codex found them and the Tally thread repaired them. No new words. The Conductor tried them by touch at iPad and phone size in a browser, not on an iPad.
+2 January 2027 · [Three places on Tally where the right idea got a no](../revision/tallyfix.py) · **On the play link**, with Marc's yes. Ravi's recorder works on the radio, the watering can works on the plants, and the star map's clue shows whichever half comes second. Codex found them and the Tally thread repaired them. No new words. Codex and the Conductor each tried them by touch in a browser, not on an iPad.
 
 2 January 2027 · [One Bag for every place](../../../WORLD_MECHANICS.md#one-bag-everywhere) · **Rules only, nothing built.** Three threads were each making their own Bag. Codex: “These need one shared decision across the whole game.” Marc: “right. start conducting. this needs to be organized.” Now there is one set of rules, one builder, and [one job for each thread](../CONDUCTOR.md#who-is-doing-what). The lines marked ◆ wait for his yes.
 
