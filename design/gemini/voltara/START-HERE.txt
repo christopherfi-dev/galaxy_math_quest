@@ -1,0 +1,7 @@
+VOLTARA   /   THE ENERGY COUNCIL
+
+On your Mac, open START.html after unzipping. In Gemini, start a new chat, attach your drawing from Photos and paste V1. The photo stays separate from this kit. You can do V1 on a phone with just the photo and the text.
+
+1. Paste Messages/V1.txt with the photo. Keep the original colour lineup. If the shape changes, use V1-retry.txt. If the photo is unavailable, use V1-no-photo.txt instead of V1.
+2. For game poses, use Messages/V2.txt with that lineup, Attach/Sara-style.webp and Attach/Crystal-key.webp. Save the full-size image without cutting it up.
+3. The four backgrounds and two animals follow in V3 to V7. START.html shows the attachments for each.
