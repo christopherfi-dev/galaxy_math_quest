@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [One Bag for every place](../../../WORLD_MECHANICS.md#one-bag-everywhere) · **Rules only, nothing built.** Three threads were each making their own Bag. Codex: “These need one shared decision across the whole game.” Marc: “right. start conducting. this needs to be organized.” Now there is one set of rules, one builder, and [one job for each thread](../CONDUCTOR.md#who-is-doing-what). The lines marked ◆ wait for his yes.
+
 2 January 2027 · [Voltara played like KIS Station](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md) · **Private copy only**, on `claude/voltara`. KIS's steps, menu, card and Bag; the side view, maths and story stay. Marc: “Do what you can to align this with the KIS station.”
 
 2 January 2027 · [One page on Tally and KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md) · That thread compared walking, the Bag and the menu, and changed nothing. Walking matches, the menu is close and the Bag is the real gap. It also found that Tally's star map clue never shows if the Galley half is found first. Marc decides there.

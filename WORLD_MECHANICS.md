@@ -68,7 +68,35 @@ The host supplies those three callbacks and mounts the dock once. See the workin
 
 ## Keep track of each item
 
-**Giving and using things: follow KIS, not Tally (Marc, 27 December).** "I think that's the one thing with the tally station was not good." In KIS a child touches the thing in the Bag, chooses Give, Use or Join with, then touches the person or thing. There is no Put and no Drop unless a quest truly needs one. [What it does, with pictures](checks/kis01/archive/2026-12-27-repairs/README.md#2-giving-and-using-things) · [Code](checks/kis01/revision/bagflow.js). Everything else still follows Tally. The lantern example below shows Tally's older way and how items stay safe.
+### One Bag, everywhere
+
+Marc, 2 January 2027: "this needs to be organized. especially the way the bag is going to work now".
+
+A child has one Bag. It looks and works the same at KIS, on Tally, on Voltara and in the ship. Lines marked ◆ wait for Marc's yes. Don't put those on the children's link before then.
+
+1. ◆ **It goes everywhere with the child.** Nothing waits behind in another place, and nothing disappears.
+2. ◆ **Things from this place come first.** Things from somewhere else come after them, and say where they're from. KIS and Tally each have a "Key card".
+3. **Every thing has its picture and its name.** Until a picture is painted, the name is enough.
+4. **Starting from the Bag:** touch the thing, choose Give, Use or Join with, then touch the person or the thing. (Marc, 27 December)
+5. ◆ **Starting from the person or the thing:** "Give Leo something" or "Try something from your Bag". The Bag opens, one touch picks, and the talk stays open. (On trial at KIS since 2 January, for Leo and Pip's cupboard.) Both ways always work.
+6. ◆ **Every person offers it** once there is something in the Bag. A thing offers it only if it is locked, broken or stuck, or has a slot.
+7. ◆ **The button never says which thing.** On Tally this would replace the named buttons Marc kept in December: Ravi's recorder, the crew's cards, the first-aid kit and Nok's gifts.
+8. **A wrong try costs nothing.** A person answers in their own way. A thing says "That didn't work here." The child still has it.
+9. **No Put and no Drop** unless a quest truly needs one. (Marc, 27 December) Things a child has already put down go back in the Bag.
+10. **Nobody keeps a thing the child still needs somewhere else.** The mustard is safe on Voltara, and the FlavorBurst is safe at KIS. A few things are meant to travel, such as the broken lantern that the Nomads on Voltara mend. Those quests stay.
+
+**For whoever builds it**
+
+- There is one Bag in the code, and it is KIS's: [bagflow.js](checks/kis01/revision/bagflow.js) and `invOpen` in the station. Use it. Don't write another.
+- A place adds only its own list: who is here, what fits what, and what is said.
+- The Conductor looks after the Bag itself. The Tally and Voltara threads look after their own lists.
+- Each place keeps its own saved list. The Bag shows them together. Never copy one into another.
+
+Marc, 27 December, on Tally's older way: "I think that's the one thing with the tally station was not good." [What KIS does, with pictures](checks/kis01/archive/2026-12-27-repairs/README.md#2-giving-and-using-things) · [The trial from the talk](checks/kis01/revision/fromtalk.py). Everything else still follows Tally.
+
+### How items stay safe
+
+The lantern example below shows Tally's older way, and how items stay safe.
 
 [Review the lantern journey](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/checks/kis01/mechanics/items/README.md) · [Bag and room adapter](mechanics/items.js)
 
