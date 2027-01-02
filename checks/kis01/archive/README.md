@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+1 January 2027 · [Share with the Nomads carries into the plan](../revision/voltarashare.py) · **On the play link**, with Marc's yes. A child told the Council “share”, but the next energy plan left Nomad Hollow off. Now Share switches it on, the child can switch it off again, and the 240 counts once. Three lines changed with it. Marc passed on: “Their choice should carry through automatically, with the ability to deliberately change it. Count the energy once.” The class game still works the old way.
+
 1 January 2027 · [The trips are in the main build, switched off](../revision/trips.py) · **Not on the play link.** The flight thread's trips to every galaxy, and going inside the ship while flying, with the KIS words for them. Marc passed on: “Integrate the trips into the main build behind the switch. Keep them off for children. Verify cross-device saving and correct location reporting before enabling them.” A child inside the ship in space was reported “at the station”. Now classmates and the class see the right galaxy, and a second iPad opens in the same place. Tried in a browser, not on an iPad.
 
 1 January 2027 · [Three lines in Voltara's morning report](../revision/voltarawords.py) · **On the play link**, with Marc's yes. The report could ask how much the tower should hold and want more than the tower can hold. Now it asks “How much energy is that altogether?” The numbers and answers are the same. The class game still has the old lines.
