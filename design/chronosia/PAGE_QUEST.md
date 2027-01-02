@@ -31,9 +31,9 @@ At first they only want the ship part. Six screens later, the Keeper says why th
 |---|---|---|
 | Voltara | The Nomads live here, but their hatch opens only after step 7 of Voltara's own 10 steps. Nobody says so. | **Stops them** |
 | The glassmaker | Needs sand from a ring of round cacti. Nobody says that's on Xylophora. | **Stops them** |
-| The sky | People talk about a crack. It isn't in any of the 21 outdoor pictures. | Puts them off |
+| The sky | People talk about a crack, but none of the 21 outdoor pictures shows it. The old drawn map did (code). | Puts them off |
 | The mountain | The climber never says there's anything at the top. | Puts them off |
-| The trail | Four flights with 10 sums each. And the lantern isn't on the Mission page. | Puts them off |
+| The trail | Four flights with 10 sums each. And no box says what's next, as it always does at KIS. | Puts them off |
 
 ## The whole quest
 
@@ -45,13 +45,13 @@ Today it ends with an epic card and the secret workshop. In November you also wa
 
 Each way builds on the one before.
 
-**1. Mend the trail. Small, and first.** The Nomads have a tiny door beside your ship. It stays locked, even when you bring their lantern. Let them answer it. Let the glassmaker name Xylophora. Show the lantern on the Mission page, and let it glow when it's made.
+**1. Mend the trail. Small, and first.** The Nomads have a tiny door beside your ship. It stays locked, even when you bring their lantern. Let them answer it. Let the glassmaker name Xylophora. Show the next step in a box, as KIS does: who needs you, and where. And let the lantern glow when it's made.
 
-*Cost: a dozen lines for you to approve, one glow, a little code. Risk: it could spoil Voltara's surprise, so only a hand and a voice should come out.*
+*Cost: a dozen lines for you to approve, one glow, the box, a little code. Risk: it could spoil Voltara's surprise, so only a hand and a voice should come out.*
 
 ![The Nomads' tiny door, beside your ship](page_quest/tiny_door.jpg)
 
-**2. Let it mend the sky. Medium.** Draw the crack. When evening comes, somebody looks up: the sky is still torn. In the workshop you learn to set the Cougar on guard, and the crack closes while you watch. Then Sara opens her capsule. Inside is a drawing of a sky with no crack. You look up, and it matches.
+**2. Let it mend the sky. Medium.** You can mend it today: set the Cougar on guard, and the words say the crack "begins to fade". But nobody asks you to, and the picture stays the same. So draw the crack. When evening comes, somebody looks up: the sky is still torn. The workshop shows you what to do, and the crack closes while you watch. Then Sara opens her capsule. Inside is a drawing of a sky with no crack. You look up, and it matches.
 
 *Cost: one crack over 21 skies, one scene with one picture, about 15 lines. Most of the rest is built. Risk: the portal case can mend the sky too (code), so the two must fit together.*
 
@@ -101,7 +101,7 @@ I'd do A now and C later. The maths stays just as big.
 | Fix the clocks | The Keeper, or the day can't turn | Right: 7:96 is 8:36 |
 | The seventh quake | Everyone | Right: 5:34 to 6:09 |
 | Who goes where, and who must miss | The Council | Right |
-| The portal case | The Council, and the sky. It isn't on the Mission page. | Opened, not solved |
+| The portal case | The Council, and the sky: solving it can mend the crack too (code). It isn't on the Mission page. | Opened, not solved |
 | Weigh the sand | The glassmaker, for your lantern | Right: 4 × 90 + 100 = 460 g |
 | Trade for a glow stone | The glassmaker. You can also dig one up free. | Right: 120 fuel + 300 = 420 gems |
 | Flooded passage, gear door | You: it's your way in | Right: 3:35 to 3:55, and 4 turns |
@@ -129,9 +129,9 @@ I'd do A now and C later. The maths stays just as big.
 **What I skipped**
 
 - I gave one cadet the broken lantern and Voltara's first seven steps. Another got the finished glass before trading for the stone. A child would play all of that.
-- The guard key and the crack closing: (code) only.
+- I gave myself the guard key. Finding it (the warm stone, the pond, the sundial, the boat, the tin box) is (code) only.
 - I played on an iPad sideways. Upright and on a phone, I only looked at the landing, the cave and the mountain.
-- I didn't play KIS Station first, as the brief asked.
+- I played only the first minutes of KIS Station, and not first, as the brief asked.
 - I'm not a child. Real children decide.
 
 </details>
