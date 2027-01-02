@@ -1,30 +1,27 @@
 # Chronosia: the quest
 
-*For Marc, 2 January 2027. I played all six jobs, the mountain and the lantern trail with made-up cadets. I changed nothing. **(code)** means I only read it.*
+*For Marc, 2 January 2027. I played the six jobs, the mountain and the lantern trail with made-up cadets. I changed nothing. **(code)** means I only read it.*
 
 ## The answer first
 
-Chronosia is worth it. The day is stuck, you mend it, and the sky turns to evening. It belongs to the game too: you leave with a ship part, and a report for Earth about a new home.
+Chronosia is worth it. The day is stuck, you mend it, and the sky turns to evening. You leave with a ship part, and a report for Earth about a new home.
 
-The lantern works from start to end. But **a child can't follow it today without luck.** Nobody says which planet has the sand. And if they haven't finished Voltara yet, they can't reach the Nomads, and nobody says why.
-
-I held the Nomads' own lantern up to their own door. The game said "Nothing happens." About a dozen short lines would mend all this.
+The lantern works from start to end, but **a child needs luck to follow it.** I held the Nomads' own lantern up to their own door. The game said "Nothing happens."
 
 The ending is missing. The game says "Every job on Chronosia is done" while the sky is still cracked. **I'd make mending the sky the reason for the lantern.**
 
 ## How a child would tell it
 
-"Their clocks broke, so it was stuck in the afternoon. I fixed the clocks and stopped an earthquake, and it turned to evening! Then I planned a week for some people in an office and got a laser for my ship."
+"Their clocks broke, so the day got stuck. I fixed the clocks and stopped an earthquake, and it turned to evening! Then I planned a week for some people and got a laser for my ship."
 
-At first they only want the ship part. Six screens in, the Keeper says why the day is stuck. They lose the thread after evening comes, because nobody asks them to mend the sky.
+At first they only want the ship part. Six screens in, the Keeper says what's wrong. They lose the thread after the Council, when nobody asks for anything more.
 
 ## Keep these
 
-- **The seventh quake.** Get it wrong and the ground shakes. Get it right and the day turns.
-- **The runners,** who shout "Now we can all go!"
+- **The seventh quake.** Get it right and the day turns.
 - **The cave lighting up,** and the flood: "It rises to your knees. You wade back."
 - **The Clockmaker's workshop:** an empty chair, and a ticket that says "Time portal. One way."
-- **The report home,** when you fly away: "Could people from Earth live here?" The child decides.
+- **The report home** as you fly away: "Could people from Earth live here?" The child decides.
 
 ![The cave before and after the lantern](page_quest/cave_before_after.jpg)
 
@@ -32,62 +29,66 @@ At first they only want the ship part. Six screens in, the Keeper says why the d
 
 | Where | What happens | How bad |
 |---|---|---|
-| The Nomads | They live on Voltara. But if you haven't finished Voltara, their hatch is shut until step 7 of its 10 steps. Nobody says so. | **Stops them** |
+| The Nomads | Their hatch is shut until step 7 of Voltara's 10 steps. Nobody says so. Children who've finished Voltara are fine. | **Stops some** |
 | The glassmaker | Needs sand from a ring of round cacti. Nobody says that's on Xylophora. | **Stops them** |
-| The sky | The words talk about a crack from the moment you land. None of the 21 outdoor pictures shows it. | Puts them off |
+| The sky | The words talk about a crack as soon as you land. None of the 21 outdoor pictures shows it. | Puts them off |
 | The mountain | The climber never says there's anything at the top. | Puts them off |
-| The trail | It's four flights, with 10 sums each. No box says what's next, as it always does at KIS. | Puts them off |
+| The trail | No box says what's next, as it always does at KIS. | Puts them off |
 
 ## The whole quest
 
 ![Map of the quest](page_quest/quest_map.png)
 
+## The Clock Tower
+
+The right first job. The Keeper needs it, and doing it brings the next trouble: "Start the day, and the seventh quake comes with it." But afterwards the wall still shows times like 7:96. The first thing a child mends should look mended.
+
 ## The lantern: three ways to make it great
 
-Today it ends with an epic card and the secret workshop. In November you also wanted "directions to a particular spot" and "a super level up to a ship part". Those aren't there yet.
+*All three are Proposals. Each adds to the one before.*
 
-Each way builds on the one before.
+Today it ends with an epic card and the secret workshop. In November you also wanted "directions to a particular spot" and "a super level up to a ship part". Those aren't built.
 
-**1. Mend the trail. Small, and first.** The Nomads have a tiny door on Voltara's first screen, hidden behind a round rock. Push the rock and you hear tiny voices. Let them knock when you bring their lantern, and answer the door. Let the glassmaker name Xylophora. Show the next step in a box, as KIS does: who needs you, and where. And let the lantern glow when it's made.
+**1. Mend the trail. Small, and first.** The Nomads have a tiny door on Voltara's first screen, hidden behind a round rock. Let them knock when a child brings their lantern, and answer. Let the glassmaker name Xylophora. Show the next step in a box, like KIS. Make the lantern glow when it's finished.
 
-*Cost: a dozen lines for you to approve, one glow, the box, a little code. Risk: it could spoil Voltara's surprise, so only a hand and a voice should come out.*
+*Cost: about a dozen lines for you to approve, and a little code. Risk: it could spoil Voltara's surprise, so only a hand and a voice come out.*
 
 ![The Nomads' tiny door, with its rock pushed away](page_quest/tiny_door.jpg)
 
-**2. Let it mend the sky. Medium.** You can mend it today: set the Cougar on guard, and the words say the crack "begins to fade". But nobody asks you to, and the picture stays the same. So draw the crack. When evening comes, somebody looks up: the sky is still torn. The workshop shows you what to do, and the crack closes while you watch. Then Sara opens her capsule. Inside is a drawing of a sky with no crack. You look up, and it matches.
+**2. Let it mend the sky. Medium.** Today you can mend it by setting the Cougar on guard. But nobody asks you to, and no picture shows it. So draw the crack, and let somebody point at it when evening comes. The workshop shows you what to do, and the crack closes while you watch. Then Sara opens her capsule. Inside is a drawing of a sky with no crack. You look up, and it matches.
 
-*Cost: one crack over 21 skies, one scene with one picture, about 15 lines. Most of the rest is built. Risk: the portal case can mend the sky too (code), so the two must fit together.*
+*Cost: one crack over 21 skies, one scene, about 15 lines. Risk: the portal case can mend the sky too (code), so the two must fit together.*
 
 ![My sketch of the crack](page_quest/sketch_crack.jpg)
 
-**3. Make it a map. Big, and my favourite.** The child already makes four panes of glass for it. Each pane could hold a piece of the Nomads' old star map. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. It joins two of your November ideas: win a light and go back to old places with it, and send Earth a report from each planet. Those reports are kept for the end of the journey, and that end isn't built yet (code).
+**3. Make it a map. Big, and my favourite.** The child makes four panes of glass for it. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. It joins two of your November ideas: go back to old places with a light, and send Earth a report from each planet. Those reports still wait for an ending (code).
 
-*Cost for each planet: one picture, one find, about five lines. Chronosia's cave is built, and Voltara has a dark tunnel already. Add one planet at a time. The new world at the end is big, and yours.*
+*Cost for each planet: one picture, one find, about five lines. Chronosia's cave is built, and Voltara has a dark tunnel. The new world at the end is big, and yours.*
 
 ![My sketch of the lantern's four panes](page_quest/sketch_panes.png)
 
 ## The mountain
 
-**What's fun:** it shrinks and grows younger as you climb. Each trail ends on a different day in the past. At the top you choose: carry the capsule down sealed, or open it.
+**What's fun:** it shrinks and grows younger as you climb, and each trail ends on a different day in the past. At the top you choose: keep the capsule sealed, or open it.
 
 **What's hard:**
-- Nobody says why to climb. The reason is on a notice far away, at the Council Hall.
-- The numbers are in the hut, so you can't see them while you plan.
+- Nobody says why to climb. The reason is on a notice far away.
+- The numbers are in the hut, not beside your plan.
 - You type three answers at once, and the picture never moves.
 
-**How to make it easier:**
+**Easier, without losing the fun:**
 - **A. Say why, and keep the numbers beside the plan.** *Two or three lines and a small rule.*
 - **B. Ask one question at a time.** *A change to the plan and its help.*
-- **C. Climb it in the picture,** ten minutes at a time. *A new activity to build and test.*
+- **C. Show the climb.** The child plans first, as now. Then the picture plays their plan, and the top sinks as they go. *A new activity to build and test.*
 
-I'd do A now and C later. The maths stays just as big.
+I'd do A now and C later. The maths stays just as big. C is the mechanics page's idea, and it's better than mine was.
 
 ## What I'd do first
 
 1. **The lantern, way 1.** Small. It could spoil Voltara's surprise.
 2. **The mountain, way A.** Small. Plans children have saved must still open.
-3. **Draw the crack, and let somebody point at it.** Medium.
-4. **Make one dark place on one more planet.** Medium.
+3. **The crack, and somebody to point at it.** Medium. It mustn't clash with the portal case.
+4. **One dark place on one more planet.** Medium. It could promise a new home you haven't decided on.
 
 **What would prove me wrong:** a child lands on Voltara with the broken lantern and finds the Nomads alone.
 
@@ -107,12 +108,14 @@ I'd do A now and C later. The maths stays just as big.
 | The portal case | The Council, and the sky: solving it can mend the crack too (code). It isn't on the Mission page. | Opened, not solved |
 | Weigh the sand | The glassmaker, for your lantern | Right: 4 × 90 + 100 = 460 g |
 | Trade for a glow stone | The glassmaker. You can also dig one up free. | Right: 120 fuel + 300 = 420 gems |
-| Flooded passage, gear door | You: it's your way in | Right: 3:35 to 3:55, and 4 turns |
+| Flooded passage, gear door | You: it's your way in. But at a real door, you'd just turn the handle and watch. | Right: 3:35 to 3:55, and 4 turns |
 | Backward Mountain | Sara, but the climber never says so | Right: 30 minutes, 36 m, 9 years. Right for 5,000 made-up children too. |
 | Sleepy tortoise | Nobody. It wonders when it woke up. | Right |
 | Clockwork Cougar | Nobody. Reading a clock doesn't wind one. | Right |
 | Burrow | Nobody. The sum you called "pointless" is still there. | 458 − 144 |
 | Carved stone, hollow tree, nest, arch, sundial, boat, tin box | Nobody, or nearly | (code) |
+
+These numbers come from my made-up cadets. Most jobs give each child their own. [The maths page](https://github.com/christopherfi-dev/galaxy_math_quest/blob/codex/tally-build-07/design/chronosia/PAGE_MATHS.md) goes through every job.
 
 **For the other two threads**
 
