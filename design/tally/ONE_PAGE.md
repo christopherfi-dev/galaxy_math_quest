@@ -104,6 +104,24 @@ Three small differences:
 
 **What they lose:** leaving a rubber duck on a bed for fun. Your idea of 1 January, putting things up in their own ship, would give that back.
 
+### Starting from the person or the thing
+
+**This is a KIS trial. You are still trying it, and children don’t have it.** Leo’s talk offers “Give Leo something”. Pip’s locked cupboard offers “Try something from your Bag”. I played the trial copy, then tried the same on Tally.
+
+| In the trial | On Tally today |
+|---|---|
+| A locked, broken or stuck thing says “Try something from your Bag” | ✅ The same words on Nok’s locker, Mop and the empty plant bed |
+| The button never says which thing | ✅ On those three. ❌ The radio says “Plug in Ravi’s recorder”. Nok’s buttons say “Give her the cocoa” |
+| A person always offers it, once there is something in the Bag | ❌ Nok only offers for the things she needs. With a ruler, a duck and a sock in the Bag, she offers nothing |
+| The Bag opens with its pictures. One touch picks | ❌ A list of word buttons, one for every thing in the Bag. One touch picks |
+| After a wrong thing, they stay there and can try again | ❌ It closes. They have to touch the thing again |
+| A wrong thing at the cupboard: “That didn’t work here.” | Each has its own words: “You hold a ruler over the soil. That will not grow.” I would keep these |
+| The talk stays open after giving | ❌ It closes |
+
+**One thing to know before you choose it for Tally:** in December you decided that the named buttons stay where the story already asked for the thing: the recorder, the crew’s cards, the first-aid kit and Nok’s gifts. The trial’s rule would change that.
+
+It doesn’t replace the Bag job in part 5. In the trial, starting from the Bag still works too.
+
 ## 4. The menu
 
 ![The bar at KIS, on Tally and in the ship](pictures/bars.jpg)
@@ -160,7 +178,7 @@ As far as I can see, only number 1 touches saved games.
 
 - **THE LOST SIGNAL and LEADS.** KIS has a next job. Tally has a mystery.
 - **So many things to take, and Nok’s answers.** You said, “you want to take everything”.
-- **“Try something from your Bag”** on Mop, the plant bed and Nok’s locker. You chose it in December. It shows that something is wrong and doesn’t say what helps.
+- **“Try something from your Bag”** on Mop, the plant bed and Nok’s locker. You chose it in December. If you keep the KIS trial, KIS will have it too.
 - **Locked doors that explain themselves.** At KIS, Sal is there to ask. On Tally nobody is.
 
 **What could prove me wrong:** watch one child who knows KIS carry the recorder to the radio. If they just tap the radio and never open the Bag, the Bag matters less than I think. Then number 6 should come first.
