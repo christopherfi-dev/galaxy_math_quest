@@ -37,6 +37,19 @@ The goal is 600 more happy than unhappy, so leaving nobody unhappy isn't enough.
 
 **The end:** after the choice about the Nomads, the game asks for one day that meets both goals, with no new reason in the story. The hint says a child may fly on only once that day's plan is made, or after three more days.
 
+## What a child did, 2 January 2027
+
+> “[A child] is not impressed with what it looked like. The aliens. Even like it all just seems like code right? We did not have Gemini designed any of it?”
+
+> “The aliens are just these three round oval of different colors”
+
+The child left Voltara and flew back to KIS Station. Whether the typing played a part isn't known. It starts right after the Council Hall, where the three aliens are.
+
+- **Marc is right.** Gemini painted the planet seen from space, and the child's astronaut. On the ground, the places, the animals and the people are all drawn by code. That includes Lumi, the main character.
+- **Painted:** KIS, Tally, Chronosia, Tamber. **Drawn by code:** Voltara, Xylophora, Brindaro and the 20 small worlds.
+- He had said it before, on 1 December 2026: “Any aliens in the different images just look not good now that I've seen the new Stardust station.”
+- **Proposal:** paint first what every child meets first, and what none of the options below changes: the Landing Meadow, the river, the plaza, the Council Hall, the fish, the butterfly and the three councillors. The streets wait until A or B is chosen, so nothing is painted twice.
+
 ## Where it came from
 
 Marc's 2023 task began with the choosing. Children got 1,650 as blocks and planned the city in three rounds: “Make a Plan”, “Do the Plan”, “What If Something Changes?”. It ended with a question: “Is you city a great place to live by the end of the task?” ([the 2023 pages](../../reference/gmq-site-2023/notes/numerix_databa.md), 3.2 and 3.3)
