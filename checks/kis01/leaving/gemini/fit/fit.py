@@ -98,6 +98,11 @@ def job(n):
         if n == 'voltara':      # only the lights of the city, on black. The game adds them on top when the child has helped the city
             S = D * 2; R = S / 2 - 4; i, j = np.meshgrid(np.arange(S), np.arange(S)); x, y = (i - S / 2 + .5) / R, (j - S / 2 + .5) / R; q = x * x + y * y; c = look(citylights(a), x, y, np.sqrt(np.clip(1 - q, 0, 1)), t, l) * (q < .97)[..., None]
             put(Image.fromarray(np.clip(c, 0, 255).astype('uint8')).resize((D, D), Image.LANCZOS), 'voltara_city')
+            # for the film of the landing: the half that faces the child, laid out flat, to wrap round a real ball. The land, and over it the rainbow clouds, so that the ship can dive through them
+            def flat(N): i, j = np.meshgrid(*[(np.arange(N) + .5) / N * np.pi - np.pi / 2] * 2); return np.cos(j) * np.sin(i), np.sin(j), np.cos(j) * np.cos(i)
+            x, y, z = flat(1360); Image.fromarray(np.clip(look(a, x, y, z, t, 0), 0, 255).astype('uint8')).save(OUT / 'voltara_land.webp', quality=84, method=6)
+            x, y, z = flat(560); f = rainbow(townmap(a), t, 0); none, full = [f(np.full(x.shape + (3,), v), x, y, z) for v in (0., 255.)]; al = np.clip(1 - (full - none).mean(-1) / 255, 0, 1)
+            Image.fromarray(np.dstack([np.clip(none / np.maximum(al, .01)[..., None], 0, 255), al * 255]).astype('uint8'), 'RGBA').save(OUT / 'voltara_sky.webp', quality=76, method=6, alpha_quality=70)
 if __name__ == '__main__':
     from multiprocessing import Pool
     with Pool(4) as p: p.map(job, sys.argv[1:] or ['tally', 'four', *MAP, 'beacon'], 1)

@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [The landing on the painted Voltara](../leaving/trip/README.md) · Private copy only, for Marc to play. Asked “Shall I put the painted Voltara into the landing film?”, he said “Yes”, and then, about the wormholes: “That was well done. Do this just as well?” The film of the first landing starts with the painted planet in its golden galaxy, as a real ball. The ship dives over the woods, and the city's windows go out one by one. From the clouds down it is the old film. The old drawn planet is in git, at `55be9c26`.
+
 2 January 2027 · [The painted space pictures, and a Tally Station that lights up](../leaving/gemini/README.md#in-the-private-copy) · Private copy only, for Marc to play. He saw the pictures, the plan and Tally's old and new words, and said: “Yea. Do your update”. Tally Station stays dark until the child brings the power back. Then its windows shine in space and in the ship's window, and the words say so. The pictures before are at `2a277519`.
 
 2 January 2027 · [The ten space pictures at game size](../leaving/gemini/README.md#shown-at-game-size-2-january) · Shown to Marc in private, waiting for his yes. He said: “Show me how they look at actual game size, starting with Tally, Brindaro and Xylophora. Keep everything private until I've approved it.” No game changes.

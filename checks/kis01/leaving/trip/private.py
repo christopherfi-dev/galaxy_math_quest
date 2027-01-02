@@ -1,6 +1,6 @@
 """Marc's private copy of the trips.    python3 -B private.py BUILD OUT      (BUILD: see "How to make it" in README.md)
 
-The same page as ../private, with three starts and its own saves, so it never mixes with anyone's game or with the older private copy.
+The same page as ../private, with four starts and its own saves, so it never mixes with anyone's game or with the older private copy.
 The class log-in is taken out, so this copy can't reach the class server.
 """
 from pathlib import Path
@@ -23,13 +23,15 @@ page = swap((OLD / "index.html").read_text(encoding="utf8"), [
     ("Lift off in a finished ship, choose any galaxy, land on a world and fly home.", "Fly from KIS Station through a wormhole to any galaxy. In each one, only what is safe lights up."),
     ("<h1>Where will you fly?</h1>", "<h1>Fly to any galaxy</h1>"),
     (" [1,'Lift off','Your ship is finished. Go to Launch Bay and tap the star on the flight desk.'],\n [2,'Already in space','You left KIS before the change. Now you can fly anywhere.']",
-     " [2,'In space, beside KIS','Start here. Tap any galaxy. Tally Station is still dark.'],\n [3,'After you helped','Tally Station has its power back, and Voltara’s city has light. Look at them from space.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']"),
-    ("repeat(2,minmax(0,1fr));gap:16px;width:min(760px,100%)", "repeat(3,minmax(0,1fr));gap:16px;width:min(1080px,100%)"),
+     " [4,'Landing on Voltara','You are in Galaxy Numerix. Tap Voltara and watch.'],\n [2,'In space, beside KIS','Tap any galaxy. Tally Station is still dark.'],\n [3,'After you helped','Tally Station has its power back, and Voltara’s city has light. Look at them from space.'],\n [1,'Inside KIS','Your ship is finished. Go to Launch Bay and lift off.']"),
+    ("overflow:auto;display:grid;align-content:center;", "overflow:auto;display:grid;align-content:safe center;"),      # four starts are taller than a phone, and the top one must stay in reach
     # The game keeps a second copy of the save for the open tab. "Start this again" has to clear that one too, or the old game comes back.
     ("if(fresh)for(const k of saved(n))store.removeItem(k);",
      "if(fresh){for(const k of saved(n))store.removeItem(k);try{for(const k of Object.keys(sessionStorage))if(k.startsWith(pre(n)))sessionStorage.removeItem(k)}catch{}}")])
 make = swap((OLD / "make.py").read_text(encoding="utf8"), [
-    ("HERE = Path(__file__).resolve().parent", f"HERE = Path({str(OLD)!r})"), ("kis-leaving", "kis-trip"), ("([1-2])", "([1-3])"),
+    ("HERE = Path(__file__).resolve().parent", f"HERE = Path({str(OLD)!r})"), ("kis-leaving", "kis-trip"), ("([1-2])", "([1-4])"),
+    # Start 4 is start 2, already inside Galaxy Numerix and with the call for help answered. The ship has never landed on Voltara, so the whole film plays
+    ('["8"]\n', '["8"]\nSAVE = "gmq-rehearsal-kis-fg-01-station-sketch-v6"\nstarts["4"] = {**starts["2"], SAVE: json.dumps({**json.loads(starts["2"][SAVE]), "at": "numerix", "sos": 1}, ensure_ascii=False)}\n'),
     # The screen is as sharp as in the real game. The paintings here come in the smaller size, so a large one that is asked for gets the small one
     ("Object.defineProperty(window,'devicePixelRatio',{get:()=>1});\n", ""),
     (r".replace(/\\.\\w+$/,'.webp')]||all)", r".replace('_2360','_1180').replace(/\\.\\w+$/,'.webp')]||all)"),

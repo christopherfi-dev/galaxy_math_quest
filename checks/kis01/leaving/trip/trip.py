@@ -1,16 +1,19 @@
-"""The trips from KIS to every galaxy, for Marc to try: each through its own wormhole, with only the safe planets lit.
+"""The trips from KIS to every galaxy: each through its own wormhole, with only the safe planets lit.
+
+In the children's version since 2 January 2027, with Marc's yes. ../../revision/trips.py puts it in every build.
 
     python3 -B trip.py OUT                      (from the children's version, CHILDREN below)
     python3 -B trip.py OUT --flight a.html --station b.html
 
 It takes the children's version of the game out of git, changes the flight, and lets a child go inside the ship while flying. The rest of KIS stays as it is:
 aboard.js sleeps there until the save says the ship is in space. OUT gets Station.html and flight.html.
-Nothing here is on the children's link, and the older work in ../space.js isn't in it. Marc's eight rules are in this folder's README.
+The older work in ../space.js isn't in it. Marc's eight rules are in ../README.md.
 """
 from pathlib import Path
-import base64, json, subprocess, sys
+import base64, importlib.util, json, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
+_film = importlib.util.spec_from_file_location("film", HERE / "film.py"); film = importlib.util.module_from_spec(_film); _film.loader.exec_module(film)      # by its path: trips.py takes this file by its path too
 CHILDREN = "d381a0a8"      # codex/tally-build-07: what the children play since 1 January 2027, with the new full-screen Tally Station
 OLD_ART = ["ship", "mate"] + [f"rock{i}" for i in range(5)]      # the planets, Tally Station and the beacon are in art/, painted by Gemini
 
@@ -146,6 +149,7 @@ def fly(html):
 
     # The film of the landing on Voltara began with the old drawn rocket fading out of the old close view. That view is gone, so it isn't there
     patch("al = first ? 1 - ss(0, .5, T) : 1 - ss(1.7, 2.1, T)", "al = first ? 0 : 1 - ss(1.7, 2.1, T)")
+    html = film.paint(html)
 
     # The children's game shuts the unfinished world Orrindell itself. Its words for Zephyron were "It is not built yet". Here, typing says what a tap on Zephyron says
     patch("  if (S.at === 'geometrica' && !SP.to && (tk.includes('land') || tk.includes('zephyron'))) return out('One planet waits here: Zephyron. It is not built yet.');\n",

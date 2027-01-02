@@ -69,7 +69,7 @@ Together they weigh about 740 KB. The ones before weighed about 310 KB.
 4. Tally Station is lit or dark by whether the child has restored the power. Marc said yes to its new words: [old and new](../trip/README.md#words-that-are-new).
 5. The ship's window pictures were taken again from the real flight, with a second one each for Tally Station and Voltara.
 
-**Found, not changed:** the short film of landing on Voltara still shows the old striped planet and the old beacon. After the painted one, that looks like another planet.
+**The film of landing on Voltara** showed the old striped planet and the old beacon. Since 2 January it starts with the painted ones, in Marc's private copy only: [how](../trip/README.md). For that, `fit.py voltara` also lays the half of Voltara that we see out flat: the land, and the rainbow clouds over it.
 
 ## Checked
 

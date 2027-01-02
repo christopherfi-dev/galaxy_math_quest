@@ -1,6 +1,8 @@
 # The trips: KIS Station to every galaxy
 
-A private copy for Marc to play. It is **not** in the children's game.
+**In the children's game since 2 January 2027**, with Marc's yes. [trips.py](../../revision/trips.py) puts it in every build.
+
+The Conductor repaired two things on the way in, both on an iPad held sideways. A card that was open when the game was closed came back in space with its OK under the ship's menu, so the child was stuck. And after landing, the words under the picture were squeezed into a thin strip (`tripwide` in `trip.js`).
 
 **Metrica came first.** Marc named that job on 31 December 2026 and said yes to the plan: a new space map, one wormhole, and Metrica with its four safe planets lit and a few dark ones.
 
@@ -11,6 +13,8 @@ A private copy for Marc to play. It is **not** in the children's game.
 **Then Orrindell.** Codex played `53d4cfb6`, typed “land on Zephyron” and landed on Orrindell, an unfinished test world made by AI. Marc: “Orindell shouldn't be a place we can visit right now.” The Conductor shut every way in, in the children's game too: `flight.py` on `codex/tally-build-07`. A game saved on Orrindell opens in space, in the same galaxy, with everything kept.
 
 **Then the painted pictures.** On 2 January Marc saw Gemini's pictures at game size, with the plan and Tally's old and new words, and answered: “Yea. Do your update”. They are in his private copy. Nothing on the children's link changed.
+
+**Then the landing on Voltara.** The film of the first landing still showed an old striped planet and the old beacon. Asked “Shall I put the painted Voltara into the landing film?”, Marc answered “Yes”, and then, about the wormholes: “That was well done. Do this just as well?” So it became more than a new picture in the old film. It is in his private copy. **The children's link doesn't have it yet.** It waits for him to play it.
 
 His eight rules for this thread are in [the page above](../README.md) on the main development branch. Read them before the next job.
 
@@ -27,6 +31,8 @@ KIS is in the middle with five galaxies round it. Tap any of them and fly: no su
 | Patternox | none: its wormhole is broken and stays shut | nothing yet |
 
 Gemini painted the planets, Tally Station and the trade beacon from [Marc's ten prompts](../gemini/README.md). **What a child does shows from space.** Tally Station is dark until the child brings the power back. Then its windows shine, and the words say so. Voltara's city is dark until the child has turned some lights on. The big window inside the ship shows the same.
+
+**The film of the first landing** starts with what the child just tapped: the painted Voltara in its golden galaxy, with the trade beacon. The planet is a real ball with the painting wrapped round it. The ship comes closer and the city's lights twinkle. Then the houses rise, the ship dives over the big river and the glowing woods, and the windows go out one by one, as in the old film. The windows a child has lit stay lit. From the clouds down to the meadow everything is as before, and so are the length, Skip, the words and the two-second film of later landings.
 
 Zephyron's picture follows Marc's 2023 page: fields of singing grass, and a drink that changes from mango to blueberry. Classmates' ships are inside the galaxies too, so a child can still ask for a battle there. The asteroid belt is still on the map, for those who want it.
 
@@ -67,20 +73,22 @@ On 1 January he typed: "I agreed to this 'One example is the asteroid belt, whic
 | Grown-ups' page | Fly to Galaxy Numerix and land on Voltara. | Choose any galaxy to fly to. |
 | Grown-ups' page, the belt | On, every flight to a galaxy passes through 10 quick questions in 2 minutes, at the level the cadet is ready for (to Galaxy Numerix, adding within 20 at most). The way home to the station is always clear. Off, on this iPad only: flights skip the belt. | On, it is a place on the space map: 10 quick questions in 2 minutes, at the level the cadet is ready for. Nobody has to fly through it. Off, on this iPad only: it isn’t on the map. |
 
-KIS has its own new words for this, written by the Conductor: `checks/kis01/revision/freeflight.py` on `codex/tally-build-07`. Marc's private copy has them.
+KIS has its own new words for this, written by the Conductor: `checks/kis01/revision/freeflight.py` on `codex/tally-build-07`. The children have them too, since 2 January 2027.
 
 ## How to make it
 
-    python3 -B build.py --next trips --out BUILD      in checks/kis01/revision, in a copy of codex/tally-build-07 that has this branch's leaving/trip and leaving/art
+    python3 -B build.py --out BUILD                   in checks/kis01/revision on codex/tally-build-07. The trips are always in it
     python3 -B private.py BUILD OUT                   here: Marc's private page, with its own saves and no class log-in
     node window.js BUILD                              here, only when a galaxy or its pictures change: what the ship's window shows. Then build again
     python3 ../gemini/fit/fit.py                      only when a Gemini picture changes
 
-There is one game: the Conductor's. The private copy of 2 January was built on `93b592f8`, so it has Tally's three puzzle repairs too. `private.py` takes the class log-in out, so that copy can't reach the class server, and stops if it can't find it. If the game changed in a place the trip joins, the builder stops there and shows it. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `ktLit` says what the child has lit up.
+There is one game: the Conductor's. The private copy with the new landing was built on `55be9c26`, the newest on 2 January. `private.py` takes the class log-in out, so that copy can't reach the class server, and stops if it can't find it. If the game changed in a place the trip joins, the builder stops there and shows it. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `ktLit` says what the child has lit up.
+
+The film of the landing is in `film.js`, in five parts, and `film.py` puts each part where the old one was. `trip.py` calls it. Its planet needs two flat pictures, made by `../gemini/fit/fit.py voltara`: `voltara_land`, and `voltara_sky` for the rainbow clouds over it. They go to the graphics chip when the film starts and are taken away when it ends. If they haven't loaded yet, the ship lands without the film.
 
 The pictures in `art/`: `bake.js` cuts the galaxies and KIS from the Gemini paintings of 30 December. `../gemini/fit/fit.py` makes the planets, Tally Station and the beacon. The ship, the classmates' ship and the rocks come from `../art`. The pictures before Gemini's are in git, at `2a277519`.
 
-The private page has three starts: beside KIS, after the child helped Tally and Voltara, and inside KIS. They are a test cadet's games (`../private/starts.json`). The second one was made by calling the game's own steps with right answers: the visitors' book, the shuttle's log, the warmth chart, the dial, the lever, and Voltara's first energy plan. `trip.py` can still put the trip into one older version by itself.
+The private page has four starts: inside Numerix just before the first landing on Voltara, beside KIS, after the child helped Tally and Voltara, and inside KIS. The whole film plays only on a first landing, so “Start this again” shows it again. They are a test cadet's games (`../private/starts.json`). The third one was made by calling the game's own steps with right answers: the visitors' book, the shuttle's log, the warmth chart, the dial, the lever, and Voltara's first energy plan. `trip.py` can still put the trip into one older version by itself.
 
 `things.js` asks KIS for the name, the one line and the picture of everything a child can carry, and writes `things.json` for the ship's Bag. Run it again when KIS gets new things: `node things.js NEW/Station.html`.
 
@@ -106,6 +114,8 @@ Also a child who never met Tess: going inside gives no key and starts nothing, a
 
 **With the painted pictures,** 2 January, on the private page itself, by touch: Databa and Numerix before and after the power and the lights are back, and inside the ship, on an iPad both ways up and a phone. Metrica on the upright iPad. Every galaxy in the ship's window. The scan passing over, and the landing on Voltara. Docking at Tally Station and leaving again, landing on Chronosia, and the power coming back and leaving in one go, with the game's own steps. A game left inside the ship in the older private copy carries on: the seat, Fly, and the same galaxy. The Conductor's class check with the trips switched on holds in all eight steps. With the processor slowed six times, space is drawn as fast as with the old pictures. No errors, and no page tried to reach the class server.
 
+**The film of the landing,** 2 January, on the private page itself, by touch: the whole film on an iPad held sideways and on a phone, with the city dark and with some lights on. Skip on an upright iPad. A second landing. “Start this again”. A landing before the pictures had loaded. One picture takes no longer to draw than in the old film: in the dive 336 to 399 thousandths of a second against 419 to 473, and from the clouds down the same. That was on a computer without a graphics chip, so only the comparison counts. Getting ready takes 0.08 seconds longer than before. From the clouds down the picture is the same as before, apart from tiny differences at the edges. No errors, and no page tried to reach the class server. Not checked: a real iPad, and children.
+
 **On the children's newest game:** one look at the end, on an iPad both ways up and a phone. From Launch Bay into space, the distress signal, the new Tally Station, out again by the ship, first time inside the ship, the pilot's seat, Fly, and home to Jo. Two games saved in the earlier private copy: one left at the old Tally Station, one closed inside the ship. Cards, rooms, people, the Bag and the ship stayed the same. All 47 new pictures load. On a full iPad both save lines show, nothing is lost, and the next try works.
 
 ## One game again
@@ -114,10 +124,10 @@ Codex, 1 January 2027: this copy was built on the older game, and the children h
 
 1. **Done:** this copy stands on the children's newest game, `d381a0a8`. “Yes”. While it was being built, the class log-in went on their link (`2d4fd2a9`). The trip builds on that version too, without a clash. The log-in is left out of the private copy, which must never reach the class server.
 2. **Done by the Conductor,** 1 January: the trip is in the main build as a switch, off for the children (`40fcce30`). There is one game now, and a clash shows at once.
-3. **Done by the Conductor,** and again with the painted pictures on 2 January: the class log-in with the trips switched on. `node checks/kis01/revision/classlogin_try.js trips`, against a made-up class.
-4. After Marc's yes it goes on for the children.
+3. **Done by the Conductor,** and again with the painted pictures on 2 January: the class log-in with the trips switched on. `node checks/kis01/revision/classlogin_try.js`, against a made-up class.
+4. **Done by the Conductor,** 2 January 2027, after Marc's yes: it is on for the children. The switch is gone.
 
-The private copy now stands on the Conductor's version, with the log-in taken out. Steps 1 to 3 are done. Step 4 waits for Marc.
+The private copy now stands on the Conductor's version, with the log-in taken out. Start the next job from `codex/tally-build-07`, which has the two repairs named at the top.
 
 ## The ship's menu
 
@@ -214,11 +224,10 @@ Nothing of it is built. Marc: “Or should it be like a scan and then choose to 
 - The suit a child picks in the ship's locker may not show on the planets.
 - The ship's name is a little too long for its plate in the cockpit. Inside the ship, Practice under My cards only says how to fly again.
 - **Important, says Codex:** in space the ship is always cream and orange, also when the child painted it green or purple inside. Code can probably do this without a new picture. That isn't tried yet.
-- The space pictures: [ten are ready to order from Gemini](../gemini/README.md), Tally Station, Brindaro and Xylophora first. Fitting them is a job of its own, and the cockpit window pictures are taken again after it. Codex: a turning planet needs its own test on the older iPad, because the November test showed a flat scene. Try one planet first.
+- From Codex: a turning planet needs its own test on the older iPad, because the November test showed a flat scene. Try one planet first.
 - Ossaline, another unfinished world, still opens when someone types “teacher ossaline”.
 - An idea, shown to Marc and not built: a second tap on Zephyron could find the Levitiger, the floating cat on his 2023 page.
 - From Codex's review, for later: the dark planets are the same four kinds in every galaxy. Each galaxy could have its own strange reasons.
-- After a child has mended Tally Station's power, the words in space still say it is dark and quiet. The lit picture (S1) needs new words with it. Marc sees them first.
-- In the children's game, Voltara's city lights show from space even while the city is dark.
+- On a first landing the card says “Tap the picture to skip.” But the card lies over the whole screen, so a tap on the picture does nothing until the child has tapped OK. It was already so in the old film. Found on 2 January.
 - At Voltara, the Actions list still calls the belt “belt practice”.
-- The belt still shows the old drawn rocket, not the child's painted ship. The film of landing on Voltara shows the old trade beacon.
+- The belt still shows the old drawn rocket, not the child's painted ship.
