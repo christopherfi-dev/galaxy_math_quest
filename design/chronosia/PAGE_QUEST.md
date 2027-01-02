@@ -1,107 +1,137 @@
 # Chronosia: the quest
 
-*For Marc, 2 January 2027. I played the children's version with a made-up cadet, on an iPad held sideways. I changed nothing in the game.*
-*First version. I haven't played the mountain yet. I'm doing that next.*
-
-I saw everything here while playing, unless it says **(code)**. That means I only read it in the code.
+*For Marc, 2 January 2027. I played all six jobs, the mountain and the lantern trail with made-up cadets. I changed nothing. **(code)** means I only read it.*
 
 ## The answer first
 
-Chronosia is worth playing. The day is stuck, the child mends it, and the sky really turns to evening.
+Chronosia is worth it. The day is stuck, you mend it, and the sky turns to evening. It belongs to the game too: you come for a ship part, and you leave with one.
 
-The lantern is built all the way from start to end, and it ends well. But **a new child can't follow it today**. It breaks in two places on Voltara, because nobody says where to go. Mend those first. That takes about ten new lines and no new pictures. Then make it big.
+The lantern works from start to end. But **a new child can't follow it today.** They get stuck twice on Voltara, because nobody says where to go. About a dozen short lines would mend that.
 
-## What to keep
+The ending is missing. The game says "Every job on Chronosia is done" while the sky is still cracked. **I'd make mending the sky the reason for the lantern.**
 
-- **The seventh quake.** It's the best job here. A wrong time lets the ground shake, and the Watcher winds time back. The right time turns the day.
-- **The runners in Tower Square.** When the bell rings they shout "Now we can all go!" and run home.
-- **The black cave lighting up.** It's the best moment of the lantern.
-- **The flooded passage.** Go too early and "It rises to your knees. You wade back."
-- **Weighing the sand.** Too little, and "The glass runs out before the last pane is whole."
-- **The Clockmaker's Workshop.** An empty chair, a ticket that says "Time portal. One way.", and a space on the wall for one more maker's mark.
+## How a child would tell it
+
+"Their clocks broke, so it was stuck in the afternoon. I fixed the clocks and stopped an earthquake, and it turned to evening! Then I planned a week for some people in an office and got a laser for my ship."
+
+At first they only want the ship part. Six screens later, the Keeper says why the day is stuck. They lose the thread after evening comes, because nobody asks them to mend the sky.
+
+## Keep these
+
+- **The seventh quake.** Get it wrong and the ground shakes. Get it right and the day turns.
+- **The runners,** who shout "Now we can all go!"
+- **The cave lighting up,** and the flood: "It rises to your knees. You wade back."
+- **The Clockmaker's workshop:** an empty chair, and a ticket that says "Time portal. One way."
 
 ![The cave before and after the lantern](page_quest/cave_before_after.jpg)
 
-## What a child trips over
+## What trips a child
 
 | Where | What happens | How bad |
 |---|---|---|
-| Voltara | The Keeper says the Nomads live here. But their hatch stays shut until step 7 of Voltara's own 10 steps. Nobody says so. | **Stops them** |
-| The glassmaker | The glassmaker says "The softest sand lies where round cacti stand in a ring." That's on Xylophora. Nobody names the planet. | **Stops them** |
-| Flying | The lantern needs four trips between galaxies. Each one is 10 sums, so 40 sums. | Puts them off |
-| Mission page | It lists six jobs. The lantern isn't one of them. | Puts them off |
-| Xylophora | The first dig gives a card, so it feels finished. The sand only comes on the second dig. | Puts them off |
-| The lantern is made | "The lantern blazes." The picture doesn't change. | Small, but it's the big moment |
-| The Long Spring | It's the best thing in the workshop. It "fits an engine core". Nothing in the game uses it. | Small today |
+| Voltara | The Nomads live here, but their hatch opens only after step 7 of Voltara's own 10 steps. Nobody says so. | **Stops them** |
+| The glassmaker | Needs sand from a ring of round cacti. Nobody says that's on Xylophora. | **Stops them** |
+| The sky | People talk about a crack. It isn't in any of the 21 outdoor pictures. | Puts them off |
+| The mountain | The climber never says there's anything at the top. | Puts them off |
+| The trail | Four flights with 10 sums each. And the lantern isn't on the Mission page. | Puts them off |
 
 ## The whole quest
 
 ![Map of the quest](page_quest/quest_map.png)
 
-## The three jobs
+## The lantern: three ways to make it great
 
-**Clock Tower.** Keep it. I read five wrong clocks, and a clock that says 7:96 really means 8:36. It has a reason, and the gears behind a wrong clock stay still, so a child can see which one to try again.
+Today it ends with an epic card and the secret workshop. In November you also wanted "directions to a particular spot" and "a super level up to a ship part". Those aren't there yet.
 
-**Backward Mountain.** I haven't played it yet, so this is from the code. The child meets a mountain top that sinks while they climb. What makes it hard is hunting: the facts are in three places, and one of them is far away in the Council Hall. Then there are three answers to type, and a wrong sheet doesn't say which one is wrong. I'll play it and say more in the next version.
+Each way builds on the one before.
 
-**Lantern and black cave.** See below.
+**1. Mend the trail. Small, and first.** The Nomads have a tiny door beside your ship. It stays locked, even when you bring their lantern. Let them answer it. Let the glassmaker name Xylophora. Show the lantern on the Mission page, and let it glow when it's made.
 
-## The lantern: can a child follow it?
+*Cost: a dozen lines for you to approve, one glow, a little code. Risk: it could spoil Voltara's surprise, so only a hand and a voice should come out.*
 
-**On Chronosia, yes.** The broken lantern lies by the cave door, and the Keeper says who made it.
+![The Nomads' tiny door, beside your ship](page_quest/tiny_door.jpg)
 
-**On Voltara, no.** The Nomads have a tiny door right beside your ship. Push the rock and you find it. But it's "locked from the inside", even when you hold their lantern. That door is the cheapest way to mend the trail.
+**2. Let it mend the sky. Medium.** Draw the crack. When evening comes, somebody looks up: the sky is still torn. In the workshop you learn to set the Cougar on guard, and the crack closes while you watch. Then Sara opens her capsule. Inside is a drawing of a sky with no crack. You look up, and it matches.
 
-![The Nomads' tiny door, beside the ship](page_quest/tiny_door.jpg)
+*Cost: one crack over 21 skies, one scene with one picture, about 15 lines. Most of the rest is built. Risk: the portal case can mend the sky too (code), so the two must fit together.*
 
-**After that, mostly yes,** once somebody says "Xylophora".
+![My sketch of the crack](page_quest/sketch_crack.jpg)
 
-Nobody has tested the whole road before. The old test jumps straight into the Nomads' home, so it never met the shut hatch.
+**3. Make it a map. Big, and my favourite.** The child already makes four panes of glass for it. Each pane could hold a piece of the Nomads' old star map. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. It's your November idea: win a light, then go back to old places with it.
 
-## Three ways to make it great
+*Cost for each planet: one picture, one find, about five lines. Chronosia's cave is built, and Voltara has a dark tunnel already. Add one planet at a time. The new world at the end is big, and yours.*
 
-**1. Mend the trail. I'd do this first.**
-The Nomads open the tiny door when they see the lantern. The glassmaker names Xylophora. The Mission page shows the lantern and the next step. The lantern really glows when it's made.
-*Cost: about ten new lines for you to approve, a few small rules in code, no new pictures. Risk: the tiny door could give away Voltara's surprise. So perhaps only a hand and a voice come out.*
+![My sketch of the lantern's four panes](page_quest/sketch_panes.png)
 
-**2. One lantern, a dark place on every planet. My favourite.**
-This is your own idea from November: a light that sends children back to old places. Each planet gets one dark place. Each one holds a piece of the Clockmaker's story.
-*Cost: for each planet, one dark picture and one lit picture from Gemini, one find, and about five lines. You can add one planet at a time. Risk: low. Each one is optional.*
+## The mountain
 
-**3. The Clockmaker's road to a new home.**
-The workshop already has the two things this needs. The Long Spring is "for an engine core". And there's an empty space on the wall after the last maker's mark. The pieces from way 2 could show a road to the new home. The spring could carry the ship there, and the last mark could be the child's own.
-*Cost: big. A new ending, new pictures, new maths and many lines. It also touches your rule that nobody explains where the Clockmaker went, so only you can choose it.*
+**What's fun:** it shrinks and grows younger as you climb. Each trail ends on a different day in the past. At the top you choose: carry the capsule down sealed, or open it.
 
-They build on each other: 1, then 2, then 3.
+**What's hard:**
+- Nobody says why to climb. The reason is on a notice far away, at the Council Hall.
+- The numbers are in the hut, so you can't see them while you plan.
+- You type three answers at once, and the picture never moves.
 
-## The ending
+**How to make it easier:**
+- **A. Say why, and keep the numbers beside the plan.** *Two or three lines and a small rule.*
+- **B. Ask one question at a time.** *A change to the plan and its help.*
+- **C. Climb it in the picture,** ten minutes at a time. *A new activity to build and test.*
 
-The main road ends well: the sky turns to evening, the runners go home, and the ship gets a Laser Sight. After that the Hint says "All is done here." Nothing points to the cave, the mountain or the crack in the sky. So there are reasons to come back, but nobody mentions them.
+I'd do A now and C later. The maths stays just as big.
 
-![Tower Square, stuck day and evening](page_quest/square_day_evening.jpg)
+## What I'd do first
 
-## Does it belong to this game?
+1. **The lantern, way 1.** Small. It could spoil Voltara's surprise.
+2. **The mountain, way A.** Small. Plans children have saved must still open.
+3. **Draw the crack, and let somebody point at it.** Medium.
+4. **Make one dark place on one more planet.** Medium.
 
-Yes, through the ship: you come for a part and leave with one. The link to finding a new home is missing. Way 3 would make it.
+**What would prove me wrong:** a child lands on Voltara with the broken lantern and finds the Nomads alone.
 
-## What to do first
+## Two questions for you
 
-1. **Mend the lantern trail** (way 1). Small. It could break Voltara's surprise, and it touches saves lightly.
-2. **Gather the mountain's facts in one place.** Small to medium. Play it first.
-3. **After the Council, let someone point to what's left.** Two or three lines.
-4. **Try one dark place on one other planet** (way 2). Medium.
+1. May the Nomads answer their tiny door as soon as a child brings the lantern? *I'd say yes: a hand and a voice only.*
+2. Should the lantern one day show the way to the new home? *I'd say yes, one planet at a time.*
 
-## Questions for Marc
+<details>
+<summary><b>The small print: every job, who needs it, and what I skipped</b> (tap to open)</summary>
 
-1. May the Nomads answer their tiny door when a child brings the lantern, before Voltara's own quest is done? *I'd say yes, but only a hand and a voice.*
-2. Should the lantern lead to the new home one day? *I'd say yes, but start with ways 1 and 2.*
+| Job | Who needs it? | The numbers |
+|---|---|---|
+| Fix the clocks | The Keeper, or the day can't turn | Right: 7:96 is 8:36 |
+| The seventh quake | Everyone | Right: 5:34 to 6:09 |
+| Who goes where, and who must miss | The Council | Right |
+| The portal case | The Council, and the sky. It isn't on the Mission page. | Opened, not solved |
+| Weigh the sand | The glassmaker, for your lantern | Right: 4 × 90 + 100 = 460 g |
+| Trade for a glow stone | The glassmaker. You can also dig one up free. | Right: 120 fuel + 300 = 420 gems |
+| Flooded passage, gear door | You: it's your way in | Right: 3:35 to 3:55, and 4 turns |
+| Backward Mountain | Sara, but the climber never says so | Right: 30 minutes, 36 m, 9 years. Right for 5,000 made-up children too. |
+| Sleepy tortoise | Nobody. It wonders when it woke up. | Right |
+| Clockwork Cougar | Nobody. Reading a clock doesn't wind one. | Right |
+| Burrow | Nobody. The sum you called "pointless" is still there. | 458 − 144 |
+| Carved stone, hollow tree, nest, arch, sundial, boat, tin box | Nobody, or nearly | (code) |
 
-## For the others
+**For the other two threads**
 
-- **Mechanics:** a first tap on a person only describes them. Talking is a second button.
-- **Looks:** the cadet is bright in the black cave, while the words say you can't see your own feet.
+- **Mechanics:** the first tap on a person only describes them. Talking is a second button.
+- **Looks:** on a phone, the signs show arrows but no names. And in the black cave the cadet is bright, while the words say you can't see your own feet.
 
-## What I skipped
+**Small things I noticed**
 
-- I gave my second cadet the broken lantern and Voltara's first seven steps, to save time. A child would have to play those.
-- I haven't played it on a phone or upright yet.
+- "Timekeeper Cadet", the big finish, comes with whichever job you do last. Mine came while I read a clock on the Cougar.
+- The workshop's best prize, the Long Spring, "fits an engine core". Nothing uses it. Making it a Level 3 Engine Core would be a new battle rule, so that's yours.
+- Carry the capsule down sealed, and Sara says "We open it at the Unveiling." It never happens, so a careful child never sees inside. Way 2 mends that.
+- The Council's notice still says "Nobody has brought it down" after you have.
+- If you find the lantern first, the Keeper talks about that first. The stuck day waits for a second talk.
+- On Xylophora the first dig gives a card, so it feels finished. The sand comes on the second dig.
+- The old lantern test jumps straight into the Nomads' home, so it never met the shut hatch.
+
+**What I skipped**
+
+- I gave one cadet the broken lantern and Voltara's first seven steps. Another got the finished glass before trading for the stone. A child would play all of that.
+- The guard key and the crack closing: (code) only.
+- I played on an iPad sideways. Upright and on a phone, I only looked at the landing, the cave and the mountain.
+- I didn't play KIS Station first, as the brief asked.
+- I'm not a child. Real children decide.
+
+</details>
