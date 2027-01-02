@@ -31,7 +31,7 @@ From Marc, 29 December:
 
 **Help after two misses, not changed.** [Our rule](../../../AGENTS.md) asks for a smaller example together after a second miss. Codex played all 15 jobs on 31 December and none of them does it. In eight the help is useful anyway, four could be better and three need attention. It said to leave them alone for now:
 
-1. **Target Practice.** After one hit of 9, the game asks the child to group numbers to make 10. There's only one number.
+1. **Target Practice.** After one hit of 9, the game asks the child to group numbers to make 10. There's only one number. With hits of 8, 7, 8 and 9, no two of them make 10 either.
 2. **Cargo Load.** Two different wrong totals get the same vague words about checking the weights.
 3. **Heat Scan.** “Zero bars match” doesn't show a child how to make one.
 
@@ -49,3 +49,20 @@ One AI player, from the opening to lift-off, 986 touches, all 15 jobs, both of S
 8. **Lamp Bot** [is already lit](pictures/644.jpg) before the child helps.
 
 **To protect:** the lift-off, the two taps, the hidden key and moon card, Sal's extra routes, and the crew remembering what the child did.
+
+## What a fresh-eyes player found
+
+2 January 2027. One AI player in a thread of its own that knew nothing about our work. It read about today's maths games, then played the children's link from the beginning: all 15 jobs, two battles, two jobs on Tally and one on Voltara. It sent Marc its own page. Its “bored” and “not fair” are guesses, because it isn't a child. **Nothing here is fixed. Marc chooses.**
+
+**What KIS is for.** He told it that day: “the point of this initial KIS station was just to see the students could do the basic skills necessary for the beginning of grade 3.” So easy maths here is not a fault. What counts is whether he can see who finds the basics hard.
+
+1. **Target Practice: the number keys jump while a child types.** After a wrong total, a line of help pushes the keys up. The first key clears the line, and the keys drop under the child's finger. Rubbing out twice and then tapping 3 and 2 gives 53. **Checked by the Conductor:** it happens on an iPad both ways and on a phone. A small repair, which always leaves room for that line, keeps the keys still. It was tried in the browser only and is not in the game. It waits for his yes. After a wrong answer the keys stay still in Asteroid Field, Energy Grid, Call Earth and Fuel Routes, and move a little in Emergency Power, too little to hit a wrong one. The other jobs were not looked at for this.
+2. **Nobody can see who needed many tries.** It made mistakes in all 15 jobs and still finished every one, so finishing doesn't prove the skill. **Checked:** the game keeps the tries, the mistakes and any help for each job, and the class save carries them to Marc's server. Nothing shows them. His Desk says only how many of the 15 are done, and the old Mission report is hidden in the full-screen game.
+3. **Two places let a child through without the skill.** In Target Practice “Show me the share” gives the answer and passes the job. In Emergency Power the child can count the batteries that are left instead of taking away.
+4. **Their own ship is lost when it lands.** On Tally it has no name and none of the parts they earned. On Voltara it is a different rocket. “It is the best reward in the game.”
+5. **Fuel Routes** gives the same general words twice after 100 − 52 = 58. Tally's visitors' book does it well: “That counts stamps. Each stamp stands for two landings.” Then, “We can do a smaller one together first.”
+6. **Battles.** The screen does the child's sum (“30 + 16 = 46”), and a battle that is already lost took 29 more taps to end. The battle rules are Marc's.
+7. **“Try a challenge”**, which gives better luck, is a small grey line under the big gold Lucky Draw button. It saw it too late.
+8. **Jo and the Firefly** are the best start, and it walked straight past them. It met them after seven other jobs.
+
+**To protect:** Tally's shuttle log, where the maths is the clue. The robots' help in Call Earth, which answers each wrong number differently. The way from the mustard to Tess. People who remember what the child did.

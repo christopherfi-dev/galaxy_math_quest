@@ -25,7 +25,7 @@ Marc, 2 January: “right. start conducting. this needs to be organized.” Each
 
 - All of them work under [Marc's eight rules](leaving/README.md). Only the Conductor changes the children's link or this branch, after Marc's yes. The other worlds wait until he asks. He asked for Chronosia on 2 January.
 - The trips come from the flight thread's `leaving/trip` and `leaving/art`. [trips.py](revision/trips.py) puts them in and joins them to the class. Bring those two folders over, never the whole branch.
-- **Fresh eyes** · a thread that researches today's maths games, plays the children's link from the beginning and sends Marc one page. It is kept apart on purpose: tell it nothing about our work.
+- **Fresh eyes** · a thread that read about today's maths games and then played the children's link, knowing nothing about our work. It is finished: [what it found](playtest/README.md#what-a-fresh-eyes-player-found). Still tell it nothing, in case Marc wants it to play again.
 
 ## Joining KIS, Tally and the class
 
@@ -53,6 +53,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- **Target Practice's number keys**, which jump while a child types: a small repair, tried in the browser only. And whether his Desk should show who needed many tries at KIS. He said on 2 January that KIS is there to see whether children have the basics for the start of Grade 3. [Both, with what was checked](playtest/README.md#what-a-fresh-eyes-player-found).
 - **What the Voltarans look like.** [Three ideas, and the first picture brief](../../design/voltara/pictures/README.md) for Codex to turn into Gemini prompts. Then the Landing Meadow, then the other 16 pictures. The streets wait for his choice of A, B or C in [EASY_START.md](../../design/voltara/EASY_START.md).
 - **Which worlds are painted, and which are drawn by code:** [the list](../../design/PAINTED_OR_NOT.md). Look there before a place is recommended to children.
 - **The one Bag**, to play in his private copy. It starts in four places: KIS, Tally, Voltara and the ship. [The rules](../../WORLD_MECHANICS.md#one-bag-everywhere) · [the code](revision/onebag.py), off for the children: `build.py --next fromtalk --next onebag`. Before it goes to them: play the whole opening, one old save from each place and all 15 jobs with it on.
