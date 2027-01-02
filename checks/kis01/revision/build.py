@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 
 # Work the children don't have yet. Only a scratch build may hold it.
-NEXT = ("trips",)
+NEXT = ("trips", "voltarakis")
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -40,6 +40,9 @@ def build(target, omit=(), extra=()):
     if "trips" in extra:
         import trips
         flight, station = trips.flight(flight), trips.station(station)
+    if "voltarakis" in extra:
+        import voltarakis
+        flight = voltarakis.apply(flight, station)
     target.mkdir(exist_ok=True, parents=True)
     for name, body in (("flight.html",flight), ("Station.html",station)):
         path=target/name

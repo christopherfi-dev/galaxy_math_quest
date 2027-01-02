@@ -112,8 +112,8 @@ def apply(flight, station):
     patch("  FOCUS = { k: 'planet:' + sc, id: best.spot ? best.spot.name : best.id };\n  out(null);\n  const run = () => { let r;",
           "  FOCUS = { k: 'planet:' + sc, id: best.spot ? best.spot.name : best.id };\n  out(null); vGoTo(best, () => vDo(best, v, item));\n}\n"
           "/* what a doing word does to a thing, said in words */\nfunction vDo(best, v, item) { let r;")
-    patch("if (r !== undefined && r !== true) say(r); };\n  if (best.x == null) return run();\n  let tx = best.x +",
-          "if (r !== undefined && r !== true) say(r); }\n/* walk to a thing first, then run */\nfunction vGoTo(best, run) { const v0 = V(), sc = v0.sc; if (best.x == null) return run();\n  let tx = best.x +")
+    patch("if (r !== undefined && r !== true) say(r); };\n  if (best.x == null) return run();\n  let tx = best.x + (Math.abs(PL.x - best.x) < .03 ? 0 : -.035 * (PL.x < best.x ? 1 : -1));",
+          "if (r !== undefined && r !== true) say(r); }\n/* walk to a thing first, then run */\nfunction vGoTo(best, then) { const v0 = V(), sc = v0.sc, run = () => { vTurn(best); then(); }; if (best.x == null) return then();\n  let tx = best.x + vBeside(best);")
     patch("draft = $('cmd').value.trim().toLowerCase(), sc = V().sc;\n  if (widget && widget.kind === 'vtalk')", "draft = vDraft(), sc = V().sc;\n  if (widget && widget.kind === 'vtalk')")
     patch("  if (id) { const nm = id.spot ? id.spot.name.toLowerCase() : id.words[0]; return act(", "  if (id && vTap(id, draft)) return;\n  if (id) { const nm = id.spot ? id.spot.name.toLowerCase() : id.words[0]; return act(")
     patch("return say(vCross()); strayed(); PL.to = tx; PL.then = null;\n", "return say(vCross()); strayed(); PL.to = tx; PL.then = vThere(draft);\n")

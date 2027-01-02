@@ -65,6 +65,10 @@ function vMe(X, Y, up, s, moving) {
   if (!vWalker(VME, X, Y, s, look, dir, moving, up) && !nearPaint(X, Y + up, s, look, dir, moving, PL.step)) drawAstro(X, Y + up, s, moving, dir, PL.step);
   if (NEARTAGS.length) nearTagFlush((NEAR.tagMe || [X, Y])[0], (NEAR.tagMe || [X, Y])[1]);
 }
+/* Where to stop: beside a person, so that both can be seen, or in front of a thing. */
+function vBeside(t) { const side = PL.x < t.x ? -1 : 1; return vSomeone(t) ? side * .065 : Math.abs(PL.x - t.x) < .03 ? 0 : side * .035; }
+/* Once there, the cadet turns to the person or the thing, as at KIS. */
+function vTurn(t) { if (Math.abs(t.x - PL.x) > .005) PL.face = t.x > PL.x ? 1 : -1; VME.glance = ''; VME.next = 6; VME.walked = true; PL.idle = 0; }
 /* KIS's gold ring shows where the cadet is going. */
 function vRing(w, gy) {
   if (PL.to == null || PL.to > .98 || PL.to < .02 || Math.abs(PL.to - PL.x) * w < w * .04) return;
@@ -195,15 +199,16 @@ function vInvAll() {
 }
 const vHeld = id => vInvAll().some(t => t.id === id);
 const vTheRow = t => /^[A-Z]\w*[’']s /.test(t.name) ? t.name : 'the ' + (/^[A-Z][a-z]+[A-Z]/.test(t.name) ? t.name : t.name.charAt(0).toLowerCase() + t.name.slice(1));      // the FlavorBurst keeps its capitals
-/* Joining, in KIS's words. The string still ties to the magnet, and the station knows about it when the child comes back. */
-function vTie(on) { try { const s = JSON.parse(localStorage.getItem(VSTORY)); s.tied = on; localStorage.setItem(VSTORY, JSON.stringify(s)); save(); } catch (e) {} drawBag(); }
+/* Joining, in KIS's words. The string still ties to the magnet, and the station knows about it when the child comes back. This is the one thing Voltara
+   writes in the station's save. It goes through kisTab, which guards both saves. */
+function vTie(on) { const s = vStory(); s.tied = on; try { if (!s.pocket || !kisTab.store(VSTORY, JSON.stringify(s))) return false; } catch (e) { return false; } drawBag(); return true; }
 function vJoins(t, n, s) {
   const bag = ['Bag', () => vInvOpen(t.id)], back = ['Step back', () => {}];
-  if (t.id === 'kis:magnet' && s.tied) return { untie: () => { vTie(false); vAsk('You untie the string from the magnet. You have both.', [bag, back]); } };
+  if (t.id === 'kis:magnet' && s.tied) return { untie: () => { if (vTie(false)) vAsk('You untie the string from the magnet. You have both.', [bag, back]); } };
   if (n < 2) return {};
   return { join: () => vInvOpen(null, { note: 'What would you like to join to ' + vTheRow(t) + '?', skip: t.id, take: id => {
     const pair = [t.id, id], any = (...k) => k.some(x => pair.includes('kis:' + x));
-    if (any('magnet') && any('string')) { vTie(true); const m = vInvAll().find(x => x.id === 'kis:magnet'); return vAsk('You tie the string to the loop on the magnet.', [['Bag', () => vInvOpen('kis:magnet')], ['Use', () => vAim(m, 'use')], back]); }
+    if (any('magnet') && any('string')) { if (!vTie(true)) return; const m = vInvAll().find(x => x.id === 'kis:magnet'); return vAsk('You tie the string to the loop on the magnet.', [['Bag', () => vInvOpen('kis:magnet')], ['Use', () => vAim(m, 'use')], back]); }
     const line = s.tied || !any('magnet', 'string') ? 'You try to fit them together. They won’t stay put.' : any('magnet') && any('wrench', 'bolt', 'key', 'card') ? 'Clink! The magnet sticks. You pull it off again.' : any('string') ? 'The string slips off when you pull it tight.' : 'You press them together. They pull apart too easily.';
     vAsk(line + ' You still have both.', [bag, back]); } }) };
 }
