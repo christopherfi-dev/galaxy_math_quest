@@ -1,6 +1,8 @@
 # Space pictures for Gemini
 
-**The ZIP is ready. Nothing in the game has changed.** Marc makes the pictures in Gemini. He passed on Codex's order for them on 1 January.
+**[All ten Gemini originals are here](originals/).** Marc supplied S1.jpg through S10.jpg on 2 January 2027. The files are unchanged. They have not been fitted to the game yet.
+
+Start with [Tally lit](originals/S1.jpg), [Tally dark](originals/S2.jpg), [Brindaro](originals/S3.jpg) and [Xylophora](originals/S4.jpg) at the sizes below.
 
 [Download the kit](GMQ-Gemini-Space.zip) · [Today and the plan](Today-and-plan.jpg) · [The ten prompts](PROMPTS.md)
 
@@ -42,7 +44,7 @@ Codex's advice, passed on by Marc on 1 January: make S1 to S4, then look at thos
 
 Upright they are up to a sixth larger, and on a phone about half. Two things to watch: Brindaro's canyons look carved by water, and Xylophora doesn't look like a quilt.
 
-## When the pictures come back
+## Preparing the pictures for the game
 
 1. Keep the originals in `originals/`, with their real extensions.
 2. Wrap each map with `ball()` in `make/plans.py`. It has the light the game uses now. If the left and right edges don't meet, blend them.
@@ -55,7 +57,7 @@ Each of these waits for Marc's yes.
 
 ## Checked
 
-The unzipped kit, offline: every copy button against its file, every link, every picture named in a prompt, the ticks, and a phone. Each position in the prompts was marked on its plan. No real Gemini picture has been made with it yet.
+The unzipped kit was checked offline on a computer and at phone size. Each copy button, link, picture, tick and prompt position was checked. All ten returned JPEGs opened and matched the subjects in the table.
 
 The ZIP is here and was sent to Marc in the chat. **It isn't on Drive:** it is 7.9 MB, and the connection to Drive carries about 7.5 MB at a time. No second ZIP is needed: Codex downloaded this one from GitHub and it works.
 
