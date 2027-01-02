@@ -56,7 +56,7 @@ The first one could stop a child. The others put them off.
 | The digger, the cat | You touch them and nothing moves. The digger should peek out. The cat should yawn. |
 | Clockwork Cougar | Its own rock hides half of it. |
 | Tin box | It is tiny, and you stand in front of it while you open it. |
-| The runners | In the evening they are just gone. The child never sees them run home. |
+| The runners | In the evening they are just gone. They never run home (the reason is code only). |
 | The tower's pendulum | It never swings, even when the clocks run again. |
 | The old climber | Talks, but the talking picture doesn't play. |
 | The boat | It is shorter than the cadet. |
@@ -98,7 +98,7 @@ In 17 of the 22 outdoor places, the same trees stand in the same spots under the
 <details>
 <summary><b>More: phone, job pictures, size, signs, older iPad</b> (tap to open)</summary>
 
-**On a phone.** The Council's job and the mountain job open below their own question. The Stabilizer hides its first row of boxes. In the Council's timetable, the times are cut off until you slide the table, and nothing tells the child to slide. On an upright iPad only the mountain job does it, and it hides one sentence. Please check this on a real phone too.
+**On a phone.** The Council's job and the mountain job open below their own question. The Time Stabilizer hides its first row of boxes. In the Council's timetable, the times are cut off until you slide the table, and nothing tells the child to slide. On an upright iPad only the mountain job does it, and it hides one sentence. Please check this on a real phone too.
 
 ![Three phone screens](looks/8_phone.jpg)
 
@@ -128,13 +128,13 @@ In 17 of the 22 outdoor places, the same trees stand in the same spots under the
 
 ## 6. What to do first
 
-None of these needs a new painting. Saves and the story stay as they are.
+None of these needs a new painting, and none should touch saves or the story.
 
 1. **Give Chronosia the KIS frame on an iPad sideways.** Medium. It could break taps, the side menu and the jobs' screens, so those need checking.
 2. **Make Gemini's pictures play right,** and bring the hidden notes and needles to the front. Small. Little can break.
 3. **On a phone, open every job at its question.** Small. Little can break.
 4. **Show the child's work:** right times on the board, an open door. Small. Little can break.
-5. **Fifteen real sunsets** from your own paintings. Medium. Nothing can break.
+5. **Fifteen real sunsets** from your own paintings. Medium. Little can break, but each one needs a look by eye.
 6. **The climb, on your mountain painting.** Medium. Only that picture changes. The task stays the same.
 7. **The place's own name in the bar,** and names on the phone's signs. Small. Room is tight on a phone.
 
