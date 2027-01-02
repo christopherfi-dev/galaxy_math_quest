@@ -4,9 +4,7 @@ Marc, 2 January 2027: "Do what you can to align this with the KIS station."
 
 Voltara keeps its side view, its pictures, its maths and its story. Only Voltara changes: every rule and every step asks vKis() first.
 The rules are in voltarakis.js. This file joins them to the page. KIS's Bag and its styling are taken from KIS itself, so there is one of each.
-Off for the children until Marc says yes:
-
-    python3 checks/kis01/revision/build.py --next voltarakis --out /tmp/kis
+In the children's version since 2 January 2027, with Marc's yes.
 """
 import json
 import re
@@ -120,6 +118,8 @@ def apply(flight, station):
     patch("draft = $('cmd').value.trim().toLowerCase(), sc = V().sc;\n  if (widget && widget.kind === 'vtalk')", "draft = vDraft(), sc = V().sc;\n  if (widget && widget.kind === 'vtalk')")
     patch("  if (id) { const nm = id.spot ? id.spot.name.toLowerCase() : id.words[0]; return act(", "  if (id && vTap(id, draft)) return;\n  if (id) { const nm = id.spot ? id.spot.name.toLowerCase() : id.words[0]; return act(")
     patch("return say(vCross()); strayed(); PL.to = tx; PL.then = null;\n", "return say(vCross()); strayed(); PL.to = tx; PL.then = vThere(draft);\n")
+    # The energy plan opens at its top, with the goals in view. The count and "Switch on" stay in sight below (voltarakis.css).
+    patch('<p class="eyebrow">The energy plan · day', '<p class="eyebrow" data-top>The energy plan · day')
     # Lumi's choices sit under her words, on the card.
     patch("if (READ.open) return setTimeout(go, 250); vLumiMenu(); }; setTimeout(go, 60); }", "vLumiMenu(); }; setTimeout(go, 60); }")
     start = page.index("  widget = { kind: 'vtalk' }; toy(`<div class=\"row\">${B.map(")
