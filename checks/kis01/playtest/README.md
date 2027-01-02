@@ -52,11 +52,11 @@ One AI player, from the opening to lift-off, 986 touches, all 15 jobs, both of S
 
 ## What a fresh-eyes player found
 
-2 January 2027. One AI player in a thread of its own that knew nothing about our work. It read about today's maths games, then played the children's link from the beginning: all 15 jobs, two battles, two jobs on Tally and one on Voltara. It sent Marc its own page. Its “bored” and “not fair” are guesses, because it isn't a child. **Nothing here is fixed. Marc chooses.**
+2 January 2027. One AI player in a thread of its own that knew nothing about our work. It read about today's maths games, then played the children's link from the beginning: all 15 jobs, two battles, two jobs on Tally and one on Voltara. It sent Marc its own page. Its “bored” and “not fair” are guesses, because it isn't a child. **Number 1 is fixed. The others wait, in [Marc's order](#later-in-this-order).**
 
 **What KIS is for.** He told it that day: “the point of this initial KIS station was just to see the students could do the basic skills necessary for the beginning of grade 3.” So easy maths here is not a fault. What counts is whether he can see who finds the basics hard.
 
-1. **Target Practice: the number keys jump while a child types.** After a wrong total, a line of help pushes the keys up. The first key clears the line, and the keys drop under the child's finger. Rubbing out twice and then tapping 3 and 2 gives 53. **Checked by the Conductor:** it happens on an iPad both ways and on a phone. A small repair, which always leaves room for that line, keeps the keys still. It was tried in the browser only and is not in the game. It waits for his yes. After a wrong answer the keys stay still in Asteroid Field, Energy Grid, Call Earth and Fuel Routes, and move a little in Emergency Power, too little to hit a wrong one. The other jobs were not looked at for this.
+1. **Target Practice: the number keys jump while a child types.** After a wrong total, a line of help pushes the keys up. The first key clears the line, and the keys drop under the child's finger. Rubbing out twice and then tapping 3 and 2 gives 53. **Checked by the Conductor:** it happens on an iPad both ways and on a phone. **Fixed, and on the play link since 2 January 2027, 13:18 UTC, with his yes:** [the panel](../revision/targetpad.py) now always leaves room for that line. Tried by touch in a browser at four screen sizes, not on an iPad. After a wrong answer the keys stay still in Asteroid Field, Energy Grid, Call Earth and Fuel Routes, and move a little in Emergency Power, too little to hit a wrong one. The other jobs were not looked at for this.
 2. **Nobody can see who needed many tries.** It made mistakes in all 15 jobs and still finished every one, so finishing doesn't prove the skill. **Checked:** the game keeps the tries, the mistakes and any help for each job, and the class save carries them to Marc's server. Nothing shows them. His Desk says only how many of the 15 are done, and the old Mission report is hidden in the full-screen game.
 3. **Two places let a child through without the skill.** In Target Practice “Show me the share” gives the answer and passes the job. In Emergency Power the child can count the batteries that are left instead of taking away.
 4. **Their own ship is lost when it lands.** On Tally it has no name and none of the parts they earned. On Voltara it is a different rocket. “It is the best reward in the game.”
@@ -66,3 +66,17 @@ One AI player, from the opening to lift-off, 986 touches, all 15 jobs, both of S
 8. **Jo and the Firefly** are the best start, and it walked straight past them. It met them after seven other jobs.
 
 **To protect:** Tally's shuttle log, where the maths is the clue. The robots' help in Call Earth, which answers each wrong number differently. The way from the mustard to Tess. People who remember what the child did.
+
+It read about Prodigy, IXL and Blooket but didn't play them. So this page can't say that GMQ teaches better than they do.
+
+### Later, in this order
+
+Marc, 2 January 2027: “we do need to have a way of like helping the students if they struggle every time”. He passed on Codex's order: “Don’t start all these jobs. Fix the keypad, record the rest and stop.” **None of these is started. He names one when he wants it.**
+
+1. **Show Marc how each child did.** “Distinguish independent success, self-correction, assisted completion and answers revealed.” The game already keeps this for every job, in `S.log`: `tries`, `misses`, `help` and `shown`. The class save carries it to his server. What's missing is the page that shows it: his Desk (`teacher.html` and `summary()` in `gmq-world-api.php`, both in `engines/gmq-world/server/`). He uploads those files himself.
+2. **Better feedback in Fuel Routes and Star Map**, Tally's way: say what the wrong number did, then do a smaller one together.
+3. **Look at the jobs a child can finish without showing the skill.** “Show me the share” in Target Practice passes the job. In Emergency Power, counting the batteries that are left is a fair way to do it, “although it doesn’t establish subtraction fluency”.
+4. **Make “Try a challenge” easier to notice** beside Lucky Draw. Keep the excitement and the risk.
+5. **The child's own ship on every world**, with its name and the parts they earned. Voltara's comes with [its paintings](../../../design/voltara/pictures/README.md). Tally's comes after that.
+
+**Not to change without talking to him first:** battles, Lucky Draw, exploring and Tess's mystery. “No changes to those mechanics without discussing them with me.”

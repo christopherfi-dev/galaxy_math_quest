@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [Target Practice's number keys stay still](../revision/targetpad.py) · **On the play link**, with Marc's yes. After a wrong total a line of help pushed the keys away, and they jumped back at the first touch: a child who typed 32 could get 53. The fresh-eyes player found it. Only the look of that panel changed. Tried by touch in a browser, not on an iPad.
+
 2 January 2027 · [The new space travel](../leaving/trip/README.md) · **On the play link**, with Marc's yes. Any galaxy through its own wormhole, no sums on the way, the safe places lit, the asteroid belt only for those who want it, the ship's menu like KIS, and the ship's rooms while flying, all with Gemini's painted pictures. Marc had written: “every time they fly through space like do you like some addition problems it's kind of annoying.” Repaired on the way in: a card that came back in space with its OK under the ship's menu, and words squeezed into a thin strip after landing. Games saved before it open with everything kept. Tried by touch in a browser at iPad and phone sizes, not on an iPad.
 
 2 January 2027 · [Voltara plays like KIS Station](../revision/voltarakis.py) · **On the play link**, with Marc's yes. The picture fills the screen, and the steps, the menu, the card and the Bag are KIS's. Its maths, story and rewards are the same. Repaired on the way in: answer boxes too small for three digits, the energy plan opening at the bottom of its list, and the mission report lying over the picture after a landing. He wants to see whether it is “too hard or unclear” for the children. Tried by touch in a browser at iPad and phone sizes, not on an iPad.
@@ -40,11 +42,15 @@
 
 1 January 2027 · [Voltara gets its own thread](../../../design/voltara/README.md) · It looks and writes one page. It builds nothing. Marc: “I'm afraid it may be disappointing”, “The ending is not very clear.”
 
+1 January 2027 · [Any galaxy first](../revision/freechoice.py) · **On the play link**, with the flight to Tally. Nobody has to go to Voltara first. Marc: “I don't think they should have to go voltara rigth away.”
+
 1 January 2027 · [KIS words for the free trip into space](../revision/freeflight.py) · On the play link since 2 January, together with the trip. Marc agreed to “You don't have to go in. Pilots fly through the belt to win cards and credits.” Then: “Update Anything that contradicts  it”. The flight desk no longer says “Fly to Galaxy Numerix, then land on Voltara. Space rocks are in the way! Each right answer gets you past some. Be quick!” It says “Choose a galaxy on the space map.”
 
 31 December 2026 · [Eight rules for the thread after lift-off](../leaving/README.md) · Marc: “How do we prevent the other thread from just changing and breaking” things? He said yes to the rules. The thread is paused, and only the Conductor changes the children's link.
 
 31 December 2026 · [Talks stay open](2026-12-31-stay-in-the-talk/README.md) · **On the play link**, with the picture repair for Chronosia and Tamber. Marc: “Her responses are small text at bottom. We don't stay in the chat. We need to check every person we talk to and make sure that does not happen”. Every answer now stays on the card with the questions left to ask. The old and new words are listed there.
+
+31 December 2026 · [Smoother on older iPads](../revision/smoother.py) · **On the play link**, with Marc's yes. Less drawing for each frame, and a loading bar on the player screen. The target wall, which that day's update had broken, opens again. Marc: “it moves a bit slowish”.
 
 31 December 2026 · [What happens after lift-off gets its own thread](../leaving/README.md) · Marc: “I don't think they should have to go voltara rigth away”, and the sums on every flight are “kind of annoying”. This replaces Voltara first (21 November) and the belt nobody can bypass (28 November). Nothing is changed in the game yet.
 
