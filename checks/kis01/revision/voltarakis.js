@@ -1,6 +1,5 @@
 /* VOLTARA PLAYED LIKE KIS STATION.
-   [Marc, 2 January 2027: "Do 1 for now. Like my kids don't wanna play that like it's weird. Because the walking looks bad if it's just gliding along..same with
-   the bag and the menu. Do what you can to align this with the KIS station."]
+   [Marc, 2 January 2027: "Do what you can to align this with the KIS station."]
    Voltara keeps its side view, its maths and its story. Its cadet gets KIS's steps, and the child gets KIS's full-screen picture, bar, card and Bag.
    Everything here waits for Voltara: no other place changes. `var`, because the page may ask before these lines run. */
 function vKis() { return !!S && S.mode === 'planet'; }

@@ -4,9 +4,9 @@
 
 Marc, 2 January 2027:
 
-> "Do 1 for now. Like my kids don't wanna play that like it's weird. Because the walking looks bad if it's just gliding along..same with the bag and the menu. Do what you can to align this with the KIS station."
+> "Do what you can to align this with the KIS station."
 
-"1" was: keep the side view and add KIS's menu, Bag and steps, with no new pictures.
+He chose to keep the side view and add KIS's menu, Bag and steps, with no new pictures.
 
 ![Before: a smaller picture, a white panel and a cadet who glides. Now: a full-screen picture, KIS's bar, a cadet who takes steps, and KIS's Bag](pictures/like_kis.jpg)
 
@@ -46,7 +46,7 @@ Most new words are KIS's own, already on the children's play link. The ones mark
 
 - **Inside My ship.** It shows the same panel as on Tally. KIS shows pictures of the ship, the cadet and the five parts.
 - **The Map button.** Voltara keeps its small row of dots.
-- **Walking to the back.** That needs painted places with a floor. It was choice 2.
+- **Walking to the back.** That needs painted places with a floor. It was the other choice.
 - **Other worlds seen from the side,** such as Brindaro. The cadet still glides there.
 
 ## For the Conductor

@@ -1,7 +1,6 @@
 """Voltara played like KIS Station: KIS's walking steps, full-screen picture, bar, card and Bag.
 
-Marc, 2 January 2027: "Do 1 for now. Like my kids don't wanna play that like it's weird. Because the walking looks bad if it's just
-gliding along..same with the bag and the menu. Do what you can to align this with the KIS station."
+Marc, 2 January 2027: "Do what you can to align this with the KIS station."
 
 Voltara keeps its side view, its pictures, its maths and its story. Only Voltara changes: every rule and every step asks vKis() first.
 The rules are in voltarakis.js. This file joins them to the page. KIS's Bag and its styling are taken from KIS itself, so there is one of each.
