@@ -23,15 +23,17 @@
 
 ## 3. What a child trips over
 
-| Where | What happens | How bad |
-|---|---|---|
-| Phone, the Council's job | It opens below its question. All eight boxes are off the top of the screen. | Could stop them |
-| Backward Mountain | The words say you are at the top. The picture shows you at the bottom. | Puts them off |
-| Clock Tower | You mend all eight clocks. The wall still says times like 6:79, and the "open" door is shut. | Puts them off |
-| Danger meter, case board, notice, quake roll | The needle and the writing are hidden behind the painting. | Puts them off |
-| The day turns | Only words on a card. | Puts them off |
-| iPad sideways | A small picture, beside a typing box and often a report of the child's corrections. | Puts them off |
-| Phone signs | Arrows with no names. | Puts them off |
+The first one could stop a child. The others put them off.
+
+| Where | What happens |
+|---|---|
+| Phone, the Council's job | It opens below its question. All eight boxes are off the top of the screen. |
+| Backward Mountain | The words say you are at the top. The picture shows you at the bottom. |
+| Clock Tower | You mend all eight clocks. The wall still says times like 6:79, and the "open" door is shut. |
+| Danger meter, case board, notice, quake roll | The needle and the writing are hidden behind the painting. |
+| The day turns | Only words on a card. |
+| iPad sideways | A small picture, beside a typing box and often a report of the child's corrections. |
+| Phone signs | Arrows with no names. |
 
 ![What is hidden behind the paintings](looks/4_hidden.jpg)
 
@@ -126,22 +128,20 @@ In 17 of the 22 outdoor places, the same trees stand in the same spots under the
 
 ## 6. What to do first
 
-None of these needs a new painting.
+None of these needs a new painting. Saves and the story stay as they are.
 
-| | What | How big | What it could break |
-|---|---|---|---|
-| 1 | **Give Chronosia the KIS frame on an iPad sideways.** | Medium | Taps, the side menu, the jobs' screens. Not saves, not the story. |
-| 2 | **Make Gemini's pictures play right,** and bring the hidden notes and needles to the front. | Small | Little |
-| 3 | On a phone, open every job at its question. | Small | Little |
-| 4 | Show the child's work: right times on the board, an open door. | Small | Little |
-| 5 | Fifteen real sunsets from your own paintings. | Medium | Nothing |
-| 6 | The climb, on your mountain painting. | Medium | Only that picture. The task stays the same. |
-| 7 | The place's own name in the bar, and names on the phone's signs. | Small | Room on a phone |
+1. **Give Chronosia the KIS frame on an iPad sideways.** Medium. It could break taps, the side menu and the jobs' screens, so those need checking.
+2. **Make Gemini's pictures play right,** and bring the hidden notes and needles to the front. Small. Little can break.
+3. **On a phone, open every job at its question.** Small. Little can break.
+4. **Show the child's work:** right times on the board, an open door. Small. Little can break.
+5. **Fifteen real sunsets** from your own paintings. Medium. Nothing can break.
+6. **The climb, on your mountain painting.** Medium. Only that picture changes. The task stays the same.
+7. **The place's own name in the bar,** and names on the phone's signs. Small. Room is tight on a phone.
 
 ## 7. Questions for Marc
 
 1. **Do you like the sunset I made from your Council Hall painting?** If you do, all fifteen can be made that way. My pick is yes.
-2. **Should the sky stand still until the day turns?** When the child has done the work, it all moves again. My pick is yes.
+2. **Should the sky stand still until the day turns?** The game says nothing moves, but the clouds do. When the child has done the work, it could all move again. My pick is yes.
 
 ## 8. For the others
 
