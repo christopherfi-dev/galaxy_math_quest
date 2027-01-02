@@ -20,7 +20,7 @@ Everything below is the first job. It's done.
 
 Later that day Marc asked whether Voltara starts easy, and whether its choices matter. What the Conductor saw, and three options for him: [EASY_START.md](EASY_START.md). Nothing is chosen yet, so build nothing from it.
 
-Then a child wasn't impressed by how Voltara looks, and Marc asked for Gemini pictures: [the first picture brief](pictures/README.md). He chooses what the Voltarans look like before anything else is painted. “Don't build anything yet.”
+Then a child wasn't impressed by how Voltara looks. Marc has chosen its people, and seven paintings are finished: [the pictures](pictures/README.md). The Conductor has put them in, [in his private copy only](../../checks/kis01/archive/2027-01-02-voltara-painted/README.md). Nothing for this thread to do there. Marc plays it first.
 
 ## The first job
 

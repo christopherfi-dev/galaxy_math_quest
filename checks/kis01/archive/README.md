@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [Voltara, painted](2027-01-02-voltara-painted/README.md) · **Private copy only.** Gemini's seven paintings are in: the meadow, the river, the plaza, the Council Hall, the three councillors and the animals. The child's own ship lands there. Lights come on only in the places the child chose. The maths, words, choices and saves are the same. Marc chose the Voltarans from an original drawing, so the three other ideas are retired. It waits for him to play it. Tried in a browser, not on an iPad.
+
 2 January 2027 · [Target Practice's number keys stay still](../revision/targetpad.py) · **On the play link**, with Marc's yes. After a wrong total a line of help pushed the keys away, and they jumped back at the first touch: a child who typed 32 could get 53. The fresh-eyes player found it. Only the look of that panel changed. Tried by touch in a browser, not on an iPad.
 
 2 January 2027 · [The new space travel](../leaving/trip/README.md) · **On the play link**, with Marc's yes. Any galaxy through its own wormhole, no sums on the way, the safe places lit, the asteroid belt only for those who want it, the ship's menu like KIS, and the ship's rooms while flying, all with Gemini's painted pictures. Marc had written: “every time they fly through space like do you like some addition problems it's kind of annoying.” Repaired on the way in: a card that came back in space with its OK under the ship's menu, and words squeezed into a thin strip after landing. Games saved before it open with everything kept. Tried by touch in a browser at iPad and phone sizes, not on an iPad.

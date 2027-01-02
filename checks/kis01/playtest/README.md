@@ -77,6 +77,6 @@ Marc, 2 January 2027: “we do need to have a way of like helping the students i
 2. **Better feedback in Fuel Routes and Star Map**, Tally's way: say what the wrong number did, then do a smaller one together.
 3. **Look at the jobs a child can finish without showing the skill.** “Show me the share” in Target Practice passes the job. In Emergency Power, counting the batteries that are left is a fair way to do it, “although it doesn’t establish subtraction fluency”.
 4. **Make “Try a challenge” easier to notice** beside Lucky Draw. Keep the excitement and the risk.
-5. **The child's own ship on every world**, with its name and the parts they earned. Voltara's comes with [its paintings](../../../design/voltara/pictures/README.md). Tally's comes after that.
+5. **The child's own ship on every world**, with its name and the parts they earned. Voltara's is ready in his private copy, with [its paintings](../../../design/voltara/pictures/README.md). Tally's comes after that.
 
 **Not to change without talking to him first:** battles, Lucky Draw, exploring and Tess's mystery. “No changes to those mechanics without discussing them with me.”

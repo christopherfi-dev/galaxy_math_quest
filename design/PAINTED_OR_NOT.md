@@ -18,7 +18,7 @@ Marc passed on: “Going forward, I want to know which worlds are still using te
 
 ## Drawn by code, and children can go there today
 
-- **Voltara.** All of it, once they land. [The picture brief](voltara/pictures/README.md) waits for Marc to choose its people.
+- **Voltara.** All of it, once they land. A painted opening is ready in Marc's private copy, and not on the children's link: [what is in it](../checks/kis01/archive/2027-01-02-voltara-painted/README.md). Its three streets, the tunnel and Nomad Hollow have no paintings yet.
 - **Xylophora**
 - **Brindaro**
 - **The 20 small worlds**
@@ -38,7 +38,7 @@ In all six, a plain red and white rocket stands in for the child's own ship. All
 
 - **Tally.** It's painted, and it plays like KIS.
 - **After that, Chronosia or Tamber.** They're painted, with the old screen.
-- **Voltara is the one to paint first,** because the story at KIS sends every child there. Sal plans the route to Voltara, and Voltara calls for help on the radio.
+- **Voltara once its paintings are on the link.** The story at KIS sends every child there: Sal plans the route to Voltara, and Voltara calls for help on the radio.
 
 ## A choice for Marc (Proposal)
 

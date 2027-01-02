@@ -48,7 +48,7 @@ The child left Voltara and flew back to KIS Station. Whether the typing played a
 - **Marc is right.** Gemini painted the planet seen from space, and the child's astronaut. On the ground, the places, the animals and the people are all drawn by code. That includes Lumi, the main character.
 - **Painted:** KIS, Tally, Chronosia, Tamber. **Drawn by code:** Voltara, Xylophora, Brindaro and the 20 small worlds.
 - He had said it before, on 1 December 2026: “Any aliens in the different images just look not good now that I've seen the new Stardust station.”
-- **Proposal:** paint first what every child meets first, and what none of the options below changes: the Landing Meadow, the river, the plaza, the Council Hall, the fish, the butterfly and the three councillors. The streets wait until A or B is chosen, so nothing is painted twice. *Marc has asked for it since: [the first picture brief](pictures/README.md).*
+- **Proposal:** paint first what every child meets first, and what none of the options below changes: the Landing Meadow, the river, the plaza, the Council Hall, the fish, the butterfly and the three councillors. The streets wait until A or B is chosen, so nothing is painted twice. *Done since, in his private copy only: [the pictures](pictures/README.md).*
 
 ## Where it came from
 

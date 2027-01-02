@@ -223,4 +223,5 @@ Nothing of it is built. Marc: “Or should it be like a scan and then choose to 
 - After a child has mended Tally Station's power, the words in space still say it is dark and quiet. The lit picture (S1) needs new words with it. Marc sees them first.
 - In the children's game, Voltara's city lights show from space even while the city is dark.
 - At Voltara, the Actions list still calls the belt “belt practice”.
-- The belt still shows the old drawn rocket, not the child's painted ship. The film of landing on Voltara shows the old trade beacon.
+- The belt still shows the old drawn rocket, not the child's painted ship. The film of landing on Voltara shows the old trade beacon. The flight thread's new film has the painted planet and the painted beacon. It's here as `film.js` and `film.py`, and only the painted Voltara uses it (`build.py --next painted`), so the children don't have it yet.
+- On a landing, the card says “Tap the picture to skip.” It lies over the whole screen, so a tap does nothing until the child has tapped OK. The film ends by itself. Repaired in the painted Voltara only.
