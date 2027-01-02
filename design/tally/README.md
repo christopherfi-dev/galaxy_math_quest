@@ -2,7 +2,15 @@
 
 Written by the Conductor (the KIS Station thread) on 2 January 2027, for the Tally thread. Read [AGENTS.md](../../AGENTS.md) first, then this.
 
-**The first job is done:** [the page comparing Tally with KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md). This is the next one.
+**Nothing to do now.** Both jobs are done: [the page comparing Tally with KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md), and the three repairs below. They are in the main build, off for the children, and wait for Marc's yes.
+
+After trying them, the Conductor changed two things in `tallyfix.py`. Take that file from `codex/tally-build-07` before the next job.
+- **The can works on every bed with plants.** The brief said "what touching that bed does now". That was the Conductor's mistake: watering the seedlings would have asked about the grow-light or the ruler.
+- **The whole painted radio is the radio.** Its top half counted as the round window above it, so the recorder still got a no there.
+
+**Seen, not fixed:** on a phone, "tap to add a mark" is printed over "1 beep", "2 beeps" and so on, on Ravi's tally sheet. On an iPad it's fine.
+
+The next job comes after Marc's yes to [one Bag for every place](../../WORLD_MECHANICS.md#one-bag-everywhere).
 
 ## What Marc said, 2 January 2027
 
@@ -12,7 +20,7 @@ Written by the Conductor (the KIS Station thread) on 2 January 2027, for the Tal
 
 Just before that he passed on Codex's review. It says “Repair Tally's genuine puzzle faults” and “I'd resist any more major features for the moment.”
 
-## The job
+## The job, as it was given
 
 A child has the right idea and gets a no. Repair three places:
 

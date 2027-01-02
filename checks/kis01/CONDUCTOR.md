@@ -18,7 +18,7 @@ Marc, 2 January: “right. start conducting. this needs to be organized.” Each
 | Who | Now | Next |
 |---|---|---|
 | **Conductor** · KIS Station | [The rules for one Bag](../../WORLD_MECHANICS.md#one-bag-everywhere), for Marc's yes | Builds that Bag once, for every place. Then the other people and stuck things at KIS |
-| **Tally** · `claude/tally-align` | [Three puzzle repairs](../../design/tally/README.md), private | Tally's own list for the shared Bag |
+| **Tally** · `claude/tally-align` | Nothing. [Three puzzle repairs](../../design/tally/README.md) are in the main build, off for the children | After Marc's yes to the Bag: Tally's own list for it |
 | **Voltara** · `claude/voltara` | Nothing. [Three small display faults](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md#three-small-repairs-2-january-2027) are repaired in the private piece, and the Conductor looked at them too. The children's version still has them | After Marc has played it: its own list for the shared Bag |
 | **Flight and space** · `claude/leaving-kis` | Nothing. [All ten Gemini pictures](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/gemini#shown-at-game-size-2-january) are in, and Marc has seen them at game size | With his yes, puts them into its private copy. It leaves the ship's Bag alone |
 
@@ -51,6 +51,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- **Tally's three puzzle repairs**, for the children's link: [the recorder, the watering can and the star map](revision/tallyfix.py). After his yes, put `tallyfix` in the normal build. Only `flight.html` changes, and nothing new is saved.
 - **How the Bag works everywhere:** [the lines marked ◆](../../WORLD_MECHANICS.md#one-bag-everywhere). Two are really his: does it go everywhere with the child, and do buttons never name the thing, on Tally too? Codex played [the trial with Leo and Pip's cupboard](revision/fromtalk.py) and would approve it. It is off for the children.
 - **[New lines for the other people at KIS](story/WRONG_GIFTS.md)**, to read before they go in.
 - **The trips and the ship**, to play in the flight thread's private copy. They stay off for the children until he says so. Then put `trips` and `freeflight` in the normal build, and run `node checks/kis01/revision/classlogin_try.js trips` first. Saving and places were tried in a browser with made-up children against a private copy of his server, not on an iPad: a second iPad opens inside the same ship in the same galaxy, and classmates see the ship where it is.
