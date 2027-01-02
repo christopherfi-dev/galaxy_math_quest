@@ -1,24 +1,23 @@
 # Chronosia: what it looks like
 
-*For Marc, from the Looks thread, 2 January 2027. I played Chronosia on the children's version, by day and in the evening. I looked at all 28 places on an iPad both ways up and on a phone. I saw everything here myself, unless it says "code only". I changed nothing in the game.*
+*For Marc, from the Looks thread, 2 January 2027. I played the children's version. I looked at all 28 places by day and in the evening, on an iPad both ways up and on a phone. I saw all of this myself, unless it says "code only". I changed nothing in the game.*
 
 ## 1. The answer
 
-**The paintings are beautiful, and every one of them can fill the iPad the way KIS does.** None has to be painted again for that. Today they fill only about a third of an iPad held sideways. KIS fills four fifths.
+**The paintings are beautiful, and all of them can fill the iPad the way KIS does.** No new painting is needed for that. Today they fill about a third of an iPad held sideways. KIS fills four fifths.
 
-What spoils Chronosia most is what happens when a job opens. The painted world goes away, and flat shapes on dark blue take its place. The Backward Mountain turns into a purple triangle.
+**Do Gemini's pictures play right?** All 34 paintings do. Eight of the cut-out animals, people and things don't, and some are never used. Those are small repairs.
 
-The second thing is that a child's work doesn't show. They mend all eight clocks, and the clock board on the wall is still broken.
+**What spoils it most:** when a job opens, the painted world goes away. The Backward Mountain turns into a purple triangle.
 
 ![Tower Square today, and a mock-up of the same painting in the KIS frame](looks/1_today_and_mockup.jpg)
 
 ## 2. Keep this
 
-- **The top of the Clock Tower.** Eight valleys under eight stripes of sky. It is the best picture in Chronosia, by day and in the evening.
-- **The five painted sunsets:** Council Hall, Tick Lane, the Hollow Tree, Tower Square and the Landing Field. Lamps glow and doors are lit.
-- **The black cave.** Only the mouth is lit. Then the lantern shows a whole cave.
-- **The people.** The Keeper, the tired Watcher, the runners, the family at the tree, the brass dog.
-- **The wooden signs with names,** on an iPad. They are easy to read.
+- **The top of the Clock Tower.** Eight skies over eight valleys. It is the best picture in Chronosia.
+- **The painted evenings** at Council Hall, Tick Lane, the Hollow Tree and Tower Square.
+- **The black cave,** before and after the lantern.
+- **The people:** the Keeper, the tired Watcher, the family, and the children who run out of their doors in the evening.
 
 ![The two best screens](looks/2_best.jpg)
 
@@ -26,14 +25,12 @@ The second thing is that a child's work doesn't show. They mend all eight clocks
 
 | Where | What happens | How bad |
 |---|---|---|
-| Everywhere, iPad sideways | A small picture. Beside it: a typing box and a report that counts the child's corrections. | Puts them off |
-| Backward Mountain | The words say you are at the top. The picture still shows you at the bottom. | Puts them off |
-| Clock Tower | All eight clocks are right, but the wall still shows times like 6:79. The stair door "swings open" and stays shut. | Puts them off |
-| Danger meter, case board, Council notice, quake roll | The words tell of a needle, a note and six wild lines. The picture is blank. They are drawn, but **hidden behind the painting**. | Puts them off |
-| The day turns | It is words on a card, indoors. Nothing shakes. The first evening they walk into is a grey-brown one. | Puts them off |
+| Everywhere, iPad sideways | A small picture, beside a typing box and often a report of the child's corrections. | Puts them off |
+| Backward Mountain | The words say you are at the top. The picture shows you at the bottom. | Puts them off |
+| Clock Tower | You mend all eight clocks. The wall still says times like 6:79, and the "open" door is shut. | Puts them off |
+| Danger meter, case board, notice, quake roll | The needle and the writing are **hidden behind the painting**. The child sees blanks. | Puts them off |
+| The day turns | Only words on a card. The first evening outside is grey-brown. | Puts them off |
 | Phone | The signs are arrows with no names. | Puts them off |
-| Clockwork Cougar | It sits behind its rock. Half of it is hidden. | Small |
-| Arriving by a side path | The sign covers the cadet. | Small |
 
 Nothing in the looks stops a child completely.
 
@@ -41,27 +38,60 @@ Nothing in the looks stops a child completely.
 
 ## 4. The three jobs, from the looks side
 
-- **Clock Tower.** The Keeper, the gears and the board are a lovely start. The job's own picture is clear and big, but it is flat circles on dark blue. The reward should be the painted board: right times, turning gears, an open door. Today none of it changes.
-- **Backward Mountain.** The idea is the best of the three, and the picture is the weakest. A child never sees the mountain shrink. The painting has one trail, and the job has three. The top and the half-buried capsule have no picture at all.
-- **The lantern and the black cave.** The cave is the best "before and after" in Chronosia. Then the wall with the water times opens as a purple table on dark blue, and the cave is gone.
-
-## 5. The looks questions
-
-**Filling the screen.** I put all 28 places into the KIS frame, in my own browser only.
-
-- **Cut off:** a thin strip of grass, floor or water along the bottom, about 4 parts in 100. No person, sign or thing is in it. The sides stay whole.
-- **Covered while a word card is open:** the cadet's legs, and the sign at the bottom middle in nine places. Both come back when the card closes.
-- **Sharp enough?** Yes. The files are 2,360 dots wide, and that frame needs about 2,300.
-- **Upright and on a phone,** Chronosia is already the same size as KIS and Tally. They have a Zoom button there. Chronosia has none.
-- The list, painting by painting, is at the end.
-
-**Day and evening.** Day is strong everywhere. In the evening, six places have a real sunset painting and look wonderful. About fifteen get a grey-brown filter over the day picture. They look muddy, and the bright clouds and signs look like stickers. Indoors, the windows still show bright day.
+- **Clock Tower.** A lovely room. The job itself is flat circles on dark blue. The reward should be the painted board, right at last.
+- **Backward Mountain.** The best idea and the weakest picture. A child never sees the mountain shrink. Your own painting would already do, as the mock-up shows.
+- **The lantern and the black cave.** A wonderful "before and after". Then the wall of water times opens as a purple table, and the cave is gone.
 
 ![The two weakest screens](looks/3_weakest.jpg)
 
-**Size beside the cadet.** Good. I found no huge hose or shelf here. Doors, benches, tables and people fit.
+![A mock-up of the mountain job on Marc's own painting](looks/6_climb_mockup.jpg)
 
-**The jobs' own pictures.**
+## 5. The looks questions
+
+**Gemini's pictures that don't play right**
+
+| Picture | What happens now |
+|---|---|
+| The digger, the cat | You touch them and nothing moves. The digger should peek out. The cat should yawn. |
+| Clockwork Cougar | Its own rock hides half of it. |
+| Tin box | It is tiny, and you stand in front of it while you open it. |
+| The runners | They never run home. That only plays if you are in Tower Square when the day turns, and you are always in the Quake Station then. (Code only.) |
+| The tower's pendulum | It never swings, even when the clocks run again. |
+| The old climber | Talks, but the talking picture doesn't play. |
+| The boat | It is shorter than the cadet. |
+
+**Painted, but never used:** the time capsule, a nest with hatching eggs, the cougar and the tortoise walking, an old map, a note in a bottle, a rope with a hook. The capsule would help most. The mountain job talks about it, and a child never sees it.
+
+**Filling the screen.** I put all 28 places into the KIS frame, in my own browser. Only a thin strip of ground at the bottom is cut. No person, sign or thing is in it. An open word card covers the cadet's legs, and the bottom sign in nine places, until it closes.
+
+**The evening.** Six places have a real painted evening. Fifteen have a grey-brown filter instead, and they look muddy. Those fifteen may not need Gemini. I made the one below by computer, from your Quake Hill and your Council Hall sunset. I tried six places. They look right at this size. Close up I can still see marks, so each one needs a careful clean-up.
+
+![A mock-up: Quake Hill in the evening, in the KIS frame](looks/5_evening_mockup.jpg)
+
+**Can you see the story?** Partly. The great clock and the runners stand still. But clouds slide by, leaves fall and birds fly, so the world doesn't look stopped. The first card talks about a crack in the sky. I looked at all 27 painted skies, and none has a crack.
+
+**For Gemini, most useful first**
+
+1. The Backward Mountain close up, with three trails and a top that can sink.
+2. The mountain top, with room for the capsule you already have.
+3. The crack, see-through, to lay over any sky.
+4. The Council's book, open, with a small picture for each mission.
+5. The clock board close up, with its lever.
+6. The Watcher asleep at the desk.
+7. A bigger hut and a smaller nest.
+
+<details>
+<summary><b>More: size, signs, job pictures, phone, older iPad</b> (tap to open)</summary>
+
+**Size beside the cadet.** Almost everything fits. I stood the cadet beside doors, tables, benches and people. Three things are wrong. The climber's hut is like a dog house. The boat is shorter than the cadet. The nest is wider than the cadet is tall. The boat is a loose piece, so the code can make it bigger. The hut and the nest are part of their paintings.
+
+![The cadet beside the hut, the boat and the nest](looks/7_sizes.jpg)
+
+**Signs.** On an iPad a child can read them. They cover trees and sky. When you arrive by a side path, the sign can cover the cadet. At the Cave Mouth, stones hide the start of "Ring of Stones". On a phone, only doors have names, and those are tiny.
+
+**Where am I?** The bar at the top says "Planet Chronosia" almost everywhere, not the place's name. In 17 of the 22 outdoor places, the same trees stand in the same spots under the same clouds. River Walk and Tin Box Bank look like twins. It is easy to feel lost.
+
+**The jobs' own pictures**
 
 | Job | Its picture |
 |---|---|
@@ -70,43 +100,36 @@ Nothing in the looks stops a child completely.
 | Backward Mountain, the Council's book, danger meter | Breaks the spell. |
 | Chart House, Council timetable, portal log | A table or dots. Small type. |
 
-**Can you see the story?** Partly. The great clock has stopped and the runners stand still. But clouds slide by, leaves fall and birds fly, so it doesn't look like a world that has stopped. The crack in the sky is talked about from the first card, and I couldn't find it in any painting.
+**Upright and on a phone.** Chronosia is already the same size as KIS and Tally there. They have a Zoom button. Chronosia has none.
 
-**Signs.** On an iPad a child can read them. They cover trees and sky, and sometimes the cadet. On a phone, only doors have names, and those are tiny. The bar at the top says "Planet Chronosia" in every outdoor place, never the place's name.
+**An older iPad.** Each place loads one painting of 170 to 340 KB, plus its people and plants. That is light. The KIS frame would use the same files, and they are sharp enough for it. Nearly 4 MB of pictures load twice at the start, once in an old format. I measured this on a computer, not on an old iPad.
 
-**An older iPad.** Each place loads one painting of 170 to 340 KB, plus its people and plants. That is light. About 4 MB of pictures load twice at the start, once in an old format. I measured this on a computer, not on an old iPad.
+**Small things.** A rainbow cloud can float in front of the great clock. Indoors, the windows still show bright day in the evening.
 
-**For Gemini, most useful first**
-
-1. The Backward Mountain close up, with three trails and a top that can sink.
-2. The mountain top, with the half-buried capsule.
-3. Quake Hill at sunset. It is the first evening a child walks into.
-4. The Council's book, open, with a small picture for each mission.
-5. Sunsets for the other outdoor places: Mountain Foot, Chart House, Portal Terrace and the Bridge first.
-6. The crack, see-through, to lay over any sky.
-7. The clock board close up, with its lever and plates.
-8. The Watcher asleep at the desk.
+</details>
 
 ## 6. What to do first
 
+None of these needs a new painting.
+
 | | What | How big | What it could break |
 |---|---|---|---|
-| 1 | **Give Chronosia the KIS frame on an iPad sideways.** No painting needed. | Medium | Taps and the side menu. Not saves, not the story. |
-| 2 | Bring the hidden things in front: needle, notes, quake lines, the cougar. | Small | Nothing I can see |
-| 3 | Show the work: right times on the board, the door open. | Small | Nothing I can see |
-| 4 | Put the place's own name in the bar, and names on the phone's signs. | Small | Room on a phone |
-| 5 | The mountain, painted, with a top that comes down. | Big | The job's picture. The task stays as it is. |
-| 6 | The sunsets. | Medium, mostly Gemini | Nothing |
+| 1 | **Give Chronosia the KIS frame on an iPad sideways.** | Medium | Taps and the side menu. Not saves, not the story. |
+| 2 | **Make Gemini's pictures play right,** and bring the hidden notes and needles to the front. | Small | Little. Touch each one to check. |
+| 3 | Show the child's work: right times on the board, an open door. | Small | Little |
+| 4 | Fifteen real sunsets from your own paintings. | Medium | Nothing. Each needs a clean-up and a look by eye. |
+| 5 | The climb, on your mountain painting. | Medium | Only the job's picture. The task stays the same. |
+| 6 | The place's own name in the bar, and names on the phone's signs. | Small | Room on a phone |
 
 ## 7. Questions for Marc
 
-1. **Which should Gemini paint first: the mountain with its three trails, or the sunsets?** My pick is the mountain. It is one of the three jobs that matter most, and it has the weakest picture.
-2. **Should the sky stand still until the day turns?** Clouds stop, leaves hang, birds wait. When the child has done the work, it all moves again. My pick is yes. It needs no painting.
+1. **Do you like the sunset I made from your Council Hall painting?** If you do, all fifteen can be made that way. My pick is yes.
+2. **Should the sky stand still until the day turns?** Clouds stop, leaves hang, birds wait. When the child has done the work, it all moves again. My pick is yes.
 
 ## 8. For the others
 
-- **Mechanics:** the clock board on the wall doesn't draw itself again when the clocks are right, and the "down" signs sit where the word card opens.
-- **Quest:** the crack, the Watcher asleep and the capsule are told in words, but no picture shows them.
+- **Mechanics:** in the game, touching a thing skips the step that makes it move (`showSpot` returns before `tapProp`). The wall board isn't drawn again when the clocks are right.
+- **Quest:** the crack, the sleeping Watcher and the mountain top are told in words, and no picture shows them.
 
 <details>
 <summary><b>For the builders: all 28 places in the KIS frame</b> (tap to open)</summary>
