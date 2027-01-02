@@ -8,7 +8,8 @@ const ship={tess:{met:true,heard:true,inside:true,at:'dock',raced:true,due:false
 // One Bag everywhere: things from KIS Station, Tally Station and Voltara travel together.
 // In 11 Leo still waits for his lunch. In the others he has had it, and his string is tied to the magnet.
 const BEFORE=['cap','button','spoon','pencil','magnet','ball','mustard'],AFTER=['cap','button','spoon','pencil','string','magnet','ball','keepsake'],TALLY=['battery','jokes','peas','firstaid','cocoa','mapA','mapB'];
-// These three begin away from KIS, in the finished ship of 8. The ship's own Bag holds nearly everything there is to carry, and two treasures stand on its shelf.
+// 15 and 16 are for painted Voltara: about to land there for the first time, and by the plan table with every number found.
+// These begin away from KIS, in the finished ship of 8. The ship's own Bag holds nearly everything there is to carry, and two treasures stand on its shelf.
 const away={
  12:{own:AFTER,inv:['burst','stone'],go:things=>{
   landTally();const t=TS();TJ().askedJ2=true;
@@ -18,7 +19,9 @@ const away={
   S.mode='planet';S.at='numerix';S.hint=true;Object.assign(V(),{sc:'meadow',need:{}});PL.x=.3}},
  14:{own:[...AFTER,'key','card','oil','fuse','chart','copy','wrench','wings'],inv:['burst','stone','ckey','lantern'],ship:{open:true,light:'warm',visits:2,styled:true,shelf:['keepsake','cap']},
   tally:['battery','keycard','stick','firstaid','cocoa','badge','mapA','mapB','seeds','scissors','presents','recorder','glasses','cup','peas','diary','note','can','clipboard','suit','vitamins','tray','slippers','mug2','plant','tin2','boot','glove','bolt','sock','headphones','tape','goggles','gardenGlove','puzzles','hat','yoyo','rag','duck','spoon','rocket','jokes','handbook','ruler','pens'],
-  go:things=>{landTally();Object.assign(TS(),{told:1,pocket:things});for(const k of things)TS().taken[k]=true;S.mode='space';S.at='databa'}}
+  go:things=>{landTally();Object.assign(TS(),{told:1,pocket:things});for(const k of things)TS().taken[k]=true;S.mode='space';S.at='databa'}},
+ 15:{own:AFTER,inv:[],go:()=>{S.mode='space';S.at='numerix'}},
+ 16:{own:AFTER,inv:['ckey'],go:()=>{S.mode='planet';S.at='numerix';Object.assign(V(),{sc:'hall',fed:true,crossed:true,met:true,count:true,need:{R:true,C:true,I:true},short:true});PL.x=.42}}
 };
 const places={
  1:{story:{moved:true,light:true,turned:true,valve:true,fuse:true,loaded:true,wingOpen:true},taken:['wrench','fuse'],placed:[{thing:'fuse',room:'power',at:'fusebox',how:'in'}],seen:['nav','shield','engine','weapons','power'],room:'power',x:1200,y:720},

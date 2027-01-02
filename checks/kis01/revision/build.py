@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 
 # Work the children don't have yet. Only a scratch build may hold it.
-NEXT = ("fromtalk", "onebag")
+NEXT = ("fromtalk", "onebag", "painted")
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -42,6 +42,9 @@ def build(target, omit=(), extra=()):
         import fromtalk
         station = fromtalk.apply(station)
     flight = voltarakis.apply(flight, station)
+    if "painted" in extra:
+        import voltarapaint
+        flight = voltarapaint.apply(flight, station)
     if "onebag" in extra:
         import onebag
         flight, station = onebag.flight(flight), onebag.station(station)

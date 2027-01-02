@@ -1,6 +1,6 @@
 """Make the private copy of everything waiting for Marc's yes, with places to start.
 
-    python3 -B ../../../revision/build.py --out BUILD --next fromtalk --next onebag
+    python3 -B ../../../revision/build.py --out BUILD --next fromtalk --next onebag --next painted
     python3 -B make.py BUILD OUT
 
 It doesn't touch the play link. Its games have their own names, so they never mix with anyone's saves.
@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 IMG = HERE.parents[4] / "docs/rooms/img"
 FIRST = '<meta charset="utf-8">'
 APART = """<script>(()=>{
-const who=/^kis-projector-([1-9]|1[0-4])$/.exec(window.name),pre='kis-projector:'+(who?who[1]:0)+':';
+const who=/^kis-projector-([1-9]|1[0-6])$/.exec(window.name),pre='kis-projector:'+(who?who[1]:0)+':';
 if(!who)location.replace('../index.html');
 for(const f of ['getItem','setItem','removeItem']){const real=Storage.prototype[f];Storage.prototype[f]=function(k,...v){return real.call(this,pre+k,...v)}}
 const Channel=window.BroadcastChannel;if(Channel)window.BroadcastChannel=class extends Channel{constructor(name){super(pre+name)}};
@@ -67,6 +67,6 @@ for name, (before, after) in BESIDE.items():
     assert game.startswith(FIRST) and game.count(before) == 1, name
     (out / "kis" / name).write_text(FIRST + APART + game[len(FIRST):].replace(before, after), encoding="utf8")
 take((IMG / "tally").iterdir(), out / "kis/tally-demo/art")
-take((p for p in IMG.glob("*.webp") if re.match(r"(?:r\d\d|docking|hangar|entry|greenhouse)_(?!.*2360)", p.name)), out / "kis/rooms/img")
+take((p for p in IMG.glob("*.webp") if re.match(r"(?:(?:r\d\d|docking|hangar|entry|greenhouse|voltara)_|myship)(?!.*2360)", p.name)), out / "kis/rooms/img")
 files = [p for p in out.rglob("*") if p.is_file()]
 print("made", out, len(files), "files,", round(sum(p.stat().st_size for p in files) / 2**20, 1), "MiB,", len(pictures), "little pictures in the start page")

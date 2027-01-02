@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>KIS private copy</title>
-<meta name="claude:search" content="A private test copy of a space adventure game played by touch. Try one bag in four places: two space stations, a planet and your own spaceship. Give things to people while you talk, try things on what is stuck, and find things in a very full bag. Dark blue starry start screen with large buttons.">
+<meta name="claude:search" content="A private test copy of a space adventure game played by touch. Land your own spaceship on a painted planet, meet three funny councillors and bring a dark city’s lights back. Or try one bag in four places: two space stations, a planet and your own ship. Dark blue starry start screen with large buttons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark}
@@ -43,7 +43,10 @@ const page=n=>{try{return JSON.parse(store.getItem(pre(n)+'gmq-rehearsal-kis-fg-
 // Each place keeps the number its saved game already has.
 // 3 is an older new game. It only shows if somebody has started it.
 const groups=[
- ['New to try: one Bag everywhere',[
+ ['New to try: painted Voltara',[
+  [15,'Land on Voltara','You’re in space, in your own ship. Touch Voltara, land, and look around. Then find Lumi.'],
+  [16,'The power comes back','You’re in the Council Hall, by the plan table. Touch it, choose places for up to 1,650 energy, then touch Switch on.']]],
+ ['One Bag everywhere',[
   [11,'KIS Station','You’re next to Leo. Your Bag has things from KIS, Tally and Voltara.'],
   [12,'Tally Station','You’re with Chief Nok. The same Bag came with you.'],
   [13,'Voltara','You’re in the meadow, by the butterfly. The same Bag is here too.'],
