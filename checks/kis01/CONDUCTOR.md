@@ -20,7 +20,7 @@ Marc, 2 January: “right. start conducting. this needs to be organized.” Each
 | **Conductor** · KIS Station | [The rules for one Bag](../../WORLD_MECHANICS.md#one-bag-everywhere), for Marc's yes | Builds that Bag once, for every place. Then the other people and stuck things at KIS |
 | **Tally** · `claude/tally-align` | [Three puzzle repairs](../../design/tally/README.md), private | Tally's own list for the shared Bag |
 | **Voltara** · `claude/voltara` | [Three small display faults](../../design/voltara/README.md), private | Waits for Marc to play. Then its own list for the shared Bag |
-| **Flight and space** · `claude/leaving-kis` | Nothing. It waits for [ten pictures from Gemini](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/gemini) | – |
+| **Flight and space** · `claude/leaving-kis` | Nothing. [All ten Gemini pictures](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/gemini#shown-at-game-size-2-january) are in, and Marc has seen them at game size | With his yes, puts them into its private copy. It leaves the ship's Bag alone |
 
 - All of them work under [Marc's eight rules](leaving/README.md). Only the Conductor changes the children's link or this branch, after Marc's yes. The other worlds wait until he asks.
 - [The trips to every galaxy, the ship's menu and going inside the ship](leaving/trip/README.md) are in the main build behind a switch, **off for the children**: `build.py --next trips`, and [what joins them to the class](revision/trips.py). Bring `leaving/trip` and `leaving/art` over as they are, never the whole branch.
@@ -56,6 +56,7 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 - **The trips and the ship**, to play in the flight thread's private copy. They stay off for the children until he says so. Then put `trips` and `freeflight` in the normal build, and run `node checks/kis01/revision/classlogin_try.js trips` first. Saving and places were tried in a browser with made-up children against a private copy of his server, not on an iPad: a second iPad opens inside the same ship in the same galaxy, and classmates see the ship where it is.
 - **[The page comparing Tally with KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md)**. Its first two questions are about the Bag, and the rules above answer them. The third can wait.
 - **Voltara's first night**, to play in its own thread.
+- **The ten space pictures:** his yes, in the flight thread.
 - **[Voltara played like KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md)**, to play in that thread's private copy, with its new words to approve. It is on `claude/voltara`, switched off.
 - One small file for his server, so that classmates show in four more KIS rooms: [the steps](../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md).
 - Better help in [three jobs](playtest/README.md#what-the-playtest-found): Target Practice, Cargo Load and Heat Scan. Left alone for now.
