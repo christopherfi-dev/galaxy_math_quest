@@ -100,7 +100,9 @@ KIS has one dark bar and a full-screen picture. So does the ship, in the flight 
 - **The Bag** shows the child's KIS things, and works the way it does at KIS.
 - **Proposal:** a Map button like KIS's, for the streets the child has visited.
 
-**Walking, menu and Bag next to KIS and Tally.** Marc asked on 1 January 2027: "is it connected to the same as KIS and the tally station about the mechanics about how the students astronaut is walking around? And the menu and will there be a bag, etc.? Does this work for my side view?" Played at iPad size. Nothing is changed or decided.
+**Walking, menu and Bag next to KIS and Tally.** Marc asked on 1 January 2027: "is it connected to the same as KIS and the tally station about the mechanics about how the students astronaut is walking around? And the menu and will there be a bag, etc.? Does this work for my side view?" Played at iPad size. This table is about the children's version.
+
+**Since then:** on 2 January 2027 Marc chose the steps, the menu and the Bag, and kept the side view. They are in his private copy: [Voltara played like KIS Station](LIKE_KIS.md).
 
 | | KIS and Tally | Voltara now | With a side view? |
 |---|---|---|---|
@@ -144,7 +146,7 @@ These are your own words. Tell me the number of any that's out of date.
 
 ## Seen, not fixed
 
-- "Go on" loses the rest if the child touches anything else. That hides the clue about the missing energy too.
+- "Go on" loses the rest if the child touches anything else. That hides the clue about the missing energy too. *Repaired in [the private copy](LIKE_KIS.md).*
 - From a tower of 1,260, no plan can win the next day. Nothing says so.
 - Three-digit answers are cut off in the boxes at the plan table.
 - After the best ending, the station's report still says, "Its power tower is weak."

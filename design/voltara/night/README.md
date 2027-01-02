@@ -65,10 +65,10 @@ The 21 sentences about the places are the game's own, unchanged.
 | `add.py` | Puts the night view into a built copy. Each change must match the game exactly once, or it stops. |
 | `places.js` | The 21 places and the people, drawn in code. Each place has a dark and a lit look. |
 | `night.js`, `night.css` | The night view. |
-| `private.py`, `private/` | Makes Marc's private copy: only Voltara, two starting points, its own saves, no class log-in. |
+| `private.py`, `private/` | Makes Marc's private copy: only Voltara, three starting points, its own saves, no class log-in. Since 2 January 2027 it also has [KIS's steps, menu and Bag](../LIKE_KIS.md). |
 
 ```
-python3 -B checks/kis01/revision/build.py --out BUILD
+python3 -B checks/kis01/revision/build.py --next voltarakis --out BUILD
 python3 -B design/voltara/night/add.py BUILD
 python3 -B design/voltara/night/private.py BUILD OUT
 ```
@@ -79,7 +79,7 @@ Claude played it on a computer, by touch, at iPad and phone sizes. No AI testers
 
 - **Night view:** both ways up on iPad and phone sizes, 1, 4, 12, 13 and 17 places, hurrying, closing the game at three moments, turning the iPad, reduced motion, sound on, the card at the end, no second night view.
 - **Sharing:** before today's plan, after it with room, after it without room, before any plan, "Keep it", switching the Nomads off again, and two kinds of older game. The morning report no longer says that the Nomads sat in the dark.
-- **Private copy:** both starts from its first page, starting again, flying away.
+- **Private copy:** both starts from its first page, starting again, flying away. On 2 January 2027, again, with the third start and KIS's controls.
 
 Not checked: a real iPad, and real children.
 
@@ -93,7 +93,7 @@ Not checked: a real iPad, and real children.
 
 Codex found this on 1 January 2027. The plan table says, "The tower is full at 2,000." But the morning report asked how much energy the tower should hold, and the answer it wanted could be more than 2,000. A child who answered 2,000 was told it was too low.
 
-The Conductor changed three lines, after Marc said yes in the KIS thread. They are in `checks/kis01/revision/voltarawords.py` on `codex/tally-build-07`, and on the children's play link since 1 January 2027. The students' class game still has the old lines. So does Marc's private copy of the first night, because it was made earlier.
+The Conductor changed three lines, after Marc said yes in the KIS thread. They are in `checks/kis01/revision/voltarawords.py` on `codex/tally-build-07`, and on the children's play link since 1 January 2027. The students' class game still has the old lines. Marc's private copy has the new ones since 2 January 2027.
 
 ## Seen, not fixed
 
