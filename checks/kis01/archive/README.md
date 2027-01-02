@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [The ten space pictures at game size](../leaving/gemini/README.md#shown-at-game-size-2-january) · Shown to Marc in private, waiting for his yes. He said: “Show me how they look at actual game size, starting with Tally, Brindaro and Xylophora. Keep everything private until I've approved it.” No game changes.
+
 2 January 2027 · [Gemini space pictures S1 to S10](../leaving/gemini/originals/) · Marc sent all ten originals for the flight thread. No game changes.
 
 1 January 2027 · [Ten space pictures to make in Gemini](../leaving/gemini/README.md) · A ZIP for Marc. No game changes. Marc passed on Codex's order: Tally Station, Brindaro and Xylophora first, flat maps that could turn later, and no 3D yet. Codex then checked the kit: no second ZIP, and the first four pictures are looked at in game size before the rest are made.

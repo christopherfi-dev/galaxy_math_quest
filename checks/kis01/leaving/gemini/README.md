@@ -1,6 +1,6 @@
 # Space pictures for Gemini
 
-**[All ten Gemini originals are here](originals/).** Marc supplied S1.jpg through S10.jpg on 2 January 2027. The files are unchanged. They have not been fitted to the game yet.
+**[All ten Gemini originals are here](originals/).** Marc supplied S1.jpg through S10.jpg on 2 January 2027. The files are unchanged. They have been shown to Marc at game size and are waiting for his yes. They are not in the game yet.
 
 Start with [Tally lit](originals/S1.jpg), [Tally dark](originals/S2.jpg), [Brindaro](originals/S3.jpg) and [Xylophora](originals/S4.jpg) at the sizes below.
 
@@ -44,11 +44,26 @@ Codex's advice, passed on by Marc on 1 January: make S1 to S4, then look at thos
 
 Upright they are up to a sixth larger, and on a phone about half. Two things to watch: Brindaro's canyons look carved by water, and Xylophora doesn't look like a quilt.
 
+## Shown at game size, 2 January
+
+Marc asked to see them at game size, in private, before anything goes in. `fit/fit.py` makes game pictures from the originals, and `fit/show.js` photographs the real flight page with today's pictures and with the new ones in the same places. **The fitted pictures are not in this public repository.** They come back with those two commands.
+
+| Picture | What it looks like at game size |
+|---|---|
+| Tally Station | The best of all. Dome, greenhouse, engine and docking ring can be read. S2 lies exactly over S1, so nothing has to be made by code. With the power off, two painted stripes are gone too: the orange one and the green one. |
+| Brindaro | A canyon carved by water. The ruler is gone. |
+| Xylophora | Better than today's tiles, but still a quilt. The rough plan had too many small fields, and Gemini followed it closely. A new try needs a plan with bigger woods, water and hills. |
+| Voltara | Beautiful land, but the rainbow is gone: the pink and gold sit at the poles, where a child can't see them. The story opens with “Rainbow skies!” `fit.py` adds rainbow clouds round the city, and the city's lights. |
+| Chronosia | Real land with a river and the Backward Mountain. The crack goes over it. The eight times of day hardly show. |
+| Tamber, Zephyron, the beacon, the unsafe planets | Good as they are. |
+
+Together they weigh about 740 KB. Today's weigh about 310 KB.
+
 ## Preparing the pictures for the game
 
 1. Keep the originals in `originals/`, with their real extensions.
-2. Wrap each map with `ball()` in `make/plans.py`. It has the light the game uses now. If the left and right edges don't meet, blend them.
-3. Lay S2 over S1. The windows must match. If they don't, make the dark one from S1 by code.
+2. `fit/fit.py` wraps each map, in the light the game uses now, and cuts out Tally and the beacon. If the left and right edges don't meet, blend them.
+3. Tally's lit and dark pictures match exactly. Give the station the width that keeps today's height (`show.js` has it).
 4. Put the city lights, the crack, the ring and the blinking lamp where the new pictures have room for them.
 5. Show Tally lit or dark by whether the child has restored the power. Its words in space still say “dark and quiet” afterwards. Marc sees old and new words first.
 6. **Take the cockpit window pictures again** with `../trip/window.js`. They are photographs of the real flight, so they need no Gemini picture.
