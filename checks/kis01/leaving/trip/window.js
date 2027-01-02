@@ -1,4 +1,4 @@
-// Makes the five pictures for the ship's big window.   node window.js BUILD   (a BUILD from trip.py)
+// Makes the pictures for the ship's big window: one for each place, and a second one for what a child can light up.   node window.js BUILD   (a BUILD from trip.py)
 // The real flight page draws them, so the window shows the same planets in the same places. Names, signs and the ship itself are left out: nobody writes names on space.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
 const build = path.resolve(process.argv[2]), out = path.join(__dirname, 'window'), W = 1760, H = Math.round(W * 468 / 1100), FINE = 1.5;      // the same shape as the hole in the cockpit wall: DOCK_VIEW in KIS. FINE: from the pilot's seat it fills an iPad, so it needs more dots
@@ -10,10 +10,10 @@ const beside = `(() => { spSky(); for (const [id, x, y] of [['metrica', .9, .78]
   await p.goto(url + 'nothing.html'); await p.evaluate(s => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, start); await p.goto(url + 'flight.html');
   await p.waitForFunction(`typeof KT !== 'undefined' && KT.full && Object.values(SPIMG).every(i => i.complete)`, null, { timeout: 60000 });
   await p.evaluate(`S.sos = 1; ktShut(); spTag = ktSign = ktOwn = nearDrawZoom = nearDraw = drawLog = () => null; 0`);
-  for (const at of ['station', 'metrica', 'numerix', 'databa', 'geometrica']) {
-    await p.evaluate(`S.at = '${at}'; KT.scan = KT.ask = KT.hop = null; KT.in = ${at === 'station' ? 0 : 1}; 0`); await p.waitForTimeout(700);
-    const png = path.join(out, at + '.png'), d = await p.evaluate(at === 'station' ? `${beside}, cv.toDataURL('image/png')` : `cv.toDataURL('image/png')`); fs.writeFileSync(png, Buffer.from(d.split(',')[1], 'base64'));
-    execFileSync('python3', ['-c', `from PIL import Image; import sys; i = Image.open(sys.argv[1]).convert('RGB'); print(sys.argv[2], i.size); i.resize((${Math.round(W * FINE)}, ${Math.round(H * FINE)}), Image.LANCZOS).save(sys.argv[2], quality=86, method=6)`, png, path.join(out, at + '.webp')], { stdio: 'inherit' }); fs.unlinkSync(png);
+  for (const name of ['station', 'metrica', 'numerix', 'databa', 'geometrica', 'numerix_lit', 'databa_lit']) {
+    const [at, lit] = name.split('_'); await p.evaluate(`S.tally = ${lit ? '{ power: true }' : 'null'}; S.v = ${lit ? '{ plan: [0] }' : 'null'}; if (ktLit('${at}') !== ${!!lit}) throw Error('the lights are wrong at ${name}'); S.at = '${at}'; KT.scan = KT.ask = KT.hop = null; KT.in = ${at === 'station' ? 0 : 1}; 0`); await p.waitForTimeout(700);
+    const png = path.join(out, name + '.png'), d = await p.evaluate(at === 'station' ? `${beside}, cv.toDataURL('image/png')` : `cv.toDataURL('image/png')`); fs.writeFileSync(png, Buffer.from(d.split(',')[1], 'base64'));
+    execFileSync('python3', ['-c', `from PIL import Image; import sys; i = Image.open(sys.argv[1]).convert('RGB'); print(sys.argv[2], i.size); i.resize((${Math.round(W * FINE)}, ${Math.round(H * FINE)}), Image.LANCZOS).save(sys.argv[2], quality=86, method=6)`, png, path.join(out, name + '.webp')], { stdio: 'inherit' }); fs.unlinkSync(png);
   }
   await b.close(); site.close();
 })().catch(e => { console.error(e.message); process.exit(1); });

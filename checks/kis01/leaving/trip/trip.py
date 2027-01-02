@@ -12,7 +12,7 @@ import base64, json, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
 CHILDREN = "d381a0a8"      # codex/tally-build-07: what the children play since 1 January 2027, with the new full-screen Tally Station
-OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber", "voltara", "beacon", "tally"] + [f"rock{i}" for i in range(5)]
+OLD_ART = ["ship", "mate"] + [f"rock{i}" for i in range(5)]      # the planets, Tally Station and the beacon are in art/, painted by Gemini
 
 
 # The ship's bar. It has the same place and the same look as the one on KIS: what the child has on top, what the ship can do below

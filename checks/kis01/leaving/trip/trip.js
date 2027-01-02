@@ -18,6 +18,7 @@ const KTW = {
   numerix: 'Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land.',
   numerixOpen: 'Galaxy Numerix. Your ship scans every planet. Only Voltara lights up. It has air you can breathe and ground you can walk on. Tap it to land, or tap the trade beacon to trade.',
   databa: 'Galaxy Databa. Your ship scans every planet, and not one of them is safe. But Tally Station floats here, dark and quiet. A mission called Operation Stardust waits inside. Tap the station to dock.',
+  databaLit: 'Galaxy Databa. Your ship scans every planet, and not one of them is safe. But look at Tally Station! Its windows are shining, because you brought the power back. Tap the station to dock.',
   geometrica: "Galaxy Geometrica. Your ship scans every planet, and none of them light up. But one is a possible planet: Zephyron. You can't land yet.",
   zephyron: "Your radio picks up a strange sound from Zephyron. Is that singing? Your scanner finds huge fields of grass, waving in the wind. We are currently running tests, so you can't land yet.",
   sign: ['Possible planet', 'We are currently running tests.'],
@@ -34,7 +35,8 @@ const KTW = {
   frozen: "It is so cold here that the air has frozen. You can't land." };
 
 /* ---- what is in each galaxy. "wide" is for a screen on its side, "tall" for one held upright: across, down, size. The dark ones come in four kinds, and
-   the kind says why nobody can land. stay: a touch is answered from where the ship is. open: nothing to scan, it is always bright. soft: it isn't round, so its light has no edge. sign: dark, but it might be safe, so it carries a warning sign ---- */
+   the kind says why nobody can land. stay: a touch is answered from where the ship is. open: nothing to scan, it is always bright. soft: it isn't round, so its light has no edge. sign: dark, but it might be safe, so it carries a warning sign.
+   pic: which picture it has now, when that isn't its own name ---- */
 const KTG = {
   metrica: { wide: [.13, .79], tall: [.2, .8], here: [
     { id: 'chronosia', name: 'Chronosia', rim: '#ffc9b0', wide: [.31, .33, .15], tall: [.29, .25, .175], go: () => landChrono() },
@@ -57,13 +59,15 @@ const KTG = {
     { id: 'databa_cloudy', dark: 'cloudy', wide: [.87, .62, .11], tall: [.84, .63, .12] },
     { id: 'databa_frozen', dark: 'frozen', wide: [.8, .25, .056], tall: [.83, .2, .068] },
     { id: 'databa_airless', dark: 'airless', wide: [.36, .7, .05], tall: [.16, .55, .06] },
-    { id: 'tally', name: 'Tally Station', rim: '#8fe3e0', soft: true, span: .75, wide: [.57, .43, .22], tall: [.52, .42, .24], go: () => landTally() }] },
+    { id: 'tally', name: 'Tally Station', pic: () => ktLit('databa') ? 'tally_lit' : 'tally_dark', rim: '#8fe3e0', soft: true, span: .61, wide: [.57, .43, .22], tall: [.52, .42, .24], go: () => landTally() }] },
   geometrica: { wide: [.13, .79], tall: [.2, .8], here: [
     { id: 'geometrica_cloudy', dark: 'cloudy', span: 1.9, wide: [.27, .32, .085], tall: [.26, .22, .085] },
     { id: 'geometrica_frozen', dark: 'frozen', wide: [.86, .27, .065], tall: [.84, .22, .075] },
     { id: 'geometrica_airless', dark: 'airless', wide: [.79, .71, .075], tall: [.85, .67, .08] },
     { id: 'geometrica_molten', dark: 'molten', wide: [.39, .7, .05], tall: [.15, .56, .06] },
     { id: 'zephyron', dark: 'zephyron', sign: true, wide: [.58, .42, .19], tall: [.54, .41, .225] }] } };
+/* what the child did, seen from space: the power is back on Tally Station, or Voltara's city has light */
+const ktLit = g => g === 'databa' ? !!(S.tally && S.tally.power) : g === 'numerix' && !!S.v && !!(lastDay() || V().plan);
 const spSpot = o => { const a = spTall() ? o.tall : o.wide, m = Math.min(vw, vh); return { x: a[0] * vw, y: a[1] * vh, r: (a[2] || 0) * m }; };
 const SPMODE = { planet: 'voltara', world: 'beacon', chrono: 'chronosia', xylo: 'xylophora', len: 'brindaro', tamber: 'tamber', tally: 'tally', star: 'tally' };      /* which planet the ship rises from */
 const SPBELT = { x: .5, y: .735 };      /* the belt is one more place on the map, for those who want it */
@@ -114,7 +118,7 @@ function ktFly(R, dt) { let dx = 1, dy = -.3, W = R * 1.02, flame = false, ox = 
     if (y) { cx.lineJoin = 'round'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(6,9,18,.85)'; cx.strokeText(S.ship, x, y); cx.fillStyle = '#ffd98a'; cx.fillText(S.ship, x, y); } } }
 function ktArrive() { const id = SP.to; SP.to = null; SP.out = false; S.at = id; delete S.fly; save(); beep(520, .15); drawWords();
   if (KT.dest === id) { KT.dest = null; return dockStation(say); } if (KT.dest) return;      /* home from Coordinates: straight inside */
-  say(id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : KTW[id === 'numerix' && tradeOpen() ? 'numerixOpen' : id]); }      /* no invitation to trade while the beacon is silent */
+  say(id === 'station' ? 'The KIS Station. Home. Tap it, or type dock, to go inside.' : KTW[id === 'numerix' && tradeOpen() ? 'numerixOpen' : id === 'databa' && ktLit(id) ? 'databaLit' : id]); }      /* no invitation to trade while the beacon is silent */
 
 /* ---- the wormholes. Each one shows what its galaxy is about: measuring tapes for Metrica, the numbers 1 to 100 for Numerix, bar graphs for Databa, shapes for
    Geometrica. cols: deep, bright, second colour, ridges, ring, light at the end, flash. glow and haze: the mouth on the map. V: how long the picture on the walls is,
@@ -210,7 +214,7 @@ function ktInside(k, dt) { const bg = spImg('in_' + KT.g); cx.globalAlpha = spSt
   for (let i = 0; i < 90; i++) { cx.fillStyle = `rgba(226,240,255,${.3 + .5 * beltHash(i, 13) + (calm || i % 6 ? 0 : .2 * Math.sin(tNow * 1.4 + i))})`; circ(beltHash(i, 17) * vw, beltHash(i, 19) * vh, .5 + Math.pow(beltHash(i, 23), 4) * 1.7); cx.fill(); }
   { const y = spSpot(KTG[KT.g]).y, W = Math.min(vw, vh) * .23; KT.up = (KT.up || 0) + (y - ktFloor(y, W * .3) - (KT.up || 0)) * Math.min(1, dt * 5); }
   const big = .25 + .75 * spEase(k), list = KTG[KT.g].here, at = list.map(spSpot), done = ktDone(); if (done && KT.scan) KT.scan = null; cx.save(); cx.translate(vw / 2, vh / 2); cx.scale(big, big); cx.translate(-vw / 2, -vh / 2);
-  list.forEach((o, i) => { const p = at[i], W = p.r * 2 * (o.span || 1), Y = p.y + (calm ? 0 : Math.sin(tNow * .5 + p.x) * 2.2), q = o.open ? 1 : ktReach(p), lit = o.dark ? 0 : spEase(q), im = spImg(o.id), dk = o.open ? null : ktDark(o.id); if (!im) return; const H = W * im.naturalHeight / im.naturalWidth;
+  list.forEach((o, i) => { const p = at[i], W = p.r * 2 * (o.span || 1), Y = p.y + (calm ? 0 : Math.sin(tNow * .5 + p.x) * 2.2), q = o.open ? 1 : ktReach(p), lit = o.dark ? 0 : spEase(q), n = o.pic ? o.pic() : o.id, im = spImg(n), dk = o.open ? null : ktDark(n); if (!im) return; const H = W * im.naturalHeight / im.naturalWidth;
     if (lit > 0 && o.rim) { const pu = calm ? 1 : 1 + .1 * Math.sin(tNow * 1.7 + i), R1 = p.r * (1.5 + .25 * (1 - lit)) * pu, g = cx.createRadialGradient(p.x, Y, o.soft ? 0 : p.r * .85, p.x, Y, R1); g.addColorStop(0, rgba(o.rim, .62 * lit)); if (o.soft) g.addColorStop(.45, rgba(o.rim, .3 * lit)); g.addColorStop(1, rgba(o.rim, 0)); cx.fillStyle = g; circ(p.x, Y, R1); cx.fill(); }
     if (dk && lit < 1) cx.drawImage(dk, p.x - W / 2, Y - H / 2, W, H); const ask = KT.ask && KT.ask.id === o.id ? 1 - Math.min(1, (tNow - KT.ask.t0) / 5) : 0, al = k * (o.dark ? .5 * spStep(0, .25, ask) : lit); if (al > 0) { const A = cx.globalAlpha; cx.globalAlpha = A * al; cx.drawImage(im, p.x - W / 2, Y - H / 2, W, H); if (KTON[o.id]) KTON[o.id](p.x, Y, W); cx.globalAlpha = A; }
     if (KT.scan && q > 0 && q < 1 || ask > .8) { const z = ask > .8 ? (1 - ask) * 5 : q; cx.strokeStyle = o.dark ? `rgba(190,205,240,${.8 * (1 - z)})` : rgba(o.rim, .95 * (1 - z)); cx.lineWidth = 3; circ(p.x, Y, p.r * (1.05 + .4 * z)); cx.stroke(); }
@@ -225,10 +229,11 @@ let KTSIGN = null;
 function ktSign(X, Y, s, al) { if (!KTSIGN) { const k = KTSIGN = document.createElement('canvas'), c = k.getContext('2d'), a = 200, h = a * .88, dot = (x, y, r, from, to) => c.arc(x, y, r, from, to); k.width = k.height = 280; c.translate(140, 148); c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, -h * .56); c.lineTo(a * .5, h * .44); c.lineTo(-a * .5, h * .44); c.closePath(); c.strokeStyle = '#0b1026'; c.lineWidth = a * .3; c.stroke(); c.strokeStyle = c.fillStyle = '#ffc93c'; c.lineWidth = a * .2; c.stroke(); c.fill();
     c.fillStyle = '#20183a'; c.beginPath(); dot(0, -h * .25, a * .066, Math.PI, 0); dot(0, h * .13, a * .04, 0, Math.PI); c.closePath(); c.fill(); c.beginPath(); dot(0, h * .32, a * .066, 0, 7); c.fill(); }
   const A = cx.globalAlpha, W = s * 1.4; cx.globalAlpha = A * al; cx.drawImage(KTSIGN, X - W / 2, Y - W * .53, W, W); cx.globalAlpha = A; }
-/* the small moving things on them: the lights of Voltara's city on its night side, once the child has turned some on (until then the words say the city is dark), and the lamp of the trade beacon */
+/* the lights on them: Voltara's city, once the child has turned some on (until then the words say the city is dark), and the lamp of the trade beacon */
+const ktAdd = draw => { cx.globalCompositeOperation = 'lighter'; draw(); cx.globalCompositeOperation = 'source-over'; };
 const KTON = {
-  voltara(X, Y, W) { if (!S.v || !(lastDay() || V().plan)) return; const A = cx.globalAlpha; for (let i = 0; i < 26; i++) { const an = .2 + (i * .37 % 1) * 1.1, r = W / 2 * (.62 + (i * .61 % 1) * .3); cx.fillStyle = `rgba(255,225,140,${A * (.5 + (calm ? 0 : .4 * Math.sin(tNow * 2 + i)))})`; cx.fillRect(X + Math.cos(an) * r, Y + Math.sin(an) * r, 2.2, 2.2); } },
-  beacon(X, Y, W) { if (!tradeOpen()) return; const y = Y - W * .276, on = calm || Math.sin(tNow * 5) > 0; cx.fillStyle = on ? '#ffe58a' : '#a8862f'; circ(X, y, W * .034); cx.fill(); if (!on) return; cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,229,138,.35)'; circ(X, y, W * .12); cx.fill(); cx.globalCompositeOperation = 'source-over'; } };
+  voltara(X, Y, W) { const i = ktLit('numerix') && spImg('voltara_city'), A = cx.globalAlpha; if (!i) return; cx.globalAlpha = A * (calm ? 1 : .86 + .14 * Math.sin(tNow * 1.5)); ktAdd(() => cx.drawImage(i, X - W / 2, Y - W / 2, W, W)); cx.globalAlpha = A; },
+  beacon(X, Y, W) { if (!tradeOpen()) return; const y = Y - W * .297, on = calm || Math.sin(tNow * 5) > 0; cx.fillStyle = on ? '#ffe58a' : '#a8862f'; circ(X, y, W * .036); cx.fill(); if (!on) return; const g = cx.createRadialGradient(X, y, 0, X, y, W * .17); g.addColorStop(0, 'rgba(255,229,138,.85)'); g.addColorStop(.35, 'rgba(255,229,138,.3)'); g.addColorStop(1, 'rgba(255,229,138,0)'); cx.fillStyle = g; circ(X, y, W * .17); ktAdd(() => cx.fill()); } };
 /* the ship in the galaxy: it waits low on the left, shrinks as it flies to a planet, and grows as it comes back from one */
 function ktOwn(k, list, at) { const h = ktHome(), hop = KT.hop; let x = h[0], y = h[1] + (calm ? 0 : Math.sin(tNow * .6) * 3), w = h[2], dx = 1, dy = -.45, q0 = spStep(.3, 1, k); if (q0 <= 0) return;
   if (hop) { const i = list.findIndex(o => o.id === hop.id), p = at[i]; if (p) { const u = spEase(Math.max(0, Math.min(1, (tNow - hop.t0) / hop.t))), q = hop.back ? 1 - u : u; x = h[0] + (p.x - h[0]) * q; y = h[1] + (p.y - h[1]) * q - Math.sin(q * Math.PI) * vh * .05; w = h[2] * (1 - .9 * q); dx = (p.x - h[0]) * (hop.back ? -1 : 1); dy = (p.y - h[1]) * (hop.back ? -1 : 1); if (hop.back && u > .8) dx = 1; } } else if (k < 1) x = h[0] - (1 - q0) * (h[0] + h[2]);
@@ -308,11 +313,11 @@ function ktGo(id) { ktShut(); if (spBusy()) return say('You are in the middle of
   const a = ktPlace(id); KT.dest = id; if (S.at === a.g) { KT.scan = null; if (SP.out) { SP.out = false; drawWords(); } return; }
   flyTo(a.g, () => say(KTW.way(GAL[a.g].name, a.o.name))); }
 function ktCard(kind, html) { ktShut(); KT.card = kind; $('ktbox').innerHTML = html; $('ktcard').hidden = false; $('ktdock').querySelector(`[data-kt="${kind}"]`)?.classList.add('on'); $('ktbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { beep(420, .05); ktGo(b.dataset.go); }); $('ktbox').querySelectorAll('[data-shut]').forEach(b => b.onclick = ktShut); }
-/* ---- Going inside the ship. Marc said yes on 1 January. The rooms are on KIS's page, so this changes the page through the saved game, the way docking does. S.kisAboard says where the ship is and where the
-   child stood at KIS, so nothing at KIS moves. aboard.js is the other half: the rooms in space, and the pilot's seat to fly again ---- */
+/* ---- Going inside the ship. Marc said yes on 1 January. The rooms are on KIS's page, so this changes the page through the saved game, the way docking does. S.kisAboard says where the ship is, what its window shows (lit), and where
+   the child stood at KIS, so nothing at KIS moves. aboard.js is the other half: the rooms in space, and the pilot's seat to fly again ---- */
 function ktShip() { ktCard('in', `<p>Your ship${S.ship ? ', the ' + esc(S.ship) : ''}.</p><div class="ktrow"><button type="button" data-in>Go inside</button><button type="button" class="ktq" data-shut>Not now</button></div>`); $('ktbox').querySelector('[data-in]').onclick = ktAboard; }
 function ktAboard() { ktShut(); if (spBusy()) return say('You are in the middle of a task. Finish it first.'); if (!S.kisHome || !kisTab.current()) return; if (!S.at || SP.to || KT.worm || (KT.hop && !KT.hop.back)) return say(spaceHint());
-  const spot = ktIn() ? ktHome() : [KT.px, KT.py], { room, x, y, face } = S.kisHome, home = { ...S, mode: 'tally', at: 'station', kisAway: S.tally, tally: { ...S.kisHome, room: 'ks_cabin', x: 900, y: 850, face: 'back' }, kisAboard: { at: S.at, room, x, y, face }, t: Date.now() }; delete home.kisHome; delete home.fly;
+  const spot = ktIn() ? ktHome() : [KT.px, KT.py], { room, x, y, face } = S.kisHome, home = { ...S, mode: 'tally', at: 'station', kisAway: S.tally, tally: { ...S.kisHome, room: 'ks_cabin', x: 900, y: 850, face: 'back' }, kisAboard: { at: S.at, lit: ktLit(S.at), room, x, y, face }, t: Date.now() }; delete home.kisHome; delete home.fly;
   const raw = JSON.stringify(home); try { if (!kisTab.store(KEY, raw)) return; } catch (e) { return say('Your game couldn’t save. Ask a grown-up for help, then try again.'); } try { sessionStorage.setItem(KEY, raw); } catch (e) {}
   delete S.kisHome; KT.hold = true; try { speechSynthesis.cancel(); } catch (e) {} beep(300, .3); cv.style.transformOrigin = `${spot[0]}px ${spot[1]}px`; document.documentElement.classList.add('ktin'); if (calm) document.documentElement.classList.add('ktcalm');
   setTimeout(() => location.replace('Station.html' + (REALON.on ? '?real' : '')), calm ? 60 : 520); }

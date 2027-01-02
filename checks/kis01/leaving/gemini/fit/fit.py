@@ -1,11 +1,11 @@
-"""Makes the game's pictures of space from Marc's Gemini originals, in a few seconds.   OMP_NUM_THREADS=1 python3 fit.py OUT [tally four voltara ...]
+"""Makes the game's pictures of space from Marc's Gemini originals, in a few seconds.   OMP_NUM_THREADS=1 python3 fit.py [tally four voltara ...]      They go into ../../trip/art
 Flat maps are wrapped round a ball in the light the game already uses (../../art/bake.js): warm from the upper left, cool shadow. Pink is cut away.
 Nothing here changes an original. turn: which side faces the child (0 is the middle of the map). tilt: how far the planet leans, in degrees."""
 import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-HERE = Path(__file__).resolve().parent.parent / 'originals'; TAU = 2 * np.pi; rng = np.random.default_rng
+HERE = Path(__file__).resolve().parent.parent / 'originals'; OUT = HERE.parents[1] / 'trip/art'; TAU = 2 * np.pi; rng = np.random.default_rng
 hx = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 def sm(a, b, x): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def mix(a, b, t): t = np.clip(t, 0, 1); t = t[..., None] if np.ndim(t) == 2 else t; return a + (np.asarray(b, float) - a) * t
@@ -81,23 +81,23 @@ def townmap(a):
     h, w = a.shape[:2]; j, i = np.mgrid[:h, :w]; m = (np.hypot((i / w - .5435) / .07, (j / h - .49) / .135) < 1) * 255.; return np.asarray(Image.fromarray(m.astype('uint8')).filter(ImageFilter.GaussianBlur(26)), float)[..., None] / 255
 # ---- every picture, twice as large as a child ever sees it on an iPad ----
 FACE = dict(brindaro=(.03, -13, 450), xylophora=(.0, -12, 530), voltara=(.03, -10, 740), chronosia=(.0, -8, 580), tamber=(-.01, -8, 320), zephyron=(-.03, -10, 740))
+def put(im, n): im.save(OUT / f'{n}.webp', quality=86, method=6, alpha_quality=90)
 def job(n):
-    out = OUT
-    if n == 'tally':
-        on, off = cutout(read('S1')), cutout(read('S2')); b = box(on); [small(a, b, 460).save(out / f'{k}.png') for k, a in (('tally_on', on), ('tally_off', off))]
-    elif n == 'beacon': a = cutout(read('S9')); small(a, box(a), 390).save(out / 'beacon.png')
+    if n == 'tally':      # two pictures of the same station. The game shows the lit one when the child has brought the power back
+        on, off = cutout(read('S1')), cutout(read('S2')); b = box(on); put(small(on, b, 460), 'tally_lit'); put(small(off, b, 460), 'tally_dark')
+    elif n == 'beacon': a = cutout(read('S9')); put(small(a, box(a), 390), 'beacon')
     elif n == 'four':
         F = four()
         for g, kinds in EDGE.items():
             for k, rim in kinds.items():
                 D = {'cloudy': 260 if g in ('', 'geometrica') else 400, 'airless': 250, 'molten': 250, 'frozen': 250}[k]; t, l = SIDE[g]; t = -.07 if (g, k) == ('', 'cloudy') else t; b = ball(F[k] if not g else colour(F[k], RAMP[g][k]), D, rim, t, l)
                 if k == 'cloudy' and g in ('', 'geometrica'): b = ringed(b, D, *(((206, 255, 240), (120, 176, 170)) if g else ((255, 232, 200), (196, 168, 160))))
-                b.save(out / f'{g + "_" if g else ""}{k}.png')
+                put(b, f'{g + "_" if g else ""}{k}')
     else:
-        a = read(MAP[n]); t, l, D = FACE[n]; ball(a, D, RIM[n], t, l).save(out / f'{n}.png')
-        if n == 'voltara': sky = rainbow(townmap(a), t, l); ball(a, D, RIM[n], t, l, over=sky).save(out / 'voltara_rainbow.png'); ball(a, D, RIM[n], t, l, citylights(a), sky).save(out / 'voltara_lit.png')
-        if n == 'chronosia': ball(a, D, RIM[n], t, l, over=crack).save(out / 'chronosia_crack.png')
+        a = read(MAP[n]); t, l, D = FACE[n]; put(ball(a, D, RIM[n], t, l, over=crack if n == 'chronosia' else rainbow(townmap(a), t, l) if n == 'voltara' else None), n)
+        if n == 'voltara':      # only the lights of the city, on black. The game adds them on top when the child has helped the city
+            S = D * 2; R = S / 2 - 4; i, j = np.meshgrid(np.arange(S), np.arange(S)); x, y = (i - S / 2 + .5) / R, (j - S / 2 + .5) / R; q = x * x + y * y; c = look(citylights(a), x, y, np.sqrt(np.clip(1 - q, 0, 1)), t, l) * (q < .97)[..., None]
+            put(Image.fromarray(np.clip(c, 0, 255).astype('uint8')).resize((D, D), Image.LANCZOS), 'voltara_city')
 if __name__ == '__main__':
     from multiprocessing import Pool
-    OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
-    with Pool(4) as p: p.map(job, sys.argv[2:] or ['tally', 'four', *MAP, 'beacon'], 1)
+    with Pool(4) as p: p.map(job, sys.argv[1:] or ['tally', 'four', *MAP, 'beacon'], 1)

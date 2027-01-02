@@ -1,6 +1,6 @@
 # Space pictures for Gemini
 
-**[All ten Gemini originals are here](originals/).** Marc supplied S1.jpg through S10.jpg on 2 January 2027. The files are unchanged. They have been shown to Marc at game size and are waiting for his yes. They are not in the game yet.
+**[All ten Gemini originals are here](originals/).** Marc supplied S1.jpg through S10.jpg on 2 January 2027. The files are unchanged. Marc saw them at game size and said yes the same day. They are in his private copy of the trips, and in nothing the children play.
 
 Start with [Tally lit](originals/S1.jpg), [Tally dark](originals/S2.jpg), [Brindaro](originals/S3.jpg) and [Xylophora](originals/S4.jpg) at the sizes below.
 
@@ -36,6 +36,8 @@ Gemini paints each planet as a flat map. The game wraps it round a ball, with it
 
 Codex's advice, passed on by Marc on 1 January: make S1 to S4, then look at those four at the size children see before making the rest. On an iPad on its side that is:
 
+These sizes were worked out from a simulated iPad screen. Nobody has measured a real one.
+
 | | Points | On the glass |
 |---|---|---|
 | Tally Station | 271 × 352 | about 7 cm tall |
@@ -46,29 +48,28 @@ Upright they are up to a sixth larger, and on a phone about half. Two things to 
 
 ## Shown at game size, 2 January
 
-Marc asked to see them at game size, in private, before anything goes in. `fit/fit.py` makes game pictures from the originals, and `fit/show.js` photographs the real flight page with today's pictures and with the new ones in the same places. **The fitted pictures are not in this public repository.** They come back with those two commands.
+Marc asked to see them at game size, in private, before anything went in. He saw the real flight page with the old pictures and with the new ones in the same places. Then he said: “Yea. Do your update”.
 
 | Picture | What it looks like at game size |
 |---|---|
 | Tally Station | The best of all. Dome, greenhouse, engine and docking ring can be read. S2 lies exactly over S1, so nothing has to be made by code. With the power off, two painted stripes are gone too: the orange one and the green one. |
 | Brindaro | A canyon carved by water. The ruler is gone. |
-| Xylophora | Better than today's tiles, but still a quilt. The rough plan had too many small fields, and Gemini followed it closely. A new try needs a plan with bigger woods, water and hills. |
+| Xylophora | In for now. Better than the old tiles, but still a quilt. The rough plan had too many small fields, and Gemini followed it closely. A new try needs a plan with bigger woods, water and hills. |
 | Voltara | Beautiful land, but the rainbow is gone: the pink and gold sit at the poles, where a child can't see them. The story opens with “Rainbow skies!” `fit.py` adds rainbow clouds round the city, and the city's lights. |
 | Chronosia | Real land with a river and the Backward Mountain. The crack goes over it. The eight times of day hardly show. |
 | Tamber, Zephyron, the beacon, the unsafe planets | Good as they are. |
 
-Together they weigh about 740 KB. Today's weigh about 310 KB.
+Together they weigh about 740 KB. The ones before weighed about 310 KB.
 
-## Preparing the pictures for the game
+## In the private copy
 
-1. Keep the originals in `originals/`, with their real extensions.
-2. `fit/fit.py` wraps each map, in the light the game uses now, and cuts out Tally and the beacon. If the left and right edges don't meet, blend them.
-3. Tally's lit and dark pictures match exactly. Give the station the width that keeps today's height (`show.js` has it).
-4. Put the city lights, the crack, the ring and the blinking lamp where the new pictures have room for them.
-5. Show Tally lit or dark by whether the child has restored the power. Its words in space still say “dark and quiet” afterwards. Marc sees old and new words first.
-6. **Take the cockpit window pictures again** with `../trip/window.js`. They are photographs of the real flight, so they need no Gemini picture.
+1. The originals stay in `originals/`, unchanged.
+2. `fit/fit.py` makes the game's pictures and puts them in `../trip/art`. It wraps each map in the game's own light, and cuts out Tally Station and the beacon.
+3. The game adds Voltara's city lights when the child has turned some on, and the beacon's blinking lamp when trade is open. Chronosia's crack is painted on by `fit.py`. It can't mend yet.
+4. Tally Station is lit or dark by whether the child has restored the power. Marc said yes to its new words: [old and new](../trip/README.md#words-that-are-new).
+5. The ship's window pictures were taken again from the real flight, with a second one each for Tally Station and Voltara.
 
-Each of these waits for Marc's yes.
+**Found, not changed:** the short film of landing on Voltara still shows the old striped planet and the old beacon. After the painted one, that looks like another planet.
 
 ## Checked
 
