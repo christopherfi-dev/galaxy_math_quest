@@ -38,3 +38,5 @@ body:has(#roomReading[open]) .console>.log>*{visibility:hidden}
 #stageview .invn{overflow-wrap:anywhere}
 /* Voltara's own: nobody to call from here. */
 body.onCase #calls{display:none}
+/* The plan table: the words about a place take the room they need, and the count of happy people moves down. */
+.toy #info{flex-shrink:0}

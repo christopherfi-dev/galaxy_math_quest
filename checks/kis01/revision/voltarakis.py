@@ -104,6 +104,7 @@ def apply(flight, station):
     # Long words come on the card, one page after another. Nothing waits behind a small "Go on" under the picture.
     patch("function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return;",
           "function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return; if (vKis()) { SAYQ = []; return parts.forEach(t => say(t)); }")
+    patch("|[\\s\\S]+$/g) || [all], pages = []; let cur = '';", "|[\\s\\S]+$/g) || [all], pages = []; let cur = ''; if (vKis()) sents.splice(0, sents.length, ...vTogether(sents));")
 
     # The Bag.
     patch("function invOpen(sel) { readOk(true);", "function invOpen(sel) { if (vKis()) return vInvOpen(sel); readOk(true);")
@@ -133,4 +134,7 @@ def apply(flight, station):
           "vRing(w, gy + s * .07); vMe(PL.x * w, gy - s * .3, ay + (sc === 'river' && PL.x > .24 && PL.x < .76 ? h * .012 : 0), s, PL.to != null);")
     patch("    if (!nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);\n    nearTag(X, Y - s * .66,",
           "    if (!(S.mode === 'planet' && vWalker(o, X, Y, s, o.look, dir, mv)) && !nearPaint(X, Y, s, o.look, dir, mv, o.step || 0)) drawAstro(X, Y, s, mv, dir, o.step || 0);\n    nearTag(X, Y - s * .66,")
+    # The names over things nearby.
+    patch("if (!widget) { const worn = VSC[sc].k && streetNames(", "if (!widget) { VPILLS = []; const worn = VSC[sc].k && streetNames(")
+    patch("pill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), t.spot ?", "vPill(t.label, Math.max(50, Math.min(w - 50, t.x * w)), t.spot ?")
     return page

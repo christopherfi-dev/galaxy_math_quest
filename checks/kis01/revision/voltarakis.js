@@ -75,6 +75,14 @@ function vRing(w, gy) {
   const k = w / 2000 * 1.15; cx.save(); cx.strokeStyle = '#ffe2a7'; cx.lineWidth = Math.max(2, 4 * k); cx.shadowColor = '#ffb84a'; cx.shadowBlur = 10 * k;
   cx.beginPath(); cx.ellipse(PL.to * w, gy, 44 * k, 16 * k, 0, 0, 7); cx.stroke(); cx.restore();
 }
+/* The name over a thing nearby. Two things can stand close together, as the ship and the fruit tree do on a phone. Then the second name goes above the first. */
+var VPILLS = [];
+function vPill(text, X, Y) {
+  cx.font = `700 ${Math.max(12, vw * .018)}px "Andika", "Trebuchet MS", sans-serif`;      // pill()'s own
+  const half = cx.measureText(text).width / 2 + 9;
+  while (VPILLS.some(p => Math.abs(p.X - X) < p.half + half && Math.abs(p.Y - Y) < 24)) Y -= 24;
+  VPILLS.push({ X, Y, half }); pill(text, X, Y);
+}
 
 /* ---------- KIS's bar ---------- */
 /* Turned on when the child lands and off when they leave. */
@@ -166,6 +174,12 @@ var vCard = (() => {
 })();
 const vAsk = (text, options) => { say(text); vCard.ask(options); };
 const vSayCard = text => { say(text); if (!READ.open) readShow(text); };
+/* Where a long text may be cut into cards. Someone's first word or two, such as "1,650?", stay with what they say next. */
+function vTogether(sentences) {
+  const out = [];
+  for (const s of sentences) { const last = out[out.length - 1]; if (last && /^["“][^"”]*$/.test(last) && READW(last) < 3) out[out.length - 1] += s; else out.push(s); }
+  return out;
+}
 
 /* ---------- touching things ---------- */
 const vMeet = (t, verb, item) => { FOCUS = { k: 'planet:' + V().sc, id: t.spot ? t.spot.name : t.id }; vGoTo(t, () => vDo(t, verb, item)); };

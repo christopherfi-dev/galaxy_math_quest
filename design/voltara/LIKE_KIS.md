@@ -69,8 +69,16 @@ Claude played it by touch in a browser, at iPad size both ways up and at phone s
 
 Not checked: a real iPad, real children, and the other cadets' steps one by one.
 
+## Three small repairs, 2 January 2027
+
+Codex named the first one after playing. The Conductor asked for all three. No new words.
+
+- **Names close together.** On a phone, "FlavorBursts" covered "your ship". Now the second name goes above the first. The same rule shows three more names that were covered: the Gumblefish at the river, and on a phone the hall door and the Nomads' tiny door.
+- **The plan table.** The words about a place ran over the line that counts happy and unhappy people. This note first said only with the iPad sideways, but it happened at all three sizes: for every place with the iPad sideways and on a phone, and for 10 of the 21 with the iPad upright. Now the count moves down and every line can be read.
+- **Lumi after the tower count.** The first card ended with "1,650?" and the next went on with the rest. Now the whole speech is on the second card. No other long line on Voltara was cut like that.
+
+Checked at iPad size both ways up and at phone size, and in the private copy from its first page. Not on a real iPad. The children's version still has all three faults.
+
 ## Seen, not fixed
 
-- On a phone, the label "FlavorBursts" covers "your ship". The children's version does it too.
-- At the plan table, with the iPad sideways, the words about a place run over the line that counts happy and unhappy people. The children's version does it too.
-- After the tower count, the card cuts one of Lumi's sentences in two, after "1,650?".
+- On a phone, in the three streets, the sign at the bottom left covers the lower half of the first building's name. In the children's version it only touches it.
