@@ -31,7 +31,7 @@ How bad it is, is my guess.
 
 | Where | What happens | How bad |
 |---|---|---|
-| After a wrong answer | The boxes stay full. A new number does nothing until you rub out the old one. At the quake, the boxes slide out of sight too. | **Stops some** |
+| After a wrong answer | ✅ **Repaired on 2 January.** The boxes stayed full, and a new number did nothing. Now it replaces the old one. At the quake the boxes still slide out of sight, but they come back when you press a number. | Stopped some |
 | On a phone | The planets' names are below the screen. After landing, the picture is above it. | **Stops some** |
 | The first landing | Nothing says where to go until you press Hint or Mission. Your second landing tells you. KIS always tells you, in the corner. | **Stops some** |
 | The cougar | With seven things from other worlds in the Bag, the guard key isn't on the list. | **Stops them,** but rarely |
@@ -69,12 +69,12 @@ Every thing and every job is in the lists at the end.
 1. **Make it work like KIS.** Big. One touch, words on the picture, talks that stay open, a clear way out. Voltara already plays like this in your private copy **(code)**, so try it there first. It needs a few new lines for you to approve. It shouldn't touch saved games.
 2. **The one Bag,** after you've played it in the other places. Middle. It could break the lantern story, so someone should play the whole trail before and after.
 3. **Bring the mountain to life.** Middle. It needs your yes.
-4. **Small repairs,** any time: the full boxes, the red lever, the phone's landing, and no "Show me" before the first try.
+4. **Small repairs,** any time: the red lever, the phone's landing, and no "Show me" before the first try.
 
 ## 7. Questions for Marc
 
 1. **May the mountain act out the child's plan?** A proposal. The child picks a trail and says the numbers, as now. Then the cadet climbs in the picture, the top comes down, and they meet, or miss. Same question, same numbers, and nothing moves before the child answers. My pick: yes.
-2. **May the full boxes be repaired on the children's link now?** They're playing today. KIS and Tally use the same number pad **(code)**, so it needs a short try there too. My pick: yes.
+2. ✅ **May the full boxes be repaired on the children's link now?** You said yes, and the Conductor did it on 2 January. I tried it there afterwards, at the quake and the mountain, and it works. I first wrote that KIS needs it too. That was wrong: KIS's own jobs have other number buttons.
 
 ## 8. For the others
 
