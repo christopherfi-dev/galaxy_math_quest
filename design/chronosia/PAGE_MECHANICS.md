@@ -33,7 +33,7 @@ How bad it is, is my guess.
 |---|---|---|
 | After a wrong answer | The boxes stay full. A new number does nothing until you rub out the old one. At the quake, the boxes slide out of sight too. | **Stops some** |
 | On a phone | The planets' names are below the screen. After landing, the picture is above it. | **Stops some** |
-| The first landing | Nothing says where to go until you press Hint or Mission. KIS tells you, in the corner. | **Stops some** |
+| The first landing | Nothing says where to go until you press Hint or Mission. Your second landing tells you. KIS always tells you, in the corner. | **Stops some** |
 | The cougar | With seven things from other worlds in the Bag, the guard key isn't on the list. | **Stops them,** but rarely |
 | Home at KIS | The Bag doesn't show the lantern things. They look lost, but they aren't. | Puts them off |
 
@@ -48,7 +48,7 @@ How bad it is, is my guess.
 **The mountain** is hard for five reasons:
 1. You can't see it shrink. Touching a trail does nothing.
 2. Two of the numbers are in a log book in the hut. The plan never shows them.
-3. Three boxes must all be right before anything happens.
+3. Three boxes must all be right before you can climb.
 4. Only one trail finds the capsule, and the clue is screens away. I got the Ramp right and found a bare top.
 5. At "the top", the cadet is still standing at the bottom.
 
@@ -66,8 +66,8 @@ Every thing and every job is in the lists at the end.
 
 ## 6. What to do first
 
-1. **Make it work like KIS.** Big. One touch, words on the picture, talks that stay open, a clear way out. Try it on Voltara first, in your private copy. It needs a few new lines for you to approve. It shouldn't touch saved games.
-2. **The one Bag.** Middle. It could break the lantern story, so play the whole trail before and after.
+1. **Make it work like KIS.** Big. One touch, words on the picture, talks that stay open, a clear way out. Voltara already plays like this in your private copy **(code)**, so try it there first. It needs a few new lines for you to approve. It shouldn't touch saved games.
+2. **The one Bag,** after you've played it in the other places. Middle. It could break the lantern story, so someone should play the whole trail before and after.
 3. **Bring the mountain to life.** Middle. It needs your yes.
 4. **Small repairs,** any time: the full boxes, the red lever, the phone's landing, and no "Show me" before the first try.
 
