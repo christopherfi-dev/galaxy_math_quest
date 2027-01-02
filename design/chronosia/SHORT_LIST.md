@@ -24,7 +24,7 @@
 | **4** | **The Watcher's log.** One small maths job before the big quake. | It's the missing step between the clocks and the quake. | Small |
 | **5** | **Make Chronosia play like KIS.** The picture fills the iPad. One touch to talk, and the talk stays open. A box says what to do next. Gemini's animals and people move when you touch them. | This mends most of what the pages found. No painting has to be made again. | **Big** |
 | **6** | **Then the bigger things, on the big picture.** The mountain that really shrinks. Your timetable step at the Council. A crack you can see, and a lantern that helps to mend it. | Built before number 5, they'd have to be built twice. | Medium, one at a time |
-| **7** | **Later: the lantern becomes a map.** A dark place on each planet, and at the end the way to the new home. | It's your November idea, and the best one on the four pages. Each planet already asks for a report home: "Could people from Earth live here?" Those reports have no ending yet. This could be it. | **Big,** one planet at a time |
+| **7** | **Later: the lantern becomes a map.** A dark place on each planet, and at the end the way to the new home. | It's your November idea, and the best one on the four pages. When a child leaves a finished planet, four of them already ask for a report home: "Could people from Earth live here?" Those reports have no ending yet. This could be it. | **Big,** one planet at a time |
 
 **Before number 5, please play Voltara in your private copy.** It already plays like KIS there. If you like it, Chronosia gets the same.
 
