@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [Voltara played like KIS Station](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md) · **Private copy only**, on `claude/voltara`. KIS's steps, menu, card and Bag; the side view, maths and story stay. Marc: “Do what you can to align this with the KIS station.”
+
 2 January 2027 · [One page on Tally and KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md) · That thread compared walking, the Bag and the menu, and changed nothing. Walking matches, the menu is close and the Bag is the real gap. It also found that Tally's star map clue never shows if the Galley half is found first. Marc decides there.
 
 2 January 2027 · [Giving things from the talk](../revision/fromtalk.py) · **Private copy only.** A trial for Leo and Pip's cupboard. Leo's talk offers “Give Leo something”, the locked cupboard offers “Try something from your Bag”, and one touch in the bag does it. Marc: “we talked to Leo and it closes the conversation and then we have to go into our bag”. The mustard takes 2 touches now, not 6. The buttons never say which thing, and Leo has seven new lines for things he can't use. Starting from the bag works as before. Tried by touch in a browser, not on an iPad.
