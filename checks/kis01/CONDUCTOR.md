@@ -19,7 +19,7 @@ Marc, 2 January: “right. start conducting. this needs to be organized.” Each
 |---|---|---|
 | **Conductor** · KIS Station | [The rules for one Bag](../../WORLD_MECHANICS.md#one-bag-everywhere), for Marc's yes | Builds that Bag once, for every place. Then the other people and stuck things at KIS |
 | **Tally** · `claude/tally-align` | [Three puzzle repairs](../../design/tally/README.md), private | Tally's own list for the shared Bag |
-| **Voltara** · `claude/voltara` | [Three small display faults](../../design/voltara/README.md), private | Waits for Marc to play. Then its own list for the shared Bag |
+| **Voltara** · `claude/voltara` | Nothing. [Three small display faults](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md#three-small-repairs-2-january-2027) are repaired in the private piece, and the Conductor looked at them too. The children's version still has them | After Marc has played it: its own list for the shared Bag |
 | **Flight and space** · `claude/leaving-kis` | Nothing. [All ten Gemini pictures](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/gemini#shown-at-game-size-2-january) are in, and Marc has seen them at game size | With his yes, puts them into its private copy. It leaves the ship's Bag alone |
 
 - All of them work under [Marc's eight rules](leaving/README.md). Only the Conductor changes the children's link or this branch, after Marc's yes. The other worlds wait until he asks.
