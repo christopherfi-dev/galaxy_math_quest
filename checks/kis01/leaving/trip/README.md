@@ -76,7 +76,7 @@ KIS has its own new words for this, written by the Conductor: `checks/kis01/revi
     node window.js BUILD                              here, only when a galaxy or its pictures change: what the ship's window shows. Then build again
     python3 ../gemini/fit/fit.py                      only when a Gemini picture changes
 
-There is one game: the Conductor's. The private copy of 2 January was built on `98125814`. `private.py` takes the class log-in out, so that copy can't reach the class server, and stops if it can't find it. If the game changed in a place the trip joins, the builder stops there and shows it. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `ktLit` says what the child has lit up.
+There is one game: the Conductor's. The private copy of 2 January was built on `93b592f8`, so it has Tally's three puzzle repairs too. `private.py` takes the class log-in out, so that copy can't reach the class server, and stops if it can't find it. If the game changed in a place the trip joins, the builder stops there and shows it. What is in each galaxy is one table, `KTG`, and each wormhole is one row of `KTHOLE` with its picture in `KTWALL`. `ktLit` says what the child has lit up.
 
 The pictures in `art/`: `bake.js` cuts the galaxies and KIS from the Gemini paintings of 30 December. `../gemini/fit/fit.py` makes the planets, Tally Station and the beacon. The ship, the classmates' ship and the rocks come from `../art`. The pictures before Gemini's are in git, at `2a277519`.
 
@@ -104,7 +104,7 @@ On a computer pretending to be an iPad and a phone, 1 January 2027. Not checked:
 
 Also a child who never met Tess: going inside gives no key and starts nothing, and the cockpit at the Dock is still locked. And an iPad slowed down four times: a turning light shows while the ship opens.
 
-**With the painted pictures,** 2 January, on the private page itself, by touch: Databa and Numerix before and after the power and the lights are back, and inside the ship, on an iPad both ways up and a phone. Metrica on the upright iPad. Every galaxy in the ship's window. The scan passing over, and the landing on Voltara. A game left inside the ship in the older private copy carries on: the seat, Fly, and the same galaxy. The Conductor's class check with the trips switched on holds in all eight steps. With the processor slowed six times, space is drawn as fast as with the old pictures. No errors, and no page tried to reach the class server.
+**With the painted pictures,** 2 January, on the private page itself, by touch: Databa and Numerix before and after the power and the lights are back, and inside the ship, on an iPad both ways up and a phone. Metrica on the upright iPad. Every galaxy in the ship's window. The scan passing over, and the landing on Voltara. Docking at Tally Station and leaving again, landing on Chronosia, and the power coming back and leaving in one go, with the game's own steps. A game left inside the ship in the older private copy carries on: the seat, Fly, and the same galaxy. The Conductor's class check with the trips switched on holds in all eight steps. With the processor slowed six times, space is drawn as fast as with the old pictures. No errors, and no page tried to reach the class server.
 
 **On the children's newest game:** one look at the end, on an iPad both ways up and a phone. From Launch Bay into space, the distress signal, the new Tally Station, out again by the ship, first time inside the ship, the pilot's seat, Fly, and home to Jo. Two games saved in the earlier private copy: one left at the old Tally Station, one closed inside the ship. Cards, rooms, people, the Bag and the ship stayed the same. All 47 new pictures load. On a full iPad both save lines show, nothing is lost, and the next try works.
 
@@ -117,7 +117,7 @@ Codex, 1 January 2027: this copy was built on the older game, and the children h
 3. **Done by the Conductor,** and again with the painted pictures on 2 January: the class log-in with the trips switched on. `node checks/kis01/revision/classlogin_try.js trips`, against a made-up class.
 4. After Marc's yes it goes on for the children.
 
-The private copy now stands on the Conductor's version, with the log-in taken out (step 1 and 2 are done; 4 waits for Marc).
+The private copy now stands on the Conductor's version, with the log-in taken out. Steps 1 to 3 are done. Step 4 waits for Marc.
 
 ## The ship's menu
 
