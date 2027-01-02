@@ -4,9 +4,11 @@
 
 ## The answer first
 
-Chronosia is worth it. The day is stuck, you mend it, and the sky turns to evening. It belongs to the game too: you come for a ship part, and you leave with one.
+Chronosia is worth it. The day is stuck, you mend it, and the sky turns to evening. It belongs to the game too: you leave with a ship part, and a report for Earth about a new home.
 
-The lantern works from start to end. But **a new child can't follow it today.** They get stuck twice on Voltara, because nobody says where to go. About a dozen short lines would mend that.
+The lantern works from start to end. But **a child can't follow it today without luck.** Nobody says which planet has the sand. And if they haven't finished Voltara yet, they can't reach the Nomads, and nobody says why.
+
+I held the Nomads' own lantern up to their own door. The game said "Nothing happens." About a dozen short lines would mend all this.
 
 The ending is missing. The game says "Every job on Chronosia is done" while the sky is still cracked. **I'd make mending the sky the reason for the lantern.**
 
@@ -14,7 +16,7 @@ The ending is missing. The game says "Every job on Chronosia is done" while the 
 
 "Their clocks broke, so it was stuck in the afternoon. I fixed the clocks and stopped an earthquake, and it turned to evening! Then I planned a week for some people in an office and got a laser for my ship."
 
-At first they only want the ship part. Six screens later, the Keeper says why the day is stuck. They lose the thread after evening comes, because nobody asks them to mend the sky.
+At first they only want the ship part. Six screens in, the Keeper says why the day is stuck. They lose the thread after evening comes, because nobody asks them to mend the sky.
 
 ## Keep these
 
@@ -22,6 +24,7 @@ At first they only want the ship part. Six screens later, the Keeper says why th
 - **The runners,** who shout "Now we can all go!"
 - **The cave lighting up,** and the flood: "It rises to your knees. You wade back."
 - **The Clockmaker's workshop:** an empty chair, and a ticket that says "Time portal. One way."
+- **The report home,** when you fly away: "Could people from Earth live here?" The child decides.
 
 ![The cave before and after the lantern](page_quest/cave_before_after.jpg)
 
@@ -29,11 +32,11 @@ At first they only want the ship part. Six screens later, the Keeper says why th
 
 | Where | What happens | How bad |
 |---|---|---|
-| Voltara | The Nomads live here, but their hatch opens only after step 7 of Voltara's own 10 steps. Nobody says so. | **Stops them** |
+| The Nomads | They live on Voltara. But if you haven't finished Voltara, their hatch is shut until step 7 of its 10 steps. Nobody says so. | **Stops them** |
 | The glassmaker | Needs sand from a ring of round cacti. Nobody says that's on Xylophora. | **Stops them** |
-| The sky | People talk about a crack, but none of the 21 outdoor pictures shows it. The old drawn map did (code). | Puts them off |
+| The sky | The words talk about a crack from the moment you land. None of the 21 outdoor pictures shows it. | Puts them off |
 | The mountain | The climber never says there's anything at the top. | Puts them off |
-| The trail | Four flights with 10 sums each. And no box says what's next, as it always does at KIS. | Puts them off |
+| The trail | It's four flights, with 10 sums each. No box says what's next, as it always does at KIS. | Puts them off |
 
 ## The whole quest
 
@@ -45,11 +48,11 @@ Today it ends with an epic card and the secret workshop. In November you also wa
 
 Each way builds on the one before.
 
-**1. Mend the trail. Small, and first.** The Nomads have a tiny door beside your ship. It stays locked, even when you bring their lantern. Let them answer it. Let the glassmaker name Xylophora. Show the next step in a box, as KIS does: who needs you, and where. And let the lantern glow when it's made.
+**1. Mend the trail. Small, and first.** The Nomads have a tiny door on Voltara's first screen, hidden behind a round rock. Push the rock and you hear tiny voices. Let them knock when you bring their lantern, and answer the door. Let the glassmaker name Xylophora. Show the next step in a box, as KIS does: who needs you, and where. And let the lantern glow when it's made.
 
 *Cost: a dozen lines for you to approve, one glow, the box, a little code. Risk: it could spoil Voltara's surprise, so only a hand and a voice should come out.*
 
-![The Nomads' tiny door, beside your ship](page_quest/tiny_door.jpg)
+![The Nomads' tiny door, with its rock pushed away](page_quest/tiny_door.jpg)
 
 **2. Let it mend the sky. Medium.** You can mend it today: set the Cougar on guard, and the words say the crack "begins to fade". But nobody asks you to, and the picture stays the same. So draw the crack. When evening comes, somebody looks up: the sky is still torn. The workshop shows you what to do, and the crack closes while you watch. Then Sara opens her capsule. Inside is a drawing of a sky with no crack. You look up, and it matches.
 
@@ -57,7 +60,7 @@ Each way builds on the one before.
 
 ![My sketch of the crack](page_quest/sketch_crack.jpg)
 
-**3. Make it a map. Big, and my favourite.** The child already makes four panes of glass for it. Each pane could hold a piece of the Nomads' old star map. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. It's your November idea: win a light, then go back to old places with it.
+**3. Make it a map. Big, and my favourite.** The child already makes four panes of glass for it. Each pane could hold a piece of the Nomads' old star map. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. It joins two of your November ideas: win a light and go back to old places with it, and send Earth a report from each planet. Those reports are kept for the end of the journey, and that end isn't built yet (code).
 
 *Cost for each planet: one picture, one find, about five lines. Chronosia's cave is built, and Voltara has a dark tunnel already. Add one planet at a time. The new world at the end is big, and yours.*
 
@@ -113,7 +116,7 @@ I'd do A now and C later. The maths stays just as big.
 
 **For the other two threads**
 
-- **Mechanics:** the first tap on a person only describes them. Talking is a second button.
+- **Mechanics:** the first tap on a person only describes them. Talking is a second button. And on Voltara the Bag says "Nothing happens." Your words are "That didn't work here."
 - **Looks:** on a phone, the signs show arrows but no names. And in the black cave the cadet is bright, while the words say you can't see your own feet.
 
 **Small things I noticed**
@@ -128,9 +131,10 @@ I'd do A now and C later. The maths stays just as big.
 
 **What I skipped**
 
-- I gave one cadet the broken lantern and Voltara's first seven steps. Another got the finished glass before trading for the stone. A child would play all of that.
+- I flew one cadet from Chronosia to Voltara the real way. To see the rest of the trail, I gave another the broken lantern and Voltara's first seven steps, and a third the finished glass. A child would play all of that.
+- The game sends new children to Voltara first. So many will already know the Nomads. I can't tell how many finish it.
 - I gave myself the guard key. Finding it (the warm stone, the pond, the sundial, the boat, the tin box) is (code) only.
-- I played on an iPad sideways. Upright and on a phone, I only looked at the landing, the cave and the mountain.
+- I played on an iPad sideways. Upright I played only the trade. On a phone, I only looked at the landing, the cave and the mountain.
 - I played only the first minutes of KIS Station, and not first, as the brief asked.
 - I'm not a child. Real children decide.
 
