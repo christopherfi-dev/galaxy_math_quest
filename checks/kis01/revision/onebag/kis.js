@@ -4,6 +4,7 @@ const keyOf=id=>id.startsWith('kis:')?id.slice(4):id,idOf=k=>k.includes(':')?k:'
 // Nothing here can change what the child carries from the other places. They are read again only when one of their lists has changed.
 let awaySign='',awayKept=[];
 function awayThings(){
+ if(bagBack(S.kisAway))save();
  const tally=S.kisAway||null,sign=[S.inv,tally?.pocket,tally?.cup,S.xy?.bag,S.tam?.bag,S.oss?.bag,S.c?.samp,S.orr?.bag].join('|');
  if(sign!==awaySign){awaySign=sign;awayKept=bagThings(INVW.all,tally,tallyNames)}
  return awayKept;

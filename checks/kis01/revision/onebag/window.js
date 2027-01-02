@@ -1,9 +1,10 @@
 // The Bag's window, the same one in every place. This place's things come first. Every other place has a tab.
 function invOpen(sel, ask, few) { readOk(true);
   const w = widget && widget.kind === 'inv' ? widget : null; ask = ask || (sel == null && w ? w.ask : null);
-  const rows = invAll().filter(t => t.id !== ask?.skip || t.id === sel), places = [...new Set(rows.map(t => t.from))];
+  const every = invAll(), rows = every.filter(t => t.id !== ask?.skip || t.id === sel), places = [...new Set(rows.map(t => t.from))];
   const pick = sel != null ? rows.find(t => t.id === sel) : w && w.sel ? rows.find(t => t.id === w.sel) : null;
-  const tab = pick ? pick.from : w && places.includes(w.tab) ? w.tab : places[0], all = rows.filter(t => t.from === tab), wide = window.innerWidth >= 600;
+  const home = (every.find(t => t.id === ask?.skip) || {}).from;      // joining starts among the things from the same place
+  const tab = pick ? pick.from : w && places.includes(w.tab) ? w.tab : places.includes(home) ? home : places[0], all = rows.filter(t => t.from === tab), wide = window.innerWidth >= 600;
   // Too many to show with their words? Then each is a picture with its name, so the child sees them all at once. Pages come only if the screen can't hold them.
   if (w && w.tab === tab && !w.ask === !ask && w.at === window.innerWidth) few = few || w.few;
   const small = !!ask || !!few || all.length > invPer(), per = few || all.length || 1, pages = Math.max(1, Math.ceil(all.length / per));

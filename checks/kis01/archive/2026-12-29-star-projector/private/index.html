@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>KIS private copy</title>
-<meta name="claude:search" content="A private test copy of a space station adventure game played by touch. Pick a place to start, then give things from your bag while you talk to people, or explore the station and your own spaceship. Dark blue starry start screen with large buttons.">
+<meta name="claude:search" content="A private test copy of a space adventure game played by touch. Try one bag in four places: two space stations, a planet and your own spaceship. Give things to people while you talk, try things on what is stuck, and find things in a very full bag. Dark blue starry start screen with large buttons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark}
@@ -14,6 +14,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07142a
 main{height:100%;overflow:auto;display:grid;align-content:start;justify-items:center;gap:20px;padding:36px 20px;text-align:center;
  background:radial-gradient(#b8d8f040 1px,transparent 1.5px) 0 0/67px 61px,radial-gradient(#b8d8f026 1px,transparent 1.5px) 31px 23px/97px 83px,radial-gradient(ellipse at 50% 20%,#1b4569,#07142a 72%)}
 h1+div~h1{margin-top:26px;font-size:26px}
+p{margin:-6px 0 0;max-width:34em;font-size:16px;font-weight:600;color:#b9dcef}
 h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.1;color:#ffe08a}
 .starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(760px,100%);align-items:start}
 .starts>div{display:grid;gap:10px}
@@ -33,19 +34,27 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <script>
 {
 const STARTS=/*STARTS*/;
+window.PICTURES=/*PICTURES*/;
 const home=document.getElementById('home'),pre=n=>'kis-projector:'+n+':';
 const store=(()=>{try{localStorage.setItem('kis-projector-try','1');localStorage.removeItem('kis-projector-try');return localStorage}catch{return null}})();
-const saved=n=>store?Object.keys(store).filter(k=>k.startsWith(pre(n))):[];
+const saved=(n,where=store)=>where?Object.keys(where).filter(k=>k.startsWith(pre(n))):[];
+// A game that is away from KIS Station opens the other page at once.
+const page=n=>{try{return JSON.parse(store.getItem(pre(n)+'gmq-rehearsal-kis-fg-01-station-sketch-v6')).kisHome?'flight':'Station'}catch{return 'Station'}};
 // Each place keeps the number its saved game already has.
 // 3 is an older new game. It only shows if somebody has started it.
 const groups=[
- ['New to try: give things from the talk',[
-  [9,'Leo’s lunch','You’re next to Leo, with a few things in your bag. Ask him what’s for lunch.'],
-  [10,'Pip’s cupboard','You’re in Engine Bay, with a few things in your bag. Touch the tool cupboard.']]],
- ['Already in the children’s game',[
+ ['New to try: one Bag everywhere',[
+  [11,'KIS Station','You’re next to Leo. Your Bag has things from KIS, Tally and Voltara.'],
+  [12,'Tally Station','You’re with Chief Nok. The same Bag came with you.'],
+  [13,'Voltara','You’re in the meadow, by the butterfly. The same Bag is here too.'],
+  [14,'Your ship','You’re flying, and your Bag is very full. See how you find things. Then go inside.']],
+  'Only these four places have their pictures in this copy.'],
+ ['Also here',[
+  [10,'Pip’s cupboard','You’re in Engine Bay, with a few things in your bag. Touch the tool cupboard.'],
+  ...(saved(9).length?[[9,'Leo’s lunch','Your earlier game with Leo.']]:[]),
   [5,'A new game','Start at the very beginning. Everything is there to find.'],
   [6,'Outside the locked door','You’re in the Launch Bay. The steel key is in your bag.'],
-  [7,'Your ship is locked','You’ve met Tess, and the cockpit key is in your bag. Open your ship and choose its colours. There are three rooms now.'],
+  [7,'Your ship is locked','You’ve met Tess, and the cockpit key is in your bag. Open your ship and choose its colours.'],
   [8,'A finished ship','The same place, with all five parts on your ship.'],
   ...(saved(3).length?[[3,'Your earlier new game','The one you started before Tess came.']]:[]),
   [4,'Weapons Bay','Choose your Weapons. Then add them to your ship at the Arrival Dock.'],
@@ -53,13 +62,14 @@ const groups=[
   [2,'Old Store','You already have both star chips.']]]
 ];
 function play(n,fresh){
- if(fresh)for(const k of saved(n))store.removeItem(k);
+ // The game keeps a second copy of the save for the open tab. Starting again has to clear that one too, or the old game comes back.
+ if(fresh)for(const where of [store,sessionStorage])for(const k of saved(n,where))where.removeItem(k);
  if(store&&!saved(n).length)for(const [k,v] of Object.entries(STARTS[n]||{}))store.setItem(pre(n)+k,v);
  const f=document.createElement('iframe');
- f.name='kis-projector-'+n;f.title='Galaxy Math Quest';f.allow='autoplay';f.src='kis/Station.html';
+ f.name='kis-projector-'+n;f.title='Galaxy Math Quest';f.allow='autoplay';f.src='kis/'+page(n)+'.html';
  document.body.append(f);home.hidden=true;f.onload=()=>f.contentWindow.focus();
 }
-for(const [title,rows] of groups){
+for(const [title,rows,note] of groups){
 const head=document.createElement('h1'),list=document.createElement('div');head.textContent=title;list.className='starts';home.append(head,list);
 list.append(...rows.map(([n,name,what])=>{
  const box=document.createElement('div'),go=document.createElement('button'),begun=saved(n).length>0;
@@ -69,6 +79,7 @@ list.append(...rows.map(([n,name,what])=>{
  if(begun){const again=document.createElement('button');again.className='again';again.textContent='Start this again';again.onclick=()=>play(n,true);box.append(again)}
  return box;
 }));
+if(note){const p=document.createElement('p');p.textContent=note;home.append(p)}
 }
 }
 </script>

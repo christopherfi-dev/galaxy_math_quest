@@ -9,8 +9,8 @@ const BAG_FROM = { burst: 'Voltara', stone: 'Voltara', ckey: 'Voltara', lantern:
 const BAG_PICS = { battery: 'battery', keycard: 'card', stick: 'c3b_stick', firstaid: 'c3b_firstaid', cocoa: 'c3b_cocoa', badge: 'c6_badge', suit: 'suit', cup: 'c3_mug', peas: 'c3_peas', diary: 'c3b_notebook',
   note: 'c6_sticky', can: 'c3_watering_can', clipboard: 'c3_clipboard', vitamins: 'vitamins', tray: 'tray', slippers: 'slippers_left', slippers2: 'slippers_right' };
 const curly = t => String(t || '').replace(/'/g, '’');
-// "Nok’s cup" takes no "the", and the FlavorBurst keeps its capitals.
-const theThing = name => /^[A-Z]\w*[’']s /.test(name) ? name : 'the ' + (/^[A-Z][a-z]+[A-Z]/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
+// "Nok’s cup" takes no "the". The FlavorBurst, the Chief and the Station Handbook keep their capitals.
+const theThing = name => /^(?!Chief)[A-Z]\w*[’']s /.test(name) ? name : /^Half /.test(name) ? 'h' + name.slice(1) : 'the ' + (/^(Chief|Station H|[A-Z][a-z]+[A-Z])/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
 const isMany = name => /[^s]s$/.test(name.replace(/ (?:of|from|for|with|×) .*$/, ''));
 const stillInBag = name => { const t = theThing(name); return t[0].toUpperCase() + t.slice(1) + (isMany(name) ? ' are' : ' is') + ' still in your bag.'; };
 function bagThings(tables, tally, names) {
@@ -44,4 +44,4 @@ function bagBack(tally) {
   return true;
 }
 // The two halves of the star map belong together, wherever the child joins them.
-const mapHalves = (a, b) => [a, b].sort().join() === 'tp:mapA,tp:mapB' ? 'The two halves fit together!' + curly(TMAPBOTH.replace(' It fits your other half.', '')) : '';
+const mapHalves = (a, b) => [a, b].sort().join() === 'tp:mapA,tp:mapB' ? 'The two halves fit together! The whole map: the crew’s names for the stars, and an arrow marked “the hum”. On the back: “Put your ear where the engine sings.”' : '';

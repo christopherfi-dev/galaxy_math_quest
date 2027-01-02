@@ -15,6 +15,7 @@ It needs the trips, giving from the talk, and Voltara played like KIS. The child
 
     python3 checks/kis01/revision/build.py --next trips --next fromtalk --next voltarakis --next onebag --out /tmp/kis
 """
+import re
 from pathlib import Path
 
 import bagflow
@@ -65,6 +66,7 @@ def station(html):
     patch("const others=s.pocket.filter(x=>x!==k&&!(s.tied&&['string','magnet'].includes(x)));", "const others=[...s.pocket.filter(x=>x!==k&&!(s.tied&&['string','magnet'].includes(x))),...awayThings().filter(t=>t.id!==k)];")
     patch("skip:'kis:'+k,take:id=>present(()=>{\n       const x=id.slice(4);", "skip:idOf(k),take:id=>present(()=>{\n       const x=keyOf(id);")
     patch("[['Bag',()=>invOpen('kis:'+k)],leave]", "[['Bag',()=>invOpen(idOf(k))],leave]")
+    patch("       const line=pair.includes('magnet')&&pair.some(", "       if(mapHalves(k,x))return say(mapHalves(k,x),[['Bag',()=>invOpen(idOf(k))],leave]);\n       const line=pair.includes('magnet')&&pair.some(")
 
     # ---- Starting from the person or the thing ----
     old = cut(page[0], "function fromBag(note,take,back){", "\nconst giveLeo=")
@@ -131,6 +133,8 @@ def flight(html):
     patch("vAsk('You untie the string", "bagSay('You untie the string")
     patch("return vAsk('You tie the string", "return bagSay('You tie the string")
     patch("['Use', () => vAim(m, 'use')]", "['Use', () => bagAim(m, 'use')]")
+    plain = lambda text: re.sub(r"[“”\"’'\\\\]", "", text)
+    assert plain(re.search(r"The whole map: .*? sings\.", ROWS)[0]) in plain(cut(page[0], "const TMAPBOTH = ", "\n")), "Tally's words about the star map have changed"
     patch("    const line = s.tied || !any('magnet', 'string')", "    if (mapHalves(...pair)) return bagSay(mapHalves(...pair), [bag, back]);\n    const line = s.tied || !any('magnet', 'string')")
     patch("    vAsk(line + ' You still have both.'", "    bagSay(line + ' You still have both.'")
     patch("if (t) vAim(t, verb); } });", "if (t) bagAim(t, verb); } });")
