@@ -1,0 +1,12 @@
+Make ONE production sheet of six separate full-body character cut-outs for Galaxy Math Quest. Use only the MIDDLE design from the attached three-version Lumi sheet. Keep the exact species, anatomy, clothing details, antenna tips, clasp and painting style of that choice. Ignore the other two designs. Use Crystal-key only to judge the size of the little key the game will add.
+
+Use a landscape 3:2 sheet, ideally 3072 × 2048, in an invisible grid of THREE columns and TWO rows. One whole figure per cell. Use a consistent slightly elevated front view and the same scale, foot line and warm upper-left light. The three members of Voltara’s Council have the same body plan and height, with individual gestures and outfits. Faces, hands and feelers must read above a desk that will be added later.
+
+TOP LEFT. The mint-green councillor with TWO eyes, neat folded cuffs and a concerned expression. Hands clasped, leaning slightly towards Lumi.
+TOP MIDDLE. The exact chosen pink Lumi with THREE eyes, tired and kind. Glancing towards the doorway on the left, feelers drooping a little.
+TOP RIGHT. The sky-blue councillor with TWO eyes, a rolled-up sleeve and one hand tucked under the chin, looking thoughtfully left.
+BOTTOM LEFT. The same pink Lumi springs up with delight, all three eyes bright, antennae perked, one hand high in welcome. Keep even the highest fingertip inside the cell.
+BOTTOM MIDDLE. Pink Lumi offers a small object to the child on the right. One palm faces up with clean empty space immediately above it. Leave the hand EMPTY. The existing crystal key will be placed here.
+BOTTOM RIGHT. Pink Lumi with an enormous relieved smile, hands over the heart. Give the tips of both antennae a warm golden centre, fully contained within their outlines.
+
+Solid opaque magenta #FF00FF fills all unused pixels and holes. Keep Lumi a warm coral rose with a fine dark edge, clearly distinct from the background. Leave 12% clear space on each side INSIDE every cell. No desk, key, ground, scenery, background shadows, glow outside the outlines, checkerboard, panels, letters or grid lines. Return one full-size PNG.

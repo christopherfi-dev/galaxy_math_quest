@@ -1,0 +1,9 @@
+Paint ONE new full-bleed 16:9 landscape for Chronosia in Galaxy Math Quest, a painted adventure for eight-year-olds. Return the highest-resolution image available, ideally 2560 × 1440 or larger.
+
+We have just climbed Backward Mountain. Stand on its high grassy crown and look diagonally down the length of the valley. The reward is seeing how small the world below has become. A silver river curls round a ridge, a tiny stone arch bridge crosses it far below, and a little columned hall peeps through the trees. Shift the river and bridge to the left of centre. Put a nearer ridge on the right. The view should feel unmistakably higher than the Clock Tower.
+
+Use Eight-valleys for the world and the sky. Across the sky run exactly eight broad, vertical bands from left to right in peach, rose pink, lilac, powder blue, mint, honey gold, coral and teal. The distant hills take up their own stripe's colour. Fine cream clouds curl across the boundaries. The sky is whole and unbroken. Use Mountain-foot for the young stone and tiny trees on this peak. Use Lookout for fine warm outlines, grass, light and soft painterly depth. Keep the architecture of the distant valley tiny.
+
+Make the lower third a broad, level shelf of young grey rock with short spring grass. A small wind-bent sapling at the far left gives scale. Leave open ground near 32% across for a standing cadet and a quiet patch of bare stone at 67% across for a separate object, both around 81% down. Keep these spaces natural and unmarked. Let the foreground run right off the bottom of the frame.
+
+The game places the cadet, the capsule and any sky crack separately. Omit them all. No hole, marker, sparkle, footprints, flag, fence, parapet, stairs, hut, sun disc, labels, text or interface. One continuous scene in soft afternoon light.

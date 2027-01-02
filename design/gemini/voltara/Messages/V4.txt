@@ -1,0 +1,11 @@
+Paint ONE full-bleed 16:9 game background for Planet Voltara in Galaxy Math Quest, a storybook adventure for eight-year-olds. Return a single full-size landscape image, ideally 2560 × 1440 or larger. Use a level side view, seeing a little of the ground and the tops of objects. The game adds the child later. Across means measured from the left. Down means measured from the top. Keep the walking line around 86% down.
+
+Use Voltara-from-space for the colour of the land and sky. Voltara has a pastel rainbow sky, cotton-candy clouds, a distant pale ringed planet and a dark city after a storm. Only living things can glow. Every electric lamp and city window is unlit. Afternoon light still makes the place beautiful. Carry a repeated split-seed shape through the trees, buildings and small brass fittings. Fine ink contours in local colours, rich gouache, warm light from upper left, cool shadows, convincing scale and depth. Keep the foreground readable at iPad size.
+
+The Sparkling River viewed from the side at a crossing. Match the landing meadow’s afternoon, jade leaves and pink-edged clouds. Use Grove-style for the way trees and water are painted. Low distant violet hills and a few unlit rooftops sit under the pastel sky. The water begins about 56% down and fills the bottom of the picture between the two banks. Show the current with broken silver strokes that twinkle like tiny diamonds.
+
+An enticing green bank enters from the left edge and stops cleanly at 24% across. A matching bank begins at 76% and extends out to the right edge. Their flat grassy tops align at 86% down. Show the dark soil just beneath those lips. Each outer edge has a single small luminous-leaf tree set back from the walking line. Leave a space for a sign at 86% across on the right bank. Leave the entire middle half of the lower picture clear blue water with enough contrast for an orange fish and four stepping stones added later. Keep the shine gentle in this area.
+
+No island or land crossing in the gap. No stepping stones, visible fish, bridge, fruit, path through the water, sign, lily pads or foreground reeds across the crossing.
+
+Do not place any characters, animals, labels, letters, numbers, buttons, arrows, signage text, interface, border or watermark in this picture. No actors or effects baked into the scenery.

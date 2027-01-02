@@ -1,0 +1,8 @@
+Paint ONE square cut-out sheet at the highest available resolution, ideally 2048 × 2048. Use a precise invisible 2 by 2 grid. Galaxy Math Quest is a hand-painted adventure for eight-year-olds. Animal-style shows the warm eyes, readable shapes, fine contours and painterly texture. Voltara-from-space shows the palette. Invent two friendly talking creatures from this planet. Make them clear when the fish is about 75 pixels wide and the butterfly is much smaller.
+
+Upper left. A plump golden-yellow Gumblefish in side view facing RIGHT. Rounded cheeks full of giggles, huge curious eye, a little orange triangular dorsal fin, a broad fan tail, three cream freckles under the eye, a hungry expectant mouth. Hint at the whisk of a river current in the shape of the fins.
+Upper right. The exact same Gumblefish in the same position, now laughing with its mouth open, eye squeezed in delight and tail flicked slightly upwards. The fish must fit the same footprint.
+Lower left. One vivid blue butterfly in three-quarter view facing right. Velvet cobalt wings spread high and wide, turquoise teardrop markings, a little golden body, two fine sturdy antennae and a tiny curious face.
+Lower right. The exact same butterfly, head and body in the same spot, with the wings halfway down in a second wingbeat. Keep the same markings and colours.
+
+Leave 12% empty margin inside each cell on all four sides. Flat opaque magenta #FF00FF throughout the background and between every antenna, fin and wing. No magenta in the animals, no softened outer glow, shadow on the background, water, bubbles, food, movement marks, scenery, text, checkerboard, outlines around cells or dividing lines. Return a single full-size PNG.
