@@ -1,6 +1,6 @@
 # Chronosia: the short list
 
-*For Marc, from the Conductor, 2 January 2027. I read all four pages and put them together: [how it plays](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-mechanics/design/chronosia/PAGE_MECHANICS.md), [what it looks like](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-looks/design/chronosia/PAGE_LOOKS.md), [the quest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-quest/design/chronosia/PAGE_QUEST.md) and [the maths](PAGE_MATHS.md). Nothing in the game has changed.*
+*For Marc, from the Conductor, 2 January 2027. I read all four pages and put them together: [how it plays](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-mechanics/design/chronosia/PAGE_MECHANICS.md), [what it looks like](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-looks/design/chronosia/PAGE_LOOKS.md), [the quest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-quest/design/chronosia/PAGE_QUEST.md) and [the maths](PAGE_MATHS.md). Number 1 is done. Nothing else has changed.*
 
 ## The answer
 
@@ -18,7 +18,7 @@
 
 | | What | Why | Size |
 |---|---|---|---|
-| **1** | **Repair the number pad.** After a wrong answer, a new number replaces the old one. | Today the boxes stay full, and pressing a number does nothing. At the quake, the boxes slide out of sight too. | Small |
+| **1** | ✅ **Repair the number pad.** After a wrong answer, a new number replaces the old one. *On the children's play link since 2 January, with Marc's yes.* | The boxes stayed full, and pressing a number did nothing. At the quake, the boxes slid out of sight too. | Small |
 | **2** | **Mend the lantern trail.** The Nomads knock on their tiny door, and answer it. (It's hidden behind a round rock, so a child won't know to look.) The glassmaker says "Xylophora". The Mission page shows the lantern. It glows when it's made. | It's the big quest across planets, and it already works from start to end. But a child needs luck to follow it. | Small: about a dozen lines |
 | **3** | **The mountain, first part.** The climber says why to climb. The numbers from the hut stay beside the plan. | The thinking stays just as big. The hunting goes. | Small: two or three lines |
 | **4** | **The Watcher's log.** One small maths job before the big quake. | It's the missing step between the clocks and the quake. | Small |
@@ -30,12 +30,12 @@
 
 ## What I need from you, one at a time
 
-Only number 1 needs an answer now. I'll ask each of the others when we get there.
+Number 2 is next. I'll ask each of the others when we get there.
 
 | For | The question | My pick |
 |---|---|---|
-| **1** | May the number pad repair go on the children's play link? | Yes |
-| 2 | May the Nomads answer their tiny door when a child brings the lantern, before Voltara's own quest is done? | Yes, but only a hand and a voice |
+| 1 | ✅ May the number pad repair go on the children's play link? | Marc said yes |
+| **2** | May the Nomads answer their tiny door when a child brings the lantern, before Voltara's own quest is done? | Yes, but only a hand and a voice |
 | 3, 4 | You read the new lines first. | |
 | 5 | Did you like Voltara that way? Should Chronosia's sky stand still until the day turns? Is the sunset made from your Council Hall painting good enough for the other evenings? | Yes to all three |
 | 6 | May your timetable step come back into the Council's week? May the mountain act out the child's plan? | Yes to both |
@@ -47,7 +47,7 @@ The child plans first, as now. Then the picture shows their climb, and the top s
 
 ## What I checked myself
 
-- **The number pad:** true. I got the quake wrong, touched a box and pressed a new number. Nothing happened. The other planets and Tally use the same pad. I read that in the code and didn't try it there. KIS's own jobs have their own number buttons, with Clear.
+- **The number pad:** true. I got the quake wrong, touched a box and pressed a new number. Nothing happened. Tally and the other planets share that pad, so one repair covers them all. I tried it after the repair at the quake, on Voltara and on Tally, at iPad and phone sizes. KIS's own jobs have their own number buttons, with Clear.
 - **A phone:** true. "Who goes where?" opens below its boxes, and the child has to slide back up. On an iPad it opens in the right place. It goes with number 5.
 - **The maths:** the sums are right. I tried the children's own numbers on 3,000 made-up games.
 
