@@ -1,5 +1,7 @@
 # Chronosia · three threads look, each writes one page for Marc
 
+**All four pages are done, and [the short list](SHORT_LIST.md) puts them together.** It waits for Marc to choose. Nobody builds here before that.
+
 Written by the Conductor (the KIS Station thread) on 2 January 2027. Read [AGENTS.md](../../AGENTS.md) first, then this.
 
 **This job changes nothing.** Play it, think, write your page, stop.

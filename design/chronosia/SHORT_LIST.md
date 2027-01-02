@@ -1,0 +1,56 @@
+# Chronosia: the short list
+
+*For Marc, from the Conductor, 2 January 2027. I read all four pages and put them together: [how it plays](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-mechanics/design/chronosia/PAGE_MECHANICS.md), [what it looks like](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-looks/design/chronosia/PAGE_LOOKS.md), [the quest](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/chronosia-quest/design/chronosia/PAGE_QUEST.md) and [the maths](PAGE_MATHS.md). Nothing in the game has changed.*
+
+## The answer
+
+**Chronosia is worth it.** The big jobs are good, the paintings are beautiful, and the day really turns to evening.
+
+**All four pages found the same trouble: too often, nobody tells the child where to go, or why.**
+
+- You land, and nothing says where to start.
+- The lantern trail stops twice on Voltara.
+- Nobody says why to climb the mountain.
+- After the Council, nobody asks for anything more. The sky is still cracked.
+- The small maths jobs don't lead to the big ones.
+
+## The list, in the order I'd do it
+
+| | What | Why | Size |
+|---|---|---|---|
+| **1** | **Repair the number pad.** After a wrong answer, a new number replaces the old one. | Today the boxes stay full, and pressing a number does nothing. At the quake, the boxes slide out of sight too. | Small |
+| **2** | **Mend the lantern trail.** The Nomads answer their tiny door. The glassmaker says "Xylophora". The Mission page shows the lantern. It glows when it's made. | It's the big quest across planets, and it already works from start to end. A child just can't find the way. | Small: about a dozen lines |
+| **3** | **The mountain, first part.** The climber says why to climb. The numbers from the hut stay beside the plan. | The thinking stays just as big. The hunting goes. | Small: two or three lines |
+| **4** | **The Watcher's log.** One small maths job before the big quake. | It's the missing step between the clocks and the quake. | Small |
+| **5** | **Make Chronosia play like KIS.** The picture fills the iPad. One touch to talk, and the talk stays open. A box says what to do next. Gemini's animals and people move when you touch them. | This mends most of what the pages found. No painting has to be made again. | **Big** |
+| **6** | **Then the bigger things, on the big picture.** The mountain that really shrinks. Your timetable step at the Council. A crack you can see, and a lantern that helps to mend it. | Built before number 5, they'd have to be built twice. | Medium, one at a time |
+| **7** | **Later: the lantern becomes a map.** A dark place on each planet, and at the end the way to the new home. | It's your November idea, and the best one on the four pages. | **Big,** one planet at a time |
+
+**Before number 5, please play Voltara in your private copy.** It already plays like KIS there. If you like it, Chronosia gets the same.
+
+## What I need from you, one at a time
+
+Only number 1 needs an answer now. I'll ask each of the others when we get there.
+
+| For | The question | My pick |
+|---|---|---|
+| **1** | May the number pad repair go on the children's play link? | Yes |
+| 2 | May the Nomads answer their tiny door when a child brings the lantern, before Voltara's own quest is done? | Yes, but only a hand and a voice |
+| 3, 4 | You read the new lines first. | |
+| 5 | Did you like Voltara that way? Should Chronosia's sky stand still until the day turns? Is the sunset made from your Council Hall painting good enough for the other evenings? | Yes to all three |
+| 6 | May your timetable step come back into the Council's week? May the mountain act out the child's plan? | Yes to both |
+| 7 | Should the lantern one day show the way to the new home? | Yes, one planet at a time |
+
+## Where the pages don't agree
+
+**The mountain.** The quest page would climb it ten minutes at a time. The mechanics page lets the child plan first, as now, and then shows the climb. I'd take the second. The child still has to work it out, and nothing is given away. You said the big jobs should make them think and struggle.
+
+## What I checked myself
+
+- **The number pad:** true. I got the quake wrong, touched a box and pressed a new number. Nothing happened. The other planets and Tally use the same pad. I read that in the code and didn't try it there. KIS's own jobs have their own number buttons, with Clear.
+- **A phone:** true. "Who goes where?" opens below its boxes, and the child has to slide back up. On an iPad it opens in the right place. It goes with number 5.
+- **The maths:** the sums are right. I tried the children's own numbers on 3,000 made-up games.
+
+## What could prove this wrong
+
+No child has tried any of it yet. Watch one child land on Chronosia without help. If they find the Clock Tower quickly, the first trouble on this list matters less than we think.
