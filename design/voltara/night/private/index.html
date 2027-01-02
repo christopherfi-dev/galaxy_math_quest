@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Voltara’s first night</title>
-<meta name="claude:search" content="A private test copy of one planet in a maths adventure game for children, played by touch. Choose which places in a dark alien city get energy, pull the switch at the top of the power tower, and watch those places come alive. A night city picture with two large buttons.">
+<title>Voltara</title>
+<meta name="claude:search" content="A private test copy of one planet in a maths adventure game for children, played by touch. Land, walk around, and try the Bag and the menu. Or choose which places in a dark alien city get energy, pull the switch at the top of the power tower, and watch those places come alive. A night city picture with three large buttons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark}
@@ -15,6 +15,7 @@ main{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:ce
 h1{margin:0;font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;color:#ffe08a;text-shadow:0 2px 14px #05051c}
 .starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(820px,100%);margin:0 auto;align-items:start}
 .starts>div{display:grid;gap:8px}
+.starts>.first{grid-column:1/-1}
 button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:18px;min-height:48px;padding:12px 18px}
 .go{display:grid;align-content:center;gap:5px;min-height:128px;border:1.5px solid #b59a63;background:#13254af2;color:#fff}
 .go b{font-size:24px;font-weight:800;color:#ffe08a}
@@ -29,7 +30,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
-<main id="home"><h1>Voltara’s first night</h1><div><div class="starts" id="starts"></div><p>A private copy. Nothing here is in the class game.</p></div></main>
+<main id="home"><h1>Voltara</h1><div><div class="starts" id="starts"></div><p>A private copy. Nothing here is in the class game.</p></div></main>
 <script>
 {
 const STARTS=/*STARTS*/;
@@ -44,11 +45,12 @@ function play(n,fresh){
  document.body.append(f);document.getElementById('home').hidden=true;f.onload=()=>f.contentWindow.focus();
 }
 document.getElementById('starts').append(...[
+ [3,'Land on Voltara','Walk around. Open your Bag. Try the menu.'],
  [1,'Switch on the city','Choose places at the plan table. Then pull the big switch.'],
  [2,'Share with the Nomads','Talk to the Council and choose Share. Then look at the plan table.']
-].map(([n,name,what])=>{
+].map(([n,name,what],i)=>{
  const box=document.createElement('div'),go=document.createElement('button'),begun=saved(n).length>0;
- if(n===1)box.className='first';go.className='go';go.id='start'+n;
+ if(!i)box.className='first';go.className='go';go.id='start'+n;
  for(const [tag,text] of [['b',name],['span',what],...(begun?[['i','Carry on']]:[])]){const el=document.createElement(tag);el.textContent=text;go.append(el)}
  go.onclick=()=>play(n);box.append(go);
  if(begun){const again=document.createElement('button');again.className='again';again.textContent='Start this again';again.onclick=()=>play(n,true);box.append(again)}

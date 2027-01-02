@@ -20,6 +20,7 @@ function vPace(dark, d, dt) {
 }
 function vFrame(name) {
   let o = VFRAMES[name];
+  if (!o && !TWEBP.done) return { ok: false };      // a moment later the page knows which kind of picture it can use
   if (!o) { o = VFRAMES[name] = { im: new Image(), ok: false }; o.im.onload = () => { o.ok = true; snap = true; }; o.im.src = TALLY_IMG + name + (TWEBP.ok ? '.webp' : '.png'); }
   return o;
 }
@@ -172,6 +173,7 @@ const vMeet = (t, verb, item) => { FOCUS = { k: 'planet:' + V().sc, id: t.spot ?
 /* A touch on a person or a thing: the cadet walks there, then one answer. Something to take and the way home are offered on the card. */
 function vTap(t, draft) {
   if (VAIM) { if (t.id) vAimTap(t); return true; }
+  if (draft === 'dig') { vGoTo(t, () => act('dig')); return true; }      // beside it, where a hole can be
   if (/^look (in|under|behind)$/.test(draft)) { act(draft + ' ' + (t.spot ? t.spot.name.toLowerCase() : t.words[0])); return true; }
   if (!t.id || /^(look|take|open|push|use|talk|eat|give|feed|dig)$| (on|to)$/.test(draft)) return false;      // the sky, or a doing word that waits: act() puts the two together
   if (t.id === 'fruit' && !has('burst')) vGoTo(t, () => vAsk(VDO.fruit.look, [['Take one', () => vDo(t, 'take')], ['Leave it there', () => {}]]));

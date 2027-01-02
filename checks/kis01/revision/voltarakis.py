@@ -102,6 +102,9 @@ def apply(flight, station):
     patch("let shown = echoSafe(raw); const out = s => { if (s) say(s, shown); else { lines.push({ you: shown }); drawLog(); } };",
           "let shown = vHush() ? '' : echoSafe(raw); const out = s => { if (s) say(s, shown); else if (shown) { lines.push({ you: shown }); drawLog(); } };")
     patch("v = 'look ' + v; act(v); if (KB.touch", "v = 'look ' + v; VTYPED = true; act(v); VTYPED = false; if (KB.touch")
+    # Long words come on the card, one page after another. Nothing waits behind a small "Go on" under the picture.
+    patch("function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return;",
+          "function sayParts(parts) { parts = parts.map(t => String(t).trim()).filter(Boolean); if (!parts.length) return; if (vKis()) { SAYQ = []; return parts.forEach(t => say(t)); }")
 
     # The Bag.
     patch("function invOpen(sel) { readOk(true);", "function invOpen(sel) { if (vKis()) return vInvOpen(sel); readOk(true);")
