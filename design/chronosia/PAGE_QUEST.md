@@ -47,7 +47,10 @@ The right first job. The Keeper needs it, and doing it brings the next trouble: 
 
 *All three are Proposals. Each adds to the one before.*
 
-Today it ends with an epic card and the secret workshop. In November you also wanted "directions to a particular spot" and "a super level up to a ship part". Those aren't built.
+Today the workshop gives you three things:
+- **An epic card.** It feels like a win.
+- **The Cougar's plan.** It's the best one: a job that can mend the sky.
+- **The Long Spring.** It's a promise nobody keeps. It "fits an engine core", and "the Council has the last one." I took it to the Council. They said, "A perfect week. Thank you, cadet."
 
 **1. Mend the trail. Small, and first.** The Nomads have a tiny door on Voltara's first screen, hidden behind a round rock. Let them knock when a child brings their lantern, and answer. Let the glassmaker name Xylophora. Show the next step in a box, like KIS. Make the lantern glow when it's finished.
 
@@ -61,7 +64,7 @@ Today it ends with an epic card and the secret workshop. In November you also wa
 
 ![My sketch of the crack](page_quest/sketch_crack.jpg)
 
-**3. Make it a map. Big, and my favourite.** The child makes four panes of glass for it. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. It joins two of your November ideas: go back to old places with a light, and send Earth a report from each planet. Those reports still wait for an ending (code).
+**3. Make it a map. Big, and my favourite.** The child makes four panes of glass for it. Shine it in a dark place, and a pane fills with stars. Fill all four, shine it on a wall, and there's the way to the new home. The Long Spring gets its job too: it gives your ship the power to fly that far. That's what you asked for in November: "directions to a particular spot" and "a super level up to a ship part". And the reports home get their ending.
 
 *Cost for each planet: one picture, one find, about five lines. Chronosia's cave is built, and Voltara has a dark tunnel. The new world at the end is big, and yours.*
 
@@ -125,7 +128,8 @@ These numbers come from my made-up cadets. Most jobs give each child their own. 
 **Small things I noticed**
 
 - "Timekeeper Cadet", the big finish, comes with whichever job you do last. Mine came while I read a clock on the Cougar.
-- The workshop's best prize, the Long Spring, "fits an engine core". Nothing uses it. Making it a Level 3 Engine Core would be a new battle rule, so that's yours.
+- Nothing in the game uses the Long Spring (code). Should it also make your ship stronger in battles? That's a new battle rule, so it's yours. November's story note asked you, and I can't find an answer.
+- November's plan said Hint would name Xylophora for the sand. It doesn't (code).
 - Carry the capsule down sealed, and Sara says "We open it at the Unveiling." It never happens, so a careful child never sees inside. Way 2 mends that.
 - The Council's notice still says "Nobody has brought it down" after you have.
 - If you find the lantern first, the Keeper talks about that first. The stuck day waits for a second talk.
@@ -136,6 +140,7 @@ These numbers come from my made-up cadets. Most jobs give each child their own. 
 
 - I flew one cadet from Chronosia to Voltara the real way. To see the rest of the trail, I gave another the broken lantern and Voltara's first seven steps, and a third the finished glass. A child would play all of that.
 - The game sends new children to Voltara first. So many will already know the Nomads. I can't tell how many finish it.
+- I jumped to the Council with the Long Spring in the Bag.
 - I gave myself the guard key. Finding it (the warm stone, the pond, the sundial, the boat, the tin box) is (code) only.
 - I played on an iPad sideways. Upright I played only the trade. On a phone, I only looked at the landing, the cave and the mountain.
 - I played only the first minutes of KIS Station, and not first, as the brief asked.
