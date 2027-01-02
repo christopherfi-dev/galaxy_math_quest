@@ -28,6 +28,8 @@ He dictates on his phone. The Conductor reads “starships” as one of the thin
 
 Play the whole of Chronosia, whichever thread you are. Then write only about your own question.
 
+**The maths has its own page:** [every job, in the order a child meets it](PAGE_MATHS.md), by the Conductor. Marc asked for it later on 2 January: “We need to be looking at the math tasks.” He asked whether the jobs are embedded in the story, and whether they build on each other and get deeper. Don't do it again. If your page says something about a maths job, check that the two agree.
+
 **Three jobs belong to all of you.** Each thread writes a few lines on each, from its own side. That's where the three pages meet:
 
 1. **The Clock Tower,** the first job a child gets.
