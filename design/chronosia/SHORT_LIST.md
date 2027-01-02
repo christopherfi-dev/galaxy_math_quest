@@ -9,7 +9,7 @@
 **All four pages found the same trouble: too often, nobody tells the child where to go, or why.**
 
 - You land, and nothing says where to start.
-- The lantern trail stops on Voltara, because nobody says where the sand is. A child who hasn't finished Voltara stops sooner: the Nomads' way in is still shut.
+- The lantern trail stops on Voltara, because nobody says where the sand is. A child who hasn't finished Voltara stops sooner: the Nomads' way in is still shut. So is the shop that sells glow stones.
 - Nobody says why to climb the mountain.
 - After the Council, nobody asks for anything more. The sky is still cracked.
 - The small maths jobs don't lead to the big ones.
@@ -19,7 +19,7 @@
 | | What | Why | Size |
 |---|---|---|---|
 | **1** | ✅ **Repair the number pad.** After a wrong answer, a new number replaces the old one. *On the children's play link since 2 January, with Marc's yes.* | The boxes stayed full, and pressing a number did nothing. At the quake, the boxes slid out of sight too. | Small |
-| **2** | **Mend the lantern trail.** The Nomads knock on their tiny door, and answer it. (It's hidden behind a round rock, so a child won't know to look.) The glassmaker says "Xylophora". The Mission page shows the lantern. It glows when it's made. | It's the big quest across planets, and it already works from start to end. But a child needs luck to follow it. | Small: about a dozen lines |
+| **2** | **Mend the lantern trail.** The Nomads knock on their tiny door, and answer it. (It's hidden behind a round rock, so a child won't know to look.) The glassmaker says "Xylophora". The Mission page shows the lantern. It glows when it's made. **[The new lines, to read first](LANTERN_LINES.md)** | It's the big quest across planets, and it already works from start to end. But a child needs luck to follow it. | Small: about a dozen lines |
 | **3** | **The mountain, first part.** The climber says why to climb. The numbers from the hut stay beside the plan. | The thinking stays just as big. The hunting goes. | Small: two or three lines |
 | **4** | **The Watcher's log.** One small maths job before the big quake. | It's the missing step between the clocks and the quake. | Small |
 | **5** | **Make Chronosia play like KIS.** The picture fills the iPad. One touch to talk, and the talk stays open. A box says what to do next. Gemini's animals and people move when you touch them. | This mends most of what the pages found. No painting has to be made again. | **Big** |
