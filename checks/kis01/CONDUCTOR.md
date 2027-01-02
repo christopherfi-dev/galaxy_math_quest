@@ -1,4 +1,4 @@
-# Where things stand · 1 January 2027
+# Where things stand · 2 January 2027
 
 Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't add to them.
 
@@ -11,6 +11,7 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 - **After lift-off** the game is now built from `revision/tally-base.html` (the class game 150.6 with the new Tally), not from 147.6. For the children, the space rocks on the way are unchanged.
 - **Saves:** older games open in this version. A game saved in it may not open in an older version.
 - **After lift-off has its own thread**: the flight, space and landing. It works under [Marc's rules](leaving/README.md), one job at a time. [The trips to every galaxy, the ship's menu and going inside the ship](leaving/trip/README.md) are in the main build behind a switch, **off for the children**: `build.py --next trips`, and [what joins them to the class](revision/trips.py). The thread works on `claude/leaving-kis`. The Conductor brings `leaving/trip` and `leaving/art` over as they are, never the whole branch. Only the Conductor changes the children's link. **[Voltara](../../design/voltara/README.md) has its own thread too.** It wrote [one page](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/ONE_PAGE.md). Then Marc asked it for two things. The sharing fix is on the play link. [The first night view](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/night/README.md) is in a private copy and waits for him to play. The other worlds wait until Marc asks.
+- **Tally has its own thread**, since 2 January 2027. It only looks: how Tally's walking, Bag and menu compare with KIS now, then one page for Marc. It changes nothing. [Its brief](../../design/tally/README.md), branch `claude/tally-align`.
 
 ## Joining KIS, Tally and the class
 
