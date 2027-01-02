@@ -9,7 +9,7 @@
 **All four pages found the same trouble: too often, nobody tells the child where to go, or why.**
 
 - You land, and nothing says where to start.
-- The lantern trail stops twice on Voltara.
+- The lantern trail stops on Voltara, because nobody says where the sand is. A child who hasn't finished Voltara stops sooner: the Nomads' way in is still shut.
 - Nobody says why to climb the mountain.
 - After the Council, nobody asks for anything more. The sky is still cracked.
 - The small maths jobs don't lead to the big ones.
@@ -19,12 +19,12 @@
 | | What | Why | Size |
 |---|---|---|---|
 | **1** | **Repair the number pad.** After a wrong answer, a new number replaces the old one. | Today the boxes stay full, and pressing a number does nothing. At the quake, the boxes slide out of sight too. | Small |
-| **2** | **Mend the lantern trail.** The Nomads answer their tiny door. The glassmaker says "Xylophora". The Mission page shows the lantern. It glows when it's made. | It's the big quest across planets, and it already works from start to end. A child just can't find the way. | Small: about a dozen lines |
+| **2** | **Mend the lantern trail.** The Nomads knock on their tiny door, and answer it. (It's hidden behind a round rock, so a child won't know to look.) The glassmaker says "Xylophora". The Mission page shows the lantern. It glows when it's made. | It's the big quest across planets, and it already works from start to end. But a child needs luck to follow it. | Small: about a dozen lines |
 | **3** | **The mountain, first part.** The climber says why to climb. The numbers from the hut stay beside the plan. | The thinking stays just as big. The hunting goes. | Small: two or three lines |
 | **4** | **The Watcher's log.** One small maths job before the big quake. | It's the missing step between the clocks and the quake. | Small |
 | **5** | **Make Chronosia play like KIS.** The picture fills the iPad. One touch to talk, and the talk stays open. A box says what to do next. Gemini's animals and people move when you touch them. | This mends most of what the pages found. No painting has to be made again. | **Big** |
 | **6** | **Then the bigger things, on the big picture.** The mountain that really shrinks. Your timetable step at the Council. A crack you can see, and a lantern that helps to mend it. | Built before number 5, they'd have to be built twice. | Medium, one at a time |
-| **7** | **Later: the lantern becomes a map.** A dark place on each planet, and at the end the way to the new home. | It's your November idea, and the best one on the four pages. | **Big,** one planet at a time |
+| **7** | **Later: the lantern becomes a map.** A dark place on each planet, and at the end the way to the new home. | It's your November idea, and the best one on the four pages. Each planet already asks for a report home: "Could people from Earth live here?" Those reports have no ending yet. This could be it. | **Big,** one planet at a time |
 
 **Before number 5, please play Voltara in your private copy.** It already plays like KIS there. If you like it, Chronosia gets the same.
 
@@ -41,9 +41,9 @@ Only number 1 needs an answer now. I'll ask each of the others when we get there
 | 6 | May your timetable step come back into the Council's week? May the mountain act out the child's plan? | Yes to both |
 | 7 | Should the lantern one day show the way to the new home? | Yes, one planet at a time |
 
-## Where the pages don't agree
+## The mountain: the pages now agree
 
-**The mountain.** The quest page would climb it ten minutes at a time. The mechanics page lets the child plan first, as now, and then shows the climb. I'd take the second. The child still has to work it out, and nothing is given away. You said the big jobs should make them think and struggle.
+The child plans first, as now. Then the picture shows their climb, and the top sinks as they go. They still have to work it out, and nothing is given away. You said the big jobs should make them think and struggle.
 
 ## What I checked myself
 
