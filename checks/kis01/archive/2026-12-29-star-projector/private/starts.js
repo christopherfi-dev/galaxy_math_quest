@@ -11,7 +11,10 @@ const places={
  6:{story:{moved:true,light:true,tied:true,raised:true,up:true},taken:['string','magnet','key'],pocket:['string','magnet','key'],seen:['nav','launch'],room:'launch',x:1200,y:820},
  7:{story:{moved:true,light:true,tied:true,raised:true,up:true,unlocked:true,...ship},taken:['string','magnet','key','ball','wings'],pocket:['string','magnet','key','ball','wings'],seen:['nav','launch','club'],room:'dock',x:1000,y:800},
  8:{from:4,story:{...ship},taken:['ball','wings'],pocket:['ball','wings'],seen:['dock'],room:'dock',x:1000,y:800,
-  game:{pv:{Weapons:{i:2,how:'draw',n:3}},kisWeapons:{choice:{i:2,how:'draw'}}}}
+  game:{pv:{Weapons:{i:2,how:'draw',n:3}},kisWeapons:{choice:{i:2,how:'draw'}}}},
+ // Giving from a talk. Leo hasn't said yet what he would like. Pip has asked for his card, and the cupboard is still locked.
+ 9:{story:{moved:true,light:true},taken:['cap','button','spoon','pencil','ball','mustard'],pocket:['cap','button','spoon','pencil','ball','mustard'],seen:['nav','mess','survey'],room:'survey',x:1000,y:840},
+ 10:{story:{moved:true,light:true,open:true,metPip:true,pipAsked:true,pipHelping:true},taken:['cap','spoon','pencil','magnet','pippass'],pocket:['cap','spoon','pencil','magnet','pippass'],seen:['nav','shield','engine'],room:'engine',x:1000,y:840}
 };
 (async()=>{
  const file=path.join(__dirname,'starts.json'),out=JSON.parse(fs.readFileSync(file)),want=process.argv.slice(3);

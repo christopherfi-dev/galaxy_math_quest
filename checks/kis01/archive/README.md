@@ -2,6 +2,14 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [One Bag for every place](../../../WORLD_MECHANICS.md#one-bag-everywhere) · **Rules only, nothing built.** Three threads were each making their own Bag. Codex: “These need one shared decision across the whole game.” Marc: “right. start conducting. this needs to be organized.” Now there is one set of rules, one builder, and [one job for each thread](../CONDUCTOR.md#who-is-doing-what). The lines marked ◆ wait for his yes.
+
+2 January 2027 · [Voltara played like KIS Station](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md) · **Private copy only**, on `claude/voltara`. KIS's steps, menu, card and Bag; the side view, maths and story stay. Marc: “Do what you can to align this with the KIS station.”
+
+2 January 2027 · [One page on Tally and KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md) · That thread compared walking, the Bag and the menu, and changed nothing. Walking matches, the menu is close and the Bag is the real gap. It also found that Tally's star map clue never shows if the Galley half is found first. Marc decides there.
+
+2 January 2027 · [Giving things from the talk](../revision/fromtalk.py) · **Private copy only.** A trial for Leo and Pip's cupboard. Leo's talk offers “Give Leo something”, the locked cupboard offers “Try something from your Bag”, and one touch in the bag does it. Marc: “we talked to Leo and it closes the conversation and then we have to go into our bag”. The mustard takes 2 touches now, not 6. The buttons never say which thing, and Leo has seven new lines for things he can't use. Starting from the bag works as before. Tried by touch in a browser, not on an iPad.
+
 1 January 2027 · [Share with the Nomads carries into the plan](../revision/voltarashare.py) · **On the play link**, with Marc's yes. A child told the Council “share”, but the next energy plan left Nomad Hollow off. Now Share switches it on, the child can switch it off again, and the 240 counts once. Three lines changed with it. Marc passed on: “Their choice should carry through automatically, with the ability to deliberately change it. Count the energy once.” The class game still works the old way.
 
 1 January 2027 · [The trips are in the main build, switched off](../revision/trips.py) · **Not on the play link.** The flight thread's trips to every galaxy, and going inside the ship while flying, with the KIS words for them. Marc passed on: “Integrate the trips into the main build behind the switch. Keep them off for children. Verify cross-device saving and correct location reporting before enabling them.” A child inside the ship in space was reported “at the station”. Now classmates and the class see the right galaxy, and a second iPad opens in the same place. Tried in a browser, not on an iPad.

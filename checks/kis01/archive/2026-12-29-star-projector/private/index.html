@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>KIS private copy</title>
-<meta name="claude:search" content="A private test copy of a space station adventure game played by touch. Pick a place to start, then find the cadet hiding in the Trophy Room, get inside your own spaceship and make it yours. Dark blue starry start screen with large buttons.">
+<meta name="claude:search" content="A private test copy of a space station adventure game played by touch. Pick a place to start, then give things from your bag while you talk to people, or explore the station and your own spaceship. Dark blue starry start screen with large buttons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark}
@@ -39,12 +39,14 @@ const saved=n=>store?Object.keys(store).filter(k=>k.startsWith(pre(n))):[];
 // Each place keeps the number its saved game already has.
 // 3 is an older new game. It only shows if somebody has started it.
 const groups=[
- ['Tess and your ship',[
+ ['New to try: give things from the talk',[
+  [9,'Leo’s lunch','You’re next to Leo, with a few things in your bag. Ask him what’s for lunch.'],
+  [10,'Pip’s cupboard','You’re in Engine Bay, with a few things in your bag. Touch the tool cupboard.']]],
+ ['Already in the children’s game',[
   [5,'A new game','Start at the very beginning. Everything is there to find.'],
   [6,'Outside the locked door','You’re in the Launch Bay. The steel key is in your bag.'],
   [7,'Your ship is locked','You’ve met Tess, and the cockpit key is in your bag. Open your ship and choose its colours. There are three rooms now.'],
-  [8,'A finished ship','The same place, with all five parts on your ship.']]],
- ['Also waiting for a yes',[
+  [8,'A finished ship','The same place, with all five parts on your ship.'],
   ...(saved(3).length?[[3,'Your earlier new game','The one you started before Tess came.']]:[]),
   [4,'Weapons Bay','Choose your Weapons. Then add them to your ship at the Arrival Dock.'],
   [1,'Power Bay','You’re next to the loose floor plate. The wrench is in your bag.'],

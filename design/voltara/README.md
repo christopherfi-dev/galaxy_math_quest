@@ -2,6 +2,24 @@
 
 Written by the Conductor (the KIS Station thread) on 1 January 2027, for the thread that takes on Voltara. Read [AGENTS.md](../../AGENTS.md) first, then this.
 
+## Now · 2 January 2027
+
+Marc told the Conductor: “right. start conducting. this needs to be organized. especialll the way the bag is going to work now”. He asked whether he should start the threads himself or whether the Conductor gets them going.
+
+**The job:** three small faults this thread already listed in [LIKE_KIS.md](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md), “Seen, not fixed”. Repair them in the private piece, `voltarakis`:
+
+1. On a phone, the label “FlavorBursts” covers “your ship”.
+2. At the plan table, with the iPad sideways, the words about a place run over the line that counts happy and unhappy people.
+3. After the tower count, the card cuts one of Lumi's sentences in two.
+
+No new words and nothing else. Look at the three at the three sizes, push, tell the Conductor in a few lines, and stop.
+
+**Then wait for Marc to play it.** Nothing new on Voltara before that. The Conductor is making [one Bag for every place](../../WORLD_MECHANICS.md#one-bag-everywhere), and starts from the Bag code in `voltarakis.js`. So leave that part of the file alone.
+
+Everything below is the first job. It's done.
+
+## The first job
+
 **This job builds nothing.** Play it, think, write one page, stop.
 
 ## Marc's rules

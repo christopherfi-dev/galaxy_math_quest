@@ -10,8 +10,20 @@ Rules: [AGENTS.md](../../AGENTS.md). Keep this page short: replace lines, don't 
 - **Version:** `aeea6b89`, since 1 January 2027, 22:35 UTC. The newest changes: on Voltara, [Share switches Nomad Hollow on in the plan](revision/voltarashare.py). Before that, children who have joined the class [see each other in the KIS rooms](revision/seeing.py) and can battle from Launch Bay, and [three lines](revision/voltarawords.py) in Voltara's morning report. Before that, a child can [join the class](revision/classlogin.js), and the whole game is kept on Marc's server. Children fly their own ship to the new full-screen Tally Station, [keep everything and fly home](revision/tallynew.py), and may go to [any galaxy first](revision/freechoice.py). Before that, [it opens faster](revision/quickopen.py), the test world Orrindell is closed, [talks stay open](archive/2026-12-31-stay-in-the-talk/README.md), and the pictures on Chronosia, Tamber and Tally Station load. Since the freeze: a number pad in Target Practice, the dark steps say why every time, each crew member cheers when their three jobs are done, Jo celebrates the finished ship, and [Tess and your ship](archive/2026-12-30-tess-and-ship/README.md), the [star projector](archive/2026-12-29-star-projector/README.md) and the [painted pictures](archive/2026-12-30-gemini-26/README.md) are in. On 31 December the target wall opened again, the game got [smoother on older iPads](revision/smoother.py), and the player screen got a loading bar. [How the play copy is made](playtest/README.md).
 - **After lift-off** the game is now built from `revision/tally-base.html` (the class game 150.6 with the new Tally), not from 147.6. For the children, the space rocks on the way are unchanged.
 - **Saves:** older games open in this version. A game saved in it may not open in an older version.
-- **After lift-off has its own thread**: the flight, space and landing. It works under [Marc's rules](leaving/README.md), one job at a time. [The trips to every galaxy, the ship's menu and going inside the ship](leaving/trip/README.md) are in the main build behind a switch, **off for the children**: `build.py --next trips`, and [what joins them to the class](revision/trips.py). The thread works on `claude/leaving-kis`. The Conductor brings `leaving/trip` and `leaving/art` over as they are, never the whole branch. Only the Conductor changes the children's link. **[Voltara](../../design/voltara/README.md) has its own thread too.** It wrote [one page](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/ONE_PAGE.md). Then Marc asked it for two things. The sharing fix is on the play link. [The first night view](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/night/README.md) is in a private copy and waits for him to play. The other worlds wait until Marc asks.
-- **Tally has its own thread**, since 2 January 2027. It only looks: how Tally's walking, Bag and menu compare with KIS now, then one page for Marc. It changes nothing. [Its brief](../../design/tally/README.md), branch `claude/tally-align`.
+
+## Who is doing what
+
+Marc, 2 January: “right. start conducting. this needs to be organized.” Each thread has one job. No two threads build the same thing, and **the Bag is the Conductor's**.
+
+| Who | Now | Next |
+|---|---|---|
+| **Conductor** · KIS Station | [The rules for one Bag](../../WORLD_MECHANICS.md#one-bag-everywhere), for Marc's yes | Builds that Bag once, for every place. Then the other people and stuck things at KIS |
+| **Tally** · `claude/tally-align` | [Three puzzle repairs](../../design/tally/README.md), private | Tally's own list for the shared Bag |
+| **Voltara** · `claude/voltara` | [Three small display faults](../../design/voltara/README.md), private | Waits for Marc to play. Then its own list for the shared Bag |
+| **Flight and space** · `claude/leaving-kis` | Nothing. It waits for [ten pictures from Gemini](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/gemini) | – |
+
+- All of them work under [Marc's eight rules](leaving/README.md). Only the Conductor changes the children's link or this branch, after Marc's yes. The other worlds wait until he asks.
+- [The trips to every galaxy, the ship's menu and going inside the ship](leaving/trip/README.md) are in the main build behind a switch, **off for the children**: `build.py --next trips`, and [what joins them to the class](revision/trips.py). Bring `leaving/trip` and `leaving/art` over as they are, never the whole branch.
 
 ## Joining KIS, Tally and the class
 
@@ -39,10 +51,13 @@ The opening, nine rooms, three hidden places, all 15 jobs, five ship parts, card
 
 ## Waiting for Marc
 
+- **How the Bag works everywhere:** [the lines marked ◆](../../WORLD_MECHANICS.md#one-bag-everywhere). Two are really his: does it go everywhere with the child, and do buttons never name the thing, on Tally too? Codex played [the trial with Leo and Pip's cupboard](revision/fromtalk.py) and would approve it. It is off for the children.
+- **[New lines for the other people at KIS](story/WRONG_GIFTS.md)**, to read before they go in.
 - **The trips and the ship**, to play in the flight thread's private copy. They stay off for the children until he says so. Then put `trips` and `freeflight` in the normal build, and run `node checks/kis01/revision/classlogin_try.js trips` first. Saving and places were tried in a browser with made-up children against a private copy of his server, not on an iPad: a second iPad opens inside the same ship in the same galaxy, and classmates see the ship where it is.
+- **[The page comparing Tally with KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/tally-align/design/tally/ONE_PAGE.md)**. Its first two questions are about the Bag, and the rules above answer them. The third can wait.
 - **Voltara's first night**, to play in its own thread.
+- **[Voltara played like KIS](https://github.com/christopherfi-dev/galaxy_math_quest/blob/claude/voltara/design/voltara/LIKE_KIS.md)**, to play in that thread's private copy, with its new words to approve. It is on `claude/voltara`, switched off.
 - One small file for his server, so that classmates show in four more KIS rooms: [the steps](../../engines/gmq-world/steps_draft/Server_Update_Steps_KIS_Rooms.md).
-- Ten space pictures to make in Gemini: [the kit](https://github.com/christopherfi-dev/galaxy_math_quest/tree/claude/leaving-kis/checks/kis01/leaving/gemini).
 - Better help in [three jobs](playtest/README.md#what-the-playtest-found): Target Practice, Cargo Load and Heat Scan. Left alone for now.
 - His verdict on the rooms, and how the Dock crates are grouped.
 - Whether the harder second ship in Energy Grid stays optional. It's optional for now.
