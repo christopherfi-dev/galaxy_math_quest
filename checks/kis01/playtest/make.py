@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GAME = {"Station.html": "ff7b2c94c6f44a6aaaf2ab6c85adc20819b4f2f02d89a2ad14809d60938435aa",
-        "flight.html": "95b21fb08018307b90fc31118b2280fafaa8122c618fe534bebb22e8ff6d8e48"}
+        "flight.html": "89a6e67eab94cab9e39b6f0b739b23460418e7f828cccc4fb76dfd405b2c7627"}
 FIRST = '<meta charset="utf-8">'
 # Also keeps the game from asking another open tab for a save that belongs to someone else.
 APART = """<script>(()=>{

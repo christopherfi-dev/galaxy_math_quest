@@ -3,13 +3,13 @@ from pathlib import Path
 import argparse, hashlib, importlib
 from flight import client
 from station import restore
-import doorways, survey, tallynew, classlogin, seeing, voltarawords, voltarashare
+import doorways, survey, tallynew, classlogin, seeing, voltarawords, voltarashare, tallyfix
 
 HERE = Path(__file__).resolve().parent
 FG = HERE.parent / "archive/2026-12-23-fg/Station.html"
 
 # Work the children don't have yet. Only a scratch build may hold it.
-NEXT = ("trips", "fromtalk", "tallyfix")
+NEXT = ("trips", "fromtalk")
 
 def build(target, omit=(), extra=()):
     data = FG.read_bytes()
@@ -36,10 +36,7 @@ def build(target, omit=(), extra=()):
     for marker, payload in art.items():
         assert html.count(marker)==1
         html=html.replace(marker,payload)
-    flight, station = voltarashare.apply(voltarawords.apply(classlogin.flight(client(tallynew.base(),html)))), seeing.station(classlogin.station(html))
-    if "tallyfix" in extra:
-        import tallyfix
-        flight = tallyfix.apply(flight)
+    flight, station = tallyfix.apply(voltarashare.apply(voltarawords.apply(classlogin.flight(client(tallynew.base(),html))))), seeing.station(classlogin.station(html))
     if "trips" in extra:
         import trips
         flight, station = trips.flight(flight), trips.station(station)

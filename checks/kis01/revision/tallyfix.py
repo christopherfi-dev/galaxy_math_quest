@@ -1,4 +1,4 @@
-"""Three places on Tally where a child had the right idea and got a no. Off for the children: build.py --next tallyfix.
+"""Three places on Tally where a child had the right idea and got a no. On the children's play link since 2 January 2027, with Marc's yes.
 
 Made by the Tally thread from the Conductor's brief of 2 January 2027 (design/tally/README.md), after Codex's "Repair Tally's genuine puzzle faults".
 The Conductor tried it and changed two things: the can works on every bed with plants, and the whole painted radio is the radio.
