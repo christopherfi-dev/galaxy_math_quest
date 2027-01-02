@@ -1,0 +1,30 @@
+/* The places, one tab each. */
+#stageview .invtabs{display:flex;flex-wrap:wrap;gap:6px}
+#stageview .invtab{min-height:44px;padding:5px 14px;border-radius:12px;border:2px solid #3b7ca6;background:#e9f4fb;color:#12395a;font:inherit;font-size:1rem;font-weight:700;line-height:1.1}
+#stageview .invtab b{display:inline-block;min-width:1.5em;margin-left:4px;padding:2px 6px;border-radius:9px;background:#cfe4f1;text-align:center;box-sizing:border-box}
+#stageview .invtab[aria-selected="true"]{background:#144d7b;border-color:#144d7b;color:#fff}
+#stageview .invtab[aria-selected="true"] b{background:#2f6c9c;color:#fff}
+/* Many things at once: pictures with names, all cards the same height. The open thing's words have their place under them. */
+#stageview .invsee.many .invgrid{grid-auto-rows:1fr}
+#stageview .invsee.many.snug .invcard{padding:4px 3px;gap:3px}
+#stageview .invsee.many.snug .invcard .invimg{width:48px;height:48px}
+#stageview .invask.invsee>.invdet{min-height:92px;box-sizing:border-box;padding:7px 12px;margin-top:auto}
+#stageview .invask.invsee>.invdet h4{margin:0 0 2px;font-size:1.1rem}
+#stageview .invask.invsee>.invdet p{margin:0;font-size:1.02rem;line-height:1.25}
+#stageview .invask.invsee>.invdet .invbig{width:72px;height:72px}
+#toy .invroom{display:none}
+@media(max-width:599px){
+ .invlong{display:none}
+ #stageview .invtabs{gap:5px}
+ #stageview .invtab{padding:4px 7px;font-size:.84rem}
+ #stageview .invtab b{min-width:0;margin-left:2px;padding:1px 4px}
+ #stageview .invsee.many.snug .invcard{padding:3px 2px;gap:2px}
+ #stageview .invsee.many.snug .invcard .invimg{width:38px;height:38px}
+ #stageview .invask.invsee>.invdet{min-height:84px;padding:6px 9px;gap:9px}
+ #stageview .invask.invsee>.invdet .invbig{width:56px;height:56px}
+ #stageview .invask.invsee>.invdet p{font-size:.95rem;line-height:1.2}
+ body:has(#stageview:not([hidden])>.invpic) #toy .eyebrow{display:none}
+ #toy .invroom{display:flex}
+ #toy .invfoot{flex-wrap:nowrap;align-items:center}
+ #toy .invfoot #leave{margin-left:auto}
+}
