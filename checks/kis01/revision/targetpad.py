@@ -10,7 +10,12 @@ KEYS = "".join(f'<button type=\\"button\\" data-k=\\"{k}\\">{k}</button>' for k 
 STYLE = """#keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;touch-action:manipulation}
 #keys button{min-height:48px;padding:4px 0;font-size:1.3rem;font-weight:800}
 #keys button:active{background:var(--gold);color:#071626}
+main:has(#math:not([hidden])) #feedback{display:block;min-height:2.7em}
+main:has(#math:not([hidden])) #reveal:not([hidden]){white-space:nowrap}
+main:has(#reveal:not([hidden])) #feedback{min-height:1.35em}
 """
+# The three last rules keep room for the words that come after a wrong answer. Without them the words pushed the keys down, and the keys
+# jumped back at the first touch: a child who rubbed out and typed 32 could get 53. Marc's yes to this repair: 2 January 2027.
 # Sideways, the two lower buttons share a row. Otherwise the pad pushes "Back to the room" off the panel.
 WIDE = """@media(min-width:701px){
  #end{grid-template-columns:1fr 1fr}#end>*{grid-column:1/-1}
