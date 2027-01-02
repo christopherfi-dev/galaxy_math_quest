@@ -18,6 +18,8 @@ No new words and nothing else. Look at the three at the three sizes, push, tell 
 
 Everything below is the first job. It's done.
 
+Later that day Marc asked whether Voltara starts easy, and whether its choices matter. What the Conductor saw, and three options for him: [EASY_START.md](EASY_START.md). Nothing is chosen yet, so build nothing from it.
+
 ## The first job
 
 **This job builds nothing.** Play it, think, write one page, stop.
