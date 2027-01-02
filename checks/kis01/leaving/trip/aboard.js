@@ -1,18 +1,19 @@
 /* ===== INSIDE THE SHIP WHILE FLYING =====
    Marc said yes on 1 January: tap your ship in space, tap Go inside, walk round the same three rooms, sit in the pilot's seat to fly on. He passed on Codex's conditions with it:
    Tess's key and the locked cockpit at KIS stay as they are, the seat stays worth sitting in, and everything a child changes or puts up stays exactly as they left it.
-   trip.py puts this into KIS's page. All of it sleeps until the save has S.kisAboard { at, room, x, y, face }: where the ship is, and where the child stood at KIS before lift-off.
+   trip.py puts this into KIS's page. All of it sleeps until the save has S.kisAboard { at, lit, room, x, y, face }: where the ship is, whether the lights are on there, and where the child stood at KIS before lift-off.
    ktAboard in trip.js writes that, and flyOn takes it out again. */
 function inSpace(){return !!S.kisAboard}
 function flyWords(){return 'Your ship'+(S.ship?', the '+S.ship:'')+'. Sit in the pilot’s seat to fly again.'}
 
 // The big window shows the galaxy where KIS shows the Dock: the same hole, the same size. WINDOW_AT is how far across the main planet is, so the pilot's seat faces it.
+// When the child has brought the power back on Tally Station, or light to Voltara's city, the window shows that too (lit: ktLit in trip.js).
 const WINDOW_AT={station:.6,metrica:.31,numerix:.57,databa:.57,geometrica:.58};
 function spaceView(){
  const view=window.document.createElement('div'),{x,y,w,h}=DOCK_VIEW;
  view.className='roomCopy';
  view.style.cssText='position:absolute;left:0;top:0;width:2000px;height:1125px;transform-origin:0 0;pointer-events:none';
- view.innerHTML='<img alt="" src="'+SPACE_WINDOW[S.kisAboard.at]+'" style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px">';
+ view.innerHTML='<img alt="" src="'+SPACE_WINDOW[S.kisAboard.at+(S.kisAboard.lit?'_lit':'')]+'" style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px">';
  return view;
 }
 

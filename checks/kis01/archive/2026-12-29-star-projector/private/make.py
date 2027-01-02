@@ -1,6 +1,6 @@
 """Make the private copy of everything waiting for Marc's yes, with places to start.
 
-    python3 -B ../../../revision/build.py --out BUILD --next trips --next fromtalk --next voltarakis --next onebag
+    python3 -B ../../../revision/build.py --out BUILD --next fromtalk --next onebag
     python3 -B make.py BUILD OUT
 
 It doesn't touch the play link. Its games have their own names, so they never mix with anyone's saves.

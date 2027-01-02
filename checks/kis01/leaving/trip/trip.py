@@ -1,18 +1,20 @@
-"""The trips from KIS to every galaxy, for Marc to try: each through its own wormhole, with only the safe planets lit.
+"""The trips from KIS to every galaxy: each through its own wormhole, with only the safe planets lit.
+
+In the children's version since 2 January 2027, with Marc's yes. ../../revision/trips.py puts it in every build.
 
     python3 -B trip.py OUT                      (from the children's version, CHILDREN below)
     python3 -B trip.py OUT --flight a.html --station b.html
 
 It takes the children's version of the game out of git, changes the flight, and lets a child go inside the ship while flying. The rest of KIS stays as it is:
 aboard.js sleeps there until the save says the ship is in space. OUT gets Station.html and flight.html.
-Nothing here is on the children's link, and the older work in ../space.js isn't in it. Marc's eight rules are in this folder's README.
+The older work in ../space.js isn't in it. Marc's eight rules are in ../README.md.
 """
 from pathlib import Path
 import base64, json, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
 CHILDREN = "d381a0a8"      # codex/tally-build-07: what the children play since 1 January 2027, with the new full-screen Tally Station
-OLD_ART = ["ship", "mate", "chronosia", "brindaro", "xylophora", "tamber", "voltara", "beacon", "tally"] + [f"rock{i}" for i in range(5)]
+OLD_ART = ["ship", "mate"] + [f"rock{i}" for i in range(5)]      # the planets, Tally Station and the beacon are in art/, painted by Gemini
 
 
 # The ship's bar. It has the same place and the same look as the one on KIS: what the child has on top, what the ship can do below

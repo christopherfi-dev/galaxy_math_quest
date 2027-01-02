@@ -13,7 +13,7 @@ The rules are in WORLD_MECHANICS.md, "One Bag, everywhere". The code is in oneba
     bag.css    the tabs and the small cards
 It needs the trips, giving from the talk, and Voltara played like KIS. The children don't have it yet:
 
-    python3 checks/kis01/revision/build.py --next trips --next fromtalk --next voltarakis --next onebag --out /tmp/kis
+    python3 checks/kis01/revision/build.py --next fromtalk --next onebag --out /tmp/kis
 """
 import re
 from pathlib import Path

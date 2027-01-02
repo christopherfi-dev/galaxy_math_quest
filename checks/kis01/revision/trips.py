@@ -1,6 +1,4 @@
-"""The trips to every galaxy, and going inside the ship while flying.    python3 -B build.py --next trips --out DIR
-
-Off for the children until Marc says so. Without the switch the build is what is on their link.
+"""The trips to every galaxy, and going inside the ship while flying. In the children's version since 2 January 2027, with Marc's yes.
 
 The trips are the flight thread's work: ../leaving/trip, as he played it. trip.py puts them in, and stops if anything no longer fits.
 Here is only what joins them to the class. A child who is inside the ship in space is in space: for the classmates who see the ship there,
@@ -31,8 +29,14 @@ def saves(html):
                 "  if(['station','intro','arrive'].includes(g.mode)){\n")
 
 
+def no_card(html):
+    """In space the words sit on the picture. A card that was open when the game was saved came back with its OK under the ship's menu, and the child was stuck."""
+    before = "if (S.card && READ.on && S.mode !== 'intro' && S.mode !== 'arrive') {"
+    return once(html, before, "if (S.mode === 'space') delete S.card;\n" + before)
+
+
 def flight(html):
-    return saves(trip.fly(html))
+    return no_card(saves(trip.fly(html)))
 
 
 def station(html):
