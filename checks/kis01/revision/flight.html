@@ -3024,11 +3024,11 @@ try { PAD.pos = JSON.parse(getKeep('gmq-rehearsal-kis-fg-01-pad-pos') || 'null')
 const padBoxes = () => Array.prototype.slice.call(document.querySelectorAll('#toy input, #tjob:not([hidden]) .tj9 input')).filter(i => i.getAttribute('inputmode') === 'numeric' || i.getAttribute('inputmode') === 'none');
 function padPrep() { if(PAD.target && !document.body.contains(PAD.target))padHide(); const ins = padBoxes(); ins.forEach(i => i.setAttribute('inputmode', PAD.mini ? 'numeric' : 'none')); if (!ins.length) padHide(); }
 function padHide() { PAD.target = null; $('pad').hidden = true; document.body.style.paddingBottom = ''; { const t = $('toy'); t.style.marginBottom = ''; t.style.marginRight = ''; $('pad').style.width = ''; } if (PAD.back != null) { if (Math.abs(window.scrollY - PAD.at) < 8) window.scrollTo(0, PAD.back); PAD.back = null; } }      /* if the pad moved the page, the page goes back when the pad leaves */
-function padPlace() { const el = $('pad');
+function padPlace(same) { const el = $('pad');
   if (DESK.on) { const t = $('toy'), s = $('side').getBoundingClientRect();      /* on an iPad the pad does not float. Beside the picture it lies along the bottom of the desk. Under the picture it stands at the right end of the desk. The task keeps clear of it. */
     if (DESK.col) { el.style.width = PAD.mini ? '' : Math.round(s.width - 6) + 'px'; t.style.marginRight = ''; t.style.marginBottom = PAD.mini ? '' : (el.offsetHeight + 8) + 'px'; el.style.left = Math.round(PAD.mini ? s.right - el.offsetWidth - 4 : s.left + 2) + 'px'; el.style.top = Math.round(s.bottom - el.offsetHeight) + 'px'; }
     else { el.style.width = ''; t.style.marginBottom = ''; t.style.marginRight = PAD.mini ? '' : (el.offsetWidth + 10) + 'px'; el.style.left = Math.round(s.right - el.offsetWidth - 2) + 'px'; el.style.top = Math.round(PAD.mini ? s.top + 4 : s.bottom - el.offsetHeight) + 'px'; }
-    toySee(); return; }
+    if (!same) toySee(); return; }
   if (el.classList.contains('strip') && !PAD.pos && !PAD.mini) return padStrip();      /* [v133] a phone */
   const w = el.offsetWidth, h = el.offsetHeight, W = window.innerWidth, H = window.innerHeight; let x, y;
   if (PAD.pos) { x = PAD.pos[0] * W; y = PAD.pos[1] * H; } else { const t = PAD.target && PAD.target.getBoundingClientRect(); x = W - w - 10; y = t ? t.top - 8 : H * .5;      /* level with the answer box, on the right, so the question stays in view */
@@ -3046,14 +3046,21 @@ function padStrip() { const el = $('pad'), W = window.innerWidth, H = window.inn
   if (!need.length) return; const top = Math.min(...need.map(e => e.getBoundingClientRect().top)), bot = Math.max(...need.map(e => e.getBoundingClientRect().bottom)), room = H - h - 14;
   let dy = bot - room; const tt = t ? t.getBoundingClientRect().top : top; dy = Math.min(dy, Math.max(0, tt - 8));      /* the box itself never leaves the top */
   if (dy > 0) { if (PAD.back == null) PAD.back = window.scrollY; window.scrollBy(0, dy); PAD.at = window.scrollY; } }
-function padShow(t) { PAD.target = t; const el = $('pad'), k = widget && widget.akind, x = $('padx'), extra = k === 'time' ? ':' : k === 'money' ? '.' : ''; x.textContent = extra; x.disabled = !extra; x.dataset.k = extra || 'x';
+function padShow(t) { PAD.target = t; if (t) padTouched(t); const was = $('pad').hidden ? 0 : $('pad').offsetHeight; const el = $('pad'), k = widget && widget.akind, x = $('padx'), extra = k === 'time' ? ':' : k === 'money' ? '.' : ''; x.textContent = extra; x.disabled = !extra; x.dataset.k = extra || 'x';
   $('padnext').hidden = padBoxes().length < 2; { const okb = $('padkeys').querySelector('[data-k="ok"]') || $('pad').querySelector('[data-k="ok"]'); if (okb) okb.style.visibility = $('try') ? '' : 'hidden'; } el.classList.toggle('mini', PAD.mini); el.classList.toggle('nook', !$('try')); el.classList.toggle('strip', !DESK.on && window.innerWidth <= 480 && !PAD.pos);      /* a child who moved the pad keeps it where they put it */ $('padkb').textContent = PAD.mini ? 'Number pad' : 'iPad keys';      /* [v100] was 123 and ABC */
-  $('padkb').setAttribute('aria-label', PAD.mini ? 'Use the number pad' : 'Use the full keyboard'); $('padgrip').textContent = PAD.mini ? '⠿' : '⠿ move me'; el.hidden = false; padPlace(); }
+  $('padkb').setAttribute('aria-label', PAD.mini ? 'Use the number pad' : 'Use the full keyboard'); $('padgrip').textContent = PAD.mini ? '⠿' : '⠿ move me'; el.hidden = false; padPlace(was === el.offsetHeight); }
+/* What the next number key does. 'touched': it starts a new number if the box has no room left. 'tried': it starts a new number. */
+const PADOLD = new WeakMap(), padTouched = t => { if (PADOLD.get(t) !== 'tried') PADOLD.set(t, 'touched'); };
+const padSee = t => { const r = t.getBoundingClientRect(), b = (t.closest('#toy') || document.documentElement).getBoundingClientRect(), strip = $('pad').classList.contains('strip') ? $('pad').getBoundingClientRect().top : innerHeight;
+  if (r.top < Math.max(0, b.top) || r.bottom > Math.min(innerHeight, b.bottom, strip)) (t.closest('.field') || t).scrollIntoView({ block: 'nearest' }); };
+document.addEventListener('click', e => { const t = e.target; if (!t || !t.closest) return; if (t.tagName === 'INPUT') { if (padBoxes().indexOf(t) >= 0) padTouched(t); return; }
+  if (t.closest('#toy .btn:not(.quiet), #tjob .btn:not(.quiet)')) setTimeout(() => padBoxes().forEach(i => { if (i.value) PADOLD.set(i, 'tried'); }), 0); }, true);      /* after the job has answered, because many jobs draw their boxes again */
 function padKey(k) { const t = PAD.target; if (!t || !document.body.contains(t)) return padHide();
   if (k === 'ok') { const b = $('set') || $('try'); if (b) b.click(); return; }      /* [147] on the clock board, Check sets the clock being typed; the lever is pulled by its own button */
-  if (k === 'next') { const ins = padBoxes(), n = ins[(ins.indexOf(t) + 1) % ins.length]; if (n) n.focus({ preventScroll: true }); return; }
-  const max = +t.getAttribute('maxlength') || 12; let v = t.value; if (k === 'del') v = v.slice(0, -1); else if (max === 1) v = k; else if (v.length < max) v += k; t.value = v; beep(k === 'del' ? 300 : 620, .03);
-  try { t.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} if (document.activeElement !== t && document.body.contains(t)) t.focus({ preventScroll: true }); }
+  if (k === 'next') { const ins = padBoxes(), n = ins[(ins.indexOf(t) + 1) % ins.length]; if (n) { n.focus({ preventScroll: true }); padSee(n); } return; }
+  const max = +t.getAttribute('maxlength') || 12; const old = /\d/.test(k) && PADOLD.get(t), had = t.value, put = v => { t.value = v; try { t.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} };
+  put(k === 'del' ? had.slice(0, -1) : max === 1 || old === 'tried' ? k : had.length < max ? had + k : had); if (old && had && t.value === had) put(k); beep(k === 'del' ? 300 : 620, .03);      /* some boxes keep their limit in the job, so the box itself is asked */
+  if (document.body.contains(t)) { if (document.activeElement !== t) t.focus({ preventScroll: true }); padSee(t); } PADOLD.delete(t); }
 document.addEventListener('focusin', e => { const t = e.target; if (!t) return; if (t.tagName === 'TEXTAREA') return padHide();      /* words to write: the number pad steps away */
   if (t.tagName !== 'INPUT') return; if (padBoxes().indexOf(t) >= 0) padShow(t); else padHide(); });
 $('padkeys').addEventListener('pointerdown', e => { e.preventDefault(); });                 /* a tap on the pad must not take the cursor out of the box */
