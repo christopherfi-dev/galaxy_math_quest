@@ -71,6 +71,7 @@ Tell Marc about these. **Don't fix them until he says so.**
 - After lift-off the game drops from the painted full-screen station to the old look: a typing box, a side desk and a “Mission report” table listing the maths and the corrections.
 - The Bag says “Empty”, though the child packed things at KIS.
 - On 11 December he asked to zoom into each galaxy and tap a planet, with the ship getting smaller as it flies in. No answer to the plan is on record. Search `INFO_FROM_MARC.md` for “zoom into each galaxy”.
+- On an iPad sideways, with the trips: if a card with words is still open when the space screen loads, the ship's menu covers its OK. Seen with a made-up save, 2 January 2027. It may happen when the game is closed just at lift-off.
 
 **Not checked:** a phone, a real iPad, and whether every other world opens from the children's link and lets a child get home. Check the worlds before you open the gate. Children will go straight there.
 

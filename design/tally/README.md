@@ -40,7 +40,7 @@ A child has the right idea and gets a no. Repair three places:
 
 ## Don't build a Bag for Tally
 
-There will be [one Bag for every place](../../WORLD_MECHANICS.md#one-bag-everywhere). The Conductor builds it from KIS's, after Marc's yes. Then Tally's next job is its own list on top of it: who is here, what fits what, and what is said. If Marc says yes to the Bag in the Tally thread, tell the Conductor and wait for the shared one.
+There is [one Bag for every place](../../WORLD_MECHANICS.md#one-bag-everywhere), and the Conductor made it. Since 2 January 2027 it is in Marc's private copy, with Nok, Mop, the crew at the card table, Mop's gap, the empty bed and Nok's locker. The code is [onebag.py](../../checks/kis01/revision/onebag.py) and `onebag/away.js`. It waits for Marc to play it. If he says something about the Bag in the Tally thread, tell the Conductor.
 
 ## Marc's rules
 

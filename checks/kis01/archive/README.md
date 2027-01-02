@@ -2,6 +2,8 @@
 
 **This is the one record of changes.** Newest first, one line each, with Marc's words if he decided it.
 
+2 January 2027 · [One Bag at KIS, on Tally, on Voltara and in the ship](../revision/onebag.py) · **Private copy only.** What a child finds in one place comes along to the others, with this place's things first and a tab for each other place. Every person offers “Give … something” and every stuck thing offers “Try something from your Bag”; starting from the Bag still works. Marc passed on: “Keep everything children carry … Local items first. Both ways of interacting must work.” On Tally, Put and Drop are gone, things left lying are back in the Bag, and Nok's four gift buttons became “Give Nok something”. Treasures on the ship's shelves stay there. Tried by touch in a browser at three sizes, not on an iPad.
+
 2 January 2027 · [Three places on Tally where the right idea got a no](../revision/tallyfix.py) · **On the play link**, with Marc's yes. Ravi's recorder works on the radio, the watering can works on the plants, and the star map's clue shows whichever half comes second. Codex found them and the Tally thread repaired them. No new words. Codex and the Conductor each tried them by touch in a browser, not on an iPad.
 
 2 January 2027 · [One Bag for every place](../../../WORLD_MECHANICS.md#one-bag-everywhere) · **Rules only, nothing built.** Three threads were each making their own Bag. Codex: “These need one shared decision across the whole game.” Marc: “right. start conducting. this needs to be organized.” Now there is one set of rules, one builder, and [one job for each thread](../CONDUCTOR.md#who-is-doing-what). The lines marked ◆ wait for his yes.
